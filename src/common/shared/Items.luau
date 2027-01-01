@@ -159,6 +159,14 @@ Items.Places = {
 		{ trait = "Fragile", name = "Crystal drop", value = 165, size = Vector3.new(1, 1.6, 1), color = hex("CFEFF7") },
 		{ trait = "Treasure", name = "Master key", value = 360, size = Vector3.new(0.6, 1.7, 0.3), color = hex("E5C04A") },
 	},
+	Airport = {
+		{ trait = "Roll", name = "Neck pillow", value = 12, size = Vector3.new(1.4, 0.6, 1.4), color = hex("3E6FA8") },
+		{ trait = "Loud", name = "Gate gong", value = 25, size = Vector3.new(1.3, 1.5, 0.6), color = hex("B9BEC4") },
+		{ trait = "Glow", name = "Runway lamp", value = 46, size = Vector3.new(1, 1.1, 1), color = hex("5CB4FF") },
+		{ trait = "Heavy", name = "Overweight trunk", value = 94, size = Vector3.new(2.6, 1.8, 1.7), color = hex("8A4B32") },
+		{ trait = "Fragile", name = "Snow globe from nowhere", value = 168, size = Vector3.new(1.2, 1.4, 1.2), color = hex("CDE6F2") },
+		{ trait = "Treasure", name = "First class ticket", value = 365, size = Vector3.new(1.7, 0.9, 0.15), color = hex("E5C04A") },
+	},
 	Circus = {
 		{ trait = "Roll", name = "Clown wheel", value = 12, size = Vector3.new(1.4, 1.6, 0.6), color = hex("3F8FD0") },
 		{ trait = "Glow", name = "Glow baton", value = 26, size = Vector3.new(0.5, 1.7, 0.5), color = hex("FF8A3C") },

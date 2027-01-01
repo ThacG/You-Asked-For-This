@@ -20,7 +20,7 @@ local HALF_TURN = math.pi
 local pieces: { [string]: { BasePart } } = {}
 function ShopDress.Load(): boolean
 	table.clear(pieces)
-	for _, set in { "ShopPieces", "OfficePieces", "SchoolPieces", "HospitalPieces", "PrisonPieces", "MansionPieces", "StationPieces", "ForestPieces", "BeachPieces", "MuseumPieces", "CircusPieces", "CastlePieces", "DesertPieces", "CavernPieces", "GraveyardPieces", "TownPieces", "FarmPieces", "KeepPieces", "ArcticPieces", "CandyPieces", "FairPieces", "HotelPieces", "FindPieces", "VolcanoPieces", "UnderwaterPieces", "MoonPieces", "PrisonHallPieces", "StationHallPieces", "SchoolHallPieces", "HospitalHallPieces", "ManorPieces", "FlightsPieces" } do
+	for _, set in { "ShopPieces", "OfficePieces", "SchoolPieces", "HospitalPieces", "PrisonPieces", "MansionPieces", "StationPieces", "ForestPieces", "BeachPieces", "MuseumPieces", "CircusPieces", "CastlePieces", "DesertPieces", "CavernPieces", "GraveyardPieces", "TownPieces", "FarmPieces", "KeepPieces", "ArcticPieces", "CandyPieces", "FairPieces", "HotelPieces", "FindPieces", "VolcanoPieces", "UnderwaterPieces", "MoonPieces", "AirportPieces", "PrisonHallPieces", "StationHallPieces", "SchoolHallPieces", "HospitalHallPieces", "ManorPieces", "FlightsPieces" } do
 		local folder = ReplicatedStorage:FindFirstChild(set)
 		local seen: { [string]: boolean } = {} -- a later set that has a model of the same name replaces it, never both at once
 		for _, part in if folder then folder:GetChildren() else {} do
@@ -62,6 +62,14 @@ local function put(parent: Instance, name: string, at: CFrame, scale: Vector3?, 
 	return glows
 end
 ShopDress.Put = put
+
+-- The same for a model that moves. Answers with its parts, which lie in a folder of their own.
+function ShopDress.Parts(parent: Instance, name: string, at: CFrame, scale: Vector3?): { BasePart }
+	local home = Instance.new("Folder")
+	home.Name, home.Parent = name, parent
+	put(home, name, at, scale, true)
+	return home:GetChildren() :: any
+end
 
 local function pick(random: Random, list: { any }): any
 	return list[random:NextInteger(1, #list)]

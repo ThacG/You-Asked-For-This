@@ -4,7 +4,7 @@ Thac on 30 December 2026: the game is far too easy. Beyond loot and the main job
 
 **Goal:** in a contract of 4 to 6 minutes a crew always has more worth doing than time to do it. Four players split up because it pays, and meet again because it gets dangerous.
 
-**Status on 1 January 2027:** parts 1 to 6 are on for everybody (`DepthOn` in RunConfig), and tested by rules on the maps of all places. Their models have not been looked at in Studio yet. The numbers that count are in [game rules](../GAME_RULES.md#side-jobs-trouble-and-locks) and differ from this first plan: fewer jobs in easy contracts, each trouble on its own, other tasks and the rack stay, and loot keeps its price.
+**Status on 1 January 2027:** parts 1 to 6 are on for everybody (`DepthOn` in RunConfig), and tested by rules on the maps of all places. Their models were seen in Studio with one player, and the small print, the trouble lamps and the receipt passed as screens with 8.7 to 9.0. The numbers that count are in [game rules](../GAME_RULES.md#side-jobs-trouble-and-locks) and differ from this first plan: fewer jobs in easy contracts, each trouble on its own, other tasks and the rack stay, and loot keeps its price.
 
 - A published game only shows them once the pack `DepthPieces` is there, so nobody ever sees plain boxes.
 - In Studio these Workspace attributes force things, all of them text: `DevDepth` Off or On. `DevJobs` Off or up to three of Evidence, Intern, Maintenance, Safe, Fragile, Inventory, Delivery, Clean, Early, Feeding. `DevTrouble` Off or a list of Hurry, Dark, Shutter, Help, Beacon, which then strike every 10 seconds. `DevLock` Off, Keycards, Generators, Code, Weight or Bait. `DevTool` Off, Flash, Jam, Trap, Glove, Crackers or Duck.

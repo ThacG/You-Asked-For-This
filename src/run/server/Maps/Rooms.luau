@@ -5,6 +5,8 @@
 local CollectionService = game:GetService("CollectionService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
+local Airport = require(ReplicatedStorage.Run.Airport)
+local BaggageHall = require(script.Parent.BaggageHall)
 local Floor = require(script.Parent.Parent.Floor)
 local Furniture = require(ReplicatedStorage.Run.Furniture)
 local Gadgets = require(script.Parent.Parent.Backrooms.Gadgets)
@@ -288,6 +290,11 @@ function Rooms.Build(threshold: CFrame, seed: number, options: Options?, id: str
 			table.insert(roofs, lobby.ceiling)
 			hall = lobby
 			continue
+		elseif back and (plan :: any).belts then
+			hall = BaggageHall.Build(home, box, HIGH, { place = place, block = block, paper = paper }, { edge = EDGE, trim = TRIM, glow = GLOW, ceiling = CEILING })
+			cover(hall.ceiling, style.ceiling, style.ceiling.high or style.ceiling.wide, { Enum.NormalId.Bottom })
+			table.insert(roofs, hall.ceiling)
+			continue
 		elseif back and Halls.List[id] then
 			hall = HallBuild.Build(home, box, back, HIGH, { place = place, block = block, paper = paper, ground = ground }, { edge = EDGE, trim = TRIM, glow = GLOW, ceiling = CEILING }, id)
 			if hall.ceiling then
@@ -327,10 +334,13 @@ function Rooms.Build(threshold: CFrame, seed: number, options: Options?, id: str
 				end
 				local lamp: Part
 				for i, spot in SPOTS do
-					if (style.rock or style.brass) and i ~= pick then -- one lantern on a rope, and no dead ones
+					if (style.rock or style.brass or style.hung) and i ~= pick then -- one lantern on a rope, and no dead ones
 						continue
 					end
-					local at = Vector3.new(left + spot[1], (if style.tops then LAMPS - 1.8 else LAMPS - 0.02) - style.lamp.Y / 2, top + spot[2])
+					local at = Vector3.new(left + spot[1], (if style.tops then LAMPS - 1.8 else LAMPS - 0.02 - (style.hung or 0)) - style.lamp.Y / 2, top + spot[2])
+					if style.hung then
+						BaggageHall.Shade(home, at, ROOF - 0.1, block, TRIM)
+					end
 					if style.tops and i % 2 == 1 then
 						block(home, "Wire", Vector3.new(Maze.Cell, 0.12, 0.12), Vector3.new(left + Maze.Cell / 2, HIGH - 1.75, top + spot[2]), GONE, LOOSE)
 					end
@@ -339,7 +349,7 @@ function Rooms.Build(threshold: CFrame, seed: number, options: Options?, id: str
 					if style.brass then
 						block(home, "LampCap", style.lamp + Vector3.new(0.9, 0, 0.9), at + Vector3.yAxis * 0.12, TRIM, { Material = Enum.Material.Metal, CanCollide = false, CanQuery = false, CastShadow = false })
 					end
-					if HIGH > LAMPS and i == pick then
+					if HIGH > LAMPS and i == pick and not style.hung then
 						block(home, "Rod", Vector3.new(0.18, HIGH - LAMPS, 0.18), Vector3.new(at.X, (HIGH + LAMPS) / 2, at.Z), GONE, LOOSE)
 					end
 					if faint then -- glows, but hardly lights the floor
@@ -362,6 +372,9 @@ function Rooms.Build(threshold: CFrame, seed: number, options: Options?, id: str
 				else
 					local light = Instance.new("SurfaceLight")
 					light.Face, light.Range, light.Angle, light.Brightness, light.Color, light.Shadows, light.Parent = Enum.NormalId.Bottom, REACH, 140, if under then 2.2 else 1.5, GLOW, false, lamp
+					if style.hung then
+						light.Range, light.Angle, light.Brightness = math.min(REACH, 30), 120, 2
+					end
 				end
 				lamp:SetAttribute("State", state)
 				lamp:SetAttribute("Off", if style.off then DEAD else nil)
@@ -388,8 +401,12 @@ function Rooms.Build(threshold: CFrame, seed: number, options: Options?, id: str
 		end
 		return part
 	end
+	local net = (plan :: any).belts -- the airport has them, and one piece of its outer wall is glass
+	local window = if net then Airport.window(plan, Maze.Half) else nil
 	for _, rect in plan.walls do
-		if not (rect :: any).well then
+		if window and rect == window.wall then
+			BaggageHall.Window(shell, rect, window.side, high(rect.z), { place = place, block = block, paper = paper }, { edge = EDGE, trim = TRIM })
+		elseif not (rect :: any).well then
 			wall(shell, rect, if rect.z < 0 then DOCK else high(rect.z))
 		end
 	end
@@ -536,6 +553,9 @@ function Rooms.Build(threshold: CFrame, seed: number, options: Options?, id: str
 	if style.names and theme then
 		for _, link in plan.links do
 			local alongX = link.along == "X"
+			if net and (plan.rooms[link.a].kind == "Gate" or plan.rooms[link.b].kind == "Gate") then
+				continue -- a gate has its picture instead
+			end
 			for from, to in { [link.a] = link.b, [link.b] = link.a } do
 				local here, there = plan.rooms[from], plan.rooms[to]
 				if there.kind ~= "Corridor" and there.kind ~= "Stairs" and here.kind ~= "Stairs" and to ~= 1 then
@@ -544,8 +564,13 @@ function Rooms.Build(threshold: CFrame, seed: number, options: Options?, id: str
 						continue
 					end
 					local side = (link.width / 2 + 3.4) * (if (link.x + link.z) % 80 == 0 then 1 else -1)
-					local plate = block(places[from], "Exit", flat(alongX, 5.4, 1.2, 0.2), Vector3.new(link.x, 8.6, link.z) + (if alongX then Vector3.xAxis else Vector3.zAxis) * side + out * 0.62, TRIM, LOOSE)
-					keep(Vector3.new(link.x, 8.6, link.z) + (if alongX then Vector3.xAxis else Vector3.zAxis) * side + out * 3, 4.8)
+					local axis, y = if alongX then Vector3.xAxis else Vector3.zAxis, 8.6
+					if net then
+						side = Airport.beside(net, link, side)
+						y = if side == 0 then (OPEN :: any)[link.kind] + 2.3 else y -- over the sign of the way out
+					end
+					local plate = block(places[from], "Exit", flat(alongX, 5.4, 1.2, 0.2), Vector3.new(link.x, y, link.z) + axis * side + out * 0.62, TRIM, LOOSE)
+					keep(Vector3.new(link.x, y, link.z) + axis * side + out * 3, 4.8)
 					local face = if alongX then (if out.Z > 0 then Enum.NormalId.Back else Enum.NormalId.Front) else (if out.X > 0 then Enum.NormalId.Left else Enum.NormalId.Right)
 					sign(plate, face, (there :: any).name or theme.rooms[there.kind].name, PAPER)
 				end
@@ -644,6 +669,11 @@ function Rooms.Build(threshold: CFrame, seed: number, options: Options?, id: str
 		end
 	end
 
+	local belts = if net then BaggageHall.Belts(folder, net, HIGH, { place = place, block = block, paper = paper }, { edge = EDGE }) else nil
+	if net and hall then
+		hall.height = BaggageHall.Height(net)
+	end
+
 	-- Water that nobody mopped up. Only a stain, nobody slips on it.
 	for _, room in plan.rooms do
 		if room.wide and room.id > 1 and room.kind ~= "Stairs" and random:NextNumber() < (style.puddles or 0) then
@@ -722,7 +752,7 @@ function Rooms.Build(threshold: CFrame, seed: number, options: Options?, id: str
 
 	-- A few things on long walls.
 	for _, rect in plan.walls do
-		if rect.z > 1 and not (rect :: any).well and math.max(rect.w, rect.d) >= 20 and random:NextNumber() < (style.full or if theme then 0.4 else 0.22) then
+		if rect.z > 1 and not (rect :: any).well and not (window and rect == window.wall) and math.max(rect.w, rect.d) >= 20 and random:NextNumber() < (style.full or if theme then 0.4 else 0.22) then
 			local alongX, side = rect.w > rect.d, if random:NextInteger(0, 1) == 1 then 1 else -1
 			local name = style.hang[random:NextInteger(1, #style.hang)]
 			local off = random:NextNumber(-0.3, 0.3) * math.max(rect.w, rect.d)
@@ -757,7 +787,7 @@ function Rooms.Build(threshold: CFrame, seed: number, options: Options?, id: str
 			keep(at + into * 2.4, 5)
 		end
 	end
-	mapBoard(block(shell, "MapBoard", Vector3.new(11.6, 9.4, 0.3), Vector3.new(20, 6.2, Maze.Cell - 0.75), INK), plan, theme, style.map, WALL)
+	mapBoard(block(shell, "MapBoard", Vector3.new(11.6, 9.4, 0.3), Vector3.new(if net and net.landing.x > 0 then -20 else 20, 6.2, Maze.Cell - 0.75), INK), plan, theme, style.map, WALL)
 
 	local cave: Rock.Cave?
 	if style.rock then
@@ -875,6 +905,9 @@ function Rooms.Build(threshold: CFrame, seed: number, options: Options?, id: str
 		wall = if theme then nil else wall, -- only the offices move their walls
 		bays = if hall then hall.bays else nil, whale = if hall then hall.whale else nil,
 		id = id, gadgets = gadgets, gate = gate, rooms = places, hall = if hall and hall.row then hall else nil, finds = want.finds,
+		belts = belts, arches = if net then function(link: any, index: number): Folder
+			return BaggageHall.Arches(folder, link, index, { place = place, block = block })
+		end else nil,
 	}
 end
 

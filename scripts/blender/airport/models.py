@@ -12,7 +12,7 @@ import rubber  # noqa: E402
 import belts  # noqa: E402
 
 MODELS = {}
-for group in ('belts', 'bagtower', 'hall', 'gates', 'field', 'plane', 'things'):
+for group in ('belts', 'bagtower', 'hall', 'gates', 'field', 'plane', 'things', 'cases'):
     if (HERE / f'{group}.py').exists():
         MODELS.update(importlib.import_module(group).MODELS)
 

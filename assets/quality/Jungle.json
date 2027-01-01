@@ -1,0 +1,424 @@
+{
+ "models": {
+  "KapokTree": {
+   "picture": "Concept_Jungle_Models1.png",
+   "class": "normal",
+   "most": 8000,
+   "turn": 0,
+   "box": [
+    0.22266,
+    0.0,
+    0.42578,
+    0.26389
+   ]
+  },
+  "TreeDeck": {
+   "picture": "Concept_Jungle_Models1.png",
+   "class": "normal",
+   "most": 3000,
+   "turn": -10,
+   "hangs": true,
+   "box": [
+    0.44688,
+    0.0,
+    0.62891,
+    0.27778
+   ]
+  },
+  "RopeBridgePart": {
+   "picture": "Concept_Jungle_Models1.png",
+   "class": "normal",
+   "most": 1000,
+   "turn": -55,
+   "hangs": true,
+   "box": [
+    0.63672,
+    0.01667,
+    0.85938,
+    0.27083
+   ]
+  },
+  "BridgePlank": {
+   "picture": "Concept_Jungle_Models1.png",
+   "class": "normal",
+   "most": 200,
+   "turn": -30,
+   "hangs": true,
+   "box": [
+    0.67188,
+    0.13194,
+    0.83594,
+    0.22917
+   ]
+  },
+  "Vine": {
+   "picture": "Concept_Jungle_Models1.png",
+   "class": "normal",
+   "most": 800,
+   "turn": 0,
+   "hangs": true,
+   "swims": true,
+   "box": [
+    0.89062,
+    0.0,
+    0.96094,
+    0.28472
+   ]
+  },
+  "JungleTrunk": {
+   "picture": "Concept_Jungle_Models1.png",
+   "class": "normal",
+   "most": 3000,
+   "turn": -56,
+   "box": [
+    0.00625,
+    0.28889,
+    0.22656,
+    0.5
+   ]
+  },
+  "RopeLadder": {
+   "picture": "Concept_Jungle_Models1.png",
+   "class": "normal",
+   "most": 500,
+   "turn": 0,
+   "hangs": true,
+   "box": [
+    0.26953,
+    0.74306,
+    0.33437,
+    0.98611
+   ]
+  },
+  "SnapPlant": {
+   "picture": "Concept_Jungle_Models1.png",
+   "class": "normal",
+   "most": 1000,
+   "turn": 35,
+   "box": [
+    0.42578,
+    0.30833,
+    0.59375,
+    0.51667
+   ],
+   "over": 0.9
+  },
+  "SnapJawTop": {
+   "picture": "Concept_Jungle_Models1.png",
+   "class": "normal",
+   "most": 900,
+   "turn": 52,
+   "hangs": true,
+   "swims": true,
+   "box": [
+    0.27734,
+    0.28472,
+    0.37344,
+    0.40278
+   ],
+   "over": 3.6
+  },
+  "SnapJawLow": {
+   "picture": "Concept_Jungle_Models1.png",
+   "class": "normal",
+   "most": 1100,
+   "turn": 52,
+   "hangs": true,
+   "swims": true,
+   "box": [
+    0.28125,
+    0.36806,
+    0.39062,
+    0.45833
+   ],
+   "over": 3.6
+  },
+  "BananaPlant": {
+   "picture": "Concept_Jungle_Models1.png",
+   "class": "normal",
+   "most": 1500,
+   "turn": 0,
+   "box": [
+    0.61328,
+    0.27083,
+    0.80078,
+    0.50694
+   ]
+  },
+  "GiantLeaves": {
+   "picture": "Concept_Jungle_Models1.png",
+   "class": "normal",
+   "most": 1000,
+   "turn": 0,
+   "box": [
+    0.8125,
+    0.28889,
+    0.99375,
+    0.50694
+   ]
+  },
+  "FernRock": {
+   "picture": "Concept_Jungle_Models1.png",
+   "class": "normal",
+   "most": 1500,
+   "turn": 0,
+   "box": [
+    0.81641,
+    0.75,
+    0.99609,
+    0.98611
+   ]
+  },
+  "TempleBoulder": {
+   "picture": "Concept_Jungle_Models1.png",
+   "class": "normal",
+   "most": 1500,
+   "turn": 0,
+   "hangs": true,
+   "swims": true,
+   "box": [
+    0.03281,
+    0.51389,
+    0.1875,
+    0.73333
+   ]
+  },
+  "IdolStand": {
+   "picture": "Concept_Jungle_Models1.png",
+   "class": "normal",
+   "most": 1500,
+   "turn": -25,
+   "box": [
+    0.22266,
+    0.55278,
+    0.40625,
+    0.72917
+   ]
+  },
+  "IdolPlate": {
+   "picture": "Concept_Jungle_Models1.png",
+   "class": "normal",
+   "most": 300,
+   "turn": -25,
+   "hangs": true,
+   "box": [
+    0.27344,
+    0.55278,
+    0.36328,
+    0.61389
+   ]
+  },
+  "GoldenSloth": {
+   "picture": "Concept_Jungle_Models1.png",
+   "class": "normal",
+   "most": 3000,
+   "turn": -20,
+   "box": [
+    0.42812,
+    0.53472,
+    0.59219,
+    0.73611
+   ]
+  },
+  "BrokenColumn": {
+   "picture": "Concept_Jungle_Models1.png",
+   "class": "normal",
+   "most": 1500,
+   "turn": -12,
+   "box": [
+    0.625,
+    0.51667,
+    0.70703,
+    0.72917
+   ],
+   "over": 0.85
+  },
+  "TempleWall": {
+   "picture": "Concept_Jungle_Models1.png",
+   "class": "normal",
+   "most": 1500,
+   "turn": -12,
+   "box": [
+    0.69141,
+    0.56944,
+    0.82188,
+    0.725
+   ],
+   "over": 0.85
+  },
+  "FlameBowl": {
+   "picture": "Concept_Jungle_Models1.png",
+   "class": "normal",
+   "most": 800,
+   "turn": 0,
+   "box": [
+    0.85938,
+    0.5,
+    0.94922,
+    0.73889
+   ]
+  },
+  "WaterfallCliff": {
+   "picture": "Concept_Jungle_Models1.png",
+   "class": "normal",
+   "most": 8000,
+   "turn": 0,
+   "box": [
+    0.00391,
+    0.73889,
+    0.22656,
+    0.98611
+   ],
+   "over": 0.85
+  },
+  "LostJeep": {
+   "picture": "Concept_Jungle_Models1.png",
+   "class": "normal",
+   "most": 3000,
+   "turn": -38,
+   "box": [
+    0.36875,
+    0.75694,
+    0.5875,
+    0.98611
+   ]
+  },
+  "HammockCamp": {
+   "picture": "Concept_Jungle_Models1.png",
+   "class": "normal",
+   "most": 3000,
+   "turn": -8,
+   "box": [
+    0.60156,
+    0.74722,
+    0.8125,
+    0.97222
+   ],
+   "over": 0.85
+  },
+  "Parrot": {
+   "picture": "Concept_Jungle_A.png",
+   "class": "normal",
+   "most": 1500,
+   "turn": 60,
+   "box": [
+    0.33984,
+    0.05833,
+    0.40234,
+    0.15556
+   ],
+   "over": 0.85
+  },
+  "ParrotWingL": {
+   "picture": "Concept_Jungle_A.png",
+   "class": "normal",
+   "most": 400,
+   "turn": 60,
+   "hangs": true,
+   "swims": true,
+   "box": [
+    0.33984,
+    0.05833,
+    0.40234,
+    0.15556
+   ],
+   "over": 1.5
+  },
+  "ParrotWingR": {
+   "picture": "Concept_Jungle_A.png",
+   "class": "normal",
+   "most": 400,
+   "turn": 60,
+   "hangs": true,
+   "swims": true,
+   "box": [
+    0.33984,
+    0.05833,
+    0.40234,
+    0.15556
+   ],
+   "over": 1.5
+  },
+  "TieParrot": {
+   "picture": "Concept_Jungle_A.png",
+   "class": "normal",
+   "most": 1500,
+   "turn": 25,
+   "box": [
+    0.33984,
+    0.05833,
+    0.40234,
+    0.15556
+   ],
+   "over": 0.85
+  },
+  "TieParrotWingL": {
+   "picture": "Concept_Jungle_A.png",
+   "class": "normal",
+   "most": 400,
+   "turn": 25,
+   "hangs": true,
+   "swims": true,
+   "box": [
+    0.33984,
+    0.05833,
+    0.40234,
+    0.15556
+   ]
+  },
+  "TieParrotWingR": {
+   "picture": "Concept_Jungle_A.png",
+   "class": "normal",
+   "most": 400,
+   "turn": 25,
+   "hangs": true,
+   "swims": true,
+   "box": [
+    0.33984,
+    0.05833,
+    0.40234,
+    0.15556
+   ]
+  },
+  "BreakSloth": {
+   "picture": "Concept_Jungle_Models1.png",
+   "class": "normal",
+   "most": 1500,
+   "turn": 15,
+   "box": [
+    0.09375,
+    0.05833,
+    0.19141,
+    0.15556
+   ]
+  },
+  "BreakSlothArm": {
+   "picture": "Concept_Jungle_Models1.png",
+   "class": "normal",
+   "most": 400,
+   "turn": 15,
+   "hangs": true,
+   "swims": true,
+   "box": [
+    0.09375,
+    0.05833,
+    0.19141,
+    0.15556
+   ],
+   "over": 1.5
+  },
+  "SlothTemple": {
+   "picture": "Concept_Jungle_Models1.png",
+   "class": "hero",
+   "most": 20000,
+   "turn": 18,
+   "box": [
+    0.00391,
+    0.00278,
+    0.23438,
+    0.27222
+   ],
+   "over": 0.85
+  }
+ }
+}

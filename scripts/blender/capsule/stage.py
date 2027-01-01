@@ -18,7 +18,7 @@ SETS = {"CapsulePieces": "models", "LootPieces": "Loot/models", "WindowPieces": 
         "TownPieces": "Town/models", "GraveyardPieces": "Graveyard/models", "CavernPieces": "Cavern/models", "FarmPieces": "Farm/models", "KeepPieces": "Keep/models", "ArcticPieces": "Arctic/models", "CandyPieces": "Candy/models", "VolcanoPieces": "Volcano/models", "UnderwaterPieces": "Underwater/models", "FairPieces": "Fair/models", "HotelPieces": "Hotel/models", "MoonPieces": "Moon/models", "AirportPieces": "Airport/models",
         "PartyPieces": "Party/models", "FindPieces": "Finds/models",
         **{f"{n}Pieces": f"{n}/models" for n in ("Manor", "PrisonHall", "StationHall", "SchoolHall", "HospitalHall", "Flights")}}
-NAMES = {"FarmPieces": {"StoneWell": "FarmWell"}, "ArcticPieces": {"IronBrazier": "SnowBrazier"}, "VolcanoPieces": {"StoneHead": "TickleHead", "Basket": "LiftCage"}, "MoonPieces": {"CrystalCluster": "MoonCrystals"}}  # names other places have, see scripts/open_pieces.py
+NAMES = {"FarmPieces": {"StoneWell": "FarmWell"}, "ArcticPieces": {"IronBrazier": "SnowBrazier"}, "VolcanoPieces": {"StoneHead": "TickleHead", "Basket": "LiftCage"}, "MoonPieces": {"CrystalCluster": "MoonCrystals"}, "AirportPieces": {"LuggagePile": "TerminalBags"}}  # names other places have, see scripts/open_pieces.py
 LOBBY = ["CapsuleStapler", "CapsuleClock", "CapsuleLunchbox", "CapsuleTape", "CapsuleGlobe", "Desk", "Pad", "Mug", "Monitor", "BooksA", "NoteBig", "Pencil"]  # the film borrows these
 SHINY = ("Metal", "Glass")                                         # everything else is matt, or the sun makes plastic of it
 sys.path[:0] = [str(ROOT / "maps/BossDeskLobby"), str(ROOT / "scripts"), str(ROOT / "scripts/quality")]

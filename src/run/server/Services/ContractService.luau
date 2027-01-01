@@ -1424,6 +1424,7 @@ function ContractService.Start()
 			end
 		end
 	end
+	PlaceService.Refloat = ContractService.Refloat
 	PyramidService.Hit = trick
 	FindService.Target = function(): Vector3?
 		local body = bird and bird.Parent and bird.PrimaryPart

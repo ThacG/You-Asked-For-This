@@ -1283,5 +1283,65 @@
   "material": "Metal",
   "colour": "A03A32",
   "hides": false
+ },
+ "BeltCase1": {
+  "size": [
+   3.0,
+   2.3,
+   1.2
+  ],
+  "solid": [],
+  "weight": "Light",
+  "material": "Wood",
+  "colour": "A93A2E",
+  "hides": false
+ },
+ "BeltCase2": {
+  "size": [
+   3.0,
+   1.2,
+   2.6
+  ],
+  "solid": [],
+  "weight": "Light",
+  "material": "Wood",
+  "colour": "2F7B74",
+  "hides": false
+ },
+ "BeltCase3": {
+  "size": [
+   2.3,
+   2.5,
+   1.7
+  ],
+  "solid": [],
+  "weight": "Light",
+  "material": "Wood",
+  "colour": "2E3A5E",
+  "hides": false
+ },
+ "BeltCase4": {
+  "size": [
+   4.0,
+   2.3,
+   0.9
+  ],
+  "solid": [],
+  "weight": "Light",
+  "material": "Wood",
+  "colour": "35333A",
+  "hides": false
+ },
+ "RingingCase": {
+  "size": [
+   3.2,
+   2.9,
+   3.2
+  ],
+  "solid": [],
+  "weight": "Light",
+  "material": "Wood",
+  "colour": "DDA01F",
+  "hides": false
  }
 }

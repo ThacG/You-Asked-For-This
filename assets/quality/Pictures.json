@@ -2837,5 +2837,73 @@
    "clean": 9.0
   },
   "stamp": "3a8cb891fae7"
+ },
+ "Concept_Pool_A.png": {
+  "kind": "map",
+  "by": "Claude Code",
+  "faults": [
+   "The water fills the round basin up to the floor, in the game it lies a little lower so that one sees the edge"
+  ],
+  "on": "2027-01-01",
+  "marks": {
+   "recognise": 10.0,
+   "brief": 9.0,
+   "style": 9.0,
+   "design": 9.5,
+   "build": 8.5,
+   "clean": 9.0
+  },
+  "stamp": "2cc0d3bc8cff"
+ },
+ "Concept_Pool_Models1.png": {
+  "kind": "models",
+  "by": "Claude Code",
+  "faults": [
+   "The slide pieces are whole slides and have to be cut into parts that fit together"
+  ],
+  "on": "2027-01-01",
+  "marks": {
+   "recognise": 9.5,
+   "brief": 9.0,
+   "style": 9.5,
+   "design": 9.0,
+   "build": 9.0,
+   "clean": 9.0
+  },
+  "stamp": "4aa1c306df6b"
+ },
+ "Concept_Items_Airport.png": {
+  "kind": "models",
+  "by": "Claude Code",
+  "faults": [
+   "Snow and the vapour ring in the globe are too fine for the triangle limit, a few big flakes have to do"
+  ],
+  "on": "2027-01-01",
+  "marks": {
+   "recognise": 9.5,
+   "brief": 9.5,
+   "style": 9.0,
+   "design": 9.0,
+   "build": 8.5,
+   "clean": 9.5
+  },
+  "stamp": "6cf6d895b019"
+ },
+ "Concept_Items_JunglePool.png": {
+  "kind": "models",
+  "by": "Claude Code",
+  "faults": [
+   "The swan is only readable through its clear ice, in the game it needs pale blue edges"
+  ],
+  "on": "2027-01-01",
+  "marks": {
+   "recognise": 9.5,
+   "brief": 9.5,
+   "style": 9.0,
+   "design": 9.0,
+   "build": 8.5,
+   "clean": 9.5
+  },
+  "stamp": "8d5202d34ca7"
  }
 }

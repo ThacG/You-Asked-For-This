@@ -12,7 +12,7 @@ Difficulty.List = {
 		Beach = 2,
 		Supermarket = 3, School = 3, Candyland = 3,
 		Forest = 4, Museum = 4, Circus = 4, Farm = 4, Hospital = 4,
-		Hotel = 5, Desert = 5, City = 5, Castle = 5, Prison = 5, Station = 5,
+		Hotel = 5, Desert = 5, City = 5, Castle = 5, Prison = 5, Station = 5, Airport = 5,
 		Mansion = 6, Graveyard = 6, Backrooms = 6,
 		Cavern = 7, Arctic = 7, Moon = 7,
 		Underwater = 8, Volcano = 9,

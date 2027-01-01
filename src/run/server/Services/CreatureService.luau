@@ -71,6 +71,7 @@ CreatureService.Golden = nil :: ((Player) -> boolean)? -- set by ContractService
 CreatureService.Drop = nil :: ((Player) -> ())? -- set by ContractService: lets go of what the contract has them carry
 CreatureService.Strike = nil :: ((Hunter.Strike, number) -> ())? -- set by ContractService: an attack that is marked on the floor, and how strong it is
 CreatureService.Landed = nil :: ((Vector3, Player?) -> ())? -- set by PyramidService: something thrown came down here
+CreatureService.Ground = nil :: ((number, number) -> number)? -- set by AirportActs: how much higher the floor is there than the map says
 CreatureService.Loot = nil :: ((number) -> ())? -- set by CurseService: a pirate found this
 CreatureService.Chest = nil :: Grid.Point? -- where he takes it, for as long as there is room
 local looks: { [Player]: { x: number, z: number, at: number } } = {} -- where their cameras point, for whatever stops when it is looked at
@@ -96,7 +97,11 @@ local function show(now: Scene, animal: Animal)
 		end
 		mind.hung = hop
 	end
-	local at = now.map.place(Vector3.new(mind.x, HEIGHT + (mind.high or 0) + (mind.over or 0) + hop, mind.z))
+	local ground = CreatureService.Ground
+	if ground then -- one step up and one step down again
+		mind.stood = (mind.stood or 0) + (ground(mind.x, mind.z) - (mind.stood or 0)) * 0.35
+	end
+	local at = now.map.place(Vector3.new(mind.x, HEIGHT + (mind.high or 0) + (mind.over or 0) + (if ground then mind.stood else 0) + hop, mind.z))
 	local root = animal.model.PrimaryPart :: BasePart
 	root.CFrame = CFrame.lookAlong(at.Position, toWorld(math.sin(mind.yaw), math.cos(mind.yaw)))
 end

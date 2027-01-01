@@ -794,5 +794,62 @@
    "clean": 9.0
   },
   "before": []
+ },
+ "screen/SmallPrint": {
+  "kind": "screen",
+  "by": "Claude Code",
+  "picture": "Concept_Paper_A.jpg",
+  "faults": [
+   "On a phone its corner hides behind the clock plate"
+  ],
+  "shots": [
+   "assets/previews/Screen_SmallPrint_Desktop.jpg",
+   "assets/previews/Screen_SmallPrint_Phone.jpg"
+  ],
+  "on": "2027-01-01",
+  "marks": {
+   "match": 9.0,
+   "readable": 9.0,
+   "devices": 8.5,
+   "touch": 8.5,
+   "clean": 8.5
+  }
+ },
+ "screen/Trouble": {
+  "kind": "screen",
+  "by": "Claude Code",
+  "picture": "Concept_HUD_A.jpg",
+  "shots": [
+   "assets/previews/Screen_SmallPrint_Desktop.jpg",
+   "assets/previews/Screen_SmallPrint_Phone.jpg"
+  ],
+  "on": "2027-01-01",
+  "marks": {
+   "match": 9.0,
+   "readable": 9.0,
+   "devices": 9.0,
+   "touch": 9.0,
+   "clean": 9.0
+  }
+ },
+ "screen/Receipt": {
+  "kind": "screen",
+  "by": "Claude Code",
+  "picture": "Concept_Paper_A.jpg",
+  "faults": [
+   "On a phone its corner hides behind the clock plate"
+  ],
+  "shots": [
+   "assets/previews/Screen_Receipt_Desktop.jpg",
+   "assets/previews/Screen_Receipt_Phone.jpg"
+  ],
+  "on": "2027-01-01",
+  "marks": {
+   "match": 9.0,
+   "readable": 9.0,
+   "devices": 8.5,
+   "touch": 9.0,
+   "clean": 8.5
+  }
  }
 }

@@ -31,7 +31,8 @@ function Report.Attach(gui: ScreenGui)
 				table.insert(lines, { row[2], money })
 			end
 		end
-		local high = 34 + ROW * #lines + 30
+		local row = if #lines > 3 and gui.AbsoluteSize.Y < 500 then 18 else ROW -- a long one stays clear of the vote on a phone
+		local high = 34 + row * #lines + 30
 		board.Size, board.Visible = UDim2.fromOffset(WIDE, high), true
 		local all = Ui.make("Frame", { Name = "Sheet", Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1 }, board)
 		sheet = all
@@ -43,9 +44,9 @@ function Report.Attach(gui: ScreenGui)
 		end
 		Kit.text(paper, "RECEIPT", 38, 9, 90, 18, 13, Kit.SLATE, nil, Kit.BOLD).ZIndex = 5
 		for i, line in lines do
-			put(line[1], line[2], 28 + (i - 1) * ROW, 14, Hardware.INK)
+			put(line[1], line[2], 28 + (i - 1) * row, 14, Hardware.INK)
 		end
-		local y = 31 + #lines * ROW
+		local y = 31 + #lines * row
 		Kit.box(paper, 11, y, WIDE - 22, 2, Hardware.INK).ZIndex = 5
 		put("This stop", sum, y + 4, 17, Hardware.INK)
 	end)

@@ -25,7 +25,7 @@ local WAYS = { { 1, 0 }, { -1, 0 }, { 0, 1 }, { 0, -1 } }
 -- Which storeys a place has besides the ground: 1 is above, -1 below. Places.Floors has the number of all of them.
 Storeys.Levels = {
 	School = { 1 }, Mansion = { 1 }, Museum = { 1 },
-	Hospital = { 1, 2 }, Prison = { 1, 2 }, Hotel = { 1, 2 },
+	Hospital = { 1, 2 }, Prison = { 1, 2 }, Hotel = { 1, 2 }, Airport = { 1 },
 	Station = { -1 }, Cavern = { -1 },
 } :: { [string]: { number } }
 
@@ -83,6 +83,9 @@ local function spots(plan: any, host: Host, banned: { [number]: boolean }): { Sp
 						fits = false
 						break
 					end
+				end
+				for _, piece in if plan.belts and host.index == 0 then plan.belts.pieces else {} do
+					fits = fits and not overlap(piece, x - way[1] * 27, z - way[2] * 27, if way[1] == 0 then Storeys.Wide + 1 else 16, if way[1] == 0 then 16 else Storeys.Wide + 1)
 				end
 				if fits then
 					table.insert(list, { c = c, r = r, dx = way[1], dz = way[2], bc = bc, br = br })
@@ -223,7 +226,13 @@ local function storey(plan: any, theme: any, random: Random, hostIndex: number, 
 		end
 	end
 	local pairs, singles = {}, {}
+	local first = table.clone(theme.upstairs or {}) :: { string } -- small rooms this storey has to have
 	local function deal(bag: { string }, all: { string }): string
+		if all == SINGLES and #first > 0 then
+			return table.remove(first) :: string
+		elseif all == SINGLES and theme.upstairs then
+			all = { "Copy", "Annex" } -- one of each is enough
+		end
 		if #bag == 0 then
 			table.move(shuffle(random, table.clone(all)), 1, #all, 1, bag)
 		end
@@ -260,11 +269,15 @@ local function storey(plan: any, theme: any, random: Random, hostIndex: number, 
 				break
 			end
 		end
-		if two and random:NextInteger(1, 4) > 1 then
+		if two and #first == 0 and random:NextInteger(1, 4) > 1 then
 			put(deal(pairs, PAIRS), c, r, 1 + two[1], 1 + two[2])
 		else
 			put(deal(singles, SINGLES), c, r, 1, 1)
 		end
+	end
+
+	if #first > 0 then
+		return nil
 	end
 
 	-- Openings: every room keeps two ways where it can, some of the others are walled up again.
@@ -387,9 +400,10 @@ local function storey(plan: any, theme: any, random: Random, hostIndex: number, 
 				bx = outX + spot.dx * Storeys.Gate + math.abs(spot.dz) * off, bz = outZ + spot.dz * Storeys.Gate + math.abs(spot.dx) * off + (index - hostIndex) * Storeys.Shift,
 			})
 		end
-		-- Nothing stands in front of it.
+		-- Nothing stands in front of it. Rooms full of rows, as in the airport, need more room to turn.
+		local deep = if plan.belts then 24 else 14
 		for t = #new.things, 1, -1 do
-			if overlap(new.things[t], inX - spot.dx * 7, inZ - spot.dz * 7, if alongX then Storeys.Wide + 1 else 14, if alongX then 14 else Storeys.Wide + 1) then
+			if overlap(new.things[t], inX - spot.dx * deep / 2, inZ - spot.dz * deep / 2, if alongX then Storeys.Wide + 1 else deep, if alongX then deep else Storeys.Wide + 1) then
 				table.remove(new.things, t)
 			end
 		end

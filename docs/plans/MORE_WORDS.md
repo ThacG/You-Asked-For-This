@@ -2,7 +2,7 @@
 
 Item 11 of the [holiday run](HOLIDAY_RUN.md): add what people of all ages type, without an end. How an entry is added is in [adding content](../ADDING_CONTENT.md). Everything needs something only it does, a picture first and a mark of 8.
 
-**State on the night of 31 December 2026:** Thac stopped item 11 after Candyland and the volcano. Both are finished with models, sounds and rules. **Held back** by `Unfinished.luau`, because they still have stand-in shapes: underwater, the moon, octopus, frog, grandma, crocodile, Santa, rat, potato, nest egg, unicorn, teddy, toy car, lucky block, umbrella, star and crown. Their rules and tests exist, so what is missing is a rated picture, a model and the look in Studio. `python scripts/publish/waiting.py` writes the list again.
+**State on 1 January 2027:** everything in this list up to wave 6 is built with models, rules and sounds and lies in the release files. In work are the airport (merged, held back until its look has passed), the jungle, wave 7 and the swimming pool. What is held back outside Studio is in `Unfinished.luau`, written by `python scripts/publish/waiting.py`.
 
 Checked on 31 December with 420 common words. "Nothing" means the contract does not know the word, "nearest" that it takes something similar.
 
@@ -232,7 +232,7 @@ Until then each one borrows from the sound book.
 
 ## Later
 
-Zoo, stadium, western town and a swimming pool without end as places. A mermaid as a character.
+Zoo, stadium, western town, library and theme park as places. A mermaid as a character.
 
 ## Underwater in detail
 
@@ -511,7 +511,7 @@ The [picture](../../assets/previews/Concept_Airport_A.png) and the [models](../.
 
 **Breaking:** the flap board falls when something big hits its wall, the arches can be knocked over and then stay silent.
 
-**Finds:** the suitcase that ticks (12%): it goes round on the carousel, hold E for 2 seconds and it turns out to be an alarm clock inside a treasure. The pilot who overslept (6%): a cap and a snore in the last row of the lounge. Lay something to eat or any glowing thing beside them, and they announce over the loudspeaker where the most valuable thing is.
+**Finds:** the suitcase that rings (12%): it goes round on the carousel, hold E for 2 seconds and it turns out to be an alarm clock inside a treasure. The pilot who overslept (6%): a cap and a snore in the last row of the lounge. Lay something to eat or any glowing thing beside them, and they announce over the loudspeaker where the most valuable thing is.
 
 **Treasure catch:** it is checked luggage. Put down anywhere on a floor, it rolls slowly to the nearest belt.
 
@@ -545,6 +545,22 @@ Width, depth and height in studs. Names in the order of the sheet.
 | SweetsCabinet | 12 x 4 x 10 | 3,000 | Sweets, teddies and perfume, no bottles to drink |
 | RopePosts | 9 x 1.5 x 4.5 | 800 | |
 | ControlDesk | 13 x 7 x 7 | 3,000 | Lever is a piece of its own |
+
+**Small things on the belts, and the items.** The names below are the ones the code looks for. Until a model is there, a plain shape of the same size stands in. The front is where the handle or the writing is.
+
+| Model | Width, depth, height | Limit | Pivot and remarks |
+| --- | --- | ---: | --- |
+| BeltCase1 | 3 x 2.3 x 1.2 | 2,000 | Built. Middle of the underside, as all of these. A red case lying flat, handle to the front |
+| BeltCase2 | 3 x 1.2 x 2.6 | 2,000 | Built. A teal case standing up |
+| BeltCase3 | 2.3 x 2.5 x 1.7 | 2,000 | Built. A hat box |
+| BeltCase4 | 4 x 2.3 x 0.9 | 2,000 | Built. A violin case |
+| RingingCase | 3.2 x 2.9 x 3.2 | 3,000 | Built. Open, the alarm clock looks out to the front. No collision, one piece that does not move by itself |
+| AirportRoll | 1.4 x 1.4 x 0.6 | 800 | Neck pillow. Items have their pivot in the middle of their box and go with the loot |
+| AirportLoud | 1.3 x 0.6 x 1.5 | 800 | Gate gong, looks to the front |
+| AirportGlow | 1 x 1 x 1.1 | 800 | Runway lamp, its blue glass is a Glow surface |
+| AirportHeavy | 2.6 x 1.7 x 1.8 | 1,500 | Overweight trunk, bulging |
+| AirportFragile | 1.2 x 1.2 x 1.4 | 1,500 | Snow globe with a little plane inside |
+| AirportTreasure | 1.7 x 0.15 x 0.9 | 800 | First class ticket, gold, upright and looking to the front. No words, only a picture of a plane |
 
 ## Jungle in detail
 
@@ -611,6 +627,61 @@ Width, depth and height in studs.
 | HammockCamp | 14 x 7 x 9 | 3,000 | With the coffee machine |
 | FernRock | 9 x 8 x 6 | 1,500 | |
 | Parrot, TieParrot, BreakSloth | 1.6 to 4 | 1,500 | Wings and arm are pieces of their own |
+
+## Swimming pool in detail
+
+**The feeling:** opening hours were from 9 to 5, in 1974. The water is still warm. Nobody has switched it off, and nobody remembers how many halls there are.
+
+Typed as pool, swimming pool, water park, waterslide, slide, sauna, spa or bath. **Not a second underwater place:** there you walk on the ground of the sea in a helmet. Here the water is calm, comes up to the knee or over the head, and carries things for you.
+
+**The map.** Tiled halls from a seed, joined by arches and by **canals** of knee-deep water. In the middle the deep basin, 70 by 50 studs and 14 deep, with the diving tower, the landmark. Two storeys: the slides begin upstairs.
+
+**Water** is what the place is about.
+
+- **Knee-deep:** everybody walks a third slower in it, monsters too. It is quiet: sneaking and walking in water make no noise that carries further than 20 studs.
+- **Deep:** you swim. Monsters that cannot swim have to go round. Which ones can is in Creatures/Sizes.
+- **Heavy things float.** Push a crate or the heavy objective into the water, and one person alone moves it at walking pace along the canals. They lead to the capsule's door.
+- **Wet feet:** whoever comes out of the water leaves prints for 12 seconds, and hunters follow them. A towel from a rail dries you at once.
+
+**Slides.** Three, from upstairs to different halls. 45 studs a second, one way. Loot, mates who are down and the objective slide as well. So do hunters, and they arrive on their bottom and need 3 seconds to get up. A slide has no railing at the end: with a run-up you fly 20 studs.
+
+**The wave machine.** Every 70 seconds the red bell rings 4 seconds, then waves run through the basin, the wave hall and the canals for 8 seconds. They push everything that is loose and everybody who does not hold on towards the shallow end, which is the side of the capsule. Ladders and columns are for holding on: jump against them. With good timing the waves carry the heaviest crate home.
+
+**The plug.** At the bottom of the deep basin. Two people pull it together in 3 seconds, one alone needs 8. The water runs out of basin and canals for 50 seconds. Swimmers lie on dry land, things that floated stand still, and at the bottom lie three good things and the door to the pump room with one very good thing. Then it fills again, slowly enough to get out.
+
+**The lifeguard's chair.** Sit on it and blow the whistle: everything in the water stops for 4 seconds, hunters too, because rules are rules. Once every 40 seconds. Everybody hears who did it, 130 studs away.
+
+**Sauna:** 20 seconds on the bench, and you run a fifth faster for a minute. Somebody who throws water on the stones fills the hall with steam for 15 seconds. Nobody sees further than 15 studs in it, hunters neither.
+
+**The duck.** The giant rubber duck drifts through the halls. Three people can ride on it, hunters in the water do not see who sits there. It squeaks when somebody jumps on.
+
+**Breaking:** lockers, benches, the kiosk, columns and the tower's top platform. Where a wall breaks, a canal runs over into the next room and covers it ankle-deep.
+
+**Finds:** the diver who has been holding his breath since opening day (10%): do the same beside him for 10 seconds, and he points at the best thing under water. The lost locker key (8%): it floats in a swim ring, and one of the lockers is full.
+
+**Treasure catch:** it sits on a swim ring in the middle of the deep basin, and the waves move it.
+
+**Difficulty:** 5. **Floors:** 2. **Traps:** the puddle is a wet tile with a sign that fell over.
+
+**Items:** Swim cap (Roll, common), Whistle of the head lifeguard (Loud, uncommon), Pool lamp (Glow, rare), Brass drain cover (Heavy, epic), Ice sculpture of a swan (Fragile, legendary), The golden bath duck (Treasure, mythic).
+
+### Models
+
+Width, depth and height in studs. Three rows on the sheet.
+
+| Model | Size | Limit | Remarks |
+| --- | --- | ---: | --- |
+| DivingTower | 22 x 18 x 46 | 20,000 | The landmark. Three platforms with free stairs |
+| SlideCurve, SlideStraight | 16 x 16 x 8, 7 x 16 x 5 | 3,000 | Fit together at both ends, inside 6 wide. Yellow, coral and mint by surface |
+| SlidePost | 2 x 2 x 12 | 400 | |
+| LifeguardChair | 6 x 7 x 13 | 3,000 | Seat free |
+| BathPlug | 9 x 9 x 4 | 3,000 | Chain is a piece of its own |
+| WaveMachine | 20 x 9 x 14 | 8,000 | Flywheel and bell move |
+| PoolLockers, PoolBench, TowelRail, ShowerColumn | 10 x 3 x 9, 9 x 3 x 2.4, 7 x 2 x 6, 4 x 4 x 10 | 3,000 | One locker door moves |
+| SaunaHut, SaunaStove | 18 x 16 x 12, 5 x 4 x 5 | 8,000, 3,000 | Hut open in front, room for four |
+| IceKiosk | 14 x 9 x 12 | 8,000 | |
+| SwimRing, RubberDuck | 5 x 5 x 1.4, 14 x 16 x 13 | 1,000, 8,000 | Both float. The duck's back is free |
+| TiledColumn, PoolLadder, TubPalm | 4 x 4 x 17, 3 x 2 x 8, 10 x 10 x 15 | 1,500, 800, 3,000 | |
 
 ## Candyland in detail
 
