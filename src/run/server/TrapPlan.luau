@@ -61,16 +61,8 @@ local function bad(plan: any, x: number, z: number): boolean
 			return true
 		end
 	end
-	local net = plan.belts
-	if net then -- a belt, and the spots where it lets go of things
-		if (x - net.x) ^ 2 + (z - net.z) ^ 2 < (Belts.Ring.out + 5) ^ 2 or (x - net.landing.x) ^ 2 + (z - net.landing.z) ^ 2 < 10 ^ 2 then
-			return true
-		end
-		for _, piece in net.pieces do
-			if math.abs(x - piece.x) < piece.w / 2 + 5 and math.abs(z - piece.z) < piece.d / 2 + 5 then
-				return true
-			end
-		end
+	if plan.belts and Belts.near(plan.belts, x, z, 5) then
+		return true
 	end
 	local rig = plan.tractor
 	return rig ~= nil and far2(x, z, rig.x, rig.z) < 20 ^ 2

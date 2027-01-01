@@ -110,9 +110,22 @@ function Belts.way(net: Net, x: number, z: number, back: number): (number?, numb
 	return nil, nil, nil
 end
 
--- Is this point on rubber? room to each side for a wider body.
+-- Is this point on rubber?
 function Belts.on(net: Net, x: number, z: number): boolean
 	return Belts.way(net, x, z, 1) ~= nil
+end
+
+-- Is this point on a belt, closer to one than this, inside the carousel or where the sixth belt puts things down? Nothing stands there.
+function Belts.near(net: Net, x: number, z: number, more: number): boolean
+	if (x - net.x) ^ 2 + (z - net.z) ^ 2 < (RING.out + more) ^ 2 or (x - net.landing.x) ^ 2 + (z - net.landing.z) ^ 2 < (5 + more) ^ 2 then
+		return true
+	end
+	for _, piece in net.pieces do
+		if math.abs(x - piece.x) < piece.w / 2 + more and math.abs(z - piece.z) < piece.d / 2 + more then
+			return true
+		end
+	end
+	return false
 end
 
 -- Something that rides: where it is, and whether the sixth belt has asked it already since it last came by.

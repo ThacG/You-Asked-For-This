@@ -814,7 +814,16 @@ local function dress(random: Random, rooms: { Room }, links: { Link }, walls: { 
 		local corridor = room.kind == "Corridor"
 		local turned = not corridor and (box.d > box.w or (box.d == box.w and random:NextInteger(0, 1) == 1))
 		if role.inner then
+			local first = #walls + 1
 			inner(random, room, turned, role.inner, links, walls)
+			for i = #walls, first, -1 do -- none of them across a belt
+				for _, belt in belts do
+					if math.abs(walls[i].x - belt.x) < (walls[i].w + belt.w) / 2 and math.abs(walls[i].z - belt.z) < (walls[i].d + belt.d) / 2 then
+						table.remove(walls, i)
+						break
+					end
+				end
+			end
 		end
 		local ways: { Rect }, solid: { Rect } = {}, {}
 		local open: { [number]: boolean } = {} -- the cell edges with an opening
@@ -844,7 +853,7 @@ local function dress(random: Random, rooms: { Room }, links: { Link }, walls: { 
 		if #belts > 0 then
 			firm = table.move(belts, 1, #belts, #walls + 1, table.clone(walls))
 			for _, belt in belts do
-				if (belt :: any).room == room.id then
+				if math.abs(belt.x - box.x) < (belt.w + box.w) / 2 and math.abs(belt.z - box.z) < (belt.d + box.d) / 2 then -- a long piece runs through several rooms
 					table.insert(solid, belt)
 				end
 			end
@@ -872,6 +881,20 @@ local function dress(random: Random, rooms: { Room }, links: { Link }, walls: { 
 		if net and room.id == 1 then -- the board hangs on the side wall across from the belt
 			local side = if net.landing.x > 0 then -1 else 1
 			add("FlapBoard", side * (box.w / 2 - GAP - Furniture.List.FlapBoard.d / 2), box.z, -side, 0, true)
+		end
+		if theme.upstairs and room.kind == "Payroll" then -- the lever is on this desk, so it comes first, at a wall without an opening
+			local placed, deep, aside = false, 20 - GAP - Furniture.List.ControlDesk.d / 2, 20 - GAP - Furniture.List.ControlDesk.w / 2
+			for _, quarter in shuffle(random, { 0, 1, 2, 3 }) do
+				local way = DIRS[quarter]
+				if not placed and not open[(box.z - way[2] * 20) * 400 + box.x - way[1] * 20] then
+					placed = true
+					add("ControlDesk", box.x - way[1] * deep, box.z - way[2] * deep, way[1], way[2], true)
+				end
+			end
+			if not placed then -- a way through every wall, so into a corner
+				local side = if random:NextInteger(0, 1) == 1 then 1 else -1
+				add("ControlDesk", box.x + side * aside, box.z - deep, 0, 1, true)
+			end
 		end
 		if net and role.great then
 			(room :: any).great = 0 -- round the carousel every side is the front
@@ -953,7 +976,7 @@ local function dress(random: Random, rooms: { Room }, links: { Link }, walls: { 
 				local thing, clear = wish.thing, true
 				for _, list in { mine, solid, if wish.force then {} else ways } :: { { any } } do
 					for _, item in list do
-						if math.abs(item.x - thing.x) < (item.w + thing.w) / 2 + 0.1 and math.abs(item.z - thing.z) < (item.d + thing.d) / 2 + 0.1 and not (thing.kind == "Pillar" and room.id == 1) then
+						if math.abs(item.x - thing.x) < (item.w + thing.w) / 2 + 0.1 and math.abs(item.z - thing.z) < (item.d + thing.d) / 2 + 0.1 and not (thing.kind == "Pillar" and room.id == 1) and not (thing.kind == "BaggageTower" and item.w == item.d) then -- the tower stands inside the carousel
 							clear = false
 							break
 						end
@@ -1269,6 +1292,11 @@ function Maze.plan(seed: number, theme: Themes.Theme?): Plan
 		end
 	end
 	error("the spare offices are broken")
+end
+
+-- What the belts of a plan cover, as if nobody could step onto them.
+function Maze.solid(plan: any): { any }
+	return if plan.belts then Conveyors.solid(plan.belts) else {}
 end
 
 -- The same generator for one place, wherever only a seed is passed on.

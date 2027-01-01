@@ -274,7 +274,7 @@ Themes.List = {
 	} },
 	Airport = { id = "Airport", belts = true, tries = 64, upstairs = { "Payroll", "Kitchen" }, single = { Gate = true, Storage = true, Server = true }, extra = { "Gate", "Gate", "Gate", "Gate" }, locked = "Gate", standIn = true, rooms = {
 		Entrance = { name = "CHECK-IN", sides = { { { "CheckInDesk", 0 } }, { { "RopePosts", -6, 0, 3 }, { "LuggageCart", 5 } } }, corners = { "LuggageCart", "TerminalBags" }, chance = 0.5 },
-		Corridor = { name = "WALKWAY", sides = { { { "GateSeats", 0 } }, { { "LuggageCart", -10 }, { "GateSeats", 4 } }, { { "TerminalBags", -8 }, { "RopePosts", 6 } } } },
+		Corridor = { name = "WALKWAY", sides = { { { "GateSeats", 0 } }, { { "LuggageCart", -10, 1 }, { "GateSeats", 4 } }, { { "TerminalBags", -8 }, { "RopePosts", 6 } } } },
 		Hall = { name = "BAGGAGE HALL", great = { { "BaggageTower", 0, 40 }, { "BaggageTug", -33, 30, 0, true }, { "BaggageCart", -33, 43, 0, true }, { "TerminalBags", 33, 74, 2, true }, { "TerminalBags", -33, 74, 2, true }, { "LuggageCart", 34, 7, 0, true }, { "BaggageCart", -34, 7, 0, true }, { "TerminalBags", 34, 50, 1, true } } },
 		Waiting = { name = "GATE LOUNGE", sets = { { { "GateSeats", -10, -13, 0 }, { "GateSeats", 10, -13, 0 }, { "GateSeats", -10, 0, 0 }, { "GateSeats", 10, 0, 0 }, { "GateSeats", -10, 13, 0 }, { "GateSeats", 10, 13, 0 } } }, sides = { { { "GateSeats", 0 } }, { { "LuggageCart", -6 }, { "RopePosts", 4 } } }, corners = { "TerminalBags", "LuggageCart" }, chance = 0.6 },
 		Office = { name = "SECURITY", inner = "Corner", sets = { { { "ScannerTunnel", -11, 0, 0 }, { "ScannerTunnel", 11, 0, 0 }, { "RopePosts", -11, -14, 0 }, { "RopePosts", 11, -14, 0 } } }, sides = { { { "RopePosts", -6, 0, 3 }, { "CheckInDesk", 7 } }, { { "TerminalBags", 0 } } }, corners = { "TerminalBags" }, chance = 0.7 },
@@ -283,7 +283,7 @@ Themes.List = {
 		Meeting = { name = "LONG LOUNGE", sets = { { { "GateSeats", -14, -4, 0, true }, { "GateSeats", 0, -4, 0, true }, { "GateSeats", 14, -4, 0, true } } }, sides = { { { "GateSeats", 0 } }, { { "LuggageCart", 0 } } }, corners = { "TerminalBags", "LuggageCart" }, chance = 0.7 },
 		Kitchen = { name = "CAFE", sets = { { { "CheckInDesk", 0, 0, 0, true } } }, sides = { { { "SweetsCabinet", 0 } }, { { "GateSeats", 0 } } }, corners = { "LuggageCart" }, chance = 0.5 },
 		Copy = { name = "HAT SHOP", sets = { { { "RopePosts", 0, 0, 0, true } } }, sides = { { { "SweetsCabinet", 0 } } }, corners = { "LuggageCart", "TerminalBags" }, chance = 0.7 },
-		Payroll = { name = "CONTROL ROOM", sets = { { { "ControlDesk", 0, 0, 0, true } } }, sides = { { { "GateSeats", 0 } } }, corners = { "TerminalBags" }, chance = 0.5 },
+		Payroll = { name = "CONTROL ROOM", sides = { { { "GateSeats", 0 } } }, corners = { "TerminalBags" }, chance = 0.5 },
 		Annex = { name = "TRANSIT", inner = "Stub", sides = { { { "GateSeats", 0 } }, { { "LuggageCart", -4 }, { "TerminalBags", 6 } } }, corners = { "TerminalBags" }, chance = 0.7 },
 		Partition = { name = "CARGO", inner = "Split", sides = { { { "BaggageCart", -6, 1 }, { "TerminalBags", 6 } }, { { "BaggageTug", 0, 1 } }, { { "TerminalBags", -6 }, { "TerminalBags", 6 } } }, corners = { "BaggageCart" }, chance = 0.6 },
 		Storage = { name = "LOST PROPERTY", sides = { { { "TerminalBags", -6 }, { "LuggageCart", 5 } } }, corners = { "TerminalBags" }, chance = 1 },

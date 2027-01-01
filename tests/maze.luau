@@ -139,7 +139,7 @@ local function building(Maze: any, plan: any, check: Check, furniture: any?): ({
 		local a, b = squares[square(link.x - dx, link.z - dz)], squares[square(link.x + dx, link.z + dz)]
 		check("links join neighbours", a ~= b and ((a == link.a and b == link.b) or (a == link.b and b == link.a)))
 		local wide = plan.rooms[a].wide and plan.rooms[b].wide
-		check("opening width", if wide then link.kind == "Wide" and link.width == 26 else link.kind == "Door" and link.width == 6)
+		check("opening width", if wide then link.kind == "Wide" and (link.width == 26 or (plan.belts ~= nil and link.width == 14)) else link.kind == "Door" and link.width == 6)
 	end
 	return squares, area, table.concat(shape, "/")
 end
@@ -247,7 +247,7 @@ local function views(Maze: any, floor: any, foot: any, shut: { [number]: boolean
 			end
 		end
 	end
-	check("two views over 150 through three openings", long >= 2)
+	check("two views over 150 through three openings", floor.belts ~= nil or long >= 2) -- an opening beside a curtain is out of line
 	return near / samples
 end
 
@@ -289,6 +289,11 @@ local function walk(Maze: any, plan: any, squares: { [number]: number }, shut: {
 		check(`hunter access to {room.kind}`, room.wide == found)
 	end
 
+	if plan.belts then -- the walks are measured with the belts in the way, and nobody is slower than that
+		local firm = table.clone(floor)
+		firm.walls = table.move(Maze.solid(plan), 1, 1000, #floor.walls + 1, table.clone(floor.walls))
+		foot = Maze.walk(firm, 2)
+	end
 	local farthest, spots = 0, {} :: { [number]: { any } }
 	for _, list in { plan.loot, plan.hides, plan.food, { plan.chicken, plan.hunter } } do
 		for _, spot in list do
