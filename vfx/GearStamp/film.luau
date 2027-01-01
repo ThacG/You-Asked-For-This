@@ -335,6 +335,11 @@ raw[world].values.Raycast = function(_, from, way)
 	return cast(from, way)
 end
 raw[world].values.Gravity = 196.2
+raw[world].values.BulkMoveTo = function(_, parts, frames)
+	for i, part in parts do
+		part.CFrame = frames[i]
+	end
+end
 local camera: any = { CFrame = CF.new(), FieldOfView = 70, ViewportSize = rbx.Vector2.new(960, 540) }
 function camera:WorldToViewportPoint(at)
 	local spot = self.CFrame:Inverse() * at
@@ -382,8 +387,10 @@ local stands = {
 	end }, Sfx = { at = function(_, name)
 		table.insert(sounds, { clock - START, name })
 	end, play = function() end },
-	Fx = { Step = function() end, Punch = function() end }, Kit = { IVORY = C3.fromHex("FFF1D2"), MINT = C3.fromHex("7CF0C0"), YELLOW = C3.fromHex("FFD23C") },
-	Props = { puffs = function() end, burst = function() end, plain = function(size, color, shape)
+	Fx = setmetatable({ Step = function() end, Punch = function() end }, { __index = function()
+		return function() end
+	end }), MoodController = { Thump = function() end }, StarterFx = {}, Kit = { IVORY = C3.fromHex("FFF1D2"), MINT = C3.fromHex("7CF0C0"), YELLOW = C3.fromHex("FFD23C") },
+	Props = { flames = function() end, puffs = function() end, burst = function() end, plain = function(size, color, shape)
 		local part = make("Part")
 		part.Size, part.Color, part.Shape = size, color, shape
 		return part
@@ -395,7 +402,7 @@ local stands = {
 local loaded = {}
 local token
 local function path(name: string): string?
-	for _, folder in { "src/run/client/", "src/run/client/Controllers/", "src/lobby/client/", "src/common/shared/", "src/run/shared/", "src/common/client/" } do
+	for _, folder in { "src/run/client/", "src/run/client/Controllers/", "src/run/client/HugeBodies/", "src/lobby/client/", "src/common/shared/", "src/run/shared/", "src/common/client/" } do
 		if fs.isFile(folder .. name .. ".luau") then
 			return folder .. name .. ".luau"
 		end
@@ -403,7 +410,7 @@ local function path(name: string): string?
 	return nil
 end
 function token(name: string): any
-	return { token = name, WaitForChild = function(_, child)
+	return { token = name, Parent = if name ~= "Client" then token("Client") else nil, WaitForChild = function(_, child)
 		return token(child)
 	end, FindFirstChild = function(_, child)
 		return token(child)
@@ -428,7 +435,7 @@ local function need(item: any): any
 					end })
 				end
 				return assert(services[which], which)
-			end }, workspace = world, script = { Parent = token("Client") }, require = need, task = pretend, warn = function(why)
+			end }, workspace = world, script = { Parent = setmetatable({ Parent = token("Client") }, { __index = token("Client") }) }, require = need, task = pretend, warn = function(why)
 				print("WARN " .. why)
 			end, os = { clock = function()
 				return clock
@@ -498,6 +505,30 @@ local function stand(player: any, at: any, runs: number?) -- runs: how far the s
 		end
 		local top = V(0, row[2].Y / 2, 0)
 		body[row[1]].CFrame = at * CF.new(row[3] + top) * CF.Angles(swing, 0, 0) * CF.new(-top)
+	end
+end
+
+-- The pieces of a huge monster, as big as the stage script makes them
+local GROWN, DOWN = { Sandworm = 4.4, Cyclops = 4.45, HauntedHouse = 3.6, Sandworm_Mound = 2.6 } :: { [string]: number }, { HauntedHouse = 4.51 } :: { [string]: number }
+local function herd(kind: string)
+	for _, word in process.args do
+		if string.sub(word, 1, 10) == "creatures=" then
+			local set, folder = make("Folder", "CreaturePieces", store), string.sub(word, 11)
+			for _, file in fs.readDir(folder) do
+				local bare = string.match(file, "^(.+)%.json$")
+				if bare and string.sub(bare, 1, #kind) == kind and bare ~= kind then
+					local k, down = GROWN[bare] or GROWN[kind] or 1, DOWN[kind] or 0
+					for slot, row in serde.decode("json", fs.readFile(`{folder}/{file}`)).parts do
+						local part = make("MeshPart", (string.gsub(bare, "_", "")), set)
+						part.Size, part.Color, part.Model = V(row.size[1], row.size[2], row.size[3]) * k, C3.new(1, 1, 1), `{bare}#{slot}`
+						if slot ~= "Body" then
+							part.Material, part.Color = rbx.Enum.Material.Neon, C3.fromHex("FFE2A0")
+						end
+						part:SetAttribute("Centre", V(row.centre[1], row.centre[2] - down, row.centre[3]) * k)
+					end
+				end
+			end
+		end
 	end
 end
 
@@ -759,6 +790,53 @@ function scenes.paper(eyes: string)
 	end }
 end
 
+-- A huge monster, played by the real HugeController from the marks the server would set
+local function huge(kind: string, marks: { [string]: any }): any
+	herd(kind)
+	raw[world].values.Terrain = make("Terrain", "Terrain")
+	local map = world:FindFirstChild("ContractMap") or make("Folder", "ContractMap", world)
+	local part = make("Part", "Huge", map)
+	part.Transparency = 1
+	for key, value in marks do
+		part:SetAttribute(key, value)
+	end
+	part:SetAttribute("Index", 1)
+	part:SetAttribute("Creature", kind)
+	need(token("HugeController")).Start()
+	return part
+end
+local FLOORS = { grass = { "7C9A4E", "Grass" }, snow = { "DCE9F4", "Snow" }, tiles = { "9FD6DC", "Marble" }, sand = { "DDA56A", "Sand" } } :: { [string]: { string } }
+local function field(what: string)
+	local row = FLOORS[what] or FLOORS.sand
+	solid(V(600, 1, 600), V(0, -0.5, 0), row[1], (rbx.Enum.Material :: any)[row[2]])
+	for i = 1, 9 do -- something to see how big it is
+		solid(V(5, 6 + i % 3 * 4, 5), V(-90 + i * 21, 3, 95 + i % 2 * 30), "B98A5E", rbx.Enum.Material.Rock)
+	end
+end
+
+function scenes.worm(eyes: string)
+	field(eyes)
+	local who = person(1, CF.lookAlong(V(-16, 3, -24), V(0, 0, 1)))
+	me = who
+	local from, to, digs = V(0, 0, 14), V(36, 0, 26), eyes == "dig"
+	local part = huge("Sandworm", { Scale = 1, Mode = "Hunt" })
+	return { times = if digs then { 0.8, 1.4, 1.9, 2.4 } elseif eyes == "near" then { 2.9, 3.4, 3.75, 3.98, 4.04, 4.1, 4.2, 4.35, 4.6, 5, 5.5, 5.96, 6.1, 6.4, 7, 8.6 } else { 1.6, 2.6, 3.9, 4.03, 4.08, 4.18, 4.4, 4.75, 5.3, 5.8, 5.95, 6.05, 6.3, 6.8, 8.05, 9 }, each = function(t)
+		stand(who, CF.lookAlong(V(-16, 3, -24), V(0.3, 0, 1)))
+		local at = V(-40, 0, 20):Lerp(from, math.clamp(t / 2, 0, 1))
+		if digs then
+			at = V(-60 + t * 26, 0, 12)
+		end
+		part.CFrame = CF.lookAlong(at, if t < 2 or digs then V(1, 0, if digs then 0 else -0.15) else (to - from))
+		if t >= 2 and not digs then
+			part:SetAttribute("To", to)
+			part:SetAttribute("Until", START + 4)
+			part:SetAttribute("Mode", if t < 4 then "Rise" elseif t < 5.9 then "Arc" else "Deep")
+		end
+		camera.FieldOfView = 70
+		camera.CFrame = if digs then CF.lookAt(V(-16, 11, -20), V(-12, 0, 12)) elseif eyes == "near" then CF.lookAt(V(-20, 6, -27), V(3, 16, 14)) else CF.lookAt(V(2, 9, -36), V(17, 15, 20))
+	end }
+end
+
 -- The film --------------------------------------------------------------------------------------------------------------------------------
 local function list3(v: any): { number }
 	return { v.X, v.Y, v.Z }
@@ -790,7 +868,7 @@ local function seen(): any
 			end
 		elseif class == "Beam" and item.Enabled ~= false then
 			local a, b = place(item.Attachment0), place(item.Attachment1)
-			table.insert(out.beams, { art = item.Texture, a = frame(a), b = frame(b), c0 = item.CurveSize0 or 0, c1 = item.CurveSize1 or 0, w0 = item.Width0 or 1, w1 = item.Width1 or 1, clear = { sequence(item.Transparency, 0), sequence(item.Transparency, 0.5), sequence(item.Transparency, 1) }, lit = item.LightInfluence or 1, color = rgb(if item.Color then item.Color.Keypoints[1].Value else C3.new(1, 1, 1)), face = item.FaceCamera, tile = if item.TextureMode.Name == "Stretch" then 0 else item.TextureLength, move = (item.TextureSpeed or 0) * clock, segments = item.Segments })
+			table.insert(out.beams, { art = item.Texture, a = frame(a), b = frame(b), c0 = item.CurveSize0 or 0, c1 = item.CurveSize1 or 0, w0 = item.Width0 or 1, w1 = item.Width1 or 1, clear = { sequence(item.Transparency, 0), sequence(item.Transparency, 0.5), sequence(item.Transparency, 1) }, lit = item.LightInfluence or 1, colors = if item.Color then { rgb(colour(item.Color, 0)), rgb(colour(item.Color, 0.25)), rgb(colour(item.Color, 0.5)), rgb(colour(item.Color, 0.75)), rgb(colour(item.Color, 1)) } else nil, color = rgb(if item.Color then item.Color.Keypoints[1].Value else C3.new(1, 1, 1)), face = item.FaceCamera, tile = if item.TextureMode.Name == "Stretch" then 0 else item.TextureLength, move = (item.TextureSpeed or 0) * clock, segments = item.Segments })
 		elseif class == "ParticleEmitter" then
 			local values = raw[item].values
 			for _, one in raw[item].flying do

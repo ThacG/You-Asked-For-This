@@ -88,8 +88,11 @@ return function(T: any)
 			local client, sounds = "src/run/client/", {}
 			for file, api in {
 				["Fx.luau"] = { Step = function() end, Roar = function() end, Chips = function() end },
-				["GearFx.luau"] = { stagger = function()
-					return here.CFrame.new(), 0
+				["Ui.luau"] = { calm = function()
+					return false
+				end },
+				["Obey.luau"] = { look = function()
+					return { particles = 1 }
 				end },
 				["Sfx.luau"] = { at = function(_, sound)
 					sounds[sound] = true
@@ -155,11 +158,15 @@ return function(T: any)
 			T.check(`{name}: a piece is {math.round(worst)} studs away from it`, worst < 170)
 			it.Giant.Unload()
 			shown:Fire(0.1)
+			for _, item in here.workspace:GetChildren() do
+				T.check(`{name}: an effect stays on the screen`, item.Name ~= "GearFx" and item.Name ~= "Lump")
+			end
 			T.check(`{name}: it stays on the screen`, rig and rig.folder.Parent == nil)
 			for _, other in rigs do
 				T.check(`{name}: a piece stays on the screen`, other.folder.Parent == nil)
 			end
 			T.check(`{name}: {here.errors[1]}`, #here.errors == 0)
+			T.check(`{name}: {here.warned[1]}`, #here.warned == 0) -- an effect that broke
 			table.sort(list)
 			local want = if place == "Desert" then row.open else row.halls
 			T.check(`{name}: it only did {table.concat(list, " ")}`, table.concat(list, " ") == want)

@@ -11,6 +11,7 @@ local Fx = require(Client:WaitForChild("Fx"))
 local GearFx = require(Client:WaitForChild("GearFx"))
 local Huge = require(ReplicatedStorage:WaitForChild("Run"):WaitForChild("Huge"))
 local HugeArt = require(Client:WaitForChild("HugeArt"))
+local HugeFxWorm = require(Client:WaitForChild("HugeFxWorm"))
 local MoodController = require(script.Parent:WaitForChild("MoodController"))
 local Sfx = require(Client:WaitForChild("Sfx"))
 
@@ -107,13 +108,12 @@ local function worm(now: Shown, time: number, dt: number)
 	else
 		HugeArt.hide(rig, "Mound")
 	end
-	if digs and now.clock >= now.nextAt then
-		now.nextAt = now.clock + (if mode == "Roam" then 0.55 else 0.28)
-		Fx.Step(now.at, if mode == "Rise" then 1 else 0.55)
-		if now.clock >= (now.done.Dig or 0) then
-			now.done.Dig = now.clock + 2.6
-			Sfx.at(now.at, "WormDig", if mode == "Roam" then 0.5 else 0.85, if mode == "Roam" then 90 else 150, if mode == "Rise" then 1.25 else 1, CHANNEL)
-		end
+	if digs and now.clock >= (now.done.Dig or 0) then
+		now.done.Dig = now.clock + 2.6
+		Sfx.at(now.at, "WormDig", if mode == "Roam" then 0.5 else 0.85, if mode == "Roam" then 90 else 150, if mode == "Rise" then 1.25 else 1, CHANNEL)
+	end
+	if digs and mode ~= "Rise" and now.lift > -6 then
+		HugeFxWorm.dig(now, if mode == "Hunt" then 1 else 0.4, 11 * now.scale)
 	end
 	if mode == "Rise" or mode == "Hunt" then
 		thump(now.at, if mode == "Rise" then 0.6 else 0.25, 80)
@@ -122,17 +122,21 @@ local function worm(now: Shown, time: number, dt: number)
 	local to = part:GetAttribute("To") :: Vector3?
 	if mode == "Rise" and to and not now.arc then
 		now.arc = { from = here, to = to, at = part:GetAttribute("Until") :: number }
+		HugeFxWorm.leap(now, now.arc)
 	end
 	local arc = now.arc
 	if not arc then
 		return
 	end
 	local lasts, reach = Huge.Worm.arc, (arc.to - arc.from).Magnitude + Huge.Worm.high
+	local t = (time - arc.at) / lasts
+	if t < 0 then -- not a petal shows before the floor opens
+		return
+	end
 	local function at(t: number): Vector3 -- and straight down at both ends
 		local deep = if t < 0 then t * reach elseif t > 1 then (1 - t) * reach else 0
 		return Huge.arc(arc.from, arc.to, math.clamp(t, 0, 1)) + Vector3.yAxis * deep
 	end
-	local t = (time - arc.at) / lasts
 	local function behind(name: string): number -- how much later this one is where the head was
 		return -rig.joints[name].at.Z * now.scale / reach
 	end
@@ -141,7 +145,7 @@ local function worm(now: Shown, time: number, dt: number)
 		HugeArt.set(rig, name, frame)
 		return frame
 	end
-	local head = put("Head", t)
+	put("Head", t)
 	for i = 1, SEGMENTS do
 		put("Seg" .. i, t - behind("Seg" .. i))
 	end
@@ -159,16 +163,9 @@ local function worm(now: Shown, time: number, dt: number)
 	if t >= 0 and not arc.out then
 		arc.out = true
 		thump(arc.from, 1.3, 190)
-		for i = 1, 8 do
-			Fx.Step(arc.from + CFrame.Angles(0, i * 0.785, 0).LookVector * Huge.Worm.gulp * 0.8, 1.4)
-		end
-		Fx.Roar(head, arc.from.Y)
 	elseif t >= 1 and not arc.down then
 		arc.down = true
 		thump(arc.to, 1, 160)
-		for i = 1, 6 do
-			Fx.Step(arc.to + CFrame.Angles(0, i * 1.05, 0).LookVector * Huge.Worm.dive * 0.8, 1.2)
-		end
 	elseif t > 1 + behind("Seg" .. SEGMENTS) * 1.2 then
 		now.arc = nil
 		for _, name in rig.order do
@@ -446,6 +443,8 @@ local function part(now: Shown)
 	local body = BODIES[now.kind]
 	if body and body.part then
 		body.part(now)
+	elseif now.kind == "Sandworm" then
+		HugeFxWorm.gone(now)
 	end
 	HugeArt.destroy(now.rig)
 	if now.holding then

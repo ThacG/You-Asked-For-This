@@ -94,6 +94,7 @@ function Soils.Load(land: string)
 		-- read which picture a material has, so scripts/publish/release.luau marks the uploaded ones.
 		local real = ready ~= nil and ready.BaseMaterial == soil.base and ready:GetAttribute("Uploaded") == true
 		workspace.Terrain:SetMaterialSlot(soil.slot, if real then soil.base else soil.plain, if real then soil.variant else "", Color3.fromHex(if real then soil.tint else soil.color))
+		workspace.Terrain:SetAttribute("Soil" .. soil.slot, Color3.fromHex(soil.color)) -- for the screens, which throw it about, see HugeFx
 	end
 	-- The colours of the slots only show once the terrain has looked at its colours again.
 	workspace.Terrain:SetMaterialColor(Enum.Material.Asphalt, workspace.Terrain:GetMaterialColor(Enum.Material.Asphalt))

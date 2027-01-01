@@ -3,6 +3,8 @@
   python vfx/GearStamp/look.py film.json strip.png [columns] [width of one picture]
 """
 import json, math, pathlib, subprocess, sys
+from concurrent.futures import ProcessPoolExecutor
+
 import numpy as np
 from PIL import Image, ImageDraw
 
@@ -10,6 +12,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]
 MODELS = ROOT / "assets/.local/CapsuleRun/Gear/baked"
 if not MODELS.exists():  # a worktree has no models of its own
     MODELS = pathlib.Path(subprocess.run(["git", "rev-parse", "--path-format=absolute", "--git-common-dir"], cwd=ROOT, capture_output=True, text=True).stdout.strip()).parent / "assets/.local/CapsuleRun/Gear/baked"
+CREATURES = MODELS.parents[2] / "Creatures/baked"
 pictures, meshes = {}, {}
 SUN = np.array([.45, .8, -.38]); SUN /= np.linalg.norm(SUN)
 
@@ -17,7 +20,7 @@ SUN = np.array([.45, .8, -.38]); SUN /= np.linalg.norm(SUN)
 def art(name):
     if name not in pictures:
         bare = name[2:] if name.startswith("Fx") else name
-        found = [MODELS / "textures" / name] if name.startswith("Gear_") else list((ROOT / "vfx").glob("*/baked/" + bare)) + list((ROOT / "vfx").glob("*/baked/" + name))
+        found = [MODELS / "textures" / name] if name.startswith("Gear_") else [CREATURES / "textures" / name] if name.startswith("Creatures_") else list((ROOT / "vfx").glob("*/baked/" + bare)) + list((ROOT / "vfx").glob("*/baked/" + name))
         a = np.asarray(Image.open(found[0]).convert("RGBA"), dtype=np.float32) / 255 if found else np.ones((2, 2, 4), np.float32) * [1, 0, 1, 1]
         levels = [a]  # smaller and smaller, as Studio does
         while min(levels[-1].shape[:2]) > 8:
@@ -30,6 +33,11 @@ def art(name):
 
 def mesh(name):
     """A finished model: its triangles round its own middle, and its picture."""
+    if name not in meshes and "#" in name:  # a piece of a creature, and which of its surfaces
+        bare, slot = name.split("#")
+        row = json.loads((CREATURES / "models" / f"{bare}.json").read_text())
+        blob = np.load(CREATURES / "models" / f"{bare}.npz")[slot].reshape(-1, 3, 11)
+        meshes[name] = blob, np.array(row["parts"][slot]["size"]), row["sheet"] + "_color.png" if slot == "Body" else None
     if name not in meshes:
         row = json.loads((MODELS / "models" / f"{name}.json").read_text())
         blob = np.load(MODELS / "models" / f"{name}.npz")["Body"].reshape(-1, 3, 11)
@@ -241,9 +249,9 @@ class Shot:
             p = np.array([left[i], right[i], right[i + 1], left[i + 1]])
             uv = np.array([(0, v[i]), (1, v[i]), (1, v[i + 1]), (0, v[i + 1])])
             n = np.cross(side[i], along[i]); n = n / max(np.linalg.norm(n), 1e-6)
-            k = t[i, 0]
+            k = float(t[i, 0])
             clear = np.interp(k, [0, .5, 1], one["clear"])
-            self.later.append((np.linalg.norm(p.mean(0) - self.at) - 1, 50, lambda p=p, uv=uv, n=n, clear=clear: self.quad(p, uv, n, (1, 1, 1), picture=one["art"], clear=clear, tint=one["color"], write=False, two=True, push=.3, lit=one["lit"])))
+            self.later.append((np.linalg.norm(p.mean(0) - self.at) - 1, 50, lambda p=p, uv=uv, n=n, clear=clear: self.quad(p, uv, n, (1, 1, 1), picture=one["art"], clear=clear, tint=np.array(one["color"]) if "colors" not in one else np.array([np.interp(k, [0, .25, .5, .75, 1], [c[j] for c in one["colors"]]) for j in range(3)]), write=False, two=True, push=.3, lit=one["lit"])))
 
     def particle(self, one):
         if one["size"] < .01 or one["clear"] > .99:
@@ -307,11 +315,16 @@ class Shot:
         return Image.fromarray((a * 255).astype(np.uint8))
 
 
+def one(job):
+    return Shot(*job).draw()
+
+
 def main():
     film = json.loads(pathlib.Path(sys.argv[1]).read_text())
     across, wide = int(sys.argv[3]) if len(sys.argv) > 3 else 4, int(sys.argv[4]) if len(sys.argv) > 4 else 480
     only = [int(i) for i in sys.argv[5].split(",")] if len(sys.argv) > 5 else range(len(film["shots"]))
-    shots = [(film["shots"][i]["t"], Shot(film["shots"][i], wide, film["dark"]).draw()) for i in only]
+    with ProcessPoolExecutor(4) as pool:
+        shots = list(zip((film["shots"][i]["t"] for i in only), pool.map(one, [(film["shots"][i], wide, film["dark"]) for i in only])))
     w, h = shots[0][1].size
     sheet = Image.new("RGB", (across * (w + 6) + 6, -(-len(shots) // across) * (h + 6) + 6), (18, 16, 22))
     pen = ImageDraw.Draw(sheet)
@@ -323,4 +336,5 @@ def main():
     sheet.save(sys.argv[2])
 
 
-main()
+if __name__ == "__main__":
+    main()
