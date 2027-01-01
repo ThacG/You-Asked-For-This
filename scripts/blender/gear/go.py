@@ -28,7 +28,8 @@ FIT = {'GearStampGiant': (1, (0, 0, 0), None), 'GearStampHand': (5, (0, 0, 4.4),
        'GearGlueBottle': (5, (0, 0, 2.9), None), 'GearGluePuddle': (1, (0, 0, 0), None), 'GearGlueDry': (1, (0, 0, 0), None), 'GearGlueCrown': (1, (0, 0, 0), None), 'GearGlueBlob': (1, (0, 0, 0), 'nose'), 'GearGlueLump': (1, (0, 0, 0), None),
        **{'GearGlue' + n: (1, (0, 0, 0), 'nose' if n in ('String', 'Torn', 'Mound') else None) for n in ('Mound', 'Blot', 'Core', 'Gleam', 'GleamB', 'Bubble', 'BubbleGleam', 'Note', 'String', 'Torn')},
        'GearPaperStack': (5, (0, -1.2, .8), None), **{'GearPaper' + n: (1, (0, 0, 0), 'nose' if n in ('Bird', 'Sheet') else None) for n in ('Bird', 'Sheet', 'Core', 'Coat', 'Flock', 'Dust', 'Litter')},
-       'GearFan': (2, (0, 0, 0), 'nose'), 'GearFanBlades': (2, (0, 0, 0), 'nose'), 'GearFanHand': (6, (0, .2, 3.6), 'nose'), 'GearFanBurst': (1, (0, 0, 0), 'nose'), 'GearFanCurl': (1, (0, 0, 0), 'nose')}
+       'GearFan': (2, (0, 0, 0), 'nose'), 'GearFanBlades': (2, (0, 0, 0), 'nose'), 'GearFanHand': (6, (0, .2, 3.6), 'nose'), 'GearFanBurst': (1, (0, 0, 0), 'nose'), 'GearFanCurl': (1, (0, 0, 0), 'nose'),
+       'GearSwapCards': (5, (.3, 0, -2.6), None), 'GearSwapTwist': (1, (0, 0, 0), 'nose'), 'GearSwapFigure': (1, (0, 0, 0), None), 'GearSwapRag': (1, (0, 0, 0), None)}
 TURN = {None: np.eye(3), 'nose': np.diag([-1., 1, -1]), 'down': np.array([[1., 0, 0], [0, 0, -1], [0, 1, 0]])}      # rows give x, y, z of Roblox
 bake.LOCAL = gate.LOCAL
 original = surface.paint
@@ -129,6 +130,8 @@ def paint(model, baked, out):
                     P.carbon(c, k)
             elif kind == 'stroke':
                 P.stroke(c, k)
+            elif kind == 'torn':
+                P.torn(c, k)
             elif kind == 'stock':
                 P.stock(c, k)
                 if model.name == 'GearCard':

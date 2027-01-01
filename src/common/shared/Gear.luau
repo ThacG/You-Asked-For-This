@@ -84,7 +84,12 @@ Gear.List = {
 		{ price = 3000, level = 20, wait = 50, words = "6 seconds hidden", begins = 0.6, lasts = 6 },
 		{ price = 6000, level = 32, wait = 45, words = "7 seconds hidden", begins = 0.6, lasts = 7 },
 	}),
-	soon("Ability", "SwapShift", "Swap shift", 16, 2000, { 50, 45, 38 }, "You and whoever you look at trade places.", { "40 studs", "50 studs", "60 studs" }),
+	-- range: how far away. begins: seconds from the press until they trade places. daze: seconds in which a monster has to find out where it is
+	ability("SwapShift", "Swap shift", "You and whoever you look at trade places.", "8A5CF0", {
+		{ price = 2000, level = 16, wait = 50, words = "40 studs", range = 40, begins = 0.45, daze = 1.2 },
+		{ price = 4000, level = 24, wait = 45, words = "50 studs", range = 50, begins = 0.45, daze = 1.5 },
+		{ price = 8000, level = 36, wait = 38, words = "60 studs, longer confusion", range = 60, begins = 0.45, daze = 2 },
+	}),
 	soon("Ability", "GoingUp", "Going up", 22, 3000, { 55, 50, 45 }, "A lift shoots out of the floor under you.", { "16 studs up", "20 studs up", "24 studs up" }),
 	soon("Ability", "FireDrill", "Fire drill", 28, 4200, { 90, 80, 70 }, "Every monster around leaves the building in good order.", { "40 studs", "50 studs", "60 studs" }),
 	soon("Ability", "HundredHits", "Hundred-hit shift", 32, 6000, { 80, 72, 64 }, "Everywhere at once. All the hits land at the end.", { "4 monsters", "5 monsters", "6 monsters" }),

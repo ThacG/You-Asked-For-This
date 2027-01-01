@@ -56,11 +56,20 @@ WIND = '''
 GearFanBurst small 3000 220 10 1280 500 118
 GearFanCurl small 400 1110 15 1275 100 92
 '''
+SWAP = '''
+GearSwapCards small 3000 640 378 918 682 -24
+'''
+TEAR = '''
+GearSwapTwist small 3000 620 70 980 300 118
+GearSwapFigure small 800 950 35 1118 235 12
+GearSwapRag small 800 1030 255 1235 455 12
+'''
+SIXTH = 'Concept_Effect_GearSwap_A.png'
 FOURTH = 'Concept_Effect_GearFan_A.png'
 THIRD, FIFTH = 'Concept_Effect_GearPaper_A.png', 'Concept_Effect_GearGlue_A.png'
-LOOSE = ('GearWrapWorn', 'GearGlueDry', 'GearPaperBird', 'GearPaperSheet', 'GearPaperCore', 'GearPaperCoat', 'GearPaperFlock', 'GearGlueCore', 'GearGlueGleam', 'GearGlueGleamB', 'GearGlueString', 'GearGlueTorn', 'GearFanBlades', 'GearFanBurst', 'GearFanCurl')
+LOOSE = ('GearWrapWorn', 'GearGlueDry', 'GearPaperBird', 'GearPaperSheet', 'GearPaperCore', 'GearPaperCoat', 'GearPaperFlock', 'GearGlueCore', 'GearGlueGleam', 'GearGlueGleamB', 'GearGlueString', 'GearGlueTorn', 'GearFanBlades', 'GearFanBurst', 'GearFanCurl', 'GearSwapTwist', 'GearSwapCards')
 models = {}
-for line in (ROWS.strip() + LATER + POOL.strip() + '\n' + PAPER.strip() + STORM + FAN.strip() + WIND).strip().splitlines():
+for line in (ROWS.strip() + LATER + POOL.strip() + '\n' + PAPER.strip() + STORM + FAN.strip() + WIND + SWAP.strip() + TEAR).strip().splitlines():
     n, kind, most, *px, turn = line.split()
-    models[n] = {'class': kind, 'most': int(most), 'px': [int(v) for v in px], 'turn': int(turn), **({'hangs': True} if n in LOOSE else {}), **({'picture': SECOND} if n in LATER + PAPER + FAN else {'picture': FIFTH} if n in POOL else {'picture': FOURTH} if n in WIND else {'picture': THIRD} if n in STORM else {})}      # it hangs on a body
-(HERE / 'sheet.json').write_text(json.dumps({'picture': SHEET, 'pixels': {SHEET: [2048, 1152], SECOND: [1280, 720], THIRD: [1280, 720], FOURTH: [1280, 720], FIFTH: [1280, 720]}, 'models': models}, indent=1) + '\n', encoding='utf-8')
+    models[n] = {'class': kind, 'most': int(most), 'px': [int(v) for v in px], 'turn': int(turn), **({'hangs': True} if n in LOOSE else {}), **({'picture': SECOND} if n in LATER + PAPER + FAN + SWAP else {'picture': SIXTH} if n in TEAR else {'picture': FIFTH} if n in POOL else {'picture': FOURTH} if n in WIND else {'picture': THIRD} if n in STORM else {})}      # it hangs on a body
+(HERE / 'sheet.json').write_text(json.dumps({'picture': SHEET, 'pixels': {SHEET: [2048, 1152], SECOND: [1280, 720], THIRD: [1280, 720], FOURTH: [1280, 720], FIFTH: [1280, 720], SIXTH: [1280, 720]}, 'models': models}, indent=1) + '\n', encoding='utf-8')

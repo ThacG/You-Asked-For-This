@@ -24,6 +24,7 @@ local Reach = { cast = Sight.cast, clear = Sight.clear, ground = Sight.ground, s
 export type Ask = { player: Player, root: BasePart, from: Vector3, way: Vector3, now: number, grade: any, level: number }
 
 Reach.Left = nil :: ((number) -> number)? -- seconds until the doors shut, set by GearService
+Reach.Again = nil :: ((Player, string) -> ())? -- this thing did not work after all and is ready at once, set by GearService
 local UP, FLAT = Vector3.yAxis, Vector3.new(1, 0, 1)
 local BODY = Vector3.new(2, 4.4, 2)
 local HIPS = 3 -- from the feet up to the middle of a body

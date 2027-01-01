@@ -28,7 +28,7 @@ GearFx.VIOLET, GearFx.ORANGE, GearFx.IVORY, GearFx.INK, GearFx.CHAR = Color3.fro
 GearFx.Pictures = { "GearPrint", "GearPrintDry", "GearFrame", "GearShade", "GearCracks", "GearJet", "GearDrops", "GearToner", "GearShock", "GearMarks", "GearTape", "GearTapeEnd", "GearTapeBurn", "GearScrap", "GearLines", "GearFoil", "GearPop", "GearChain",
 	"GlueString", "GlueTorn", "GlueDrops", "GlueRing", "GlueShade", "GluePrint", "GlueEdge",
 	"PaperTurn", "PaperPuff", "PaperWind", "PaperOrbit", "PaperShadow", "PaperDoodle", "PaperEdge",
-	"FanLine", "FanBlur", "FanSweep", "FanLeaf" }
+	"FanLine", "FanBlur", "FanSweep", "FanLeaf", "SwapStrip", "SwapStripDark", "SwapMarks", "SwapDent", "SwapPaws", "SwapPunch", "SwapWipe" }
 
 -- Easing ----------------------------------------------------------------------------------------------------------------------------------
 
@@ -313,7 +313,7 @@ function GearFx.spot(cast: Cast, at: CFrame): Attachment
 end
 
 -- Particles that are thrown at once. props as in Studio, numbers and colours may be plain.
-local LAYOUT = { GearToner = Enum.ParticleFlipbookLayout.Grid4x4, GearScrap = Enum.ParticleFlipbookLayout.Grid4x4, GearDrops = Enum.ParticleFlipbookLayout.Grid2x2, GearPop = Enum.ParticleFlipbookLayout.Grid2x2, GlueDrops = Enum.ParticleFlipbookLayout.Grid2x2, PaperTurn = Enum.ParticleFlipbookLayout.Grid4x4, PaperPuff = Enum.ParticleFlipbookLayout.Grid2x2, FanLeaf = Enum.ParticleFlipbookLayout.Grid2x2 } :: { [string]: Enum.ParticleFlipbookLayout }
+local LAYOUT = { GearToner = Enum.ParticleFlipbookLayout.Grid4x4, GearScrap = Enum.ParticleFlipbookLayout.Grid4x4, GearDrops = Enum.ParticleFlipbookLayout.Grid2x2, GearPop = Enum.ParticleFlipbookLayout.Grid2x2, GlueDrops = Enum.ParticleFlipbookLayout.Grid2x2, PaperTurn = Enum.ParticleFlipbookLayout.Grid4x4, PaperPuff = Enum.ParticleFlipbookLayout.Grid2x2, FanLeaf = Enum.ParticleFlipbookLayout.Grid2x2, SwapPunch = Enum.ParticleFlipbookLayout.Grid2x2 } :: { [string]: Enum.ParticleFlipbookLayout }
 function GearFx.emitter(on: Instance, art: string, props: { [string]: any }): ParticleEmitter
 	local item = Instance.new("ParticleEmitter") :: any
 	item.Name, item.Texture, item.Enabled, item.Rate = art, Art.of(`Fx{art}.png`), false, 0
@@ -561,6 +561,10 @@ end
 
 -- How a monster is pulled about right now: a turn in the world round its feet, and a way. CreatureController adds it to where it stands.
 GearFx.Tugs = setmetatable({}, { __mode = "k" }) :: { [Model]: CFrame? }
+
+-- A monster as a cut-out of one colour: how much of the colour, 0 to 1, how much of its pale edge, and whether it is not to be seen at all.
+-- CreatureController reads it, because only it knows the pieces.
+GearFx.Shown = setmetatable({}, { __mode = "k" }) :: { [Model]: { fill: Color3, share: number, line: number, hide: boolean }? }
 
 -- All pictures once, or the first hit of the evening has none.
 function GearFx.ready()

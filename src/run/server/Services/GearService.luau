@@ -22,7 +22,7 @@ local GearService = {}
 type Act = { use: (Reach.Ask) -> string?, step: (number) -> (), drop: (Player, number) -> (), clear: () -> () }
 local BubbleWrap = require(Gears.BubbleWrap)
 local ACTS: { [string]: Act } = {
-	BubbleWrap = BubbleWrap :: any, DeskFan = require(Gears.DeskFan) :: any, GlueBottle = require(Gears.GlueBottle) :: any, GrapplingStapler = require(Gears.GrapplingStapler) :: any, Overtime = require(Gears.Overtime) :: any, PaperStorm = require(Gears.PaperStorm) :: any, Stamp = require(Gears.Stamp) :: any,
+	BubbleWrap = BubbleWrap :: any, DeskFan = require(Gears.DeskFan) :: any, GlueBottle = require(Gears.GlueBottle) :: any, GrapplingStapler = require(Gears.GrapplingStapler) :: any, Overtime = require(Gears.Overtime) :: any, PaperStorm = require(Gears.PaperStorm) :: any, Stamp = require(Gears.Stamp) :: any, SwapShift = require(Gears.SwapShift) :: any,
 }
 
 local hands: { [number]: Rules.Hand } = {}
@@ -51,6 +51,12 @@ local function show(player: Player)
 			set(player, "ItemLeft" .. string.sub(slot, 5), Rules.left(hand, one.id, one.grade))
 		end
 	end
+end
+
+Reach.Again = function(player, id)
+	local hand = handOf(player)
+	hand.ready[id] = nil
+	show(player)
 end
 
 -- Everything that is going on ends. What lies in the slots stays.

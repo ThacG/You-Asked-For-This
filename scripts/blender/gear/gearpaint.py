@@ -13,7 +13,8 @@ tones.WANTED.update({name: (colour, like) for name, colour, like in [
     ("gwire", "A89E95", "steel"), ("ghole", "1B1A1D", "ink"), ("gfoil", "B6D0E6", "glazeL"), ("gfoilD", "A0C0DB", "glazeL"), ("gbub", "B4D5EA", "glazeL"),
     ("gcard", "F1D5B2", "paper"), ("gcore", "B47A45", "tan"), ("gglue", "F4D596", "cream"), ("gglueD", "C48F45", "tan"), ("gink", "22222A", "ink"),
     ("gform", "FFF3DA", "paper"), ("gfold", "FFEFD0", "paper"), ("gcarbon", "2D3E88", "ink"), ("gsoot", "3B3941", "ink"),
-    ("gshine", "FFF6E2", "cream"), ("gair", "F3DDAE", "cream"), ("gamber", "B8701F", "tan"), ("gdust", "D8BE93", "tan")]})
+    ("gshine", "FFF6E2", "cream"), ("gair", "F3DDAE", "cream"), ("gamber", "B8701F", "tan"), ("gdust", "D8BE93", "tan"),
+    ("gswap", "8E42E6", "violet"), ("gswapD", "2B2634", "ink"), ("gswapL", "FFF0D2", "paper"), ("gswapC", "B79BD6", "violet")]})
 F = looks.Finish
 FINISHES = {
     "lacquer": (F("dark_wood", 8, .9, (.12, .3), 0, .25, "B8743E", .45, True), None),
@@ -34,6 +35,7 @@ FINISHES = {
     "dried": (F("leather_white", 3, .98, (.3, .5), 0, 0, "", .05), None),
     "form": (F("white_plaster_02", 3, .97, (.7, .9), 0, .15, "C9AE7C", .2), None),
     "stroke": (F("white_plaster_02", 3, 1, (.8, .95), 0, 0, "", .05), None),
+    "torn": (F("white_plaster_02", 3, 1, (.8, .95), 0, 0, "", .05), None),
     "carbon": (F("white_plaster_02", 3, .96, (.45, .7), 0, .15, "C9AE7C", .2), None),
     "stock": (F("white_plaster_02", 3, .96, (.7, .9), 0, .25, "C9AE7C", .2), None)}
 tones.FINISHES.update(FINISHES)
@@ -426,6 +428,21 @@ def card_print(back=False, size=(3.1, 4.75), px=170):
             if t:
                 write(t, x, 1.3 + 3.05 * (i + .5) / 9 + (i * 37 % 5 - 2) * .008, .13, (96, 62, 190, 255), 4)
     return im.astype('f')
+
+
+def torn(x, k=1.):
+    """Coloured paper that was torn along its fibres: light and dark streaks the long way, and a pale soft edge."""
+    c, p = x['c'], x['p'] * k
+    f = fbm(p * np.array([2.6, .6, 2.6]), 141, 3)
+    if x['key'] == 'gswapL':
+        c[:] = rgb('FFF2D8')
+        mix(c, 'E2C79A', step(.52, .72, f) * .6)
+    else:
+        a, lo, hi = ('9B47F2', '7432CE', 'BF8EFF') if x['key'] == 'gswap' else ('2C2735', '1A1720', '4A4258')
+        c[:] = rgb(a)
+        mix(c, lo, step(.50, .34, f) * .8)
+        mix(c, hi, step(.56, .72, f) * .7)
+        mix(c, hi, np.exp(-((np.mod(p[:, 1] * .9 + f * .8, 1.) - .5) / .05) ** 2) * .28)     # creases across it
 
 
 _CARD = None

@@ -18,6 +18,7 @@ local Paper = require(Client:WaitForChild("GearFxPaper"))
 local Sfx = require(Client:WaitForChild("Sfx"))
 local Stamp = require(Client:WaitForChild("GearFxStamp"))
 local Stapler = require(Client:WaitForChild("GearFxStapler"))
+local Swap = require(Client:WaitForChild("GearFxSwap"))
 local Wrap = require(Client:WaitForChild("GearFxWrap"))
 
 local GearShow = {}
@@ -51,11 +52,12 @@ Fan.Sound, Fan.Hand, Glue.Sound, Glue.Hand, Paper.Sound = sound, hand, sound, ha
 Overtime.Step = function(strength)
 	Hands.Jab(strength)
 end
+Swap.Sound = sound
 Glue.Step, Paper.Step = Overtime.Step, Overtime.Step
 
 -- What lies in the hand for a moment. Everybody sees it, in the first person it lies in your own hand. Plain for as long as the model is not
 -- there ---------------------------------------------------------------------------------------------------------------------------------
-local MODELS = { BubbleWrap = "GearWrapRoll", DeskFan = "GearFanHand", GlueBottle = "GearGlueBottle", GrapplingStapler = "GearStapler", Overtime = "GearCard", PaperStorm = "GearPaperStack", Stamp = "GearStampHand" } :: { [string]: string }
+local MODELS = { BubbleWrap = "GearWrapRoll", DeskFan = "GearFanHand", GlueBottle = "GearGlueBottle", GrapplingStapler = "GearStapler", Overtime = "GearCard", PaperStorm = "GearPaperStack", Stamp = "GearStampHand", SwapShift = "GearSwapCards" } :: { [string]: string }
 local HANDS = {
 	BubbleWrap = function(base: Part)
 		base.Size, base.Color, base.Material = V(0.9, 1.1, 0.9), WRAP, Enum.Material.SmoothPlastic
@@ -78,6 +80,9 @@ local HANDS = {
 	end,
 	Stamp = function(base: Part)
 		base.Size, base.Color, base.Material = V(0.7, 1, 0.7), INK, Enum.Material.Wood
+	end,
+	SwapShift = function(base: Part)
+		base.Size, base.Color, base.Material = V(0.6, 0.9, 0.08), INK, Enum.Material.SmoothPlastic
 	end,
 } :: { [string]: (Part) -> () }
 
@@ -127,9 +132,10 @@ GearShow.List = {
 	Overtime = { Cast = Overtime.Cast, Off = Overtime.Off },
 	PaperStorm = { Cast = Paper.Cast, Torn = Paper.Torn, Off = Paper.Off },
 	Stamp = { Cast = Stamp.Cast, Bounce = Stamp.Bounce, Off = Stamp.Off },
+	SwapShift = { Cast = Swap.Cast, Swap = Swap.Swap, Off = Swap.Off },
 } :: { [string]: { [string]: (Event) -> () } }
 
-local HOLDS = { BubbleWrap = 1.1, DeskFan = 0.12, GlueBottle = 1, GrapplingStapler = 1, PaperStorm = 0.3, Stamp = 1.1 } :: { [string]: number }
+local HOLDS = { BubbleWrap = 1.1, DeskFan = 0.12, GlueBottle = 1, GrapplingStapler = 1, PaperStorm = 0.3, Stamp = 1.1, SwapShift = 0.9 } :: { [string]: number }
 
 function GearShow.Play(event: Event)
 	local act = GearShow.List[event.kind] and GearShow.List[event.kind][event.what]

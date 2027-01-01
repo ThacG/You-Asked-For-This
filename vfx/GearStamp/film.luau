@@ -641,7 +641,7 @@ end
 
 -- A plain monster of blocks, which leans when the glue pulls at it
 local BEAST = { { V(4.4, 4, 6.4), V(0, 5, 0), "5E8C4A" }, { V(3, 3, 4), V(0, 8, 3.6), "6FA257" }, { V(1.3, 3.4, 1.6), V(-1.3, 1.7, 0.6), "4C753B" }, { V(1.3, 3.4, 1.6), V(1.3, 1.7, -0.4), "4C753B" }, { V(1.4, 1.4, 5), V(0, 4.6, -5), "4C753B" } }
-local function beast(at: any): (any, () -> ())
+local function beast(at: any): (any, (any?) -> ())
 	local body = make("Model", "Dinosaur", world)
 	local root = make("Part", "Root", body)
 	root.Size, root.Transparency, root.CFrame = V(4.4, 9, 6), 1, at * CF.new(0, 4.5, 0)
@@ -652,7 +652,22 @@ local function beast(at: any): (any, () -> ())
 		part.Size, part.Color = row[1], C3.fromHex(row[3])
 		table.insert(list, { part, row[2] })
 	end
-	return body, function()
+	local cut
+	return body, function(to)
+		at = to or at
+		root.CFrame = at * CF.new(0, 4.5, 0)
+		local shown = (need(token("GearFx")).Shown or {})[body] -- as CreatureController does it
+		if not cut then
+			cut = make("Highlight", "Cut", body)
+			cut.OutlineColor = C3.fromHex("FFF1D4")
+		end
+		cut.Enabled = shown ~= nil and not shown.hide
+		if cut.Enabled then
+			cut.FillColor, cut.FillTransparency, cut.OutlineTransparency = shown.fill, 1 - shown.share, 1 - shown.line
+		end
+		for _, one in list do
+			one[1].LocalTransparencyModifier = if shown and shown.hide then 1 else 0
+		end
 		local tug = need(token("GearFx")).Tugs[body]
 		local feet = if tug then CF.new(at.Position + tug.Position) * tug.Rotation * at.Rotation else at
 		for _, one in list do
@@ -815,6 +830,38 @@ function scenes.fan(eyes: string)
 		end
 		camera.FieldOfView = 70
 		camera.CFrame = if eyes == "own" then CF.lookAlong(sails.Character.HumanoidRootPart.Position + V(0, 1.6, 0.3), V(0, -0.2, 1)) elseif eyes == "caster" then CF.lookAlong(V(2, 4.6, -13.7), V(-0.1, -0.2, 1)) elseif eyes == "picture" then CF.lookAt(V(-12.5, 6, -3.5), V(0, 2.8, 2)) elseif eyes == "over" or eyes == "flat" or eyes == "end" then CF.lookAt(V(-6.5, 4.6, -3), V(0.5, 2, -8)) else CF.lookAt(V(-11, 7, -13), V(0.5, 2.4, -2))
+	end }
+end
+
+-- Two trade places. mate: with a colleague. own: through the eyes of whoever pressed. off: it does not happen in the end.
+function scenes.swap(eyes: string)
+	corridor()
+	local here, there = V(-8, 0, 4), if eyes == "far" then V(6, 0, 34) else V(8, 0, 6)
+	local caster = person(1, CF.lookAlong(here + V(0, 3, 0), V(1, 0, 0)))
+	local mate = person(2, CF.lookAlong(there + V(0, 3, 0), V(-1, 0, 0)))
+	me = if eyes == "own" or eyes == "far" then caster else person(3, CF.new(0, 3, -16))
+	local body, pose
+	if eyes ~= "mate" then
+		body, pose = beast(CF.lookAlong(there, V(-1, 0, 0)))
+	end
+	local hit, swapped = START + 0.45, false
+	play({ kind = "SwapShift", what = "Cast", by = 1, at = here, to = there, when = hit, from = START, who = if body then nil else 2, body = body })
+	later(0.52, function()
+		if eyes ~= "off" then
+			swapped = true
+		end
+		Show.Play({ kind = "SwapShift", what = if swapped then "Swap" else "Off", by = 1, at = here, to = there, when = clock, who = if body then nil else 2, body = body, level = 1 })
+	end)
+	return { times = if eyes == "off" then { 0.1, 0.3, 0.5, 0.6, 1, 2 } else { 0.04, 0.1, 0.18, 0.25, 0.4, 0.5, 0.535, 0.57, 0.6, 0.64, 0.69, 0.75, 0.8, 0.95, 1.1, 1.3, 1.45, 1.7, 1.85, 2.4 }, each = function(t)
+		local a, b = if swapped then there else here, if swapped then here else there
+		local back = if swapped then -1 else 1
+		stand(caster, CF.lookAlong(a + V(0, 3, 0), ((there - here) * V(1, 0, 1)).Unit))
+		stand(mate, if body then CF.new(0, 3, -90) else CF.lookAlong(b + V(0, 3, 0), V(-back, 0, 0)))
+		if pose then
+			pose(CF.lookAlong(b, ((here - there) * V(1, 0, 1)).Unit * back))
+		end
+		camera.FieldOfView = 70
+		camera.CFrame = if eyes == "own" or eyes == "far" then CF.lookAlong(a + V(0, 4.6, 0), ((there - here) * V(1, 0, 1)).Unit + V(0, -0.1, 0)) elseif eyes == "near" then CF.lookAt(V(-3, 5, -5), V(-8, 3, 4)) else CF.lookAt(if eyes == "picture" then V(0, 5.4, 17.5) else V(0, 5.4, -11), V(0, 4, 5))
 	end }
 end
 

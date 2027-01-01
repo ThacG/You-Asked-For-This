@@ -430,7 +430,7 @@ While copies of the thing run about, nobody can tell which one it is, so none of
 
 ## Active items and abilities
 
-Bought once with game money and then owned, never for Robux. Each asks for a level and can be improved twice, which asks for a higher one. What somebody owns stays theirs. All numbers are in [Gear.luau](../src/common/shared/Gear.luau). Thirteen more are planned there and only shown in Studio.
+Bought once with game money and then owned, never for Robux. Each asks for a level and can be improved twice, which asks for a higher one. What somebody owns stays theirs. All numbers are in [Gear.luau](../src/common/shared/Gear.luau). Twelve more are planned there and only shown in Studio.
 
 | Thing | Level | Price | Limit | What it does |
 | --- | --- | --- | --- | --- |
@@ -441,6 +441,7 @@ Bought once with game money and then owned, never for Robux. Each asks for a lev
 | Overtime (ability) | 3, 11, 23 | $400, 1,000, 2,800 | every 45, 40, 35 s | 6 s at 1.6 times the speed without getting tired, then 4 s of panting at 0.55. |
 | Paper storm (ability) | 12, 20, 32 | $1,500, 3,000, 6,000 | every 55, 50, 45 s | A flock of paper closes around you 0.6 s after the throw and hides you from every hunter and giant for 5, 6 or 7 s. |
 | Stamp of approval (ability) | 8, 17, 29 | $900, 2,000, 4,500 | every 50, 45, 38 s | Lands where you look, up to 45 studs away, 0.9 s after its shadow. Monsters lie flat for 3.5 s, colleagues bounce, loose things break. |
+| Swap shift (ability) | 16, 24, 36 | $2,000, 4,000, 8,000 | every 50, 45, 38 s | You trade places with the colleague, the monster or the target you look at, up to 40, 50 or 60 studs away, 0.45 s after both are marked. The monster is dizzy for 1.2, 1.5 or 2 s, a large one half as long. |
 
 - Uses are full again in the next contract. Leaving and coming back fills nothing up.
 - Nothing works in the capsule, on a seat, while somebody is down, or while something else holds them. Full arms hold no item, abilities still work.
@@ -450,6 +451,7 @@ Bought once with game money and then owned, never for Robux. Each asks for a lev
 - Glue holds each of them once, until they have been out of it for 3 seconds. Ghosts, whatever flies, tunnels or walks on walls, and vehicles do not stick. A giant carries the whole puddle away on its shoe. A staple pulls a colleague out. No wind moves what lies in it, and nobody sticks in the last 20 seconds.
 - The wind of a fan moves people only while they are in the air. Loot never slides into a wall, into the capsule or to where nobody can fetch it, and what lies in glue stays. A large monster that comes close kicks the fan over, a giant treads it flat. It keeps blowing when whoever put it there goes down.
 - In a paper storm nobody is seen, but noise is still heard, and whatever comes down on a whole area still hits. A colleague who plays the monster sees the paper and can strike it apart. It also ends in the capsule and when something takes hold of you.
+- A swap needs a free view, room for both where the other one stands, and a way home from there. Nobody brings a monster to within 14 studs of the door, and no colleague is moved away from the capsule near it or in the last 20 seconds. Giants, ghosts, whatever lives below the floor or on walls and a target behind a lock cannot be swapped. When it does not fit any more at the last moment, nobody moves and the ability is ready again at once.
 - A use that is refused costs nothing.
 
 ## For everybody

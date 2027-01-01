@@ -1206,6 +1206,126 @@
      "stamp": "ee7fba7f2354"
     }
    ]
+  },
+  "GearSwapCards": {
+   "picture": "Concept_Gear_Models3.png",
+   "class": "small",
+   "most": 3000,
+   "turn": -24,
+   "hangs": true,
+   "box": [
+    0.5,
+    0.525,
+    0.71719,
+    0.94722
+   ],
+   "height": 4.6,
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.5,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "the edges are less worn than in the picture"
+     ],
+     "stamp": "5e4707de6e87"
+    }
+   ]
+  },
+  "GearSwapTwist": {
+   "picture": "Concept_Effect_GearSwap_A.png",
+   "class": "small",
+   "most": 3000,
+   "turn": 118,
+   "hangs": true,
+   "box": [
+    0.48438,
+    0.09722,
+    0.76562,
+    0.41667
+   ],
+   "height": 2.2,
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.0,
+      "match": 8.0,
+      "detail": 8.5,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "thin dark seams between some faces from close up"
+     ],
+     "stamp": "e52d10344007"
+    }
+   ]
+  },
+  "GearSwapFigure": {
+   "picture": "Concept_Effect_GearSwap_A.png",
+   "class": "small",
+   "most": 800,
+   "turn": 12,
+   "box": [
+    0.74219,
+    0.04861,
+    0.87344,
+    0.32639
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.5
+     },
+     "faults": [
+      "only the outline, because the ink figure is the player itself"
+     ],
+     "stamp": "bab1d2a9a9c5"
+    }
+   ]
+  },
+  "GearSwapRag": {
+   "picture": "Concept_Effect_GearSwap_A.png",
+   "class": "small",
+   "most": 800,
+   "turn": 12,
+   "box": [
+    0.80469,
+    0.35417,
+    0.96484,
+    0.63194
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.0,
+      "match": 7.5,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.5
+     },
+     "faults": [
+      "a torn hole for every monster instead of its own outline"
+     ],
+     "stamp": "e8fdb00f08e9"
+    }
+   ]
   }
  }
 }

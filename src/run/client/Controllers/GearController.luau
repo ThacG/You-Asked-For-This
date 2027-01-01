@@ -85,6 +85,26 @@ local function colleague(from: Vector3, way: Vector3, reach: number, wide: numbe
 	end)
 end
 
+-- What can trade places with somebody: the colleagues, the monsters and the target, whichever is closest to the middle of the view
+local function partner(from: Vector3, way: Vector3, reach: number): any
+	local list = {} :: { any }
+	for _, player in Players:GetPlayers() do
+		local part = player.Character and player.Character:FindFirstChild("HumanoidRootPart") :: BasePart?
+		if player ~= me and part then
+			table.insert(list, { at = part.Position, player = player })
+		end
+	end
+	local map = workspace:FindFirstChild("ContractMap")
+	for _, model in if map then map:GetChildren() else {} do
+		if model:IsA("Model") and model:GetAttribute("Creature") and not model:GetAttribute("Vanished") then
+			table.insert(list, { at = model:GetPivot().Position, model = model })
+		end
+	end
+	return Rules.pick(list, from, way, reach, 3, function(one)
+		return Sight.clear(from, one.at + Vector3.yAxis * 0.5)
+	end)
+end
+
 local function aim()
 	local slot = aiming
 	if not slot then
@@ -114,6 +134,13 @@ local function aim()
 		else
 			say(text.GearFar, false)
 		end
+		return
+	end
+	if row.id == "SwapShift" then
+		local one = partner(from, way, grade.range)
+		lane.Parent, ring.Parent, dot.Parent = nil, nil, nil
+		glow.Adornee = one and (one.model or one.player.Character)
+		say(if not one then text.GearFar elseif one.player then string.upper(one.player.DisplayName) else text.Here, one ~= nil)
 		return
 	end
 	local mate = colleague(from, way, grade.reach or grade.range, if row.id == "BubbleWrap" then 9 else 3)

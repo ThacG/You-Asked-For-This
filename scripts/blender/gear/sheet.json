@@ -20,6 +20,10 @@
   "Concept_Effect_GearGlue_A.png": [
    1280,
    720
+  ],
+  "Concept_Effect_GearSwap_A.png": [
+   1280,
+   720
   ]
  },
  "models": {
@@ -484,6 +488,56 @@
    "turn": 92,
    "hangs": true,
    "picture": "Concept_Effect_GearFan_A.png"
+  },
+  "GearSwapCards": {
+   "class": "small",
+   "most": 3000,
+   "px": [
+    640,
+    378,
+    918,
+    682
+   ],
+   "turn": -24,
+   "hangs": true,
+   "picture": "Concept_Gear_Models3.png"
+  },
+  "GearSwapTwist": {
+   "class": "small",
+   "most": 3000,
+   "px": [
+    620,
+    70,
+    980,
+    300
+   ],
+   "turn": 118,
+   "hangs": true,
+   "picture": "Concept_Effect_GearSwap_A.png"
+  },
+  "GearSwapFigure": {
+   "class": "small",
+   "most": 800,
+   "px": [
+    950,
+    35,
+    1118,
+    235
+   ],
+   "turn": 12,
+   "picture": "Concept_Effect_GearSwap_A.png"
+  },
+  "GearSwapRag": {
+   "class": "small",
+   "most": 800,
+   "px": [
+    1030,
+    255,
+    1235,
+    455
+   ],
+   "turn": 12,
+   "picture": "Concept_Effect_GearSwap_A.png"
   }
  }
 }
