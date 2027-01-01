@@ -31,6 +31,14 @@ function ThumbView.open(gui: ScreenGui, data: Data): () -> ()
 	local word = Kit.text(jump, "JUMP", 0, 0, 0, 0, 15, CUT.White, Enum.TextXAlignment.Center, Kit.COMIC)
 	word.Size = UDim2.fromScale(1, 1)
 
+	-- The pockets lie at the bottom during a contract. In the lobby there are none, so their place is marked.
+	local belt = make("Frame", { Name = "Pockets", AnchorPoint = Vector2.new(0.5, 1), Position = UDim2.new(0.5, 0, 1, -4), Size = UDim2.fromOffset(330, 90), BackgroundColor3 = CUT.White, BackgroundTransparency = 0.85 }, field)
+	Ui.fit(gui, belt, 830, 345, 0, 0)
+	make("UICorner", { CornerRadius = UDim.new(0, 12) }, belt)
+	make("UIStroke", { Color = CUT.White, Thickness = 2.5 }, belt)
+	local pockets = Kit.text(belt, "POCKETS", 0, 0, 0, 0, 15, CUT.White, Enum.TextXAlignment.Center, Kit.COMIC)
+	pockets.Size = UDim2.fromScale(1, 1)
+
 	local WIDE, HIGH = 424, 112
 	local sheet = make("Frame", { Name = "Sheet", AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.new(0.5, 0, 0, 6), Size = UDim2.fromOffset(WIDE, HIGH), BackgroundTransparency = 1, ZIndex = 5 }, field)
 	Ui.fit(gui, sheet, 830, 345, 0, 0)
@@ -60,9 +68,14 @@ function ThumbView.open(gui: ScreenGui, data: Data): () -> ()
 				end
 			end
 		end
-		local corner = sheet.AbsolutePosition - gui.AbsolutePosition
-		local near = Vector2.new(math.clamp(at.X, corner.X, corner.X + sheet.AbsoluteSize.X), math.clamp(at.Y, corner.Y, corner.Y + sheet.AbsoluteSize.Y))
-		return if (at - near).Magnitude < half then "this paper" else nil
+		for what, item in { ["this paper"] = sheet, ["the pockets"] = belt } do
+			local corner = item.AbsolutePosition - gui.AbsolutePosition
+			local near = Vector2.new(math.clamp(at.X, corner.X, corner.X + item.AbsoluteSize.X), math.clamp(at.Y, corner.Y, corner.Y + item.AbsoluteSize.Y))
+			if (at - near).Magnitude < half then
+				return what
+			end
+		end
+		return nil
 	end
 	local function value(at: Vector2, size: number): string
 		local view = gui.AbsoluteSize

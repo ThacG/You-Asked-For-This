@@ -847,6 +847,7 @@ function HudController.Start()
 	for _, name in { "Carrying", "Slot", "Holding", "TaskBag", "PerkHands", "Watching", "Kit", "Glide", "MapOpen", "CanPoint", "Light" } do
 		Players.LocalPlayer:GetAttributeChangedSignal(name):Connect(draw)
 	end
+	Keys.follow(draw)
 	State.Notice.OnClientEvent:Connect(notify)
 	task.spawn(function() -- the first doors wait for this
 		local me = Players.LocalPlayer
