@@ -22,9 +22,11 @@ All sounds are made with ElevenLabs or by our own scripts, except that these als
 | Pack | Author | In |
 | --- | --- | --- |
 | [202 More Sound Effects](https://opengameart.org/content/202-more-sound-effects) | OwlishMedia | UiHover2, UiTap1, ScrollPaper1, ScrollPaper3, FileOpen, PinIn, PinOut, NetThrow |
-| [54 Casino Sound Effects](https://opengameart.org/content/54-casino-sound-effects-cards-dice-chips) | Kenney | UiTap2, TabPull3 |
+| [54 Casino Sound Effects](https://opengameart.org/content/54-casino-sound-effects-cards-dice-chips) | Kenney | UiTap2, TabPull1, TabPull2, TabPull3, UiClose |
 | [50 RPG Sound Effects](https://opengameart.org/content/50-rpg-sound-effects) | Kenney | UiTap2, BasketDrop |
 | [Pencil Sounds](https://opengameart.org/content/pencil-sounds) | NachtmahrTV, sent in by AntumDeluge | PencilTick1, PencilTick2 |
+| Typewriter sounds (OpenGameArt) | Cassie-OrbitGames | TypeKey2 |
+| Page turning sounds (OpenGameArt) | StarNinjas | UiClose |
 | [100 CC0 SFX](https://opengameart.org/content/100-cc0-sfx) | rubberduck | BasketDrop |
 | [4 dry snow steps](https://opengameart.org/content/4-dry-snow-steps) | qubodup | SnowStep1, SnowStep2, SnowStep3, SnowStep4 |
 | [9 wet snow steps](https://opengameart.org/content/9-wet-snow-steps) | qubodup | SnowStep1, SnowStep2, SnowStep4 |
@@ -36,5 +38,14 @@ All sounds are made with ElevenLabs or by our own scripts, except that these als
 | [Water splash and sand footsteps](https://opengameart.org/content/water-splash-and-sand-footsteps) | Peludo | SandDig |
 | [Different steps on wood, stone, leaves, gravel and mud](https://opengameart.org/content/different-steps-on-wood-stone-leaves-gravel-and-mud) | TinyWorlds | TurtleStep |
 | [Red Library, Impacts](https://archive.org/details/Red_Library_Impacts): R28-56 Sand Bags Dropped onto Wood Floor | Red Library on archive.org | TurtleStep |
-| [Designer's Choice, Objects](https://archive.org/details/Designers-Choice-Collection-Objects): Book, Page, Turn 03 | Nicholas A. Judy | UiHover1 |
+| [Designer's Choice, Objects](https://archive.org/details/Designers-Choice-Collection-Objects): Book, Page, Turn 03 | Nicholas A. Judy | UiHover1, UiTap3 |
+| The same: Book, Page, Turn 02 | Nicholas A. Judy | UiHover3 |
+| The same: Comic Book, Page, Turn 01 | Nicholas A. Judy | PageFlip4 |
+| The same: Crayon, Writing, Drawing, Scribbling | Nicholas A. Judy | PencilTick3 |
+| [Designer's Choice, Games](https://archive.org/details/Designers-Choice-Collection-Games): Card, Swipe Out of Dealer Shoe | Nicholas A. Judy | CardOut |
+| The same: Card, Hit on Other Card | Nicholas A. Judy | UiTap3 |
+| [Designer's Choice, Musical](https://archive.org/details/Designers-Choice-Collection-Musical): Rainstick | Nicholas A. Judy | StormLoop |
+| [SSE Library, Wind](https://archive.org/details/SSE_Library_WIND): Tornado wind | SSE Library on archive.org | TornadoLoop |
+| The same: Gusty desert wind, Blizzard wind | SSE Library on archive.org | StormLoop |
+| [SSE Library, Geothermal](https://archive.org/details/SSE_Library_GEOTHERMAL): Volcano and lava flow | SSE Library on archive.org | TornadoLoop |
 | [Red Library, Foley Props 1](https://archive.org/details/Red_Library_Foley_Props_1): R10-12 Heavy Leather and Wood Foley | Red Library on archive.org | TurtleStep |
