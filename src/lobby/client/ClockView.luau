@@ -97,6 +97,8 @@ function ClockView.new(gui: ScreenGui, act: Act): View
 		local lamp = Kit.box(panel, 130 + (i - 1) * 26, 138, 16, 16, color, 8)
 		make("UIStroke", { Color = CUT.Ink, Thickness = 2 }, lamp)
 	end
+	Kit.box(panel, 130, 160, 92, 9, hex("77818A"), 4) -- an old plate
+	Kit.box(panel, 134, 163, 82, 2, hex("6C767F"), 1)
 	local total = Kit.text(panel, "", 214, 134, 108, 24, 17, CUT.White, RIGHT, Kit.COMIC)
 
 	-- The card, half in the slot

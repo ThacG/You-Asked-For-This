@@ -171,7 +171,10 @@ local function goalText(phase: string, sheet: any): (string, string)
 		if lock then
 			return `{lock.kind:upper()}  {lock.have}/{lock.need}`, RunText.Locks[lock.kind]
 		end
-		if State.get("Job") == "returning" then
+		local free = if sheet.extra and sheet.extra.free and not State.get("Soon") then sheet.extra else nil
+		if free then -- nothing has to be done here
+			return free.goal or "", if free.tips then free.tips[1 + math.floor(workspace:GetServerTimeNow() / 8) % #free.tips] else ""
+		elseif State.get("Job") == "returning" then
 			local me = State.me()
 			local target, where = RunText.name(sheet.spec.target):upper(), State.get("Target")
 			local news = surpriseText(math.floor(workspace:GetServerTimeNow() / 8))
