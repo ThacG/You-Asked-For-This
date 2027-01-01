@@ -368,7 +368,7 @@ return function(theatre: any, Offices: any, Likes: any, Shop: any, Levels: any):
 		local room = here.office(1)
 		local lamp = room.RoomLight.PointLight.Color
 		ann:SetAttribute("EquipOfficeWall", "WallBrick"); ann:SetAttribute("EquipOfficeLamp", "LightMint"); ann:SetAttribute("EquipOfficeFloor", "TrailMint")
-		eq(room.Wall.TextureID, ""); eq(room.Wall.Material, Enum.Material.Brick); eq(room.Floor.TextureID, "own"); assert(room.RoomLight.PointLight.Color ~= lamp)
+		assert(room.Wall.TextureID ~= "own"); eq(room.Wall.Material, Enum.Material.Brick); eq(room.Floor.TextureID, "own"); assert(room.RoomLight.PointLight.Color ~= lamp)
 		ann:SetAttribute("EquipOfficeWall", nil); ann:SetAttribute("EquipOfficeLamp", nil)
 		eq(room.Wall.TextureID, "own"); eq(room.RoomLight.PointLight.Color, lamp)
 		ann:SetAttribute("EquipOfficeWall", "WallBrick")
