@@ -312,7 +312,9 @@ local function step(pupil: Pupil, dt: number, random: Random)
 			after(pupil, Steps.reach(state, "Walk"))
 		end
 	elseif me and task_ == "Sprint" then
-		pupil.ran += if pupil.gait == "Sprint" and speed > RunConfig.Speed.Walk * 0.6 then dt else 0
+		local door = Course.anchor("BooksDoor")
+		local there = (Vector3.new(door.X, 0, door.Z) - Vector3.new(me.X, 0, me.Z)).Magnitude < 9 -- whoever stands at the door already only has to press the key
+		pupil.ran += if pupil.gait == "Sprint" and (there or speed > RunConfig.Speed.Walk * 0.6) then dt else 0
 		if pupil.ran >= Steps.Need.Sprint then
 			after(pupil, Steps.reach(state, "Sprint"))
 		end
@@ -340,7 +342,8 @@ local function step(pupil: Pupil, dt: number, random: Random)
 		elseif heard == "Spot" then
 			tell(pupil, "Spot", nil)
 		end
-	elseif state.room == 5 and state.hen == "Yard" then
+	end
+	if state.room == 5 and state.hen == "Yard" then -- it runs before they are in the yard too, they see it through the door
 		local middle = Course.place(5, Course.Ring.Yard)
 		local inside = me and room == 5
 		Hen.step(pupil.hen, dt, if me and inside then me.X - middle.X else nil, if me and inside then me.Z - middle.Z else nil, random:NextNumber())

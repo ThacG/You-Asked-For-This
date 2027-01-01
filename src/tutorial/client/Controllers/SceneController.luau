@@ -46,7 +46,7 @@ end
 
 local function board(model: Instance) -- the sign on the chicken
 	local part = Instance.new("Part")
-	part.Name, part.Size, part.Color, part.Material = "Sign", Vector3.new(3, 1.1, 0.14), Color3.fromHex("C79A66"), Enum.Material.Cardboard
+	part.Name, part.Size, part.Color, part.Material = "Sign", Vector3.new(4.4, 1.6, 0.16), Color3.fromHex("E3BE8A"), Enum.Material.Cardboard
 	part.Anchored, part.CanCollide, part.CanTouch, part.CanQuery, part.Parent = true, false, false, false, model
 	local labels = {}
 	for i, face in { Enum.NormalId.Front, Enum.NormalId.Back } do
@@ -54,7 +54,7 @@ local function board(model: Instance) -- the sign on the chicken
 		labels[i] = Ui.make("TextLabel", { Size = UDim2.new(1, -12, 1, -8), Position = UDim2.fromOffset(6, 4), BackgroundTransparency = 1, Text = "", TextScaled = true, FontFace = Kit.HAND, TextColor3 = Kit.CUT.Ink }, gui)
 	end
 	sign, signBack = labels[1], labels[2]
-	table.insert(hen, { part = part, at = CFrame.new(0, 5.1, -0.9), size = part.Size, joint = "Sign" })
+	table.insert(hen, { part = part, at = CFrame.new(0, 5.4, -0.9), size = part.Size, joint = "Sign" })
 end
 
 local function build(at: Vector3)

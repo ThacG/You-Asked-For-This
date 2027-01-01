@@ -150,11 +150,6 @@ Pieces.HomePad = { round(0, 0.15, 0, 10, 0.3, GOLD), round(0, 0.3, 0, 8.6, 0.4, 
 Pieces.PencilRest = { bit(-0.8, 1.2, 0, 12, 1.8, 1.8, GOLD), bit(6.2, 1.2, 0, 2, 1.2, 1.2, CARD), bit(-7.4, 1.2, 0, 1.2, 1.8, 1.8, "E68A9A") }
 
 -- Around the course
-Pieces.BossFigure = {
-	bit(0, 0.4, 0, 16, 0.8, 12, CARD), bit(0, 6.4, -1, 8, 9, 6.4, "7E3FA8", { shape = "Ball" }), bit(0, 12, -0.6, 6.4, 6.4, 6, "7E3FA8", { shape = "Ball" }),
-	bit(-2.6, 15.6, -0.6, 0.9, 3, 0.9, WHITE, { turn = V(0, 0, 20) }), bit(2.6, 15.6, -0.6, 0.9, 3, 0.9, WHITE, { turn = V(0, 0, -20) }), bit(-1.3, 12.8, 2.1, 1.7, 1.7, 0.6, WHITE, { shape = "Ball" }), bit(1.3, 12.8, 2.1, 1.7, 1.7, 0.6, WHITE, { shape = "Ball" }),
-	bit(-1.2, 12.7, 2.5, 0.6, 0.6, 0.3, INK), bit(1.4, 12.7, 2.5, 0.6, 0.6, 0.3, INK), bit(0, 10.8, 2.2, 2.4, 0.9, 0.4, INK), bit(0, 7, 2.4, 1.2, 3.4, 0.3, GOLD), bit(5.4, 8.6, 1.4, 1.6, 4, 1.6, "7E3FA8", { turn = V(0, 0, -50) }), bit(-6, 1.8, 2, 3, 2, 2.4, RED),
-}
 Pieces.Banner = { bit(0, 4, 0, 44, 7, 0.3, WHITE), bit(0, 7, 0.2, 42, 0.2, 0.1, RED), bit(0, 1, 0.2, 42, 0.2, 0.1, RED) }
 Pieces.Lantern = { bit(0, 3, 0, 5, 5, 5, "FFC56B", { shape = "Ball", material = "Neon", light = 40 }), round(0, 6.2, 0, 1.6, 1, INK), round(0, 0.4, 0, 1.4, 0.6, INK) }
 Pieces.DeskPencil = { bit(-3, 3, 0, 46, 5, 5, GOLD), bit(23, 3, 0, 8, 3.6, 3.6, CARD), bit(28, 3, 0, 3, 1.6, 1.6, INK), bit(-28, 3, 0, 4, 5, 5, "E68A9A") }

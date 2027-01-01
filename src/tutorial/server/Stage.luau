@@ -27,6 +27,7 @@ end
 
 -- copy: which one, see Course.origin. used: called when they press a tag.
 function Stage.new(player: Player, copy: number, used: (Player, string) -> ()): Stage
+	player.DevCameraOcclusionMode = Enum.DevCameraOcclusionMode.Invisicam -- a wall between the camera and the player turns to glass
 	local origin = Course.origin(copy)
 	local all = workspace:FindFirstChild("TutorialCourses") or Instance.new("Folder")
 	all.Name, all.Parent = "TutorialCourses", workspace

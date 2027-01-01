@@ -12,6 +12,7 @@ export type Wall = { name: string, at: Vector3, size: Vector3, shown: boolean, c
 Course.Wide = 36 -- from the back wall to the front rim
 Course.Door = { Wide = 8, High = 9 }
 Course.High = { Back = 18, Side = 12, Front = 4, Air = 34 } -- Air: how high the invisible edge goes, so nobody jumps off the desk
+Course.Ledge = { Z = -21.5, Deep = 6 } -- the edge of the box behind the back wall, where the boss walks, see BossController
 Course.Apart = 1400 -- between two copies, further than anybody can see
 Course.PerRow = 8
 
@@ -84,7 +85,7 @@ Course.Things = {
 
 -- Over the whole course, and around it. at is measured from the start of the course.
 Course.Scenery = {
-	{ piece = "BossFigure", at = V(24, 18, -24), size = V(16, 18, 12) }, { piece = "Banner", at = V(150, 21, -18.5), size = V(44, 8, 1) },
+	{ piece = "Banner", at = V(150, 21, -18.5), size = V(44, 8, 1) },
 	{ piece = "Lantern", at = V(60, 19, -17), size = V(5, 7, 5) }, { piece = "Lantern", at = V(110, 19, -17), size = V(5, 7, 5) }, { piece = "Lantern", at = V(196, 19, -17), size = V(5, 7, 5) }, { piece = "Lantern", at = V(236, 19, -17), size = V(5, 7, 5) },
 	{ piece = "DeskPencil", at = V(40, -9, 62), size = V(60, 6, 6) }, { piece = "DeskTape", at = V(250, -9, 58), size = V(26, 12, 26) }, { piece = "DeskMug", at = V(270, -9, -70), size = V(26, 32, 22) },
 	{ piece = "DeskBooks", at = V(225, -9, -75), size = V(50, 26, 32) }, { piece = "DeskLamp", at = V(-34, -9, -58), size = V(40, 70, 40) },
@@ -144,6 +145,7 @@ function Course.walls(): { Wall }
 		local a, b = Course.Starts[i], Course.Starts[i] + room.long
 		add("Floor", V(a, -1, -half), V(b, 0, half), true, room.floor)
 		add("Back", V(a, 0, -half - 1), V(b, high.Back, -half), true, room.wall)
+		add("Ledge", V(a, high.Back - 0.8, Course.Ledge.Z - Course.Ledge.Deep / 2), V(b, high.Back, -half - 1), true)
 		if i < #Course.Rooms then
 			for _, side in { -1, 1 } do
 				add("Partition", V(b - 0.5, 0, if side < 0 then -half else door.Wide / 2), V(b + 0.5, high.Side, if side < 0 then -door.Wide / 2 else half), true)

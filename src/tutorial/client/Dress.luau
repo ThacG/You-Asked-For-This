@@ -70,6 +70,13 @@ function Dress.course(origin: Vector3, parent: Instance, lamps: boolean): Folder
 	all.Name = "CourseLooks"
 	for _, thing in Course.Things do
 		local model = Dress.make(thing.piece, all, lamps)
+		if thing.solid then -- so that the camera can turn it to glass, see Stage
+			for _, part in model:GetDescendants() do
+				if part:IsA("BasePart") then
+					part.CanQuery = true
+				end
+			end
+		end
 		if thing.piece == "PaintedRing" then
 			model:ScaleTo(thing.size.X / 20)
 		end

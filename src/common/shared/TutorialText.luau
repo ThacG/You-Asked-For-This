@@ -146,7 +146,7 @@ Text.More = { -- the clock has run out. The last one comes again and again
 	{ text = "Time is up! Oh, wait. I found another minute in my drawer.", mood = "Surprised" },
 	{ text = "Here, one more minute. I have a very big drawer.", mood = "Happy" },
 } :: { Line }
-Text.Bumps = { "Boing! Back to the flag. Try again!", "Boing! The toy says sorry.", "Its spring is getting tired. Now it is slow." }
+Text.Bumps = { "Boing! Back to the door. Try again!", "Boing! The toy says sorry.", "Its spring is getting tired. Now it is slow." }
 Text.Deeper = { text = "Brave! I like that. But the first day ends at home. Press HOME.", mood = "Surprised" } :: Line
 
 Text.Notices = {

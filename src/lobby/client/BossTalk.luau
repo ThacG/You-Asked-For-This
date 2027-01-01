@@ -24,6 +24,8 @@ export type Options = {
 	name: string?, order: number?,
 	fill: ((string) -> string)?, -- puts the keys of this device into a line, see TutorialText.fill
 	talking: ((boolean) -> ())?, -- he begins, and he is done
+	feel: ((string, boolean) -> ())?, -- his face right now, and whether he is saying something. For his body, see BossBody
+	line: ((number) -> ())?, -- this line begins
 }
 export type Talk = {
 	say: (lines: { Line }, done: (() -> ())?) -> (), -- cuts off what he was saying
@@ -108,6 +110,13 @@ function BossTalk.new(options: Options?): Talk
 	local done: (() -> ())? = nil
 	local plan: Typing.Plan? = nil
 	local mood = Typing.mood(nil)
+	local felt, spoke = "", false
+	local function feel(name: string, speaking: boolean)
+		if set.feel and (name ~= felt or speaking ~= spoke) then
+			felt, spoke = name, speaking
+			set.feel(name, speaking)
+		end
+	end
 	local time, index, finished, rest = 0, 0, false, 0
 	local card: Frame
 
@@ -198,13 +207,15 @@ function BossTalk.new(options: Options?): Talk
 		finished, rest = true, 0
 		words.Text, words.MaxVisibleGraphemes, go.Visible = now.final, -1, true
 		moving.Position = UDim2.new()
-		Icons.face(face, if mood.face == "Phone" then "Phone" else mood.face)
+		Icons.face(face, mood.face)
+		feel(mood.face, false)
 	end
 	local function stop(act: boolean)
 		local after = done
 		local was = plan ~= nil
 		lines, at, plan, done = {}, 0, nil, nil
 		Ui.show(strip, home, false, Vector2.zero)
+		feel("Calm", false)
 		drawHint()
 		if was and set.talking then
 			set.talking(false)
@@ -227,6 +238,9 @@ function BossTalk.new(options: Options?): Talk
 		words.TextSize = Kit.size(most, ROOM, LARGE, ROWS) -- for the longest it will ever be, so nothing jumps
 		words.Text, words.MaxVisibleGraphemes, go.Visible = now.states[1], 0, false
 		Icons.face(face, mood.face)
+		if set.line then
+			task.spawn(set.line, number)
+		end
 		local cry = line.sound or mood.cry
 		if cry then
 			voice(cry, GREET[cry] or 0.5, 1)
@@ -283,6 +297,7 @@ function BossTalk.new(options: Options?): Talk
 			end
 			words.MaxVisibleGraphemes = current.letters
 			local typing = not current.wait and not current.erase and time - current.at < 0.1
+			feel(mood.face, typing)
 			Icons.face(face, if typing and math.floor(time * (if calm then 3 else 8)) % 2 == 0 then "Talk" else mood.face)
 			local shake = if calm then 0 elseif current.erase then 1.5 elseif mood.face == "Angry" then 2 else 0
 			moving.Position = UDim2.fromOffset(math.sin(time * 61) * shake, math.cos(time * 47) * shake)

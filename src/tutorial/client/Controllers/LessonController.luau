@@ -17,6 +17,7 @@ local Wire = require(Client:WaitForChild("Wire"))
 local ChoiceView = require(Client:WaitForChild("ChoiceView"))
 local DiplomaView = require(Client:WaitForChild("DiplomaView"))
 local FormView = require(Client:WaitForChild("FormView"))
+local BossController = require(script.Parent:WaitForChild("BossController"))
 local LegsController = require(script.Parent:WaitForChild("LegsController"))
 local PocketController = require(script.Parent:WaitForChild("PocketController"))
 local SceneController = require(script.Parent:WaitForChild("SceneController"))
@@ -63,6 +64,7 @@ function LessonController.Start()
 	local form: FormView.View, choice: ChoiceView.View, diploma: DiplomaView.View
 	local talk: BossTalk.Talk
 	local talking, leaving, asked = false, false, 0
+	local tags = 0 -- how many tags to press are on the screen
 
 	local function cover() -- one thing at a time: no tags and no thumb buttons under a paper
 		local paper = talking or form.panel.Visible or choice.panel.Visible or diploma.panel.Visible
@@ -98,6 +100,15 @@ function LessonController.Start()
 		talking = function(on)
 			talking = on
 			cover()
+			if not on then
+				BossController.Back()
+			end
+		end,
+		feel = BossController.Feel,
+		line = function(number)
+			if number == 4 then -- hello is said, now it is their turn
+				BossController.Back()
+			end
 		end,
 	})
 	for _, view in { form, choice, diploma } :: { any } do
@@ -108,8 +119,9 @@ function LessonController.Start()
 	end)
 
 	-- The clock of the capsule
-	local clock = Ui.make("Frame", { Name = "Clock", AnchorPoint = Vector2.new(1, 0), Position = UDim2.new(1, -12, 0, 76), Size = UDim2.fromOffset(150, 64), BackgroundTransparency = 1, Visible = false }, gui)
-	Kit.fit(gui, clock)
+	local wall = Kit.gui("LessonClock", 9) -- its own, because the papers move the other one up beside the buttons of Roblox
+	local clock = Ui.make("Frame", { Name = "Clock", AnchorPoint = Vector2.new(1, 0), Position = UDim2.new(1, -12, 0, 62), Size = UDim2.fromOffset(150, 64), BackgroundTransparency = 1, Visible = false }, wall)
+	Kit.fit(wall, clock)
 	Kit.piece(clock, "Scrap", 0, 0, 150, 64, Kit.CUT.Sky, 1, 2, 4)
 	Kit.text(clock, Text.Clock, 6, 4, 138, 20, 15, Kit.CUT.Ink, Enum.TextXAlignment.Center, Kit.COMIC)
 	local left = Kit.text(clock, "", 6, 22, 138, 38, 32, Kit.CUT.Ink, Enum.TextXAlignment.Center, Kit.COMIC)
@@ -149,7 +161,7 @@ function LessonController.Start()
 		diploma.draw(view.reward)
 		local target = Steps.target(Wire.state(view))
 		talk.point(if target then function()
-			return if talking then nil else SceneController.spot(target)
+			return if talking or tags > 0 then nil else SceneController.spot(target)
 		end else nil)
 		clock.Visible = view.ends ~= nil and not view.over
 		if id ~= shown then
@@ -188,6 +200,18 @@ function LessonController.Start()
 			end
 		end)
 	end)
+	ProximityPromptService.PromptShown:Connect(function()
+		tags += 1
+	end)
+	ProximityPromptService.PromptHidden:Connect(function()
+		tags = math.max(0, tags - 1)
+	end)
+	while not Wire.view do
+		task.wait()
+	end
+	if (Wire.view :: Wire.View).task == "Walk" then
+		BossController.Film()
+	end
 	Wire.follow(draw)
 	Wire.hear(function(what, value)
 		local view = Wire.view
