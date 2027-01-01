@@ -17,13 +17,15 @@ Update the section below before stopping and after each milestone, since a limit
 
 **The [big update](../plans/BIG_UPDATE.md) is stopped, on Thac's word.** **Only task 0, the sounds, runs again since 19:35**, on Thac's word, with three helpers. Do not go on with anything else unless Thac says so. The state of every task is in that list.
 
-**Three release files wait for Thac**: Tutorial (a new place), Capsule Run and Lobby, with the clicks in the [tester release](../TESTER_RELEASE.md). Before that two sound packs, Pack9.ogg and Pack10.ogg in Downloads/DoubleG Upload, which only Thac can upload. With the two numbers: copy assets/.local/Upload/published_sounds.with_pack9.json over assets/published_sounds.json, run `sounds.py done` for both, `book.py`, give the experience the right to use them, point `CUES` in MoodController to `Closing<Place>` for the 16 places that have one, pack again and put the code into the three files.
+**The big update is online since 20:39**: Tutorial (place 124443130075415, 8 per server), Capsule Run version 12, Lobby version 20, with the sound packs 9, 10 and 11. It contains the airport, the jungle, the swimming pool and wave 7. The trips between the three places and two real players are untested until Thac has played.
+
+**Sounds:** one hearing of 8 or more is enough. A sound whose same file got a much lower mark in another hearing counts as failed and is made again (Thac). What passes from now on goes into pack 12: `sounds.py pack`, copy it to Downloads/DoubleG Upload, Thac uploads it and sends the number, `sounds.py done`, `book.py`, the right to use it through a Studio window that shows one of our published places, code packs and release files again. `python scripts/quality/sounds.py` lists what is open. Forty finished sounds were never played because the code still named their stand-ins. Check that whenever a sound is finished.
 
 | Work | State when it stopped |
 | --- | --- |
-| Airport | Finished, passed with 8.5, uploaded, no longer held back. **Not in the three release files**, which were built before it. It comes with the next ones |
-| Jungle | Finished with 8.4, uploaded. Not in the three release files |
-| Swimming pool | Finished with 8.4, uploaded. Not in the three release files. Waves, slides and duck not tested with two players |
+| Airport | Finished, passed with 8.5, online |
+| Jungle | Finished with 8.4, online |
+| Swimming pool | Finished with 8.4, online. Waves, slides and duck not tested with two players |
 | Zoo | Rules, map, server and screen merged and tested without Studio, held back. Its six items pass and are not uploaded. **Models unfinished:** 8 of 32 are built (the animals, scripts/blender/zoo/animals.py), none is rated. Hippo, meerkat, lion and lion's head break the strict size or triangle check of `go.py --audit`. The last bake of the helper was blocked by auto mode because it had loosened that check just before. The check is strict again, and baking needs Thac's yes. Some triangle limits in solids.py were raised, look at them first. 24 pieces are not begun. No test walks the stairs of the lookout yet |
 | Cruise ship | Pictures pass, the six items are built and pass (8.2 to 8.5), not uploaded. No rules, no map, no models. The building plan is in [more words](../plans/MORE_WORDS.md#cruise-ship-in-detail), untried |
 | Theme park, western town | Only an idea and one picture each (9.2 and 9.1). Thac has not seen them |

@@ -12,7 +12,9 @@ How the game gets from this repository to testers. The lobby and the capsule run
 
 Step 3 decides what people get when they press Play. An agent never does it without a yes from Thac.
 
-## The big update · files of 1 January 2027, evening · waiting for Thac
+## The big update · published by Thac on 1 January 2027 at 20:39
+
+Tutorial (new, place 124443130075415, 8 players per server), Capsule Run version 12 and Lobby version 20. Old servers restarted at 20:42.
 
 Three places this time. They share their saved data, so publish all of them one right after the other.
 
