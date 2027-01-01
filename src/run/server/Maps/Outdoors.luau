@@ -24,6 +24,8 @@ local Tomb = require(script.Parent.Tomb)
 local SweetsBuild = require(script.Parent.Sweets)
 local Vines = require(script.Parent.Vines)
 local Vale = require(script.Parent.Parent.Open.Vale)
+local Park = require(script.Parent.Parent.Open.Park)
+local ZooBuild = require(script.Parent.ZooBuild)
 local Jungle = require(ReplicatedStorage.Run.Jungle)
 local Town = require(script.Parent.Parent.Open.Town)
 local TombPlan = require(ReplicatedStorage.Run.Tomb)
@@ -376,6 +378,9 @@ function Outdoors.Build(threshold: CFrame, seed: number, options: Options?, id: 
 	-- The gorge of the jungle with everything that crosses it, the vines, the platforms, the plants and the stone. JungleActs works them.
 	local wild = if plan.vale then Vines.build(group("Jungle"), threshold, FEET, plan, place, block) else nil
 
+	-- The track, the gates, the levers and everything that moves in the zoo. ZooActs works them.
+	local cages = if plan.zoo then ZooBuild.build(group("Zoo"), threshold, FEET, plan, place, block) else nil
+
 	-- The ice of the lake, one slab for every square that can give way, and the dark water under it. ArcticActs opens and closes them.
 	local ice: { [number]: BasePart } = {}
 	local lake = plan.lake
@@ -683,7 +688,7 @@ function Outdoors.Build(threshold: CFrame, seed: number, options: Options?, id: 
 				return false
 			end
 		end
-		return not (plan.lake and Cold.cell(plan.lake, x, z)) and not (plan.river and Candy.near(plan.river, x, z) < Candy.Half + 5) and not (plan.volcano and (Volcano.stream(plan.volcano, x, z) or z > Volcano.Back - 10)) and not (plan.vale and (Jungle.off(plan.vale, x, z, 2) or not Vale.clear(plan.vale, { x = x, z = z, w = 3, d = 3 }, true)))
+		return not (plan.lake and Cold.cell(plan.lake, x, z)) and not (plan.river and Candy.near(plan.river, x, z) < Candy.Half + 5) and not (plan.volcano and (Volcano.stream(plan.volcano, x, z) or z > Volcano.Back - 10)) and not (plan.vale and (Jungle.off(plan.vale, x, z, 2) or not Vale.clear(plan.vale, { x = x, z = z, w = 3, d = 3 }, true))) and not (plan.zoo and not Park.clear(plan.zoo, { x = x, z = z, w = 3, d = 3 }))
 	end
 	for _, room in plan.rooms do
 		for _ = 1, if room.wide and room.id > 1 then room.w * room.h else 0 do
@@ -746,6 +751,8 @@ function Outdoors.Build(threshold: CFrame, seed: number, options: Options?, id: 
 		local on: BasePart
 		if one.thing then
 			on = homes[one.thing]:FindFirstChild(plan.things[one.thing].kind) :: BasePart
+		elseif cages then
+			on = cages.gadget(one, i)
 		elseif one.kind == "Lever" then
 			local at = place(Vector3.new(one.x, FEET + 4.6, one.z)) * face
 			on = block(places[one.room], "Lever", Vector3.new(1.8, 3.4, 1.4), at * CFrame.new(0, 0, 0.7), MINT, { Transparency = if ShopDress.Has("CellLever") then 1 else 0, CanCollide = false, CanQuery = false })
@@ -778,7 +785,7 @@ function Outdoors.Build(threshold: CFrame, seed: number, options: Options?, id: 
 			end
 		end
 	end
-	local gate: ((Instance, any) -> Instance)?
+	local gate: ((Instance, any) -> Instance)? = if cages then cages.gate else nil
 	if land.walled then
 		grille(group("GateRaised"), place(Vector3.new(0, FEET + 13.6, Field.Ring)))
 		gate = function(parent: Instance, rect: any): Instance
@@ -809,7 +816,7 @@ function Outdoors.Build(threshold: CFrame, seed: number, options: Options?, id: 
 	-- What lies lower is worth more.
 	local worth = if plan.volcano then function(at: Vector3): number
 		return Volcano.Worth[Volcano.terrace(at.Z)]
-	end elseif land.walled or plan.town then Decks.worth else nil
+	end elseif land.walled or plan.town or plan.zoo then Decks.worth else nil
 
 	local loot = {}
 	for _, spot in plan.loot do
@@ -826,7 +833,7 @@ function Outdoors.Build(threshold: CFrame, seed: number, options: Options?, id: 
 		objective = { Vector3.new(plan.chicken.x, 1.5, plan.chicken.z) },
 		setback = { near = Vector3.new(0, 3, 8), far = Vector3.new(0, 3, 8) },
 		seconds = plan.seconds, lootShare = 2.5, calm = true, float = 12,
-		id = id, gadgets = gadgets, rooms = places, tomb = room, shelters = shelters, flatten = flatten, gate = gate, ice = ice, candy = sweets, jungle = wild, worth = worth,
+		id = id, gadgets = gadgets, rooms = places, tomb = room, shelters = shelters, flatten = flatten, gate = gate, ice = ice, candy = sweets, jungle = wild, zoo = cages, worth = worth,
 	}
 end
 

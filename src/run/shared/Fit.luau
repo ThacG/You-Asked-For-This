@@ -38,6 +38,7 @@ Fit.Rows = {
 		Jungle = { high = 16, wide = 12, has = { Ground = true, Lamps = true, Roof = true, Sky = true } },
 		Moon = { high = 16, wide = 12, has = { Ground = true, Lamps = true, Roof = true, Sky = true } },
 		Arctic = { high = 16, wide = 12, has = { Ground = true, Lamps = true, Roof = true, Sky = true } },
+		Zoo = { high = 16, wide = 12, has = { Ground = true, Lamps = true, Roof = true, Sky = true } },
 		Castle = { high = 16, wide = 12, has = { Ground = true, Lamps = true, Roof = true, Sky = true } },
 		Cavern = { high = 14, wide = 12, has = { Ground = true, Lamps = true, Roof = true } },
 		-- Under the open sky. The lamp is the sun, and what is too big for a building walks about at full size.

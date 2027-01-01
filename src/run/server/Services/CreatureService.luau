@@ -72,6 +72,8 @@ CreatureService.Apart = nil :: ((BasePart, number, number, number) -> boolean)? 
 CreatureService.Drop = nil :: ((Player) -> ())? -- set by ContractService: lets go of what the contract has them carry
 CreatureService.Strike = nil :: ((Hunter.Strike, number) -> ())? -- set by ContractService: an attack that is marked on the floor, and how strong it is
 CreatureService.Landed = nil :: ((Vector3, Player?) -> ())? -- set by PyramidService: something thrown came down here
+CreatureService.Unseen = nil :: ((Player) -> boolean)? -- set by ZooActs: nobody that hunts notices them right now
+CreatureService.Louder = nil :: ((number, number) -> number)? -- set by ZooActs: how much farther a noise carries from there
 CreatureService.Ground = nil :: ((number, number) -> number)? -- set by AirportActs: how much higher the floor is there than the map says
 CreatureService.Loot = nil :: ((number) -> ())? -- set by CurseService: a pirate found this
 CreatureService.Chest = nil :: Grid.Point? -- where he takes it, for as long as there is room
@@ -980,6 +982,7 @@ function CreatureService.Noise(kind: string, position: Vector3, loud: number, by
 	end
 	if scene then
 		local x, z = toMap(position)
+		loud *= if CreatureService.Louder then CreatureService.Louder(x, z) else 1
 		if NerveService.Place() == "Museum" and loud == 130 and kind ~= "Song" then
 			CreatureService.Trip(x, z, 5, 1, "Laser")
 		end
@@ -1113,7 +1116,7 @@ local function people(clock: number, dark: boolean?): { Brain.Person }
 	local list = {}
 	for _, player in Players:GetPlayers() do
 		local root = Body.root(player)
-		if root and not CapsuleService.Contains(root.Position) and not player:GetAttribute("Hidden") and not player:GetAttribute("Sheltered") and not player:GetAttribute("Swallowed") and not player:GetAttribute("Frozen") and not player:GetAttribute("Flight") and not player:GetAttribute("Detention") and not player:GetAttribute("Pawed") and not player:GetAttribute("Whirled") and not player:GetAttribute("Bubble") and not player:GetAttribute("Turtle") then
+		if root and not CapsuleService.Contains(root.Position) and not (CreatureService.Unseen and CreatureService.Unseen(player)) and not player:GetAttribute("Hidden") and not player:GetAttribute("Sheltered") and not player:GetAttribute("Swallowed") and not player:GetAttribute("Frozen") and not player:GetAttribute("Flight") and not player:GetAttribute("Detention") and not player:GetAttribute("Pawed") and not player:GetAttribute("Whirled") and not player:GetAttribute("Bubble") and not player:GetAttribute("Turtle") then
 			local x, z = toMap(root.Position)
 			local look = CapsuleService.Threshold:VectorToObjectSpace(root.CFrame.LookVector)
 			local lookX, lookZ, seen = -look.X, look.Z, looks[player]
@@ -1128,7 +1131,7 @@ local function people(clock: number, dark: boolean?): { Brain.Person }
 				speed = (before.speed + math.min(pace, 30)) / 2 -- one lag spike is not a sprint
 			end
 			last[player] = { x = x, z = z, at = clock, speed = speed }
-			table.insert(list, { id = player.UserId, x = x, z = z, speed = speed, crouched = player:GetAttribute("Gait") == "Sneak", sprints = player:GetAttribute("Gait") == "Sprint", unlit = dark and player:GetAttribute("TorchOff") == true, quiet = (player:GetAttribute("PerkQuiet") or 1) * Ailments.loud(player:GetAttribute("Clung") :: number?) * (if (player:GetAttribute("Rush") or 0) > workspace:GetServerTimeNow() then 2 else 1), big = Ailments.seen(player:GetAttribute("HeadSize") or 1) * (if player:GetAttribute("EggGlow") then Volcano.Egg else 1), lookX = lookX, lookZ = lookZ, high = high(player, root), it = player:GetAttribute("It") == true or nil, laced = player:GetAttribute("Laced") == true or nil,
+			table.insert(list, { id = player.UserId, x = x, z = z, speed = speed, crouched = player:GetAttribute("Gait") == "Sneak", sprints = player:GetAttribute("Gait") == "Sprint", unlit = dark and player:GetAttribute("TorchOff") == true, quiet = (player:GetAttribute("PerkQuiet") or 1) * Ailments.loud(player:GetAttribute("Clung") :: number?) * (if (player:GetAttribute("Rush") or 0) > workspace:GetServerTimeNow() then 2 else 1) * (if CreatureService.Louder then CreatureService.Louder(x, z) else 1), big = Ailments.seen(player:GetAttribute("HeadSize") or 1) * (if player:GetAttribute("EggGlow") then Volcano.Egg else 1), lookX = lookX, lookZ = lookZ, high = high(player, root), it = player:GetAttribute("It") == true or nil, laced = player:GetAttribute("Laced") == true or nil,
 				holds = player:GetAttribute("Carrying") ~= nil or StorageService.Held(player) ~= nil or nil, load = #StorageService.Pockets(player.UserId, takable) })
 		else
 			last[player] = nil

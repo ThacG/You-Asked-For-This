@@ -42,6 +42,8 @@ Finds.Acts = {
 	Shy = { near = 16 }, -- it runs from whoever looks, and gives to whoever turns their back, see FindService
 	Listen = { action = "Listen", hold = 0.4, uses = 2, rest = 40, lasts = 20, near = 14 }, -- a joke, and then where the most valuable thing lies, see FindService
 	Linger = { near = 16, wait = 20, reach = 7 }, -- stand still beside it for so many seconds, see FindService
+	Whistle = { action = "Blow", hold = 0.5, uses = 1, near = 14 }, -- shuts every gate of the zoo, see ZooActs
+	Habitat = { action = "Press the button", hold = 0.3, near = 18, wait = 12, reach = 9 }, -- a voice explains whoever stands there. Who listens to the end gets something
 	Golf = { action = "Hit it", hold = 0.3, near = 12 }, -- it flies, and pays when it comes down by the flag
 } :: { [string]: { [string]: any } }
 
@@ -101,6 +103,8 @@ Finds.List = {
 	find("BreakSloth", "Jungle", 6, "Linger", "SLOTH ON A BREAK", "Keep it company. It is worth the wait.", { rank = 5, gifts = 1 }),
 	find("WarmNest", "Volcano", 6, "Nest", "WARM NEST", "Somebody left an egg on the heating."),
 	find("BigPearl", "Underwater", 12, "Clam", "THE BIG PEARL", "It opens for a moment. Do not dawdle.", { main = "GiantClam", rank = 4, gifts = 1 }),
+	find("KeeperWhistle", "Zoo", 10, "Whistle", "KEEPER'S WHISTLE", "Forgotten under a bench. It is very strict.", { main = "LeatherBench" }),
+	find("EmptyEnclosure", "Zoo", 7, "Habitat", "EMPTY ENCLOSURE", "The sign says who lives here. It is you.", { main = "HabitatSign", set = { "ZooWallHalf", "ZooWallHalf" }, rank = 4, gifts = 3 }),
 	find("PassingWhale", "Underwater", 6, "Whale", "PASSING WHALE", "It sings, and everybody breathes again."),
 } :: { Find }
 
@@ -136,6 +140,7 @@ Finds.Notices = {
 	FindParrot = { "SQUAWK", "Yellow: the most valuable thing out here.", "info" },
 	FindSloth = { "FINALLY", "It has handed you something. Slowly.", "good" },
 	FindSneeze = { "BLESS YOU", "Everything went one step up the hill.", "good" },
+	FindEmptyEnclosureEnd = { "VERY ACCURATE", "It thanks you for listening.", "good" },
 	FindClamShut = { "CLOSED FOR LUNCH", "Wait until the clam opens.", "info" },
 	FindClamHeld = { "GOTCHA", "The clam holds your hand and giggles.", "info" },
 } :: { [string]: { string } }

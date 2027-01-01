@@ -25,6 +25,7 @@ local StateService = require(script.Parent.StateService)
 local StorageService = require(script.Parent.StorageService)
 local Volcano = require(ReplicatedStorage.Run.Volcano)
 local World = require(script.Parent.DepthWorld)
+local Zoo = require(ReplicatedStorage.Run.Zoo)
 local Tally = require(script.Parent.Parent.Tally)
 
 Finds.Ready = function(kind: string): boolean
@@ -33,13 +34,14 @@ end
 
 local FindService = {}
 
+FindService.Whistle = nil :: (() -> ())? -- set by ZooActs: shuts every gate
 FindService.Target = nil :: (() -> Vector3?)? -- set by ContractService: where the objective is
 
 type Shy = { body: Model, x: number, z: number, way: number, trust: { [any]: number }, last: number?, open: (number, number) -> boolean }
 type Golf = { ball: BasePart, open: (number, number) -> boolean, from: { x: number, z: number }?, to: { x: number, z: number }?, since: number?, by: Player? }
 type Item = {
 	row: Finds.Find, act: { [string]: any }, at: any, part: BasePart, prompt: ProximityPrompt?, home: Instance?, stand: CFrame,
-	used: number, readyAt: number, met: boolean, shy: Shy?, golf: Golf?, gone: boolean, had: { [number]: boolean }, warm: number?, cake: Candy.Cake?, candles: { BasePart }?, lifted: { [Player]: number }?, player: Player?, playing: number?, passes: number?, passAt: number?, still: { [Player]: { at: Vector3, since: number } }?,
+	used: number, readyAt: number, met: boolean, shy: Shy?, golf: Golf?, gone: boolean, had: { [number]: boolean }, warm: number?, cake: Candy.Cake?, candles: { BasePart }?, lifted: { [Player]: number }?, player: Player?, playing: number?, passes: number?, passAt: number?, still: { [Player]: { at: Vector3, since: number } }?, talks: { by: Player, since: number, line: number }?,
 }
 type Scene = { map: any, ctx: any, reward: number, random: Random, items: { Item }, lookAt: number, seeUntil: number, bestUntil: number?, hushUntil: number, hush: number }
 local scene: Scene?
@@ -564,6 +566,53 @@ local function linger(now: Scene, item: Item, clock: number)
 	item.part:SetAttribute("Waited", math.floor(longest / item.act.wait * 20) / 20)
 end
 
+function acts.Whistle(_, item)
+	if item.used > 0 or not FindService.Whistle then
+		return
+	end
+	item.used = 1
+	did(item)
+	close(item)
+	FindService.Whistle()
+	everybody("ZooWhistled")
+end
+
+-- The recorded voice explains whoever pressed the button to the crew. What it says is what the server has seen of them.
+function acts.Habitat(_, item, player)
+	if player and not item.talks then
+		item.talks = { by = player, since = workspace:GetServerTimeNow(), line = 0 }
+		if item.prompt then
+			item.prompt.Enabled = false
+		end
+		item.readyAt = math.huge
+		StateService.Tell(player, "ZooHabitat")
+	end
+end
+
+local function habits(now: Scene, item: Item, clock: number)
+	local talks = item.talks :: any
+	local player: Player = talks.by
+	local root = if player.Parent then Body.root(player) else nil
+	if not root or (root.Position - item.part.Position).Magnitude > item.act.reach then -- it only speaks about somebody who is there
+		item.talks, item.readyAt = nil, clock + 2
+		item.part:SetAttribute("Says", nil)
+		return
+	end
+	local lines = #Zoo.Habits
+	local line = math.floor((clock - talks.since) / item.act.wait * lines) + 1
+	if line > lines then
+		item.talks = nil
+		item.part:SetAttribute("Says", nil)
+		acts.Chest(now, item, player)
+		StateService.Tell(player, "FindEmptyEnclosureEnd")
+	elseif line ~= talks.line then
+		talks.line = line
+		item.part:SetAttribute("Says", string.format(Zoo.Habits[line], Zoo.habit(line, #StorageService.Pockets(player.UserId, function()
+			return true
+		end), player:GetAttribute("Gait") == "Sneak")))
+	end
+end
+
 function acts.Hush(now, item)
 	local clock = workspace:GetServerTimeNow()
 	now.hushUntil, now.hush = clock + item.act.lasts, item.act.sight
@@ -769,6 +818,9 @@ function FindService.Step(clock: number)
 		end
 		if item.row.act == "Linger" and not item.gone then
 			linger(now, item, clock)
+		end
+		if item.talks and not item.gone then
+			habits(now, item, clock)
 		end
 		if item.playing and not item.gone then
 			play(item)

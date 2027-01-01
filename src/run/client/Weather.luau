@@ -103,6 +103,14 @@ Weather.Places = {
 		sky = "Harvest", lean = 34,
 		drone = "RoomForest", loud = 0.35,
 	},
+	-- A clear night with a full moon over wet paths, warm lamps and the green iron of the aviary.
+	Zoo = {
+		day = look("48526E", "6878A4", 0.95, 15.7, 0.25, 1.2, "3A4E7C", "182446", 0, 0, "46506C", 0.03),
+		dusk = look("38405A", "525F88", 0.6, 15.8, 0.32, 1.6, "2C3C66", "121B38", 0, 0, "343C54", 0),
+		dark = look("11131C", "181B28", 0.12, 0.2, 0.42, 1.4, "1C2238", "0A0C16", 0, 0, "1A1E2E"),
+		sky = "Moon", lean = 60,
+		drone = "RoomForest", loud = 0.3, -- until it has a sound of its own
+	},
 	-- Black sky and a hard white sun: no air, so no haze and no clouds. The big blue planet is drawn by MoonController.
 	Moon = {
 		day = look("50546E", "7C809C", 2.4, 14.5, 0, 0, "101018", "08080E", 0, 0, "FFFFFF"),

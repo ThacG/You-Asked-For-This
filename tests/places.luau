@@ -84,6 +84,12 @@ return function(ids: { string }, of: (string) -> any, Gadgets: any, Places: any,
 				check("every can can be reached", #list == row.least)
 			elseif row.only == "Vines" then
 				check("the jungle needs no gadgets", #list == 0)
+			elseif row.only == "Cages" then
+				local count: { [string]: number } = {}
+				for _, one in list do
+					count[one.kind] = (count[one.kind] or 0) + 1
+				end
+				check("a lever for every animal, a trough for all but one, three buckets and two levers for the treasure", #list == row.least and count.ZooLever == 8 and count.ZooFeeder == 7 and count.ZooBin == 3 and count.ZooTwin == 2)
 			elseif row.only == "Prints" then
 				check("the moon needs no gadgets", #list == 0)
 			elseif row.only == "Ceiling" then

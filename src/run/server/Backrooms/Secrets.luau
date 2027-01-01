@@ -7,6 +7,7 @@ local Finds = require(Run.Finds)
 local Furniture = require(Run.Furniture)
 local Corn = require(script.Parent.Parent.Open.Corn)
 local Field = require(script.Parent.Parent.Open.Field)
+local Park = require(script.Parent.Parent.Open.Park)
 local Frozen = require(script.Parent.Parent.Open.Frozen)
 local Candy = require(Run.Candy)
 local Jungle = require(Run.Jungle)
@@ -289,6 +290,8 @@ local function dry(plan: any, x: number, z: number, wide: number): boolean
 		return Crater.clear(plan.volcano, { x = x, z = z, w = wide * 2, d = wide * 2 }, true)
 	elseif plan.vale then -- not in the gorge, in the temple, in front of its stone or beside a plant
 		return not Jungle.off(plan.vale, x, z, wide + 2)
+	elseif plan.zoo then -- out on the lawn, not in an enclosure or on the track
+		return Park.clear(plan.zoo, { x = x, z = z, w = wide * 2, d = wide * 2 })
 	end
 	return true
 end
@@ -299,7 +302,7 @@ local function zone(random: Random, plan: any, layout: any, row: Finds.Find, bef
 		about[wish.kind] = true
 	end
 	for _, room in plan.rooms do
-		if room.kind == plan.land.rest and not taken[room.id] and room.box.x ^ 2 + room.box.z ^ 2 >= Secrets.Away ^ 2 and not within(room.box, plan.chicken) and not within(room.box, plan.hunter) then
+		if (room.kind == plan.land.rest or (plan.zoo and room.kind == "Plaza")) and not taken[room.id] and room.box.x ^ 2 + room.box.z ^ 2 >= Secrets.Away ^ 2 and not within(room.box, plan.chicken) and not within(room.box, plan.hunter) then
 			table.insert(rooms, room)
 		end
 	end

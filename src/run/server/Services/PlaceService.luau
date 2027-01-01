@@ -13,6 +13,7 @@ local VolcanoActs = require(script.Parent.Parent.VolcanoActs)
 local DeepActs = require(script.Parent.Parent.DeepActs)
 local MoonActs = require(script.Parent.Parent.MoonActs)
 local JungleActs = require(script.Parent.Parent.JungleActs)
+local ZooActs = require(script.Parent.Parent.ZooActs)
 local Body = require(script.Parent.Parent.Body)
 local CapsuleService = require(script.Parent.CapsuleService)
 local CastleActs = require(script.Parent.Parent.CastleActs)
@@ -196,7 +197,7 @@ local function gate(now: Job, shift: number, closed: boolean)
 		if spot.at.shift == shift then
 			spot.part:SetAttribute("Closed", closed)
 			if spot.prompt then
-				spot.prompt.ActionText = if closed then "Open gate" else "Drop gate"
+				spot.prompt.ActionText = if closed then "Open gate" else now.row.shuts or "Drop gate"
 			end
 		end
 	end
@@ -617,7 +618,7 @@ acts.Offers = {
 -- -----------------------------------------------------------------------------------------------------------------
 
 local tools = {
-	toMap = toMap, everybody = everybody, rest = rest, pull = pull, soak = soak, wade = wade, dry = dry,
+	toMap = toMap, everybody = everybody, rest = rest, pull = pull, gate = gate, soak = soak, wade = wade, dry = dry,
 	hit = function(player: Player, hurts: number, why: string): boolean
 		return PlaceService.Hit ~= nil and PlaceService.Hit(player, hurts, why, nil)
 	end,
@@ -632,7 +633,7 @@ local tools = {
 		end
 	end,
 }
-for _, more in { PlaceActs, OpenActs, FarmActs, CastleActs, ArcticActs, HotelActs, CandyActs, VolcanoActs, DeepActs, MoonActs, AirportActs, JungleActs } do
+for _, more in { PlaceActs, OpenActs, FarmActs, CastleActs, ArcticActs, HotelActs, CandyActs, VolcanoActs, DeepActs, MoonActs, AirportActs, JungleActs, ZooActs } do
 	for only, act in more(tools) do
 		acts[only] = act
 	end

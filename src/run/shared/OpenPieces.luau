@@ -195,6 +195,7 @@ return {
 	GuestDoor = { w = 7, d = 1.5, h = 10, class = "Firm", made = "Wood", color = "663727", solids = { { -3.25, 4.5, 0, 0.5, 9, 1.5 }, { 3.25, 4.5, 0, 0.5, 9, 1.5 }, { 0, 9.5, 0, 7, 1, 1.5 } }, moving = { { "GuestLeaf", 0, 4.5, 0, 0 } } },
 	GuestLeaf = { w = 6, d = 0.5, h = 9, class = "Firm", made = "Wood", color = "2F7F7A", solids = {  } },
 	GumballMachine = { w = 5, d = 5, h = 10, class = "Firm", made = "Metal", color = "D8403A", solids = { { 0, 2, 0, 4, 4, 4 }, { 0, 7, 0, 5, 6, 5 } } },
+	HabitatSign = { w = 6, d = 2, h = 6, class = "Firm", made = "Wood", color = "8A6540", solids = { { 0, 3, 0, 5.6, 6, 1 } } },
 	HallColumn = { w = 3, d = 2, h = 17, class = "Fixed", made = "Stone", color = "D9CFC0", solids = { { 0, 8.5, 0, 3, 17, 2 } } },
 	HallRoof = { w = 80, d = 20, h = 16, class = "Fixed", made = "Metal", color = "B68A47", solids = { { 0, 15, 0, 80, 2, 20 } } },
 	HammockCamp = { w = 14, d = 7, h = 9, class = "Firm", made = "Cloth", color = "D8743A", solids = { { -6, 4, 0, 1.4, 8, 1.4 }, { 6, 4, 0, 1.4, 8, 1.4 }, { 0, 1.6, -2, 4, 3.2, 2.6 } } },

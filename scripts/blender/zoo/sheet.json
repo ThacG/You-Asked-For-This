@@ -164,6 +164,10 @@
   "ZooTrack": {
    "class": "normal",
    "most": 600
+  },
+  "HabitatSign": {
+   "class": "normal",
+   "most": 1500
   }
  }
 }

@@ -31,6 +31,7 @@ Traps.Puddle = {
 	Cavern = { "CAVE MUD", "46423E" }, Arctic = { "SLUSH", "B7CEDA" }, Moon = { "SOFT DUST", "8D8F96" },
 	Underwater = { "SEAWEED", "2F6B44" }, Volcano = { "HOT TAR", "3A2620" },
 	Jungle = { "MUD HOLE", "5A3E22" },
+	Zoo = { "BANANA SKINS", "E8C83C" },
 } :: { [string]: { string } }
 
 function Traps.meets(difficulty: number): number

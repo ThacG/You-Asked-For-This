@@ -263,6 +263,14 @@ Items.Places = {
 		{ trait = "Fragile", name = "China skull", value = 170, size = Vector3.new(1.2, 1.2, 1.4), color = hex("F4F1E8") },
 		{ trait = "Treasure", name = "Final payslip", value = 400, size = Vector3.new(1.4, 1.6, 0.4), color = hex("D9C27A") },
 	},
+	Zoo = {
+		{ trait = "Roll", name = "Feeding schedule", value = 12, size = Vector3.new(1.8, 0.7, 0.7), color = hex("E8D9B0") },
+		{ trait = "Loud", name = "Recording of a peacock", value = 26, size = Vector3.new(1.3, 1, 0.5), color = hex("2F7FA8") },
+		{ trait = "Glow", name = "Firefly jar", value = 48, size = Vector3.new(0.9, 1.5, 0.9), color = hex("E8F06A") },
+		{ trait = "Heavy", name = "Stone elephant, small", value = 93, size = Vector3.new(1.8, 2.1, 2.2), color = hex("9A968C") },
+		{ trait = "Fragile", name = "Ostrich egg", value = 170, size = Vector3.new(1.2, 1.5, 1.2), color = hex("F2E8D0") },
+		{ trait = "Treasure", name = "The golden giraffe", value = 375, size = Vector3.new(0.9, 2, 1.1), color = hex("FFC933") },
+	},
 } :: { [string]: { any } }
 
 Items.ByRarity = {} :: { [string]: { string } } -- the general ones, sorted, so that every server rolls the same

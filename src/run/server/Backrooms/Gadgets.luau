@@ -2,13 +2,14 @@
 -- Where the special things of a place go: lockers to hide in, call buttons, levers and secret paintings. Everybody can reach them, nothing
 -- stands in front of them. Pure rules in map space.
 local Furniture = require(game:GetService("ReplicatedStorage").Run.Furniture)
+local Zoo = require(game:GetService("ReplicatedStorage").Run.Zoo)
 local Volcano = require(game:GetService("ReplicatedStorage").Run.Volcano)
 local Places = require(game:GetService("ReplicatedStorage").Run.Places)
 
 local Gadgets = {}
 
 -- x, z: on the wall, or the front of a thing. outX, outZ: away from it, where people stand. pair: another one in this list.
-export type Gadget = { kind: string, x: number, z: number, outX: number, outZ: number, room: number, thing: number?, shift: number?, pair: number?, lane: number?, last: boolean? } -- last: from the second tunnel of its street
+export type Gadget = { kind: string, x: number, z: number, outX: number, outZ: number, room: number, thing: number?, shift: number?, pair: number?, lane: number?, last: boolean?, yard: number?, food: string? } -- last: from the second tunnel of its street. yard, food: in the zoo
 
 local STAND = 3 -- how far in front of it people stand
 
@@ -277,6 +278,36 @@ function Gadgets.place(id: string, plan: any, layout: any, seed: number): { Gadg
 				if reach(layout, foot, spot.x + way[1] * STAND, spot.z + way[2] * STAND) then
 					table.insert(list, { kind = "Can", x = spot.x, z = spot.z, outX = way[1], outZ = way[2], room = spot.room })
 					break
+				end
+			end
+		end
+		return list
+	elseif only == "Cages" then -- a lever and a hatch for food beside every gate, both out on the path, and the buckets in the kitchen
+		local list = {}
+		local function add(kind: string, yard: any, number: number, u: number, v: number): Gadget
+			local x, z = Zoo.spot(yard, u, v)
+			local one: Gadget = { kind = kind, x = x, z = z, outX = yard.outX, outZ = yard.outZ, room = 1, yard = number }
+			for _, room in plan.rooms do
+				if math.abs(x + yard.outX * STAND - room.box.x) < room.box.w / 2 and math.abs(z + yard.outZ * STAND - room.box.z) < room.box.d / 2 then
+					one.room = room.id
+				end
+			end
+			table.insert(list, one)
+			return one
+		end
+		for i, yard in plan.zoo and plan.zoo.yards or {} do
+			local u = yard.off * yard.side
+			if yard.kind == "Kitchen" then
+				for _, bin in Zoo.Bins do
+					add("ZooBin", yard, i, bin[2], bin[3]).food = bin[1]
+				end
+			elseif yard.kind == "Vault" then
+				add("ZooTwin", yard, i, u - 11, -1.6)
+				add("ZooTwin", yard, i, u + 11, -1.6)
+			else
+				add("ZooLever", yard, i, u + 11, -1.6).shift = yard.shift
+				if Zoo.Likes[yard.kind] then
+					add("ZooFeeder", yard, i, u - 11, -1)
 				end
 			end
 		end

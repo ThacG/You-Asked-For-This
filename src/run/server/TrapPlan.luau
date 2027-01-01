@@ -14,7 +14,9 @@ local Giant = require(script.Parent.Creatures.Giant)
 local Grid = require(script.Parent.Creatures.Grid)
 
 local Jungle = require(Run.Jungle)
+local Zoo = require(Run.Zoo)
 local Vale = require(script.Parent.Open.Vale)
+local Park = require(script.Parent.Open.Park)
 
 local TrapPlan = {}
 
@@ -48,6 +50,8 @@ local function bad(plan: any, x: number, z: number): boolean
 	elseif plan.volcano and not Crater.clear(plan.volcano, { x = x, z = z, w = 5, d = 5 }, true) then
 		return true
 	elseif plan.vale and not (Vale.clear(plan.vale, { x = x, z = z, w = 5, d = 5 }, true) and not Jungle.off(plan.vale, x, z, 2)) then
+		return true
+	elseif plan.zoo and (Zoo.off(plan.zoo, x, z, 3) or not (Park.clear(plan.zoo, { x = x, z = z, w = 5, d = 5 }) or Zoo.at(plan.zoo, "Monkeys", x, z, 3))) then -- banana skins lie about where the monkeys live
 		return true
 	end
 	for _, one in plan.crossings or {} do

@@ -31,6 +31,11 @@ Decks.Rows = {
 		loot = { { -1, 1, 1 }, { 8, 3, 1 }, { -12, -7, 1 } },
 		lamps = { { 0, 20.5, 0, 28, 1 } },
 	},
+	LookoutTower = {
+		floors = { { y = 24, x1 = -3.5, x2 = 7, z1 = -7, z2 = 3.5 }, { y = 24, x1 = -7, x2 = -3.5, z1 = -7, z2 = -2 } },
+		loot = { { 4, -4, 1 }, { 0, -4, 1 } },
+		lamps = { { 0, 27.5, 0, 22, 1 } },
+	},
 } :: { [string]: Row }
 
 Decks.High = 6 -- whatever lies this far over the ground lies upstairs

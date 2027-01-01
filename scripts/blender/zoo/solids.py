@@ -42,6 +42,7 @@ ZooWall 16 2 8 1500 Fixed Stone 9A968C
 ZooWallHalf 8 2 8 900 Fixed Stone 9A968C
 ZooStaffDoor 8 2 10 1200 Fixed Stone 9A968C
 ZooTrack 9 10 .6 600 Fixed Metal 6A6058
+HabitatSign 6 2 6 1500 Firm Wood 8A6540
 """
 
 
@@ -97,6 +98,7 @@ BOX = {
     "MonkeyHut": [st(0, 9, 0, 22, 18, 16)],
     "IceRock": [st(0, 5, -3, 24, 10, 10), st(-7, 9, -3, 10, 6, 10)],
     "GateLever": [st(0, 1, 0, 2.4, 2, 2.4)],
+    "HabitatSign": [st(0, 3, 0, 5.6, 6, 1)],
     "ZooWall": [st(0, 4, 0, 16, 8, 2)],
     "ZooWallHalf": [st(0, 4, 0, 8, 8, 2)],
     "ZooStaffDoor": [st(a * 3.25, 4.5, 0, 1.5, 9, 2) for a in S] + [st(0, 9.4, 0, 8, 1.2, 2)],

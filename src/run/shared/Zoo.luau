@@ -65,6 +65,16 @@ function Zoo.inside(yard: Yard, x: number, z: number, more: number?): boolean
 	return math.abs(u) < Zoo.Wide / 2 - edge and v > edge and v < Zoo.Deep - edge
 end
 
+-- And is it in the one where these live?
+function Zoo.at(park: Park, kind: string, x: number, z: number, more: number?): boolean
+	for _, yard in park.yards do
+		if yard.kind == kind and Zoo.inside(yard, x, z, more) then
+			return true
+		end
+	end
+	return false
+end
+
 function Zoo.gate(yard: Yard): Rect -- the wall that closes it
 	local x, z = Zoo.spot(yard, yard.off * yard.side, Zoo.Wall / 2)
 	return { x = x, z = z, w = if yard.outX ~= 0 then Zoo.Wall else Zoo.Gate, d = if yard.outX ~= 0 then Zoo.Gate else Zoo.Wall }
@@ -246,6 +256,21 @@ function Zoo.long(): number
 	return Zoo.Train.engine + Zoo.Train.count * (Zoo.Train.wagon + Zoo.Train.gap)
 end
 
+-- The train in the world, for the server and for clients. base: the zero of the map on its ground. part: 1 is the engine.
+function Zoo.car(base: CFrame, ring: Ring, nose: number, part: number): CFrame
+	local x, z, dx, dz = Zoo.along(ring, nose - Zoo.behind(part))
+	return base * CFrame.new(-x, 0, z) * CFrame.Angles(0, -math.atan2(dx, dz), 0) -- models look along +Z
+end
+
+-- And its seats: two in every wagon, and after those the ones on the nose.
+function Zoo.sits(base: CFrame, ring: Ring, nose: number, seat: number): CFrame
+	local wagons = Zoo.Train.count * 2
+	if seat <= wagons then
+		return Zoo.car(base, ring, nose, 1 + math.ceil(seat / 2)) * CFrame.new(Zoo.Seats[(seat - 1) % 2 + 1], Zoo.Sit, 0) * CFrame.Angles(0, math.pi, 0)
+	end
+	return Zoo.car(base, ring, nose, 1) * CFrame.new((seat - wagons - (Zoo.Nose + 1) / 2) * 1.5, Zoo.Sit, Zoo.Train.engine / 2 + 1.2) * CFrame.Angles(0, math.pi, 0)
+end
+
 -- Where the nose is: how far along the ring.
 function Zoo.nose(park: Park, seconds: number): (number, number)
 	local gone, speed = Zoo.gone(park.track, seconds)
@@ -295,7 +320,10 @@ end
 
 -- Animals whose gate is broken stroll along the same way, much slower.
 Zoo.Strolls = { Penguins = true, Flamingos = true, Meerkats = true, Monkeys = true } :: { [string]: boolean } -- the others are too comfortable
-Zoo.Stroll = { pace = 3, wide = 5, slow = 0.6 } -- slow: how quick anybody is who pushes past them
+Zoo.Stroll = { pace = 3, wide = 5, slow = 0.6, apart = 6 } -- slow: how quick anybody is who pushes past them
+function Zoo.strolls(ring: Ring, from: number, seconds: number, number: number): (number, number, number, number)
+	return Zoo.along(ring, from + seconds * Zoo.Stroll.pace - number * Zoo.Stroll.apart)
+end
 
 -- The aviary ------------------------------------------------------------------------------------------------------
 
@@ -309,6 +337,17 @@ end
 Zoo.Sprinkler = { every = 12, lasts = 4, wide = 7, slow = 0.65 }
 function Zoo.sprays(seconds: number, number: number): boolean
 	return (seconds + number * 5) % Zoo.Sprinkler.every < Zoo.Sprinkler.lasts
+end
+
+-- The sign of the empty enclosure. Three lines about whoever stands in it.
+Zoo.Habits = { "HABITAT: offices, and wherever there is a %s.", "DIET: cold coffee. Carries %s in its pockets.", "HABITS: %s. Please do not feed." }
+function Zoo.habit(line: number, load: number, sneaks: boolean): string
+	if line == 1 then
+		return "deadline"
+	elseif line == 2 then
+		return if load == 0 then "nothing" elseif load == 1 then "one thing it will not share" else `{load} things it will not share`
+	end
+	return if sneaks then "sneaks, and thinks nobody has noticed" else "runs first and reads signs later"
 end
 
 -- Nothing that somebody needs may be here: on the track, or behind the gate that only opens for two.
