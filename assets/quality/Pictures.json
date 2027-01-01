@@ -2606,5 +2606,45 @@
    "clean": 9.0
   },
   "stamp": "cdd7ae10f63f"
+ },
+ "Concept_FX_CapsuleSteam_A.png": {
+  "kind": "effect",
+  "by": "Claude Code",
+  "faults": [
+   "it is not our capsule, and the cloud of the launch is closed like a carpet"
+  ],
+  "change": [
+   "use the shape of our own capsule"
+  ],
+  "on": "2027-01-01",
+  "marks": {
+   "recognise": 10.0,
+   "brief": 9.0,
+   "style": 9.0,
+   "design": 8.0,
+   "build": 8.0,
+   "clean": 9.0
+  },
+  "stamp": "96074c59aafc"
+ },
+ "Concept_FX_Glow_A.png": {
+  "kind": "effect",
+  "by": "Claude Code",
+  "faults": [
+   "thin strands of mist look like threads from the side, sheets with gaps hold up better"
+  ],
+  "change": [
+   "torn sheets of mist in place of strands"
+  ],
+  "on": "2027-01-01",
+  "marks": {
+   "recognise": 9.0,
+   "brief": 9.0,
+   "style": 9.0,
+   "design": 8.0,
+   "build": 8.0,
+   "clean": 9.0
+  },
+  "stamp": "8a805494b1d4"
  }
 }

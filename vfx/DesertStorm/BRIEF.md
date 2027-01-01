@@ -1,6 +1,6 @@
 # Sandstorm and spade
 
-Picture: assets/previews/Concept_DesertStorm_A.png. The server decides both, see OpenActs. The client only shows them.
+Pictures: assets/previews/Concept_DesertStorm_A.png, and for the wall that comes assets/previews/Concept_FX_DustAndAsh_A.png, left side. The server decides both, see OpenActs. The client only shows them.
 
 ## Sandstorm
 
@@ -16,12 +16,15 @@ Picture: assets/previews/Concept_DesertStorm_A.png. The server decides both, see
 | --- | --- |
 | 0 to 2 | Trigger. Thin snakes of sand creep over the ground, all one way. Horn. |
 | 2 to 6 | Buildup. The snakes get longer and faster, the first dust curls off the dunes, the light turns brown. |
-| 6 | The break. A pale front rolls over you, once, from the side the wind comes from. |
+| 2 to 6 | The wall. Heaps of dust as high as a house, lit on one side and dark on the other, stand up at the horizon and come straight at you. You see how long you still have. |
+| 6 to 7.6 | The break. The wall and a pale front roll over you, once, from the side the wind comes from. It gets thin right around your eyes. |
 | 6 to 24 | The world inside it. Streaks of sand flat and fast, thick banks of dust drifting through, a gust every 4 seconds, something light tumbles past. |
 | 24 to 26 | The world comes back. The streaks get rare, the last bank drifts off, the light returns. |
 | 26 to 30 | One thin snake of sand still runs over the ground, slowly. |
 
-**Parts.** One emitter box around the camera on the side of the wind: creep on the ground, streaks, banks. One gust at a time. Nothing indoors: whoever has a roof overhead sees none of it.
+**Dust with depth.** Since 1 January 2027 the wall and the banks are the billow that vfx/Tornado films with Flare 2.0, in ochre. The single picture of a bank stays for the gusts.
+
+**Parts.** One part for the wall, 26 heaps and half of that on a phone, which is emptied after it has passed. One emitter box around the camera on the side of the wind: creep on the ground, streaks, banks. One gust at a time. Nothing indoors: whoever has a roof overhead sees none of it.
 
 ## Spade
 

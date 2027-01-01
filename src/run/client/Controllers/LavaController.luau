@@ -6,8 +6,12 @@ local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 
+local UserInputService = game:GetService("UserInputService")
+
 local Art = require(ReplicatedStorage:WaitForChild("Common"):WaitForChild("Art"))
 local Client = script.Parent.Parent
+local Fx = require(Client:WaitForChild("Fx"))
+local Obey = require(Client:WaitForChild("Obey"))
 local Props = require(Client:WaitForChild("Props"))
 local Sfx = require(Client:WaitForChild("Sfx"))
 local Ui = require(Client:WaitForChild("Ui"))
@@ -16,6 +20,8 @@ local Volcano = require(ReplicatedStorage:WaitForChild("Run"):WaitForChild("Volc
 local LAVA, GLOW = Color3.fromHex("FF6A12"), Color3.fromHex("FF9A2E")
 local SEA = Color3.fromHex("2C5C86")
 local WIDE = 420 -- the sheet lies under the whole crater
+local PLUME = 195 -- how far behind the middle of the land the ash rises, out in the lake
+local N, S, K = NumberRange.new, NumberSequence.new, NumberSequenceKeypoint.new
 local NEAR = 140 -- smoke and steam are only made this close to the camera
 
 local LavaController = {}
@@ -24,6 +30,7 @@ local map: Instance?
 local sheet: Part?
 local band: Part?
 local sea: Part?
+local plume: { part: Part, all: { ParticleEmitter }, rates: { number } }?
 local coming: RBXScriptConnection?
 local skins: { { layer: Texture, speed: number, from: number } } = {}
 local shown, warned, smoke, steam = Volcano.Low, 0, 0, 0
@@ -42,7 +49,10 @@ local function leave()
 			part:Destroy()
 		end
 	end
-	map, sheet, band, sea = nil, nil, nil, nil
+	if plume then
+		plume.part:Destroy()
+	end
+	map, sheet, band, sea, plume = nil, nil, nil, nil, nil
 	table.clear(skins)
 	if coming then
 		coming:Disconnect()
@@ -77,6 +87,37 @@ local function dress(part: Instance)
 		skin(part, Enum.NormalId.Front, 14, 6)
 		skin(part, Enum.NormalId.Back, 14, 6)
 	end
+end
+
+-- One slow column of ash over the lake, a landmark. Its foot is filmed with the light of the lava from below, see vfx/Volcano.
+local function column(): { part: Part, all: { ParticleEmitter }, rates: { number } }
+	local part = flat("AshColumn", LAVA, 1)
+	part.Size = Vector3.new(34, 1, 34)
+	local few = UserInputService.PreferredInput == Enum.PreferredInput.Touch or not Obey.look().extras
+	local calm = Ui.calm()
+	local function heap(art: string, props: { [string]: any }): ParticleEmitter
+		local item = Instance.new("ParticleEmitter") :: any
+		item.Texture, item.EmissionDirection, item.SpreadAngle = Art.either(art, "FxDustPuff.png"), Enum.NormalId.Top, Vector2.new(5, 5)
+		item.FlipbookLayout, item.FlipbookMode, item.FlipbookStartRandom, item.FlipbookBlendFrames = Enum.ParticleFlipbookLayout.Grid8x8, Enum.ParticleFlipbookMode.Loop, true, true
+		for key, value in props do
+			item[key] = value
+		end
+		item.Parent = part
+		return item
+	end
+	local slow = if calm then 0.6 else 1
+	local all = {
+		heap("FxBillow.png", {
+			Size = S({ K(0, 36, 5), K(0.35, 68, 9), K(1, 122, 16) }), Transparency = S({ K(0, 1), K(0.14, 0.1), K(0.6, 0.16), K(1, 1) }), Color = ColorSequence.new(Color3.fromHex("5B4C55"), Color3.fromHex("A58FB0")),
+			Lifetime = N(13, 16), Speed = N(11 * slow, 15 * slow), Acceleration = Vector3.new(0.7, 0.1, 0) * slow, FlipbookFramerate = N(6, 8), Rotation = N(-20, 20), LightInfluence = 0.45,
+		}),
+		heap("FxAsh.png", {
+			Size = S({ K(0, 34, 4), K(1, 78, 9) }), Transparency = S({ K(0, 1), K(0.12, 0.05), K(0.5, 0.25), K(1, 1) }), Lifetime = N(6, 7.5), Speed = N(9 * slow, 12 * slow), Acceleration = Vector3.new(0.5, 0, 0) * slow,
+			FlipbookFramerate = N(7, 9), Rotation = N(-12, 12), LightInfluence = 0.1, ZOffset = 8,
+		}),
+	}
+	local share = (if few then 0.55 else 1) * (if calm then 0.5 else 1)
+	return { part = part, all = all, rates = { 1.5 * share, 1.2 * share } }
 end
 
 local function enter(new: Instance)
@@ -122,8 +163,22 @@ local function frame(dt: number)
 		sea = water
 	end
 	local calm, t = Ui.calm(), os.clock()
+	local ash = plume
+	if not ash then
+		ash = column()
+		plume = ash
+		ash.part.CFrame = middle * CFrame.new(0, 0, PLUME)
+		for i, item in ash.all do
+			item.Rate = ash.rates[i]
+			item:Emit(2) -- so that there is something from the first second
+		end
+	end
 	-- The level follows what the server says, so somebody who joins late sees the same.
 	shown += ((folder:GetAttribute("LavaLevel") or Volcano.Low) - shown) * math.min(1, dt * 4)
+	local foot = middle * CFrame.new(0, floor + shown + 3 - middle.Y, PLUME)
+	if math.abs(ash.part.Position.Y - foot.Y) > 0.2 then
+		ash.part.CFrame = CFrame.new(foot.Position)
+	end
 	lava.Size = Vector3.new(WIDE, 0.4, WIDE)
 	lava.CFrame = middle + Vector3.yAxis * (floor + shown - 0.2 - middle.Y + (if calm then 0 else math.sin(t * 1.3) * 0.08))
 
@@ -165,7 +220,7 @@ local function frame(dt: number)
 		steam = if calm then 0.7 else 0.25
 		for _, vent in CollectionService:GetTagged("LavaVent") do
 			if vent:IsA("BasePart") and vent:IsDescendantOf(folder) and near(vent.Position) then
-				Props.puffs(vent.Position + Vector3.yAxis, if calm then 1 else 3, if blow - now < 0.3 then 3 else 1.2)
+				Fx.Vent(vent.Position + Vector3.yAxis, if blow - now < 0.3 then (if calm then 2 else 3) else 1.2)
 			end
 		end
 	end
