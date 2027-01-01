@@ -17,7 +17,7 @@ Everything in the game with its rating, worst first. Written by `scripts/quality
 
 | | How many | Average | Good (8 and up) | Make again (below 6) | Not judged |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| [Places](#places) | 22 | 8.5 | 22 | 0 | 0 |
+| [Places](#places) | 23 | 8.5 | 23 | 0 | 0 |
 | [Characters](#characters) | 88 | 8.3 | 88 | 0 | 0 |
 | [Models](#models) | 1158 | 8.2 | 914 | 0 | 0 |
 | [Screens](#screens) | 20 | 8.8 | 20 | 0 | 0 |
@@ -67,6 +67,7 @@ The lowest marks of everything players see or hear. Small models are listed furt
 | **8.7** | [Desert](../assets/previews/Desert_Play1.jpg) | far dunes have a white sheen against the sun; the back of the trading post is a plain wall; played by one player only | gate |
 | **8.7** | [Forest](../assets/previews/Place_Forest.jpg) | leaves of the big pines are large flat faces when you stand right under them | gate |
 | **8.7** | [Graveyard](../assets/previews/Graveyard_Play1.jpg) | The hills behind are bare and the rear walls of the sheds are plain. The mist is thinner than in the picture. | gate |
+| **8.7** | Offices | the walls beside the lifts are large and plain; finds on the stands are small next to the big golden ones of the picture; played by one player only | gate |
 | **8.7** | Town | only two houses can be entered | gate |
 | **8.8** | [Arctic](../assets/previews/Arctic_Play1.jpg) | the shore of the lake follows its squares, and the station stands lower than the hill in the picture | gate |
 

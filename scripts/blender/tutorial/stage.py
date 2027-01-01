@@ -30,7 +30,7 @@ return function()
 	local home = game:GetService("ReplicatedStorage")
 	local folder, count = Instance.new("Folder"), 0
 	folder.Name = "CoursePieces"
-	for _, v in Http:JSONDecode([[__DATA__]]) do
+	for _, v in Http:JSONDecode([==[__DATA__]==]) do
 		local part = AssetService:CreateMeshPartAsync(Content.fromUri("rbxasset://textures/doubleg_run/" .. v.file), { CollisionFidelity = Enum.CollisionFidelity.Box })
 		part.Name, part.Size = v.name, Vector3.new(unpack(v.size))
 		local glow = string.match(v.surface, "^Glow_(.+)")

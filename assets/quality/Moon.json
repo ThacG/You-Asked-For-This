@@ -1,0 +1,649 @@
+{
+ "models": {
+  "FreightRocket": {
+   "picture": "Concept_Moon_Models1.png",
+   "class": "hero",
+   "most": 20000,
+   "turn": 28,
+   "over": 4.6,
+   "box": [
+    0.04883,
+    0.00868,
+    0.1709,
+    0.29948
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 10.0,
+      "match": 8.0,
+      "detail": 9.0,
+      "surface": 9.0,
+      "clean": 9.5
+     },
+     "faults": [
+      "taller and slimmer than the picture, and the ramp lies flat"
+     ],
+     "stamp": "8b080ad74915"
+    }
+   ]
+  },
+  "LunarLander": {
+   "picture": "Concept_Moon_Models1.png",
+   "class": "normal",
+   "most": 8000,
+   "turn": 28,
+   "box": [
+    0.22852,
+    0.77691,
+    0.38184,
+    0.99479
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 8.5,
+      "detail": 8.5,
+      "surface": 8.5,
+      "clean": 9.0
+     },
+     "faults": [
+      "the foil is coarser than drawn"
+     ],
+     "stamp": "9477b78b2838"
+    }
+   ]
+  },
+  "MoonRover": {
+   "picture": "Concept_Moon_Models1.png",
+   "class": "normal",
+   "most": 8000,
+   "turn": -38,
+   "box": [
+    0.80566,
+    0.03906,
+    0.97656,
+    0.30208
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 8.5,
+      "detail": 8.5,
+      "surface": 8.5,
+      "clean": 8.5
+     },
+     "faults": [
+      "the wheels are one piece, so they cannot turn one by one"
+     ],
+     "stamp": "9fcff468c0d1"
+    }
+   ],
+   "hangs": true
+  },
+  "Wheels": {
+   "picture": "Concept_Moon_Models1.png",
+   "class": "normal",
+   "most": 5000,
+   "turn": -38,
+   "hangs": true,
+   "box": [
+    0.80566,
+    0.03906,
+    0.97656,
+    0.30208
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.5,
+      "detail": 8.0,
+      "surface": 8.5,
+      "clean": 9.0
+     },
+     "faults": [
+      "all four wheels are one piece"
+     ],
+     "stamp": "4821740ba7f5"
+    }
+   ]
+  },
+  "BaseDome": {
+   "picture": "Concept_Moon_Models1.png",
+   "class": "normal",
+   "most": 8000,
+   "turn": 22,
+   "box": [
+    0.21973,
+    0.06944,
+    0.39551,
+    0.27083
+   ],
+   "over": 1.1,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.5,
+      "surface": 8.5,
+      "clean": 8.5
+     },
+     "faults": [
+      "less to see inside than drawn"
+     ],
+     "stamp": "60296b43113e"
+    }
+   ]
+  },
+  "GlassTunnel": {
+   "picture": "Concept_Moon_Models1.png",
+   "class": "normal",
+   "most": 3000,
+   "turn": 40,
+   "box": [
+    0.41895,
+    0.10243,
+    0.59814,
+    0.27951
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.5,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.5
+     },
+     "faults": [
+      "plain floor"
+     ],
+     "stamp": "d7f094ff2f29"
+    }
+   ]
+  },
+  "AirLock": {
+   "picture": "Concept_Moon_Models1.png",
+   "class": "normal",
+   "most": 3000,
+   "turn": 28,
+   "box": [
+    0.62988,
+    0.05642,
+    0.7666,
+    0.28646
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.5,
+      "detail": 8.5,
+      "surface": 8.5,
+      "clean": 8.0
+     },
+     "faults": [
+      "a few parts touch at corners"
+     ],
+     "stamp": "124e5c0603f4"
+    }
+   ]
+  },
+  "SolarPanel": {
+   "picture": "Concept_Moon_Models1.png",
+   "class": "small",
+   "most": 1500,
+   "turn": -25,
+   "box": [
+    0.04395,
+    0.33854,
+    0.18799,
+    0.54253
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 8.5,
+      "detail": 8.0,
+      "surface": 8.5,
+      "clean": 9.0
+     },
+     "faults": [
+      "few cells on a panel"
+     ],
+     "stamp": "8e6fafcacb2c"
+    }
+   ]
+  },
+  "RadarDish": {
+   "picture": "Concept_Moon_Models1.png",
+   "class": "normal",
+   "most": 8000,
+   "turn": 30,
+   "box": [
+    0.24902,
+    0.29514,
+    0.36621,
+    0.54861
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.5,
+      "detail": 8.5,
+      "surface": 8.5,
+      "clean": 9.0
+     },
+     "faults": [
+      "the lattice is simpler than drawn"
+     ],
+     "stamp": "480fd0c034f1"
+    }
+   ]
+  },
+  "Dish": {
+   "picture": "Concept_Moon_Models1.png",
+   "class": "normal",
+   "most": 4000,
+   "turn": 30,
+   "hangs": true,
+   "box": [
+    0.24902,
+    0.29514,
+    0.36621,
+    0.54861
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.5,
+      "detail": 8.0,
+      "surface": 8.5,
+      "clean": 9.0
+     },
+     "faults": [
+      "few ribs behind the dish"
+     ],
+     "stamp": "cd245e03c67a"
+    }
+   ]
+  },
+  "MoonDrill": {
+   "picture": "Concept_Moon_Models1.png",
+   "class": "normal",
+   "most": 8000,
+   "turn": 25,
+   "box": [
+    0.23682,
+    0.5599,
+    0.36865,
+    0.77691
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.5,
+      "detail": 8.5,
+      "surface": 8.5,
+      "clean": 8.5
+     },
+     "faults": [
+      "the auger has coarse turns"
+     ],
+     "stamp": "2c30f2b9419f"
+    }
+   ]
+  },
+  "BlankFlag": {
+   "picture": "Concept_Moon_Models1.png",
+   "class": "small",
+   "most": 800,
+   "turn": 10,
+   "box": [
+    0.45654,
+    0.55556,
+    0.55176,
+    0.77951
+   ],
+   "over": 0.65,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 9.0,
+      "detail": 8.0,
+      "surface": 8.5,
+      "clean": 9.0
+     },
+     "faults": [
+      "the pole is cleaner than drawn"
+     ],
+     "stamp": "73e34c3a35da"
+    }
+   ]
+  },
+  "OxygenTank": {
+   "picture": "Concept_Moon_Models1.png",
+   "class": "small",
+   "most": 800,
+   "turn": 15,
+   "box": [
+    0.63232,
+    0.57986,
+    0.76416,
+    0.77778
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.5,
+      "detail": 8.0,
+      "surface": 8.5,
+      "clean": 8.5
+     },
+     "faults": [
+      "the hose ends at the strap"
+     ],
+     "stamp": "175dfabf8559"
+    }
+   ]
+  },
+  "LandingLamp": {
+   "picture": "Concept_Moon_Models1.png",
+   "class": "small",
+   "most": 800,
+   "turn": 20,
+   "box": [
+    0.85352,
+    0.57726,
+    0.93018,
+    0.77778
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.5,
+      "detail": 8.0,
+      "surface": 8.5,
+      "clean": 9.0
+     },
+     "faults": [
+      "few sides on the round parts"
+     ],
+     "stamp": "5a17dd5087cd"
+    }
+   ]
+  },
+  "StrapCrate": {
+   "picture": "Concept_Moon_Models1.png",
+   "class": "small",
+   "most": 800,
+   "turn": 35,
+   "box": [
+    0.03809,
+    0.82899,
+    0.17334,
+    0.98958
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.5,
+      "clean": 9.0
+     },
+     "faults": [
+      "taller than drawn"
+     ],
+     "stamp": "3f3854cf6b96"
+    }
+   ]
+  },
+  "Telescope": {
+   "picture": "Concept_Moon_Models1.png",
+   "class": "small",
+   "most": 1500,
+   "turn": -40,
+   "box": [
+    0.44189,
+    0.77691,
+    0.56641,
+    0.99392
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 8.5,
+      "detail": 8.5,
+      "surface": 8.5,
+      "clean": 9.0
+     },
+     "faults": [
+      "small screws left out"
+     ],
+     "stamp": "884011c57357"
+    }
+   ]
+  },
+  "WalkPlate": {
+   "picture": "Concept_Moon_Models1.png",
+   "class": "small",
+   "most": 300,
+   "turn": 35,
+   "box": [
+    0.62402,
+    0.84028,
+    0.78125,
+    0.98524
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.5,
+      "match": 8.5,
+      "detail": 8.0,
+      "surface": 8.5,
+      "clean": 9.0
+     },
+     "faults": [
+      "flat pattern"
+     ],
+     "stamp": "7b6e711ee9ad"
+    }
+   ]
+  },
+  "ShyAlien": {
+   "picture": "Concept_Moon_Models1.png",
+   "class": "normal",
+   "most": 3000,
+   "turn": -15,
+   "box": [
+    0.85938,
+    0.79861,
+    0.93018,
+    0.98524
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.5,
+      "detail": 8.0,
+      "surface": 8.5,
+      "clean": 8.5
+     },
+     "faults": [
+      "hands are simpler than drawn"
+     ],
+     "stamp": "d7f8cb11f805"
+    }
+   ]
+  },
+  "CraterRim": {
+   "picture": "Concept_Moon_Models1.png",
+   "class": "small",
+   "most": 1500,
+   "turn": 25,
+   "box": [
+    0.39648,
+    0.36632,
+    0.60156,
+    0.52517
+   ],
+   "over": 0.8,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.5,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.5,
+      "clean": 8.5
+     },
+     "faults": [
+      "fewer small craters than drawn"
+     ],
+     "stamp": "0c8ca4deaf1f"
+    }
+   ]
+  },
+  "MoonRockA": {
+   "picture": "Concept_Moon_Models1.png",
+   "class": "small",
+   "most": 1500,
+   "turn": 25,
+   "box": [
+    0.61426,
+    0.34722,
+    0.78516,
+    0.52951
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.5,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.5,
+      "clean": 8.5
+     },
+     "faults": [
+      "less pointed than drawn"
+     ],
+     "stamp": "18457399bcb1"
+    }
+   ]
+  },
+  "MoonRockB": {
+   "picture": "Concept_Moon_Models1.png",
+   "class": "small",
+   "most": 800,
+   "turn": 25,
+   "box": [
+    0.84473,
+    0.44965,
+    0.94971,
+    0.52083
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.5,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.5,
+      "clean": 8.5
+     },
+     "faults": [
+      "simple outline"
+     ],
+     "stamp": "d4aa033db7ca"
+    }
+   ]
+  },
+  "CrystalCluster": {
+   "picture": "Concept_Moon_Models1.png",
+   "class": "small",
+   "most": 1500,
+   "turn": 20,
+   "box": [
+    0.03662,
+    0.56424,
+    0.17334,
+    0.77257
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 8.5,
+      "detail": 8.0,
+      "surface": 8.5,
+      "clean": 9.0
+     },
+     "faults": [
+      "few small crystals at the foot"
+     ],
+     "stamp": "8c95ed9e4de4"
+    }
+   ]
+  }
+ }
+}

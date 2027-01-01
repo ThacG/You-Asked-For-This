@@ -87,6 +87,7 @@ Course.Things = {
 Course.Scenery = {
 	{ piece = "Banner", at = V(150, 21, -18.5), size = V(44, 8, 1) },
 	{ piece = "Lantern", at = V(60, 19, -17), size = V(5, 7, 5) }, { piece = "Lantern", at = V(110, 19, -17), size = V(5, 7, 5) }, { piece = "Lantern", at = V(196, 19, -17), size = V(5, 7, 5) }, { piece = "Lantern", at = V(236, 19, -17), size = V(5, 7, 5) },
+	{ piece = "LanternString", at = V(146, 12, -17), size = V(292, 16, 2) }, -- what the lanterns and the banner hang from
 	{ piece = "DeskPencil", at = V(40, -9, 62), size = V(60, 6, 6) }, { piece = "DeskTape", at = V(250, -9, 58), size = V(26, 12, 26) }, { piece = "DeskMug", at = V(270, -9, -70), size = V(26, 32, 22) },
 	{ piece = "DeskBooks", at = V(225, -9, -75), size = V(50, 26, 32) }, { piece = "DeskLamp", at = V(-34, -9, -58), size = V(40, 70, 40) },
 } :: { { piece: string, at: Vector3, size: Vector3 } }
