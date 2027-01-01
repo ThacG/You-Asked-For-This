@@ -252,6 +252,7 @@ Nothing names a key or a button in code. `src/common/client/Keys.luau` knows wha
 | Creatures | run `CreatureController` speak(), `KaijuController`, `BeastController` |
 | Captions | run `CreatureController` speak(): name, kind of sound and side, shown by a small label |
 | Graphics | `Settings.look(Settings.of(me, "Graphics"), touch, UserSettings().GameSettings.SavedQualityLevel.Value)` gives the switches. **lamps**: run `MoodController` drawHeadlamps() (`light.Shadows`), `SceneryController` (daylight), `ProblemController`, `Props.lamp`; lobby Lighting.GlobalShadows. In a run leave GlobalShadows alone, or the sun shines into every room. **particles**: `Fx` emit(), `OutdoorController` few(), `SandController` few(), `PlaceController`, `CurseController`, `PyramidController`, `SightsController`. **mirror**: `MirrorController` enter(), besides the touch check. **extras**: `TrafficController`, `SceneryController` (window rocks), `OutdoorController` (gulls), lobby `AmbientController`. **post**: every PostEffect in Lighting except the colour of the player's own brightness. Terrain grass cannot be switched by a script. |
+| Pace | lobby `Obey.pace()`, started by `SettingsController`: walking speed in the lobby and the offices, 10 to 50, 24 at first (Thac: the lobby was too slow). Never in a run or the tutorial |
 | Field | run `CameraController` eyes(): instead of `VIEW.Field` |
 | Bright | both: a ColorCorrectionEffect of its own in Lighting, `Brightness = (value - 100) / 100 * 0.12` |
 | Dot | run `CameraController` choose() (`dot.Visible`) |

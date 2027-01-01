@@ -174,6 +174,22 @@ local function titles(own: boolean)
 end
 
 local started = false
+-- Nothing hunts anybody in the lobby, so everybody walks as fast as they like. In a run the rules decide, see GaitController.
+function Obey.pace()
+	local function put()
+		local humanoid = me.Character and me.Character:FindFirstChildOfClass("Humanoid")
+		if humanoid then
+			humanoid.WalkSpeed = Settings.of(me, "Pace")
+		end
+	end
+	me.CharacterAdded:Connect(function(character)
+		if character:WaitForChild("Humanoid", 10) then
+			put()
+		end
+	end)
+	Obey.follow({ "Pace" }, put)
+end
+
 function Obey.start(place: "Lobby" | "Run")
 	if started then
 		return

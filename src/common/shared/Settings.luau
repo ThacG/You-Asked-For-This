@@ -88,6 +88,7 @@ Settings.List = {
 	choice("Text", "Comfort", "Text size", "Makes the panels and their words larger.", "Both", { { "Normal", "Normal" }, { "Large", "Large" }, { "Largest", "Largest" } }),
 	switch("Hints", "Comfort", "Tips", "Advice from head office while you work.", true, "Run"),
 
+	{ id = "Pace", section = "Controls", kind = "Number", name = "Lobby speed", text = "How fast you walk in the lobby and the offices. Runs stay the same.", default = 24, place = "Lobby", min = 10, max = 50, step = 2 },
 	percent("Mouse", "Controls", "Mouse speed", "How fast the mouse turns your head.", "Both", 20, 300),
 	percent("Pad", "Controls", "Controller look speed", "How fast the right stick turns your head.", "Run", 50, 200),
 	choice("Sprint", "Controls", "Sprint", "Hold the key down, or press once to start and once to stop.", "Run", { { "Hold", "Hold" }, { "Toggle", "Press once" } }),
