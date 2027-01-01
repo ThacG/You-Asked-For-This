@@ -769,6 +769,7 @@ local function theatre(studio: boolean): any
 		return (root or self).CFrame or (self.PrimaryPart and self.PrimaryPart.CFrame)
 	end
 	function methods:ChangeState() end -- of a Humanoid, which has no states in here
+	function methods:Emit() end -- of particles, which are not there
 	function methods:GetScale(): number
 		return raw(self).scale or 1
 	end

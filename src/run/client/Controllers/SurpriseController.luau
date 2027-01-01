@@ -27,6 +27,8 @@ local HEAVY = { Step = true, Bite = true } :: { [string]: boolean }
 
 local VOICE = { Erupt = "WormBurst", Dive = "WormDive", Boulder = "BoulderLand", Tread = "HouseStep", Sit = "HouseSit", Lean = "HouseSit", Stomp = "ColossusStep", Shock = "JellyShock", Hoist = "JellyHoist", Cargo = "BoulderLand", Peck = "HydraPeck", Belly = "HydraShuffle", Tear = "HydraTear", Scrap = "BoulderLand", Sprout = "PlantGrow", Snatch = "PlantWhip", Snap = "PlantSnap", Squeeze = "PlantSqueeze" } :: { [string]: string } -- those of HugeController
 
+local DRAWN = { Erupt = true, Dive = true, Boulder = true, Tread = true, Sit = true, Lean = true } :: { [string]: boolean } -- HugeFxWorm, HugeFxCyclops and HugeFxHouse show what happens there
+
 local LANES = { Roll = true, Beam = true, Zap = true, Bone = true, Bats = true, Star = true, Wrap = true, Breath = true, Snowball = true, Gulp = true } :: { [string]: boolean } -- marked as a strip
 local QUIET = { Abduct = true, Brew = true, Ball = true, Ambush = true, Hurl = true, Ring = true } :: { [string]: boolean } -- what happens there is drawn by CurseController
 local OWN = { Burn = true, Cage = true, Blaze = true } :: { [string]: boolean } -- no circle, they look dangerous enough
@@ -248,11 +250,13 @@ local function crash(fall: Fall)
 		return
 	end
 	local heavy = HEAVY[fall.kind] == true or fall.kind == "Meteor" or (VOICE[fall.kind] ~= nil and fall.kind ~= "Tread" and fall.kind ~= "Sprout" and fall.kind ~= "Snatch" and fall.kind ~= "Peck" and fall.kind ~= "Belly" and fall.kind ~= "Shock" and fall.kind ~= "Hoist")
-	Fx.Step(fall.at, 1, true)
-	if fall.kind ~= "Parcel" then
-		Fx.Chips(fall.at + Vector3.yAxis, Vector3.yAxis)
+	if not DRAWN[fall.kind] then
+		Fx.Step(fall.at, 1, true)
+		if fall.kind ~= "Parcel" then
+			Fx.Chips(fall.at + Vector3.yAxis, Vector3.yAxis)
+		end
 	end
-	if heavy then -- dust all around
+	if heavy and not DRAWN[fall.kind] then -- dust all around
 		for i = 1, 6 do
 			Fx.Step(fall.at + CFrame.Angles(0, i * 1.05, 0).LookVector * fall.radius, 1.3)
 		end
