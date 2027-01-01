@@ -17,13 +17,13 @@ Everything in the game with its rating, worst first. Written by `scripts/quality
 
 | | How many | Average | Good (8 and up) | Make again (below 6) | Not judged |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| [Places](#places) | 23 | 8.5 | 23 | 0 | 0 |
+| [Places](#places) | 24 | 8.5 | 24 | 0 | 0 |
 | [Characters](#characters) | 88 | 8.3 | 88 | 0 | 0 |
-| [Models](#models) | 1202 | 8.2 | 958 | 0 | 0 |
+| [Models](#models) | 1272 | 8.2 | 1028 | 0 | 0 |
 | [Screens](#screens) | 20 | 8.8 | 20 | 0 | 0 |
 | [Effects](#effects) | 9 | 8.2 | 9 | 0 | 0 |
 | [Film](#film) | 1 | 8.0 | 1 | 0 | 0 |
-| [Sounds](#sounds) | 342 | 8.1 | 227 | 9 | 72 |
+| [Sounds](#sounds) | 342 | 8.1 | 228 | 8 | 72 |
 | [Music](#music) | 26 | 8.1 | 26 | 0 | 0 |
 | [Concept art](#concept-art) | 148 | 8.9 | 148 | 0 | 0 |
 
@@ -41,7 +41,6 @@ The lowest marks of everything players see or hear. Small models are listed furt
 | **5.6** | Office Shift (sounds) | Astra: filter distance, add structural rumble and corridor reverberation |
 | **5.8** | Rabbit Squeak (sounds) | Astra: replace rubbery chirps with breathier, softer animal vocalisation |
 | **5.8** | Snow Roll (sounds) | Astra: build accelerating snowy compression and growing mass |
-| **5.8** | Stapler (sounds) | Astra: enlarge spring tension and housing resonance |
 
 ## Places
 
@@ -59,6 +58,7 @@ The lowest marks of everything players see or hear. Small models are listed furt
 | **8.4** | Candy | river narrow next to the pool in the picture, only jelly cubes; bitten corner of the gingerbread house looks bare from the side | gate |
 | **8.4** | Keep | walls inside the keep are a little blurred close up | gate |
 | **8.4** | School Hall | no lockers up on the galleries as in the picture, ceiling without beams | gate |
+| **8.5** | [Moon](../assets/previews/Moon_Play1.jpg) | few round craters on the open ground compared with the picture, and the mine is a rocky rim instead of a deep pit | gate |
 | **8.6** | [Beach](../assets/previews/Place_Beach.jpg) | wet strip of sand looks like gravel, sandcastle is greyer than in the picture | gate |
 | **8.6** | Fair | the picture is fuller and warmer: lamp strings run along every fence and the stalls stand closer together | gate |
 | **8.6** | [Farm](../assets/previews/Farm_Play1.jpg) | No pond, the pig pen has no pigs, and the air to the west is a flat red. | gate |
@@ -455,6 +455,20 @@ Average 8.4 · [picture](../assets/previews/sheets/Mansion.jpg). Rich shapes, wo
 | ---: | --- |
 | **8.4** | Antlers, Armchair, Armour, Bookcase, Candle Stand, Coffer, Fern Stand, Fireplace, Folding Screen, Four Poster, Grandfather, Great Bookcase, Long Table, Oval Mirror, Piano Grand, Portrait, Secret Painting, Side Table, Tapestry, Velvet Sofa, Wall Candle, Wine Rack |
 
+### Depth
+
+Average 8.4
+
+| Mark | Models |
+| ---: | --- |
+| **8.1** | Flagpole |
+| **8.2** | Staples, Tool Crackers, Trophy Zombie, Trophy Statue, Trophy Clown, Trophy Mummy, Trophy Gorilla, Trophy Snake, Trophy Goose, Trophy Scarecrow, Trophy Snowman, Trophy Tiger, Trophy Gingerbread, Trophy Tornado, Trophy Frog, Trophy Grandma |
+| **8.3** | Flag, Parcel Desk, Tool Duck |
+| **8.4** | Vending, Machine, Decoy, Company Duck, Scale, Tool Net, Trophy Spider, Trophy Shark, Trophy Robot, Trophy Slime, Trophy Skeleton, Trophy Vampire, Trophy Werewolf, Trophy Pirate, Trophy Ninja, Trophy Dragon, Trophy Bees, Trophy Wizard, Trophy Yeti, Trophy Brainrot, Trophy Loafer, Trophy Gnome, Trophy Octopus, Trophy Crocodile, Trophy Santa, Trophy Rat, Trophy Doppelganger |
+| **8.5** | Tool Cabinet, Briefing, Intern, Snack, Fragile, Code Sign, Bait Tray, Bait, Hunter Card, Tool Trap, Tool Glove |
+| **8.6** | Target Crate, Generator, Shutter, Card Holder, Trophy Dinosaur, Trophy Alien, Trophy Witch, Trophy Bear, Trophy Devil, Trophy Teacher |
+| **8.8** | Safe, Trophy Ghost |
+
 ### Graveyard
 
 Average 8.4
@@ -770,7 +784,6 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **5.6** | Office Shift | Astra: filter distance, add structural rumble and corridor reverberation | Astra |
 | **5.8** | Rabbit Squeak | Astra: replace rubbery chirps with breathier, softer animal vocalisation | Astra |
 | **5.8** | Snow Roll | Astra: build accelerating snowy compression and growing mass | Astra |
-| **5.8** | Stapler | Astra: enlarge spring tension and housing resonance | Astra |
 | **6** | Problem Lava | Astra: thicken bubbling, add sustained sizzling and subterranean rumble | Astra |
 | **6.1** | Smash Pots | Astra: replace bright ringing with chunky ceramic impacts | Astra |
 | **6.3** | Room Circus | Astra: introduce an unmistakable wheezing organ and spacious tent reflections | Astra |
@@ -878,7 +891,7 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **–** | Ui Tap 4 | nobody has judged it yet | computer |
 | **–** | Wrench Turn | nobody has judged it yet | computer |
 
-<details><summary>227 sounds that are good enough</summary>
+<details><summary>228 sounds that are good enough</summary>
 
 | Mark | What | What is weak | Judged by |
 | ---: | --- | --- | --- |
@@ -985,6 +998,7 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **8.2** | Smash Wall | Astra: convincing debris progression | Astra |
 | **8.2** | Smash Wood | Astra: convincing splintery cascade | Astra |
 | **8.2** | Spider Land | Astra: complete dramatic sequence | Astra |
+| **8.2** | Stapler | Astra: satisfying mechanical rebound | Astra |
 | **8.2** | Stone Gate Open | Astra: sustained resistance and decisive stop | Astra |
 | **8.2** | Switch Off | Astra: satisfying low mechanical impact | Astra |
 | **8.3** | Award Reveal | Astra: stronger anticipation | Astra |

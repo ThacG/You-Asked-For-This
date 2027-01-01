@@ -9608,33 +9608,35 @@
   ],
   "older": "1181fa72ba87",
   "heard": {
-   "on": "2026-12-30",
-   "stamp": "1181fa72ba87",
+   "on": "2027-01-01",
+   "stamp": "f1eb95d026a7",
    "marks": {
-    "recognise": 9,
+    "recognise": 3,
     "loud": 9.5,
     "real": 7.5,
     "clean": 9.5
    },
-   "faults": []
+   "faults": [
+    "sounds like a cannon 96%, not like a big stapler"
+   ]
   },
   "judge": {
    "by": "Astra",
    "on": "2027-01-01",
-   "stamp": "1181fa72ba87",
    "listened": true,
-   "mark": 5.8,
+   "redo": "",
+   "stamp": "f1eb95d026a7",
+   "mark": 8.2,
    "marks": {
     "recognise": 8.0,
-    "mood": 7.1,
-    "body": 4.8,
-    "shape": 7.8,
-    "clean": 8.4
+    "mood": 8.17,
+    "body": 7.63,
+    "shape": 8.57,
+    "clean": 8.5
    },
-   "heard": "handheld stapler snapping shut and releasing",
-   "good": "distinct mechanical double action",
-   "improve": "enlarge spring tension and housing resonance",
-   "redo": ""
+   "heard": "a chunky stapler firing",
+   "good": "satisfying mechanical rebound",
+   "improve": "deepen chassis resonance for giant scale"
   }
  },
  "Station": {
