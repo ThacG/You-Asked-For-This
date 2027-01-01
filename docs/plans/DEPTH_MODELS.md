@@ -1,6 +1,22 @@
 # Contract props
 
-This is an integration list for the art team. No finished art is included. Use a Model or BasePart under `ReplicatedStorage.DepthPieces`, exactly named below. Every pivot is the bounding-box centre. Dimensions are X × Y × Z in studs. The runtime supplies the root, welds, prompts and collision. Author a rigid assembly without scripts or constraints. The shutter is the only blocking root. All colours need a readable silhouette or symbol as well.
+**State on 1 January 2027:** everything here is modelled and has passed the gate. It has been looked at in Blender, not yet in Studio.
+
+| Part of the list | Source | Goes into |
+| --- | --- | --- |
+| Fixtures, job objects, trophies and five of the hand tools, 70 models | scripts/blender/depth, rated in assets/quality/Depth.json | `DepthPieces`, pack Depth |
+| ToolCamera and all local salvage | scripts/blender/items, made earlier | `LootPieces`, packs Tools and Items |
+
+Build and bake with `python scripts/blender/depth/go.py`, then run `python scripts/blender/depth/stage.py` and the line it prints in Studio, in Edit. The concept sheets are assets/previews/Concept_Depth_Models1.png to 5.
+
+What the code has to know:
+
+- A model in one part is a MeshPart. One with glass, ice or lamps is a Model with parts called Body, Glass, Ice or Glow_colour.
+- TargetCrate has three lamps: Glow_red with a cross, Glow_yellow with a bar and Glow_mint with a check mark. Red is lit at first. The signs stay visible without light.
+- Shutter is 12 wide and is not stretched by `Pieces.make`, so the code has to fit it to the opening.
+- ToolNet is also the name of the butterfly net in `LootPieces`, which LootArt finds first.
+
+Each one is a Model or BasePart under `ReplicatedStorage.DepthPieces`, exactly named below. Every pivot is the bounding-box centre. Dimensions are X × Y × Z in studs. The runtime supplies the root, welds, prompts and collision. Author a rigid assembly without scripts or constraints. The shutter is the only blocking root. All colours need a readable silhouette or symbol as well.
 
 ## Fixtures and job objects
 
@@ -28,7 +44,7 @@ This is an integration list for the art team. No finished art is included. Use a
 | Bait | 2 × 2 × 1 | Open feed sack with scoop |
 | CardHolder | 2 × 2 × 1 | Punch clock with a dangling keycard |
 | HunterCard | 1 × 1.5 × 0.2 | Clipped plastic access pass |
-| Shutter | opening × 10 × 1 | Red roller grille, stretch along X or Z to fit |
+| Shutter | 12 × 10 × 1, stretched to the opening | Red roller grille |
 
 ## Hand tools
 
@@ -72,6 +88,23 @@ Each trophy fits 1.2 × 1.6 × 1.2. Use the object named below on a small brass 
 | TrophyWizard | Spellcheck diploma | The name is still wrong. |
 | TrophyDevil | Carbon copy of a soul | The original is with legal. |
 | TrophyYeti | Defrosted lunchbox | Tuesday finally thawed out. |
+| TrophyBrainrot | Left shoe of a croissant | It still hums at night. |
+| TrophyGoose | Stolen name tag | It reads: GOOSE, HEAD OF EVERYTHING. |
+| TrophyTeacher | Unused detention slip | Your name is already on it. |
+| TrophyScarecrow | Retirement hat | A crow signed the card. |
+| TrophySnowman | Frozen carrot | Best kept in the staff freezer. |
+| TrophyLoafer | Executive cushion | Still warm from the last nap. |
+| TrophyTiger | Ball of company string | Nobody has found the other end. |
+| TrophyGingerbread | Gumdrop button | Slightly chewed. Not by us. |
+| TrophyGnome | Very long shoelace | It is tied to nothing. Probably. |
+| TrophyTornado | Jar of wind | Do not open indoors. |
+| TrophyOctopus | Spare sucker | Still grips the desk. |
+| TrophyFrog | Lily pad coaster | Damp. Signed for anyway. |
+| TrophyGrandma | Half a scarf | The other half is on order. |
+| TrophyCrocodile | Very small toothbrush | Only one tooth fits at a time. |
+| TrophySanta | Crumpled wish list | Most of it is crossed out. |
+| TrophyRat | Tiny cheese voucher | Expired on Tuesday. |
+| TrophyDoppelganger | Badge with your photo | Nobody at the front desk noticed. |
 
 ## Local salvage
 
