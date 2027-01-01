@@ -159,4 +159,27 @@ Pieces.DeskMug = { round(-2, 16, 0, 22, 32, "26263A"), bit(11, 17, 0, 4, 16, 4, 
 Pieces.DeskBooks = { bit(0, 4, 0, 50, 8, 32, "4E5FA0"), bit(-2, 12.5, 0, 44, 9, 30, "8F4A5E"), bit(1, 21.5, 0, 40, 9, 28, "3F6F72") }
 Pieces.DeskLamp = { round(0, 2, 0, 28, 4, GOLD), bit(-6, 28, 0, 3, 50, 3, GOLD, { turn = V(0, 0, 10) }), bit(5, 55, 0, 3, 28, 3, GOLD, { turn = V(0, 0, -70) }), bit(13, 56, 0, 12, 8, 14, INK), bit(13, 51.6, 0, 9, 1, 11, "FFE2A0", { material = "Neon" }) }
 
+-- The box itself. The server's own walls and floors are the stand-in for most of it, so these are only its edges
+for name, long in { Reception = 40, Books = 52, Shop = 56, Toys = 52, Yard = 44, Capsule = 48 } do
+	Pieces["Wall" .. name] = { bit(0, 15.9, 0.1, long, 0.3, 0.2, WHITE) }
+	Pieces["Floor" .. name] = { bit(0, 0.02, 17.8, long, 0.04, 0.3, DARK) }
+end
+Pieces.DividerA = { bit(0, 12.05, 0, 1.1, 0.1, 14, DARK) }
+Pieces.DividerB = Pieces.DividerA
+Pieces.DoorTop = { bit(0, 3.05, 0, 1.1, 0.1, 8, DARK) }
+Pieces.BoxFront = { bit(0, 13.05, 0, 292, 0.1, 1.1, DARK) }
+Pieces.BoxTop = { bit(0, 2.05, 2.75, 292, 0.1, 1.1, DARK) }
+Pieces.BoxEndLeft = { bit(0, 4.5, 0, 1, 9, 38, CARD) }
+Pieces.BoxEndRight = Pieces.BoxEndLeft
+local function window(wide: number, posts: { number }): { Bit }
+	local list = { bit(0, 66, 0, wide, 132, 4, "211A38") }
+	for _, x in posts do
+		table.insert(list, bit(x, 276, 0, 16, 288, 10, "2B2348"))
+		table.insert(list, bit(x + 9, 276, 1, 1.6, 288, 5, "6A45E0", { material = "Neon" }))
+	end
+	return list
+end
+Pieces.OfficeWindow = window(840, { -410, -150, 130, 410 })
+Pieces.OfficeWindowSide = window(520, { -250, -60, 120, 250 })
+
 return Pieces

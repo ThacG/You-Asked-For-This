@@ -6,7 +6,7 @@ local V = Vector3.new
 
 local Course = {}
 
-export type Thing = { piece: string, room: number, at: Vector3, size: Vector3, solid: boolean?, turn: number? } -- at: the middle of its underside, from the start of its room
+export type Thing = { piece: string, room: number, at: Vector3, size: Vector3, solid: boolean?, turn: number?, glass: boolean? } -- at: the middle of its underside, from the start of its room. glass: looks that lie on a wall, which the camera turns to glass together with it
 export type Wall = { name: string, at: Vector3, size: Vector3, shown: boolean, color: string? } -- at: its middle, in the course
 
 Course.Wide = 36 -- from the back wall to the front rim
@@ -67,21 +67,37 @@ Course.Things = {
 	thing(1, "WallLamp", 17, 9, -17, 1.6, 3, 1.6), thing(1, "WallLamp", 36, 9, -17, 1.6, 3, 1.6),
 
 	thing(2, "BookRow", 14, 0, 0, 5, 3, 35, true), thing(2, "BookRowHigh", 25, 0, 0, 6, 4.5, 35, true), thing(2, "Ruler", 17.6, 3, -11, 9, 0.6, 3, true),
-	thing(2, "JumpBoard", 26, 6, -17.2, 12, 8, 0.6), thing(2, "TapeRoll", 45, 0, -14, 5, 3, 5, true), thing(2, "FloorArrow", 36, 0, 0, 6, 0.1, 3), thing(2, "FloorArrow", 44, 0, 0, 6, 0.1, 3),
+	thing(2, "JumpBoard", 26, 6, -17.2, 12, 8, 0.6), thing(2, "TapeRoll", 45, 0, -14, 5, 3, 5, true), thing(2, "FloorArrow", 36, 0.03, 0, 6, 0.1, 3), thing(2, "FloorArrow", 44, 0.03, 0, 6, 0.1, 3),
 
 	thing(3, "ShelfBlue", 13, 0, -14, 10, 9, 4, true), thing(3, "ShelfGreen", 26, 0, -14, 10, 9, 4, true), thing(3, "ShelfPurple", 50, 0, -14, 8, 9, 4, true),
 	thing(3, "MugStand", 20, 0, 2, 4, 3, 4, true), thing(3, "Checkout", 41, 0, -4, 10, 4, 4, true), thing(3, "Awning", 28, 12, -16, 30, 4, 4),
-	thing(3, "CardboardCrowd", 38, 0, -17, 12, 8, 0.6), thing(3, "FloorArrow", 11, 0, 5, 6, 0.1, 3), thing(3, "FloorArrow", 33, 0, 5, 6, 0.1, 3),
+	thing(3, "CardboardCrowd", 38, 0, -17, 12, 8, 0.6), thing(3, "FloorArrow", 11, 0.03, 5, 6, 0.1, 3), thing(3, "FloorArrow", 33, 0.03, 5, 6, 0.1, 3),
 
 	thing(4, "CrateMiddle", 26, 0, 0, 5, 5, 5, true), thing(4, "CrateSide", 26, 0, -15.4, 7, 6, 5.2, true), thing(4, "CrateSide", 26, 0, 15.4, 7, 6, 5.2, true),
-	thing(4, "Locker", 7, 0, -15.5, 4, 8, 4, true), thing(4, "PaintedRing", 26, 0, 0, 20, 0.1, 20), thing(4, "Flag", 46, 0, -4.5, 3, 7, 1), thing(4, "HangingLamp", 26, 11, 0, 5, 6, 5),
+	thing(4, "Locker", 7, 0, -15.5, 4, 8, 4, true), thing(4, "PaintedRing", 26, 0.03, 0, 20, 0.1, 20), thing(4, "Flag", 46, 0, -4.5, 3, 7, 1), thing(4, "HangingLamp", 26, 11, 0, 5, 6, 5),
 
-	thing(5, "PaintedRing", 22, 0, 0, 26, 0.1, 26), thing(5, "PaintedTrees", 22, 0, -17, 36, 13, 0.6), thing(5, "FloorStar", 8, 0, 12, 3, 0.1, 3), thing(5, "FloorStar", 36, 0, -13, 3, 0.1, 3),
-	thing(5, "FloorArrow", 37, 0, 0, 6, 0.1, 3),
+	thing(5, "PaintedRing", 22, 0.03, 0, 26, 0.1, 26), thing(5, "PaintedTrees", 22, 0, -17, 36, 13, 0.6), thing(5, "FloorStar", 8, 0.03, 12, 3, 0.1, 3), thing(5, "FloorStar", 36, 0.03, -13, 3, 0.1, 3),
+	thing(5, "FloorArrow", 37, 0.03, 0, 6, 0.1, 3),
 
-	thing(6, "LunchCapsule", 39.5, 0, 0, 13, 15, 20, true), thing(6, "HomePad", 27, 0, 0, 10, 0.6, 10), thing(6, "FloorArrow", 14, 0, 0, 6, 0.1, 3),
+	thing(6, "LunchCapsule", 39.5, 0, 0, 13, 15, 20, true), thing(6, "HomePad", 27, 0, 0, 10, 0.6, 10), thing(6, "FloorArrow", 14, 0.03, 0, 6, 0.1, 3),
 	thing(6, "PencilRest", 14, 0, -14, 16, 2.4, 2.4, true),
+
+	-- The box itself: what its walls and floors look like. The solid walls are in Course.walls, these lie a hair over them
+	thing(1, "WallReception", 20, 0, -18, 40, 18, 0.6), thing(2, "WallBooks", 26, 0, -18, 52, 18, 0.6), thing(3, "WallShop", 28, 0, -18, 56, 18, 0.6),
+	thing(4, "WallToys", 26, 0, -18, 52, 18, 0.6), thing(5, "WallYard", 22, 0, -18, 44, 18, 0.6), thing(6, "WallCapsule", 24, 0, -18, 48, 18, 0.6),
+	thing(1, "FloorReception", 20, 0, 0, 40, 0.1, 36), thing(2, "FloorBooks", 26, 0, 0, 52, 0.1, 36), thing(3, "FloorShop", 28, 0, 0, 56, 0.1, 36),
+	thing(4, "FloorToys", 26, 0, 0, 52, 0.1, 36), thing(5, "FloorYard", 22, 0, 0, 44, 0.1, 36), thing(6, "FloorCapsule", 24, 0, 0, 48, 0.1, 36),
+	thing(1, "OfficeWindowSide", -276, -150, 30, 526, 420, 20, false, 90), thing(6, "OfficeWindowSide", 324, -150, 30, 526, 420, 20, false, -90), -- the office behind the desk
 } :: { Thing }
+for i = 1, #Course.Rooms - 1 do -- both sides of each door, and over it
+	local long, one, other = Course.Rooms[i].long, if i % 2 == 0 then "DividerA" else "DividerB", if i % 2 == 0 then "DividerB" else "DividerA"
+	table.insert(Course.Things, thing(i, one, long, 0, -11, 1.4, 12.4, 14.2))
+	table.insert(Course.Things, thing(i, other, long, 0, 11, 1.4, 12.4, 14.2, false, 180))
+	table.insert(Course.Things, thing(i, "DoorTop", long, Course.Door.High, 0, 1.4, 3.3, 10.2))
+end
+for _, item in Course.Things do
+	item.glass = string.find(item.piece, "^Divider") ~= nil or item.piece == "DoorTop" or string.find(item.piece, "^Wall") ~= nil and item.size.Y == Course.High.Back
+end
 
 -- Over the whole course, and around it. at is measured from the start of the course.
 Course.Scenery = {
@@ -90,7 +106,10 @@ Course.Scenery = {
 	{ piece = "LanternString", at = V(146, 12, -17), size = V(292, 16, 2) }, -- what the lanterns and the banner hang from
 	{ piece = "DeskPencil", at = V(40, -9, 62), size = V(60, 6, 6) }, { piece = "DeskTape", at = V(250, -9, 58), size = V(26, 12, 26) }, { piece = "DeskMug", at = V(270, -9, -70), size = V(26, 32, 22) },
 	{ piece = "DeskBooks", at = V(225, -9, -75), size = V(50, 26, 32) }, { piece = "DeskLamp", at = V(-34, -9, -58), size = V(40, 70, 40) },
-} :: { { piece: string, at: Vector3, size: Vector3 } }
+	{ piece = "BoxFront", at = V(146, -9, 18.5), size = V(292, 13.5, 1.4), glass = true }, { piece = "BoxTop", at = V(146, 16, -21.25), size = V(292, 2.5, 7), glass = true },
+	{ piece = "BoxEndLeft", at = V(-0.5, -9, 0), size = V(1.6, 27.5, 38.4), glass = true }, { piece = "BoxEndRight", at = V(292.5, -9, 0), size = V(1.6, 27.5, 38.4), glass = true },
+	{ piece = "OfficeWindow", at = V(146, -150, -240), size = V(846, 420, 20) },
+} :: { { piece: string, at: Vector3, size: Vector3, glass: boolean? } }
 Course.Desk = { at = V(146, -11, 0), size = V(640, 4, 300) } -- the table top under everything
 
 -- From the middle of a room to the whole course.

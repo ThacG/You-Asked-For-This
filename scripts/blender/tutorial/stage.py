@@ -22,9 +22,9 @@ from table import TABLE
 gate.KNOWN = LOCAL/"checks"
 JOINT = {"Key": "Key", "WheelFront": "Wheel", "WheelBack": "Wheel", "Jaw": "Jaw", "Dome": "Dome"}
 LAMPS = {"FrontDesk": 9, "WallLamp": 16, "MugStand": 9, "HangingLamp": 28, "LunchCapsule": 22, "HomePad": 14, "Lantern": 40}      # how far each one shines, as in Pieces.luau
-FLAT = {"Carpet", "FloorStar", "PaintedRing", "FloorArrow", "LanternString"}
+FLAT = {"Carpet", "FloorStar", "PaintedRing", "FloorArrow", "LanternString"} | {n for n, r in TABLE.items() if r[0] == "Shell"}     # without a shadow. Those of the box come from the server's walls
 BUILD = """-- Neon burns brighter than its colour, so these are darker than they look.
-local GLOW = { warm = "F5B552", yellow = "FFB95A", mint = "3FB08C", pale = "8FE3C8", cyan = "38B4D0" }
+local GLOW = { warm = "E8943C", yellow = "EE9A4A", mint = "3FB08C", pale = "8FE3C8", cyan = "38B4D0", violet = "6A45E0" }
 return function()
 	local AssetService, Http = game:GetService("AssetService"), game:GetService("HttpService")
 	local home = game:GetService("ReplicatedStorage")

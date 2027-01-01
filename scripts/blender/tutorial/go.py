@@ -160,15 +160,20 @@ def audit(names):
 if __name__ == "__main__":
     flags = {a for a in sys.argv[1:] if a.startswith("--")}
     names = [n for a in sys.argv[1:] if not a.startswith("--") for n in ([a] if a in TABLE else [m for m, r in TABLE.items() if r[0] == a] or sys.exit(a+"?"))] or list(TABLE)
-    if not flags or "--build" in flags:
+    shell = [n for n in names if TABLE[n][0] == "Shell"]                # these need neither Blender nor a bake
+    if shell and (not flags or flags & {"--build", "--bake"}):
+        subprocess.run([sys.executable, str(HERE/"shell.py")], check=True)
+        enter(shell)
+    rest = [n for n in names if n not in shell]
+    if rest and (not flags or "--build" in flags):
         (SET/"models").mkdir(parents=True, exist_ok=True)
-        build(names)
-    if not flags or "--bake" in flags:
+        build(rest)
+    if rest and (not flags or "--bake" in flags):
         free()
-        bake.run("Tutorial", names)
-        group = {m for info in json.loads((SET/"baked/sheets.json").read_text()).values() if set(names) & set(info["names"]) for m in info["names"]}
+        bake.run("Tutorial", rest)
+        group = {m for info in json.loads((SET/"baked/sheets.json").read_text()).values() if set(rest) & set(info["names"]) for m in info["names"]}
         shrink(sorted(group))
-        enter(names)
+        enter(rest)
     if not flags or "--check" in flags:
         audit(names)
     if not flags or "--look" in flags:

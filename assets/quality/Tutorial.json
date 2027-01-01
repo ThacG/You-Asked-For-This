@@ -1413,6 +1413,615 @@
      "stamp": "cd33c984d8cf"
     }
    ]
+  },
+  "WallReception": {
+   "class": "normal",
+   "picture": "Concept_Tutorial_A.png",
+   "box": [
+    0.0875,
+    0.34722,
+    0.18359,
+    0.55556
+   ],
+   "turn": 8,
+   "hangs": true,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 9.0,
+      "detail": 8.5,
+      "surface": 8.5,
+      "clean": 9.0
+     },
+     "faults": [
+      "the spots where paint came off are alike on every fourth plank"
+     ],
+     "stamp": "2edae2ca4950"
+    }
+   ]
+  },
+  "WallBooks": {
+   "class": "normal",
+   "picture": "Concept_Tutorial_A.png",
+   "box": [
+    0.19687,
+    0.38889,
+    0.28516,
+    0.55556
+   ],
+   "turn": 8,
+   "hangs": true,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.5,
+      "detail": 8.5,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "flat painted paper, brighter blue than in the picture"
+     ],
+     "stamp": "b4d4371c7d8f"
+    }
+   ]
+  },
+  "WallShop": {
+   "class": "normal",
+   "picture": "Concept_Tutorial_A.png",
+   "box": [
+    0.28516,
+    0.37222,
+    0.5,
+    0.61111
+   ],
+   "turn": 8,
+   "hangs": true,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 9.0,
+      "detail": 8.5,
+      "surface": 8.0,
+      "clean": 8.5
+     },
+     "faults": [
+      "the houses are simpler than in the picture, much is hidden behind the shelves"
+     ],
+     "stamp": "e211c8b2e01a"
+    }
+   ]
+  },
+  "WallToys": {
+   "class": "normal",
+   "picture": "Concept_Tutorial_A.png",
+   "box": [
+    0.50391,
+    0.38194,
+    0.69531,
+    0.56944
+   ],
+   "turn": 8,
+   "hangs": true,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.5,
+      "detail": 8.5,
+      "surface": 8.5,
+      "clean": 9.0
+     },
+     "faults": [
+      "the chalk drawings are our own, the picture shows a dark scribble"
+     ],
+     "stamp": "f1f3854bad84"
+    }
+   ]
+  },
+  "WallYard": {
+   "class": "normal",
+   "picture": "Concept_Tutorial_A.png",
+   "box": [
+    0.70312,
+    0.38194,
+    0.82812,
+    0.5625
+   ],
+   "turn": 8,
+   "hangs": true,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.5,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "only a frame around the painted trees"
+     ],
+     "stamp": "5f61be91af7e"
+    }
+   ]
+  },
+  "WallCapsule": {
+   "class": "normal",
+   "picture": "Concept_Tutorial_A.png",
+   "box": [
+    0.51562,
+    0.16667,
+    0.92188,
+    0.41667
+   ],
+   "turn": 8,
+   "hangs": true,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.5,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "raw cardboard as asked, the picture has purple boards here"
+     ],
+     "stamp": "22cda8a975cd"
+    }
+   ]
+  },
+  "FloorReception": {
+   "class": "normal",
+   "picture": "Concept_Tutorial_A.png",
+   "box": [
+    0.07031,
+    0.61806,
+    0.1875,
+    0.71528
+   ],
+   "turn": 15,
+   "hangs": true,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.5,
+      "match": 8.5,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "the worn spots come back every 26 studs"
+     ],
+     "stamp": "52830f6354fe"
+    }
+   ]
+  },
+  "FloorBooks": {
+   "class": "normal",
+   "picture": "Concept_Tutorial_A.png",
+   "box": [
+    0.15625,
+    0.58333,
+    0.29688,
+    0.71528
+   ],
+   "turn": 15,
+   "hangs": true,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.5,
+      "detail": 8.5,
+      "surface": 8.5,
+      "clean": 9.0
+     },
+     "faults": [
+      "five boards take turns"
+     ],
+     "stamp": "104c15520f9f"
+    }
+   ]
+  },
+  "FloorShop": {
+   "class": "normal",
+   "picture": "Concept_Tutorial_A.png",
+   "box": [
+    0.28516,
+    0.60417,
+    0.50781,
+    0.71528
+   ],
+   "turn": 15,
+   "hangs": true,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 9.0,
+      "detail": 8.5,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "four tiles take turns"
+     ],
+     "stamp": "f10f5cc20b86"
+    }
+   ]
+  },
+  "FloorToys": {
+   "class": "normal",
+   "picture": "Concept_Tutorial_A.png",
+   "box": [
+    0.50391,
+    0.55556,
+    0.70312,
+    0.71528
+   ],
+   "turn": 15,
+   "hangs": true,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.5,
+      "match": 9.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "plain, as in the picture"
+     ],
+     "stamp": "b2dfc56016b4"
+    }
+   ]
+  },
+  "FloorYard": {
+   "class": "normal",
+   "picture": "Concept_Tutorial_A.png",
+   "box": [
+    0.69531,
+    0.55556,
+    0.84375,
+    0.70139
+   ],
+   "turn": 15,
+   "hangs": true,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.5,
+      "match": 9.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "plain, as in the picture"
+     ],
+     "stamp": "9fe6f1644c8f"
+    }
+   ]
+  },
+  "FloorCapsule": {
+   "class": "normal",
+   "picture": "Concept_Tutorial_A.png",
+   "box": [
+    0.82812,
+    0.59722,
+    0.97656,
+    0.69444
+   ],
+   "turn": 15,
+   "hangs": true,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.5,
+      "match": 8.5,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "the worn spots come back every 26 studs"
+     ],
+     "stamp": "0b844ce2b1ed"
+    }
+   ]
+  },
+  "DividerA": {
+   "class": "normal",
+   "picture": "Concept_Tutorial_A.png",
+   "box": [
+    0.26953,
+    0.36111,
+    0.3125,
+    0.70139
+   ],
+   "turn": 60,
+   "hangs": true,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.5,
+      "detail": 8.5,
+      "surface": 8.0,
+      "clean": 8.5
+     },
+     "faults": [
+      "sharp corners in the printed lines"
+     ],
+     "stamp": "a96bc58a3b27"
+    }
+   ]
+  },
+  "DividerB": {
+   "class": "normal",
+   "picture": "Concept_Tutorial_A.png",
+   "box": [
+    0.6875,
+    0.40278,
+    0.72266,
+    0.70833
+   ],
+   "turn": 60,
+   "hangs": true,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.5,
+      "detail": 8.5,
+      "surface": 8.0,
+      "clean": 8.5
+     },
+     "faults": [
+      "sharp corners in the printed lines"
+     ],
+     "stamp": "cb3e92484398"
+    }
+   ]
+  },
+  "DoorTop": {
+   "class": "normal",
+   "picture": "Concept_Tutorial_A.png",
+   "box": [
+    0.6875,
+    0.40278,
+    0.72266,
+    0.58333
+   ],
+   "turn": 60,
+   "hangs": true,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.5,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.5
+     },
+     "faults": [
+      "the tape is the same on all five"
+     ],
+     "stamp": "3a2d6aead2a9"
+    }
+   ]
+  },
+  "BoxFront": {
+   "class": "normal",
+   "picture": "Concept_Tutorial_A.png",
+   "box": [
+    0.0,
+    0.68056,
+    1.0,
+    0.91667
+   ],
+   "turn": 6,
+   "hangs": true,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.5,
+      "detail": 9.0,
+      "surface": 8.0,
+      "clean": 8.5
+     },
+     "faults": [
+      "lower and longer than in the picture, because of the course, dirt along the bottom comes back"
+     ],
+     "stamp": "9421cf859e0a"
+    }
+   ]
+  },
+  "BoxEndLeft": {
+   "class": "normal",
+   "picture": "Concept_Tutorial_A.png",
+   "box": [
+    0.0,
+    0.22917,
+    0.07031,
+    0.72222
+   ],
+   "turn": -62,
+   "hangs": true,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.5,
+      "detail": 8.5,
+      "surface": 8.0,
+      "clean": 8.5
+     },
+     "faults": [
+      "less slanted than in the picture, because the solid wall is straight"
+     ],
+     "stamp": "f0f2634e4a3e"
+    }
+   ]
+  },
+  "BoxEndRight": {
+   "class": "normal",
+   "picture": "Concept_Tutorial_A.png",
+   "box": [
+    0.91016,
+    0.20833,
+    1.0,
+    0.88889
+   ],
+   "turn": 62,
+   "hangs": true,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.5,
+      "detail": 8.5,
+      "surface": 8.0,
+      "clean": 8.5
+     },
+     "faults": [
+      "less slanted than in the picture, because the solid wall is straight"
+     ],
+     "stamp": "d680c2d5633c"
+    }
+   ]
+  },
+  "BoxTop": {
+   "class": "normal",
+   "picture": "Concept_Tutorial_A.png",
+   "box": [
+    0.04688,
+    0.15278,
+    0.92969,
+    0.25694
+   ],
+   "turn": 8,
+   "hangs": true,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 9.0,
+      "detail": 8.5,
+      "surface": 8.0,
+      "clean": 8.5
+     },
+     "faults": [
+      "the far side is not closed, nobody gets there"
+     ],
+     "stamp": "e9c9fa512279"
+    }
+   ]
+  },
+  "OfficeWindow": {
+   "class": "normal",
+   "picture": "Concept_Tutorial_A.png",
+   "box": [
+    0.29688,
+    0.0,
+    0.875,
+    0.18056
+   ],
+   "turn": 5,
+   "hangs": true,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.5,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "plain frame, more violet light than in the picture"
+     ],
+     "stamp": "174466c54cfe"
+    }
+   ]
+  },
+  "OfficeWindowSide": {
+   "class": "normal",
+   "picture": "Concept_Tutorial_A.png",
+   "box": [
+    0.29688,
+    0.0,
+    0.875,
+    0.18056
+   ],
+   "turn": 5,
+   "hangs": true,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.5,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "plain frame, more violet light than in the picture"
+     ],
+     "stamp": "f4199cf435ff"
+    }
+   ]
   }
  }
 }

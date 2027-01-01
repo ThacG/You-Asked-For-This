@@ -51,6 +51,28 @@ TABLE = {
     "DeskMug": ("Desk", "normal", (1172, 52, 1280, 160), 10, .3, False, (26, 32, 22)),
     "DeskBooks": ("Desk", "normal", (940, 55, 1185, 130), -20, .3, False, (50, 26, 32)),
     "DeskLamp": ("Desk", "normal", (0, 0, 262, 160), 20, .25, False, (40, 70, 40)),
+    # The box itself. It is made by shell.py, without Blender.
+    "WallReception": ("Shell", "normal", (112, 250, 235, 400), 8, 1, True, (40, 18, 0.6)),
+    "WallBooks": ("Shell", "normal", (252, 280, 365, 400), 8, 1, True, (52, 18, 0.6)),
+    "WallShop": ("Shell", "normal", (365, 268, 640, 440), 8, 1, True, (56, 18, 0.6)),
+    "WallToys": ("Shell", "normal", (645, 275, 890, 410), 8, 1, True, (52, 18, 0.6)),
+    "WallYard": ("Shell", "normal", (900, 275, 1060, 405), 8, 1, True, (44, 18, 0.6)),
+    "WallCapsule": ("Shell", "normal", (660, 120, 1180, 300), 8, 1, True, (48, 18, 0.6)),
+    "FloorReception": ("Shell", "normal", (90, 445, 240, 515), 15, 1, True, (40, 0.1, 36)),
+    "FloorBooks": ("Shell", "normal", (200, 420, 380, 515), 15, 1, True, (52, 0.1, 36)),
+    "FloorShop": ("Shell", "normal", (365, 435, 650, 515), 15, 1, True, (56, 0.1, 36)),
+    "FloorToys": ("Shell", "normal", (645, 400, 900, 515), 15, 1, True, (52, 0.1, 36)),
+    "FloorYard": ("Shell", "normal", (890, 400, 1080, 505), 15, 1, True, (44, 0.1, 36)),
+    "FloorCapsule": ("Shell", "normal", (1060, 430, 1250, 500), 15, 1, True, (48, 0.1, 36)),
+    "DividerA": ("Shell", "normal", (345, 260, 400, 505), 60, 1, True, (1.4, 12.4, 14.2)),
+    "DividerB": ("Shell", "normal", (880, 290, 925, 510), 60, 1, True, (1.4, 12.4, 14.2)),
+    "DoorTop": ("Shell", "normal", (880, 290, 925, 420), 60, 1, True, (1.4, 3.3, 10.2)),
+    "BoxFront": ("Shell", "normal", (0, 490, 1280, 660), 6, 1, True, (292, 13.5, 1.4)),
+    "BoxEndLeft": ("Shell", "normal", (0, 165, 90, 520), -62, 1, True, (1.6, 27.5, 38.4)),
+    "BoxEndRight": ("Shell", "normal", (1165, 150, 1280, 640), 62, 1, True, (1.6, 27.5, 38.4)),
+    "BoxTop": ("Shell", "normal", (60, 110, 1190, 185), 8, 1, True, (292, 2.5, 7)),
+    "OfficeWindow": ("Shell", "normal", (380, 0, 1120, 130), 5, 1, True, (846, 420, 20)),
+    "OfficeWindowSide": ("Shell", "normal", (380, 0, 1120, 130), 5, 1, True, (526, 420, 20)),
 }
 # What one sees together: the toy with everything that moves. Only for looking and for the staging.
 WHOLE = {"WindUpDinosaur": ("Key", "WheelFront", "WheelBack", "Jaw"), "Bell": ("Dome",)}
