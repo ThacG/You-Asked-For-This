@@ -27,7 +27,7 @@ Traps.Puddle = {
 	Beach = { "WET SAND", "B8955E" }, Supermarket = { "SPILT JAM", "A82E4A" }, School = { "PAINT", "3C6FD1" }, Candyland = { "TREACLE", "8A4B1E" },
 	Forest = { "MUD", "5C4128" }, Museum = { "FLOOR WAX", "C9B46A" }, Circus = { "CANDY FLOSS", "F08CB8" }, Farm = { "MUCK", "4F3B22" }, Hospital = { "GOO", "7FBF4A" },
 	Hotel = { "CUSTARD", "E8C650" }, Desert = { "OIL", "2E2A26" }, City = { "WET TAR", "26262B" }, Castle = { "PORRIDGE", "C9B489" }, Prison = { "GRUEL", "8F8A6A" }, Station = { "COOLANT", "3FBFA8" },
-	Mansion = { "CANDLE WAX", "E3D3A8" }, Graveyard = { "ECTOPLASM", "8CE6B0" }, Backrooms = { "DAMP CARPET", "8A7A34" },
+	Airport = { "SPILT COFFEE", "5A3A22" }, Mansion = { "CANDLE WAX", "E3D3A8" }, Graveyard = { "ECTOPLASM", "8CE6B0" }, Backrooms = { "DAMP CARPET", "8A7A34" },
 	Cavern = { "CAVE MUD", "46423E" }, Arctic = { "SLUSH", "B7CEDA" }, Moon = { "SOFT DUST", "8D8F96" },
 	Underwater = { "SEAWEED", "2F6B44" }, Volcano = { "HOT TAR", "3A2620" },
 } :: { [string]: { string } }

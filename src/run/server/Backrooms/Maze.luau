@@ -2,6 +2,7 @@
 -- Buildings full of rooms, in map space: the empty offices, and every place in Themes. The permanent routes still work on the worst
 -- day, when every moving wall shuts.
 local Furniture = require(game:GetService("ReplicatedStorage").Run.Furniture)
+local Conveyors = require(script.Parent.Conveyors)
 local Layout = require(script.Parent.Parent.Shop.Layout)
 local Themes = require(script.Parent.Themes)
 
@@ -42,6 +43,7 @@ Maze.Kinds = {
 	Server = { name = "IT", w = 1, h = 1, wide = false, color = "9AA7AC" },
 	Access = { name = "ACCESS", w = 1, h = 1, wide = false, color = "B6B4A9" },
 	Guest = { name = "GUEST", w = 1, h = 1, wide = false, color = "A8B9B4" }, -- the locked rooms of the hotel
+	Gate = { name = "GATE", w = 1, h = 1, wide = false, color = "9DB7C4" }, -- behind the gates of the airport
 } :: { [string]: Kind }
 
 type Random = any
@@ -281,14 +283,15 @@ local function along(x: number, z: number, axis: "X" | "Z", length: number): Rec
 end
 
 -- Try closing shared walls in random order. Only redundant openings may move.
-local function connect(board: Board, random: Random, theme: Themes.Theme?): ({ Link }?, { Shift }?)
+-- taken: how wide an opening beside a belt may be, see Conveyors. probe: only asks whether these rooms can work at all.
+local function connect(board: Board, random: Random, theme: Themes.Theme?, taken: { [number]: number }?, probe: boolean?): ({ Link }?, { Shift }?)
 	local all: { Link } = {}
 	local function touch(a: Room?, b: Room?, x: number, z: number, axis: "X" | "Z")
-		if a and b and a ~= b and (a.wide or b.wide) then
+		if a and b and a ~= b and (a.wide or b.wide) and not (taken and taken[z * 400 + x] == 0) then
 			local wide = a.wide and b.wide
 			table.insert(all, {
 				a = math.min(a.id, b.id), b = math.max(a.id, b.id), kind = if wide then "Wide" else "Door",
-				x = x, z = z, along = axis, width = if wide then Maze.Width.Wide else Maze.Width.Door,
+				x = x, z = z, along = axis, width = if not wide then Maze.Width.Door else taken and taken[z * 400 + x] or Maze.Width.Wide,
 			})
 		end
 	end
@@ -377,6 +380,8 @@ local function connect(board: Board, random: Random, theme: Themes.Theme?): ({ L
 	end
 	if not routes(rooms, links) then
 		return nil, nil
+	elseif probe then
+		return links, {}
 	end
 	for i = #links, 1, -1 do
 		local link = links[i]
@@ -753,8 +758,9 @@ local function guard(room: Room, links: { Link }, walls: { Rect }, body: number,
 end
 
 -- Puts the furniture of a theme into the rooms. A piece that would block a way, a lever or another piece is left out.
-local function dress(random: Random, rooms: { Room }, links: { Link }, walls: { Rect }, moving: number, theme: Themes.Theme): { Thing }?
+local function dress(random: Random, rooms: { Room }, links: { Link }, walls: { Rect }, moving: number, theme: Themes.Theme, net: any?): { Thing }?
 	local things: { Thing } = {}
+	local belts = if net then Conveyors.solid(net) else {} -- nothing stands on them, and no way may need them
 	-- Lift doors on corridor walls without an opening, far apart. They come first, so that the furniture makes room.
 	local lifts: { [number]: { { number } } } = {}
 	if theme.lifts then
@@ -808,7 +814,16 @@ local function dress(random: Random, rooms: { Room }, links: { Link }, walls: { 
 		local corridor = room.kind == "Corridor"
 		local turned = not corridor and (box.d > box.w or (box.d == box.w and random:NextInteger(0, 1) == 1))
 		if role.inner then
+			local first = #walls + 1
 			inner(random, room, turned, role.inner, links, walls)
+			for i = #walls, first, -1 do -- none of them across a belt
+				for _, belt in belts do
+					if math.abs(walls[i].x - belt.x) < (walls[i].w + belt.w) / 2 and math.abs(walls[i].z - belt.z) < (walls[i].d + belt.d) / 2 then
+						table.remove(walls, i)
+						break
+					end
+				end
+			end
 		end
 		local ways: { Rect }, solid: { Rect } = {}, {}
 		local open: { [number]: boolean } = {} -- the cell edges with an opening
@@ -834,9 +849,18 @@ local function dress(random: Random, rooms: { Room }, links: { Link }, walls: { 
 				table.insert(solid, wall)
 			end
 		end
-		local guards = { guard(room, links, walls, Maze.Body.Player, true) }
+		local firm = walls
+		if #belts > 0 then
+			firm = table.move(belts, 1, #belts, #walls + 1, table.clone(walls))
+			for _, belt in belts do
+				if math.abs(belt.x - box.x) < (belt.w + box.w) / 2 and math.abs(belt.z - box.z) < (belt.d + box.d) / 2 then -- a long piece runs through several rooms
+					table.insert(solid, belt)
+				end
+			end
+		end
+		local guards = { guard(room, links, walls, Maze.Body.Player, true) } -- people step over a belt, so none of them is a trap
 		if room.wide then
-			table.insert(guards, guard(room, links, walls, Maze.Body.Hunter + 1, false))
+			table.insert(guards, guard(room, links, firm, Maze.Body.Hunter + 1, false))
 		end
 		local wishes: { Wish } = {}
 		local function add(kind: string, x: number, z: number, faceX: number, faceZ: number, force: boolean?)
@@ -853,6 +877,27 @@ local function dress(random: Random, rooms: { Room }, links: { Link }, walls: { 
 			add("LiftDoor", ex + way[1] * deep, ez + way[2] * deep, way[1], way[2], true)
 			local front = GAP + Furniture.List.LiftDoor.d + 4.3 -- and nothing stands in front of its gate
 			table.insert(solid, { x = ex + way[1] * front, z = ez + way[2] * front, w = if way[1] == 0 then 12 else 8, d = if way[1] == 0 then 8 else 12 })
+		end
+		if net and room.id == 1 then -- the board hangs on the side wall across from the belt
+			local side = if net.landing.x > 0 then -1 else 1
+			add("FlapBoard", side * (box.w / 2 - GAP - Furniture.List.FlapBoard.d / 2), box.z, -side, 0, true)
+		end
+		if theme.upstairs and room.kind == "Payroll" then -- the lever is on this desk, so it comes first, at a wall without an opening
+			local placed, deep, aside = false, 20 - GAP - Furniture.List.ControlDesk.d / 2, 20 - GAP - Furniture.List.ControlDesk.w / 2
+			for _, quarter in shuffle(random, { 0, 1, 2, 3 }) do
+				local way = DIRS[quarter]
+				if not placed and not open[(box.z - way[2] * 20) * 400 + box.x - way[1] * 20] then
+					placed = true
+					add("ControlDesk", box.x - way[1] * deep, box.z - way[2] * deep, way[1], way[2], true)
+				end
+			end
+			if not placed then -- a way through every wall, so into a corner
+				local side = if random:NextInteger(0, 1) == 1 then 1 else -1
+				add("ControlDesk", box.x + side * aside, box.z - deep, 0, 1, true)
+			end
+		end
+		if net and role.great then
+			(room :: any).great = 0 -- round the carousel every side is the front
 		end
 		if role.great then
 			local turns, back = shuffle(random, { 0, 1, 2, 3 }), (room :: any).great :: number?
@@ -931,7 +976,7 @@ local function dress(random: Random, rooms: { Room }, links: { Link }, walls: { 
 				local thing, clear = wish.thing, true
 				for _, list in { mine, solid, if wish.force then {} else ways } :: { { any } } do
 					for _, item in list do
-						if math.abs(item.x - thing.x) < (item.w + thing.w) / 2 + 0.1 and math.abs(item.z - thing.z) < (item.d + thing.d) / 2 + 0.1 and not (thing.kind == "Pillar" and room.id == 1) then
+						if math.abs(item.x - thing.x) < (item.w + thing.w) / 2 + 0.1 and math.abs(item.z - thing.z) < (item.d + thing.d) / 2 + 0.1 and not (thing.kind == "Pillar" and room.id == 1) and not (thing.kind == "BaggageTower" and item.w == item.d) then -- the tower stands inside the carousel
 							clear = false
 							break
 						end
@@ -1013,16 +1058,19 @@ end
 Maze.sheltered = sheltered
 
 -- Choose on the closed floor. Opening a wall can only shorten these walks.
-local function populate(plan: Plan, random: Random, foot: { [number]: number }): string?
-	local hunter = Maze.walk(plan, 7) -- allow a stud each side of the hunter
+local function populate(plan: Plan, random: Random, foot: { [number]: number }, firm: Plan?): string?
+	local hunter = Maze.walk(firm or plan, 7) -- allow a stud each side of the hunter. firm: with the belts in the way
 	for i = 1, #plan.links - #plan.shifts do
 		local link = plan.links[i]
 		if link.kind == "Wide" and not hunter[point(link.x, link.z)] then
 			return "an opening is too tight"
+		elseif firm and not foot[point(link.x, link.z)] then
+			return "a door is behind a belt"
 		end
 	end
+	local anywhere = if firm then Maze.walk(plan, Maze.Body.Player) else foot
 	for id, blocked in Maze.blocked(plan, Maze.Body.Player) do
-		if not blocked and not foot[id] then
+		if not blocked and not anywhere[id] then
 			return "a pocket has no way out"
 		end
 	end
@@ -1045,7 +1093,7 @@ local function populate(plan: Plan, random: Random, foot: { [number]: number }):
 					end
 				end
 				local here: { Spot } = {}
-				for _ = 1, 24 do
+				for _ = 1, if firm then 120 else 24 do -- belts leave less free floor
 					local x, z = left + random:NextInteger(2, 18) * STEP, top + random:NextInteger(2, 18) * STEP
 					local walk = foot[point(x, z)]
 					if not walk or (plan.corn and plan.corn.at(x, z)) then -- nobody would find it in there
@@ -1133,12 +1181,62 @@ function Maze.attempt(seed: number, try: number, theme: Themes.Theme?): (Plan?, 
 	if not board then
 		return nil, "the wings did not fit"
 	end
-	local links, shifts = connect(board, random, theme)
+	for _, room in if theme and theme.upstairs then board.rooms else {} do -- the real ones are upstairs
+		if room.kind == "Payroll" then
+			room.kind = "Annex"
+		elseif room.kind == "Kitchen" then
+			(room :: any).name = "SNACK BAR"
+		end
+	end
+	local net, taken = nil :: any, nil :: { [number]: number }?
+	local links: { Link }?, shifts: { Shift }?
+	if theme and theme.belts then
+		if not connect(board, random, theme, nil, true) then -- no use without belts either
+			return nil, "too few ways through"
+		end
+		for _ = 1, Conveyors.Tries do -- the rooms are good, so look for other ways between them
+			net, taken = Conveyors.lay(random, board.rooms)
+			if net then
+				links, shifts = connect(board, random, theme, taken)
+				if links and shifts and #shifts >= 4 then
+					break
+				end
+			end
+		end
+		if not net then
+			return nil, "no way for the belts"
+		end
+	else
+		links, shifts = connect(board, random, theme)
+	end
 	if not links or not shifts or #shifts < 4 then
 		return nil, "too few ways through"
 	end
 	local walls = shell(board, links)
-	local things = if theme then dress(random, board.rooms, links, walls, #shifts, theme) else furnish(random, board.rooms, links, walls)
+	if net then
+		Conveyors.cut(walls, net.holes)
+		-- The belts alone may not cut anybody off. Asked before the furniture, because that takes the time.
+		local bare = { rooms = board.rooms, walls = walls, things = Conveyors.solid(net) } :: any
+		local big = Maze.walk(bare, Maze.Body.Hunter + 1)
+		for i, link in links do
+			if link.kind == "Wide" and i <= #links - #shifts and not big[(link.z / STEP) * SIDE + (link.x + HALF) / STEP + 1] then
+				return nil, "the belts cut a room off"
+			end
+		end
+		local small = Maze.walk(bare, Maze.Body.Player)
+		for _, off in { { -1, -1 }, { 1, -1 }, { -1, 1 }, { 1, 1 } } do -- and there is floor on all sides of the carousel
+			local found = 0
+			for u = 4, 36, 4 do
+				for v = 4, 36, 4 do
+					found += if small[(net.z + off[2] * v) / STEP * SIDE + (net.x + off[1] * u + HALF) / STEP + 1] then 1 else 0
+				end
+			end
+			if found < 6 then
+				return nil, "the belts cut the hall in pieces"
+			end
+		end
+	end
+	local things = if theme then dress(random, board.rooms, links, walls, #shifts, theme, net) else furnish(random, board.rooms, links, walls)
 	if not things then
 		return nil, "no wall for the great hall"
 	end
@@ -1149,15 +1247,22 @@ function Maze.attempt(seed: number, try: number, theme: Themes.Theme?): (Plan?, 
 	for _, shift in shifts do
 		table.insert(walls, shift.wall)
 	end
-	local foot = Maze.walk(plan, Maze.Body.Player)
-	local why = populate(plan, random, foot)
+	local firm: Plan? = nil
+	if net then
+		(plan :: any).belts, (plan :: any).curtains = net, net.holes
+		local solid = table.clone(plan)
+		solid.things = table.move(Conveyors.solid(net) :: any, 1, #net.pieces + 1, #things + 1, table.clone(things))
+		firm = solid
+	end
+	local foot = Maze.walk(firm or plan, Maze.Body.Player)
+	local why = populate(plan, random, foot, firm)
 	if why then
 		return nil, why
 	end
 	for _ = 1, #shifts do
 		table.remove(walls)
 	end
-	if not sheltered(plan, foot) then
+	if not sheltered(plan, if net then Maze.walk(plan, Maze.Body.Player) else foot) then
 		return nil, "too many long views"
 	end
 	-- Which openings are locked doors. Added at the end, so the walks above count the rooms behind them.
@@ -1179,7 +1284,7 @@ end
 
 function Maze.plan(seed: number, theme: Themes.Theme?): Plan
 	for _, start in { seed, Maze.SpareSeed } do
-		for try = 1, Maze.MaxTries do
+		for try = 1, theme and theme.tries or Maze.MaxTries do
 			local plan = Maze.attempt(start, try, theme)
 			if plan then
 				return plan
@@ -1187,6 +1292,11 @@ function Maze.plan(seed: number, theme: Themes.Theme?): Plan
 		end
 	end
 	error("the spare offices are broken")
+end
+
+-- What the belts of a plan cover, as if nobody could step onto them.
+function Maze.solid(plan: any): { any }
+	return if plan.belts then Conveyors.solid(plan.belts) else {}
 end
 
 -- The same generator for one place, wherever only a seed is passed on.

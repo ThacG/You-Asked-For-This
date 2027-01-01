@@ -83,6 +83,13 @@ Styles.List = {
 		edge = "6E3F28", trim = "B68A47", glow = "FFCF92", lamp = Vector3.new(3, 0.5, 3), brass = true, full = 0.8, exit = "CHECK OUT", map = "PLEASE PAY AT THE DESK",
 		hang = { "PaintingLarge", "FabricLamp", "PaintingSmall", "FabricLamp", "PaintingLarge" }, at = { PaintingLarge = 5.6, PaintingSmall = 6, FabricLamp = 5.9 },
 	},
+	Airport = {
+		mood = "Airport", high = 17, open = { Wide = 13, Door = 9 }, names = true,
+		stone = "C9C3B8", matt = true,
+		wall = { art = "PlaceSurfaceHospitalWall", wide = 17, color = "B9B4AA" }, floor = { art = "PlaceSurfaceMuseumFloor", wide = 16, high = 16, color = "BDB6AA" }, ceiling = { art = "PlaceSurfaceMansionCeiling", wide = 20, high = 20, color = "77777A" },
+		edge = "8B8F96", trim = "2F4A6B", glow = "FFDDA8", lamp = Vector3.new(6, 0.4, 2), full = 0.8, exit = "ARRIVALS", map = "ALL FLIGHTS LATE",
+		hang = { "WallClock", "WallNotice", "WallClock", "WallNotice" }, at = { WallClock = 9, WallNotice = 6 },
+	},
 	Circus = {
 		mood = "Circus", high = 15, open = { Wide = 12, Door = 8.5 }, names = true, puddles = 0.2, tops = { "BigTop", "FlagTop", "WheelTop" },
 		wall = { art = "PlaceSurfaceCircusWall", wide = 15, color = "B8403A" }, floor = { art = "PlaceSurfaceCircusFloor", wide = 24, high = 24, color = "B08A5C" }, ceiling = { art = "", wide = 16, color = "1A1430" },

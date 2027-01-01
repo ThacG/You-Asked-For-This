@@ -30,6 +30,7 @@ Fit.Rows = {
 		Beach = { high = 16, wide = 12, has = { Ground = true, Lamps = true, Roof = true, Sky = true } },
 		Hotel = { high = 13, wide = 12, has = { Ground = true, Lamps = true, Roof = true } },
 		Museum = { high = 13, wide = 12, has = { Ground = true, Lamps = true, Roof = true } },
+		Airport = { high = 13, wide = 12, has = { Ground = true, Lamps = true, Roof = true } },
 		Circus = { high = 16, wide = 12, has = { Ground = true, Lamps = true, Roof = true, Sky = true } },
 		Candyland = { high = 16, wide = 12, has = { Ground = true, Lamps = true, Roof = true, Sky = true } },
 		Underwater = { high = 16, wide = 12, has = { Ground = true, Lamps = true, Roof = true, Sky = true } },

@@ -382,6 +382,7 @@ return {
 	Telescope = { w = 8, d = 8, h = 10, class = "Firm", made = "Metal", color = "6E7C9A", solids = { { 0, 3, 0, 3, 6, 3 }, { 0, 8, 0, 6, 4, 6 } } },
 	TempleColumn = { w = 6, d = 6, h = 18, class = "Tall", made = "Stone", color = "A8BCAC", solids = { { 0, 9, 0, 4.5, 18, 4.5 } } },
 	TempleGate = { w = 30, d = 14, h = 26, class = "Fixed", made = "Stone", color = "9AB0A0", solids = { { -11, 9, 0, 8, 18, 10 }, { 11, 9, 0, 8, 18, 10 }, { 0, 22, 0, 30, 8, 12 } } },
+	TerminalBags = { w = 9, d = 6, h = 7, class = "Light", made = "Wood", color = "6B4631", solids = { { 0, 1.3, 0, 9, 2.6, 5.6 }, { 0.3, 3.8, -0.2, 6, 2.6, 4 }, { -0.9, 6, -0.3, 3.6, 1.8, 2.6 } } },
 	TickleHead = { w = 15, d = 13, h = 16, class = "Fixed", made = "Stone", color = "6E625E", solids = { { 0, 6.2, 0, 12.5, 12.4, 10 }, { 0, 14.2, 0, 10, 3.6, 9 } } },
 	TidePool = { w = 16.9, d = 14.6, h = 4.4, class = "Fixed", made = "Stone", color = "6D675F", solids = { { 0, 1.3, -5.2, 13, 2.6, 4 }, { 0, 0.9, 5.4, 13, 1.8, 3.8 }, { -6.2, 1, 0, 4.4, 2, 9 }, { 6.2, 1, 0, 4.4, 2, 9 }, { 0, 0.35, 0, 9, 0.7, 7.4 } } },
 	TikiBar = { w = 26.3, d = 17.9, h = 18.6, class = "Firm", made = "Wood", color = "A66B3D", solids = { { 0, 2.1, -0.2, 18, 4.2, 10.4 }, { 0, 5, -4.9, 17.4, 10, 1 }, { -8.6, 3.4, 5.6, 7, 6.8, 2 }, { 0, 12.6, -0.4, 18, 5, 10 } } },

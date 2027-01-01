@@ -35,10 +35,10 @@ local RunConfig = {
 	LockBuffer = 18,
 	MinTime = 0.8, -- all the time cuts together never leave less than this share
 	FairTime = 1.5, -- a contract needs at least this many times its measured solo time
-	SoloTime = { Supermarket = 15, Backrooms = 15, School = 15, Hospital = 15, Prison = 15, Mansion = 15, Station = 15, Forest = 15, City = 15, Beach = 15, Museum = 15, Circus = 15, Castle = 15, Desert = 15, Cavern = 15, Graveyard = 15, Farm = 15, Arctic = 15, Hotel = 15, Candyland = 15, Volcano = 15, Underwater = 15, Moon = 15 }, -- one player, objective only. Measured at 11 on foot, plus time to wait for threats.
+	SoloTime = { Supermarket = 15, Backrooms = 15, School = 15, Hospital = 15, Prison = 15, Mansion = 15, Station = 15, Forest = 15, City = 15, Beach = 15, Museum = 15, Circus = 15, Castle = 15, Desert = 15, Cavern = 15, Graveyard = 15, Farm = 15, Arctic = 15, Hotel = 15, Candyland = 15, Volcano = 15, Underwater = 15, Moon = 15, Airport = 15 }, -- one player, objective only. Measured at 11 on foot, plus time to wait for threats.
 
 	-- Places without music of their own play the song of a place that feels alike.
-	BorrowedSong = { Hotel = "Museum", Candyland = "Circus", Cavern = "Station", Graveyard = "Mansion", Farm = "Forest", Arctic = "Forest", Volcano = "Desert", Underwater = "Beach", Moon = "Station" } :: { [string]: string },
+	BorrowedSong = { Hotel = "Museum", Candyland = "Circus", Cavern = "Station", Graveyard = "Mansion", Farm = "Forest", Arctic = "Forest", Volcano = "Desert", Underwater = "Beach", Moon = "Station", Airport = "Station" } :: { [string]: string },
 
 	-- Moving. Sprinting is loud, walking is quiet and sneaking is silent.
 	Speed = { Walk = 16, Sprint = 21, Sneak = 8, Carry = 12 }, -- Carry: with both arms full, such as a teammate, the chicken or heavy loot
