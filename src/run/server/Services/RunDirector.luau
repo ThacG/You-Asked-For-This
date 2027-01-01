@@ -633,6 +633,8 @@ local function step()
 		else
 			Run.ready(current)
 		end
+	elseif event == "ballot" then
+		holdUntil = now + RunConfig.LoadWait
 	elseif event == "write" then
 		saveHere()
 		holdUntil = now + (if current.depth == 1 then RunConfig.LoadWait else 10) -- deeper down only somebody who just came back is still loading

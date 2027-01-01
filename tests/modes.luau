@@ -28,9 +28,10 @@ return function(Modes, Party, Run, Config, Encore)
 
 	local hard = Run.new(Config, desk, "hard", "Stapler", { 11 }, 3, 0, nil, "Quick")
 	Run.arrive(hard, 11, 10)
-	assert(Run.tick(hard, 16) == "ballot")
-	assert(Run.vote(hard, 11, 1, 17) and Run.vote(hard, 11, 3, 25))
-	assert(Run.tick(hard, 26) == "reveal" and hard.depth == 3)
+	assert(Run.tick(hard, 10) == "ballot" and not hard.endsAt and not Run.vote(hard, 11, 1, 11) and not Run.tick(hard, 40)) -- somebody is still loading
+	Run.begin(hard, 16)
+	assert(hard.endsAt == 26 and Run.vote(hard, 11, 1, 17) and Run.vote(hard, 11, 3, 18)) -- and a moment to change their mind
+	assert(not Run.tick(hard, 20.9) and Run.tick(hard, 21) == "reveal" and hard.depth == 3)
 	assert(Run.tick(hard, 28) == "travel")
 	Run.ready(hard)
 	assert(Run.tick(hard, 31) == "open" and Run.settleContract(hard, "wiped", false, 70))
@@ -38,7 +39,9 @@ return function(Modes, Party, Run, Config, Encore)
 
 	local sorry = Run.new(Config, desk, "sorry", "Stapler", { 11 }, 4, 0, nil, "Quick") -- a good excuse saves the shift, but there is no second contract
 	Run.arrive(sorry, 11, 10)
-	assert(Run.tick(sorry, 16) == "ballot" and Run.tick(sorry, 26) == "reveal" and Run.tick(sorry, 28) == "travel")
+	assert(Run.tick(sorry, 16) == "ballot")
+	Run.begin(sorry, 16)
+	assert(Run.tick(sorry, 26) == "reveal" and Run.tick(sorry, 28) == "travel")
 	Run.ready(sorry)
 	assert(Run.tick(sorry, 31) == "open" and Run.settleContract(sorry, "missed", false, 70, 1, true) and sorry.phase == "Excuse")
 	assert(Run.excuse(sorry, true, 90) and sorry.phase == "Ended" and sorry.outcome == "Returned")
@@ -48,7 +51,9 @@ return function(Modes, Party, Run, Config, Encore)
 		local run = Run.new(Config, desk, tostring(shift), "Stapler", ids, shift, 0, nil, "Quick")
 		Run.arrive(run, ids[1], 0)
 		Run.arrive(run, ids[2], 0)
-		assert(Run.tick(run, 6) == "ballot" and run.endsAt == 16)
+		assert(Run.tick(run, 6) == "ballot")
+		Run.begin(run, 6)
+		assert(run.endsAt == 16)
 		assert(not Run.write(run, ids[1], {}, 7))
 		assert(not Run.vote(run, 44, 1, 7) and not Run.vote(run, ids[1], "Deeper", 7))
 		if shift == 1 then
@@ -57,8 +62,10 @@ return function(Modes, Party, Run, Config, Encore)
 			assert(Run.arrive(run, 33, 9))
 			assert(Run.vote(run, 22, 3, 10) and Run.vote(run, 33, 2, 11))
 		end
-		assert(not Run.tick(run, 15.99) and not Run.vote(run, 22, 1, 16))
-		assert(Run.tick(run, 16) == "reveal")
+		if shift == 2 then -- nobody votes, so it takes the whole time
+			assert(not Run.tick(run, 15.99) and not Run.vote(run, 22, 1, 16))
+		end
+		assert(not Run.tick(run, 13.9) and Run.tick(run, if shift == 1 then 14 else 16) == "reveal")
 		local depth = if shift == 1 then 2 else 1
 		assert(run.depth == depth and run.seed == shift * 10 + depth)
 		assert(Run.tick(run, 18) == "travel")

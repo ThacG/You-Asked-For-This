@@ -9,6 +9,7 @@ local RunService = game:GetService("RunService")
 local TweenService = game:GetService("TweenService")
 
 local Client = script.Parent.Parent
+local Compass = require(ReplicatedStorage:WaitForChild("Run"):WaitForChild("Compass"))
 local Hardware = require(Client:WaitForChild("Hardware"))
 local Kit = require(Client:WaitForChild("Kit"))
 local Objectives = require(ReplicatedStorage:WaitForChild("Run"):WaitForChild("Objectives"))
@@ -99,6 +100,7 @@ local function draw(dt: number)
 	end)
 	local room = gui.AbsoluteSize
 	local beat = if Ui.calm() then 0 else math.sin(os.clock() * 4) * 1.5
+	local taken: { Vector2 } = {} -- where nearer ones already point from the edge of the screen
 	for i, mark in marks do
 		local goal = list[i]
 		local gap = if goal then far(goal) else 0
@@ -121,14 +123,25 @@ local function draw(dt: number)
 			spot = middle + way * grow
 			mark.arrow.Rotation = math.deg(math.atan2(way.Y, way.X))
 		end
+		for _, other in if inside then {} else taken do -- one sign for all that lie the same way
+			if (other - spot).Magnitude < 70 then
+				on = false
+			end
+		end
+		if not on then
+			mark.base.Visible, mark.at = false, nil
+			continue
+		elseif not inside then
+			table.insert(taken, spot)
+		end
 		mark.arrow.Visible = not inside
 		local before = mark.at
 		local now = if before and (before - spot).Magnitude < 160 then before:Lerp(spot, 1 - math.exp(-22 * dt)) else spot
 		mark.at = now
 		mark.base.Position = UDim2.fromOffset(math.round(now.X), math.round(now.Y))
 		mark.gem.Size = UDim2.fromOffset(20 + beat, 20 + beat)
-		local steps = `{math.max(1, math.round(gap / 3))} steps`
-		local label = if inside and gap < READ and i == 1 then Objectives.Labels[goal.l] or steps else steps
+		local way = Compass.far(gap)
+		local label = if inside and gap < READ and i == 1 then Objectives.Labels[goal.l] or way else way
 		if label ~= mark.text then
 			mark.text, mark.words.Text = label, label
 		end

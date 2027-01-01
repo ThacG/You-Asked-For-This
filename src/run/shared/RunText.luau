@@ -162,6 +162,7 @@ RunText.Photos = {
 } :: { [string]: { string } }
 
 -- On the slots and beside the aim of an item or ability. Wait and the rest of the reasons are in Notices.
+RunText.Ballot = { Title = "PICK A CONTRACT", Levels = { "EASY", "MEDIUM", "HARD" }, Vote = "VOTE", Mine = "YOUR VOTE", Wait = "..." }
 RunText.Gear = { Yourself = "YOURSELF", Here = "HERE", Hold = "HOLD ON HERE", GearFar = "TOO FAR", GearHome = "TOO CLOSE TO THE DOOR", GearClose = "TOO CLOSE", Cancel = "LET GO TO USE IT" }
 
 RunText.Notices = {

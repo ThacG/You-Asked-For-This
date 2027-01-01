@@ -163,10 +163,10 @@ function Run.arrive(run: Run, id: any, now: number): number?
 	mate.here = true
 	if run.phase == "Boarding" then
 		run.endsAt = math.min(run.endsAt :: number, now + (run.mode.board or run.rules.BoardWait))
-		if #Run.here(run) == #run.crew and (not run.mode.ballot or run.sheet ~= nil) then
+		if #Run.here(run) == #run.crew then
 			run.endsAt = now
 		end
-	elseif run.phase == "Vote" then
+	elseif run.phase == "Vote" or run.phase == "Ballot" then
 		settle(run, now)
 	end
 	return mate.seat
@@ -181,7 +181,7 @@ function Run.leave(run: Run, id: any, now: number, coming: boolean?): boolean
 	end
 	mate.here, run.votes[id] = false, nil
 	if #Run.here(run) > 0 then
-		if run.phase == "Vote" then
+		if run.phase == "Vote" or run.phase == "Ballot" then
 			settle(run, now)
 		end
 		hurry(run, now)
@@ -197,11 +197,13 @@ function Run.leave(run: Run, id: any, now: number, coming: boolean?): boolean
 	return true
 end
 
--- Everyone can see the form, so the clock starts and the blanks are shared out.
+-- Everyone can see the form or the ballot, so the clock starts and the blanks are shared out.
 function Run.begin(run: Run, now: number)
 	if run.phase == "Write" and not run.endsAt then
 		run.asks = run.desk.share(Run.here(run), run.seed)
 		run.endsAt = now + run.rules.WriteTime
+	elseif run.phase == "Ballot" and not run.endsAt then
+		run.endsAt = now + (run.mode.ballot :: number)
 	end
 end
 
@@ -229,8 +231,11 @@ function Run.vote(run: Run, id: any, choice: any, now: number): boolean
 	if not mate or not mate.here then
 		return false
 	elseif run.phase == "Ballot" then
-		if now >= (run.endsAt :: number) or (choice ~= 1 and choice ~= 2 and choice ~= 3) then return false end
-		run.votes[id] = choice
+		if not run.endsAt or now >= run.endsAt or (choice ~= 1 and choice ~= 2 and choice ~= 3) then return false end
+		if run.votes[id] ~= choice then
+			run.votes[id] = choice
+			settle(run, now)
+		end
 		return true
 	elseif run.phase == "Vote" then
 		if choice ~= "Return" and choice ~= "Deeper" then
@@ -346,7 +351,7 @@ function Run.tick(run: Run, now: number): string?
 			return "failed"
 		elseif run.mode.ballot and not run.sheet then
 			assert(run.offers, "Missing Quick shift offers")
-			enter(run, "Ballot", run.mode.ballot, now)
+			enter(run, "Ballot", nil, now)
 			return "ballot"
 		elseif run.resume == "Vote" then
 			enter(run, "Vote", run.rules.VoteTime, now)
