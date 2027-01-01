@@ -23,7 +23,7 @@ Everything in the game with its rating, worst first. Written by `scripts/quality
 | [Screens](#screens) | 35 | 8.7 | 35 | 0 | 0 |
 | [Effects](#effects) | 13 | 8.3 | 13 | 0 | 0 |
 | [Film](#film) | 1 | 8.0 | 1 | 0 | 0 |
-| [Sounds](#sounds) | 376 | 8.3 | 373 | 1 | 0 |
+| [Sounds](#sounds) | 376 | 8.3 | 373 | 0 | 0 |
 | [Music](#music) | 26 | 8.1 | 26 | 0 | 0 |
 | [Concept art](#concept-art) | 171 | 9.0 | 171 | 0 | 0 |
 
@@ -33,7 +33,6 @@ The lowest marks of everything players see or hear. Small models are listed furt
 
 | Mark | What | What is weak |
 | ---: | --- | --- |
-| **5.8** | Snow Roll (sounds) | Astra: build accelerating snowy compression and growing mass |
 
 ## Places
 
@@ -861,9 +860,9 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 
 | Mark | What | What is weak | Judged by |
 | ---: | --- | --- | --- |
-| **5.8** | Snow Roll | Astra: build accelerating snowy compression and growing mass | Astra |
-| **6.6** | Robot Roll | Astra: isolate electric whine and rubber contact | Astra |
+| **7.5** | Robot Roll | Astra: remove conspicuous clunk, smooth rotational fluctuations | Astra |
 | **7.7** | Statue Scrape | Astra: reduce mechanical resonance and add crumbling grit | Astra |
+| **7.8** | Snow Roll | Astra: retain more crystalline snow crunch beneath the bass | Astra |
 
 <details><summary>373 sounds that are good enough</summary>
 

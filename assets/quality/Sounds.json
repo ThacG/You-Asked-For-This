@@ -10032,33 +10032,41 @@
   ],
   "older": "d4e8700b99c1",
   "heard": {
-   "on": "2026-12-30",
-   "stamp": "e1d9c6d19fb8",
+   "on": "2027-01-01",
+   "stamp": "0e6ca32fb78b",
    "marks": {
-    "recognise": 9,
+    "recognise": 3,
     "loud": 9.5,
-    "real": 7.5,
+    "real": 9.5,
     "clean": 9.5
    },
-   "faults": []
+   "faults": [
+    "sounds like a flamethrower 99%, not like a small electric motor driving"
+   ]
   },
   "judge": {
    "by": "Astra",
    "on": "2027-01-01",
-   "stamp": "e1d9c6d19fb8",
    "listened": true,
-   "mark": 6.6,
+   "redo": "",
+   "hearings": 1,
+   "stamp": "0e6ca32fb78b",
+   "mark": 7.5,
    "marks": {
-    "recognise": 6.2,
-    "mood": 6.4,
-    "body": 7.1,
-    "shape": 6.8,
-    "clean": 6.5
+    "recognise": 8.1,
+    "mood": 7.6,
+    "body": 7.8,
+    "shape": 6.9,
+    "clean": 7.1
    },
-   "heard": "small vehicle revving on rough pavement",
-   "good": "convincing acceleration",
-   "improve": "isolate electric whine and rubber contact",
-   "redo": ""
+   "heard": "rattling motorized toy car",
+   "good": "charming little mechanical chatter",
+   "improve": "remove conspicuous clunk, smooth rotational fluctuations"
+  },
+  "limit": {
+   "stamp": "0e6ca32fb78b",
+   "tries": 158,
+   "on": "2027-01-01"
   }
  },
  "RobotScan": {
@@ -11937,33 +11945,41 @@
   "kin": [],
   "older": "45720b3ffdb0",
   "heard": {
-   "on": "2026-12-30",
-   "stamp": "9be41ce9171b",
+   "on": "2027-01-01",
+   "stamp": "dd48cbacf71d",
    "marks": {
-    "recognise": 9,
+    "recognise": 3,
     "loud": 9.5,
     "real": 9.5,
     "clean": 9.5
    },
-   "faults": []
+   "faults": [
+    "sounds like a flamethrower 84%, not like a big snowball rolling"
+   ]
   },
   "judge": {
    "by": "Astra",
    "on": "2027-01-01",
-   "stamp": "9be41ce9171b",
    "listened": true,
-   "mark": 5.8,
+   "redo": "",
+   "hearings": 1,
+   "stamp": "dd48cbacf71d",
+   "mark": 7.8,
    "marks": {
-    "recognise": 4.8,
-    "mood": 6.1,
-    "body": 6.2,
-    "shape": 5.7,
-    "clean": 6.8
+    "recognise": 7.6,
+    "mood": 7.4,
+    "body": 8.3,
+    "shape": 7.8,
+    "clean": 7.9
    },
-   "heard": "gravel tumbling over rough ground",
-   "good": "uneven rolling texture",
-   "improve": "build accelerating snowy compression and growing mass",
-   "redo": ""
+   "heard": "massive boulder rumbling through powder",
+   "good": "persuasive rolling weight and growth",
+   "improve": "retain more crystalline snow crunch beneath the bass"
+  },
+  "limit": {
+   "stamp": "dd48cbacf71d",
+   "tries": 162,
+   "on": "2027-01-01"
   }
  },
  "SnowStep1": {
@@ -12418,6 +12434,11 @@
    "heard": "massive rough object dragging then stopping",
    "good": "decisive heavy stopping impact",
    "improve": "reduce mechanical resonance and add crumbling grit"
+  },
+  "limit": {
+   "stamp": "1629ad037149",
+   "tries": 138,
+   "on": "2027-01-01"
   }
  },
  "StoneFall": {
