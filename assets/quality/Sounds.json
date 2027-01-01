@@ -7482,7 +7482,37 @@
   "brief": "a heavy stone turntable turning a quarter: one short scrape of stone that stops dead",
   "words": "heavy stone grinding on stone",
   "like": "StatueScrape",
-  "kin": []
+  "kin": [],
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-01",
+   "listened": true,
+   "redo": "",
+   "hearings": 1,
+   "stamp": "51e11136353c",
+   "mark": 8.0,
+   "marks": {
+    "recognise": 8.2,
+    "mood": 7.7,
+    "body": 8.3,
+    "shape": 8.4,
+    "clean": 7.5
+   },
+   "heard": "a heavy slab grinding into place",
+   "good": "convincing abrasive weight",
+   "improve": "soften metallic rattling and sharpen the final catch"
+  },
+  "heard": {
+   "on": "2027-01-01",
+   "stamp": "51e11136353c",
+   "marks": {
+    "recognise": 9,
+    "loud": 9.5,
+    "real": 9.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
  },
  "MonkeyChatter": {
   "kind": "sound",
@@ -8621,39 +8651,33 @@
   "older": "d50ba33ccf04",
   "heard": {
    "on": "2027-01-01",
-   "stamp": "0debcebb30c7",
+   "stamp": "56f878efcd80",
    "marks": {
-    "recognise": 6,
+    "recognise": 9.5,
     "loud": 9.5,
     "real": 9.5,
     "clean": 9.5
    },
-   "faults": [
-    "sounds like a huge dinosaur roaring 99%, not like a stone door opening with a gust of air"
-   ]
+   "faults": []
   },
   "judge": {
    "by": "Astra",
    "on": "2027-01-01",
    "listened": true,
-   "redo": "the same file got 6.9 and 8.2, made again",
-   "hearings": 2,
-   "others": [
-    6.9,
-    8.2
-   ],
-   "stamp": "0debcebb30c7",
-   "mark": 7.5,
+   "redo": "",
+   "hearings": 1,
+   "stamp": "56f878efcd80",
+   "mark": 8.0,
    "marks": {
-    "recognise": 7.1,
-    "mood": 7.3,
-    "body": 8.4,
-    "shape": 7.7,
-    "clean": 7.8
+    "recognise": 8.1,
+    "mood": 7.8,
+    "body": 8.2,
+    "shape": 8.0,
+    "clean": 8.1
    },
-   "heard": "giant grinding mechanism followed by cavernous wind",
-   "good": "impressive scale and reveal",
-   "improve": "add loose stone debris"
+   "heard": "powerful gust sweeping past",
+   "good": "convincing acceleration and spacious release",
+   "improve": "shorten the trailing hiss slightly"
   }
  },
  "PencilTick1": {
