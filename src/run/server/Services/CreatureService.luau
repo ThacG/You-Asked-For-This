@@ -72,7 +72,7 @@ CreatureService.Apart = nil :: ((BasePart, number, number, number) -> boolean)? 
 CreatureService.Drop = nil :: ((Player) -> ())? -- set by ContractService: lets go of what the contract has them carry
 CreatureService.Strike = nil :: ((Hunter.Strike, number) -> ())? -- set by ContractService: an attack that is marked on the floor, and how strong it is
 CreatureService.Landed = nil :: ((Vector3, Player?) -> ())? -- set by PyramidService: something thrown came down here
-CreatureService.Unseen = nil :: ((Player) -> boolean)? -- set by ZooActs: nobody that hunts notices them right now
+CreatureService.Overlooked = nil :: ((Player) -> boolean)? -- set by ZooActs: nobody that hunts notices them right now
 CreatureService.Louder = nil :: ((number, number) -> number)? -- set by ZooActs: how much farther a noise carries from there
 CreatureService.Ground = nil :: ((number, number) -> number)? -- set by AirportActs: how much higher the floor is there than the map says
 CreatureService.Track = nil :: ((Brain.Mind) -> Grid.Point?)? -- set by PoolActs: where wet footprints lead a monster that has nothing better to do
@@ -1128,7 +1128,7 @@ local function people(clock: number, dark: boolean?): { Brain.Person }
 	local list = {}
 	for _, player in Players:GetPlayers() do
 		local root = Body.root(player)
-		if root and not CapsuleService.Contains(root.Position) and not (CreatureService.Unseen and CreatureService.Unseen(player)) and not player:GetAttribute("Hidden") and not player:GetAttribute("Sheltered") and not player:GetAttribute("Swallowed") and not player:GetAttribute("Frozen") and not player:GetAttribute("Flight") and not player:GetAttribute("Detention") and not player:GetAttribute("Pawed") and not player:GetAttribute("Whirled") and not player:GetAttribute("Bubble") and not player:GetAttribute("Turtle") then
+		if root and not CapsuleService.Contains(root.Position) and not (CreatureService.Overlooked and CreatureService.Overlooked(player)) and not player:GetAttribute("Hidden") and not player:GetAttribute("Sheltered") and not player:GetAttribute("Swallowed") and not player:GetAttribute("Frozen") and not player:GetAttribute("Flight") and not player:GetAttribute("Detention") and not player:GetAttribute("Pawed") and not player:GetAttribute("Whirled") and not player:GetAttribute("Bubble") and not player:GetAttribute("Turtle") then
 			local x, z = toMap(root.Position)
 			local look = CapsuleService.Threshold:VectorToObjectSpace(root.CFrame.LookVector)
 			local lookX, lookZ, seen = -look.X, look.Z, looks[player]

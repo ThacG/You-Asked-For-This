@@ -912,7 +912,7 @@ return function(tools: any): { [string]: any }
 				shows(now, free[i])
 			end
 			CreatureService.Reroute()
-			CreatureService.Unseen = function(player: Player): boolean
+			CreatureService.Overlooked = function(player: Player): boolean
 				return state.unseen[player] ~= nil
 			end
 			CreatureService.Louder = function(x: number, z: number): number
@@ -1026,7 +1026,7 @@ return function(tools: any): { [string]: any }
 			table.clear(state.wards)
 			state.march = nil
 			walks(now) -- takes our wards away
-			CreatureService.Unseen, CreatureService.Louder, CreatureService.Drag, FindService.Whistle = nil, nil, nil, nil
+			CreatureService.Overlooked, CreatureService.Louder, CreatureService.Drag, FindService.Whistle = nil, nil, nil, nil
 			for _, player in Players:GetPlayers() do
 				for _, name in ATTRIBUTES do
 					player:SetAttribute(name, nil)

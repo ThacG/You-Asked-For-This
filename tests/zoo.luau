@@ -562,13 +562,13 @@ return function(run: any, _: any, Field: any, theatre: any): string
 		local fx, fz = Zoo.spot(pondYard, Zoo.Pond.u, Zoo.Pond.v)
 		put(one, fx, fz)
 		pass(2)
-		check(say("nobody hides among hungry flamingos"), one:GetAttribute("Unseen") == nil and not creatures.Unseen(one))
+		check(say("nobody hides among hungry flamingos"), one:GetAttribute("Unseen") == nil and not creatures.Overlooked(one))
 		feed(two, "Flamingos")
 		pass(Zoo.Still.Flamingos + 0.3)
-		check(say("among fed ones you are one of them"), one:GetAttribute("Unseen") == "Flamingo" and creatures.Unseen(one) and heard("ZooHidesFlamingo", one) and not creatures.Unseen(two))
+		check(say("among fed ones you are one of them"), one:GetAttribute("Unseen") == "Flamingo" and creatures.Overlooked(one) and heard("ZooHidesFlamingo", one) and not creatures.Overlooked(two))
 		root(one).AssemblyLinearVelocity = V.new(8, 0, 0)
 		pass(0.1)
-		check(say("until you take a step"), one:GetAttribute("Unseen") == nil and not creatures.Unseen(one))
+		check(say("until you take a step"), one:GetAttribute("Unseen") == nil and not creatures.Overlooked(one))
 		root(one).AssemblyLinearVelocity = V.zero
 		local dark = yardOf("Reptiles")
 		put(one, Zoo.spot(dark, 0, 39))
@@ -672,9 +672,9 @@ return function(run: any, _: any, Field: any, theatre: any): string
 		one:SetAttribute("Gait", "Walk")
 		pass(0.3)
 		check(say("whoever runs makes the parrots fly up"), #noises == 1 and noises[1].loud * 2 == Zoo.Aviary.loud and made.folder:GetAttribute("Flown") ~= nil)
-		check(say("and nobody finds anybody among the feathers"), creatures.Unseen(one) and one:GetAttribute("Unseen") == "Parrots")
+		check(say("and nobody finds anybody among the feathers"), creatures.Overlooked(one) and one:GetAttribute("Unseen") == "Parrots")
 		pass(Zoo.Aviary.hide + 0.2)
-		check(say("for a moment"), not creatures.Unseen(one) and #noises == 1)
+		check(say("for a moment"), not creatures.Overlooked(one) and #noises == 1)
 		root(one).AssemblyLinearVelocity = V.zero
 		put(one, 0, 20)
 
@@ -833,7 +833,7 @@ return function(run: any, _: any, Field: any, theatre: any): string
 			end
 			check(say("everybody stands on the ground"), legs(player).SeatPart == nil and root(player).Position.Y < 6 and player.Character:FindFirstChild("Bucket") == nil)
 		end
-		check(say("and every hook is gone"), now.zoo == nil and creatures.Unseen == nil and creatures.Louder == nil and creatures.Drag == nil and finds.Whistle == nil and #creatures.Wards == 0)
+		check(say("and every hook is gone"), now.zoo == nil and creatures.Overlooked == nil and creatures.Louder == nil and creatures.Drag == nil and finds.Whistle == nil and #creatures.Wards == 0)
 		hop(one, 1)
 		here.heartbeat:Fire(1 / 30)
 		act.step(now, clock)
