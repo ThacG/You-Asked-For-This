@@ -1067,6 +1067,9 @@ end
 SUITES["wave7-tales"] = function() -- the trophy to the robot dog on the pretend server
 	return load("tests/wave7-tales.luau")(theatre, load(maze))
 end
+SUITES["wave7-visitors"] = function() -- what the seven monsters do to people and their things on the pretend server
+	return load("tests/wave7-visitors.luau")(theatre, load(maze))
+end
 SUITES["wave7-bothers"] = function() -- snow, loudspeaker, quiz and meeting on the pretend server
 	return load("tests/wave7-bothers.luau")(theatre, load(maze))
 end
