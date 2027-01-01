@@ -13,60 +13,25 @@ Codex and Claude Code alternate on this repository. When one reaches its usage l
 
 Update the section below before stopping and after each milestone, since a limit can arrive without warning. Record what is verified, what is only assumed, the next step, anything waiting on Thac or Mint, and local files outside Git. Leave uncommitted work described here. Name the agent in the commit trailer. Never record keys, tokens or session IDs.
 
-## Latest session · 1 January 2027, 05:45 · Claude Code
+## Latest session · 1 January 2027, afternoon · Claude Code
 
-**Next: the [big update](../plans/BIG_UPDATE.md), 16 tasks picked by Thac. Approved on 1 January 2027 and in work until Thac says stop.** The state of each task is in that list. ElevenLabs has 121,000 credits until February, split up there. Astra also hears through ElevenLabs, so Codex is not needed for that.
+**The [big update](../plans/BIG_UPDATE.md) is in work around the clock until Thac says stop.** 28 tasks, the state of each is in that list. Up to 5 helpers at once. Codex is free again, its week resets on 8 January 09:16.
 
-**Thac's second list while playing live with Aki. Published by Thac at 05:45, both places, old servers restarted**, see the [tester release](../TESTER_RELEASE.md).
+**Three release files wait for Thac**: Tutorial (a new place), Capsule Run and Lobby, with the clicks in the [tester release](../TESTER_RELEASE.md). Before that two sound packs, Pack9.ogg and Pack10.ogg in Downloads/DoubleG Upload, which only Thac can upload. With the two numbers: copy assets/.local/Upload/published_sounds.with_pack9.json over assets/published_sounds.json, run `sounds.py done` for both, `book.py`, give the experience the right to use them, point `CUES` in MoodController to `Closing<Place>` for the 16 places that have one, pack again and put the code into the three files.
 
-| Point | State |
+| In work | State |
 | --- | --- |
-| Depth 2 stuck, bar at 97% | **Exact cause found:** the arguments of `Halls.ready` in Maps/Rooms.luau were swapped, which only runs outside Studio, so every place with halls failed there. No stand-in map any more. 84 loads in all 21 places on the final code, before that 490 |
-| Roofs on every floor, things in hand, river, grass in the capsule | Fixed, looked at in Studio. The clear way before the doors is `Field.Lane`, bare ground is `Field.bare` |
-| Mutations multiply in full | `times` in Mutations.luau |
-| Contract sheet, a map outside in every place | ScreenController, Maps/MapBoard.luau |
-| Closing sound per place | `CUES` in MoodController, with sounds that exist. **Astra makes own ones**, work in assets/.local/SoundRound_2027-01-01/closing |
-| Lobby pads, hosting form | RoomService `fence`, PartyView. Walked, jumped and clicked with one player |
-| Money board, best find | Only treasures had counted as finds, now everything does. Money is written up and down. Rule suites, money also in Studio |
+| Airport | Rules, map and 20 models are merged and held back. Played in Studio: the belts carry people. Its look gets own surfaces (scripts/materials/airport.py), fuller rooms and luggage on the belts |
+| Jungle | Picture, models and rules in work, see [more words](../plans/MORE_WORDS.md) |
+| Wave 7 | 7 monsters, 4 objectives and 4 problems. Pictures pass, rules in work, models come after the jungle |
+| Sounds | 305 of 368 pass. Astra makes the rest |
+| Extras (20 to 26) | Built. Their content is not in Git, on purpose. It is in assets/.local/Lore on Thac's computer, has no backup, and must never get into code, docs, commit messages or file names |
 
-**Closing sounds so far**, heard three times by Astra: ClosingSchool 8.5 and ClosingCandyland 8.2 pass and are in the audio folder and the sound book. ClosingPrison 7.9, ClosingStation 7.8, ClosingCircus 7.4 and ClosingCity 7.2 do not, their best takes are in closing/job2/best and what to improve in closing/job2/log.txt. The other places have none yet. `CUES` still names the older sounds on purpose: point it to the new ones only when sound pack 9 is uploaded, or those places are silent in the published game.
+**Lab places:** assets/.local/RunLab, LobbyLab and Tutorial/TutorialLab. Load code with `sh scripts/publish/pack.sh run|lobby|tutorial`, models with the line that scripts/blender/capsule/stage.py prints. Studio stands on one window at a time, with about 7 GB of memory and 12 GB of disk free.
 
-Codex has 3% left this week, reset 6 January 12:29. The next sounds have to wait for it.
+**A release file** is made from the last one in Release/New: load the newest pack and model packs, run `scripts/publish/release.py Run|Lobby|Tutorial`, run its two lines in Studio, save, play it. It may contain no RunDrive, no LabHelp and no `rbxasset://textures/doubleg`.
 
-## Before that · 1 January 2027, early morning · Claude Code
-
-**Thac's list after the third playtest, played live with Aki. Done and in the release file, waiting for Thac to publish the capsule run.** The lobby did not change.
-
-| Point | State |
-| --- | --- |
-| Rock or walls in front of the capsule | Fixed in Maps/Rock.luau. The text key `-0` filled half of the middle of every cavern. All 21 places checked with several seeds, no door blocked |
-| LEAVE did nothing, the clock stood at 0 | Each rule now runs through src/run/server/Guard.luau, so one error cannot stop the round. Played: LEAVE, going deeper, time out aboard and outside. **The exact error was never found.** If it comes back, the server log names the rule, so look there first |
-| No marker for the capsule | Done. The column of light and the HOME signs outdoors are still there |
-| Watching a teammate while down | SpectateController on the client, Watch.luau for the rules, `watch` in RunDirector. Rated 8.4. Tried with stand-ins on desktop and phone size, **not with two real players** |
-| Dropping an item on a full slot | Fixed in Drag.luau, Hardware.luau and ShelfController. Pockets, cargo and locker tried with a real mouse |
-| Stuck on the way to depth 2, loading bar stuck at 97% | A map that failed to build was never tried again. RunDirector now builds it up to five times and ends with the plain shop, and each part of the clean-up runs through Guard. The loading screen stops waiting after 1 second without an answer once 95% are there. **Compiled only, not played, on Thac's word. The error behind it is unknown.** The lobby file still has the old loading screen |
-| Sounds at 8 or more | Astra goes on by itself, see `loop.sh` below |
-
-A two-player test needs `ExecuteMultiplayerTestAsync(1, "none")`, the second argument is required now. With Thac's own Studio open only 3.1 GB stayed free after the first player, so it was stopped.
-
-## Before that · 1 January 2027 · Claude Code
-
-**Thac's list after the second playtest. Published by Thac on 1 January 2027 at 03:15**, checked in the online places: lobby version 18, capsule run version 8. Old servers were restarted and the five gift products are on sale.
-
-| Point | State |
-| --- | --- |
-| Loading screen can be skipped, mouse is free | Clicked in Studio, in the release file |
-| Lobby screens cover only what they need, nothing behind them gets dark | Looked at in Studio, in the release file |
-| Music in the lobby | Pack 7 had no right to play in our experience. It has it now. Plays in Studio, **not heard in the published game** |
-| An empty run is over for good, no free second try | Rule suites. The real trip needs the published game |
-| Passes on sale, gifts to people here or away by name or number | Passes and gifts are on sale, and the game sees the gifts as on sale. 90 checks and a try with stand-ins in Studio. **No real purchase or gift yet**, that needs two accounts. An account with Roblox Plus sees every price 20% lower |
-| Every sound at 8 or more by ear | **Not done.** 151 of 254 sounds and tunes pass, 103 are below. Astra makes and rates them, see below |
-
-**Sounds, how to go on:** ElevenLabs has no credits until about 12 January. Astra makes them through Codex and hears them with scripts/quality/astra.py. Work is in assets/.local/SoundRound_2027-01-01: `sh loop.sh w1` runs the jobs without a .done file (7 to 15 are open) and stops at 28% of the five hours. Then rate the best with `hearing.py rate 3`, install with `hearing.py put`, and run `sounds.py hear`.
-
-**Sound pack 8 is online** (Thac uploaded it by hand, since Studio refuses the folder to the agent), has the right to play in our experience and is in the release files. Ten of its sounds were played from there. The next pack has to go the same way.
-
-**Trap:** the loading screen is called Common in ReplicatedFirst in both places. A pack that calls it something else runs both.
+**Traps:** ViewportFrames only draw on a SurfaceGui in PlayerGui with an Adornee. Kit.gui shows every screen again after a film, so a display that is only there sometimes needs `Kit.show`. Words and models of two places may not share a name. The loading screen is called Common in ReplicatedFirst in all three places.
 
 ## The holiday run · 31 December 2026 · Claude Code
 

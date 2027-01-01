@@ -21,12 +21,9 @@ Order set by Thac on 29 December 2026. Tool setup is complete.
 
 | Priority | Task | Status | Notes |
 | --- | --- | --- | --- |
-| 1 | Fixes after the third playtest and watching teammates while down | Tested | One player and stand-ins. Waits for Thac to publish the Capsule Run file and play it with somebody. |
-| 1 | Fixes of 1 January, second list: maps, roofs, carrying, mutations, pads, hosting form, boards | Tested | One player. Published on 1 January 2027 at 05:45. |
-| 1 | A closing sound of its own for all 20 places besides the supermarket | In progress | Astra makes and rates them. Until each one passes and pack 9 is uploaded, CUES in MoodController uses fitting sounds that exist. |
-| 1 | Sounds at 8 or more by ear | In progress | Astra makes and rates them through Codex. The new ones then need sound pack 9, which Thac uploads by hand. |
-| 1 | The 12 changes after the first playtest | Tested | One player. See the [handover](HANDOVER.md). Waits for Thac to publish and play. |
-| 1 | Pick a party panel | Blocked | [A, B or C](../ui/PARTY_CONCEPTS.md), Thac chooses |
+| 1 | The big update, 28 tasks | In progress | The [list](../plans/BIG_UPDATE.md) has the state of each. Releases 1 to 5 are built and wait for Thac to upload two sound packs and publish three places. |
+| 1 | More places, monsters, objectives and problems | In progress | Airport, jungle and wave 7, see [more words](../plans/MORE_WORDS.md). |
+| 1 | Sounds at 8 or more by ear | In progress | 305 of 368 pass. Astra makes and rates the rest through Codex. |
 | 1 | New lobby concept images | Implemented | Thac chose v4A, the Boss's Desk |
 | 1 | Boss's Desk lobby | Tested | [Built](../maps/BossDeskLobby/BRIEF.md) with one desktop client in a private place. Waiting for Thac's review. Uploading needs a separate yes. |
 | 1 | penui setup and UI workflow | Implemented | Ping and usage work. 1 of 3 weekly builds used. [UI style](../art/UI_STYLE.md) and two HUD ideas wait for Thac's choice. |
@@ -42,12 +39,9 @@ Order set by Thac on 29 December 2026. Tool setup is complete.
 | 1 | Rework every screen after a rated picture | Tested | All pass the gate, the loading screen too. Storage, selling and the return card are new since 31 December. CREW UP keeps its older look until Thac picks one. |
 | 1 | Music for mood, situation, place and the film | Tested | Thac likes it. Three tracks are not judged yet. |
 | 1 | Live checks after publishing | Planned | Teleports between the places, saves, text filter, invitations, word count, buying a pass. Nothing of this can be tested in Studio. |
-| 1 | Finish the deeper gameplay | Merged, switched off | Rules and 6 suites pass. Open: taking a tool from a cabinet, a rated picture for its screens, 150 models, sounds. See [the plan](../plans/GAMEPLAY_DEPTH.md). |
 | 1 | Beach and forest as open ground | Tested | 8.6 and 8.7, one player. City, castle, circus, museum, desert and arctic followed the same way. |
-| 1 | The weak sounds | In progress | All characters pass. 103 of 254 sounds and tunes are below 8 by ear. Astra makes new ones, see the [handover](HANDOVER.md). |
 | 1 | Upload of sound pack 8 | Tested | Thac uploaded it by hand. Later packs go the same way. |
 | 1 | Passes and gifts | Implemented | Online and on sale. Needs a real purchase and a real gift with two accounts. |
-| 1 | The words people are most likely to type | Stopped by Thac | Everything offered has its models. Underwater, the moon, 6 characters and 9 targets have only rules, see scripts/publish/waiting.py and [more words](../plans/MORE_WORDS.md). |
 | 2 | Depths without an end | Tested | One player. After depth 5 every level comes from a formula. |
 | 1 | Rerun the two-player and old-shop checks | Tested | All pass. Keep about 8 GB of memory free for them. |
 | 1 | Capsule interior, window views, four slots, heavy items, Flare effects | Tested | [Results](../plans/SUPERMARKET_SLICE.md). Passed Thac's second playtest. |
