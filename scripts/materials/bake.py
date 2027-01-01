@@ -21,9 +21,11 @@ import atlas
 import looks
 import palette
 import pastry
+import petals
 import surface
 
 pastry.add()
+petals.add()
 
 cv2.setNumThreads(2)
 MAPS = ("color","normal","rough","metal")

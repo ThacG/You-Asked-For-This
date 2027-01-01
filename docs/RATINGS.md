@@ -18,7 +18,7 @@ Everything in the game with its rating, worst first. Written by `scripts/quality
 | | How many | Average | Good (8 and up) | Make again (below 6) | Not judged |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | [Places](#places) | 29 | 8.5 | 29 | 0 | 0 |
-| [Characters](#characters) | 116 | 8.3 | 116 | 0 | 0 |
+| [Characters](#characters) | 118 | 8.3 | 118 | 0 | 0 |
 | [Models](#models) | 1444 | 8.2 | 1200 | 0 | 0 |
 | [Screens](#screens) | 38 | 8.7 | 38 | 0 | 0 |
 | [Effects](#effects) | 17 | 8.5 | 17 | 0 | 0 |
@@ -124,6 +124,7 @@ Animals, monsters and things to catch. Pictures: [1](../assets/previews/sheets/C
 | **8.3** | Diamond | The facets are plain colours without the glassy depth of the picture | gate |
 | **8.3** | Duck | The chest feathers end in points and the wings are smaller than in the picture | gate |
 | **8.3** | Elephant | The front of the vest hangs like a board, hide has an even grain instead of wrinkles | gate |
+| **8.3** | Flytrap Vine | Petals and bud are angular and have no folds, and the vine lies straighter than in the sheet | gate |
 | **8.3** | Ghost | The folds are shallow and the arms hang straighter than in the picture | gate |
 | **8.3** | Gnome | Hat has less wear than the picture | gate |
 | **8.3** | Grandma | Slimmer body and smaller head than the picture, cheeks are round dots instead of a blush, hair locks look a little carved | gate |
@@ -188,6 +189,7 @@ Animals, monsters and things to catch. Pictures: [1](../assets/previews/sheets/C
 | **8.9** | Homework | Worn edges are only at two corners | gate |
 | **9** | Colossus | The locks of moss are cut simpler than the leafy moss of the sheet, and the fist has only hinted fingers | gate |
 | **9** | Cyclops | The pale belly ends in a hard line, and the skin is plainer than in the picture | gate |
+| **9** | Flytrap | The stem stands nearly straight where the sheet has an S, and its tendrils carry no flowers; the head is a little plain between the veins | gate |
 | **9** | Haunted House | The legs have no wood grain, flowers and moss are coarse, and there are far fewer roots than in the picture | gate |
 | **9** | Sandworm | Petals are thinner than in the picture and stand apart at their roots, the lower two cut a little into the mound | gate |
 

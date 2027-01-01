@@ -59,8 +59,8 @@ def parts(name):
             poses = {k: np.array(joints7.shift(0, 0, 2.3)) @ m for k, m in poses.items()}
         return [(f"{name}_{k}", m[:3, :3], tuple(m[:3, 3])) for k, m in poses.items() if (LOCAL / f"models/{name}_{k}.json").exists()]
     if name in joints_huge.JOINTS:
-        poses = {k: np.array(joints_huge.place(name, k)) for k in joints_huge.JOINTS[name]}
-        return [(f"{name}_{k}", m[:3, :3], tuple(m[:3, 3])) for k, m in poses.items() if (LOCAL / f"models/{name}_{k}.json").exists()]
+        poses = [(k, np.array(m)) for k, m in (joints_huge.laid(name, j) for j in joints_huge.JOINTS[name])]
+        return [(k, m[:3, :3], tuple(m[:3, 3])) for k, m in poses if (LOCAL / f"models/{k}.json").exists()]
     if name in STORM:
         return storm(name)
     if name in PAIRS:

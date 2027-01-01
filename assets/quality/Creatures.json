@@ -3511,6 +3511,64 @@
      "stamp": "8993fc8daaee"
     }
    ]
+  },
+  "Flytrap": {
+   "class": "hero",
+   "picture": "Concept_Huge_Plant_Sheet.png",
+   "box": [
+    0,
+    0.02,
+    0.4,
+    0.6
+   ],
+   "turn": 30,
+   "height": 8,
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 8.5,
+      "detail": 9.0,
+      "surface": 9.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "The stem stands nearly straight where the sheet has an S, and its tendrils carry no flowers; the head is a little plain between the veins"
+     ],
+     "stamp": "689838f2558f"
+    }
+   ]
+  },
+  "FlytrapVine": {
+   "class": "small",
+   "picture": "Concept_Huge_Plant_Sheet.png",
+   "box": [
+    0.57,
+    0.62,
+    1,
+    0.97
+   ],
+   "turn": 0,
+   "height": 8,
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.5
+     },
+     "faults": [
+      "Petals and bud are angular and have no folds, and the vine lies straighter than in the sheet"
+     ],
+     "stamp": "4acc1ac1d2d7"
+    }
+   ]
   }
  }
 }

@@ -107,8 +107,10 @@ function HugeArt.build(kind: string, scale: number): Rig
 	for _, name in rig.order do
 		local at: Vector3 = if art then art.joints[name].at else own.joints[name][1]
 		local joint: Joint = { parent = if art then art.joints[name].parent else own.joints[name][2], at = at, pieces = {}, frame = AWAY }
+		local like = if art then art.joints[name].like else nil
+		local from: Vector3 = if like then art.joints[like].at else at -- three leaves, one model: it stands where the first one is
 		for _, item in if art then CreatureArt.pieces(kind, name) else {} do
-			table.insert(joint.pieces, { part = item.part, at = NEW(-at) * item.at })
+			table.insert(joint.pieces, { part = item.part, at = NEW(-from) * item.at })
 		end
 		if #joint.pieces == 0 then -- its models are not in this place
 			for _, row in (own.plain or own)[name] do
