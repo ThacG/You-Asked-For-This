@@ -52,7 +52,7 @@ export type Profile = {
 	best: { k: string, v: number, m: { string }? }?, -- the best thing they picked up first that came home
 	daily: { [string]: number }, -- see Daily
 	fresh: any?, -- what they have not been shown yet
-	tutorial: { [string]: boolean },
+	tutorial: { [string]: any },
 	[string]: any,
 }
 -- The part of a profile that is enough to look at prices. What a client gets is one of these.
