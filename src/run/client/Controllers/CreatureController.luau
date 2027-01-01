@@ -134,12 +134,13 @@ local function feather(at: Vector3, ground: number, color: Color3?)
 end
 
 -- The sound in words, for whoever cannot hear it well: who, what and from which side.
-local heard: { [string]: string } = { Step = "footsteps", Breath = "breathing", Roar = "roar" }
+local heard: { [string]: string } = { Step = "footsteps", Breath = "breathing", Run = "moving", Snore = "snoring", Roar = "roar" }
 local words: TextLabel?
 local saidAt = 0
+local QUIET = { Step = true, Breath = true, Run = true, Snore = true } :: { [string]: boolean } -- what comes from the feet or the chest and moves no mouth
 local function caption(animal: Animal, kind: string, far: number, echo: boolean?)
 	local me, now = Players.LocalPlayer, os.clock()
-	if echo or not Settings.of(me, "Captions") or now - saidAt < (if kind == "Step" or kind == "Breath" then 2.5 else 0.6) then
+	if echo or not Settings.of(me, "Captions") or now - saidAt < (if QUIET[kind] then 2.5 else 0.6) then
 		return
 	end
 	local camera = workspace.CurrentCamera
@@ -168,7 +169,7 @@ end
 
 local function speak(animal: Animal, kind: string, soft: number?, echo: boolean?): AudioPlayer?
 	local sound = animal.art.sounds[kind]
-	if kind ~= "Step" and kind ~= "Breath" then
+	if not QUIET[kind] then
 		animal.say = animal.clock
 	end
 	if not sound then
@@ -187,7 +188,7 @@ local function speak(animal: Animal, kind: string, soft: number?, echo: boolean?
 		player:Destroy()
 	end)
 	player:Play()
-	if animal.echo and kind ~= "Breath" and not echo then
+	if animal.echo and kind ~= "Breath" and kind ~= "Run" and not echo then
 		task.delay(0.32, function()
 			if animal.body.Parent then
 				speak(animal, kind, (soft or 1) * 0.45, true)
@@ -656,10 +657,10 @@ local function live(animal: Animal, before: string, feet: CFrame, speed: number)
 	if kind == "Bees" and animal.clock > animal.breath then
 		animal.breath = animal.clock + 2.8
 		speak(animal, "Hum")
-	elseif kind == "Baby" or kind == "GiantCrab" then -- a snore for as long as it sleeps, many feet for as long as they run
-		local on = if kind == "Baby" then mode == "Sleep" else speed > 2
+	elseif kind == "Baby" or animal.art.sounds.Run then -- a snore for as long as it sleeps, and wheels, claws and many feet for as long as they move
+		local on = if kind == "Baby" then mode == "Sleep" else speed > 1 and mode ~= "Air"
 		if on and not (animal.run and animal.run.Parent) then
-			animal.run = speak(animal, if kind == "Baby" then "Snore" else "Scuttle")
+			animal.run = speak(animal, if kind == "Baby" then "Snore" else "Run", if kind == "Baby" or mode == "Chase" then 1 else 0.6)
 		elseif not on and animal.run then
 			animal.run:Destroy()
 			animal.run = nil

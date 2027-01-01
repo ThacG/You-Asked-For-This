@@ -353,7 +353,7 @@ return {
 			LegL = { one(2.9, 0.8, -0.2, 2, 0.5, 0.5, "A83725"), one(2.9, 0.8, 0.8, 2, 0.5, 0.5, "A83725"), one(3.8, 0.4, 0.3, 0.4, 0.9, 1.6, "A83725") }, LegR = { one(-2.9, 0.8, -0.2, 2, 0.5, 0.5, "A83725"), one(-2.9, 0.8, 0.8, 2, 0.5, 0.5, "A83725"), one(-3.8, 0.4, 0.3, 0.4, 0.9, 1.6, "A83725") },
 		},
 		style = { warn = 3, arms = 0, bend = 0, hunch = 0, loll = 0.05, limp = 0, low = -0.04, lunge = 1, stride = 0.5 },
-		sounds = { Attack = { "CrabClicks", 0.8, 90 }, Scuttle = { "CrabScuttle", 0.45, 55 } },
+		sounds = { Attack = { "CrabClicks", 0.8, 90 }, Run = { "CrabScuttle", 0.45, 55 } },
 	},
 	Bat = { -- wings are arms, wing tips are forearms. Upside down it is the same model, turned over
 		rig = "Person", pace = 1.6, mood = "Bat", order = { "Body", "Head", "Jaw", "ArmL", "ArmR", "ForeL", "ForeR", "LegL", "LegR" },
@@ -429,7 +429,7 @@ return {
 	Statue = {
 		rig = "Person", pace = 0.9, joints = PERSON, order = LIMBS, plain = figure("8B93A3", "8B93A3", "5C6474"), shy = true,
 		style = { warn = 0.4, arms = -0.3, bend = -0.4, hunch = 0.1, loll = 0, limp = 0, lunge = 1, stride = 0.8 },
-		sounds = { Step = { "StatueScrape", 0.75, 95 }, Attack = { "StatueScrape", 1, 95 } },
+		sounds = { Run = { "StatueScrape", 0.75, 95 }, Attack = { "StatueScrape", 1, 95 } },
 	},
 	Clown = {
 		rig = "Person", pace = 0.95, joints = boxes, order = { "Body", "Head", "Jaw", "ArmL", "ArmR", "ForeL", "ForeR", "LegL", "LegR", "ShinL", "ShinR", "Box", "Lid" }, plain = wrapped, boxed = true,
@@ -438,7 +438,7 @@ return {
 	},
 	Spider = {
 		rig = "Spider", pace = 1.1, joints = spider.joints, order = spider.order, plain = spider.plain, style = {},
-		sounds = { Step = { "SpiderStep", 0.4, 60 }, Spot = { "SpiderHiss", 1, 130 }, Attack = { "SpiderHiss", 0.8, 100 }, Land = { "SpiderLand", 0.9, 90 }, Idle = { "SpiderStep", 0.4, 60 } },
+		sounds = { Run = { "SpiderStep", 0.4, 60 }, Spot = { "SpiderHiss", 1, 130 }, Attack = { "SpiderHiss", 0.8, 100 }, Land = { "SpiderLand", 0.9, 90 }, Idle = { "SpiderStep", 0.4, 60 } },
 	},
 	Shark = {
 		rig = "Shark", pace = 0.42, clear = 0, style = {},
@@ -448,14 +448,14 @@ return {
 		},
 		order = { "Body", "Jaw", "Hat", "Tail", "TailTip", "FinL", "FinR" },
 		plain = { Body = { { size = V(3, 3, 6), at = V(0, 2.5, 1.4), color = "1F4E79" }, { size = V(0.3, 2.4, 2), at = V(0, 5, -0.7), color = "1F4E79" } }, Jaw = { { size = V(2, 0.6, 2), at = V(0, 1.6, 3), color = "F1ECE0" } }, Hat = { { size = V(1.6, 1, 1.8), at = V(0, 4.2, 2.7), color = "2B2440" } }, Tail = { { size = V(1.6, 1.6, 2.6), at = V(0, 2.6, -2.6), color = "1F4E79" } }, TailTip = { { size = V(0.3, 3.8, 1.4), at = V(0, 3.2, -4.7), color = "1F4E79" } }, FinL = { { size = V(2, 0.3, 1.4), at = V(2.3, 1.2, -0.2), color = "1F4E79" } }, FinR = { { size = V(2, 0.3, 1.4), at = V(-2.3, 1.2, -0.2), color = "1F4E79" } } },
-		sounds = { Step = { "SharkSwim", 0.6, 75 }, Spot = { "SharkSpot", 0.9, 140 }, Attack = { "SharkRumble", 1, 110 }, Land = { "SharkBurst", 1, 200 } },
+		sounds = { Run = { "SharkSwim", 0.6, 75 }, Spot = { "SharkSpot", 0.9, 140 }, Attack = { "SharkRumble", 1, 110 }, Land = { "SharkBurst", 1, 200 } },
 	},
 	Robot = {
 		rig = "Robot", pace = 0.8, style = {}, lamp = { range = 60, angle = 64 },
 		joints = { Base = { at = V(0, 0, 0) }, Body = { at = V(0, 1.6, 0) }, Head = { parent = "Body", at = V(0, 4.4, 0) }, ArmL = { parent = "Body", at = V(1.5, 3.6, 0) }, ArmR = { parent = "Body", at = V(-1.5, 3.6, 0) } },
 		order = { "Base", "Body", "Head", "ArmL", "ArmR" },
 		plain = { Base = { { size = V(2.8, 1.4, 2.6), at = V(0, 0.7, 0), color = "2A313B" } }, Body = { { size = V(2.7, 2.7, 2.7), at = V(0, 2.95, 0), color = "17A398" } }, Head = { { size = V(2, 1.5, 2), at = V(0, 5.2, 0), color = "E6E3DB" }, { size = V(0.8, 0.8, 0.3), at = V(0, 5.1, 1.1), color = "FFC933" } }, ArmL = { { size = V(0.6, 0.6, 2.2), at = V(1.8, 2.7, 1.1), color = "FFC933" } }, ArmR = { { size = V(0.8, 1, 1), at = V(-1.8, 2.6, 1), color = "A66B3D" } } },
-		sounds = { Step = { "RobotRoll", 0.35, 60 }, Idle = { "RobotBeep", 0.6, 80 }, Sniff = { "RobotBeep", 0.7, 90 }, Scan = { "RobotScan", 0.9, 110 }, Spot = { "RobotAlarm", 0.9, 180 }, Attack = { "RobotCharge", 0.9, 120 } },
+		sounds = { Run = { "RobotRoll", 0.35, 60 }, Idle = { "RobotBeep", 0.6, 80 }, Sniff = { "RobotBeep", 0.7, 90 }, Scan = { "RobotScan", 0.9, 110 }, Spot = { "RobotAlarm", 0.9, 180 }, Attack = { "RobotCharge", 0.9, 120 } },
 	},
 	Slime = {
 		rig = "Slime", pace = 0.62, style = {}, clear = 0,
