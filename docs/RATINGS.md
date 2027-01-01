@@ -23,7 +23,7 @@ Everything in the game with its rating, worst first. Written by `scripts/quality
 | [Screens](#screens) | 32 | 8.8 | 32 | 0 | 0 |
 | [Effects](#effects) | 13 | 8.3 | 13 | 0 | 0 |
 | [Film](#film) | 1 | 8.0 | 1 | 0 | 0 |
-| [Sounds](#sounds) | 376 | 8.2 | 346 | 6 | 16 |
+| [Sounds](#sounds) | 376 | 8.2 | 348 | 5 | 15 |
 | [Music](#music) | 26 | 8.1 | 26 | 0 | 0 |
 | [Concept art](#concept-art) | 167 | 9.0 | 167 | 0 | 0 |
 
@@ -37,7 +37,6 @@ The lowest marks of everything players see or hear. Small models are listed furt
 | **4.8** | Room (sounds) | Astra: add indoor reflections, computer fans and occasional desk ticks |
 | **4.8** | Room School (sounds) | Astra: randomise creaks, introduce fluorescent ballast buzz |
 | **5.6** | Office Shift (sounds) | Astra: filter distance, add structural rumble and corridor reverberation |
-| **5.8** | Rabbit Squeak (sounds) | Astra: replace rubbery chirps with breathier, softer animal vocalisation |
 | **5.8** | Snow Roll (sounds) | Astra: build accelerating snowy compression and growing mass |
 
 ## Places
@@ -867,7 +866,6 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **4.8** | Room | Astra: add indoor reflections, computer fans and occasional desk ticks | Astra |
 | **4.8** | Room School | Astra: randomise creaks, introduce fluorescent ballast buzz | Astra |
 | **5.6** | Office Shift | Astra: filter distance, add structural rumble and corridor reverberation | Astra |
-| **5.8** | Rabbit Squeak | Astra: replace rubbery chirps with breathier, softer animal vocalisation | Astra |
 | **5.8** | Snow Roll | Astra: build accelerating snowy compression and growing mass | Astra |
 | **6.3** | Spider Step | Astra: layer overlapping claw patterns and heavier foot contacts | Astra |
 | **6.6** | Robot Roll | Astra: isolate electric whine and rubber contact | Astra |
@@ -885,7 +883,6 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **–** | Pin Out | nobody has judged it yet | computer |
 | **–** | Scroll Paper 1 | nobody has judged it yet | computer |
 | **–** | Scroll Paper 3 | nobody has judged it yet | computer |
-| **–** | Snow Step 4 | nobody has judged it yet | computer |
 | **–** | Troll Ask | nobody has judged it yet | computer |
 | **–** | Troll Paid | nobody has judged it yet | computer |
 | **–** | Turtle Step | nobody has judged it yet | computer |
@@ -894,7 +891,7 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **–** | Ui Tap 1 | nobody has judged it yet | computer |
 | **–** | Ui Tap 2 | nobody has judged it yet | computer |
 
-<details><summary>346 sounds that are good enough</summary>
+<details><summary>348 sounds that are good enough</summary>
 
 | Mark | What | What is weak | Judged by |
 | ---: | --- | --- | --- |
@@ -934,6 +931,7 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **8** | Pencil Tick 3 | Astra: compact connected gesture | Astra |
 | **8** | Pig Squeal | Astra: convincing frightened escalation | Astra |
 | **8** | Problem Gust | Astra: powerful swelling gust | Astra |
+| **8** | Rabbit Squeak | Astra: lively upward pitch break | Astra |
 | **8** | Robot Charge | Astra: layered mechanical acceleration | Astra |
 | **8** | Robot Scan | Astra: spatial movement and resolution | Astra |
 | **8** | Robot Zap | Astra: immediate aggressive crackle | Astra |
@@ -947,6 +945,7 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **8** | Slime Blorp | Astra: satisfyingly wet elasticity | Astra |
 | **8** | Smash Cactus | Astra: layered fibrous tearing | Astra |
 | **8** | Snow Step 2 | Astra: crisp granular crunch | Astra |
+| **8** | Snow Step 4 | Astra: crisp break and scattering particles | Astra |
 | **8** | Snowball Hit | Astra: satisfying cushioned impact | Astra |
 | **8** | Spider Hiss | Astra: threatening textured growl beneath hiss | Astra |
 | **8** | Statue Scrape | Astra: decisive heavy stopping impact | Astra |

@@ -9498,33 +9498,36 @@
   "kin": [],
   "older": "be1043150f58",
   "heard": {
-   "on": "2026-12-31",
-   "stamp": "d6599f442cad",
+   "on": "2027-01-01",
+   "stamp": "2a64c6910356",
    "marks": {
-    "recognise": 8,
+    "recognise": 3,
     "loud": 9.5,
     "real": 7.5,
     "clean": 9.5
    },
-   "faults": []
+   "faults": [
+    "sounds like a monkey screaming 100%, not like a small animal squeaking"
+   ]
   },
   "judge": {
    "by": "Astra",
    "on": "2027-01-01",
-   "stamp": "d6599f442cad",
    "listened": true,
-   "mark": 5.8,
+   "redo": "",
+   "hearings": 1,
+   "stamp": "2a64c6910356",
+   "mark": 8.0,
    "marks": {
-    "recognise": 4.8,
-    "mood": 8.0,
-    "body": 5.8,
-    "shape": 7.0,
-    "clean": 7.5
+    "recognise": 7.5,
+    "mood": 8.6,
+    "body": 7.5,
+    "shape": 8.3,
+    "clean": 8.0
    },
-   "heard": "tiny squeaky toy",
-   "good": "charming quick pitch contrast",
-   "improve": "replace rubbery chirps with breathier, softer animal vocalisation",
-   "redo": ""
+   "heard": "tiny animal yelping",
+   "good": "lively upward pitch break",
+   "improve": "add a softer breathy release"
   }
  },
  "RaceBell": {
@@ -11841,7 +11844,39 @@
   "kind": "sound",
   "words": "one boot step in deep snow",
   "like": "PadStep",
-  "kin": []
+  "kin": [],
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-01",
+   "listened": true,
+   "redo": "",
+   "hearings": 1,
+   "stamp": "a8c327c9fa30",
+   "mark": 8.0,
+   "marks": {
+    "recognise": 8.1,
+    "mood": 8.0,
+    "body": 7.9,
+    "shape": 8.0,
+    "clean": 8.1
+   },
+   "heard": "boot crunching through crusted snow",
+   "good": "crisp break and scattering particles",
+   "improve": "deepen the sinking phase"
+  },
+  "heard": {
+   "on": "2027-01-01",
+   "stamp": "a8c327c9fa30",
+   "marks": {
+    "recognise": 6,
+    "loud": 9.5,
+    "real": 9.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like wood breaking 98%, not like one boot step in deep snow"
+   ]
+  }
  },
  "SnowballHit": {
   "kind": "sound",
