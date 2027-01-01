@@ -88,24 +88,22 @@
    ],
    "turn": -52,
    "hangs": true,
-   "swims": true,
-   "over": 2.2
+   "swims": true
   },
   "ZooGiraffe": {
    "class": "normal",
-   "most": 8000,
+   "most": 5000,
    "px": [
     328,
     200,
     436,
     392
    ],
-   "turn": -40,
-   "over": 0.8
+   "turn": -40
   },
   "GiraffeNeck": {
    "class": "normal",
-   "most": 5000,
+   "most": 3000,
    "px": [
     372,
     200,
@@ -114,8 +112,7 @@
    ],
    "turn": -40,
    "hangs": true,
-   "swims": true,
-   "over": 1.2
+   "swims": true
   },
   "ZooFlamingo": {
    "class": "normal",
@@ -143,15 +140,14 @@
   },
   "SleepingLion": {
    "class": "normal",
-   "most": 6000,
+   "most": 5000,
    "px": [
     990,
     262,
     1266,
     384
    ],
-   "turn": 0,
-   "over": 0.8
+   "turn": 0
   },
   "LionHead": {
    "class": "normal",
@@ -164,8 +160,7 @@
    ],
    "turn": -10,
    "hangs": true,
-   "swims": true,
-   "over": 0.8
+   "swims": true
   },
   "LionCave": {
    "class": "normal",

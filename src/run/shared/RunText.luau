@@ -171,7 +171,7 @@ RunText.Shift = {
 	Round = "ROUND %d OF %d", Home = "CREW HOME", Late = "TIME UP", Title = "MONSTER OF THE MONTH", Leads = "IN THE LEAD", Wins = "%s is the monster of the month.", Away = "Away",
 	Moves = { Charge = "CHARGE", Vanish = "VANISH", Honk = "HONK", Howl = "HOWL", Lunge = "LUNGE" },
 }
-RunText.Gear = { Yourself = "YOURSELF", Here = "HERE", Hold = "HOLD ON HERE", GearFar = "TOO FAR", GearHome = "TOO CLOSE TO THE DOOR", GearClose = "TOO CLOSE", GearEdge = "NO ROOM FOR IT", Cancel = "LET GO TO USE IT" }
+RunText.Gear = { Yourself = "YOURSELF", Here = "HERE", Hold = "HOLD ON HERE", GearFar = "TOO FAR", GearHome = "TOO CLOSE TO THE DOOR", GearClose = "TOO CLOSE", GearEdge = "NO ROOM FOR IT", GearWind = "ONLY A WALL THERE", Cancel = "LET GO TO USE IT" }
 
 RunText.Notices = {
 	PenRent = { "WE ALREADY PAID THE RENT.", "The place stays. Pick another line.", "info" },
@@ -196,6 +196,7 @@ RunText.Notices = {
 	GearClose = { "TOO CLOSE", "Two steps back.", "info" },
 	GearRoom = { "NO ROOM", "Nobody could land there.", "info" },
 	GearEdge = { "IT WOULD RUN OFF", "Glue needs a level floor.", "info" },
+	GearWind = { "NO DRAUGHT", "It would only blow at a wall.", "info" },
 	GearHome = { "NOT THERE", "The way home stays free.", "warn" },
 	GearBig = { "TOO BIG", "It did not even notice the staple.", "warn" },
 	Clipped = { "CLIPPED", "An attention test. A friend can open it.", "warn" },

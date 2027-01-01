@@ -53,7 +53,12 @@ Gear.List = {
 		{ price = 2600, level = 19, uses = 7, wait = 1.2, words = "7 clips, 60 studs", range = 60, speed = 68, trip = 1.6 },
 		{ price = 5500, level = 31, uses = 9, wait = 1, words = "9 clips, 75 studs", range = 75, speed = 76, trip = 2 },
 	}, true),
-	soon("Item", "DeskFan", "Desk fan", 14, 1700, { 2, 3, 3 }, "Blows loot, smoke and small monsters away.", { "2 fans", "3 fans", "3 fans, stronger wind" }),
+	-- range: how far away it can stand. begins: seconds from the press until it blows. lasts: seconds of wind. long: studs it reaches. wide: degrees to either side. push: studs a second right in front of it
+	item("DeskFan", "Desk fan", "Blows light loot and small monsters away, and whoever jumps.", "FF8A3C", {
+		{ price = 1700, level = 14, uses = 2, wait = 1.5, words = "2 fans, 24 studs of wind", range = 12, begins = 0.6, lasts = 10, long = 24, wide = 20, push = 13, radius = 2 },
+		{ price = 3400, level = 22, uses = 3, wait = 1.5, words = "3 fans, 28 studs of wind", range = 12, begins = 0.6, lasts = 12, long = 28, wide = 20, push = 15, radius = 2 },
+		{ price = 6800, level = 34, uses = 3, wait = 1.5, words = "3 fans, stronger wind", range = 12, begins = 0.6, lasts = 14, long = 34, wide = 20, push = 19, radius = 2 },
+	}, true),
 	soon("Item", "InflatableBoss", "Inflatable boss", 18, 2300, { 1, 2, 2 }, "Monsters argue with him until he bursts.", { "1 boss", "2 bosses", "2 bosses, louder bang" }),
 	soon("Item", "LetterOpener", "Letter opener of legend", 20, 3000, { 1, 2, 3 }, "One swing, and a crescent of light flies through the room.", { "1 swing", "2 swings", "3 swings" }),
 	soon("Item", "EmergencySlide", "Emergency slide", 24, 3400, { 2, 3, 3 }, "A bridge, a ramp or a way down, 30 studs long.", { "2 slides", "3 slides", "3 longer slides" }),
@@ -79,7 +84,12 @@ Gear.List = {
 		{ price = 3000, level = 20, wait = 50, words = "6 seconds hidden", begins = 0.6, lasts = 6 },
 		{ price = 6000, level = 32, wait = 45, words = "7 seconds hidden", begins = 0.6, lasts = 7 },
 	}),
-	soon("Ability", "SwapShift", "Swap shift", 16, 2000, { 50, 45, 38 }, "You and whoever you look at trade places.", { "40 studs", "50 studs", "60 studs" }),
+	-- range: how far away. begins: seconds from the press until they trade places. daze: seconds in which a monster has to find out where it is
+	ability("SwapShift", "Swap shift", "You and whoever you look at trade places.", "8A5CF0", {
+		{ price = 2000, level = 16, wait = 50, words = "40 studs", range = 40, begins = 0.45, daze = 1.2 },
+		{ price = 4000, level = 24, wait = 45, words = "50 studs", range = 50, begins = 0.45, daze = 1.5 },
+		{ price = 8000, level = 36, wait = 38, words = "60 studs, longer confusion", range = 60, begins = 0.45, daze = 2 },
+	}),
 	soon("Ability", "GoingUp", "Going up", 22, 3000, { 55, 50, 45 }, "A lift shoots out of the floor under you.", { "16 studs up", "20 studs up", "24 studs up" }),
 	soon("Ability", "FireDrill", "Fire drill", 28, 4200, { 90, 80, 70 }, "Every monster around leaves the building in good order.", { "40 studs", "50 studs", "60 studs" }),
 	soon("Ability", "HundredHits", "Hundred-hit shift", 32, 6000, { 80, 72, 64 }, "Everywhere at once. All the hits land at the end.", { "4 monsters", "5 monsters", "6 monsters" }),

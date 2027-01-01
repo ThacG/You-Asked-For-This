@@ -27,12 +27,12 @@ local GearController = {}
 
 local me = Players.LocalPlayer
 local PADS = { Item1 = { Enum.KeyCode.ButtonL1, "L1" }, Item2 = { Enum.KeyCode.ButtonR1, "R1" }, Skill1 = { Enum.KeyCode.ButtonR2, "R2" }, Skill2 = { Enum.KeyCode.ButtonR3, "R3" } } :: { [string]: { any } }
-local SPREADS = { GlueBottle = true, Stamp = true } :: { [string]: boolean } -- these come down on a spot of the floor, so a ring shows how wide
+local SPREADS = { DeskFan = true, GlueBottle = true, Stamp = true } :: { [string]: boolean } -- these come down on a spot of the floor, so a ring shows how wide
 type Face = { base: Frame, key: TextLabel, count: TextLabel, shade: Frame, clock: TextLabel, button: TextButton }
 local faces: { [string]: Face } = {}
 local aiming: string?
 local asked: { [string]: number } = {} -- pressed here, no answer yet: until when the slot looks busy
-local ring: Part, edge: CylinderHandleAdornment, dot: Part, glow: Highlight, words: TextLabel
+local ring: Part, edge: CylinderHandleAdornment, dot: Part, lane: Part, glow: Highlight, words: TextLabel
 local pad: InputContext
 
 local function now(): number
@@ -63,13 +63,13 @@ end
 -- Aiming --------------------------------------------------------------------------------------------------------------------------------
 
 local function hide()
-	ring.Parent, dot.Parent, glow.Adornee, words.Visible = nil, nil, nil, false
+	ring.Parent, dot.Parent, lane.Parent, glow.Adornee, words.Visible = nil, nil, nil, nil, false
 end
 
 local function say(text: string, good: boolean)
 	words.Text, words.TextColor3, words.Visible = text, if good then Kit.MINT else Kit.YELLOW, true
 	local color = if good then Kit.MINT else Kit.YELLOW
-	ring.Color, edge.Color3, dot.Color, glow.FillColor = color, color, color, color
+	ring.Color, edge.Color3, dot.Color, lane.Color, glow.FillColor = color, color, color, color, color
 end
 
 local function colleague(from: Vector3, way: Vector3, reach: number, wide: number): any
@@ -82,6 +82,26 @@ local function colleague(from: Vector3, way: Vector3, reach: number, wide: numbe
 	end
 	return Rules.pick(list, from, way, reach, wide, function(one)
 		return Sight.clear(from, one.at)
+	end)
+end
+
+-- What can trade places with somebody: the colleagues, the monsters and the target, whichever is closest to the middle of the view
+local function partner(from: Vector3, way: Vector3, reach: number): any
+	local list = {} :: { any }
+	for _, player in Players:GetPlayers() do
+		local part = player.Character and player.Character:FindFirstChild("HumanoidRootPart") :: BasePart?
+		if player ~= me and part then
+			table.insert(list, { at = part.Position, player = player })
+		end
+	end
+	local map = workspace:FindFirstChild("ContractMap")
+	for _, model in if map then map:GetChildren() else {} do
+		if model:IsA("Model") and model:GetAttribute("Creature") and not model:GetAttribute("Vanished") then
+			table.insert(list, { at = model:GetPivot().Position, model = model })
+		end
+	end
+	return Rules.pick(list, from, way, reach, 3, function(one)
+		return Sight.clear(from, one.at + Vector3.yAxis * 0.5)
 	end)
 end
 
@@ -100,7 +120,12 @@ local function aim()
 	local from, way, text = middle.Position + Sight.Eyes, camera.CFrame.LookVector, RunText.Gear
 	if SPREADS[row.id] then
 		local at = Sight.spot(from, way, grade.range)
+		local flat = way * Vector3.new(1, 0, 1)
 		ring.Parent, dot.Parent, glow.Adornee = if at then workspace else nil, nil, nil
+		lane.Parent = if at and grade.long and flat.Magnitude > 0.02 then workspace else nil
+		if at and lane.Parent then -- the way the wind will go
+			lane.Size, lane.CFrame = Vector3.new(grade.radius * 2, 0.15, grade.long), CFrame.lookAlong(at + Vector3.yAxis * 0.15, flat.Unit) * CFrame.new(0, 0, -grade.long / 2)
+		end
 		if at then
 			local good = ((at - (State.get("Door") or Vector3.yAxis * -1e4)) * Vector3.new(1, 0, 1)).Magnitude >= Rules.Door + grade.radius
 			edge.Radius, edge.InnerRadius = grade.radius, grade.radius - 0.5
@@ -111,9 +136,16 @@ local function aim()
 		end
 		return
 	end
+	if row.id == "SwapShift" then
+		local one = partner(from, way, grade.range)
+		lane.Parent, ring.Parent, dot.Parent = nil, nil, nil
+		glow.Adornee = one and (one.model or one.player.Character)
+		say(if not one then text.GearFar elseif one.player then string.upper(one.player.DisplayName) else text.Here, one ~= nil)
+		return
+	end
 	local mate = colleague(from, way, grade.reach or grade.range, if row.id == "BubbleWrap" then 9 else 3)
 	local hit = if mate or row.id == "BubbleWrap" then nil else Sight.cast(from, way * grade.range)
-	ring.Parent, dot.Parent, glow.Adornee = nil, if hit then workspace else nil, if mate then mate.player.Character else nil
+	lane.Parent, ring.Parent, dot.Parent, glow.Adornee = nil, nil, if hit then workspace else nil, if mate then mate.player.Character else nil
 	if mate then
 		say(string.upper(mate.player.DisplayName), true)
 	elseif row.id == "BubbleWrap" then
@@ -339,6 +371,29 @@ local function fly(event: GearShow.Event)
 	end
 end
 
+-- The wind of a desk fan only carries whoever is in the air. It lets them sail, and a second jump is not needed for it to end.
+local SAIL, GLIDE = 2.4, 0.4 -- how fast against a small monster, and which share of their weight it takes
+local function blow(dt: number)
+	local home = workspace:FindFirstChild("GearWorld")
+	local middle, human = able()
+	if not home or not middle or not human or human.FloorMaterial ~= Enum.Material.Air or State.get("Phase") ~= "Contract" then
+		return
+	end
+	local clock = now()
+	for _, part in home:GetChildren() do
+		if part.Name == "Fan" and clock >= (part:GetAttribute("Begins") or 0) and clock < (part:GetAttribute("Until") or 0) then
+			local at, face = (part :: BasePart).Position, (part :: BasePart).CFrame.LookVector
+			local share = Rules.blown(at, face, part:GetAttribute("Long") or 24, part:GetAttribute("Wide") or 20, middle.Position - Vector3.yAxis * 2)
+			if share > 0 and Sight.clear(at + Vector3.yAxis * 2, middle.Position) then
+				local speed = middle.AssemblyLinearVelocity
+				local lacks = (part:GetAttribute("Push") or 13) * SAIL * share - speed:Dot(face)
+				local lift = if speed.Y < 0 then workspace.Gravity * GLIDE * dt else 0
+				middle.AssemblyLinearVelocity = speed + face * math.clamp(lacks, 0, 110 * dt) + Vector3.yAxis * lift
+			end
+		end
+	end
+end
+
 local function hear(event: GearShow.Event)
 	if event.what == "No" then
 		asked[event.slot] = nil
@@ -355,13 +410,15 @@ local function hear(event: GearShow.Event)
 end
 
 function GearController.Start()
-	ring, dot, glow = Instance.new("Part"), Instance.new("Part"), Instance.new("Highlight")
+	ring, dot, lane, glow = Instance.new("Part"), Instance.new("Part"), Instance.new("Part"), Instance.new("Highlight")
 	ring.Shape, dot.Shape, dot.Size = Enum.PartType.Cylinder, Enum.PartType.Ball, Vector3.one * 0.9
-	for _, part in { ring, dot } do
+	for _, part in { ring, dot, lane } do
 		part.Name, part.Anchored, part.CanCollide, part.CanTouch, part.CanQuery, part.CastShadow = "GearAim", true, false, false, false, false
 		part.Material, part.Transparency = Enum.Material.Neon, 0.55
 	end
-	ring.Transparency, ring.Material = 0.86, Enum.Material.SmoothPlastic -- the floor below stays visible
+	for _, part in { ring, lane } do
+		part.Transparency, part.Material = 0.86, Enum.Material.SmoothPlastic -- the floor below stays visible
+	end
 	edge = Instance.new("CylinderHandleAdornment")
 	edge.Height, edge.Transparency, edge.CFrame = 0.25, 0.1, CFrame.Angles(0, math.pi / 2, 0)
 	edge.Adornee, edge.Parent = ring, ring
@@ -371,6 +428,7 @@ function GearController.Start()
 	words.AnchorPoint, words.Position, words.Visible = Vector2.new(0.5, 0), UDim2.new(0.5, 0, 0.5, 34), false
 	bind(gui)
 	RunService:BindToRenderStep("GearAim", Enum.RenderPriority.Camera.Value + 1, aim)
+	RunService.Heartbeat:Connect(blow)
 	local remote = ReplicatedStorage:WaitForChild("RunState"):WaitForChild("Gear") :: RemoteEvent
 	remote.OnClientEvent:Connect(hear)
 	task.spawn(GearShow.Start)
