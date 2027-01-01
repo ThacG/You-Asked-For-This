@@ -434,6 +434,8 @@ Width, depth and height in studs. Names in the order of the sheet.
 
 Typed as jungle, rainforest, temple, amazon, vines, safari or swamp. **Not a second forest:** the forest is night, campfires and quiet. The jungle is golden daylight, height and speed.
 
+**State:** rules, map, server and screen are written and tested without Studio, held back until the models are in. What is different from this text: people and monsters walk over the top of the fallen trunk, flush with both banks, and not through it, so its hollow only shows from below. In the game it is called GorgeTrunk, because the forest has a FallenTrunk. The pool has a slope to walk out instead of one of the ladders. The mouths of the plants are two halves, SnapJawTop and SnapJawLow, hinged at the back and shut at rest. "Amazon" leads here, but is no word of its own, because it is a brand.
+
 **The map.** Open ground from a seed, 380 by 340 studs, in three parts. In front the clearing with the capsule, in the middle a gorge 34 wide and 20 deep with a shallow stream and a waterfall at one end, behind it the temple, the landmark.
 
 **Vines** are what the place is about.
