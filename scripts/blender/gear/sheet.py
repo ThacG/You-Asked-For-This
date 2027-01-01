@@ -35,10 +35,20 @@ GearPaperFlock small 3000 275 110 970 430 40
 GearPaperBack small 3000 275 110 970 430 -40
 GearPaperLitter small 3000 300 480 1060 690 0
 """
+FAN = '''
+GearFan small 5000 318 345 618 695 148
+GearFanBlades small 1500 318 345 548 588 148
+GearFanHand small 3000 318 345 618 695 148
+'''
+WIND = '''
+GearFanBurst small 3000 220 10 1280 500 118
+GearFanCurl small 400 1110 15 1275 100 92
+'''
+FOURTH = 'Concept_Effect_GearFan_A.png'
 THIRD = 'Concept_Effect_GearPaper_A.png'
-LOOSE = ('GearWrapWorn', 'GearGlueDry', 'GearPaperBird', 'GearPaperSheet', 'GearPaperCore', 'GearPaperCoat', 'GearPaperFlock', 'GearPaperBack')
+LOOSE = ('GearWrapWorn', 'GearGlueDry', 'GearPaperBird', 'GearPaperSheet', 'GearPaperCore', 'GearPaperCoat', 'GearPaperFlock', 'GearPaperBack', 'GearFanBlades', 'GearFanBurst', 'GearFanCurl')
 models = {}
-for line in (ROWS.strip() + LATER + PAPER.strip() + STORM).strip().splitlines():
+for line in (ROWS.strip() + LATER + PAPER.strip() + STORM + FAN.strip() + WIND).strip().splitlines():
     n, kind, most, *px, turn = line.split()
-    models[n] = {'class': kind, 'most': int(most), 'px': [int(v) for v in px], 'turn': int(turn), **({'hangs': True} if n in LOOSE else {}), **({'picture': SECOND} if n in LATER + PAPER else {'picture': THIRD} if n in STORM else {})}      # it hangs on a body
-(HERE / 'sheet.json').write_text(json.dumps({'picture': SHEET, 'pixels': {SHEET: [2048, 1152], SECOND: [1280, 720], THIRD: [1280, 720]}, 'models': models}, indent=1) + '\n', encoding='utf-8')
+    models[n] = {'class': kind, 'most': int(most), 'px': [int(v) for v in px], 'turn': int(turn), **({'hangs': True} if n in LOOSE else {}), **({'picture': SECOND} if n in LATER + PAPER + FAN else {'picture': FOURTH} if n in WIND else {'picture': THIRD} if n in STORM else {})}      # it hangs on a body
+(HERE / 'sheet.json').write_text(json.dumps({'picture': SHEET, 'pixels': {SHEET: [2048, 1152], SECOND: [1280, 720], THIRD: [1280, 720], FOURTH: [1280, 720]}, 'models': models}, indent=1) + '\n', encoding='utf-8')

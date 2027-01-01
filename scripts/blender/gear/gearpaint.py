@@ -7,7 +7,7 @@ import tones
 tones.WANTED.update({name: (colour, like) for name, colour, like in [
     ("glacq", "741E12", "brick"), ("glacqD", "6A311D", "woodD"), ("glacqL", "C98F58", "woodL"), ("gbrass", "B9822F", "brass"), ("gbrassD", "8A5F1E", "crust"),
     ("grub", "33313B", "charcoal"), ("grubD", "26242E", "ink"), ("ggrip", "3A3634", "ink"), ("gviolet", "6B3FD4", "violet"), ("gvioletL", "8A63EA", "violet"),
-    ("gred", "9A251E", "red"), ("gredD", "7C1A16", "darkred"), ("gorange", "E0661C", "orange"), ("gorangeD", "A54612", "brick"),
+    ("gred", "9A251E", "red"), ("gredD", "7C1A16", "darkred"), ("gorange", "E0661C", "orange"), ("gorangeD", "A54612", "brick"), ("gorangeL", "F57A22", "orange"),
     ("givory", "F7DDBA", "cream"), ("givoryD", "D6B48F", "tan"), ("givoryL", "F6E2C6", "cream"), ("gsteel", "9A9087", "steel"), ("gsteelD", "605A57", "gunmetal"),
     ("gwire", "A89E95", "steel"), ("ghole", "1B1A1D", "ink"), ("gfoil", "B6D0E6", "glazeL"), ("gfoilD", "A0C0DB", "glazeL"), ("gbub", "B4D5EA", "glazeL"),
     ("gcard", "F1D5B2", "paper"), ("gcore", "B47A45", "tan"), ("gglue", "F4D596", "cream"), ("gglueD", "C48F45", "tan"), ("gink", "22222A", "ink"),
@@ -28,6 +28,7 @@ FINISHES = {
     "glue": (F("leather_white", 3, 1, (.04, .1), 0, 0, "", .05), None),
     "dried": (F("leather_white", 3, .98, (.3, .5), 0, 0, "", .05), None),
     "form": (F("white_plaster_02", 3, .97, (.7, .9), 0, .15, "C9AE7C", .2), None),
+    "stroke": (F("white_plaster_02", 3, 1, (.8, .95), 0, 0, "", .05), None),
     "carbon": (F("white_plaster_02", 3, .96, (.45, .7), 0, .15, "C9AE7C", .2), None),
     "stock": (F("white_plaster_02", 3, .96, (.7, .9), 0, .25, "C9AE7C", .2), None)}
 tones.FINISHES.update(FINISHES)
@@ -239,6 +240,13 @@ def form(x, k=1., folded=False):
     mix(c, '6C9FC8', ink * (.56 + .34 * step(.3, .5, fbm(p * 2.4, 117, 2))))
     mix(c, 'C7A570', step(.25, -.5, n[:, 2]) * .25)                                   # it turns away from the lamps
     mix(c, 'FFF6DF', step(.3, .9, n[:, 2]) * .35)
+
+
+def stroke(x, k=1.):
+    """A line of wind, as with a dry brush: ivory, a little warmer where the brush ran out."""
+    c, p = x['c'], x['p'] * k
+    c[:] = rgb('FFF6DF')
+    mix(c, 'EBCF9C', step(.58, .7, fbm(p * np.array([2.2, .5, 2.2]), 131, 3)) * .55)
 
 
 def carbon(x, k=1.):

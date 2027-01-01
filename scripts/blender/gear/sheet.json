@@ -12,6 +12,10 @@
   "Concept_Effect_GearPaper_A.png": [
    1280,
    720
+  ],
+  "Concept_Effect_GearFan_A.png": [
+   1280,
+   720
   ]
  },
  "models": {
@@ -289,6 +293,69 @@
    ],
    "turn": 0,
    "picture": "Concept_Effect_GearPaper_A.png"
+  },
+  "GearFan": {
+   "class": "small",
+   "most": 5000,
+   "px": [
+    318,
+    345,
+    618,
+    695
+   ],
+   "turn": 148,
+   "picture": "Concept_Gear_Models3.png"
+  },
+  "GearFanBlades": {
+   "class": "small",
+   "most": 1500,
+   "px": [
+    318,
+    345,
+    548,
+    588
+   ],
+   "turn": 148,
+   "hangs": true,
+   "picture": "Concept_Gear_Models3.png"
+  },
+  "GearFanHand": {
+   "class": "small",
+   "most": 3000,
+   "px": [
+    318,
+    345,
+    618,
+    695
+   ],
+   "turn": 148,
+   "picture": "Concept_Gear_Models3.png"
+  },
+  "GearFanBurst": {
+   "class": "small",
+   "most": 3000,
+   "px": [
+    220,
+    10,
+    1280,
+    500
+   ],
+   "turn": 118,
+   "hangs": true,
+   "picture": "Concept_Effect_GearFan_A.png"
+  },
+  "GearFanCurl": {
+   "class": "small",
+   "most": 400,
+   "px": [
+    1110,
+    15,
+    1275,
+    100
+   ],
+   "turn": 92,
+   "hangs": true,
+   "picture": "Concept_Effect_GearFan_A.png"
   }
  }
 }

@@ -21,5 +21,10 @@
  "GearPaperCoat": {"size": [6.62, 6.6, 5.42], "material": "Concrete", "limit": 3000},
  "GearPaperFlock": {"size": [6.76, 3.89, 2.11], "material": "Concrete", "limit": 3000},
  "GearPaperBack": {"size": [7.35, 3.10, 2.12], "material": "Concrete", "limit": 3000},
- "GearPaperLitter": {"size": [9.33, 10.08, 1.53], "material": "Concrete", "limit": 3000}
+ "GearPaperLitter": {"size": [9.33, 10.08, 1.53], "material": "Concrete", "limit": 3000},
+ "GearFan": {"size": [3.3, 2.9, 4.35], "material": "Metal", "limit": 5000},
+ "GearFanBlades": {"size": [2.2, 0.8, 2.2], "material": "Metal", "limit": 1500},
+ "GearFanHand": {"size": [1.1, 0.95, 1.45], "material": "Metal", "limit": 3000},
+ "GearFanBurst": {"size": [16, 26, 12], "material": "Concrete", "limit": 3000},
+ "GearFanCurl": {"size": [0.4, 7.4, 2.9], "material": "Concrete", "limit": 400}
 }

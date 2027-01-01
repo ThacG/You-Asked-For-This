@@ -674,6 +674,69 @@
      "stamp": "4128c3500847"
     }
    ]
+  },
+  "GearFan": {
+   "picture": "Concept_Gear_Models3.png",
+   "class": "small",
+   "most": 5000,
+   "turn": 148,
+   "box": [
+    0.24844,
+    0.47917,
+    0.48281,
+    0.96528
+   ]
+  },
+  "GearFanBlades": {
+   "picture": "Concept_Gear_Models3.png",
+   "class": "small",
+   "most": 1500,
+   "turn": 148,
+   "hangs": true,
+   "box": [
+    0.24844,
+    0.47917,
+    0.42812,
+    0.81667
+   ]
+  },
+  "GearFanHand": {
+   "picture": "Concept_Gear_Models3.png",
+   "class": "small",
+   "most": 3000,
+   "turn": 148,
+   "box": [
+    0.24844,
+    0.47917,
+    0.48281,
+    0.96528
+   ]
+  },
+  "GearFanBurst": {
+   "picture": "Concept_Effect_GearFan_A.png",
+   "class": "small",
+   "most": 3000,
+   "turn": 118,
+   "hangs": true,
+   "box": [
+    0.17188,
+    0.01389,
+    1.0,
+    0.69444
+   ]
+  },
+  "GearFanCurl": {
+   "picture": "Concept_Effect_GearFan_A.png",
+   "class": "small",
+   "most": 400,
+   "turn": -88,
+   "hangs": true,
+   "box": [
+    0.86719,
+    0.02083,
+    0.99609,
+    0.13889
+   ]
   }
  }
 }

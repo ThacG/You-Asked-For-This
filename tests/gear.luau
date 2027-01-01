@@ -41,7 +41,7 @@ return function(theatre: any, Shop: any, Gear: any, Ladder: any, Rules: any, Gia
 			end
 		end
 		eq(count.Item, 10); eq(count.Ability, 10)
-		for _, id in { "BubbleWrap", "GlueBottle", "GrapplingStapler", "Overtime", "PaperStorm", "Stamp" } do
+		for _, id in { "BubbleWrap", "DeskFan", "GlueBottle", "GrapplingStapler", "Overtime", "PaperStorm", "Stamp" } do
 			eq(Gear.get(id).ready, true)
 		end
 	end)
@@ -162,6 +162,17 @@ return function(theatre: any, Shop: any, Gear: any, Ladder: any, Rules: any, Gia
 		local points = { V.new(0, 0, 0), V.new(0, 10, 0), V.new(0, 10, 10) }
 		eq(Rules.long(points), 20); eq((Rules.along(points, 0.5) - V.new(0, 10, 0)).Magnitude, 0); eq((Rules.along(points, 2) - points[3]).Magnitude, 0)
 		eq(Rules.flight(points, 40), 0.5); eq(Rules.flight(points, 4000), 0.25)
+	end)
+	test("the wind of a fan: a cone that gets weaker, and nothing beside or behind it", function()
+		local from, face = V.new(0, 0, 0), V.new(0, 0, 1)
+		local function at(x: number, y: number, z: number): number
+			return Rules.blown(from, face, 24, 20, V.new(x, y, z))
+		end
+		assert(at(0, 3, 3) > at(0, 3, 12) and at(0, 3, 12) > at(0, 3, 23) and at(0, 3, 23) > 0.3)
+		for _, off in { { 0, 3, -2 }, { 0, 3, 25 }, { 6, 3, 5 }, { -6, 3, 5 }, { 0, 12, 5 }, { 0, -4, 5 } } do
+			eq(at(off[1], off[2], off[3]), 0)
+		end
+		assert(at(6, 3, 20) > 0 and at(0, 10, 20) > 0)
 	end)
 	test("overtime: fast, then slow, then as before", function()
 		local list: { [string]: any } = { OverFrom = 10, OverUntil = 16, PantUntil = 20, OverFast = 1.6, OverSlow = 0.55 }
