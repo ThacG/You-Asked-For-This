@@ -66,6 +66,19 @@ local ALL = {
 			it.at(one, if side then side.x - side.outX * 16 else it.mind.x, if side then side.z - side.outZ * 16 else math.max(30, it.mind.z - 24))
 		end
 	end },
+	Jellyfish = { open = "Charge Dim Drift", halls = "Away Charge Dim Drift Peek", lure = function(it, one, tick)
+		if held(it, one) then
+			if tick > 500 then
+				press(it, "Take the cord", one)
+			end
+		else
+			for _, thread in it.mind.threads do
+				if not thread.cargo and thread.x ^ 2 + thread.z ^ 2 > 50 ^ 2 and tick % 90 < 30 then
+					it.at(one, thread.x, thread.z)
+				end
+			end
+		end
+	end },
 } :: { [string]: { open: string, halls: string, lure: (any, any, number) -> () } }
 return function(T: any)
 	for id, row in ALL do

@@ -54,6 +54,7 @@ Fit.Rows = {
 		Cyclops = { high = 54, wide = 28, least = 0.8, needs = "Ground", outside = "Roof", power = 4 },
 		HauntedHouse = { high = 44, wide = 20, least = 0.8, needs = "Ground", outside = "Roof", power = 4 },
 		Colossus = { high = 44, wide = 28, least = 0.8, needs = "Ground", outside = "Roof", power = 4 },
+		Jellyfish = { high = 70, wide = 34, least = 0.8, needs = "Ground", outside = "Roof", power = 4 },
 		Hydra = { high = 42, wide = 26, least = 0.8, needs = "Ground", outside = "Roof", power = 4 },
 		Flytrap = { high = 42, wide = 20, least = 0.8, needs = "Ground", outside = "Roof", power = 4 },
 		Zombie = { high = 6.4, wide = 3, least = 0.6, needs = "Ground", power = 1 },

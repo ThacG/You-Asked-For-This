@@ -5,7 +5,7 @@
 -- somebody they let go. What they decide is in Creatures/Huge, the server around it is HugeService, and HugeController draws them.
 local Huge = {}
 
-Huge.List = { Sandworm = true, Cyclops = true, HauntedHouse = true, Colossus = true, Flytrap = true, Hydra = true } :: { [string]: boolean }
+Huge.List = { Sandworm = true, Cyclops = true, HauntedHouse = true, Colossus = true, Flytrap = true, Hydra = true, Jellyfish = true } :: { [string]: boolean }
 Huge.Scale = { Small = { 0.85, 0.92 }, Big = { 1.06, 1.14 }, Huge = { 1.14, 1.22 }, Giant = { 1.22, 1.3 } } :: { [string]: { number } } -- they are huge at every size
 
 Huge.Worm = {
@@ -51,6 +51,10 @@ Huge.Plant = { -- the hungry one
 Huge.Heads = { -- the hydra
 	reach = 46, -- how far a head gets from its shoulders
 	knot = 24, need = 3, sulk = 30, -- how long two necks are tied, how many quarrels are too many, and how long it is offended
+}
+Huge.Jelly = { -- the one in the sky
+	threads = 6, up = 38, rise = 2.5, -- how high somebody is lifted, and how long that takes
+	charge = 2.8, dim = 35, -- seconds of flickering before the spark, and how long its light is out
 }
 Huge.Fly = 1.4 -- seconds through the air for everybody who is let go
 

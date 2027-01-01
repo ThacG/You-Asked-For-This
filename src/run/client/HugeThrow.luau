@@ -6,7 +6,7 @@ local HugeThrow = {}
 type Lump = { part: BasePart, from: Vector3, start: number, spin: number }
 export type List = { [Instance]: Lump }
 
-local function lump(what: string?): BasePart
+function HugeThrow.lump(what: string?): BasePart
 	local part, house = Instance.new("Part"), what == "House"
 	part.Name, part.Size, part.Color = "Lump", if house then Vector3.new(9, 8, 11) else Vector3.new(5, 4, 6), Color3.fromHex(if house then "B08A5E" else "9A6B3F")
 	part.Material = Enum.Material.WoodPlanks
@@ -20,7 +20,7 @@ function HugeThrow.step(list: List, monster: BasePart, kind: string, time: numbe
 	for _, zone in if map then map:GetChildren() else {} do
 		if zone.Name == "Zone" and zone:GetAttribute("Kind") == kind and zone:GetAttribute("Giant") == index and not list[zone] and time < (zone:GetAttribute("Lands") or 0) then
 			local at = (if from then from(zone) else nil) or zone:GetAttribute("From") or monster.Position + Vector3.yAxis * 30
-			list[zone] = { part = lump(zone:GetAttribute("Holds") :: string?), from = at, start = time, spin = math.random() * 6 }
+			list[zone] = { part = HugeThrow.lump(zone:GetAttribute("Holds") :: string?), from = at, start = time, spin = math.random() * 6 }
 		end
 	end
 	for zone, one in list do

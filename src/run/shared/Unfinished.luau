@@ -1,3 +1,3 @@
 --!strict
 -- Written by scripts/quality/gate.py, never by hand. These have not passed the quality gate or are not uploaded yet, so only Studio offers them.
-return { Place = { "Zoo" }, Monster = { "Sandworm", "Cyclops", "HauntedHouse", "Colossus", "Flytrap", "Hydra" }, Target = {  }, Twist = {  }, Objective = {  }, Item = { "ZooRoll", "ZooLoud", "ZooGlow", "ZooHeavy", "ZooFragile", "ZooTreasure" } } :: { [string]: { string } }
+return { Place = { "Zoo" }, Monster = { "Sandworm", "Cyclops", "HauntedHouse", "Colossus", "Flytrap", "Hydra", "Jellyfish" }, Target = {  }, Twist = {  }, Objective = {  }, Item = { "ZooRoll", "ZooLoud", "ZooGlow", "ZooHeavy", "ZooFragile", "ZooTreasure" } } :: { [string]: { string } }

@@ -1,7 +1,7 @@
 --!strict
 -- Whoever came after the first three huge ones, on the pretend server: what is done with a prompt or a jump, who may do it, whoever is
 -- held comes back, somebody leaves in the middle, the red pen takes it away, and the next contract starts clean.
-local ALL = { "Sandworm", "Cyclops", "HauntedHouse", "Colossus", "Flytrap", "Hydra" }
+local ALL = { "Sandworm", "Cyclops", "HauntedHouse", "Colossus", "Flytrap", "Hydra", "Jellyfish" }
 return function(T: any)
 	local check, clean, stage = T.check, T.clean, T.stage
 	local function prompt(it: any, name: string): any
@@ -271,6 +271,78 @@ return function(T: any)
 		it.here.quit(one)
 		it.step(20)
 		check(`{name}: and it goes on, {it.mind.mode}`, it.mind.mode ~= "Sulk")
+		it.Giant.Unload()
+		gone(it, name)
+		finish(it, name)
+	end
+
+	for _, place in { "Desert", "Backrooms" } do -- the jellyfish of the sky
+		local it = stage("Jellyfish", place)
+		local name = "jellyfish " .. place
+		local one, two = it.join(1, "One", it.V.new(0, 3, 24)), it.join(2, "Two", it.V.new(4, 3, 24))
+		it.begin()
+		it.state:SetAttribute("EndsAt", 9000)
+		local asked = 0
+		it.Huge.Target = function()
+			asked += 1
+			return it.V.new(10, 3, 100)
+		end
+		local function ride(player: any): boolean
+			return until_(it, 90, function()
+				return it.Huge.Holds(player)
+			end, function()
+				if it.mind.mode == "Drift" and it.mind.sparkAt - it.here.now > 6 then
+					for _, thread in it.mind.threads do
+						if thread.holds == nil and not thread.cargo and thread.x ^ 2 + thread.z ^ 2 > 50 ^ 2 then
+							it.at(player, thread.x, thread.z)
+							return
+						end
+					end
+				else
+					it.at(player, 0, 24)
+				end
+			end)
+		end
+		it.step(1)
+		check(name .. ": nobody presses what is not there", not prompt(it, "Take the cord").Enabled)
+		check(name .. ": a thread lifts somebody", ride(one))
+		it.step(0.3)
+		check(name .. ": slowly", one.Character.PrimaryPart.Position.Y < 20 and it.told[one].JellyUp and asked == 0)
+		it.step(3)
+		check(name .. ": all the way, and it costs nothing", one.Character.PrimaryPart.Position.Y > 35 and not it.hurt[one])
+		check(name .. ": the crew sees what they see", asked > 0 and #it.load("Pings.luau").live(it.here.now) == 1 and it.told[one].JellySee)
+		prompt(it, "Take the cord").Triggered:Fire(two)
+		check(name .. ": not from the ground", not it.mind.cord)
+		prompt(it, "Let go").Triggered:Fire(one)
+		it.step(3)
+		clean(it, one, name .. ": let go")
+		check(name .. ": a spark up there", ride(one))
+		it.mind.sparkAt = it.here.now
+		until_(it, 8, function()
+			return not it.Huge.Holds(one)
+		end)
+		check(`{name}: it tickles, {it.hurt[one]}`, it.hurt[one] == 15 and it.told[one].JellyZap)
+		clean(it, one, name .. ": sparked")
+		check(name .. ": up again", ride(one))
+		it.step(3)
+		prompt(it, "Take the cord").Triggered:Fire(one)
+		prompt(it, "Take the cord").Triggered:Fire(one)
+		check(name .. ": the cord comes along", it.mind.cord and it.told[one].JellyCord)
+		it.step(2.5)
+		clean(it, one, name .. ": with the cord")
+		it.at(one, 0, 24)
+		check(name .. ": out", until_(it, 15, function()
+			return it.mind.mode == "Dim"
+		end))
+		it.step(0.3)
+		check(`{name}: loot and a trophy, {#it.spawned}`, #it.spawned == 4)
+		check(name .. ": nobody was under it", not it.hurt[two])
+		it.step(38)
+		check(name .. ": on again", it.mind.mode ~= "Dim")
+		check(name .. ": somebody leaves from up there", ride(two))
+		it.here.quit(two)
+		it.step(0.5)
+		check(name .. ": and it holds nobody", next(it.mind.riders) == nil)
 		it.Giant.Unload()
 		gone(it, name)
 		finish(it, name)

@@ -33,6 +33,7 @@ local StormService = require(script.Parent.StormService)
 local StrikeService = require(script.Parent.StrikeService)
 
 local HugeService = {}
+HugeService.Target = nil :: (() -> Vector3?)? -- set by ContractService: where the thing to catch is
 
 local KINDS = { Sandworm = Sandworm, Cyclops = Cyclops, HauntedHouse = HauntedHouse } :: { [string]: any }
 -- What a hand can do. All of it is optional but first. host is the table at the end of this file's helpers.
@@ -50,7 +51,7 @@ type Hand = {
 	most: number?, -- seconds after which it lets go whatever happens
 	from: ((now: any, beast: any, player: Player) -> Vector3)?, -- where they fly off
 }
-local HANDS = { Colossus = require(script.Parent.Parent.HugeHands.Colossus), Flytrap = require(script.Parent.Parent.HugeHands.Flytrap), Hydra = require(script.Parent.Parent.HugeHands.Hydra) } :: { [string]: any }
+local HANDS = { Colossus = require(script.Parent.Parent.HugeHands.Colossus), Flytrap = require(script.Parent.Parent.HugeHands.Flytrap), Hydra = require(script.Parent.Parent.HugeHands.Hydra), Jellyfish = require(script.Parent.Parent.HugeHands.Jellyfish) } :: { [string]: any }
 for name, hand in HANDS do
 	KINDS[name] = hand.rules
 end
@@ -410,7 +411,15 @@ end
 local function of(player: Player): Hold?
 	return holds[player]
 end
-HugeService.Host = { way = way, ground = ground, around = around, warn = warn, take = take, let = let, reward = reward, gifts = gifts, near = near, button = button, current = current, of = of, holds = holds }
+local function hurt(player: Player, hurts: number) -- never the last of it
+	if StormService.Hurt then
+		StormService.Hurt(player, hurts)
+	end
+end
+local function target(): Vector3? -- where the thing to catch is, for whoever sees everything
+	return if HugeService.Target then HugeService.Target() else nil
+end
+HugeService.Host = { hurt = hurt, target = target, way = way, ground = ground, around = around, warn = warn, take = take, let = let, reward = reward, gifts = gifts, near = near, button = button, current = current, of = of, holds = holds }
 
 -- Coming and going ----------------------------------------------------------------------------------------------------
 
