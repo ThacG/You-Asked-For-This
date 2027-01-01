@@ -68,7 +68,7 @@ def shine(d, tone, much=.4, lit=.7, k=1., sharp=42):
     mix(c, 'FFF6EA', spots * (.6 + .4 * step(.35, .6, fbm(p * k * 1.1, 19, 2))) * lit)
 
 
-def metal(d, light='D8CEC3', deep='443D3A', k=1., bright=.6):
+def metal(d, light='D8CEC3', deep='443D3A', k=1., bright=.6, top='FFFCF2'):
     """Bands of light that follow the way a side looks, a darker floor, light edges, dark spots."""
     c, p, n = d['c'], d['p'] * k, d['n']
     c *= (.84 + .3 * fbm(p * 1.4, 21))[:, None]
@@ -78,7 +78,7 @@ def metal(d, light='D8CEC3', deep='443D3A', k=1., bright=.6):
     mix(c, deep, np.exp(-((way - .3) / .14) ** 2) * .4 + step(.62, .8, fbm(p * 2.2, 23, 3)) * .45)
     mix(c, light, np.exp(-((way - .66) / .17) ** 2) * bright + np.exp(-((back - .7) / .18) ** 2) * bright * .8)
     mix(c, light, step(.15, 1, d['edge']) * (.4 + .5 * fbm(p * 1.2, 25, 3)))
-    mix(c, 'FFFCF2', step(.86, .98, way) * .8 + step(.9, .99, back) * .6)
+    mix(c, top, step(.86, .98, way) * .8 + step(.9, .99, back) * .6)
 
 
 def paper(d, stain='A9783F', k=1., rims=()):

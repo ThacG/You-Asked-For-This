@@ -1,0 +1,446 @@
+{
+ "models": {
+  "DecorMugBoss": {
+   "picture": "Concept_Decor_Models1.png",
+   "class": "small",
+   "most": 3000,
+   "turn": 12,
+   "box": [
+    0.03418,
+    0.13021,
+    0.20996,
+    0.42969
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.5
+     },
+     "faults": [
+      "handle is thinner and meets the cup without a soft fillet, crown worn in one blot"
+     ],
+     "stamp": "c20eb93e8f57"
+    }
+   ]
+  },
+  "DecorMugDuck": {
+   "picture": "Concept_Decor_Models1.png",
+   "class": "small",
+   "most": 3000,
+   "turn": 16,
+   "box": [
+    0.2417,
+    0.13021,
+    0.4126,
+    0.42969
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.5
+     },
+     "faults": [
+      "bill sits flatter and does not smile as in the picture"
+     ],
+     "stamp": "c0e4cab275db"
+    }
+   ]
+  },
+  "DecorBobbleBoss": {
+   "picture": "Concept_Decor_Models1.png",
+   "class": "small",
+   "most": 3000,
+   "turn": 8,
+   "box": [
+    0.43945,
+    0.03038,
+    0.61035,
+    0.43837
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 8.5,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.5
+     },
+     "faults": [
+      "the ring of the foot is a tray with a plain gold rim"
+     ],
+     "stamp": "145c6b5df624"
+    }
+   ]
+  },
+  "DecorBobbleBossHead": {
+   "picture": "Concept_Decor_Models1.png",
+   "class": "small",
+   "most": 3000,
+   "turn": 8,
+   "box": [
+    0.43945,
+    0.03038,
+    0.61035,
+    0.2474
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.5
+     },
+     "faults": [
+      "hair is lumpier than in the picture, moustache has less shape"
+     ],
+     "stamp": "9ddf98e14a3d"
+    }
+   ],
+   "hangs": true
+  },
+  "DecorBobbleDuck": {
+   "picture": "Concept_Decor_Models1.png",
+   "class": "small",
+   "most": 3000,
+   "turn": 38,
+   "box": [
+    0.64941,
+    0.05208,
+    0.78613,
+    0.43837
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.5
+     },
+     "faults": [
+      "tail is thicker, lids are puffier than in the picture"
+     ],
+     "stamp": "6a5da458a89c"
+    }
+   ]
+  },
+  "DecorBobbleDuckHead": {
+   "picture": "Concept_Decor_Models1.png",
+   "class": "small",
+   "most": 3000,
+   "turn": 38,
+   "box": [
+    0.64941,
+    0.05208,
+    0.78613,
+    0.23872
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.5
+     },
+     "faults": [
+      "bill does not turn up at its rim, lids puffy"
+     ],
+     "stamp": "c7e15cb173e7"
+    }
+   ],
+   "hangs": true
+  },
+  "DecorLavaLamp": {
+   "picture": "Concept_Decor_Models1.png",
+   "class": "small",
+   "most": 3000,
+   "turn": 0,
+   "box": [
+    0.84473,
+    0.0217,
+    0.95459,
+    0.43837
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.5
+     },
+     "faults": [
+      "the glass looks pale in the gate, it only glows in the game"
+     ],
+     "stamp": "936c90f3ade9"
+    }
+   ]
+  },
+  "DecorLavaBlob": {
+   "picture": "Concept_Decor_Models1.png",
+   "class": "small",
+   "most": 200,
+   "turn": 0,
+   "box": [
+    0.88379,
+    0.09983,
+    0.93018,
+    0.17795
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.0,
+      "match": 8.5,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "one ball, its glow comes from the game"
+     ],
+     "stamp": "5279654f0785"
+    }
+   ]
+  },
+  "DecorDeskPlant": {
+   "picture": "Concept_Decor_Models1.png",
+   "class": "small",
+   "most": 3000,
+   "turn": 0,
+   "box": [
+    0.00977,
+    0.50347,
+    0.20752,
+    0.93576
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.5
+     },
+     "faults": [
+      "leaves stand flatter and their veins are stronger than in the picture"
+     ],
+     "stamp": "29de4a1d3cb0"
+    }
+   ]
+  },
+  "DecorPosterDuck": {
+   "picture": "Concept_Decor_Models1.png",
+   "class": "small",
+   "most": 3000,
+   "turn": 12,
+   "hangs": true,
+   "box": [
+    0.22461,
+    0.55122,
+    0.39648,
+    0.90972
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 9.0,
+      "detail": 8.5,
+      "surface": 8.5,
+      "clean": 9.0
+     },
+     "faults": [
+      "the picture is flat where the sheet has a raised bill"
+     ],
+     "stamp": "495ca39b81fb"
+    }
+   ]
+  },
+  "DecorPosterCalm": {
+   "picture": "Concept_Decor_Models1.png",
+   "class": "small",
+   "most": 3000,
+   "turn": 12,
+   "hangs": true,
+   "box": [
+    0.41895,
+    0.55122,
+    0.59326,
+    0.90972
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 9.0,
+      "detail": 8.5,
+      "surface": 8.5,
+      "clean": 9.0
+     },
+     "faults": [
+      "cat and stapler are painted, not raised"
+     ],
+     "stamp": "86bd82d3d058"
+    }
+   ]
+  },
+  "DecorCuckooClock": {
+   "picture": "Concept_Decor_Models1.png",
+   "class": "small",
+   "most": 3000,
+   "turn": 14,
+   "hangs": true,
+   "box": [
+    0.61279,
+    0.49479,
+    0.79834,
+    0.94618
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 8.0,
+      "detail": 8.5,
+      "surface": 8.0,
+      "clean": 8.5
+     },
+     "faults": [
+      "roof planks are larger and the leaves simpler than in the picture"
+     ],
+     "stamp": "9cf30532dafc"
+    }
+   ]
+  },
+  "DecorCuckooBird": {
+   "picture": "Concept_Decor_Models1.png",
+   "class": "small",
+   "most": 600,
+   "turn": 60,
+   "box": [
+    0.67383,
+    0.59028,
+    0.72021,
+    0.65972
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.5,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.5
+     },
+     "faults": [
+      "a few facets show close by"
+     ],
+     "stamp": "5475374e1a56"
+    }
+   ],
+   "hangs": true
+  },
+  "DecorCuckooPendulum": {
+   "picture": "Concept_Decor_Models1.png",
+   "class": "small",
+   "most": 600,
+   "turn": 14,
+   "hangs": true,
+   "box": [
+    0.68359,
+    0.80729,
+    0.71777,
+    0.90712
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.0,
+      "match": 8.5,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "plain disc and rod"
+     ],
+     "stamp": "6938cb537c4d"
+    }
+   ]
+  },
+  "DecorFilingCabinet": {
+   "picture": "Concept_Decor_Models1.png",
+   "class": "small",
+   "most": 3000,
+   "turn": 28,
+   "box": [
+    0.80811,
+    0.51215,
+    0.98242,
+    0.95486
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 8.5,
+      "detail": 8.5,
+      "surface": 8.0,
+      "clean": 8.5
+     },
+     "faults": [
+      "stains are cloudier than the even paint of the picture"
+     ],
+     "stamp": "9c7522037acc"
+    }
+   ]
+  }
+ }
+}

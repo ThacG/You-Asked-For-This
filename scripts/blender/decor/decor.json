@@ -1,0 +1,17 @@
+{
+ "DecorMugBoss": {"size": [0.93, 0.61, 0.76], "material": "Plastic", "limit": 3000},
+ "DecorMugDuck": {"size": [0.93, 0.79, 0.76], "material": "Plastic", "limit": 3000},
+ "DecorBobbleBoss": {"size": [0.86, 0.85, 0.81], "material": "Plastic", "limit": 3000},
+ "DecorBobbleBossHead": {"size": [1.15, 0.82, 0.81], "material": "Plastic", "limit": 3000},
+ "DecorBobbleDuck": {"size": [0.74, 0.86, 0.88], "material": "Plastic", "limit": 3000},
+ "DecorBobbleDuckHead": {"size": [0.69, 0.91, 0.68], "material": "Plastic", "limit": 3000},
+ "DecorLavaLamp": {"size": [0.85, 0.85, 1.89], "material": "Metal", "limit": 3000},
+ "DecorLavaBlob": {"size": [0.19, 0.2, 0.2], "material": "Metal", "limit": 3000},
+ "DecorDeskPlant": {"size": [1.59, 0.9, 1.72], "material": "Plastic", "limit": 3000},
+ "DecorPosterDuck": {"size": [2.56, 0.28, 3.07], "material": "Wood", "limit": 3000},
+ "DecorPosterCalm": {"size": [2.56, 0.28, 3.07], "material": "Wood", "limit": 3000},
+ "DecorCuckooClock": {"size": [2.22, 0.91, 2.69], "material": "Wood", "limit": 3000},
+ "DecorCuckooBird": {"size": [0.28, 0.58, 0.37], "material": "Wood", "limit": 3000},
+ "DecorCuckooPendulum": {"size": [0.31, 0.11, 0.7], "material": "Wood", "limit": 3000},
+ "DecorFilingCabinet": {"size": [0.89, 1.38, 1.41], "material": "Metal", "limit": 3000}
+}

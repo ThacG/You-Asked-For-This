@@ -1135,6 +1135,9 @@ end)
 later("looks", function(test) -- what the shop sells to look good, by level, and footprints and confetti on the pretend client
 	return test(theatre, load("src/common/shared/Shop.luau"), load("src/common/shared/Ladder.luau"), load("src/common/shared/Levels.luau"), load("src/common/shared/Flair.luau"))
 end)
+later("decor", function(test) -- the decorations of the capsule and the mugs: how they move, and the display on the pretend client
+	return test(theatre, load("src/common/shared/Shop.luau"), load("src/common/shared/Decor.luau"), serde.decode("json", fs.readFile("scripts/blender/decor/decor.json")))
+end)
 later("gear-client", function(test) -- keys, aim, slots and every named moment on the pretend client, and the pages of inventory and shop
 	return test(theatre, load("src/common/shared/Shop.luau"))
 end)

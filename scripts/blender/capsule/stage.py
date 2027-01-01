@@ -1,6 +1,7 @@
 """Puts the capsule, loot, window, film and shop pieces into Studio's local content folder and writes a module that builds the MeshParts.
 
 Local preview only, nothing is uploaded. Usage: python stage.py  (needs NumPy), then run the printed line in Studio, in Edit.
+--only ForestPieces,DecorPieces makes a small file with these sets alone. It removes nothing, so the last whole line keeps working.
 Models that have not passed the quality gate stay out. --trial takes them along, to look at them in the private test place.
 Each piece becomes one MeshPart per surface: Body takes its colours from the palette picture, or from its own sheet when it is baked, Glow_* parts shine.
 """
@@ -10,19 +11,19 @@ import shutil
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[3]
-LOCAL = ROOT / "assets/.local/CapsuleRun"
 FOLDER = "doubleg_run"
 SETS = {"CapsulePieces": "models", "LootPieces": "Loot/models", "WindowPieces": "Window/models", "FilmPieces": "Film/models", "ShopPieces": "Shop/models", "SmashPieces": "Smash/models", "OfficePieces": "Office/models",
         "SchoolPieces": "School/models", "HospitalPieces": "Hospital/models", "PrisonPieces": "Prison/models", "MansionPieces": "Mansion/models", "StationPieces": "Station/models", "ForestPieces": "Forest/models", "CityPieces": "City/models", "BeachPieces": "Beach/models", "MuseumPieces": "Museum/models",
         "CircusPieces": "Circus/models", "CastlePieces": "Castle/models", "DesertPieces": "Desert/models",
         "TownPieces": "Town/models", "GraveyardPieces": "Graveyard/models", "CavernPieces": "Cavern/models", "FarmPieces": "Farm/models", "KeepPieces": "Keep/models", "ArcticPieces": "Arctic/models", "CandyPieces": "Candy/models", "VolcanoPieces": "Volcano/models", "UnderwaterPieces": "Underwater/models", "FairPieces": "Fair/models", "HotelPieces": "Hotel/models", "MoonPieces": "Moon/models", "JunglePieces": "Jungle/models", "PoolPieces": "Pool/models", "ZooPieces": "Zoo/models", "AirportPieces": "Airport/models",
-        "PartyPieces": "Party/models", "FindPieces": "Finds/models", "GearPieces": "Gear/models",
+        "PartyPieces": "Party/models", "FindPieces": "Finds/models", "GearPieces": "Gear/models", "DecorPieces": "Decor/models",
         **{f"{n}Pieces": f"{n}/models" for n in ("Manor", "PrisonHall", "StationHall", "SchoolHall", "HospitalHall", "Flights")}}
 NAMES = {"FarmPieces": {"StoneWell": "FarmWell"}, "ArcticPieces": {"IronBrazier": "SnowBrazier"}, "VolcanoPieces": {"StoneHead": "TickleHead", "Basket": "LiftCage"}, "MoonPieces": {"CrystalCluster": "MoonCrystals"}, "AirportPieces": {"LuggagePile": "TerminalBags"}, "JunglePieces": {"FallenTrunk": "GorgeTrunk"}, "ZooPieces": {"TicketBooth": "ZooBooth"}}  # names other places have, see scripts/open_pieces.py
 LOBBY = ["CapsuleStapler", "CapsuleClock", "CapsuleLunchbox", "CapsuleTape", "CapsuleGlobe", "Desk", "Pad", "Mug", "Monitor", "BooksA", "NoteBig", "Pencil"]  # the film borrows these
 SHINY = ("Metal", "Glass")                                         # everything else is matt, or the sun makes plastic of it
 sys.path[:0] = [str(ROOT / "maps/BossDeskLobby"), str(ROOT / "scripts"), str(ROOT / "scripts/quality")]
 import gate
+LOCAL = gate.LOCAL / "CapsuleRun"                                     # the main folder, also from a worktree
 import sounds
 from dress import item, mesh_bytes
 from studio_folder import textures
@@ -88,7 +89,11 @@ def painted(picture, piece, dst):
 def main():
     dst = textures(FOLDER)
     data, sheets, trial = {}, {}, "--trial" in sys.argv
+    only = sys.argv[sys.argv.index("--only") + 1].split(",") if "--only" in sys.argv else []
+    assert set(only) <= set(SETS), f"no such set: {set(only) - set(SETS)}"
     for name, where in SETS.items():
+        if only and name not in only:
+            continue
         rows = data[name] = []
         low = name.removesuffix("Pieces").lower()
         made = {}                                                    # a place can have an older and a newer set
@@ -107,14 +112,14 @@ def main():
             npz = f.with_suffix(".npz")
             tag = int(npz.stat().st_mtime) % 10 ** 7                # Studio remembers files by name
             blob = np.load(npz)
-            for stale in dst.glob(f"{name}-{f.stem}-*.mesh"):
+            for stale in [] if only else dst.glob(f"{name}-{f.stem}-*.mesh"):
                 stale.unlink()
             row = json.loads(f.read_text())
             sheet = row.get("sheet")
             if sheet and sheet not in sheets:
                 picture = f.parents[1] / f"textures/{sheet}_color.png"
                 sheets[sheet] = f"Sheet-{sheet}-{int(picture.stat().st_mtime) % 10 ** 7}.png"
-                for stale in dst.glob(f"Sheet-{sheet}-*.png"):
+                for stale in [] if only else dst.glob(f"Sheet-{sheet}-*.png"):
                     stale.unlink()
                 shutil.copyfile(picture, dst / sheets[sheet])
             if sheet and "Slide" in row["parts"]:
@@ -123,6 +128,11 @@ def main():
                 file = f"{name}-{f.stem}-{surface}-{tag}.mesh"
                 (dst / file).write_bytes(mesh_bytes(blob[surface]))
                 rows.append({"name": NAMES.get(name, {}).get(f.stem, f.stem), "surface": "Orb" if (f.stem, surface) == ("FindCrystalBall", "Glow_cyan") else surface, "file": file, "centre": p["centre"], "size": p["size"], **({"sheet": sheets[sheet], "dull": surface != "Slide" and made.get(f.stem, {}).get("material") not in SHINY} if sheet and surface in ("Body", "Slide") else {})})
+    if only:
+        n = 1 + max([int(f.stem[4:]) for f in dst.glob("Some*.rbxmx")] or [0])
+        (dst / f"Some{n}.rbxmx").write_text(f'<roblox version="4">{item("Some", text=BUILD.replace("__DATA__", json.dumps(data)))}</roblox>', encoding="utf-8")
+        print({k: len(v) for k, v in data.items()})
+        return print(f'return require(game:GetObjects("rbxasset://textures/{FOLDER}/Some{n}.rbxmx")[1])()')
     for f in (ROOT / "vfx/CapsuleLaunch/baked").glob("*.png"):
         shutil.copyfile(f, dst / f"FilmFx{f.name}")
     for name, art in {"City": "CityA", "Wood": "Wood", "WoodDark": "WoodDark", "Desk": "Desk", "Cork": "Cork"}.items():
