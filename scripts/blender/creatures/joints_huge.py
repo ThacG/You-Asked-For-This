@@ -6,7 +6,7 @@ import math
 from joints7 import mul, shift, turn
 
 PI = math.pi
-GROWN = {"Sandworm": 4.4, "Cyclops": 4.45, "HauntedHouse": 3.6, "Sandworm_Mound": 2.6, "Colossus": 4, "Flytrap": 4, "FlytrapVine": 4}      # the hill is smaller than the worm in it, or nobody could walk around it
+GROWN = {"Sandworm": 4.4, "Cyclops": 4.45, "HauntedHouse": 3.6, "Sandworm_Mound": 2.6, "Colossus": 4, "Flytrap": 4, "FlytrapVine": 4, "Hydra": 2, "Jellyfish": 2}      # the hill is smaller than the worm in it, or nobody could walk around it
 DOWN = {"HauntedHouse": 4.51, "Colossus": 5.25}                                                     # this height is 0 in the game: a house that sits has its floor on the ground
 WAKE = 1.25                                                                      # how far the lid of the cyclops opens
 
@@ -37,7 +37,18 @@ def stone(x, h, z):
     return x / 4, h / 4 + 5.25, z / 4
 
 
+def half(places):
+    """Places in studs of the game for a model that is half as big."""
+    return {k: tuple(v / 2 for v in p) for k, p in places.items()}
+
+
+HEADS, NECKS, THREADS, RIBBONS, CHAINS = range(1, 6), "ABCDE", range(1, 7), "ABCDE", range(1, 7)
 JOINTS = {
+    "Hydra": half({"Body": (0, 8, 0), "Tail": (0, 6, -11), "TailTip": (0, 4, -21), "LegFL": (8, 5, 6), "LegFR": (-8, 5, 6), "LegBL": (8, 5, -7), "LegBR": (-8, 5, -7), "Bubble": (0, 0, 0),
+                   **{f"Neck{i}{n}": ((i - 3) * 3, 16 + k * 4, 8) for i in HEADS for k, n in enumerate(NECKS)},
+                   **{f"Head{i}": ((i - 3) * 9, 36, 12) for i in HEADS}, **{f"Jaw{i}": ((i - 3) * 9, 34.8, 12.6) for i in HEADS}}),
+    "Jellyfish": half({"Bell": (0, 52, 0), "Rim": (0, 48, 0), "Lamp": (0, 50, 0), "LampOff": (0, 50, 0), **{f"Thread{i}{n}": (0, 0, 0) for i in THREADS for n in RIBBONS},
+                       **{f"Hook{i}": (0, 0, 0) for i in THREADS}, **{f"Cord{i}": (0, 0, 0) for i in CHAINS}}),
     "Flytrap": {"Pot": (0, 0, 0), **{f"Stem{i + 1}": (0, (7 + 4.6 * i) / 4, 0) for i in range(5)}, "Head": (0, 7.5, 0), "Jaw": (0, 7.25, .125), "Leaf1": (0, 1.75, 1), "Leaf2": (.9, 1.75, -.5), "Leaf3": (-.9, 1.75, -.5)},
     "FlytrapVine": {"VineA": (0, .15, 0), "VineB": (0, .15, 3), "Flower": (0, .5, 5.5), "Bud": (0, .5, 5.5)},
     "Colossus": both({"Body": stone(0, 8, 0), "Head": stone(-5.5, 21, 8), "Lids": stone(-5.5, 24, 14.6), "ArmL": stone(14, 18.5, .5), "HandL": stone(16.2, 2.6, 1.5), "LegL": stone(7, 8, 1), "ShinL": stone(8, -7, 2),
@@ -54,6 +65,8 @@ SOLE = 2.9                                                                      
 # How the worm bends for the gate: one collar hangs on the next, at its front edge. In the game they follow each other along a line.
 BEND = {"Sandworm": {f"Seg{i + 1}": (0, AXIS, front(i)) for i in range(10)}}
 UP = {
+    "Hydra": {"Tail": "Body", "TailTip": "Tail", **{f"Leg{k}": "Body" for k in ("FL", "FR", "BL", "BR")}, **{f"Jaw{i}": f"Head{i}" for i in HEADS}},
+    "Jellyfish": {"Rim": "Bell", "Lamp": "Bell", "LampOff": "Bell"},
     "Flytrap": {"Jaw": "Head", "Leaf1": "Pot", "Leaf2": "Pot", "Leaf3": "Pot"}, "FlytrapVine": {},
     "Colossus": {"Head": "Body", "Lids": "Head", "Ladder": "Body", "Chest": "Body", **{f"{a}{s}": b + (s if b != "Body" else "") for s in "LR" for a, b in (("Arm", "Body"), ("Hand", "Arm"), ("Leg", "Body"), ("Shin", "Leg"))}},
     "Sandworm": {**{f"Seg{i}": f"Seg{i - 1}" for i in range(2, 11)}, "Head": "Seg1", **{f"Petal{k + 1}": "Head" for k in range(PETALS)}},
@@ -117,7 +130,58 @@ def stems(to=(.3, 6.5, 1), open_=.5):
     return {**out, "Head": (.1, .5, 0, *[u - v for u, v in zip(to, JOINTS["Flytrap"]["Head"])]), "Jaw": (open_, 0, 0), **{f"Leaf{i + 1}": mul(turn(0, i * 2.1, 0), turn(.35, 0, 0)) for i in range(3)}}
 
 
+def lay(way, back):
+    """How a long piece lies along a way: back is where its top looks while it stands upright. Like HugeArt.lay."""
+    n = math.sqrt(sum(v * v for v in way)) or 1
+    w = [v / n for v in way]
+    ax = [w[2], 0, -w[0]]                                                         # from straight up to the way, by the shortest turn
+    k = math.hypot(ax[0], ax[2])
+    up = back if k < 1e-3 else [sum(a * b for a, b in zip(row[:3], back)) for row in around([v / k for v in ax], math.acos(max(-1, min(1, w[1]))))[:3]]
+    x = [up[1] * w[2] - up[2] * w[1], up[2] * w[0] - up[0] * w[2], up[0] * w[1] - up[1] * w[0]]
+    return [[x[i], up[i], w[i], 0] for i in range(3)] + [[0, 0, 0, 1]]
+
+
+def bent(a, b, c, d):
+    """A line with two handles."""
+    return lambda t: [p * (1 - t) ** 3 + q * 3 * t * (1 - t) ** 2 + r * 3 * t * t * (1 - t) + s * t ** 3 for p, q, r, s in zip(a, b, c, d)]
+
+
+def piece(who, joint, at_, turned):
+    """The turn of a joint that puts it at a place in studs."""
+    return mul(shift(*[v / GROWN[who] - j for v, j in zip(at_, JOINTS[who][joint])]), turned)
+
+
+SHOULDER = {0: (0, 15.1, 5.6), 1: (4.5, 14.3, 5.0), 2: (8.1, 12.0, 4.2)}          # where the necks leave the body, from the middle one out
+LEAVES = {0: (0, 1, .3), 1: (.5, 1, .26), 2: (1.05, .85, .3)}                     # and which way
+OPEN = (.34, .05, .46, .3, .38)                                                   # how far their mouths are open, from the red one to the purple one
+
+
+def hydra():
+    """The hydra as src/run/client/HugeBodies/Hydra.luau draws it while it roams in the open: every neck on a line from the shoulder to its head."""
+    out = {"Tail": (0, .5, 0), "TailTip": (0, .5, 0)}
+    for i in HEADS:
+        d, fan = i - 3, (i - 3) * .5
+        side = math.copysign(1, d)
+        sh = [v * (side if k == 0 else 1) for k, v in enumerate(SHOULDER[abs(d)])]
+        way = [v * (side if k == 0 else 1) for k, v in enumerate(LEAVES[abs(d)])]
+        at_ = [math.sin(fan) * 24, 34 - abs(d) ** 1.5 * 2.9, 9 + math.cos(fan) * 5]
+        face = lay([0, 1, 0], [0, 0, -1])
+        yaw = math.sin(fan) * .55
+        face = mul(turn(0, yaw, 0), turn(.12, 0, 0))
+        span = math.dist(at_, sh)
+        into = [face[k][2] * .42 + face[k][1] * .9 for k in range(3)]
+        on = bent(sh, [p + q * span * .4 for p, q in zip(sh, way)], [p - q * span * .3 for p, q in zip(at_, into)], at_)
+        for n, name in enumerate(NECKS):
+            p, q = on(n / 5), on((n + 1) / 5)
+            out[f"Neck{i}{name}"] = piece("Hydra", f"Neck{i}{name}", p, lay([b - a for a, b in zip(p, q)], [0, 0, -1]))
+        out[f"Head{i}"] = piece("Hydra", f"Head{i}", at_, face)
+        out[f"Jaw{i}"] = (OPEN[i - 1], 0, 0)
+    out["Bubble"] = (0, 0, 0, 0, -9, 0)
+    return out
+
+
 POSE = {
+    "Hydra": hydra(),
     "Flytrap": stems(),
     "FlytrapVine": {"VineA": (0, PI / 2, 0, -3, .45, 0), "VineB": (0, PI / 2, 0, 0, .45, -3), "Flower": (0, 0, 0, -1.2, 1.5, -5.3), "Bud": (PI, 0, 0, 1.5, 1.4, -5.3)},
     "Colossus": {"Lids": (0, 0, 0, 0, .85, 0)},
@@ -145,7 +209,8 @@ def place(who, joint, pose=None):
 
 
 
-SAME = {"Flytrap_Leaf2": "Leaf1", "Flytrap_Leaf3": "Leaf1"}                       # one model for several joints
+SAME = {"Flytrap_Leaf2": "Leaf1", "Flytrap_Leaf3": "Leaf1", **{f"Hydra_Neck{i}{n}": f"Neck1{n}" for i in range(2, 6) for n in NECKS},
+        **{f"Jellyfish_Thread{i}{n}": "Thread1A" for i in THREADS for n in RIBBONS if (i, n) != (1, "A")}, **{f"Jellyfish_Hook{i}": "Hook1" for i in range(2, 7)}, **{f"Jellyfish_Cord{i}": "Cord1" for i in range(2, 6)}}                       # one model for several joints
 
 
 def laid(who, joint):

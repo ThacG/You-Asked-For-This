@@ -279,6 +279,14 @@ Items.Places = {
 		{ trait = "Fragile", name = "Ostrich egg", value = 170, size = Vector3.new(1.2, 1.5, 1.2), color = hex("F2E8D0") },
 		{ trait = "Treasure", name = "The golden giraffe", value = 375, size = Vector3.new(0.9, 2, 1.1), color = hex("FFC933") },
 	},
+	Cruise = {
+		{ trait = "Roll", name = "Paper napkin swan", value = 14, size = Vector3.new(1.1, 1.3, 1.3), color = hex("F4F1E8") },
+		{ trait = "Loud", name = "Ship's dinner gong", value = 28, size = Vector3.new(1.6, 1.7, 0.6), color = hex("C99B3A") },
+		{ trait = "Glow", name = "Port lantern", value = 52, size = Vector3.new(1, 1.7, 1), color = hex("E0483A") },
+		{ trait = "Heavy", name = "Anchor, hand luggage size", value = 98, size = Vector3.new(2, 2.4, 0.8), color = hex("3E4A57") },
+		{ trait = "Fragile", name = "Ship in a bottle", value = 178, size = Vector3.new(2, 1, 1), color = hex("BFE3EE") },
+		{ trait = "Treasure", name = "The captain's golden compass", value = 395, size = Vector3.new(1.5, 0.7, 1.5), color = hex("FFC933") },
+	},
 } :: { [string]: { any } }
 
 Items.ByRarity = {} :: { [string]: { string } } -- the general ones, sorted, so that every server rolls the same

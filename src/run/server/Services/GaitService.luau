@@ -4,6 +4,7 @@ local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Body = require(script.Parent.Parent.Body)
+local Cruise = require(ReplicatedStorage.Run.Cruise)
 local GearRules = require(ReplicatedStorage.Run.GearRules)
 local Kinds = require(script.Parent.Parent.Creatures.Kinds)
 local ProblemService = require(script.Parent.ProblemService)
@@ -64,6 +65,9 @@ local function apply(player: Player, mine: Legs)
 		end
 		if (player:GetAttribute("Sauna") or 0) > workspace:GetServerTimeNow() then -- nice and warm, see PoolActs
 			speed *= Pool.Sauna.pace
+		end
+		if (player:GetAttribute("Buffet") or 0) > workspace:GetServerTimeNow() then -- espresso jelly, see CruiseActs
+			speed *= Cruise.Dome.pace
 		end
 		speed *= player:GetAttribute("Glue") or 1 -- a puddle, see TrapService
 		speed *= GearRules.legs(player, workspace:GetServerTimeNow()) -- Overtime, and the panting after it

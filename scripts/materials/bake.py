@@ -18,6 +18,7 @@ sys.path.insert(0, str(HERE.parent/"blender/boss_desk"))
 import cv2
 import numpy as np
 import atlas
+import hides
 import looks
 import palette
 import pastry
@@ -26,6 +27,7 @@ import surface
 
 pastry.add()
 petals.add()
+hides.add()
 
 cv2.setNumThreads(2)
 MAPS = ("color","normal","rough","metal")

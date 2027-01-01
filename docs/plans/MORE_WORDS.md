@@ -2,7 +2,7 @@
 
 Add what people of all ages type, without an end. How an entry is added is in [adding content](../ADDING_CONTENT.md). Everything needs something only it does, a picture first and a mark of 8.
 
-**State on 1 January 2027:** everything in this list up to wave 6 is built with models, rules and sounds and lies in the release files. The airport, the jungle, wave 7 and the swimming pool are finished since then and come with the next release files. Stopped in the middle: the zoo (rules and map merged, all 32 models built and rated from 8.4 to 9.1 on 2 January, not yet seen in Studio, held back) and the cruise ship (pictures and items pass, nothing else built). What is held back outside Studio is in `Unfinished.luau`, written by `python scripts/publish/waiting.py`.
+**State on 1 January 2027:** everything in this list up to wave 6 is built with models, rules and sounds and lies in the release files. The airport, the jungle, wave 7 and the swimming pool are finished since then and come with the next release files. Stopped in the middle: the zoo (rules and map merged, all 32 models built and rated from 8.4 to 9.1 on 2 January, not yet seen in Studio, held back) and the cruise ship (pictures and items pass, and since 2 January rules, map, server and screen are built and tested without Studio, held back, no models). What is held back outside Studio is in `Unfinished.luau`, written by `python scripts/publish/waiting.py`.
 
 Checked on 31 December with 420 common words. "Nothing" means the contract does not know the word, "nearest" that it takes something similar.
 
@@ -788,14 +788,46 @@ Typed as cruise ship, cruise, ship, boat, ocean liner, ferry, yacht or titanic. 
 
 **Difficulty:** 6. **Floors:** 3. **Traps:** the loose carpet, the swinging door.
 
-**Items:** Paper napkin swan (Roll, common), Dinner gong (Loud, uncommon), Port lantern (Glow, rare), Anchor, hand luggage size (Heavy, epic), Ship in a bottle (Fragile, legendary), The captain's golden compass (Treasure, mythic).
+**Items:** Paper napkin swan (Roll, common), Ship's dinner gong (Loud, uncommon), Port lantern (Glow, rare), Anchor, hand luggage size (Heavy, epic), Ship in a bottle (Fragile, legendary), The captain's golden compass (Treasure, mythic).
 
 ### How it is to be built
 
-**State on 1 January 2027:** nothing of it is in the game. Stopped before the first line of code. This is the plan that came out of reading the generator. None of it has been tried.
+**State on 2 January 2027:** rules, map, server and screen are written and tested without Studio. Nothing was seen in Studio, and no model exists, so plain blocks stand in. It is held back in `Unfinished.luau`. The rules are in shared/Cruise, the sizes and moving pieces of all models in shared/ShipPieces, the map in Backrooms/Ship and Maps/ShipHall, the server in CruiseActs, the screen in CruiseController.
+
+Different from this text:
+
+- Furniture stays where it is when the ship leans. Loot, the objective, whoever is down, hunters and people slide.
+- The arrows lie in the floor of every large room, not beside the doors.
+- The swinging door is the steel door that falls shut. The loose carpet is the puddle trap of this place.
+- The guest's cabin has a door that stands at a wall. He hands his tip out, nobody goes in.
+- The safe always has something good in it, also in a contract without the treasure.
+- New plain pieces that are not on the sheet: ShipColumn, DumbWaiter and SunPool.
+
+**Sounds it needs.** Until then each borrows one that exists, see SOUNDS in CruiseController.
+
+| Name | Length | Character | Borrowed now |
+| --- | ---: | --- | --- |
+| ShipWarn | 3 s | One deep, tired ship's horn from inside the hull | TideHorn |
+| ShipGlasses | 2 s | Many glasses ringing softly on a tray | SurpriseChime |
+| ShipLean | 6 s | Long groan of old steel and wood, leaning over | CeilingCreak |
+| ShipSafeRoll, ShipSafeStop | 3 s, 1 s | Heavy steel on small wheels, then one dull bang | StatueScrape, SurpriseCrash |
+| ShipSafeOpen | 2 s | A dial that ticks, a click, a heavy door | ChestLoot |
+| ShipHorn | 5 s | The big horn on deck, loud and proud, with an echo over the sea | AirHorn |
+| ShipDome | 1 s | A silver lid lifted, a bright ring | DetectorBeep |
+| ShipPorthole, ShipSpray | 1.5 s, 1 s | Thick glass breaks, then a gust of spray | FlaskSmash, ProblemSplash |
+| ShipWheel | 1.5 s | Wooden wheel turning fast, ratchet | LeverPull |
+| ShipChandelier | 2 s | Crystal swish with a creaking chain | PassageWhoosh |
+| ShipPump, ShipDry | 8 s, 3 s | Hand pump with gurgling water, then the last gulp | WadeStep, ToiletFlush |
+| ShipWaiter | 1 s | Small polite bell of a lift | LiftBell |
+| ShipBand, ShipEncore | 20 s loop, 6 s | Sleepy ballroom trio, slightly out of tune, then a grand finish | nothing plays yet, WinnerFanfare |
+| ShipGuest | 2 s | A cabin door opens, a pleased hum | LockerDoor |
+| RoomCruise | 60 s loop | Engines far below, distant music, soft creaking | RoomStation |
+| ClosingCruise | 4 s | All ashore: three blasts of the whistle | AirHorn |
+
+What follows is the plan it was built from.
 
 - **Decks:** the entry deck is the ground, the lower one lies at -19 and the upper one at +19, so `Storeys.Levels.Cruise = { -1, 1 }`. Storeys.add has to start the upper deck from the ground and not from the lower deck, and Rooms has to put level 1 at `ROOF + 2` although it is the third entry. A deck without two stairwells far apart or without one of its rooms means another ground, as for the pool.
-- **Ballroom:** 80 x 80 and 46 high, with a gallery at 19 on all sides. Doors lead from it into the upper deck. The middle of GrandStairs (50 x 30) is open and leads down into the hold, which always lies under the ballroom. Only people use these ways, hunters take the stairwells.
+- **Ballroom:** 80 x 80 and 46 high, with a gallery at 19 on all sides. Doors lead from it into the upper deck. The middle of ShipStairs (50 x 30) is open and leads down into the hold, which always lies under the ballroom. Only people use these ways, hunters take the stairwells.
 - **The lean:** the map never turns. The server moves loot, the objective and hunters (`CreatureService.Drift`) and never into a wall, a stairwell or the hatch. Every client pushes its own body, as with the waves of the pool. The camera tips by about 2 degrees, and not at all with reduced effects. Nothing is pushed within 26 studs of the capsule.
 - **Doors** only shut when nobody and nothing stands in them, and not in the last 30 seconds.
 - **Safe:** it has two places in one wide room, and the map counts as good only if hunters get through with the safe at either end. The treasure is parked until the safe opens.
@@ -807,14 +839,14 @@ Width, depth and height in studs, four rows on the sheet.
 
 | Model | Size | Limit | Remarks |
 | --- | --- | ---: | --- |
-| GrandStairs | 50 x 30 x 19 | 20,000 | The landmark with the chandelier. Two arms that meet, steps to walk on |
+| ShipStairs | 50 x 30 x 19 | 20,000 | The landmark with the chandelier. Two arms that meet, steps to walk on |
 | ShipChandelier | 20 x 20 x 18 | 8,000 | Hangs from its top, swings, a ring to stand on |
 | BuffetTable | 26 x 6 x 8 | 8,000 | Jelly is a piece of its own and wobbles. Domes are SilverDome |
 | ShowStage | 34 x 16 x 16 | 8,000 | Drum kit, saxophone and bass are pieces of their own |
 | ShipFunnel | 18 x 18 x 34 | 3,000 | |
 | Lifeboat | 26 x 9 x 14 | 5,000 | With its two davits |
 | ShipBridge | 20 x 6 x 9 | 8,000 | Wheel is a piece of its own, lever arms too |
-| DeckChair | 4 x 7 x 5 | 1,500 | |
+| ShipDeckChair | 4 x 7 x 5 | 1,500 | |
 | ShipCabinDoor | 8 x 1.2 x 10 | 1,500 | Leaf is a piece of its own |
 | PortholePanel | 8 x 0.8 x 8 | 800 | Glass is a piece of its own |
 | ShipEngine | 30 x 14 x 20 | 8,000 | Pistons and cranks are pieces of their own |
@@ -822,7 +854,7 @@ Width, depth and height in studs, four rows on the sheet.
 | ShipPump | 8 x 4 x 8 | 3,000 | Handle is a piece of its own |
 | BrassRail | 12 x 1 x 4 | 500 | Ends fit together |
 | ShipSafe | 7 x 6 x 8 | 3,000 | Door is a piece of its own, small wheels |
-| CargoCrate, SuitcasePair | 8 x 8 x 8, 5 x 3 x 5 | 1,500 | |
+| ShipCrate, SuitcasePair | 8 x 8 x 8, 5 x 3 x 5 | 1,500 | |
 | ShipWasher, TowelSwans | 6 x 5 x 7, 6 x 4 x 6 | 1,500 | |
 | SilverDome | 3 x 3 x 2.4 | 800 | Lid is a piece of its own |
 

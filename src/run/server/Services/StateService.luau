@@ -21,6 +21,8 @@ function StateService.Init()
 	StateService.Pool.Name, StateService.Pool.Parent = "Pool", folder
 	StateService.Zoo = Instance.new("RemoteEvent") -- "View" with where the hunters and the target are, only to whoever stands on the lookout, see ZooActs
 	StateService.Zoo.Name, StateService.Zoo.Parent = "Zoo", folder
+	StateService.Cruise = Instance.new("RemoteEvent") -- "Lamp" to hang on to the chandelier, or "Off". Back comes "No", see CruiseActs
+	StateService.Cruise.Name, StateService.Cruise.Parent = "Cruise", folder
 	StateService.Gear = Instance.new("RemoteEvent") -- what an item or ability does, to every screen, see Gears/Reach
 	StateService.Gear.Name, StateService.Gear.Parent = "Gear", folder
 	StateService.Hunt = Instance.new("RemoteEvent")
@@ -35,6 +37,7 @@ StateService.Steer = nil :: any
 StateService.Vine = nil :: any
 StateService.Pool = nil :: any
 StateService.Zoo = nil :: any
+StateService.Cruise = nil :: any
 StateService.Gear = nil :: any
 StateService.Request = nil :: any -- set in Init, listened to by RunDirector
 
