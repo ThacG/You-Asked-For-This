@@ -23,7 +23,7 @@ Everything in the game with its rating, worst first. Written by `scripts/quality
 | [Screens](#screens) | 32 | 8.8 | 32 | 0 | 0 |
 | [Effects](#effects) | 13 | 8.3 | 13 | 0 | 0 |
 | [Film](#film) | 1 | 8.0 | 1 | 0 | 0 |
-| [Sounds](#sounds) | 376 | 8.2 | 348 | 5 | 1 |
+| [Sounds](#sounds) | 376 | 8.2 | 361 | 5 | 1 |
 | [Music](#music) | 26 | 8.1 | 26 | 0 | 0 |
 | [Concept art](#concept-art) | 167 | 9.0 | 167 | 0 | 0 |
 
@@ -870,28 +870,15 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **6.3** | Spider Step | Astra: layer overlapping claw patterns and heavier foot contacts | Astra |
 | **6.6** | Robot Roll | Astra: isolate electric whine and rubber contact | Astra |
 | **6.7** | Zombie Grab | Astra: add grabbing contact and a wetter undead snarl | Astra |
-| **6.8** | Office Hum | Astra: foreground electrical ballast buzz and empty-room reflections | Astra |
-| **6.8** | Pencil Tick 3 | Astra: replace the airy squeak with finer pencil grit | Astra |
-| **7.2** | Ui Hover 3 | Astra: round off the brightest attack slightly | Astra |
 | **7.4** | Problem Lava | Astra: add sharper intermittent steam escapes | Astra |
-| **7.4** | Tab Pull 1 | Astra: distinguish its release from the punch clock | Astra |
-| **7.4** | Tab Pull 2 | Astra: add a lighter flutter at the tip | Astra |
 | **7.4** | Wolf Claws | Astra: add parallel claw scrapes and tearing texture | Astra |
 | **7.5** | Passage Whoosh | Astra: add loose stone debris | Astra |
-| **7.5** | Storm Loop | Astra: distinguish abrasive sand from rain-like splatter | Astra |
-| **7.5** | Tornado Loop | Astra: vary rattle materials and gust direction | Astra |
 | **7.6** | Cannon Fly | Astra: add playful flutter and continued wind | Astra |
-| **7.7** | Dinosaur Snap | Astra: harder tooth clack, deeper jaw resonance | Astra |
 | **7.7** | Statue Scrape | Astra: reduce mechanical resonance and add crumbling grit | Astra |
-| **7.8** | Card Out | Astra: soften the closing crunch | Astra |
 | **7.8** | Room Circus | Astra: distinguish canvas snaps from wooden clattering | Astra |
-| **7.8** | Type Key 2 | Astra: soften the leading crack for repeated typing | Astra |
-| **7.8** | Ui Close | Astra: soften the initial bump slightly | Astra |
-| **7.8** | Ui Tap 3 | Astra: add subtle cardstock flex before impact | Astra |
-| **7.9** | Page Flip 4 | Astra: trim the sustained hiss slightly | Astra |
 | **–** | Mirror Turn | nobody has judged it yet | computer |
 
-<details><summary>348 sounds that are good enough</summary>
+<details><summary>361 sounds that are good enough</summary>
 
 | Mark | What | What is weak | Judged by |
 | ---: | --- | --- | --- |
@@ -910,6 +897,7 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **8** | Daily Stamp | Astra: delightful bounce | Astra |
 | **8** | Detector Beep | Astra: lively pitch movement | Astra |
 | **8** | Dinosaur Roar 2 | Thac on 30 December: 'they're all good'. No number was given, so this is the lowest mark that passes | Thac |
+| **8** | Dinosaur Snap | Astra: convincing air displacement | Astra |
 | **8** | Dinosaur Step 2 | Astra: grounded thud and settling texture | Astra |
 | **8** | Dragon Roar | Astra: powerful rising bellow | Astra |
 | **8** | Elephant Lean | Astra: progressive structural failure | Astra |
@@ -927,6 +915,7 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **8** | Locker Door | Astra: hollow sheet-metal impact | Astra |
 | **8** | Mummy Groan | Astra: strained, decaying voice | Astra |
 | **8** | Nut Drum | Astra: playful pitched attack | Astra |
+| **8** | Office Hum | Astra: convincing electrical fizz | Astra |
 | **8** | Padlock Shut | Astra: decisive compact closure | Astra |
 | **8** | Page Flip 2 | Astra: distinct rustle and landing | Astra |
 | **8** | Parcel Ready | Astra: distinct notification and material sounds | Astra |
@@ -954,6 +943,7 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **8** | Snowball Hit | Astra: satisfying cushioned impact | Astra |
 | **8** | Spider Hiss | Astra: threatening textured growl beneath hiss | Astra |
 | **8** | Stone Fall | Astra: massive impact and convincing reflections | Astra |
+| **8** | Storm Loop | Astra: substantial rumble beneath gritty gusts | Astra |
 | **8** | Switch On | Astra: decisive compact snap | Astra |
 | **8** | Tab Pull 3 | Astra: convincing resistance and release | Astra |
 | **8** | Thing Caught | Astra: hilarious protesting cadence | Astra |
@@ -1020,8 +1010,11 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **8.1** | Snow Step 3 | Astra: substantial cushioned impact | Astra |
 | **8.1** | Storm Siren | Astra: convincing vintage rising wail | Astra |
 | **8.1** | Surprise Jam | Astra: convincing mechanical struggle | Astra |
+| **8.1** | Tab Pull 1 | Astra: lively upward motion | Astra |
 | **8.1** | Troll Paid | Astra: distinct cascading coins and expressive payoff | Astra |
+| **8.1** | Ui Close | Astra: persuasive friction, flutter and release | Astra |
 | **8.1** | Ui Hover 1 | Astra: understated dry contact | Astra |
+| **8.1** | Ui Hover 3 | Astra: delicate friction and release | Astra |
 | **8.1** | Ui Open | Astra: convincing arrival and desk contact | Astra |
 | **8.1** | Ui Tap 2 | Astra: cohesive friction and rounded landing | Astra |
 | **8.1** | Vampire Hiss | Astra: menacing throat texture | Astra |
@@ -1069,7 +1062,9 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **8.2** | Pad Step | Astra: friendly activation feedback | Astra |
 | **8.2** | Page Flip 1 | Astra: clear sweep into a light landing | Astra |
 | **8.2** | Page Flip 3 | Astra: satisfying substantial landing | Astra |
+| **8.2** | Page Flip 4 | Astra: convincing hardware and paper movement | Astra |
 | **8.2** | Pencil Tick 2 | Astra: dry grain and convincing reversal | Astra |
+| **8.2** | Pencil Tick 3 | Astra: economical two-stroke rhythm | Astra |
 | **8.2** | Photo Print | Astra: excellent mechanical sequence | Astra |
 | **8.2** | Pig Oink | Astra: distinct nasal texture and relaxed spacing | Astra |
 | **8.2** | Pin Out | Astra: convincing tension and release | Astra |
@@ -1084,6 +1079,8 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **8.2** | Stapler | Astra: satisfying mechanical rebound | Astra |
 | **8.2** | Stone Gate Open | Astra: sustained resistance and decisive stop | Astra |
 | **8.2** | Switch Off | Astra: satisfying low mechanical impact | Astra |
+| **8.2** | Tab Pull 2 | Astra: satisfying separation | Astra |
+| **8.2** | Tornado Loop | Astra: imposing rotating roar | Astra |
 | **8.2** | Type Back | Astra: unmistakable paired clacks | Astra |
 | **8.2** | Type Key 5 | Astra: convincing two-stage mechanism | Astra |
 | **8.2** | Ui Tap 4 | Astra: satisfying weight and cushioned contact | Astra |
@@ -1128,6 +1125,7 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **8.3** | Taxi Horn | Astra: unmistakable brassy dual tone | Astra |
 | **8.3** | Teacher Whistle | Astra: sharp authoritative attack | Astra |
 | **8.3** | Thing Gasp | Astra: convincing startled intake | Astra |
+| **8.3** | Type Key 2 | Astra: distinct mechanical rebound | Astra |
 | **8.3** | Ui No | Astra: gentle unobtrusive refusal | Astra |
 | **8.3** | Wolf Howl | Astra: haunting pitch descent | Astra |
 | **8.3** | Wolf Sniff | Astra: purposeful sniff groups and final breath | Astra |
@@ -1135,6 +1133,7 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **8.4** | Bear Slam | Astra: excellent weight and scattered debris | Astra |
 | **8.4** | Boss Angry 3 | Astra: wonderfully indignant rasp | Astra |
 | **8.4** | Boss Page | Astra: crisp papery attack | Astra |
+| **8.4** | Card Out | Astra: convincing mechanical resistance | Astra |
 | **8.4** | Closing Hospital | Astra: urgent alarm cadence | Astra |
 | **8.4** | Dinosaur Munch 2 | Astra: convincing wet bites and guttural exertion | Astra |
 | **8.4** | Dog Whine | Astra: expressive pitch breaks | Astra |
@@ -1160,6 +1159,7 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **8.4** | Thing Scream | Astra: immediate comic panic | Astra |
 | **8.4** | Tomb Door Boom | Astra: enormous impact and cavernous decay | Astra |
 | **8.4** | Tornado Siren | Astra: convincing pitch climb and ominous carry | Astra |
+| **8.4** | Ui Tap 3 | Astra: convincing layered impact | Astra |
 | **8.4** | Wade Step | Astra: convincing weight beneath splash | Astra |
 | **8.4** | Wizard Mumble | Astra: convincing incantation cadence | Astra |
 | **8.4** | Wrench Turn | Astra: satisfying mechanical resistance | Astra |

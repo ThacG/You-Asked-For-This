@@ -1872,37 +1872,31 @@
    "by": "Astra",
    "on": "2027-01-01",
    "listened": true,
-   "redo": "the same file got 7.2 and 8.3, made again",
-   "hearings": 2,
-   "others": [
-    7.2,
-    8.3
-   ],
-   "stamp": "cde1a38df526",
-   "mark": 7.8,
+   "redo": "",
+   "hearings": 1,
+   "stamp": "9eb8fafa5ede",
+   "mark": 8.4,
    "marks": {
-    "recognise": 7.3,
-    "mood": 7.7,
-    "body": 7.8,
-    "shape": 7.8,
-    "clean": 8.2
+    "recognise": 8.6,
+    "mood": 7.8,
+    "body": 8.3,
+    "shape": 8.5,
+    "clean": 8.7
    },
-   "heard": "stiff paper yanked through a mechanism",
-   "good": "convincing friction and release",
-   "improve": "soften the closing crunch"
+   "heard": "stiff card scraping through metal",
+   "good": "convincing mechanical resistance",
+   "improve": "soften the final crunch"
   },
   "heard": {
    "on": "2027-01-01",
-   "stamp": "cde1a38df526",
+   "stamp": "9eb8fafa5ede",
    "marks": {
-    "recognise": 3,
+    "recognise": 9,
     "loud": 9.5,
     "real": 7.5,
     "clean": 9.5
    },
-   "faults": [
-    "sounds like slime squishing 100%, not like pulling a card out of a slot"
-   ]
+   "faults": []
   }
  },
  "CardPunch": {
@@ -4582,7 +4576,7 @@
   "older": "dbf021e112a3",
   "heard": {
    "on": "2027-01-01",
-   "stamp": "313f1aa2800f",
+   "stamp": "d0410bb505bc",
    "marks": {
     "recognise": 9,
     "loud": 9.5,
@@ -4595,25 +4589,20 @@
    "by": "Astra",
    "on": "2027-01-01",
    "listened": true,
-   "redo": "the same file got 7.5 and 7.6 and 8.1, made again",
-   "hearings": 3,
-   "others": [
-    7.5,
-    7.6,
-    8.1
-   ],
-   "stamp": "313f1aa2800f",
-   "mark": 7.7,
+   "redo": "",
+   "hearings": 1,
+   "stamp": "d0410bb505bc",
+   "mark": 8.0,
    "marks": {
-    "recognise": 7.3,
+    "recognise": 7.8,
     "mood": 8.1,
-    "body": 7.5,
-    "shape": 7.9,
-    "clean": 7.9
+    "body": 7.7,
+    "shape": 8.2,
+    "clean": 8.4
    },
-   "heard": "monster lunging and chomping",
-   "good": "vicious breath and impact",
-   "improve": "harder tooth clack, deeper jaw resonance"
+   "heard": "monster chomping with a breathy growl",
+   "good": "convincing air displacement",
+   "improve": "add a harder, deeper tooth collision"
   }
  },
  "DinosaurSnap2": {
@@ -8141,12 +8130,12 @@
   ],
   "older": "349e1f26f2d6",
   "heard": {
-   "on": "2026-12-30",
-   "stamp": "11c37e183016",
+   "on": "2027-01-01",
+   "stamp": "d6c691a9ebaa",
    "marks": {
-    "recognise": 8,
+    "recognise": 9,
     "loud": 9.5,
-    "real": 7.5,
+    "real": 9.5,
     "clean": 9.5
    },
    "faults": []
@@ -8154,20 +8143,21 @@
   "judge": {
    "by": "Astra",
    "on": "2027-01-01",
-   "stamp": "11c37e183016",
    "listened": true,
-   "mark": 6.8,
+   "redo": "",
+   "hearings": 1,
+   "stamp": "d6c691a9ebaa",
+   "mark": 8.0,
    "marks": {
-    "recognise": 5.8,
-    "mood": 7.8,
-    "body": 7.6,
-    "shape": 7.3,
+    "recognise": 8.4,
+    "mood": 8.3,
+    "body": 7.8,
+    "shape": 7.9,
     "clean": 7.7
    },
-   "heard": "industrial ventilation with occasional mechanical clunks",
-   "good": "oppressive continuous drone",
-   "improve": "foreground electrical ballast buzz and empty-room reflections",
-   "redo": ""
+   "heard": "buzzing fluorescent fixture",
+   "good": "convincing electrical fizz",
+   "improve": "add distant fixtures and subtle spatial variation"
   }
  },
  "OfficeShift": {
@@ -8519,28 +8509,24 @@
    "by": "Astra",
    "on": "2027-01-01",
    "listened": true,
-   "redo": "the same file got 7.5 and 8.3, made again",
-   "hearings": 2,
-   "others": [
-    7.5,
-    8.3
-   ],
-   "stamp": "e3d04522377e",
-   "mark": 7.9,
+   "redo": "",
+   "hearings": 1,
+   "stamp": "b31db2d810e4",
+   "mark": 8.2,
    "marks": {
-    "recognise": 7.9,
-    "mood": 7.6,
-    "body": 8.0,
-    "shape": 7.9,
-    "clean": 8.1
+    "recognise": 8.6,
+    "mood": 7.8,
+    "body": 8.3,
+    "shape": 8.4,
+    "clean": 7.9
    },
-   "heard": "substantial paper page turning",
-   "good": "detailed travel and convincing landing",
-   "improve": "trim the sustained hiss slightly"
+   "heard": "binder page turning",
+   "good": "convincing hardware and paper movement",
+   "improve": "tighten initial hesitation"
   },
   "heard": {
    "on": "2027-01-01",
-   "stamp": "e3d04522377e",
+   "stamp": "b31db2d810e4",
    "marks": {
     "recognise": 9,
     "loud": 9.5,
@@ -8757,37 +8743,31 @@
    "by": "Astra",
    "on": "2027-01-01",
    "listened": true,
-   "redo": "the same file got 5.6 and 8.0, made again",
-   "hearings": 2,
-   "others": [
-    5.6,
-    8.0
-   ],
-   "stamp": "b2b481dfc713",
-   "mark": 6.8,
+   "redo": "",
+   "hearings": 1,
+   "stamp": "275838af5a23",
+   "mark": 8.2,
    "marks": {
-    "recognise": 6.3,
-    "mood": 7.1,
-    "body": 6.4,
-    "shape": 7.3,
+    "recognise": 8.5,
+    "mood": 8.0,
+    "body": 7.8,
+    "shape": 8.5,
     "clean": 8.0
    },
-   "heard": "quick pen checkmark",
-   "good": "compact connected gesture",
-   "improve": "replace the airy squeak with finer pencil grit"
+   "heard": "quick pencil checkmark",
+   "good": "economical two-stroke rhythm",
+   "improve": "add subtle pencil contact at onset"
   },
   "heard": {
    "on": "2027-01-01",
-   "stamp": "b2b481dfc713",
+   "stamp": "275838af5a23",
    "marks": {
-    "recognise": 3,
-    "loud": 9.5,
+    "recognise": 9,
+    "loud": 8.5,
     "real": 7.5,
     "clean": 9.5
    },
-   "faults": [
-    "sounds like steam hissing 58%, not like a pencil writing on paper"
-   ]
+   "faults": []
   }
  },
  "PenguinHonk": {
@@ -12510,7 +12490,7 @@
   "older": "1a3f0c44e714",
   "heard": {
    "on": "2027-01-01",
-   "stamp": "6238e75e388f",
+   "stamp": "bcc21cd082f6",
    "marks": {
     "recognise": 9,
     "loud": 9.5,
@@ -12523,24 +12503,20 @@
    "by": "Astra",
    "on": "2027-01-01",
    "listened": true,
-   "redo": "the same file got 7.0 and 8.1, made again",
-   "hearings": 2,
-   "others": [
-    7.0,
-    8.1
-   ],
-   "stamp": "6238e75e388f",
-   "mark": 7.5,
+   "redo": "",
+   "hearings": 1,
+   "stamp": "bcc21cd082f6",
+   "mark": 8.0,
    "marks": {
-    "recognise": 7.1,
-    "mood": 8.2,
+    "recognise": 8.3,
+    "mood": 8.1,
     "body": 8.2,
-    "shape": 7.9,
+    "shape": 7.7,
     "clean": 7.5
    },
-   "heard": "violent wind driving debris past me",
-   "good": "powerful surging pressure",
-   "improve": "distinguish abrasive sand from rain-like splatter"
+   "heard": "heavy wind blasting loose debris",
+   "good": "substantial rumble beneath gritty gusts",
+   "improve": "reduce the pneumatic hiss"
   }
  },
  "StormSiren": {
@@ -12929,28 +12905,24 @@
    "by": "Astra",
    "on": "2027-01-01",
    "listened": true,
-   "redo": "the same file got 6.7 and 8.2, made again",
-   "hearings": 2,
-   "others": [
-    6.7,
-    8.2
-   ],
-   "stamp": "346b83d19017",
-   "mark": 7.4,
+   "redo": "",
+   "hearings": 1,
+   "stamp": "69726ee3238c",
+   "mark": 8.1,
    "marks": {
-    "recognise": 6.9,
-    "mood": 7.5,
-    "body": 7.5,
-    "shape": 7.7,
-    "clean": 8.2
+    "recognise": 7.8,
+    "mood": 8.3,
+    "body": 7.8,
+    "shape": 8.1,
+    "clean": 8.4
    },
-   "heard": "card pulled from a tight holder",
-   "good": "satisfying resistance",
-   "improve": "distinguish its release from the punch clock"
+   "heard": "stiff paper sliding with a suction pop",
+   "good": "lively upward motion",
+   "improve": "reduce the rubbery ending"
   },
   "heard": {
    "on": "2027-01-01",
-   "stamp": "346b83d19017",
+   "stamp": "69726ee3238c",
    "marks": {
     "recognise": 9,
     "loud": 9.5,
@@ -12970,31 +12942,27 @@
    "by": "Astra",
    "on": "2027-01-01",
    "listened": true,
-   "redo": "the same file got 6.6 and 8.2, made again",
-   "hearings": 2,
-   "others": [
-    6.6,
-    8.2
-   ],
-   "stamp": "ee88ab22af15",
-   "mark": 7.4,
+   "redo": "",
+   "hearings": 1,
+   "stamp": "b048adda6802",
+   "mark": 8.2,
    "marks": {
-    "recognise": 6.8,
-    "mood": 7.4,
-    "body": 7.3,
-    "shape": 7.7,
+    "recognise": 8.2,
+    "mood": 8.1,
+    "body": 8.0,
+    "shape": 8.3,
     "clean": 8.2
    },
-   "heard": "stiff card sliding free",
-   "good": "crisp scrape and release",
-   "improve": "add a lighter flutter at the tip"
+   "heard": "stiff sheet pulled free with a click",
+   "good": "satisfying separation",
+   "improve": "tame the coarse initial scrape"
   },
   "heard": {
    "on": "2027-01-01",
-   "stamp": "ee88ab22af15",
+   "stamp": "b048adda6802",
    "marks": {
     "recognise": 9,
-    "loud": 9.5,
+    "loud": 8.5,
     "real": 7.5,
     "clean": 9.5
    },
@@ -13657,37 +13625,31 @@
    "by": "Astra",
    "on": "2027-01-01",
    "listened": true,
-   "redo": "the same file got 7.0 and 8.0, made again",
-   "hearings": 2,
-   "others": [
-    7.0,
-    8.0
-   ],
-   "stamp": "20fc2dda5f82",
-   "mark": 7.5,
+   "redo": "",
+   "hearings": 1,
+   "stamp": "b4db64de422c",
+   "mark": 8.2,
    "marks": {
-    "recognise": 7.0,
-    "mood": 7.7,
-    "body": 7.8,
-    "shape": 7.3,
-    "clean": 7.9
+    "recognise": 8.0,
+    "mood": 8.5,
+    "body": 8.1,
+    "shape": 8.2,
+    "clean": 8.0
    },
-   "heard": "violent wind shaking loose metal",
-   "good": "convincing debris movement and scale",
-   "improve": "vary rattle materials and gust direction"
+   "heard": "massive approaching wind vortex",
+   "good": "imposing rotating roar",
+   "improve": "add distinct nearby debris rattles"
   },
   "heard": {
    "on": "2027-01-01",
-   "stamp": "20fc2dda5f82",
+   "stamp": "b4db64de422c",
    "marks": {
-    "recognise": 6,
+    "recognise": 8,
     "loud": 9.5,
     "real": 9.5,
     "clean": 9.5
    },
-   "faults": [
-    "sounds like ocean waves 100%, not like a tornado roaring"
-   ]
+   "faults": []
   }
  },
  "TornadoSiren": {
@@ -13958,28 +13920,24 @@
    "by": "Astra",
    "on": "2027-01-01",
    "listened": true,
-   "redo": "the same file got 7.5 and 8.1, made again",
-   "hearings": 2,
-   "others": [
-    7.5,
-    8.1
-   ],
-   "stamp": "45bf1a2dc609",
-   "mark": 7.8,
+   "redo": "",
+   "hearings": 1,
+   "stamp": "b5fb6651b501",
+   "mark": 8.3,
    "marks": {
-    "recognise": 7.8,
-    "mood": 7.6,
-    "body": 7.5,
-    "shape": 7.9,
-    "clean": 8.2
+    "recognise": 8.6,
+    "mood": 7.8,
+    "body": 8.2,
+    "shape": 8.4,
+    "clean": 8.5
    },
-   "heard": "typewriter key strike",
-   "good": "satisfying mechanical bite",
-   "improve": "soften the leading crack for repeated typing"
+   "heard": "typewriter key striking and returning",
+   "good": "distinct mechanical rebound",
+   "improve": "soften the sharp upper clatter"
   },
   "heard": {
    "on": "2027-01-01",
-   "stamp": "45bf1a2dc609",
+   "stamp": "b5fb6651b501",
    "marks": {
     "recognise": 9,
     "loud": 9.5,
@@ -14115,36 +14073,32 @@
    "by": "Astra",
    "on": "2027-01-01",
    "listened": true,
-   "redo": "the same file got 7.4 and 8.2, made again",
-   "hearings": 2,
-   "others": [
-    7.4,
-    8.2
-   ],
-   "stamp": "f29a346394f9",
-   "mark": 7.8,
+   "redo": "",
+   "hearings": 1,
+   "stamp": "3acee1f93385",
+   "mark": 8.1,
    "marks": {
-    "recognise": 7.8,
-    "mood": 7.9,
-    "body": 7.8,
-    "shape": 7.8,
-    "clean": 7.6
+    "recognise": 8.3,
+    "mood": 8.0,
+    "body": 8.1,
+    "shape": 8.2,
+    "clean": 7.8
    },
-   "heard": "paper shuffled and whisked away",
-   "good": "lively layered handling",
-   "improve": "soften the initial bump slightly"
+   "heard": "a sheet being whisked away",
+   "good": "persuasive friction, flutter and release",
+   "improve": "smooth the slightly crunchy middle"
   },
   "heard": {
    "on": "2027-01-01",
-   "stamp": "f29a346394f9",
+   "stamp": "3acee1f93385",
    "marks": {
     "recognise": 3,
-    "loud": 8.5,
+    "loud": 9.5,
     "real": 7.5,
     "clean": 9.5
    },
    "faults": [
-    "sounds like steam hissing 51%, not like sliding a sheet of paper"
+    "sounds like plastic bag crinkling 69%, not like sliding a sheet of paper"
    ]
   }
  },
@@ -14236,28 +14190,24 @@
    "by": "Astra",
    "on": "2027-01-01",
    "listened": true,
-   "redo": "the same file got 6.3 and 8.0, made again",
-   "hearings": 2,
-   "others": [
-    6.3,
-    8.0
-   ],
-   "stamp": "6ad792f2fe20",
-   "mark": 7.2,
+   "redo": "",
+   "hearings": 1,
+   "stamp": "901f024a9922",
+   "mark": 8.1,
    "marks": {
-    "recognise": 6.8,
-    "mood": 6.9,
-    "body": 6.8,
-    "shape": 7.5,
-    "clean": 7.7
+    "recognise": 8.2,
+    "mood": 8.1,
+    "body": 7.9,
+    "shape": 8.2,
+    "clean": 8.3
    },
-   "heard": "tiny card edge flick",
-   "good": "concise, dry, repeatable",
-   "improve": "round off the brightest attack slightly"
+   "heard": "fingertip brushing a paper edge",
+   "good": "delicate friction and release",
+   "improve": "trim the scratchiest frequencies"
   },
   "heard": {
    "on": "2027-01-01",
-   "stamp": "6ad792f2fe20",
+   "stamp": "901f024a9922",
    "marks": {
     "recognise": 3,
     "loud": 9.5,
@@ -14431,28 +14381,24 @@
    "by": "Astra",
    "on": "2027-01-01",
    "listened": true,
-   "redo": "the same file got 7.6 and 8.0, made again",
-   "hearings": 2,
-   "others": [
-    7.6,
-    8.0
-   ],
-   "stamp": "f35efbaaa4eb",
-   "mark": 7.8,
+   "redo": "",
+   "hearings": 1,
+   "stamp": "35c2bb7a3d63",
+   "mark": 8.4,
    "marks": {
-    "recognise": 6.9,
-    "mood": 7.8,
-    "body": 7.9,
-    "shape": 8.1,
-    "clean": 8.6
+    "recognise": 8.5,
+    "mood": 8.1,
+    "body": 8.5,
+    "shape": 8.3,
+    "clean": 8.5
    },
-   "heard": "padded knuckle tapping wood",
-   "good": "pleasing cushioned weight",
-   "improve": "add subtle cardstock flex before impact"
+   "heard": "thick cardboard slapped onto wood",
+   "good": "convincing layered impact",
+   "improve": "soften the initial crack slightly"
   },
   "heard": {
    "on": "2027-01-01",
-   "stamp": "f35efbaaa4eb",
+   "stamp": "35c2bb7a3d63",
    "marks": {
     "recognise": 3,
     "loud": 9.5,
@@ -14460,7 +14406,7 @@
     "clean": 9.5
    },
    "faults": [
-    "sounds like a drum hit 100%, not like tapping on cardboard"
+    "sounds like a small metal click 56%, not like tapping on cardboard"
    ]
   }
  },
