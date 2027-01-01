@@ -25,7 +25,7 @@ Everything in the game with its rating, worst first. Written by `scripts/quality
 | [Film](#film) | 1 | 8.0 | 1 | 0 | 0 |
 | [Sounds](#sounds) | 342 | 8.1 | 281 | 8 | 35 |
 | [Music](#music) | 26 | 8.1 | 26 | 0 | 0 |
-| [Concept art](#concept-art) | 156 | 8.9 | 156 | 0 | 0 |
+| [Concept art](#concept-art) | 158 | 8.9 | 158 | 0 | 0 |
 
 ## Make these again first
 
@@ -1315,6 +1315,8 @@ Pictures from before the gate are not listed. Every new one is rated before anyt
 | **9.2** | [City Models 1](../assets/previews/Concept_City_Models1.png) | House windows are many small panes, so they must be drawn on a texture and not modelled one by one | gate |
 | **9.2** | [Farm A](../assets/previews/Concept_Farm_A.png) | the corn stands too thick to build stalk by stalk, so it becomes clumps of 6 studs | gate |
 | **9.2** | [Farm Models 1](../assets/previews/Concept_Farm_Models1.png) | The silo is cut close to the top edge | gate |
+| **9.2** | [Items Airport](../assets/previews/Concept_Items_Airport.png) | Snow and the vapour ring in the globe are too fine for the triangle limit, a few big flakes have to do | gate |
+| **9.2** | [Items Jungle Pool](../assets/previews/Concept_Items_JunglePool.png) | The swan is only readable through its clear ice, in the game it needs pale blue edges | gate |
 | **9.2** | [Loading Lobby](../assets/previews/Concept_Loading_Lobby.jpg) | the lunchbox looks smaller than the crew needs | gate |
 | **9.2** | [Monster Brainrot](../assets/previews/Concept_Monster_Brainrot.png) | The flakes of the moustache are finer than 8,000 triangles allow, so make them five or six chunky ones | gate |
 | **9.2** | [Monster Goose](../assets/previews/Concept_Monster_Goose.png) | many small feathers, so they become three thick rows on the body | gate |
