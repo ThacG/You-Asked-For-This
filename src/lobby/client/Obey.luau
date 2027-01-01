@@ -10,6 +10,7 @@ local UserInputService = game:GetService("UserInputService")
 
 local Common = ReplicatedStorage:WaitForChild("Common")
 local Settings = require(Common:WaitForChild("Settings"))
+local Levels = require(Common:WaitForChild("Levels"))
 local Shop = require(Common:WaitForChild("Shop"))
 local Ui = require(script.Parent:WaitForChild("Ui"))
 
@@ -122,12 +123,27 @@ local function titles(own: boolean)
 			old:Destroy()
 		end
 		local item = Shop.get(player:GetAttribute("EquipTitle"))
-		if not item or not item.words then
+		local level = if own then player:GetAttribute("Level") else nil -- in a run only the title
+		local words = item and item.words
+		if not words and not level then
 			return
 		end
-		local tag = Ui.make("BillboardGui", { Name = "StyleTitle", Adornee = head, Size = UDim2.fromScale(7, 0.8), StudsOffsetWorldSpace = Vector3.new(0, 3, 0), MaxDistance = REACH, LightInfluence = 0, ResetOnSpawn = false }, head)
-		local words = Ui.make("TextLabel", { Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1, Text = item.words, TextScaled = true, TextColor3 = Color3.fromHex(item.color or "FFFFFF"), FontFace = Font.new("rbxasset://fonts/families/FredokaOne.json") }, tag)
-		Ui.make("UIStroke", { Color = Color3.fromHex("14181C"), Thickness = 2 }, words)
+		local tag = Ui.make("BillboardGui", { Name = "StyleTitle", Adornee = head, Size = UDim2.fromScale(7, if level then 1.3 else 0.8), StudsOffsetWorldSpace = Vector3.new(0, 3, 0), MaxDistance = REACH, LightInfluence = 0, ResetOnSpawn = false }, head)
+		local function line(text: string, color: string, y: number, high: number)
+			local label = Ui.make("TextLabel", { Position = UDim2.fromScale(0, y), Size = UDim2.fromScale(1, high), BackgroundTransparency = 1, Text = text, TextScaled = true, TextColor3 = Color3.fromHex(color), FontFace = Font.new("rbxasset://fonts/families/FredokaOne.json") }, tag)
+			Ui.make("UIStroke", { Color = Color3.fromHex("14181C"), Thickness = 2 }, label)
+		end
+		if item and words then
+			line(words, item.color or "FFFFFF", 0, if level then 0.6 else 1)
+		end
+		if level then
+			local stars = player:GetAttribute("Stars") or 0
+			local color = "D9DCE0"
+			for _, rank in Levels.Ranks do
+				color = if rank.id == player:GetAttribute("Rank") then rank.color else color
+			end
+			line(if stars > 0 then `{level} + {stars} ★` else `LEVEL {level}`, color, 0.62, 0.38)
+		end
 	end
 	local function meet(player: Player)
 		if player == me and not own then
@@ -142,9 +158,11 @@ local function titles(own: boolean)
 			put(player)
 		end
 		player.CharacterAdded:Connect(body)
-		player:GetAttributeChangedSignal("EquipTitle"):Connect(function()
-			put(player)
-		end)
+		for _, name in { "EquipTitle", "Level", "Stars", "Rank" } do
+			player:GetAttributeChangedSignal(name):Connect(function()
+				put(player)
+			end)
+		end
 		if player.Character then
 			body(player.Character)
 		end

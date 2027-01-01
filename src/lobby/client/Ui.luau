@@ -11,7 +11,7 @@ local Settings = require(ReplicatedStorage:WaitForChild("Common"):WaitForChild("
 
 local Ui = {}
 
-export type Member = { id: number, name: string, host: boolean, you: boolean }
+export type Member = { id: number, name: string, host: boolean, you: boolean, level: number? }
 export type Guest = { id: number, name: string, state: string?, again: number? } -- state: what became of the invitation, again: seconds until the next one
 export type Model = {
 	kind: "none" | "form" | "party",

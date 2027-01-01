@@ -29,7 +29,7 @@ local STATES = {
 } :: { [string]: { any } }
 
 -- One place in the crew: a sticker of a person, a paper doll for a free seat, or the outline of a seat that is not needed.
-type Seat = { key: TextButton, set: (id: number?, kind: "Person" | "Free" | "None", words: string?, color: Color3?) -> () }
+type Seat = { key: TextButton, set: (id: number?, kind: "Person" | "Free" | "None", words: string?, color: Color3?, level: number?) -> () }
 local function seat(parent: Instance, k: number, x: number, y: number, w: number, h: number, press: () -> ()): Seat
 	local key = make("TextButton", { Name = `Seat{k}`, Position = UDim2.fromOffset(x, y), Size = UDim2.fromOffset(w, h), BackgroundTransparency = 1, Text = "", AutoButtonColor = false, SelectionImageObject = Kit.halo() }, parent)
 	local size = UDim2.fromOffset(w, h - 20)
@@ -40,11 +40,17 @@ local function seat(parent: Instance, k: number, x: number, y: number, w: number
 	local body = make("Frame", { Name = "Person", Size = size, BackgroundTransparency = 1 }, key)
 	local tag = Kit.piece(key, "Scrap", 1, h - 22, w - 2, 22, CUT.White, if k % 2 == 0 then 2 else -2, 0, 2)
 	local name = Kit.text(tag.face, "", 3, 0, w - 8, 22, 15, CUT.Ink, CENTER, Kit.COMIC)
+	local badge = Kit.box(key, w - 25, 2, 28, 28, CUT.Sun, 14) -- how far they have come
+	badge.ZIndex, badge.Visible = 4, false
+	make("UIStroke", { Color = CUT.Ink, Thickness = 2 }, badge)
+	local rank = Kit.text(badge, "", 0, 0, 28, 28, 15, CUT.Ink, CENTER, Kit.COMIC)
+	rank.TextTruncate = Enum.TextTruncate.None
 	key.Activated:Connect(press)
 	local shown: number? = nil
 	return {
 		key = key,
-		set = function(id, kind, words, color)
+		set = function(id, kind, words, color, level)
+			badge.Visible, rank.Text = level ~= nil, tostring(level or "")
 			if id ~= shown then
 				shown = id
 				body:ClearAllChildren()
@@ -254,7 +260,7 @@ function PartyView.new(gui: ScreenGui, act: Ui.Actions): Ui.View
 			local member = model.members[k]
 			local invite = member == nil and k <= model.max and model.isHost and not moving
 			local words = if member then member.name elseif invite then PartyText.Invite.seat:upper() elseif k <= model.max then "FREE" else nil
-			place.set(if member then member.id else nil, if member then "Person" elseif invite then "Free" else "None", words, if invite then CUT.Leaf elseif member and member.host then CUT.Sun else CUT.White)
+			place.set(if member then member.id else nil, if member then "Person" elseif invite then "Free" else "None", words, if invite then CUT.Leaf elseif member and member.host then CUT.Sun else CUT.White, if member then member.level else nil)
 			place.key.Visible = k <= model.max
 			place.key.Selectable = invite
 		end
@@ -309,7 +315,7 @@ function PartyView.example(gui: ScreenGui, which: string?, people: { number }?):
 	local kind = which or "form"
 	local members = {}
 	for i = 1, if kind == "form" then 1 elseif kind == "moving" then 3 else 2 do
-		members[i] = { id = ids[i] or i, name = names[i], host = i == 1, you = i == (if kind == "guest" then 2 else 1) }
+		members[i] = { id = ids[i] or i, name = names[i], host = i == 1, you = i == (if kind == "guest" then 2 else 1), level = i * 37 - 30 }
 	end
 	local guests = {}
 	for i, state in { "", "Open", "Declined", "Expired", "Off" } do

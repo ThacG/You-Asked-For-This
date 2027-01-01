@@ -10,26 +10,34 @@ It is worked through around the clock, with at most 5 helpers at once, until Tha
 | --- | --- | --- | --- |
 | **Release 1** | **Repairs and quick wins** | | |
 | 1 | [Being teleported away from the capsule](#1-being-teleported-away) | Point 2 | Built, tested in Studio with one player |
-| 2 | [See your own title](#2-your-own-title) | Point 4 | In work |
+| 2 | [See your own title](#2-your-own-title) | Point 4 | Built, with the level below it. Tried with one player |
 | 3 | [A real tornado](#3-a-real-tornado) | Point 1 | Built, tried in Studio outdoors. Sounds missing |
 | 4 | [Tools that belong to the objective](#4-tools-for-every-objective) | Point 3 | Built, tried in Studio with one player. Models missing |
-| 5 | [Best finds: the item, and only for who picked it up first](#5-best-finds) | Point 6 | Saved and counted. The board has to show the item |
+| 5 | [Best finds: the item, and only for who picked it up first](#5-best-finds) | Point 6 | Built, the board shows the item. Tried with one player |
 | 6 | [See where players quit](#6-see-where-players-quit) | Idea 3 | Built, not seen in the published game |
 | **Release 2** | **Owning and growing** | | |
 | 7 | [Inventory without a limit](#7-inventory) | Point 4b | Built, tried with 1,240 things |
-| 8 | [Index](#8-index) | Idea 5, point 5 | Built, tried. Portraits of the monsters missing |
-| 9 | [Levels, ranks and rewards](#9-levels-and-ranks) | Idea 6 | Saved and counted. Bar and celebration missing |
+| 8 | [Index](#8-index) | Idea 5, point 5 | Built with portraits, tried |
+| 9 | [Levels, ranks and rewards](#9-levels-and-ranks) | Idea 6 | Built, tried |
 | 10 | [Player profile](#10-player-profile) | Point 7 | Built, tried |
-| 11 | [Funny crew awards](#11-crew-awards) | Idea 7 | Counted. Not shown after a run yet |
-| 17 | [A sound for every button and screen](#17-sounds-for-every-screen) | Added by Thac | In work |
-| 18 | [Daily rewards and playtime rewards](#18-daily-and-playtime-rewards) | Added by Thac | In work |
-| 19 | [Buttons where other games have them](#19-where-the-buttons-are) | Added by Thac | In work |
+| 11 | [Funny crew awards](#11-crew-awards) | Idea 7 | Built, shown after a run, tried with one player |
+| 17 | [A sound for every button and screen](#17-sounds-for-every-screen) | Added by Thac | Built. The sounds themselves are being made |
+| 18 | [Daily rewards and playtime rewards](#18-daily-and-playtime-rewards) | Added by Thac | Built, tried |
+| 19 | [Buttons where other games have them](#19-where-the-buttons-are) | Added by Thac | Built, tried |
 | **Release 3** | **The lobby comes alive** | | |
-| 12 | [Tutorial with the boss](#12-tutorial-with-the-boss) | Idea 2 | Planned |
-| 13 | [16 offices to show your items](#13-sixteen-offices) | Idea 8 | Planned |
-| 14 | [Contract of the day](#14-contract-of-the-day) | Idea 4 | Rules and saving built. Button and board missing |
+| 12 | [Tutorial with the boss](#12-tutorial-with-the-boss) | Idea 2 | Rules and code in work |
+| 20 | [The boss corrects himself](#20-to-26-extras) while he types, together with task 12 | Added by Thac | In work |
+| 13 | [16 offices to show your items](#13-sixteen-offices) | Idea 8 | Hall being modelled |
+| 14 | [Contract of the day](#14-contract-of-the-day) | Idea 4 | Built with button and boards, tried with one player |
 | **Release 4** | **More to do in a contract** | | |
 | 15 | [Side jobs, locks, tools and trophies](#15-side-jobs-and-locks) | Idea 1 | Planned |
+| **Release 5** | **[Extras](#20-to-26-extras)** | | |
+| 21 | Extra finds with a page of their own | Added by Thac | Planned |
+| 22 | The base for small surprises | Added by Thac | Planned |
+| 23 | The small surprises | Added by Thac | Planned |
+| 24 | An extra kind of contract | Added by Thac | Planned |
+| 25 | Details in the world. One of them together with task 13 | Added by Thac | Planned |
+| 26 | The last extra | Added by Thac | Planned |
 | **Then** | **Without an end, until Thac says stop** | | |
 | 0 | [Sounds below 8](#0-sounds-below-8), beside everything else | Thac | In work |
 | 16 | [More places, monsters, objectives and problems](#16-more-of-everything) | Thac | In work, the held back words first |
@@ -269,6 +277,14 @@ Today everything hangs at the top right. Looked up on 1 January 2027: Roblox's o
 
 On a phone the buttons are smaller and closer to the thumbs. While a screen is open they step aside. The keys and controller buttons stay.
 
+### 20 to 26. Extras
+
+Secrets, so there are no details here: this repository is public. The full plan is on Thac's computer in assets/.local/Lore, which Git ignores. **Nothing from that folder is ever committed**, not in code, docs, tests, commit messages or file names. It is added when the game is packed, and the game builds and runs without it.
+
+- They never cost a run, health, money or the objective, and nobody who ignores them misses anything that makes them stronger.
+- Nothing about them can be bought.
+- 20 is built with task 12 and a part of 25 with task 13. The rest comes after Release 3 and before task 16.
+
 ## Order and why
 
 - **The repairs come first,** because they spoil rounds today. The counting of task 6 goes with them, so we can compare before and after.
@@ -307,3 +323,4 @@ On a phone the buttons are smaller and closer to the thumbs. While a screen is o
 | 1 January 2027 | Tasks 1, 3 and 4 built and tried. Saving and counting for tasks 5 to 11 and 14 merged. Items, index, staff file and the buyer's new screen work with 1,240 things. **Release 1 and 2 go out together**, because they share the saved data |
 | 1 January 2027 | **Found on the way:** the published game only ever finds 14 kinds of items, because the other finished models were never put into the file. The lobby shows those 14 with the wrong picture. The extra pocket from the shop was lost after the first contract. All three are repaired for the next release |
 | 1 January 2027 | Thac added tasks 17 to 19 |
+| 1 January 2027 | Thac added tasks 20 to 26 |

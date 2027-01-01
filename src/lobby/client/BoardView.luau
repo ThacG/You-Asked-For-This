@@ -7,8 +7,12 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local TweenService = game:GetService("TweenService")
 
 local OfficeText = require(ReplicatedStorage:WaitForChild("Lobby"):WaitForChild("OfficeText"))
+local Common = ReplicatedStorage:WaitForChild("Common")
+local Mutations = require(Common:WaitForChild("Mutations")) :: any
+local Pile = require(ReplicatedStorage:WaitForChild("Lobby"):WaitForChild("Pile")) :: any
 local Client = script.Parent
 local Avatars = require(Client:WaitForChild("Avatars"))
+local ItemCard = require(Client:WaitForChild("ItemCard"))
 local Kit = require(Client:WaitForChild("Kit"))
 local Ui = require(Client:WaitForChild("Ui"))
 
@@ -16,17 +20,23 @@ local BoardView = {}
 local make, CUT, hex = Ui.make, Kit.CUT, Color3.fromHex
 local CENTER, LEFT, RIGHT = Enum.TextXAlignment.Center, Enum.TextXAlignment.Left, Enum.TextXAlignment.Right
 
-export type Row = { rank: number, id: number, name: string, score: number, you: boolean }
+export type Thing = { k: string, v: number, m: { string }? }
+export type Row = { rank: number, id: number, name: string, score: number, you: boolean, item: Thing? } -- item: on the board of finds
 export type Act = { pick: (board: string, circle: string) -> (), close: () -> () }
 export type View = { panel: Frame, show: (boolean) -> (), set: (board: string, circle: string) -> (), draw: (rows: { Row }, me: number) -> (), say: (string) -> () }
 
-local TABS = { { id = "Depth", name = "DEPTH", color = CUT.Sun }, { id = "Money", name = "MONEY", color = CUT.Leaf }, { id = "Contracts", name = "CONTRACTS", color = CUT.Lilac }, { id = "Find", name = "BEST FIND", color = CUT.Sky } }
+local TABS = { { id = "Depth", name = "DEPTH", color = CUT.Sun }, { id = "Money", name = "MONEY", color = CUT.Leaf }, { id = "Contracts", name = "CONTRACTS", color = CUT.Lilac }, { id = "Find", name = "BEST FIND", color = CUT.Sky }, { id = "Daily", name = "TODAY", color = CUT.Coral } }
 
 local function points(board: string, score: number): string
 	if board ~= "Money" and board ~= "Find" then
 		return tostring(score)
 	end
 	return if score >= 1e6 then string.format("$%.1fM", score / 1e6) elseif score >= 1e5 then `${score // 1000}K` else Kit.money(score)
+end
+
+-- "Golden giant duck": exactly the thing that was found.
+local function called(thing: Thing): string
+	return Mutations.title(Pile.name(thing), Mutations.clean(thing.m)):upper()
 end
 
 function BoardView.new(gui: ScreenGui, act: Act): View
@@ -36,7 +46,7 @@ function BoardView.new(gui: ScreenGui, act: Act): View
 
 	local peeker = Kit.art(panel, "Peeker", 668, 268, 136, 188) -- mirrored, so the side where the picture ends is behind the board
 	peeker.ImageRectOffset, peeker.ImageRectSize = Vector2.new(242, 0), Vector2.new(-242, 335)
-	local tabs = Kit.tabs(panel, 680, 84, TABS, function(id)
+	local tabs = Kit.tabs(panel, 680, 42, TABS, function(id)
 		act.pick(id, circle)
 	end)
 	Kit.piece(panel, "Scrap", 14, 34, 680, 408, CUT.Brown, 0, 0, 7)
@@ -62,14 +72,33 @@ function BoardView.new(gui: ScreenGui, act: Act): View
 		local name = Kit.text(tag.face, "", 5, 0, w - 26, 28, 16, CUT.Ink, CENTER, Kit.COMIC)
 		local sum = Kit.piece(all, "Scrap", 24, h + 18, w - 40, 26, CUT.Sun, -1, 0, 3)
 		local score = Kit.text(sum.face, "", 0, 0, w - 40, 26, 18, CUT.Ink, CENTER, Kit.COMIC)
-		photos[i] = { all = all, face = face, name = name, score = score }
+		-- On the board of finds the thing itself is on the photo, and whoever found it is a sticker in the corner.
+		local find = make("Frame", { Name = "Find", Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1, Visible = false }, card)
+		local thing = ItemCard.window(find, 8, 6, w - 16, h - 48)
+		local label = Kit.box(find, 4, h - 44, w - 8, 32, CUT.Grey, 2)
+		local title = Kit.text(label, "", 32, 0, w - 44, 32, 14, CUT.Ink, CENTER, Kit.COMIC)
+		title.TextWrapped, title.TextTruncate = true, Enum.TextTruncate.AtEnd
+		local round = Kit.box(find, if i == 3 then -14 else w - 38, -12, 50, 50, CUT.Sun, 25)
+		make("UIStroke", { Color = CUT.White, Thickness = 3 }, round)
+		local finder = make("ImageLabel", { Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1, ScaleType = Enum.ScaleType.Crop }, round)
+		make("UICorner", { CornerRadius = UDim.new(0.5, 0) }, finder)
+		photos[i] = { all = all, face = face, name = name, score = score, view = view, find = find, thing = thing, label = label, title = title, room = w - 44, finder = finder }
 	end
 
 	-- Everybody else, and always a line for yourself.
 	local sheet = Kit.piece(panel, "Paper", 456, 104, 214, 272, Kit.WHITE, 0.4, 0, 5)
 	local roll = make("ScrollingFrame", { Name = "Rows", Position = UDim2.fromOffset(464, 114), Size = UDim2.fromOffset(202, 208), BackgroundTransparency = 1, ScrollBarThickness = 7, ScrollBarImageColor3 = CUT.Ink, ScrollBarImageTransparency = 0.35, CanvasSize = UDim2.new(), Selectable = false }, panel)
-	local function line(parent: Instance, y: number, rank: string, name: string, score: string): Frame
-		local row = make("Frame", { Position = UDim2.fromOffset(0, y), Size = UDim2.fromOffset(194, 32), BackgroundTransparency = 1 }, parent)
+	local function line(parent: Instance, y: number, rank: string, name: string, score: string, thing: Thing?): Frame
+		local row = make("Frame", { Position = UDim2.fromOffset(0, y), Size = UDim2.fromOffset(194, if thing then 46 else 32), BackgroundTransparency = 1 }, parent)
+		if thing then
+			Kit.text(row, rank, 0, 0, 22, 46, 15, CUT.Ink, CENTER, Kit.COMIC)
+			local back = Kit.box(row, 24, 4, 38, 38, ItemCard.paper(thing.k), 4)
+			ItemCard.fill(ItemCard.window(back, 0, 0, 38, 38), thing.k, thing.m, 1.1)
+			Kit.text(row, name:upper(), 67, 4, 72, 20, 15, CUT.Ink, LEFT, Kit.COMIC)
+			Kit.text(row, score, 136, 4, 56, 20, 15, CUT.Pine, RIGHT, Kit.COMIC)
+			Kit.text(row, called(thing), 67, 23, 125, 18, 13, CUT.Ink, LEFT, Kit.PLAIN)
+			return row
+		end
 		Kit.text(row, rank, 2, 0, 30, 32, 16, CUT.Ink, CENTER, Kit.COMIC)
 		Kit.text(row, name:upper(), 38, 0, 92, 32, 16, CUT.Ink, LEFT, Kit.COMIC)
 		Kit.text(row, score, 128, 0, 62, 32, 16, CUT.Ink, RIGHT, Kit.COMIC)
@@ -86,6 +115,13 @@ function BoardView.new(gui: ScreenGui, act: Act): View
 		press.key.Name = id
 		chips[id] = { press = press, ring = Kit.circle(press.key) }
 	end
+	-- Only beside the contract of the day: the list of the day before.
+	local before
+	before = Kit.press(panel, OfficeText.Boards.Before, 386, 372, 148, 50, CUT.White, CUT.Ink, 19, function()
+		act.pick(if board == "DailyBefore" then "Daily" else "DailyBefore", circle)
+	end, nil, -1)
+	before.key.Name = "Before"
+	local beforeRing = Kit.circle(before.key)
 	local note = Kit.piece(panel, "Scrap", 180, 180, 330, 96, CUT.White, -2, 0, 5)
 	local noteText = Kit.text(note.face, "", 14, 0, 302, 96, 22, CUT.Ink, CENTER, Kit.HAND)
 	noteText.TextWrapped, noteText.TextTruncate = true, Enum.TextTruncate.None
@@ -100,28 +136,39 @@ function BoardView.new(gui: ScreenGui, act: Act): View
 			photo.all.Visible = row ~= nil
 			if row then
 				photo.face.Image, photo.name.Text, photo.score.Text = Avatars.photo(row.id), row.name:upper(), points(board, row.score)
+				local thing = if board == "Find" then row.item else nil
+				photo.view.Visible, photo.find.Visible = thing == nil, thing ~= nil
+				ItemCard.fill(photo.thing, if thing then thing.k else nil, if thing then thing.m else nil, 1.15)
+				if thing then
+					photo.title.Text, photo.finder.Image, photo.label.BackgroundColor3 = called(thing), photo.face.Image, ItemCard.paper(thing.k)
+					photo.title.TextSize = Kit.size(photo.title.Text, photo.room, 15, 2)
+				end
 			end
 		end
-		local place = "-"
+		local place, y = "-", 0
 		for i, row in rows do
 			if row.you then
 				place = tostring(row.rank)
 			end
 			if i > 3 then
-				local base = line(roll, (i - 4) * 32, tostring(row.rank), row.name, points(board, row.score))
-				Kit.box(base, 0, 30, 192, 1.5, hex("9DB8C0"))
+				local base = line(roll, y, tostring(row.rank), row.name, points(board, row.score), if board == "Find" then row.item else nil)
+				y += base.Size.Y.Offset
+				Kit.box(base, 0, base.Size.Y.Offset - 2, 192, 1.5, hex("9DB8C0"))
 				if row.you then
 					base.BackgroundTransparency, base.BackgroundColor3 = 0.4, CUT.Sun
 				end
 			end
 		end
-		roll.CanvasSize = UDim2.fromOffset(0, math.max(0, #rows - 3) * 32)
+		roll.CanvasSize = UDim2.fromOffset(0, y)
 		line(own.face, 3, place, "YOU", points(board, me)).Position = UDim2.fromOffset(4, 3)
 	end
 
 	local function set(newBoard: string, newCircle: string)
 		board, circle = newBoard, newCircle
-		tabs.set(board)
+		tabs.set(if board == "DailyBefore" then "Daily" else board)
+		before.base.Visible = board == "Daily" or board == "DailyBefore"
+		beforeRing.Visible = board == "DailyBefore"
+		before.set(true, nil, if board == "DailyBefore" then CUT.Sun else CUT.White)
 		for id, chip in chips do
 			chip.ring.Visible = id == circle
 			chip.press.set(true, nil, if id == circle then CUT.Sun else CUT.White)
@@ -139,7 +186,7 @@ function BoardView.new(gui: ScreenGui, act: Act): View
 	set(board, circle)
 	if Players.LocalPlayer then
 		Ui.focus(panel, function()
-			return tabs.keys[board]
+			return tabs.keys[if board == "DailyBefore" then "Daily" else board]
 		end)
 	end
 	return {
@@ -157,7 +204,8 @@ local CREAM, YELLOW, DEEP, PALE = hex("FFF6E2"), hex("FFCA38"), hex("0A2470"), h
 
 -- density: pixels per stud. read gives the text of an attribute such as BoardDepth, or nil.
 function BoardView.world(part: BasePart, read: (board: string) -> string?, density: number?)
-	local gui = make("SurfaceGui", { Name = "Boards", Face = Enum.NormalId.Back, SizingMode = Enum.SurfaceGuiSizingMode.PixelsPerStud, PixelsPerStud = density or 16, LightInfluence = 0, Brightness = 1.15, MaxDistance = 260, ClipsDescendants = true }, part)
+	local home = Players.LocalPlayer and Players.LocalPlayer:WaitForChild("PlayerGui") -- pictures of things only show in there, not on a gui inside the part
+	local gui = make("SurfaceGui", { Name = "Boards", Face = Enum.NormalId.Back, SizingMode = Enum.SurfaceGuiSizingMode.PixelsPerStud, PixelsPerStud = density or 16, LightInfluence = 0, Brightness = 1.15, MaxDistance = 260, ClipsDescendants = true, Adornee = part, ResetOnSpawn = false }, if home then home else part)
 	local back = make("Frame", { Size = UDim2.fromScale(1, 1), BackgroundColor3 = hex("103AA8") }, gui)
 	local function box(parent: Instance, x: number, y: number, w: number, h: number, color: Color3, round: number?): Frame
 		local item = make("Frame", { Position = UDim2.fromScale(x, y), Size = UDim2.fromScale(w, h), BackgroundColor3 = color }, parent)
@@ -188,7 +236,19 @@ function BoardView.world(part: BasePart, read: (board: string) -> string?, densi
 				local x = if i == 1 then 0.32 elseif i == 2 then 0.02 else 0.71
 				local card = box(page, x, if i == 1 then 0 else 0.07, w, if i == 1 then 0.52 else 0.45, CREAM, 0.04)
 				local face = box(card, 0.05, 0.06, 0.9, 0.66, hex("17575B"))
-				make("ImageLabel", { Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1, Image = Avatars.photo(tonumber(row.i) or 0), ScaleType = Enum.ScaleType.Fit }, face)
+				local thing = if board == "Find" and type(row.item) == "table" then row.item :: Thing else nil
+				local photo = make("ImageLabel", { Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1, Image = Avatars.photo(tonumber(row.i) or 0), ScaleType = Enum.ScaleType.Fit }, face)
+				if thing then -- the thing itself, with whoever found it in the corner
+					face.BackgroundColor3 = ItemCard.paper(thing.k)
+					local view = ItemCard.window(face, 0, 0, 100, 100)
+					view.Size = UDim2.fromScale(1, 0.8)
+					ItemCard.fill(view, thing.k, thing.m, 1.5)
+					label(face, called(thing), 0.03, 0.8, 0.94, 0.17, hex("0C162C"))
+					photo.AnchorPoint, photo.Position, photo.Size, photo.ZIndex = Vector2.new(1, 0), UDim2.fromScale(1.02, -0.04), UDim2.fromScale(0.36, 0.36), 2
+					photo.BackgroundTransparency, photo.BackgroundColor3 = 0, YELLOW
+					make("UIAspectRatioConstraint", { AspectRatio = 1 }, photo)
+					make("UICorner", { CornerRadius = UDim.new(0.5, 0) }, photo)
+				end
 				label(card, tostring(row.n), 0.05, 0.745, 0.62, 0.21, hex("0C162C"), LEFT)
 				label(card, points(board, tonumber(row.s) or 0), 0.68, 0.745, 0.27, 0.21, hex("C92F2F"), RIGHT)
 				local badge = box(card, -0.04, -0.05, 0.2, 0.2, if i == 1 then YELLOW elseif i == 2 then hex("D9DCE0") else hex("E08A52"), 0.5)
@@ -222,6 +282,7 @@ function BoardView.world(part: BasePart, read: (board: string) -> string?, densi
 		end },
 		{ OfficeText.Boards.Contracts, list("Contracts") },
 		{ OfficeText.Boards.Find, list("Find") },
+		{ OfficeText.Boards.Daily, list("Daily") },
 		{ "STAFF NOTICE", function(): boolean
 			label(page, "YOU HAVE NOT\nBEEN SHRUNK.", 0, 0.02, 1, 0.5, CREAM)
 			label(page, "THE FURNITURE HAS\nBEEN PROMOTED.", 0, 0.54, 1, 0.4, YELLOW)
@@ -250,10 +311,13 @@ function BoardView.world(part: BasePart, read: (board: string) -> string?, densi
 				end
 			end
 		end
+		gui:Destroy()
 	end)
 end
 
 local NAMES = { "Pickle", "Mint", "Waffle", "Biscuit", "Noodle", "Pebble", "Turnip", "Muffin", "Sprout", "AVeryLongDisplayName", "Crumb", "Button" }
+
+local THINGS: { Thing } = { { k = "CatIdol", v = 3525, m = { "Gold", "Giant" } }, { k = "Mug", v = 900, m = { "Frozen" } }, { k = "Weekend", v = 700 }, { k = "Parcel", v = 500 } }
 
 -- To look at it without a server: BoardView.example(gui, "Money", "Friends"), or with a third word such as "Failed" or "Empty".
 function BoardView.example(gui: ScreenGui, board: string?, circle: string?, problem: string?): View
@@ -264,7 +328,7 @@ function BoardView.example(gui: ScreenGui, board: string?, circle: string?, prob
 	else
 		local rows = {}
 		for i, name in NAMES do
-			rows[i] = { rank = i, id = i, name = name, score = (if board == "Money" then 9100 elseif board == "Find" then 235 else 1) * (16 - i), you = false }
+			rows[i] = { rank = i, id = i, name = name, score = (if board == "Money" then 9100 elseif board == "Find" then 235 else 1) * (16 - i), you = false, item = if board == "Find" then THINGS[(i - 1) % #THINGS + 1] else nil }
 		end
 		view.draw(rows, if board == "Money" then 3120 elseif board == "Find" then 410 else 3)
 	end

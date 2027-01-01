@@ -43,7 +43,7 @@ local function read(): Ui.Model
 	for _, text in string.split(value:GetAttribute("Members"), ",") do
 		local userId = tonumber(text) or 0
 		local player = Players:GetPlayerByUserId(userId)
-		table.insert(members, { id = userId, name = if player then player.DisplayName else "…", host = userId == hostId, you = userId == me.UserId })
+		table.insert(members, { id = userId, name = if player then player.DisplayName else "…", host = userId == hostId, you = userId == me.UserId, level = if player then player:GetAttribute("Level") else nil })
 	end
 	if form.room ~= id then
 		form = { room = id, max = RoomConfig.MaxPlayers, access = "Public", daily = me:GetAttribute("WantDaily") == true } -- they came from the screen of the day
