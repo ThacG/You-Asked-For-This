@@ -1,7 +1,7 @@
 """Pictures of the paper storm. Run `flare bake vfx/GearPaper`.
 
 PaperTurn is one form that tumbles, sixteen steps. PaperPuff are four puffs of floor dust. PaperWind are the drawn lines of the wind round a
-foot, PaperShadow the shadows of a ring of birds, both seen from above. PaperDoodle is what somebody drew on the last form. PaperEdge is what
+foot, PaperOrbit the strokes along the way the birds fly, PaperShadow the shadows of a ring of birds, both seen from above. PaperDoodle is what somebody drew on the last form. PaperEdge is what
 whoever is inside sees at the left border of the view."""
 import math
 import pathlib
@@ -91,16 +91,27 @@ im = np.zeros((n, n, 4), np.float32)
 yy, xx = np.mgrid[0:n, 0:n].astype(np.float32)/n*2-1
 far, turn = np.hypot(xx, yy), np.arctan2(yy, xx)
 rng = np.random.default_rng(4)
-for i in range(15):
-    r, a0, long = .46+.50*((i*7) % 15)/15, rng.uniform(0, math.tau), rng.uniform(.9, 2.3)
+for i in range(13):
+    r, a0, long = .50+.46*((i*7) % 13)/13, rng.uniform(0, math.tau), rng.uniform(1.3, 2.9)
     t = ((turn-a0) % math.tau)/long
-    wide = (.006+.011*rng.random())*np.maximum(np.sin(np.clip(t, 0, 1)*math.pi), 0)**.8
+    wide = (.008+.014*rng.random())*np.maximum(np.sin(np.clip(t, 0, 1)*math.pi), 0)**.8
     d = far-(r+.035*(t-.5))                                                         # each opens outwards a little
     here = (t < 1)
     white, dark = smooth(np.abs(d), wide, wide-.004)*here, smooth(np.abs(d+wide*1.25), wide*.95, wide*.95-.004)*here
     tone = rgb("#fff0cd")*white[..., None]+rgb("#4b3a2a")*(1-white)[..., None]
     im = over(im, np.dstack([tone, np.maximum(white, dark)]))
 save(im, out/"PaperWind.png", (1024, 1024))
+
+# The way the birds fly: two thin strokes that run round and end in points, drawn where the birds are not
+n = 2048
+im = np.zeros((n, n, 4), np.float32)
+for r, a0, long, wide0 in ((.93, .2, 2.5, .009), (.93, 3.35, 2.3, .010), (.875, 1.3, 1.5, .006), (.875, 4.5, 1.7, .006), (.975, 2.4, 1.2, .005), (.975, 5.6, 1.1, .005)):
+    t = ((turn-a0) % math.tau)/long
+    wide = wide0*np.maximum(np.sin(np.clip(t, 0, 1)*math.pi), 0)**.7
+    d, here = far-r, t < 1
+    white, dark = smooth(np.abs(d), wide, wide-.003)*here, smooth(np.abs(d), wide+.004, wide+.001)*here*(wide > .0012)
+    im = over(im, np.dstack([rgb("#fff3d6")*white[..., None]+rgb("#3a2d24")*(1-white)[..., None], np.maximum(white, dark*.8)]))
+save(im, out/"PaperOrbit.png", (1024, 1024))
 
 # Shadows of birds that circle, from above: soft, in the colour of the floor's own shade
 n = 1536

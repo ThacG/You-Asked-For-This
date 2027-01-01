@@ -42,6 +42,7 @@ type Animal = { gold: { [BasePart]: Color3 }?, trace: Model?, over: number?, dim
 	flock: { CFrame }, -- where they are right now
 	crows: { { Piece } }?, -- the birds of a scarecrow
 	net: Model?, -- hangs over it after a good shot
+	ink: Highlight?, -- as a cut-out of paper, see GearFx.Shown
 	reach: Reach?, -- how much room it takes in your own arms
 }
 local animals: { [Model]: Animal } = {}
@@ -301,6 +302,9 @@ local function remove(model: Model)
 		end
 		if animal.trace then
 			animal.trace:Destroy()
+		end
+		if animal.ink then
+			(animal.ink.Parent :: Instance):Destroy()
 		end
 		if animal.warning then
 			animal.warning:Destroy()
@@ -973,7 +977,28 @@ local function draw(animal: Animal, dt: number)
 			animal.trace = nil
 		end
 	end
-	local dim = (not driven and animal.model:GetAttribute("Vanished") == true) or animal.model:GetAttribute("Dim") == true or (bare and not trace) -- or a star that went out
+	local cut = if trace or bare then nil else GearFx.Shown[animal.model] -- a swap shift makes a paper figure of it for a moment
+	local ink = animal.ink
+	if cut and not cut.hide and not ink then
+		local home, line = Instance.new("Model"), Instance.new("Highlight")
+		home.Name, home.Parent = "Cut", art
+		line.OutlineColor, line.DepthMode, line.Parent = Color3.fromHex("FFF1D4"), Enum.HighlightDepthMode.Occluded, home
+		for _, piece in animal.pieces do
+			piece.part.Parent = home
+		end
+		animal.ink = line
+		ink = line
+	elseif ink and (not cut or cut.hide) then
+		for _, piece in animal.pieces do
+			piece.part.Parent = animal.trace or art
+		end
+		(ink.Parent :: Instance):Destroy()
+		animal.ink = nil
+	end
+	if cut and ink and animal.ink then
+		ink.FillColor, ink.FillTransparency, ink.OutlineTransparency = cut.fill, 1 - cut.share, 1 - cut.line
+	end
+	local dim = (cut ~= nil and cut.hide) or (not driven and animal.model:GetAttribute("Vanished") == true) or animal.model:GetAttribute("Dim") == true or (bare and not trace) -- or a star that went out
 	if dim then
 		fade = 1
 	end

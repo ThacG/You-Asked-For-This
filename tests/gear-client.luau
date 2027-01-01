@@ -290,17 +290,24 @@ return function(theatre: any, Shop: any): string
 	film(0.5)
 	check("a puddle that lies there already is seen, without a splash", #folders() == 1 and count("Beam") == 0)
 	local puddled = count("Part") + count("WedgePart")
-	check(`and has no more parts than planned, {puddled}`, puddled <= 18)
+	check(`and has no more parts than planned, {puddled}`, puddled <= 20) -- a plain puddle counts twice, with the models there are 17
 	local mob = here.make("Model", "Mob", here.workspace)
 	local trunk = here.make("Part", "Root", mob)
 	trunk.Size, trunk.CFrame, mob.PrimaryPart = V.new(4, 9, 5), CF.new(0, 4.5, 75), trunk
 	remote.OnClientEvent:Fire({ kind = "GlueBottle", what = "Hold", by = 2, body = mob, at = V.new(0, 0, 75), when = now(), stops = now() + 2, level = 1, radius = 4.5 })
-	local tugged = false
-	for _ = 1, 60 do
+	local tugged, snaps, last, heard = false, 0, -9, #sounds
+	for i = 1, 60 do
 		film(1 / 30)
 		tugged = tugged or GearFx.Tugs[mob] ~= nil
+		for k = heard + 1, #sounds do
+			if sounds[k] == "GlSnap" and i - last > 2 then
+				snaps, last = snaps + 1, i
+			end
+		end
+		heard = #sounds
 	end
 	check("a monster in it pulls", tugged and #folders() == 2)
+	check(`and its strings tear one after the other, {snaps}`, snaps >= 3)
 	mob:Destroy()
 	film(0.2)
 	check("and its strings go when it is gone", #folders() == 1 and GearFx.Tugs[mob] == nil)
@@ -318,6 +325,100 @@ return function(theatre: any, Shop: any): string
 	pour(1.5)
 	film(2.4)
 	check("one that dries ends by itself", #folders() == 0)
+	-- The fan: the same, and what it does to a body is taken back
+	local function fan(ago: number, seconds: number): any
+		local part = here.make("Part", "Fan", world)
+		part.CFrame = CF.lookAlong(V.new(0, 0, 70), V.new(0, 0, 1))
+		for name, value in { From = now() - ago - 0.6, Begins = now() - ago, Until = now() + seconds, Long = 24, Wide = 20, Push = 13, By = 2 } :: { [string]: any } do
+			part:SetAttribute(name, value)
+		end
+		return part
+	end
+	local blows = fan(3, 20)
+	before = #sounds
+	film(0.5)
+	check("a fan that blows already is seen, without its gust", #folders() == 1 and count("Beam") > 3 and table.find(sounds, "DfGust", before + 1) == nil)
+	check(`it has no more parts than planned, {count("Part") + count("MeshPart")}`, count("Part") + count("MeshPart") <= 18 and count("PointLight") == 0)
+	local light_ = here.make("Model", "Mob", here.workspace)
+	local middle = here.make("Part", "Root", light_)
+	middle.Size, middle.CFrame, light_.PrimaryPart = V.new(3, 4, 3), CF.new(0, 2, 80), middle
+	remote.OnClientEvent:Fire({ kind = "DeskFan", what = "Push", by = 2, body = light_, at = V.new(0, 0, 80), when = now(), face = V.new(0, 0, 1), much = 0.8, level = 1 })
+	film(0.3)
+	check("a monster leans in the wind", GearFx.Tugs[light_] ~= nil)
+	film(2)
+	check("and stands up when it is out of it", GearFx.Tugs[light_] == nil and #folders() == 1)
+	light_:Destroy()
+	blows:Destroy()
+	remote.OnClientEvent:Fire({ kind = "DeskFan", what = "Over", by = 2, at = V.new(0, 0, 70), when = now(), face = V.new(0, 0, 1), way = V.new(1, 0, 0), level = 1 })
+	film(0.6)
+	check("one that is kicked over lies there for a moment", #folders() == 1 and table.find(sounds, "DfCrash", before + 1) ~= nil)
+	film(3)
+	check("and is gone", #folders() == 0)
+	blows = fan(3, 20)
+	film(0.3)
+	blows:Destroy()
+	film(0.5)
+	check("one that is taken away goes at once", #folders() == 0)
+	blows = fan(3, 0.5)
+	film(0.5)
+	blows:Destroy()
+	film(1)
+	check("one whose time is over dies slowly", #folders() == 1)
+	film(3)
+	check("and goes", #folders() == 0)
+	-- The swap: nobody is torn before the server says so, and every body comes back
+	local torn = ben.Character:FindFirstChild("RightHand")
+	local mob = here.make("Model", "Mob", here.workspace)
+	local trunk = here.make("Part", "Root", mob)
+	trunk.Size, trunk.CFrame, mob.PrimaryPart = V.new(3, 4, 3), CF.new(0, 2, 84), trunk
+	local function swap(what: string, body: any?)
+		remote.OnClientEvent:Fire({ kind = "SwapShift", what = what, by = 2, at = V.new(0, 0, 70), to = V.new(0, 0, 84), when = now() + (if what == "Cast" then 0.45 else 0), from = now(), who = if body then nil else 1, body = body, level = 1 })
+	end
+	before = #sounds
+	swap("Cast", mob)
+	film(0.4)
+	check("both are marked and turn to ink", GearFx.Shown[mob] ~= nil and GearFx.Shown[mob].hide == false and count("Highlight") == 1 and table.find(sounds, "SwInk", before + 1) ~= nil)
+	swap("Off", mob)
+	film(0.3)
+	check("when it does not happen, both are themselves at once", GearFx.Shown[mob] == nil and #folders() == 0 and table.find(sounds, "SwTear", before + 1) == nil)
+	swap("Cast", mob)
+	film(3)
+	check("a word that never comes leaves nothing behind", GearFx.Shown[mob] == nil and #folders() == 0)
+	swap("Cast", mob)
+	film(0.5)
+	swap("Swap", mob)
+	film(0.06)
+	check("while they travel nobody is to be seen", GearFx.Shown[mob] ~= nil and GearFx.Shown[mob].hide and torn.LocalTransparencyModifier == 1)
+	check(`two ropes and two outlines, {count("Part") + count("MeshPart")} parts`, count("Part") + count("MeshPart") <= 14 and count("Beam") <= 8 and count("PointLight") <= 2)
+	film(0.7)
+	check("then both are back", torn.LocalTransparencyModifier == 0 and (GearFx.Shown[mob] == nil or not GearFx.Shown[mob].hide))
+	film(2)
+	check("and nothing stays", GearFx.Shown[mob] == nil and GearFx.Tugs[mob] == nil and #folders() == 0)
+	swap("Cast", mob)
+	film(0.5)
+	swap("Swap", mob)
+	film(0.05)
+	mob:Destroy()
+	film(3)
+	check("a monster that is taken away halfway does no harm", #folders() == 0 and torn.LocalTransparencyModifier == 0)
+	swap("Cast")
+	film(0.5)
+	swap("Swap")
+	film(0.05)
+	check("the own view is covered while it jumps", me.PlayerGui:FindFirstChild("GearSwap") ~= nil)
+	film(3)
+	check("and free again", me.PlayerGui:FindFirstChild("GearSwap") == nil and #folders() == 0)
+	calm = true
+	before = #sounds
+	local flew = thrown
+	swap("Cast")
+	film(0.5)
+	swap("Swap")
+	film(0.06)
+	check("with reduced effects there is no rope and no confetti", count("Beam") == 0 and count("PointLight") == 0 and thrown == flew)
+	film(3)
+	check("and it ends as well", #folders() == 0 and table.find(sounds, "SwPop", before + 1) ~= nil)
+	calm = false
 	world:Destroy()
 	check("still no effect broke: " .. tostring(here.warned[1]), #here.warned == 0)
 	check("an event nobody knows does no harm", pcall(function()
@@ -359,6 +460,7 @@ return function(theatre: any, Shop: any): string
 	check("they are seen until the flock has closed", #folders() == 1 and (torso.LocalTransparencyModifier or 0) == 0)
 	film(0.5)
 	check("then they are not", torso.LocalTransparencyModifier == 1 and #folders() == 1)
+	check("paper and birds bring light of their own", count("Highlight") == 2 and count("PointLight") == 1)
 	film(2.3)
 	ends()
 	check("they stand there again when it has dropped", torso.LocalTransparencyModifier == 0)

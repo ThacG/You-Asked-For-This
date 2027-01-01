@@ -26,8 +26,9 @@ local FAR = 130 -- nothing is drawn past this many studs
 local LATE = 0.25 -- a beat that is over for longer than this is not caught up
 GearFx.VIOLET, GearFx.ORANGE, GearFx.IVORY, GearFx.INK, GearFx.CHAR = Color3.fromHex("6B3FD4"), Color3.fromHex("FF8A3C"), Color3.fromHex("FFF1D2"), Color3.fromHex("171024"), Color3.fromHex("1C1A20")
 GearFx.Pictures = { "GearPrint", "GearPrintDry", "GearFrame", "GearShade", "GearCracks", "GearJet", "GearDrops", "GearToner", "GearShock", "GearMarks", "GearTape", "GearTapeEnd", "GearTapeBurn", "GearScrap", "GearLines", "GearFoil", "GearPop", "GearChain",
-	"GlueString", "GlueTorn", "GlueDrops", "GlueRing", "GlueShine", "GlueShade", "GluePrint", "GlueEdge",
-	"PaperTurn", "PaperPuff", "PaperWind", "PaperShadow", "PaperDoodle", "PaperEdge",
+	"GlueString", "GlueTorn", "GlueDrops", "GlueRing", "GlueShade", "GluePrint", "GlueEdge",
+	"PaperTurn", "PaperPuff", "PaperWind", "PaperOrbit", "PaperShadow", "PaperDoodle", "PaperEdge",
+	"FanLine", "FanBlur", "FanSweep", "FanLeaf", "SwapStrip", "SwapStripDark", "SwapMarks", "SwapDent", "SwapPaws", "SwapPunch", "SwapWipe",
 	"HugeJet", "HugeJetL", "HugePour", "HugeClods", "HugeHole", "HugeDust", "HugeDustB", "HugeStreak", "HugeOuch", "HugeStar", "HugeLeaf", "HugeCloud", "HugeCurl", "HugeRing", "HugeHit",
 	"HugeBird", "HugeBirdL", "HugeMoss", "HugeFlower", "HugeShine", "HugeFly" }
 
@@ -110,6 +111,16 @@ function GearFx.stop(name: string)
 		cast.undo[i]()
 	end
 	cast.folder:Destroy()
+end
+
+-- A number for one body, because two monsters may have the same name.
+local ids, lastId = setmetatable({}, { __mode = "k" }) :: { [Instance]: number }, 0
+function GearFx.id(body: Instance): number
+	if not ids[body] then
+		lastId += 1
+		ids[body] = lastId
+	end
+	return ids[body]
 end
 
 function GearFx.get(name: string): Cast?
@@ -268,6 +279,21 @@ function GearFx.pose(model: Model, at: CFrame, wide: number, high: number, clear
 	end
 end
 
+-- The same round its own origin, for pieces that fit together, hang on a body or turn.
+function GearFx.set(model: Model, at: CFrame, scale: Vector3, clear: number?)
+	scale = scale:Max(Vector3.one * 0.01)
+	for _, piece in model.pieces do
+		piece.part.Size = if piece.turn then V(piece.size.X * scale.Y, piece.size.Y * scale.X, piece.size.Z * scale.Z) else piece.size * scale
+		piece.part.CFrame = at * CFrame.new((piece.centre or piece.at) * scale) * (piece.turn or CFrame.identity)
+		piece.part.Transparency = clear or 0
+	end
+end
+function GearFx.hide(model: Model)
+	for _, piece in model.pieces do
+		piece.part.Transparency = 1
+	end
+end
+
 -- A picture on a thin plate. Several may lie on one plate, and the later ones are on top.
 function GearFx.picture(on: BasePart, art: string, face: Enum.NormalId, color: Color3?): Decal
 	local decal = Instance.new("Decal")
@@ -300,7 +326,7 @@ function GearFx.spot(cast: Cast, at: CFrame): Attachment
 end
 
 -- Particles that are thrown at once. props as in Studio, numbers and colours may be plain.
-local LAYOUT = { GearToner = Enum.ParticleFlipbookLayout.Grid4x4, GearScrap = Enum.ParticleFlipbookLayout.Grid4x4, GearDrops = Enum.ParticleFlipbookLayout.Grid2x2, GearPop = Enum.ParticleFlipbookLayout.Grid2x2, GlueDrops = Enum.ParticleFlipbookLayout.Grid2x2, PaperTurn = Enum.ParticleFlipbookLayout.Grid4x4, PaperPuff = Enum.ParticleFlipbookLayout.Grid2x2, HugeClods = Enum.ParticleFlipbookLayout.Grid2x2, HugeCloud = Enum.ParticleFlipbookLayout.Grid2x2, HugeDust = Enum.ParticleFlipbookLayout.Grid4x4, HugeDustB = Enum.ParticleFlipbookLayout.Grid4x4, HugeLeaf = Enum.ParticleFlipbookLayout.Grid4x4, HugeBird = Enum.ParticleFlipbookLayout.Grid2x2, HugeBirdL = Enum.ParticleFlipbookLayout.Grid2x2, HugeMoss = Enum.ParticleFlipbookLayout.Grid2x2 } :: { [string]: Enum.ParticleFlipbookLayout }
+local LAYOUT = { GearToner = Enum.ParticleFlipbookLayout.Grid4x4, GearScrap = Enum.ParticleFlipbookLayout.Grid4x4, GearDrops = Enum.ParticleFlipbookLayout.Grid2x2, GearPop = Enum.ParticleFlipbookLayout.Grid2x2, GlueDrops = Enum.ParticleFlipbookLayout.Grid2x2, PaperTurn = Enum.ParticleFlipbookLayout.Grid4x4, PaperPuff = Enum.ParticleFlipbookLayout.Grid2x2, FanLeaf = Enum.ParticleFlipbookLayout.Grid2x2, SwapPunch = Enum.ParticleFlipbookLayout.Grid2x2, HugeClods = Enum.ParticleFlipbookLayout.Grid2x2, HugeCloud = Enum.ParticleFlipbookLayout.Grid2x2, HugeDust = Enum.ParticleFlipbookLayout.Grid4x4, HugeDustB = Enum.ParticleFlipbookLayout.Grid4x4, HugeLeaf = Enum.ParticleFlipbookLayout.Grid4x4, HugeBird = Enum.ParticleFlipbookLayout.Grid2x2, HugeBirdL = Enum.ParticleFlipbookLayout.Grid2x2, HugeMoss = Enum.ParticleFlipbookLayout.Grid2x2 } :: { [string]: Enum.ParticleFlipbookLayout }
 function GearFx.emitter(on: Instance, art: string, props: { [string]: any }): ParticleEmitter
 	local item = Instance.new("ParticleEmitter") :: any
 	item.Name, item.Texture, item.Enabled, item.Rate = art, Art.of(`Fx{art}.png`), false, 0
@@ -550,6 +576,10 @@ end
 
 -- How a monster is pulled about right now: a turn in the world round its feet, and a way. CreatureController adds it to where it stands.
 GearFx.Tugs = setmetatable({}, { __mode = "k" }) :: { [Model]: CFrame? }
+
+-- A monster as a cut-out of one colour: how much of the colour, 0 to 1, how much of its pale edge, and whether it is not to be seen at all.
+-- CreatureController reads it, because only it knows the pieces.
+GearFx.Shown = setmetatable({}, { __mode = "k" }) :: { [Model]: { fill: Color3, share: number, line: number, hide: boolean }? }
 
 -- All pictures once, or the first hit of the evening has none.
 function GearFx.ready()

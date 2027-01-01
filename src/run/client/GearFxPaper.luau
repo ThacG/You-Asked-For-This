@@ -1,6 +1,6 @@
 --!strict
 -- Paper storm, see vfx/GearPaper/BRIEF.md. The times hang on the attributes PaperFrom and PaperUntil of the player, so whoever comes later
--- sees the flock too. The column is made of three pieces that turn for themselves, and two rings of birds cross in front of it.
+-- sees the flock too. The column is made of three pieces that turn for themselves, and birds fly round it on two orbits, all the same way.
 local Players = game:GetService("Players")
 local RunService = game:GetService("RunService")
 
@@ -14,10 +14,13 @@ local GearFxPaper = {}
 local V, CF, A, S, N = Vector3.new, CFrame.new, CFrame.Angles, NumberSequence.new, NumberRange.new
 local UP = Vector3.yAxis
 local span, soft, out, over, keys, roll = Fx.span, Fx.soft, Fx.out, Fx.over, Fx.keys, Fx.roll
-local CHAR, FORM = Color3.fromHex("3B3941"), Color3.fromHex("F3E2C0")
+local DUST, FORM, GLOW, BRIGHT, LINE = Color3.fromHex("CBAE80"), Color3.fromHex("F3E2C0"), Color3.fromHex("FFE3B4"), Color3.fromHex("FFEDCB"), Color3.fromHex("2A2028")
 local BEGINS, STILL, FALLS, GONE = 0.6, 0.2, 0.22, 3.3 -- from the press to the hit, the pause at the end, the way down, all of it after the end
 local STEP = 3.45 -- from one piece of the column to the next
 local SHEETS, ARCS = 10, 4
+local TURNS = 1.55 -- how fast the birds go round, in radians a second
+-- The two orbits: how high, how wide, and how they lie
+local ORBITS = { { high = 3.6, wide = 1.06, tilt = A(0.20, 0, 0.16) }, { high = 7.9, wide = 0.94, tilt = A(0.17, 0, 0.21) } }
 
 GearFxPaper.Sound = function(_: string, _: Vector3, _: number, _: number) end -- set by GearShow
 
@@ -42,7 +45,7 @@ end
 -- One finished model that keeps its own origin, because what turns has to turn round that. Plain for as long as the model is not there.
 type Shape = { part: BasePart, size: Vector3, centre: Vector3 }
 local PLAIN = {
-	GearPaperCore = { V(4.6, 4.9, 4.6), CHAR, V(0, 2.45, 0) }, GearPaperCoat = { V(5.2, 0.8, 5.2), FORM, V(0, 2, 0) }, GearPaperFlock = { V(5.6, 0.3, 0.9), FORM, V(0, 0, 4) }, GearPaperBack = { V(5.6, 0.3, 0.9), FORM, V(0, 0, 4) },
+	GearPaperCore = { V(4.6, 4.9, 4.6), FORM, V(0, 2.45, 0) }, GearPaperCoat = { V(5.2, 0.8, 5.2), FORM, V(0, 2, 0) }, GearPaperFlock = { V(5.6, 0.3, 0.9), FORM, V(0, 0, 4) }, GearPaperDust = { V(7.5, 0.7, 7.5), DUST, V(0, 0.35, 0) },
 	GearPaperBird = { V(1.6, 0.25, 1.2), FORM, V(0, 0, 0) }, GearPaperSheet = { V(1.6, 2.1, 0.06), FORM, V(0, 0, 0) }, GearPaperLitter = { V(9, 0.15, 9), FORM, V(0, 0.08, 0) },
 } :: { [string]: { any } }
 local function shape(cast: Fx.Cast, name: string): Shape
@@ -64,6 +67,18 @@ local function plate(cast: Fx.Cast, art: string): (BasePart, Decal)
 	local part = Fx.part(cast, art, V(1, 0.05, 1), Color3.new(1, 1, 1), Enum.Material.Fabric)
 	part.Transparency = 1
 	return part, Fx.picture(part, art, Enum.NormalId.Top)
+end
+
+-- Paper has to be seen in the darkest hall, and may not burn out under a lamp. So part of its colour does not come from the lamps at all: the
+-- engine mixes it in, with a line of ink round it. share: how much of it. The pieces go into a model of their own for that.
+local function shines(cast: Fx.Cast, list: { Shape }, color: Color3, share: number, line: number)
+	local home, glow = Instance.new("Model"), Instance.new("Highlight")
+	home.Name, home.Parent = "Paper", cast.folder
+	for _, one in list do
+		one.part.Parent = home
+	end
+	glow.FillColor, glow.FillTransparency, glow.OutlineColor, glow.OutlineTransparency = color, 1 - share, LINE, 1 - line
+	glow.DepthMode, glow.Adornee, glow.Parent = Enum.HighlightDepthMode.Occluded, home, home
 end
 
 local function floorAt(at: Vector3): (CFrame, boolean)
@@ -176,6 +191,8 @@ local function start(player: Player, hit: number, stops: number)
 	local cores: { Shape }, coats: { Shape }, rings: { Shape }, loose: { Shape }, sheets: { Shape }, birds: { Shape } = {}, {}, {}, {}, {}, {}
 	local litter: Shape?, page: BasePart?, edge: Edge?
 	local wind: BasePart, windArt: Decal, shade: BasePart, shadeArt: Decal
+	local dust: Shape, tracks: { BasePart } = nil :: any, {}
+	local lamp: PointLight?, lampAt: Attachment?
 	local trail: ParticleEmitter?, orbit: Attachment?
 	local lite = not calm and Fx.few(10) < 7 -- a phone draws fewer birds
 	local at: Vector3?, lean = nil :: Vector3?, Vector3.zero
@@ -203,9 +220,15 @@ local function start(player: Player, hit: number, stops: number)
 			end
 			if not calm then
 				for i = 1, ARCS * 2 do
-					table.insert(rings, shape(cast, if i <= ARCS then "GearPaperFlock" else "GearPaperBack"))
+					table.insert(rings, shape(cast, "GearPaperFlock"))
 				end
-				for _ = 1, if lite then 1 else 3 do
+				for i = 1, 2 do -- the strokes along their way lie in the same plane, and can be seen from above and from below
+					local track, art = plate(cast, "PaperOrbit")
+					art.Transparency = 1
+					Fx.picture(track, "PaperOrbit", Enum.NormalId.Bottom)
+					tracks[i] = track
+				end
+				if not lite then
 					table.insert(loose, shape(cast, "GearPaperBird"))
 				end
 				if t < 0 then
@@ -214,6 +237,22 @@ local function start(player: Player, hit: number, stops: number)
 						table.insert(birds, shape(cast, "GearPaperBird"))
 					end
 				end
+			end
+			dust = shape(cast, "GearPaperDust")
+			local paper = table.move(coats, 1, #coats, #cores + 1, table.clone(cores))
+			table.insert(paper, dust)
+			shines(cast, paper, GLOW, 0.32, 0.6)
+			if not calm then
+				local flying = table.clone(rings)
+				for _, more in { loose, sheets, birds } do
+					table.move(more, 1, #more, #flying + 1, flying)
+				end
+				shines(cast, flying, BRIGHT, 0.6, 0.9)
+			end
+			if not lite then -- a little warm light goes with it, for the floor and whoever stands beside it
+				lampAt = Fx.spot(cast, CF(at))
+				lamp = Fx.light(cast, GLOW, 15)
+				;(lamp :: PointLight).Parent = lampAt
 			end
 			wind, windArt = plate(cast, "PaperWind")
 			shade, shadeArt = plate(cast, "PaperShadow")
@@ -289,53 +328,61 @@ local function start(player: Player, hit: number, stops: number)
 			local comes = if calm then 1 else over(span(t, 0.03 * j, 0.03 * j + 0.13), 1.5)
 			local y = STEP * j * large * (1 - falls) * (0.6 + 0.4 * math.min(comes, 1)) + 1.5 * bursts * j
 			local sway = if calm then Vector3.zero else V(math.sin(m * 1.7 - j * 0.9), 0, math.cos(m * 1.3 - j * 0.8)) * 0.3 * (j + 0.4)
-			local bow = (lean * y * 0.32 + V(0.14, 0, 0.05) * y) * (1 - falls) + sway * (1 - falls)
+			local bow = (lean * y * 0.32 + V(0.21, 0, 0.07) * y) * (1 - falls) + sway * (1 - falls)
 			local breath = if calm then 1 else 1 + 0.05 * math.sin(m * 4.83 - j * 1.2)
-			local wide = large * breath * ({ 0.84, 0.98, 0.88 })[j + 1] * (1.9 - 0.9 * comes) * (1 + 0.3 * falls + 0.6 * bursts)
+			local wide = large * breath * ({ 0.95, 1.0, 1.06 })[j + 1] * (1.9 - 0.9 * comes) * (1 + 0.3 * falls + 0.6 * bursts)
 			local high = large * (0.15 + 0.85 * math.min(comes, 1.1)) * (1 - 0.95 * falls)
 			local spin = quick * (({ 2.3, 2.9, 2.5 })[j + 1] * m + 5 * out(m / 0.5, 2)) + j * 2.1 + cast.seed
-			local stands = CF(foot + bow + UP * y) * A(bow.Z * 0.05, 0, -bow.X * 0.05)
+			local stands = CF(foot + bow + UP * y) * A(0.07 * (1 - falls), 0, -0.19 * (1 - falls)) * A(lean.Z * 0.2, 0, -lean.X * 0.2)
 			if seen >= 1 then
 				away(cores[j + 1])
 				away(coats[j + 1])
 			else
 				put(cores[j + 1], stands * A(0, spin, 0), wide * (1 - 0.4 * bursts), high, wide * (1 - 0.4 * bursts), seen)
-				local flares = 1.13 + (if calm then 0 else 0.1 * math.sin(m * 7.1 + j * 2)) + 0.35 * bursts
-				put(coats[j + 1], stands * A(0, spin * 1.55 + 1, 0), wide * flares, high * (1 + 0.4 * bursts), wide * flares, if lite and j == 1 then 1 else seen)
+				local flares = 1.03 + (if calm then 0 else 0.05 * math.sin(m * 7.1 + j * 2)) + 0.35 * bursts
+				put(coats[j + 1], stands * A(0, spin * 1.3 + 1, 0), wide * flares, high * (1 + 0.4 * bursts), wide * flares, seen)
 			end
 		end
 
-		-- Two flocks, one each way, in tilted rings that cross
+		-- Two orbits of birds, every one of them behind the other, and all the same way as the column turns
 		for i, arc in rings do
-			local back = i > ARCS
-			local k = (i - 1) % ARCS
+			local which = if i > ARCS then 2 else 1
+			local k, way = (i - 1) % ARCS, ORBITS[which]
 			if t < 0 or done then
 				away(arc)
 			else
 				local dives = out(span(t, 0, 0.28 + 0.03 * k), 2)
-				local way = if back then -1 else 1
-				local spin = way * (2.5 * m + 4 * out(m / 0.6, 2)) + k * math.pi / 2 + (if back then 0.6 else 0) + cast.seed
-				local tilt = (if back then A(-0.30, 0, 0.26) else A(0.24, 0, 0.32)) :: CFrame
-				local wave = math.sin(m * 1.9 + k * 1.7 + (if back then 2 else 0))
-				local high = (if own then 9.4 elseif back then 4.3 else 7.0) * large + 7 * (1 - dives) + 0.35 * wave
-				local wide = large * (1.26 + 0.12 * wave) * (0.35 + 0.65 * dives) * (1 + 0.6 * bursts)
-				local wings = if s >= 0 then 1.7 else 1.0 + 0.75 * math.sin(m * 19 + k * 1.9 + i)
-				local y = (high * (1 - falls) + 0.25 * falls + 2 * bursts)
-				local bow = lean * y * 0.32 * (1 - falls)
-				put(arc, CF(foot + bow + UP * y) * CFrame.identity:Lerp(tilt, 1 - falls) * A(0, spin, 0), wide, 1.25 * large * wings * (1 - 0.8 * falls), wide)
+				local spin = TURNS * m + 3 * out(m / 0.6, 2) + k * math.pi / 2 + which * 0.26 + cast.seed
+				local high = ((if own then 9.4 else way.high) + 0.16 * math.sin(m * 1.9 + which * 2)) * large + 7 * (1 - dives)
+				local wide = large * way.wide * (0.35 + 0.65 * dives) * (1 + 0.6 * bursts)
+				-- The beat of the wings runs round the orbit
+				local wings = if s >= 0 then 1.5 else 1.05 + 0.5 * math.sin(m * 13 - k * math.pi / 2)
+				local y = high * (1 - falls) + 0.25 * falls + 2 * bursts
+				local bow = (lean * y * 0.32 + V(0.21, 0, 0.07) * y) * (1 - falls)
+				put(arc, CF(foot + bow + UP * y) * CFrame.identity:Lerp(way.tilt, 1 - falls) * A(0, spin, 0), wide, large * wings * (1 - 0.8 * falls), wide)
+				if k == 0 then
+					local track = tracks[which]
+					track.Size = V(11.6 * wide, 0.05, 11.6 * wide)
+					track.CFrame = CF(foot + bow + UP * (y + 0.1)) * way.tilt * A(0, spin * 1.25, 0)
+				end
+			end
+		end
+		for _, track in tracks do
+			for _, art in track:GetChildren() do
+				(art :: Decal).Transparency = if t < 0 or s >= 0 or own then 1 else 1 - 0.8 * soft(span(t, 0.1, 0.4))
 			end
 		end
 		for i, bird in loose do -- single ones that leave the flock for a moment
 			if t < 0.15 or done then
 				away(bird)
 			else
-				local turn = (if i == 2 then -1 else 1) * (1.9 + 0.3 * i) * m + i * 2.1
+				local turn = (1.9 + 0.3 * i) * m + i * 2.1
 				local far = (6.0 + 1.0 * math.sin(m * 1.7 + i * 2)) * large * (1 + 0.6 * bursts)
 				local y = ((if own then 9 else 5.5) + 3.2 * math.sin(m * 1.3 + i * 2.2)) * large * (1 - falls) + 0.2
 				local spot = foot + V(math.cos(turn) * far, y, -math.sin(turn) * far)
-				local ahead = V(-math.sin(turn), 0.25 * math.cos(m * 1.3 + i), -math.cos(turn)) * (if i == 2 then -1 else 1)
+				local ahead = V(-math.sin(turn), 0.25 * math.cos(m * 1.3 + i), -math.cos(turn))
 				local wings = if s >= 0 then 1.7 else 1 + 0.8 * math.sin(m * 21 + i * 2)
-				put(bird, CFrame.lookAt(spot, spot + ahead) * A(0, 0, if i == 2 then -0.35 else 0.35), 1.15, 1.15 * wings, 1.15)
+				put(bird, CFrame.lookAt(spot, spot + ahead) * A(0, 0, 0.35), 1.15, 1.15 * wings, 1.15)
 			end
 		end
 
@@ -345,11 +392,30 @@ local function start(player: Player, hit: number, stops: number)
 		if not solid and not lies then
 			windArt.Transparency, shadeArt.Transparency = 1, 1
 		else
-			local wide = if s >= 0 then (6 + 13 * out(lands, 2)) else math.max(7 + 13 * out(slap, 2) * (1 - soft(span(t, 0.25, 0.5))), 11.5 * soft(span(t, 0.2, 0.5)))
+			local wide = if s >= 0 then (6 + 13 * out(lands, 2)) else math.max(7 + 14 * out(slap, 2) * (1 - soft(span(t, 0.25, 0.5))), 15 * soft(span(t, 0.2, 0.5)))
 			wind.Size, wind.CFrame = V(wide * large, 0.05, wide * large), plain * A(0, -(if calm then 0.6 else 3.4) * m, 0)
-			windArt.Transparency = if t < 0 then 1 elseif s >= 0 then (if lands > 0 then 0.1 + 0.9 * soft(lands) else 0.35) elseif calm then 0.5 else 0.05 + 0.35 * span(t, 0.3, 0.7)
-			shade.Size, shade.CFrame = V(13, 0.05, 13) * V(large, 1, large), plain * CF(0, 0.02, 0) * A(0, 2.5 * m * quick, 0)
+			windArt.Transparency = if t < 0 then 1 elseif s >= 0 then (if lands > 0 then 0.1 + 0.9 * soft(lands) else 0.35) elseif calm then 0.45 else 0.05 + 0.1 * span(t, 0.3, 0.7)
+			shade.Size, shade.CFrame = V(14, 0.05, 14) * V(large, 1, large), plain * CF(0, 0.02, 0) * A(0, 2.5 * m * quick, 0)
 			shadeArt.Transparency = if t < 0.1 then 1 - 0.3 * span(t, -0.2, 0.1) elseif done then 1 else 0.25
+		end
+
+		-- A collar of dust stands round its foot for as long as it turns. It is thrown out at the hit, and sinks when the wind stops
+		local blows = if t < 0 or not solid then 0 elseif calm then soft(span(t, 0, 0.4)) else over(span(t, 0, 0.3), 1.6)
+		local settles = if s < 0 then 0 else soft(span(s, 0, if torn then 0.3 else STILL + FALLS + 0.25))
+		if blows <= 0 or settles >= 1 or (own and calm) then
+			away(dust)
+		else
+			local across = large * (0.55 + 0.42 * blows + 0.45 * settles) * (if calm then 1 else 1 + 0.025 * math.sin(m * 5.3))
+			local tall = large * (if own then 0.5 else 1) * (0.35 + 0.65 * blows) * (1 - settles) * (if calm then 1 else 1 + 0.10 * math.sin(m * 7.7))
+			put(dust, floor * CF(0, -0.02, 0) * A(0, -(if calm then 0.3 else 1.9) * m, 0), across, tall, across, 0.05 + 0.6 * settles)
+		end
+		if lamp and lampAt then
+			local camera = workspace.CurrentCamera
+			local toward = if camera then (camera.CFrame.Position - foot) * V(1, 0, 1) else Vector3.zAxis
+			toward = if toward.Magnitude > 1 then toward.Unit else Vector3.zAxis -- it stands on the side that is looked at
+			lampAt.WorldCFrame = CF(foot + toward * 6.5 * large + UP * 6 * large)
+			lamp.Brightness = if t < 0 then 0 else 0.55 * soft(span(t, 0, 0.3)) * (1 - soft(span(s, 0, 0.5)))
+			lamp.Enabled = lamp.Brightness > 0.01
 		end
 
 		if t > -BEGINS and t < 0 and not calm then
