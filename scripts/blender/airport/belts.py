@@ -76,11 +76,11 @@ def beltcorner():
 def carouselring():
     n = 60
     lathe([(19.2, 0), (19.2, .42), (19.75, .5), (19.95, .66), (19.95, 2.3), (20.0, 2.4), (20.0, 2.8), (19.82, 3.0), (19.3, 3.0), (19.15, 2.86), (19.15, 2.4)],
-          [IRN, IRN, STLD, STL, STL, STLL, STLL, STLL, STLL, IRN], n=n, angle=40)
-    lathe([(13.95, 2.4), (13.95, 2.88), (13.8, 3.0), (13.15, 3.0), (13.0, 2.86), (13.0, 0)], [IRN, STLL, STLL, STLL, STLD], n=n * 2 // 3, angle=40, inside=True)
+          [IRN, IRN, "asteelD:rusty", "asteelS:shell", "asteelS:shell", "asteelC:shell", "asteelC:shell", "asteelC:shell", "asteelC:shell", IRN], n=n, angle=40)
+    lathe([(13.95, 2.4), (13.95, 2.88), (13.8, 3.0), (13.15, 3.0), (13.0, 2.86), (13.0, 0)], [IRN, "asteelC:shell", "asteelC:shell", "asteelC:shell", "asteelT:shell"], n=n * 2 // 3, angle=40, inside=True)
     for i in range(15):                                   # joints of the sheet metal
         with turned(i * 24 + 3, 19.93):
-            plank((0, 0, 1.45), (.5, .12, 1.66), STLD, 0)
+            plank((0, 0, 1.45), (.5, .12, 1.66), "asteelD:rusty", 0)
             studs([(0, .8), (0, 1.45), (0, 2.1)], -.05, .11)
             studs([(x, z) for x in (-2.8, 2.8) for z in (.9, 2.1)], .2 * 1, .1, STLD)
     for i in range(12):                                   # and of the collar inside
@@ -100,7 +100,7 @@ def belthatch():
                 up = [(4.78, .02), (5.1, .02), (5.22, .5), (5.5, .38), (5.72, .8), (5.93, .7), (5.93, 3.62), (4.78, 3.62)]
                 xz([(s * x, z) for x, z in up], -.93, .05, BLU, 0)
                 for x, z, k in ((5.45, 1.45, .26), (5.05, 2.3, .13), (5.7, 2.75, .15), (5.2, 1.0, .12), (5.35, 3.1, .08)):       # where it came off
-                    xz([(s * (x + k * cos(a) * (1 + .3 * (i % 2))), z + k * 1.2 * sin(a) * (1 + .35 * ((i + 1) % 3 == 0))) for i, a in enumerate(between(0, 2 * pi, 6)[:-1])], -.96, .04, CONC, 0)
+                    chip(s * x, z, k, -.995)
                 with side(s * 5.97):                      # and around the edge of the wall
                     if f == 0:
                         plank((0, 0, 1.95), (1.86, .07, 3.3), BLU, 0)
@@ -120,27 +120,26 @@ def hatchstrips():
         x = -3.38 + i * 6.76 / (n - 1)
         y = -.13 if i % 2 else .13
         low = -3.75 + (.0, .25, .05, .4, .1, .3, 0, .2, .05)[i]
-        sway, twist = (.1, -.2, .28, .12, -.3, .22, .34, -.1, .05)[i], (.1, -.08, .16, -.14, .05, .12, -.1, .14, -.05)[i]
+        sway, twist = (.16, -.3, .42, -.2, .05, -.35, .5, -.16, .1)[i], (.1, -.08, .16, -.14, .05, .12, -.1, .14, -.05)[i]
         rings = []
-        for k in range(6):
-            t = k / 5
+        for k in range(5):
+            t = k / 4
             z = 3.95 + (low - 3.95) * t
             cx, cy, a = x + .16 * twist * t * 3, y + sway * t ** 2 + .05 * sin(t * 7 + i), twist * t
             d = .07
             q = []
             for u, v in ((-.6, -d), (.6, -d), (.6, d), (-.6, d)):
-                q.append((cx + u * cos(a) - v * sin(a), cy + u * sin(a) + v * cos(a), z + (.05 * u * (i % 3 - 1) if k == 5 else 0)))
+                q.append((cx + u * cos(a) - v * sin(a), cy + u * sin(a) + v * cos(a), z + (.05 * u * (i % 3 - 1) if k == 4 else 0)))
             rings.append(q)
-        loft(rings[::-1], RUB if i % 2 else "arubM:rubber", 30)
-        plank((x, y - (.1 if y < 0 else -.1), 3.72), (.62, .1, .22), STLD, 0)
+        loft(rings[::-1], (STRIP, STRIPM, "arubL:strip")[i * 2 % 3], 30)
 
 
 def hatchlamp():
     """Hangs from its origin, the end of the bent pipe."""
     lathe([(.2, .1), (.3, 0), (.52, -.12), (.56, -.3), (.4, -.32)], [IRN, STLD, STLD, IRN], n=10, angle=35)
     lathe([(0, -1.16), (.26, -1.1), (.4, -.86), (.4, -.28)], "g_red", n=10, angle=70)
-    for i in range(6):
-        a = 2 * pi * i / 6
+    for i in range(5):
+        a = 2 * pi * i / 5
         q = lambda r, z: (cos(a) * r, sin(a) * r, z)
         sweep([q(.53, -.26), q(.53, -.86), q(.34, -1.16), q(.05, -1.25)], .04, IRN, 3, caps=False)
     torus((0, 0, -.72), .53, .04, IRN, n=10, k=3)

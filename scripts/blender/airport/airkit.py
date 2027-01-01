@@ -10,7 +10,7 @@ import tones  # noqa: E402
 
 tones.add(kit)
 YEL, YELD, YELL = "ayel:worn", "ayelD:worn", "ayelL:worn"
-STL, STLD, STLL = "asteel:plates", "asteelD:plates", "asteelL:shiny"
+STL, STLD, STLL = "asteel:plates", "asteelD:plates", "asteelL:tube"
 IRN, INKM = "airon:ironwork", "aink:coat"
 RUB, RUBD, RUBL = "arub:rubber", "arubD:rubber", "arubL:rubber"
 CONC, CONCD, CONCL = "aconc:wall", "aconcD:wall", "aconcL:wall"
@@ -20,11 +20,29 @@ NAV, NAVD, NAVL = "anavy:hide", "anavyD:hide", "anavyL:hide"
 WALN, WALND, WALNL = "awal:desk", "awalD:desk", "awalL:desk"
 BRS, BRSD, BRSL = "abrass:brassy", "abrassD:brassy", "abrassL:brassy"
 GRN, GRND, GRNL = "agreen:chip", "agreenD:chip", "agreenL:chip"
+STRIP, STRIPM = "arub:strip", "arubM:strip"
 TIRE, FACE_ = "atire:rubber", "aface:paper"
+
+
+def inset(pts, b):
+    """The outline moved inwards by b, with its corners kept sharp."""
+    s = 1 if sum(p[0] * q[1] - q[0] * p[1] for p, q in zip(pts, pts[1:] + pts[:1])) > 0 else -1
+    out = []
+    for p, q, r in zip(pts[-1:] + pts[:-1], pts, pts[1:] + pts[:1]):
+        k, l = math.hypot(q[0] - p[0], q[1] - p[1]), math.hypot(r[0] - q[0], r[1] - q[1])
+        n, o = (s * (p[1] - q[1]) / k, s * (q[0] - p[0]) / k), (s * (q[1] - r[1]) / l, s * (r[0] - q[0]) / l)
+        d = b / max(.3, 1 + n[0] * o[0] + n[1] * o[1])
+        out.append((q[0] + (n[0] + o[0]) * d, q[1] + (n[1] + o[1]) * d))
+    return out
 
 
 def xz(pts, y, h, m, b=.06, seg=1):
     """An outline (x, z) that stands upright, its back at y and h thick towards the front."""
+    turns = [(q[0] - p[0]) * (r[1] - q[1]) - (q[1] - p[1]) * (r[0] - q[0]) for p, q, r in zip(pts, pts[1:] + pts[:1], pts[2:] + pts[:2])]
+    if b and min(turns) < -1e-6 < 1e-6 < max(turns):          # the bevel of the kit grows into an opening, this one never does
+        edge = inset(pts, b)
+        ring = lambda q, at_: [(x, at_, z) for x, z in q]
+        return loft([ring(edge, y), ring(pts, y - b), ring(pts, y - h + b), ring(edge, y - h)], m, 30)
     plate(pts, h, m, (0, y, 0), (90, 0, 0), b, seg)
 
 
@@ -111,3 +129,8 @@ def slats(x0, x1, y0, y1, z, n, m=RUB, gap=RUBD):
     d = (y1 - y0) / n
     for i in range(n):
         plank(((x0 + x1) / 2, y0 + (i + .5) * d, z), (x1 - x0, d * .88, .12), m, 0)
+
+
+def chip(x, z, k, y, m=CONC, n=6):
+    """A spot where paint came off a wall that looks to the front."""
+    face([(x + k * cos(a) * (1 + .3 * (i % 2)), y, z + k * 1.2 * sin(a) * (1 + .35 * ((i + 1) % 3 == 0))) for i, a in enumerate(between(0, 2 * pi, n)[:-1])], m)

@@ -80,7 +80,7 @@ if __name__ == '__main__':
     if '--audit' in flags:
         import audit
         audit.ZONES.update({
-            'MetalArch': [((-3.2, 3.2), (-2, 2), (.1, 9))], 'BeltHatch': [((-4, 4), (-2, 2), (.02, 7.7))],
+            'MetalArch': [((-3.18, 3.18), (-2, 2), (.1, 8.95))], 'BeltHatch': [((-3.98, 3.98), (-2, 2), (.02, 7.7))],
             'GateDoor': [((-3, 3), (-2, 2), (.15, 8.4))]})
         sys.exit(not audit.run('Airport', names))
     if '--check' in flags:

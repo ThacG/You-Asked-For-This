@@ -82,7 +82,7 @@ def paint(folder, wide=1024, high=512):
     tone *= np.array([1.0, .93, 1.06, .97])[which]
     walked = np.exp(-((x - .5) / .27) ** 2)                # what lay on it rubbed the middle lighter
     tone += height * (.16 * walked * noise(16, 8) + .16 * (noise(32, 16) - .5) + .1 * (noise(128, 64) - .5))
-    colour = np.stack([tone * 64, tone * 62, tone * 61], 2)     # blue, green, red
+    colour = np.stack([tone * 68, tone * 72, tone * 78], 2)     # blue, green, red
     dust = np.clip(noise(8, 4) * 1.5 - .75, 0, 1) * np.clip(1.2 - 3.2 * np.minimum(x, 1 - x) * 2, 0, 1) * (.35 + .65 * noise(128, 64))
     colour += (np.array([96, 116, 130]) - colour) * (dust * .55)[..., None]
     marks = np.zeros((high, wide), "f")

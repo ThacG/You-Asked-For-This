@@ -19,7 +19,7 @@ Everything in the game with its rating, worst first. Written by `scripts/quality
 | --- | ---: | ---: | ---: | ---: | ---: |
 | [Places](#places) | 26 | 8.5 | 26 | 0 | 0 |
 | [Characters](#characters) | 88 | 8.3 | 88 | 0 | 0 |
-| [Models](#models) | 1272 | 8.2 | 1028 | 0 | 0 |
+| [Models](#models) | 1302 | 8.2 | 1058 | 0 | 0 |
 | [Screens](#screens) | 27 | 8.8 | 27 | 0 | 0 |
 | [Effects](#effects) | 13 | 8.3 | 13 | 0 | 0 |
 | [Film](#film) | 1 | 8.0 | 1 | 0 | 0 |
@@ -440,6 +440,18 @@ Average 8.4
 | **8.8** | Ferris Wheel, Carousel, Popcorn Wagon, Balloon Crate |
 | **9** | Circus Tent, Circus Lantern |
 | **9.2** | Star Drum |
+
+### Airport
+
+Average 8.4
+
+| Mark | Models |
+| ---: | --- |
+| **8** | Carousel Ring, Carousel Rubber, Hatch Lamp, Gate Lamp |
+| **8.2** | Belt Straight Rubber, Belt Corner Rubber, Hatch Strips, Arch Lamp, Control Lever |
+| **8.4** | Belt Straight, Belt Corner, Belt Hatch, Check In Desk, Flap Board, Gate Seats, Gate Leaf, Boarding Bridge, Baggage Cart, Luggage Pile, Rope Posts |
+| **8.6** | Metal Arch, Scanner Tunnel, Gate Door, Baggage Tug, Stair Truck, Luggage Cart, Sweets Cabinet, Control Desk, Old Airliner |
+| **9** | Baggage Tower |
 
 ### Boss
 

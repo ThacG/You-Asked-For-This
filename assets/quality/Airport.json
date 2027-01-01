@@ -10,6 +10,23 @@
     0.07639,
     0.41016,
     0.25278
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "flat ends instead of round rollers, so that pieces join"
+     ],
+     "stamp": "d0f3ed750015"
+    }
    ]
   },
   "BeltStraightRubber": {
@@ -23,6 +40,23 @@
     0.07639,
     0.41016,
     0.25278
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "only the skin of the belt"
+     ],
+     "stamp": "cccfe8783393"
+    }
    ]
   },
   "BeltCorner": {
@@ -35,6 +69,23 @@
     0.06667,
     0.57656,
     0.26389
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "a quarter turn with flat ends, the picture shows a longer bend with a roller"
+     ],
+     "stamp": "567af12e69bd"
+    }
    ]
   },
   "BeltCornerRubber": {
@@ -48,6 +99,23 @@
     0.06667,
     0.57656,
     0.26389
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "only the skin of the belt"
+     ],
+     "stamp": "7e2db3b6310c"
+    }
    ]
   },
   "CarouselRing": {
@@ -60,6 +128,23 @@
     0.07222,
     0.79688,
     0.23889
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.0,
+      "match": 7.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "flat ring with an open middle for the tower, the picture has a cone with a hub"
+     ],
+     "stamp": "75f551e2168b"
+    }
    ]
   },
   "CarouselRubber": {
@@ -73,6 +158,23 @@
     0.07222,
     0.79688,
     0.23889
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.0,
+      "match": 7.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "flat, the picture slopes"
+     ],
+     "stamp": "32fb79b8134f"
+    }
    ]
   },
   "BeltHatch": {
@@ -86,6 +188,23 @@
     0.00694,
     0.98594,
     0.27083
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "less rust and peeling than the picture"
+     ],
+     "stamp": "3596d8584d56"
+    }
    ]
   },
   "HatchStrips": {
@@ -99,6 +218,23 @@
     0.08611,
     0.96094,
     0.26111
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "strips bend less than in the picture"
+     ],
+     "stamp": "6b2af070830c"
+    }
    ]
   },
   "HatchLamp": {
@@ -112,6 +248,23 @@
     0.00694,
     0.92188,
     0.07222
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "the arm belongs to the wall piece, coarse up close"
+     ],
+     "stamp": "4b5232092b5d"
+    }
    ]
   },
   "BaggageTower": {
@@ -124,6 +277,604 @@
     0.0,
     0.19922,
     0.275
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 10.0,
+      "surface": 9.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "slimmer and taller than the picture because of the 24 x 34 table, belts shorter"
+     ],
+     "stamp": "da01d9e36806"
+    }
+   ]
+  },
+  "CheckInDesk": {
+   "picture": "Concept_Airport_Models1.png",
+   "class": "normal",
+   "most": 3000,
+   "turn": -20,
+   "box": [
+    0.01172,
+    0.29444,
+    0.20156,
+    0.51667
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "steel is duller than in the picture"
+     ],
+     "stamp": "bf98fe4f8274"
+    }
+   ]
+  },
+  "FlapBoard": {
+   "picture": "Concept_Airport_Models1.png",
+   "class": "normal",
+   "most": 3000,
+   "turn": 14,
+   "box": [
+    0.22266,
+    0.27778,
+    0.38906,
+    0.50694
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "short hangers because of the height of 12"
+     ],
+     "stamp": "2db8b9e2561d"
+    }
+   ]
+  },
+  "MetalArch": {
+   "picture": "Concept_Airport_Models1.png",
+   "class": "normal",
+   "most": 1500,
+   "turn": -20,
+   "box": [
+    0.43594,
+    0.28472,
+    0.55078,
+    0.525
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 9.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "posts a little slimmer than in the picture"
+     ],
+     "stamp": "b56ed2721a92"
+    }
+   ]
+  },
+  "ArchLamp": {
+   "picture": "Concept_Airport_Models1.png",
+   "class": "normal",
+   "most": 300,
+   "turn": -20,
+   "box": [
+    0.48594,
+    0.28472,
+    0.50781,
+    0.32222
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "coarse up close"
+     ],
+     "stamp": "2477de378794"
+    }
+   ]
+  },
+  "ScannerTunnel": {
+   "picture": "Concept_Airport_Models1.png",
+   "class": "normal",
+   "most": 3000,
+   "turn": -38,
+   "box": [
+    0.60156,
+    0.29167,
+    0.7875,
+    0.53472
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 9.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "more blue than the picture"
+     ],
+     "stamp": "aa3bf7efd34e"
+    }
+   ]
+  },
+  "GateSeats": {
+   "picture": "Concept_Airport_Models1.png",
+   "class": "normal",
+   "most": 1500,
+   "turn": 24,
+   "box": [
+    0.82422,
+    0.33333,
+    0.99375,
+    0.51667
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "edges of the cushions are worn harder than in the picture"
+     ],
+     "stamp": "1be20d4d51a8"
+    }
+   ]
+  },
+  "GateDoor": {
+   "picture": "Concept_Airport_Models1.png",
+   "class": "normal",
+   "most": 3000,
+   "turn": -14,
+   "box": [
+    0.01172,
+    0.53056,
+    0.19141,
+    0.75
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 9.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "small desk, and a sign field instead of the upper windows"
+     ],
+     "stamp": "41df302350d9"
+    }
+   ]
+  },
+  "GateLeaf": {
+   "picture": "Concept_Airport_Models1.png",
+   "class": "normal",
+   "most": 500,
+   "turn": -14,
+   "box": [
+    0.06406,
+    0.58056,
+    0.10781,
+    0.72917
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "plain glass"
+     ],
+     "stamp": "e48cbd15aed1"
+    }
+   ]
+  },
+  "GateLamp": {
+   "picture": "Concept_Airport_Models1.png",
+   "class": "normal",
+   "most": 200,
+   "turn": -14,
+   "hangs": true,
+   "box": [
+    0.03906,
+    0.54167,
+    0.13437,
+    0.58333
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "our own addition, not on the sheet"
+     ],
+     "stamp": "18aaa16c4328"
+    }
+   ]
+  },
+  "BoardingBridge": {
+   "picture": "Concept_Airport_Models1.png",
+   "class": "normal",
+   "most": 3000,
+   "turn": -60,
+   "box": [
+    0.20703,
+    0.55278,
+    0.37656,
+    0.73889
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "short foot, folds a little coarse"
+     ],
+     "stamp": "18e5e897a104"
+    }
+   ]
+  },
+  "BaggageTug": {
+   "picture": "Concept_Airport_Models1.png",
+   "class": "normal",
+   "most": 3000,
+   "turn": -42,
+   "box": [
+    0.60547,
+    0.59444,
+    0.70703,
+    0.725
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 9.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "lower bonnet than in the picture"
+     ],
+     "stamp": "beafcfcde19b"
+    }
+   ]
+  },
+  "BaggageCart": {
+   "picture": "Concept_Airport_Models1.png",
+   "class": "normal",
+   "most": 3000,
+   "turn": -50,
+   "box": [
+    0.69375,
+    0.59028,
+    0.80234,
+    0.69167
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "bars instead of wire mesh"
+     ],
+     "stamp": "9e16f8e93647"
+    }
+   ]
+  },
+  "StairTruck": {
+   "picture": "Concept_Airport_Models1.png",
+   "class": "normal",
+   "most": 3000,
+   "turn": -55,
+   "box": [
+    0.84375,
+    0.53611,
+    0.98438,
+    0.74722
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 9.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "open frame under the stairs instead of a closed body"
+     ],
+     "stamp": "1b6afaa8871d"
+    }
+   ]
+  },
+  "LuggagePile": {
+   "picture": "Concept_Airport_Models1.png",
+   "class": "normal",
+   "most": 1500,
+   "turn": -14,
+   "box": [
+    0.00937,
+    0.77083,
+    0.19375,
+    0.98333
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "handles are small, edges worn a little hard"
+     ],
+     "stamp": "ca54ed4a9aaa"
+    }
+   ]
+  },
+  "LuggageCart": {
+   "picture": "Concept_Airport_Models1.png",
+   "class": "normal",
+   "most": 1500,
+   "turn": 125,
+   "box": [
+    0.23438,
+    0.77083,
+    0.37109,
+    0.98333
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 9.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "longer deck than in the picture"
+     ],
+     "stamp": "7905f911eff9"
+    }
+   ]
+  },
+  "SweetsCabinet": {
+   "picture": "Concept_Airport_Models1.png",
+   "class": "normal",
+   "most": 3000,
+   "turn": -16,
+   "box": [
+    0.41797,
+    0.75,
+    0.57422,
+    0.98889
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 9.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "sweets and teddies instead of bottles on purpose, brass a little flat"
+     ],
+     "stamp": "c71583784dee"
+    }
+   ]
+  },
+  "RopePosts": {
+   "picture": "Concept_Airport_Models1.png",
+   "class": "normal",
+   "most": 800,
+   "turn": 0,
+   "box": [
+    0.61562,
+    0.79861,
+    0.78281,
+    0.96944
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "brass shines less than in the picture, eight-sided posts"
+     ],
+     "stamp": "e9f8b7e2add6"
+    }
+   ]
+  },
+  "ControlDesk": {
+   "picture": "Concept_Airport_Models1.png",
+   "class": "normal",
+   "most": 3000,
+   "turn": -22,
+   "box": [
+    0.80469,
+    0.75,
+    0.98438,
+    0.98889
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 9.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "one big lever instead of three, lamp smaller"
+     ],
+     "stamp": "a11bf35ac9bb"
+    }
+   ]
+  },
+  "ControlLever": {
+   "picture": "Concept_Airport_Models1.png",
+   "class": "normal",
+   "most": 300,
+   "turn": -22,
+   "box": [
+    0.9375,
+    0.8125,
+    0.96719,
+    0.86806
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "our own shape, the picture shows small levers"
+     ],
+     "stamp": "65d94580deaf"
+    }
+   ]
+  },
+  "OldAirliner": {
+   "picture": "Concept_Airport_Models1.png",
+   "class": "normal",
+   "most": 20000,
+   "turn": -50,
+   "box": [
+    0.37656,
+    0.53611,
+    0.59766,
+    0.725
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 9.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "longer and slimmer than the picture, cleaner paint"
+     ],
+     "stamp": "9e07472922e8"
+    }
    ]
   }
  }
