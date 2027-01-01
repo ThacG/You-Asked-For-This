@@ -20,7 +20,7 @@ return function(of: any): string
 		sizes[words[1]] = if words[3] == "T" then { 1.1, 0.85, 1.45 } elseif words[3] == "." then { 1.2, 1.6, 1.2 } else { tonumber(words[3]), tonumber(words[4]), tonumber(words[5]) } :: any
 		total += 1
 	end
-	check("70 models", total == 70)
+	check("77 models", total == 77)
 	local function same(a: any, b: { number }): boolean
 		return math.abs(a.X - b[1]) < 0.01 and math.abs(a.Y - b[2]) < 0.01 and math.abs(a.Z - b[3]) < 0.01
 	end
