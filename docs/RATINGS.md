@@ -23,7 +23,7 @@ Everything in the game with its rating, worst first. Written by `scripts/quality
 | [Screens](#screens) | 32 | 8.8 | 32 | 0 | 0 |
 | [Effects](#effects) | 13 | 8.3 | 13 | 0 | 0 |
 | [Film](#film) | 1 | 8.0 | 1 | 0 | 0 |
-| [Sounds](#sounds) | 376 | 8.2 | 333 | 6 | 28 |
+| [Sounds](#sounds) | 376 | 8.2 | 342 | 6 | 19 |
 | [Music](#music) | 26 | 8.1 | 26 | 0 | 0 |
 | [Concept art](#concept-art) | 167 | 9.0 | 167 | 0 | 0 |
 
@@ -878,22 +878,13 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **6.9** | Sand Dig | Astra: add granular scoops and cascading sand | Astra |
 | **7.4** | Shark Swim | Astra: sustain slicing wake instead of splash | Astra |
 | **7.4** | Wolf Claws | Astra: add parallel claw scrapes and tearing texture | Astra |
-| **–** | Baby Snore | nobody has judged it yet | computer |
-| **–** | Boss Phone | nobody has judged it yet | computer |
-| **–** | Chest Up | nobody has judged it yet | computer |
-| **–** | Closing Hospital | nobody has judged it yet | computer |
-| **–** | Crab Clicks | nobody has judged it yet | computer |
 | **–** | Crab Scuttle | nobody has judged it yet | computer |
 | **–** | Elephant Lean | nobody has judged it yet | computer |
 | **–** | File Open | nobody has judged it yet | computer |
 | **–** | Net Throw | nobody has judged it yet | computer |
-| **–** | Noob Hello 1 | nobody has judged it yet | computer |
-| **–** | Noob Hello 2 | nobody has judged it yet | computer |
 | **–** | Page Flip 2 | nobody has judged it yet | computer |
-| **–** | Pencil Tick 1 | nobody has judged it yet | computer |
 | **–** | Pin In | nobody has judged it yet | computer |
 | **–** | Pin Out | nobody has judged it yet | computer |
-| **–** | Quiz Right | nobody has judged it yet | computer |
 | **–** | Scroll Paper 1 | nobody has judged it yet | computer |
 | **–** | Scroll Paper 3 | nobody has judged it yet | computer |
 | **–** | Snow Step 1 | nobody has judged it yet | computer |
@@ -907,10 +898,11 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **–** | Ui Tap 1 | nobody has judged it yet | computer |
 | **–** | Ui Tap 2 | nobody has judged it yet | computer |
 
-<details><summary>333 sounds that are good enough</summary>
+<details><summary>342 sounds that are good enough</summary>
 
 | Mark | What | What is weak | Judged by |
 | ---: | --- | --- | --- |
+| **8** | Baby Snore | Astra: convincing weight and comic contrast | Astra |
 | **8** | Basket Drop | Astra: Distinct thump and springy rebound | Astra |
 | **8** | Bees Angry | Astra: convincing layered insect pitches | Astra |
 | **8** | Boss Mumble 4 | Astra: distinct consonant | Astra |
@@ -981,6 +973,7 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **8.1** | Boss Angry 4 | Astra: unmistakable attitude | Astra |
 | **8.1** | Boss Mumble 8 | Astra: distinctive rolling onset | Astra |
 | **8.1** | Chest Loot | Astra: satisfying material contrast | Astra |
+| **8.1** | Chest Up | Astra: convincing displacement and satisfying thud | Astra |
 | **8.1** | Closing Arctic | Astra: imposing double blast | Astra |
 | **8.1** | Closing Desert | Astra: immediately readable warning | Astra |
 | **8.1** | Closing Farm | Astra: Excellent comic urgency | Astra |
@@ -1007,6 +1000,7 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **8.1** | Ninja Smoke | Astra: rounded burst and dispersing air | Astra |
 | **8.1** | Nut Crack | Astra: satisfying splintering double crack | Astra |
 | **8.1** | Orb Pop | Astra: satisfying rupture and sparkle | Astra |
+| **8.1** | Pencil Tick 1 | Astra: textured strokes with clear contact | Astra |
 | **8.1** | Penguin Honk | Astra: amusing conversational phrasing | Astra |
 | **8.1** | Problem Flip | Astra: excellent comic landing | Astra |
 | **8.1** | Problem Lava | Astra: substantial bubbling | Astra |
@@ -1077,6 +1071,7 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **8.2** | Photo Print | Astra: excellent mechanical sequence | Astra |
 | **8.2** | Pig Oink | Astra: distinct nasal texture and relaxed spacing | Astra |
 | **8.2** | Problem Meteor | Astra: excellent anticipation and debris | Astra |
+| **8.2** | Quiz Right | Astra: energetic swell and convincing finish | Astra |
 | **8.2** | Room Beach | Astra: convincing swells and receding foam | Astra |
 | **8.2** | Select All | Astra: lively cascading texture | Astra |
 | **8.2** | Smash Wall | Astra: convincing debris progression | Astra |
@@ -1104,6 +1099,7 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **8.3** | Closing Underwater | Astra: convincing submerged resonance | Astra |
 | **8.3** | Clown Honk | Astra: playful nasal tone | Astra |
 | **8.3** | Coin Jingle | Astra: distinct bright metallic pitches | Astra |
+| **8.3** | Crab Clicks | Astra: excellent urgency and tactile clicks | Astra |
 | **8.3** | Devil Laugh | Astra: commanding onset and sinister vocal texture | Astra |
 | **8.3** | Dinosaur Step | Astra: deep impact and settling debris | Astra |
 | **8.3** | Find Mythic | Astra: satisfying harmonic lift | Astra |
@@ -1140,6 +1136,7 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **8.4** | Bear Slam | Astra: excellent weight and scattered debris | Astra |
 | **8.4** | Boss Angry 3 | Astra: wonderfully indignant rasp | Astra |
 | **8.4** | Boss Page | Astra: crisp papery attack | Astra |
+| **8.4** | Closing Hospital | Astra: urgent alarm cadence | Astra |
 | **8.4** | Dinosaur Munch 2 | Astra: convincing wet bites and guttural exertion | Astra |
 | **8.4** | Dog Whine | Astra: expressive pitch breaks | Astra |
 | **8.4** | Ghost Wail | Astra: expressive pitch sweep and spectral decay | Astra |
@@ -1192,6 +1189,7 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **8.5** | Tornado Fling | Astra: excellent buildup and release | Astra |
 | **8.5** | Zombie Groan | Astra: ominous descending growl | Astra |
 | **8.6** | Bat Ping | Astra: clear pitch and graceful decay | Astra |
+| **8.6** | Boss Phone | Astra: convincing impatient exchanges | Astra |
 | **8.6** | Boss Surprised 1 | Astra: clear questioning pitch leap | Astra |
 | **8.6** | Car Pass | Astra: convincing engine pitch transition | Astra |
 | **8.6** | Closing Beach | Astra: unmistakable sequence | Astra |
@@ -1204,6 +1202,7 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **8.6** | Lift Bell | Astra: elegant ringing decay | Astra |
 | **8.6** | Monkey Chatter | Astra: instantly cheeky performance | Astra |
 | **8.6** | Ninja Hiya | Astra: spirited, decisive delivery | Astra |
+| **8.6** | Noob Hello 2 | Astra: immediate springy delivery | Astra |
 | **8.6** | Offer Chime | Astra: familiar and friendly | Astra |
 | **8.6** | Quiz Wrong | Astra: comically dismissive rhythm | Astra |
 | **8.6** | Race Bell | Astra: crisp strike, shimmering resonance | Astra |
@@ -1223,6 +1222,7 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **8.7** | Flask Smash | Astra: delightful descending bubbles | Astra |
 | **8.7** | Grave Bell | Astra: solemn strike and lingering overtones | Astra |
 | **8.7** | Mutation Sparkle | Astra: funny pitch distortion and sparkle | Astra |
+| **8.7** | Noob Hello 1 | Astra: playful pitch bounce | Astra |
 | **8.7** | Purchase Done | Astra: satisfying mechanical sequence and bell | Astra |
 | **8.7** | Tag You | Astra: cheeky bouncing pitch and crisp timing | Astra |
 | **8.7** | Turtle Pop | Astra: excellent comic anticipation | Astra |

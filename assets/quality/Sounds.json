@@ -189,7 +189,37 @@
   "kind": "loop",
   "words": "a big baby snoring slowly and softly, whistling through a dummy",
   "like": "DinosaurBreath",
-  "kin": []
+  "kin": [],
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-01",
+   "listened": true,
+   "redo": "",
+   "hearings": 1,
+   "stamp": "f118805304b2",
+   "mark": 8.0,
+   "marks": {
+    "recognise": 8.2,
+    "mood": 7.7,
+    "body": 8.4,
+    "shape": 8.1,
+    "clean": 7.6
+   },
+   "heard": "cartoon grandpa snoring and whistling",
+   "good": "convincing weight and comic contrast",
+   "improve": "soften guttural rasp for baby character"
+  },
+  "heard": {
+   "on": "2027-01-01",
+   "stamp": "f118805304b2",
+   "marks": {
+    "recognise": 9,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
  },
  "Backrooms": {
   "kind": "music",
@@ -1323,7 +1353,39 @@
   "kind": "sound",
   "words": "a grumpy boss mumbling on the phone without real words, with three pauses",
   "like": "ThingMumble",
-  "kin": []
+  "kin": [],
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-01",
+   "listened": true,
+   "redo": "",
+   "hearings": 1,
+   "stamp": "ad871855762a",
+   "mark": 8.6,
+   "marks": {
+    "recognise": 9.1,
+    "mood": 8.8,
+    "body": 8.3,
+    "shape": 8.9,
+    "clean": 7.7
+   },
+   "heard": "irritated older man muttering through a telephone",
+   "good": "convincing impatient exchanges",
+   "improve": "soften persistent background hiss"
+  },
+  "heard": {
+   "on": "2027-01-01",
+   "stamp": "ad871855762a",
+   "marks": {
+    "recognise": 3,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like a sheep bleating 96%, not like a grumpy boss mumbling on the phone without real words, with three pauses"
+   ]
+  }
  },
  "BossSurprised1": {
   "kind": "sound",
@@ -2312,7 +2374,37 @@
   "kind": "sound",
   "words": "a treasure chest pushing up out of the earth with a thump and a rattling lid",
   "like": "StoneFall",
-  "kin": []
+  "kin": [],
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-01",
+   "listened": true,
+   "redo": "",
+   "hearings": 1,
+   "stamp": "2430b1be1ac5",
+   "mark": 8.1,
+   "marks": {
+    "recognise": 8.1,
+    "mood": 7.8,
+    "body": 8.4,
+    "shape": 8.2,
+    "clean": 7.9
+   },
+   "heard": "rubble shifting before a wooden box lands",
+   "good": "convincing displacement and satisfying thud",
+   "improve": "emphasize hinged lid rebound"
+  },
+  "heard": {
+   "on": "2027-01-01",
+   "stamp": "2430b1be1ac5",
+   "marks": {
+    "recognise": 9,
+    "loud": 9.5,
+    "real": 9.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
  },
  "ChickenCaught": {
   "kind": "sound",
@@ -3099,7 +3191,39 @@
   "brief": "a hospital closes: a heart monitor races and a two-tone hospital alarm calls everybody out, urgent",
   "kin": [
    "a robot beeping"
-  ]
+  ],
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-01",
+   "listened": true,
+   "redo": "",
+   "hearings": 1,
+   "stamp": "bf881694017a",
+   "mark": 8.4,
+   "marks": {
+    "recognise": 8.5,
+    "mood": 8.8,
+    "body": 7.8,
+    "shape": 8.3,
+    "clean": 8.7
+   },
+   "heard": "monitor beeping into a frantic electronic evacuation alarm",
+   "good": "urgent alarm cadence",
+   "improve": "keep racing heartbeat independently audible"
+  },
+  "heard": {
+   "on": "2027-01-01",
+   "stamp": "bf881694017a",
+   "marks": {
+    "recognise": 3,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like an electric guitar 58%, not like a hospital alarm"
+   ]
+  }
  },
  "ClosingHotel": {
   "kind": "sound",
@@ -3765,7 +3889,39 @@
   "kind": "sound",
   "words": "crab claws clicking faster and faster as a warning",
   "like": "SkeletonRattle",
-  "kin": []
+  "kin": [],
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-01",
+   "listened": true,
+   "redo": "",
+   "hearings": 1,
+   "stamp": "e3d7ad191dec",
+   "mark": 8.3,
+   "marks": {
+    "recognise": 8.5,
+    "mood": 8.3,
+    "body": 8.0,
+    "shape": 8.6,
+    "clean": 8.2
+   },
+   "heard": "hard pincers snapping increasingly fast",
+   "good": "excellent urgency and tactile clicks",
+   "improve": "vary final snaps slightly"
+  },
+  "heard": {
+   "on": "2027-01-01",
+   "stamp": "e3d7ad191dec",
+   "marks": {
+    "recognise": 6,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like a small metal click 98%, not like crab claws clicking faster and faster as a warning"
+   ]
+  }
  },
  "CrabScuttle": {
   "kind": "loop",
@@ -7656,13 +7812,73 @@
   "kind": "sound",
   "words": "a cheerful mumbled hello of a funny little character, no real words",
   "like": "ThingMumble",
-  "kin": []
+  "kin": [],
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-01",
+   "listened": true,
+   "redo": "",
+   "hearings": 1,
+   "stamp": "b83d6de03004",
+   "mark": 8.7,
+   "marks": {
+    "recognise": 8.9,
+    "mood": 9.0,
+    "body": 8.1,
+    "shape": 8.8,
+    "clean": 8.5
+   },
+   "heard": "excitable tiny character greeting someone",
+   "good": "playful pitch bounce",
+   "improve": "soften the slightly pinched highest vowel"
+  },
+  "heard": {
+   "on": "2027-01-01",
+   "stamp": "b83d6de03004",
+   "marks": {
+    "recognise": 9,
+    "loud": 8.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
  },
  "NoobHello2": {
   "kind": "sound",
   "words": "a cheerful mumbled greeting of a funny little character, no real words",
   "like": "ThingMumble",
-  "kin": []
+  "kin": [],
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-01",
+   "listened": true,
+   "redo": "",
+   "hearings": 1,
+   "stamp": "27285045d6c5",
+   "mark": 8.6,
+   "marks": {
+    "recognise": 8.7,
+    "mood": 8.8,
+    "body": 8.0,
+    "shape": 8.7,
+    "clean": 8.6
+   },
+   "heard": "cheeky little creature popping out a hello",
+   "good": "immediate springy delivery",
+   "improve": "give the opening mumble slightly more presence"
+  },
+  "heard": {
+   "on": "2027-01-01",
+   "stamp": "27285045d6c5",
+   "marks": {
+    "recognise": 9,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
  },
  "NoobHello3": {
   "kind": "sound",
@@ -8330,7 +8546,37 @@
   "words": "a pencil writing on paper",
   "like": "ContractStamp",
   "brief": "an item is marked to be sold, a pencil makes a quick tick mark on paper",
-  "kin": []
+  "kin": [],
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-01",
+   "listened": true,
+   "redo": "",
+   "hearings": 1,
+   "stamp": "366016edf1db",
+   "mark": 8.1,
+   "marks": {
+    "recognise": 8.3,
+    "mood": 7.8,
+    "body": 8.1,
+    "shape": 8.2,
+    "clean": 7.9
+   },
+   "heard": "sharp pencil scribble",
+   "good": "textured strokes with clear contact",
+   "improve": "reduce initial scratch spike"
+  },
+  "heard": {
+   "on": "2027-01-01",
+   "stamp": "366016edf1db",
+   "marks": {
+    "recognise": 9,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
  },
  "PencilTick2": {
   "kind": "sound",
@@ -9148,7 +9394,37 @@
   "kind": "sound",
   "words": "a small audience applauding a right answer in a quiz show",
   "like": "RewardPop1",
-  "kin": []
+  "kin": [],
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-01",
+   "listened": true,
+   "redo": "",
+   "hearings": 1,
+   "stamp": "e8e010ed2c39",
+   "mark": 8.2,
+   "marks": {
+    "recognise": 8.8,
+    "mood": 8.3,
+    "body": 8.1,
+    "shape": 8.2,
+    "clean": 7.7
+   },
+   "heard": "audience giving a brisk round of applause",
+   "good": "energetic swell and convincing finish",
+   "improve": "soften brittle clap edges"
+  },
+  "heard": {
+   "on": "2027-01-01",
+   "stamp": "e8e010ed2c39",
+   "marks": {
+    "recognise": 9,
+    "loud": 9.5,
+    "real": 9.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
  },
  "QuizWrong": {
   "kind": "sound",
