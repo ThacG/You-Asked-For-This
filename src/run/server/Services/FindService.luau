@@ -12,6 +12,7 @@ local Body = require(script.Parent.Parent.Body)
 local Candy = require(game:GetService("ReplicatedStorage").Run.Candy)
 local CapsuleService = require(script.Parent.CapsuleService)
 local Floor = require(script.Parent.Parent.Floor)
+local CompassService = require(script.Parent.CompassService)
 local CreatureService = require(script.Parent.CreatureService)
 local Deep = require(ReplicatedStorage.Run.Deep)
 local Finds = require(ReplicatedStorage.Run.Finds)
@@ -696,6 +697,7 @@ local function reveal(now: Scene, best: boolean?)
 	local target = if FindService.Target then FindService.Target() else nil
 	if target then
 		add(target, "Goal")
+		CompassService.Reveal(target)
 	end
 	for _, beast in CreatureService.Hunters() do
 		add(now.map.place(Vector3.new(beast.x, 5, beast.z)).Position, "Hunter")

@@ -28,6 +28,7 @@ local DepthReport = require(script.Parent:WaitForChild("DepthReport"))
 local JobController = require(script.Parent:WaitForChild("JobController"))
 local Tools = require(ReplicatedStorage:WaitForChild("Run"):WaitForChild("Tools"))
 local ClosingController = require(script.Parent:WaitForChild("ClosingController"))
+local CompassController = require(script.Parent:WaitForChild("CompassController"))
 local ToolController = require(script.Parent:WaitForChild("ToolController"))
 local Nerve = require(ReplicatedStorage.Run:WaitForChild("Nerve"))
 local Settings = require(game:GetService("ReplicatedStorage"):WaitForChild("Common"):WaitForChild("Settings"))
@@ -755,6 +756,15 @@ local function drawEnding(phase: string)
 	end
 end
 
+-- Under the clock hang the compass, the trouble level, the plate of the closing doors and the toast. Each one moves down by what is above it.
+local function below(): number
+	local top = strip.AbsoluteSize.Y * 1.08 + 10
+	CompassController.Step(top)
+	top += CompassController.Takes()
+	top += JobController.Hang(top + 2)
+	return math.max(top + 3, strip.AbsoluteSize.Y + 24)
+end
+
 -- Under the strip: one short message at a time
 local toast: Frame, toastSign: Frame?, toastTitle: TextLabel, toastLine: TextLabel
 local toastTurn = 0
@@ -825,7 +835,7 @@ local function notify(reason: string, value: any)
 	end
 	toastSign = Hardware.sign(toast:FindFirstChild("Paper") :: Frame, UDim2.fromOffset(34, 27), 40, words[3])
 	toast.Visible = false
-	Ui.show(toast, UDim2.new(0.5, 0, 0, strip.AbsoluteSize.Y + 24 + ClosingController.Takes()), true, Vector2.new(0, -14))
+	Ui.show(toast, UDim2.new(0.5, 0, 0, below() + ClosingController.Takes()), true, Vector2.new(0, -14))
 	task.delay(3.2, function()
 		if toastTurn == turn then
 			toast.Visible = false
@@ -926,6 +936,7 @@ function HudController.Start()
 	DepthReport.Attach(gui)
 	JobController.Attach(gui)
 	ClosingController.Attach(gui)
+	CompassController.Attach(gui)
 	buildHurt()
 	buildStrip()
 	buildCrew()
@@ -960,7 +971,7 @@ function HudController.Start()
 		local left = State.left()
 		setClock(if left then RunText.clock(left) else "–", if left and left <= 10 then Kit.Signal.danger:Lerp(Kit.WHITE, 0.3) else Kit.YELLOW)
 		drawBreath()
-		ClosingController.Step(strip.AbsoluteSize.Y + 24)
+		ClosingController.Step(below())
 		task.wait(0.1)
 	end
 end

@@ -10,6 +10,7 @@ local CapsuleService = require(script.Parent.CapsuleService)
 local CreatureService = require(script.Parent.CreatureService)
 local Floor = require(script.Parent.Parent.Floor)
 local Grid = require(script.Parent.Parent.Creatures.Grid)
+local Pings = require(script.Parent.Parent.Pings)
 local Pointing = require(script.Parent.Parent.Pointing)
 local StateService = require(script.Parent.StateService)
 local StorageService = require(script.Parent.StorageService)
@@ -456,6 +457,7 @@ function TaleService.Point(player: Player): boolean
 		return true
 	end
 	now.errand = { id = id, has = false }
+	Pings.thing(player, id, StorageService.Lying(), workspace:GetServerTimeNow())
 	CreatureService.Say("Fetch")
 	return true
 end

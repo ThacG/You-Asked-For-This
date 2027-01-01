@@ -7,6 +7,8 @@ local Layout = require(script.Parent.Parent.Shop.Layout)
 local Decks = require(script.Parent.Parent.Shop.Decks)
 local Secrets = require(script.Parent.Parent.Backrooms.Secrets)
 local ShopDress = require(script.Parent.ShopDress)
+local SignBoard = require(script.Parent.SignBoard)
+local Signs = require(script.Parent.Parent.Signs)
 
 local BigShop = {}
 
@@ -72,31 +74,6 @@ end
 
 local function title(room: Layout.Room): string -- a find brings its own name. The map on the wall does not know about it.
 	return (room :: any).name or Layout.Kinds[room.kind].name
-end
-
--- For every room the doorway that leads back towards the capsule.
-local function wayOut(plan: Layout.Plan): { [number]: any }
-	local exits: { [number]: any }, queue = {}, {}
-	for _, room in plan.rooms do
-		if room.kind == "Entrance" then
-			table.insert(queue, room.id)
-		end
-	end
-	local done: { [number]: boolean } = {}
-	for _, id in queue do
-		done[id] = true
-	end
-	while #queue > 0 do
-		local id = table.remove(queue, 1) :: number
-		for _, link in plan.links do
-			local other = if link.a == id then link.b elseif link.b == id then link.a else nil
-			if other and not done[other] then
-				done[other], exits[other] = true, link
-				table.insert(queue, other)
-			end
-		end
-	end
-	return exits
 end
 
 -- The plan of this shop on the wall opposite the capsule. Up is away from the capsule.
@@ -286,8 +263,11 @@ function BigShop.Build(threshold: CFrame, seed: number, options: Options?): any
 		end
 	end
 	-- Mint over a doorway means this way out.
-	local exits = wayOut(plan)
+	local exits = Signs.ways(plan)
 	for id, link in exits do
+		if link.kind == "Open" then -- see below
+			continue
+		end
 		local room = plan.rooms[id]
 		local alongX = link.along == "X"
 		local toRoom = if alongX then Vector3.new(0, 0, math.sign(room.box.z - link.z)) else Vector3.new(math.sign(room.box.x - link.x), 0, 0)
@@ -298,6 +278,21 @@ function BigShop.Build(threshold: CFrame, seed: number, options: Options?): any
 		if link.kind == "Wide" or not dressed then
 			for _, face in if alongX then { Enum.NormalId.Front, Enum.NormalId.Back } else { Enum.NormalId.Left, Enum.NormalId.Right } do
 				sign(plate, face, "WAY OUT", MINT, 150)
+			end
+		end
+	end
+	for _, mark in Signs.list(plan, { open = { Wide = OPEN.Wide, Door = OPEN.Door, Open = HIGH }, high = function()
+		return ROOF
+	end }) do
+		if mark.kind == "Blade" or mark.open then
+			SignBoard.hang(mark, Signs.look("Supermarket"), places[mark.room], block, function(way: Vector3): Vector3
+				return threshold:VectorToWorldSpace(Vector3.new(-way.X, 0, way.Z))
+			end)
+		end
+		if mark.open then -- no wall there, so it hangs from the ceiling
+			local alongX = mark.toX == 0
+			for _, off in { -1.8, 1.8 } do
+				block(places[mark.room], "Rod", Vector3.new(0.14, ROOF - mark.y, 0.14), Vector3.new(mark.x + (if alongX then off else 0), (ROOF + mark.y) / 2, mark.z + (if alongX then 0 else off)), INK, { CanCollide = false, CanQuery = false, CastShadow = false })
 			end
 		end
 	end

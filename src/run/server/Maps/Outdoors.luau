@@ -18,6 +18,8 @@ local MapBoard = require(script.Parent.MapBoard)
 local RunText = require(ReplicatedStorage.Run.RunText)
 local Secrets = require(script.Parent.Parent.Backrooms.Secrets)
 local ShopDress = require(script.Parent.ShopDress)
+local SignBoard = require(script.Parent.SignBoard)
+local Signs = require(script.Parent.Parent.Signs)
 local Soils = require(script.Parent.Parent.Open.Soils)
 local Streets = require(script.Parent.Streets)
 local Tomb = require(script.Parent.Tomb)
@@ -718,6 +720,17 @@ function Outdoors.Build(threshold: CFrame, seed: number, options: Options?, id: 
 		end
 		return not (plan.lake and Cold.cell(plan.lake, x, z)) and not (plan.river and Candy.near(plan.river, x, z) < Candy.Half + 5) and not (plan.volcano and (Volcano.stream(plan.volcano, x, z) or z > Volcano.Back - 10)) and not (plan.vale and (Jungle.off(plan.vale, x, z, 2) or not Vale.clear(plan.vale, { x = x, z = z, w = 3, d = 3 }, true))) and not (plan.zoo and not Park.clear(plan.zoo, { x = x, z = z, w = 3, d = 3 }))
 	end
+	-- Road signs at the crossings of a town, along the streets and not straight through the houses.
+	for _, cross in Signs.crossings(plan, foot) do
+		table.insert(posts, Vector3.new(cross.x, 0, cross.z))
+		local way = threshold:VectorToWorldSpace(Vector3.new(-cross.toX, 0, cross.toZ))
+		local at = place(Vector3.new(cross.x, FEET, cross.z))
+		block(shell, "SignPost", Vector3.new(0.4, 10.2, 0.4), at * CFrame.new(0, 5.1, 0), POLE, { CanCollide = false, CanQuery = false, Material = Enum.Material.Metal })
+		local board = block(shell, "Exit", if cross.toX == 0 then Vector3.new(0.3, 1.9, 8) else Vector3.new(8, 1.9, 0.3), at * CFrame.new(0, 9.6, 0), INK, { CanCollide = false, CanQuery = false })
+		for _, face in if cross.toX == 0 then { "Left", "Right" } else { "Front", "Back" } do
+			SignBoard.face(board, face :: any, way, "On", Signs.look(id), RunText.Capsule)
+		end
+	end
 	for _, room in plan.rooms do
 		for _ = 1, if room.wide and room.id > 1 then room.w * room.h else 0 do
 			local x, z = room.box.x + random:NextNumber(-0.42, 0.42) * room.box.w, room.box.z + random:NextNumber(-0.42, 0.42) * room.box.d
@@ -728,7 +741,7 @@ function Outdoors.Build(threshold: CFrame, seed: number, options: Options?, id: 
 				local board = block(places[room.id], "Exit", Vector3.new(4.6, 1.4, 0.3), at * CFrame.new(1.2, 5.6, 0), BOARD, { CanCollide = false, CanQuery = false, Material = Enum.Material.WoodPlanks })
 				local tip = block(places[room.id], "Exit", Vector3.new(0.92, 0.92, 0.28), at * CFrame.new(3.5, 5.6, 0) * CFrame.Angles(0, 0, math.pi / 4), MINT, glow)
 				tip.Color = FRAME
-				for face, words in { [Enum.NormalId.Front] = "HOME", [Enum.NormalId.Back] = "HOME" } do
+				for face, words in { [Enum.NormalId.Front] = RunText.Capsule, [Enum.NormalId.Back] = RunText.Capsule } do
 					local gui = Instance.new("SurfaceGui")
 					gui.Name, gui.Face, gui.PixelsPerStud, gui.SizingMode = "Sign", face, 40, Enum.SurfaceGuiSizingMode.PixelsPerStud
 					gui.LightInfluence, gui.MaxDistance, gui.Parent = 0, 140, board

@@ -387,7 +387,7 @@ local function build()
 				return
 			end
 			item.AnchorPoint = if item == a or item == b then Vector2.new(if item == a then 0 else 1, 1) else Vector2.new(0.5, 0)
-			item.Position = if item == a then UDim2.new(0.5, 8, 1, -4 - 215 * scale.Scale) elseif item == b then UDim2.new(0.5, -8, 1, -4 - 215 * scale.Scale) else UDim2.new(0.5, 0, 0, 8 + 234 * scale.Scale) -- under the clock, a message and the sign
+			item.Position = if item == a then UDim2.new(0.5, 8, 1, -4 - 215 * scale.Scale) elseif item == b then UDim2.new(0.5, -8, 1, -4 - 215 * scale.Scale) else UDim2.new(0.5, 0, 0, 8 + (if item == banner then 246 else 234) * scale.Scale) -- under the clock, a message and the sign
 		end
 		scale:GetPropertyChangedSignal("Scale"):Connect(put)
 		phone:GetPropertyChangedSignal("Visible"):Connect(put)

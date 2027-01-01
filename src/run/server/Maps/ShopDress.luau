@@ -251,8 +251,6 @@ local function openings(site: Site, exits: { [number]: any })
 		end
 		if link.kind == "Door" then
 			put(site.places[id], "Arrow", facing(site, link.x + toX * 1.1, 11.6, link.z + toZ * 1.1, toX, toZ))
-		elseif link.kind == "Open" then
-			put(site.places[id], "Arrow", facing(site, link.x, 14, link.z, toX, toZ), Vector3.new(1.5, 1.5, 1))
 		end
 	end
 end

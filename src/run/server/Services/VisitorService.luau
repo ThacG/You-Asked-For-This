@@ -13,6 +13,7 @@ local Floor = require(script.Parent.Parent.Floor)
 local Grid = require(script.Parent.Parent.Creatures.Grid)
 local Kinds = require(script.Parent.Parent.Creatures.Kinds)
 local Noob = require(script.Parent.Parent.Creatures.Noob)
+local Pings = require(script.Parent.Parent.Pings)
 local Pointing = require(script.Parent.Parent.Pointing)
 local RunConfig = require(ReplicatedStorage.Run.RunConfig)
 local SmashService = require(script.Parent.SmashService)
@@ -391,6 +392,9 @@ function VisitorService.Point(now: Scene?, player: Player, lookX: number, lookZ:
 			local id = Pointing.pick({ x = x, z = z }, lookX, lookZ, animal.world.prizes)
 			local goes = id ~= nil and Noob.point(animal.mind, player.UserId, id, animal.world)
 			VisitorService.Voice(animal, if goes then "Nod" else "Huh")
+			if goes then
+				Pings.thing(player, id, StorageService.Lying(), workspace:GetServerTimeNow())
+			end
 			StateService.Tell(player, if goes then "PointedAt" else "PointedNowhere")
 			return true
 		end

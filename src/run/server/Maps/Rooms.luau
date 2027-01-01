@@ -24,6 +24,8 @@ local Pool = require(ReplicatedStorage.Run.Pool)
 local PoolHall = require(script.Parent.PoolHall)
 local Secrets = require(script.Parent.Parent.Backrooms.Secrets)
 local ShopDress = require(script.Parent.ShopDress)
+local SignBoard = require(script.Parent.SignBoard)
+local Signs = require(script.Parent.Parent.Signs)
 local Storeys = require(script.Parent.Parent.Storeys)
 local Styles = require(script.Parent.Styles)
 local Themes = require(script.Parent.Parent.Backrooms.Themes)
@@ -32,7 +34,6 @@ local Rooms = {}
 
 local DOCK = 26 -- walls around the capsule
 local FLOAT = 24 -- the lowest ceiling when a whole contract has low gravity: people jump 15 studs, see RunConfig.LowGravityJump
-local SIGNS = 0.75 -- share of the ways out that have a sign
 local INK, PAPER, MINT = Color3.fromHex("2A2A22"), Color3.fromHex("F3EBC8"), Color3.fromHex("4FD6A0")
 local FRAME = Color3.fromHex("2F8F68") -- neon burns brighter than its colour
 local FONT = Font.new("rbxasset://fonts/families/BuilderSans.json", Enum.FontWeight.ExtraBold)
@@ -104,29 +105,6 @@ local function mapBoard(board: BasePart, plan: Maze.Plan, theme: any, title: str
 		end
 	end
 	MapBoard.draw(board, areas, { title = title, stairs = stairs, foot = foot })
-end
-
--- For every room the doorway that leads back towards the capsule, by the doorways that never move.
-local function wayOut(plan: Maze.Plan): { [number]: any }
-	local moves: { [number]: boolean } = {}
-	for _, shift in plan.shifts do
-		moves[shift.link] = true
-	end
-	local exits: { [number]: any }, queue, done = {}, { 1 }, { [1] = true }
-	local head = 1
-	while head <= #queue do
-		local id = queue[head]
-		head += 1
-		for i, link in plan.links do
-			local other = if link.a == id then link.b elseif link.b == id then link.a else nil
-			-- Nobody is sent through a staff room, because its other door may be hard to find.
-			if other and not moves[i] and not done[other] and plan.rooms[id].wide then
-				done[other], exits[other] = true, link
-				table.insert(queue, other)
-			end
-		end
-	end
-	return exits
 end
 
 export type Options = { lamps: number?, sealed: boolean?, slick: boolean?, finds: { string }?, flat: boolean? } -- flat: only the ground floor, for something that is too big for a ceiling
@@ -597,19 +575,18 @@ function Rooms.Build(threshold: CFrame, seed: number, options: Options?, id: str
 		end
 	end
 
-	-- Mint over a doorway means this way out, as everywhere. Some signs have been taken down.
-	for id, link in wayOut(plan) do
-		local room = plan.rooms[id]
-		if room.wide and random:NextNumber() > SIGNS then
-			continue
-		end
-		local alongX, from, HIGH = link.along == "X", (OPEN :: any)[link.kind], high(link.z)
-		local toRoom = if alongX then Vector3.new(0, 0, math.sign(room.box.z - link.z)) else Vector3.new(math.sign(room.box.x - link.x), 0, 0)
-		local plate = block(places[id], "Exit", flat(alongX, 5, 1.3, 0.3), Vector3.new(link.x, from + math.min(HIGH - from, 2) / 2 - 0.1, link.z) + toRoom * (if style.stone and link.kind == "Wide" then 1.3 else 0.75), INK, LOOSE) -- in front of the keystone
-		keep(Vector3.new(link.x, from + 1, link.z) + toRoom * 3, 4.5)
-		for _, face in if alongX then { Enum.NormalId.Front, Enum.NormalId.Back } else { Enum.NormalId.Left, Enum.NormalId.Right } do
-			sign(plate, face, style.exit, MINT)
-		end
+	-- Mint means this way out, as everywhere: over the doorway, and beside it where there is a choice. The name of the next room hangs on
+	-- the other side, see below.
+	local function named(link: any): number
+		local side = if (link.x + link.z) % 80 == 0 then 1 else -1
+		return if net then math.sign(Airport.beside(net, link, (link.width / 2 + 3.4) * side)) else side
+	end
+	local signs = Signs.list(plan, { open = OPEN :: any, high = high, stone = style.stone ~= nil }, if style.names and theme then named else nil)
+	for _, mark in signs do
+		SignBoard.hang(mark, Signs.look(id), places[mark.room], block, function(way: Vector3): Vector3
+			return threshold:VectorToWorldSpace(Vector3.new(-way.X, 0, way.Z))
+		end, if mark.kind == "Door" then style.exit else nil)
+		keep(Vector3.new(mark.x - mark.toX * 2, mark.y, mark.z - mark.toZ * 2), 4.5)
 	end
 
 	-- Beside an opening stands what is behind it. Passages have no name.

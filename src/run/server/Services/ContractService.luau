@@ -10,6 +10,7 @@ local Capsules = require(ReplicatedStorage.Common.Capsules)
 local CarryService = require(script.Parent.CarryService)
 local Contract = (require :: any)(ReplicatedStorage.Contracts.Contract)
 local CreatureArt = require(ReplicatedStorage.Run.CreatureArt)
+local CompassService = require(script.Parent.CompassService)
 local CreatureService = require(script.Parent.CreatureService)
 local CurseService = require(script.Parent.CurseService)
 local Deep = require(game:GetService("ReplicatedStorage").Run.Deep)
@@ -351,6 +352,7 @@ end
 function ContractService.Unload()
 	Extras.call("Run", "Unload")
 	RunText.Other = nil
+	Guard.run("End CompassService.Unload", CompassService.Unload)
 	Guard.run("End Depth.Reset", Depth.Reset)
 	Guard.run("End RackService.Unload", RackService.Unload)
 	Guard.run("End ObjectiveService.Unload", ObjectiveService.Unload)
@@ -1017,6 +1019,7 @@ function ContractService.Open(now: number)
 	Guard.run("Start SurpriseService", SurpriseService.Open, now, sheet.seconds)
 	Guard.run("Start GiantService", GiantService.Open, now)
 	Guard.run("Start ProblemService", ProblemService.Open, now)
+	Guard.run("Start CompassService", CompassService.Open, now)
 	Extras.call("Run", "Open", now, round.deadline)
 	if sheet.extra and sheet.extra.free then -- nothing has to be done, so LEAVE works from the start
 		Contract.step(round, now, "catch", true)
@@ -1303,6 +1306,10 @@ function ContractService.Step(crew: { Player }, now: number): string?
 		Guard.run("Trick", TrickService.Step, now, ContractService.Target(), carrier, ObjectiveService.Owns())
 	end
 	Guard.run("Strike", StrikeService.Step, now)
+	-- Only what may be caught or carried. While a task is being worked on ObjectiveService says itself where it goes on.
+	local state, body = ContractService.Target(), bird and bird.PrimaryPart
+	local wanted = not sheet.extra and ObjectiveService.Catchable() and (state == "Loose" or state == "Floor")
+	Guard.run("Compass", CompassService.Step, crew, now, if wanted and body then body.Position else nil, state == "Floor" or ObjectiveService.Id() ~= "Catch", map and map.folder)
 	Guard.run("Curse", CurseService.Step, now)
 	local counted = count(crew)
 	if counted.alive == 0 and sheet.extra and sheet.extra.free then -- they wake up in the capsule

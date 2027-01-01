@@ -549,7 +549,7 @@ function ObjectiveService.Sync()
 		local goals, root = {}, Body.root(player)
 		local aboard = root ~= nil and CapsuleService.Contains(root.Position)
 		for _, goal in Rules.goals(state, player.UserId) do
-			if goal.label == "Home" or (goal.z < 0 and not aboard) then -- nobody is shown the way back
+			if goal.label == "Home" or (goal.z < 0 and not aboard) then -- the way back is on the compass, see CompassService
 				continue
 			end
 			local at = where(now, goal.x, if goal.label == "Bench" then 4 else 3, goal.z).Position

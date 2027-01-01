@@ -188,11 +188,23 @@ local function alarms(holder: Frame, count: number): { any }
 	return lamps
 end
 
+local alarm: Frame? = nil
+
+-- Hangs the trouble level at this height, in pixels, and says how many it takes.
+function Controller.Hang(top: number): number
+	if not alarm or not alarm.Visible then
+		return 0
+	end
+	alarm.Position = UDim2.new(0.5, 0, 0, top)
+	return alarm.AbsoluteSize.Y * 1.3
+end
+
 -- The trouble level below the clock and the small print at the side. The lock and the hints are in the HUD.
 function Controller.Attach(gui: ScreenGui)
 	local most, lamps = 0, {} :: { any }
 	local strip = Controller.Board(gui, "Trouble", UDim.new(0.5, 0), 98)
 	strip.ZIndex = 0
+	alarm = strip
 	State.on({ "Trouble", "TroubleMost", "Phase" }, function()
 		local n = State.get("Trouble")
 		local count = if n ~= nil and State.get("Phase") == "Contract" then State.get("TroubleMost") or n else 0
