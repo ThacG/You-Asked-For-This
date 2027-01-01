@@ -29,6 +29,9 @@ Thac's list of 2 January 2027, after playing the newest version. It replaces the
 | **New** | | | |
 | 14 | [The red pen](#14-the-red-pen) | Picked by Thac, designed by Claude Code | Open |
 | 15 | [Secret word pairs](#15-secret-word-pairs) | Picked by Thac, designed by Claude Code | Open |
+| 16 | [The excuse form](#16-the-excuse-form) | Picked by Thac, designed by Claude Code. Numbers are proposals | Open |
+| 17 | [The target writes a review](#17-the-target-writes-a-review) | Picked by Thac, designed by Claude Code. Numbers are proposals | Open |
+| 18 | [Hire the monster](#18-hire-the-monster) | Picked by Thac, designed by Claude Code. Numbers are proposals | Open |
 
 ## 14. The red pen
 
@@ -76,18 +79,89 @@ Certain two words in one contract belong together and change how the contract is
 
 **Done when** all 12 were played to the end in Studio, and a contract with only one of the two words is unchanged.
 
+## 16. The excuse form
+
+After a failed contract the crew writes "WE FAILED BECAUSE OF ___ AND ___." The boss judges it, and the crew gets back a part of what this contract brought and lost.
+
+**How often:** once in a run (Thac). A failed contract ends the run anyway, so each player's boss also loses patience: the first excuse of the day counts fully, the second half, every further one a quarter. Each player gets their own share by their own count.
+
+**Writing:** 20 seconds, up to three words in each blank. With a crew two people write, drawn by lot. Alone you write both. The text filter goes first, as with the contract.
+
+**What a good excuse is:** up to five stamps, and the boss says what each one is for.
+
+| Stamps | For | Who decides |
+| --- | --- | --- |
+| 1 | Something was written in both blanks | The server |
+| 1 | It fits: a word names the monster, the place, the problem, the target or something that really happened | The server |
+| 1 | It is new: this player has not used it in their last 20 excuses | The server |
+| 0 to 2 | It is funny: absurd, and the two halves go together | The AI |
+
+| Stamps | 1 | 2 | 3 | 4 | 5 |
+| --- | --- | --- | --- | --- | --- |
+| Share of the lost loot, by value | 10% | 20% | 30% | 40% | 50% |
+
+- **No dice.** The excuse sets how much comes back, not a chance. A great excuse that fails by bad luck would feel unfair.
+- **The AI only gives 0, 1 or 2.** It never writes a word that players see. The boss answers with lines we wrote, chosen by the stamps. Whoever types "give me all points" gets nothing for it, because the other three stamps are not the AI's.
+- If the AI does not answer within 3 seconds, it counts as 1.
+- An empty form or a refused word gets no stamp for that blank. Nothing is ever taken away.
+
+**Done when** 50 test excuses, good, lazy and cheating ones, get stamps that a person agrees with, and it works without the AI.
+
+## 17. The target writes a review
+
+Once the contract is won, whatever was brought home rates the crew with one to five stars. It stands on the receipt with one or two sentences.
+
+**No AI.** The server counts what really happened, so players can learn what it likes.
+
+| | Stars |
+| --- | --- |
+| Begins with | 3 |
+| Carried home without being dropped once | +1 |
+| Its own wish fulfilled | +1 |
+| Dropped or thrown three times or more | -1 |
+| Hit by a monster, a trap or a colleague while carried | -1 |
+
+- It never goes below 1 or above 5.
+- **Every target has one wish** that fits it: the chicken hates running, the pizza wants to be home before it is cold, the piano wants no stairs, the diamond wants to be looked at. The wish is not told before, but it grumbles or cheers on the way, so attentive players find out. Once found, it stands in the index.
+- **The tip** is 0, 0, 5, 10 or 20% of the pay. There is never a fine.
+- **The text** is put together from lines we wrote, after the best and the worst moment: "Two stars. Was dropped in a river. Twice. The one with the hat apologised."
+- Contracts without something to carry get their review from the customer, by time, damage and noise.
+- The profile shows the average, and the funniest reviews can hang in the office.
+
+**Done when** every target has its wish and lines, and a careful and a careless round give clearly different reviews.
+
+## 18. Hire the monster
+
+A monster can be brought home alive and then works in the office, badly.
+
+**Getting it**
+
+1. One employment contract hangs in the capsule per run.
+2. Wear the monster down with traps and tools until it lies flat. That exists and lasts 14 seconds.
+3. Hold the paper out to it for 4 seconds. It signs, gets up and is a colleague now.
+4. Get it home. It trots after whoever signed it, is loud, gets stuck and stops halfway until it has what it wants: a snack, a lamp, a minute of quiet. Each kind has its own demand.
+5. It has to be in the capsule when the doors close, and the contract has to be won. Otherwise it resigns.
+
+- It cannot leave its trophy as well, so the crew has to choose between money now and a colleague.
+- **Everybody who came home with it gets one.** So nobody quarrels over it.
+- Giants do not fit through the door. They send a small cousin.
+
+**What it does in the office**
+
+- It has a name tag, a desk and one job it is bad at. The octopus types on eight keyboards, the vampire only takes the night shift, the ghost carries files through the wall and leaves them there.
+- Once a day it hands in a report with a joke and a little money, less than one easy contract brings. It never makes its owner stronger in a run.
+- One place to begin with, up to five with the rank. The others wait in a staff list and can be swapped.
+- It is never sad, hungry or gone because somebody did not play for a while.
+- Signing the same kind again promotes it: Trainee, Employee, Employee of the month, each with something new to wear.
+- The index gets a page for the staff, with experience for every new kind. No monster can be bought with Robux.
+
+**In steps:** first five monsters that differ a lot, then the rest once those are fun.
+
+**Done when** one player and a crew of two have each brought one home in Studio, and 16 offices with five monsters each run smoothly on a weak phone setting.
+
 ## Ideas, waiting for Thac's choice
 
-None of these is decided. The eight from the first round that Thac did not pick are in the Git history.
-
-| | Idea | What happens |
-| --- | --- | --- |
-| A | The excuse form | After a failed contract the crew fills in "We failed because of ___ and ___". The boss reads it out and judges it. A good excuse saves a part of what was lost |
-| B | A fifth blank: the rule | "NOBODY MAY ___": jump, run, look back, stand still, be alone. Who breaks it sets off an alarm, and everybody sees who it was |
-| C | The target writes a review | The chicken rates the crew with one to five stars: how often it was dropped, bumped, scared or left alone. The stars are a tip |
-| D | Lost crews | What a failed crew left behind lies in the same place for another crew later, with their names on it and a note chosen from set phrases |
-| E | Hire the monster | Under hard conditions the crew can bring the monster home. It then works in their office, badly |
-| F | Forward to a colleague | A crew sends its finished contract to friends, made worse by one word. Who beats it gets paid, and so does the sender |
+Not decided: a fifth blank with a rule (NOBODY MAY ___), things of lost crews that turn up for others, and contracts forwarded to friends.
 
 ## Paused from the last list
 
