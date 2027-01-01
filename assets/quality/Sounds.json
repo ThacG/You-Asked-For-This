@@ -2673,7 +2673,43 @@
    "rustling paper",
    "a gunshot"
   ],
-  "like": "ClownPop"
+  "like": "ClownPop",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "845a3aab9158",
+   "mark": 7.5,
+   "marks": {
+    "recognise": 7.6,
+    "mood": 7.1,
+    "body": 7.5,
+    "shape": 7.7,
+    "clean": 7.8
+   },
+   "heard": "cap gun followed by crumpling paper",
+   "good": "convincing discharge",
+   "improve": "scatter individual confetti sounds across the tail"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "845a3aab9158",
+   "marks": {
+    "recognise": 3,
+    "loud": 9.5,
+    "real": 9.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like a rocket launch 100%, not like a party popper with confetti"
+   ]
+  },
+  "limit": {
+   "stamp": "845a3aab9158",
+   "tries": 10,
+   "on": "2027-01-02"
+  }
  },
  "ChestLoot": {
   "kind": "sound",
@@ -4193,6 +4229,19 @@
    "heard": "heavy rubble rolling downhill",
    "good": "convincing gritty mass",
    "improve": "distinguish individual ground contacts"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "149f6243d99f",
+   "marks": {
+    "recognise": 3,
+    "loud": 9.5,
+    "real": 9.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like a flamethrower 55%, not like a boulder rolling"
+   ]
   }
  },
  "ColossusScratch": {
@@ -6994,7 +7043,43 @@
    "water dripping",
    "a balloon popping"
   ],
-  "like": "OrbPop"
+  "like": "OrbPop",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "3b3a04d3b18e",
+   "mark": 7.7,
+   "marks": {
+    "recognise": 7.2,
+    "mood": 7.2,
+    "body": 7.4,
+    "shape": 8.1,
+    "clean": 8.5
+   },
+   "heard": "small plastic piece clicking loose",
+   "good": "short dry attack",
+   "improve": "add a granular crumb tick"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "3b3a04d3b18e",
+   "marks": {
+    "recognise": 3,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like a slap 88%, not like a tiny pop"
+   ]
+  },
+  "limit": {
+   "stamp": "3b3a04d3b18e",
+   "tries": 10,
+   "on": "2027-01-02"
+  }
  },
  "GlFly": {
   "kind": "sound",
@@ -7130,7 +7215,38 @@
    "slime squishing",
    "water splashing"
   ],
-  "like": "SlimeSquish"
+  "like": "SlimeSquish",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "14950b2ad56a",
+   "mark": 8.2,
+   "marks": {
+    "recognise": 7.8,
+    "mood": 8.6,
+    "body": 8.0,
+    "shape": 8.2,
+    "clean": 8.3
+   },
+   "heard": "a cartoon liquid gulp",
+   "good": "delightful wet bubble finish",
+   "improve": "soften the initial knock and extend the squeeze"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "14950b2ad56a",
+   "marks": {
+    "recognise": 3,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like bubbles 100%, not like a wet squirt from a bottle"
+   ]
+  }
  },
  "GlStep": {
   "kind": "sound",
@@ -8136,7 +8252,38 @@
    "a person talking",
    "a monkey screaming"
   ],
-  "like": "TrollAsk"
+  "like": "TrollAsk",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "6e8ceb55cc24",
+   "mark": 8.0,
+   "marks": {
+    "recognise": 8.3,
+    "mood": 8.6,
+    "body": 7.5,
+    "shape": 7.8,
+    "clean": 7.6
+   },
+   "heard": "two cartoon monsters grumbling",
+   "good": "funny contrasting voices",
+   "improve": "add a third distinct interjection"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "6e8ceb55cc24",
+   "marks": {
+    "recognise": 3,
+    "loud": 9.5,
+    "real": 9.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like a huge dinosaur roaring 44%, not like silly grumbling creatures"
+   ]
+  }
  },
  "HydraPeck": {
   "kind": "sound",
@@ -8146,7 +8293,38 @@
    "a drum hit",
    "a small metal click"
   ],
-  "like": "KaijuBite"
+  "like": "KaijuBite",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "fe52445cd0ad",
+   "mark": 8.1,
+   "marks": {
+    "recognise": 8.5,
+    "mood": 8.8,
+    "body": 7.1,
+    "shape": 8.5,
+    "clean": 8.2
+   },
+   "heard": "wooden knock followed by cartoon spring",
+   "good": "excellent comic timing",
+   "improve": "give the knock more substantial resonance"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "fe52445cd0ad",
+   "marks": {
+    "recognise": 3,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like an electric guitar 97%, not like a beak knocking with a boing"
+   ]
+  }
  },
  "HydraQuarrel": {
   "kind": "sound",
@@ -8176,6 +8354,17 @@
    "heard": "spring bonk followed by confused turkey chatter",
    "good": "excellent comic dialogue",
    "improve": "make both heads sound equally argumentative"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "9112901f8c01",
+   "marks": {
+    "recognise": 9,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
   }
  },
  "HydraShuffle": {
@@ -8200,7 +8389,38 @@
    "a cow mooing",
    "a zombie groaning"
   ],
-  "like": "BabySnore"
+  "like": "BabySnore",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "d3f1d58c6b54",
+   "mark": 8.2,
+   "marks": {
+    "recognise": 8.8,
+    "mood": 8.5,
+    "body": 7.8,
+    "shape": 8.2,
+    "clean": 7.5
+   },
+   "heard": "exhausted theatrical sigh",
+   "good": "expressive breath and indignation",
+   "improve": "integrate the detached final gasp"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "d3f1d58c6b54",
+   "marks": {
+    "recognise": 6,
+    "loud": 9.5,
+    "real": 9.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like a synthesizer chord 97%, not like a long offended sigh"
+   ]
+  }
  },
  "HydraTear": {
   "kind": "sound",
@@ -8209,7 +8429,41 @@
   "kin": [
    "wood breaking"
   ],
-  "like": "SmashWood"
+  "like": "SmashWood",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "3e4277cb9c94",
+   "mark": 7.9,
+   "marks": {
+    "recognise": 8.3,
+    "mood": 7.7,
+    "body": 8.0,
+    "shape": 8.2,
+    "clean": 7.5
+   },
+   "heard": "timber splintering and collapsing",
+   "good": "convincing layered wood fractures",
+   "improve": "establish a distinct beak grip before tearing"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "3e4277cb9c94",
+   "marks": {
+    "recognise": 9.5,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  },
+  "limit": {
+   "stamp": "3e4277cb9c94",
+   "tries": 10,
+   "on": "2027-01-02"
+  }
  },
  "IceBreak": {
   "kind": "sound",
@@ -8381,7 +8635,41 @@
    "static noise",
    "fire crackling"
   ],
-  "like": "SurpriseRumble"
+  "like": "SurpriseRumble",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "b5deb561ab9f",
+   "mark": 7.6,
+   "marks": {
+    "recognise": 7.2,
+    "mood": 8.0,
+    "body": 6.8,
+    "shape": 8.6,
+    "clean": 7.6
+   },
+   "heard": "motor accelerating into a high electronic whine",
+   "good": "unmistakable escalating warning",
+   "improve": "sustain irregular electrical crackles throughout"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "b5deb561ab9f",
+   "marks": {
+    "recognise": 8,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  },
+  "limit": {
+   "stamp": "b5deb561ab9f",
+   "tries": 10,
+   "on": "2027-01-02"
+  }
  },
  "JellyDown": {
   "kind": "sound",
@@ -8403,7 +8691,41 @@
    "a door creaking",
    "wood breaking"
   ],
-  "like": "CeilingCreak"
+  "like": "CeilingCreak",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "a0c0c0d67db6",
+   "mark": 7.1,
+   "marks": {
+    "recognise": 6.8,
+    "mood": 7.0,
+    "body": 7.3,
+    "shape": 7.4,
+    "clean": 7.1
+   },
+   "heard": "wooden mechanism straining and clunking",
+   "good": "convincing resistance",
+   "improve": "emphasize tightening fibers, reduce hollow mechanical knocks"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "a0c0c0d67db6",
+   "marks": {
+    "recognise": 8,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  },
+  "limit": {
+   "stamp": "a0c0c0d67db6",
+   "tries": 10,
+   "on": "2027-01-02"
+  }
  },
  "JellyHum": {
   "kind": "loop",
@@ -8426,7 +8748,36 @@
    "bubbles",
    "water splashing"
   ],
-  "like": "KaijuTail"
+  "like": "KaijuTail",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "981f781ac6b5",
+   "mark": 8.1,
+   "marks": {
+    "recognise": 8.0,
+    "mood": 8.3,
+    "body": 7.6,
+    "shape": 8.4,
+    "clean": 8.0
+   },
+   "heard": "magical underwater launch",
+   "good": "buoyant ascent and bubble punctuation",
+   "improve": "add a weightier initial tug"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "981f781ac6b5",
+   "marks": {
+    "recognise": 9.5,
+    "loud": 9.5,
+    "real": 9.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
  },
  "JellyOut": {
   "kind": "sound",
@@ -8456,6 +8807,17 @@
    "heard": "descending electronic tone then mechanical switch",
    "good": "fuller descending hum",
    "improve": "add a faint filament sputter"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "330f5f69e3dd",
+   "marks": {
+    "recognise": 9,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
   }
  },
  "JellyShock": {
@@ -8484,6 +8846,17 @@
    "heard": "tiny spring-loaded electrical zap",
    "good": "playful compact crackle",
    "improve": "soften the brittle initial spike"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "15982200a785",
+   "marks": {
+    "recognise": 9.5,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
   }
  },
  "KaijuBeam": {
@@ -10795,7 +11168,43 @@
    "rustling paper",
    "a whoosh"
   ],
-  "like": "PencilTick1"
+  "like": "PencilTick1",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "d0b1ab69af6c",
+   "mark": 7.7,
+   "marks": {
+    "recognise": 8.0,
+    "mood": 7.5,
+    "body": 7.2,
+    "shape": 8.4,
+    "clean": 7.6
+   },
+   "heard": "broad marker swipe",
+   "good": "decisive single stroke",
+   "improve": "reduce fuzzy hiss and reveal paper grain"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "d0b1ab69af6c",
+   "marks": {
+    "recognise": 3,
+    "loud": 8.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like steam hissing 100%, not like a pen stroke on paper"
+   ]
+  },
+  "limit": {
+   "stamp": "d0b1ab69af6c",
+   "tries": 10,
+   "on": "2027-01-02"
+  }
  },
  "PenOpen": {
   "kind": "sound",
@@ -10804,7 +11213,41 @@
   "kin": [
    "rustling paper"
   ],
-  "like": "ScrollPaper1"
+  "like": "ScrollPaper1",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "ba9c1df74e60",
+   "mark": 7.8,
+   "marks": {
+    "recognise": 8.0,
+    "mood": 7.8,
+    "body": 7.5,
+    "shape": 8.0,
+    "clean": 7.8
+   },
+   "heard": "paper crumpling then sliding",
+   "good": "distinct unfolding and smoothing",
+   "improve": "reduce exaggerated final swish"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "ba9c1df74e60",
+   "marks": {
+    "recognise": 9.5,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  },
+  "limit": {
+   "stamp": "ba9c1df74e60",
+   "tries": 10,
+   "on": "2027-01-02"
+  }
  },
  "PenStamp": {
   "kind": "sound",
@@ -10855,7 +11298,43 @@
   "kin": [
    "rustling paper"
   ],
-  "like": "PencilTick1"
+  "like": "PencilTick1",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "fc55b206c217",
+   "mark": 7.8,
+   "marks": {
+    "recognise": 8.1,
+    "mood": 7.6,
+    "body": 7.5,
+    "shape": 8.0,
+    "clean": 7.7
+   },
+   "heard": "rapid scratchy pencil scribbling",
+   "good": "believable handwriting rhythm",
+   "improve": "lighten the chunky taps and sharpen nib texture"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "fc55b206c217",
+   "marks": {
+    "recognise": 3,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like a whoosh 94%, not like writing with a pen on paper"
+   ]
+  },
+  "limit": {
+   "stamp": "fc55b206c217",
+   "tries": 10,
+   "on": "2027-01-02"
+  }
  },
  "PencilTick1": {
   "kind": "sound",
@@ -11293,7 +11772,36 @@
    "a balloon popping",
    "water dripping"
   ],
-  "like": "OrbPop"
+  "like": "OrbPop",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "71d48cdb2aad",
+   "mark": 8.1,
+   "marks": {
+    "recognise": 7.5,
+    "mood": 8.4,
+    "body": 7.6,
+    "shape": 8.4,
+    "clean": 8.5
+   },
+   "heard": "tiny rounded bubble pop",
+   "good": "soft, charming punctuation",
+   "improve": "add a delicate leafy closure"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "71d48cdb2aad",
+   "marks": {
+    "recognise": 9,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
  },
  "PlantSnap": {
   "kind": "sound",
@@ -11304,7 +11812,36 @@
    "a slap",
    "slime squishing"
   ],
-  "like": "KaijuBite"
+  "like": "KaijuBite",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "cc9fb9b7839c",
+   "mark": 8.2,
+   "marks": {
+    "recognise": 8.5,
+    "mood": 8.4,
+    "body": 8.0,
+    "shape": 8.4,
+    "clean": 7.8
+   },
+   "heard": "heavy wet chomp",
+   "good": "punchy closure and juicy squeak",
+   "improve": "extend the sticky mouth release slightly"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "cc9fb9b7839c",
+   "marks": {
+    "recognise": 9.5,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
  },
  "PlantSpit": {
   "kind": "sound",
@@ -11314,7 +11851,41 @@
    "a person coughing",
    "slime squishing"
   ],
-  "like": "SnakeGulp"
+  "like": "SnakeGulp",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "8cba33091541",
+   "mark": 7.5,
+   "marks": {
+    "recognise": 7.1,
+    "mood": 8.2,
+    "body": 7.5,
+    "shape": 7.4,
+    "clean": 7.3
+   },
+   "heard": "cartoon raspberry with a bass punch",
+   "good": "amusing expulsive force",
+   "improve": "sharpen the spit consonant and add airborne saliva"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "8cba33091541",
+   "marks": {
+    "recognise": 8,
+    "loud": 9.5,
+    "real": 8.5,
+    "clean": 9.5
+   },
+   "faults": []
+  },
+  "limit": {
+   "stamp": "8cba33091541",
+   "tries": 10,
+   "on": "2027-01-02"
+  }
  },
  "PlantSqueeze": {
   "kind": "sound",
@@ -11324,7 +11895,43 @@
    "wood breaking",
    "biting and chewing"
   ],
-  "like": "SmashWood"
+  "like": "SmashWood",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "f5d372341a2b",
+   "mark": 7.9,
+   "marks": {
+    "recognise": 8.1,
+    "mood": 7.6,
+    "body": 8.0,
+    "shape": 8.2,
+    "clean": 7.7
+   },
+   "heard": "timber buckling and breaking",
+   "good": "convincing pressure buildup and fracture",
+   "improve": "layer twisting vine friction"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "f5d372341a2b",
+   "marks": {
+    "recognise": 3,
+    "loud": 9.5,
+    "real": 9.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like a bear growling 100%, not like wood crunching"
+   ]
+  },
+  "limit": {
+   "stamp": "f5d372341a2b",
+   "tries": 10,
+   "on": "2027-01-02"
+  }
  },
  "PlantWhip": {
   "kind": "sound",
@@ -11334,7 +11941,38 @@
    "a whoosh",
    "a slap"
   ],
-  "like": "KaijuTail"
+  "like": "KaijuTail",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "568efdb78f01",
+   "mark": 8.1,
+   "marks": {
+    "recognise": 8.4,
+    "mood": 8.1,
+    "body": 7.5,
+    "shape": 8.5,
+    "clean": 7.9
+   },
+   "heard": "fast whip with a splash",
+   "good": "excellent acceleration and snap",
+   "improve": "give the trailing vine more fibrous movement"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "568efdb78f01",
+   "marks": {
+    "recognise": 3,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like an electric zap 100%, not like a whip swinging through the air"
+   ]
+  }
  },
  "PlantYawn": {
   "kind": "sound",
@@ -11364,6 +12002,17 @@
    "heard": "sleepy cartoon monster inhaling and groaning",
    "good": "expressive drowsy pitch descent",
    "improve": "weave foliage through the entire yawn"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "2d8117a89ba7",
+   "marks": {
+    "recognise": 9.5,
+    "loud": 9.5,
+    "real": 9.5,
+    "clean": 9.5
+   },
+   "faults": []
   }
  },
  "Prison": {
@@ -11744,7 +12393,41 @@
    "rustling paper",
    "a slap"
   ],
-  "like": "PageFlip3"
+  "like": "PageFlip3",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "b51ca2c3d121",
+   "mark": 6.9,
+   "marks": {
+    "recognise": 6.2,
+    "mood": 7.0,
+    "body": 7.3,
+    "shape": 6.8,
+    "clean": 7.2
+   },
+   "heard": "crumpled paper being crushed",
+   "good": "dense papery texture",
+   "improve": "precede broad flat slap with suspended flutter"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "b51ca2c3d121",
+   "marks": {
+    "recognise": 8,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  },
+  "limit": {
+   "stamp": "b51ca2c3d121",
+   "tries": 10,
+   "on": "2027-01-02"
+  }
  },
  "PsFlock": {
   "kind": "loop",
@@ -11840,7 +12523,41 @@
    "rustling paper",
    "a whoosh"
   ],
-  "like": "PageFlip1"
+  "like": "PageFlip1",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "5179f0d57b3e",
+   "mark": 7.4,
+   "marks": {
+    "recognise": 7.2,
+    "mood": 7.6,
+    "body": 7.4,
+    "shape": 7.0,
+    "clean": 7.8
+   },
+   "heard": "handful of paper tossed aside",
+   "good": "layered rustling and momentum",
+   "improve": "extend airborne flutter beyond the initial thrust"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "5179f0d57b3e",
+   "marks": {
+    "recognise": 9.5,
+    "loud": 9.5,
+    "real": 9.5,
+    "clean": 9.5
+   },
+   "faults": []
+  },
+  "limit": {
+   "stamp": "5179f0d57b3e",
+   "tries": 10,
+   "on": "2027-01-02"
+  }
  },
  "PsWrap": {
   "kind": "sound",

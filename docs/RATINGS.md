@@ -23,7 +23,7 @@ Everything in the game with its rating, worst first. Written by `scripts/quality
 | [Screens](#screens) | 38 | 8.7 | 38 | 0 | 0 |
 | [Effects](#effects) | 17 | 8.5 | 17 | 0 | 0 |
 | [Film](#film) | 1 | 8.0 | 1 | 0 | 0 |
-| [Sounds](#sounds) | 476 | 8.2 | 422 | 0 | 33 |
+| [Sounds](#sounds) | 476 | 8.2 | 435 | 0 | 8 |
 | [Music](#music) | 26 | 8.1 | 26 | 0 | 0 |
 | [Concept art](#concept-art) | 204 | 9.0 | 204 | 0 | 0 |
 
@@ -907,59 +907,46 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **6.4** | Gl Stretch | Astra: smooth granular scrape into rising rubber strain | Astra |
 | **6.6** | St Grind | Astra: separate two rotational scrapes with a clear stop | Astra |
 | **6.8** | House Step | Astra: reduce metallic clang, layer grounded wooden knocks | Astra |
+| **6.9** | Ps Drop | Astra: precede broad flat slap with suspended flutter | Astra |
 | **7** | Bw Wrap | Astra: reduce squelch and establish circular rhythm | Astra |
 | **7** | Rover Motor | Astra: soften sharp ticks and warm the whine | Astra |
+| **7.1** | Jelly Hoist | Astra: emphasize tightening fibers, reduce hollow mechanical knocks | Astra |
 | **7.2** | Gl Creep | Astra: thicken liquid, add a slow sticky spreading tail | Astra |
 | **7.2** | Ot Go | Astra: distinguish two paper cracks and remove impact thud | Astra |
 | **7.2** | Ps Flock | Astra: stagger wingbeats and suggest circular movement | Astra |
 | **7.3** | Ps Fold | Astra: add distinct crease snaps after each sweep | Astra |
 | **7.3** | Worm Dive | Astra: replace repeated impacts with continuous descending friction | Astra |
+| **7.4** | Ps Throw | Astra: extend airborne flutter beyond the initial thrust | Astra |
 | **7.4** | Worm Dig | Astra: break mechanical regularity, layer cascading sand | Astra |
+| **7.5** | Cheer Pop | Astra: scatter individual confetti sounds across the tail | Astra |
+| **7.5** | Plant Spit | Astra: sharpen the spit consonant and add airborne saliva | Astra |
 | **7.5** | Robot Roll | Astra: remove conspicuous clunk, smooth rotational fluctuations | Astra |
 | **7.6** | Bw Tug | Astra: emphasize elastic stretching before release | Astra |
 | **7.6** | Gl Snap | Astra: extend recoil slightly, reduce impact weight | Astra |
+| **7.6** | Jelly Charge | Astra: sustain irregular electrical crackles throughout | Astra |
+| **7.7** | Gl Dry | Astra: add a granular crumb tick | Astra |
+| **7.7** | Pen Cross | Astra: reduce fuzzy hiss and reveal paper grain | Astra |
 | **7.7** | Statue Scrape | Astra: reduce mechanical resonance and add crumbling grit | Astra |
+| **7.8** | Pen Open | Astra: reduce exaggerated final swish | Astra |
+| **7.8** | Pen Word | Astra: lighten the chunky taps and sharpen nib texture | Astra |
 | **7.8** | Snow Roll | Astra: retain more crystalline snow crunch beneath the bass | Astra |
 | **7.9** | Ba Print | Astra: vary each feed, add paper flicks | Astra |
 | **7.9** | Gs Hook | Astra: sharpen steel bite, make debris drier | Astra |
 | **7.9** | House Snore | Astra: add playful chimney rattles and wobblier whistle | Astra |
+| **7.9** | Hydra Tear | Astra: establish a distinct beak grip before tearing | Astra |
 | **7.9** | Ms Pick | Astra: bend growl upward into a grin | Astra |
+| **7.9** | Plant Squeeze | Astra: layer twisting vine friction | Astra |
 | **7.9** | St Peel | Astra: sustain elastic tension before a stronger suction release | Astra |
-| **–** | Cheer Pop | nobody has judged it yet | computer |
 | **–** | Colossus Hum | nobody has judged it yet | computer |
-| **–** | Colossus Rock | nobody has judged it yet | computer |
 | **–** | Colossus Scratch | nobody has judged it yet | computer |
 | **–** | Colossus Step | nobody has judged it yet | computer |
 | **–** | Colossus Wake | nobody has judged it yet | computer |
-| **–** | Gl Dry | nobody has judged it yet | computer |
-| **–** | Gl Squirt | nobody has judged it yet | computer |
-| **–** | Hydra Mutter | nobody has judged it yet | computer |
-| **–** | Hydra Peck | nobody has judged it yet | computer |
-| **–** | Hydra Quarrel | nobody has judged it yet | computer |
 | **–** | Hydra Shuffle | nobody has judged it yet | computer |
-| **–** | Hydra Sulk | nobody has judged it yet | computer |
-| **–** | Hydra Tear | nobody has judged it yet | computer |
-| **–** | Jelly Charge | nobody has judged it yet | computer |
 | **–** | Jelly Down | nobody has judged it yet | computer |
-| **–** | Jelly Hoist | nobody has judged it yet | computer |
 | **–** | Jelly Hum | nobody has judged it yet | computer |
-| **–** | Jelly Lift | nobody has judged it yet | computer |
-| **–** | Jelly Out | nobody has judged it yet | computer |
-| **–** | Jelly Shock | nobody has judged it yet | computer |
-| **–** | Pen Cross | nobody has judged it yet | computer |
-| **–** | Pen Open | nobody has judged it yet | computer |
-| **–** | Pen Word | nobody has judged it yet | computer |
 | **–** | Plant Grow | nobody has judged it yet | computer |
-| **–** | Plant Shut | nobody has judged it yet | computer |
-| **–** | Plant Snap | nobody has judged it yet | computer |
-| **–** | Plant Spit | nobody has judged it yet | computer |
-| **–** | Plant Squeeze | nobody has judged it yet | computer |
-| **–** | Plant Whip | nobody has judged it yet | computer |
-| **–** | Plant Yawn | nobody has judged it yet | computer |
-| **–** | Ps Drop | nobody has judged it yet | computer |
-| **–** | Ps Throw | nobody has judged it yet | computer |
 
-<details><summary>422 sounds that are good enough</summary>
+<details><summary>435 sounds that are good enough</summary>
 
 | Mark | What | What is weak | Judged by |
 | ---: | --- | --- | --- |
@@ -978,6 +965,7 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **8** | Closing Backrooms | Astra: unsettling sagging pitch and dying motor | Astra |
 | **8** | Closing Castle | Astra: expressive horn bend and recoil | Astra |
 | **8** | Clown Giggle | Astra: wonderfully unhinged pitch contour | Astra |
+| **8** | Colossus Rock | Astra: convincing gritty mass | Astra |
 | **8** | Contract Stamp | Astra: decisive double action | Astra |
 | **8** | Cyclops Blind | Astra: expressive rising howl | Astra |
 | **8** | Daily Stamp | Astra: delightful bounce | Astra |
@@ -999,6 +987,8 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **8** | Gs Pull | Astra: compelling acceleration and tension | Astra |
 | **8** | Gs Shoot | Astra: immediate punch and metallic aftermath | Astra |
 | **8** | House Rise | Astra: wonderfully animated structural strain | Astra |
+| **8** | Hydra Mutter | Astra: funny contrasting voices | Astra |
+| **8** | Hydra Quarrel | Astra: excellent comic dialogue | Astra |
 | **8** | Laser Alarm | Astra: urgent metallic repetition | Astra |
 | **8** | Lever Pull | Astra: satisfying mechanical lock | Astra |
 | **8** | Locker Door | Astra: hollow sheet-metal impact | Astra |
@@ -1093,6 +1083,8 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **8.1** | Gl Splat | Astra: excellent mass and comic gulp | Astra |
 | **8.1** | Gs Twang | Astra: wonderfully expressive pitch wobble | Astra |
 | **8.1** | Guest Cough | Astra: believable enclosed distance | Astra |
+| **8.1** | Hydra Peck | Astra: excellent comic timing | Astra |
+| **8.1** | Jelly Lift | Astra: buoyant ascent and bubble punctuation | Astra |
 | **8.1** | Laser On | Astra: clear sustained energy tone | Astra |
 | **8.1** | Ms Swap | Astra: clear playful sequence | Astra |
 | **8.1** | Net Throw | Astra: delightful weighted finish | Astra |
@@ -1102,6 +1094,9 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **8.1** | Ot Punch | Astra: satisfying two-stage punch | Astra |
 | **8.1** | Pencil Tick 1 | Astra: textured strokes with clear contact | Astra |
 | **8.1** | Penguin Honk | Astra: amusing conversational phrasing | Astra |
+| **8.1** | Plant Shut | Astra: soft, charming punctuation | Astra |
+| **8.1** | Plant Whip | Astra: excellent acceleration and snap | Astra |
+| **8.1** | Plant Yawn | Astra: expressive drowsy pitch descent | Astra |
 | **8.1** | Problem Flip | Astra: excellent comic landing | Astra |
 | **8.1** | Problem Swap | Astra: comical pitch reversal | Astra |
 | **8.1** | Ps Wrap | Astra: lively layered collision | Astra |
@@ -1166,9 +1161,12 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **8.2** | Double Giggle | Astra: funny low-register twist | Astra |
 | **8.2** | Film Tear | Astra: elastic pitch sweep | Astra |
 | **8.2** | Gate Slam | Astra: convincing scrape, crash and chain resonance | Astra |
+| **8.2** | Gl Squirt | Astra: delightful wet bubble finish | Astra |
 | **8.2** | Gravity Off | Astra: layered descending resonance | Astra |
 | **8.2** | House Tear | Astra: layered destructive impacts | Astra |
+| **8.2** | Hydra Sulk | Astra: expressive breath and indignation | Astra |
 | **8.2** | Ice Break | Astra: distinct fracture and scatter | Astra |
+| **8.2** | Jelly Shock | Astra: playful compact crackle | Astra |
 | **8.2** | Kaiju Bite | Astra: forceful bite preceding debris | Astra |
 | **8.2** | Kaiju Roar | Astra: cavernous growl and distant decay | Astra |
 | **8.2** | Level Up | Astra: immediately readable melodic ascent | Astra |
@@ -1187,6 +1185,7 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **8.2** | Photo Print | Astra: excellent mechanical sequence | Astra |
 | **8.2** | Pig Oink | Astra: distinct nasal texture and relaxed spacing | Astra |
 | **8.2** | Pin Out | Astra: convincing tension and release | Astra |
+| **8.2** | Plant Snap | Astra: punchy closure and juicy squeak | Astra |
 | **8.2** | Problem Meteor | Astra: excellent anticipation and debris | Astra |
 | **8.2** | Quiz Right | Astra: energetic swell and convincing finish | Astra |
 | **8.2** | Room Beach | Astra: convincing swells and receding foam | Astra |
@@ -1230,6 +1229,7 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **8.3** | Grave Thinks | Astra: playful questioning phrases | Astra |
 | **8.3** | House Sit | Astra: excellent cascading timber detail | Astra |
 | **8.3** | Invite Knock | Astra: welcoming rhythm and bright ring | Astra |
+| **8.3** | Jelly Out | Astra: fuller descending hum | Astra |
 | **8.3** | Kaiju Beam | Astra: distinct charge, discharge and collapse | Astra |
 | **8.3** | Kaiju Tail | Astra: powerful sweep and detailed wreckage | Astra |
 | **8.3** | Light Lock | Astra: unmistakable positive resolution | Astra |
