@@ -20,13 +20,17 @@ end
 function Career.view(profile: Shop.Profile): { [string]: any }
 	local view: any = Career.state(profile)
 	local have, of = Index.count(profile.index)
-	local pages = {}
+	local pages, more = {}, false -- more: there are places they have not been to. Which ones and how many is a secret
 	for _, page in Index.Pages do
-		local mine, all = Index.count(profile.index, page.id)
-		pages[page.id] = { have = mine, of = all }
+		if Index.known(profile.index, profile.stats.places, page.id) then
+			local mine, all = Index.count(profile.index, page.id)
+			pages[page.id] = { have = mine, of = all }
+		else
+			more = true
+		end
 	end
 	view.rank = Levels.Ranks[view.rank].id
-	view.rev, view.stands, view.index = profile.rev, Levels.stands(view.level), { have = have, of = of, pages = pages }
+	view.rev, view.stands, view.index = profile.rev, Levels.stands(view.level), { have = have, of = of, pages = pages, more = more }
 	view.bonus, view.streak, view.tutorial, view.fresh = Index.bonus(profile.index), Daily.standing(Daily.clean(profile.daily), Daily.day(os.time())), profile.tutorial, profile.fresh
 	return view
 end

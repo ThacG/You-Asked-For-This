@@ -206,6 +206,7 @@ OfficeText.Index = {
 	Bonus = "YOUR BONUS: %s",
 	NoBonus = "Fill a page for a better price on everything.",
 	Loading = "Turning the page...",
+	Elsewhere = "Work somewhere new to open its page.",
 }
 
 -- The staff file: the numbers of one player.

@@ -18,6 +18,7 @@ local Shelf = require(Client:WaitForChild("Shelf"))
 local Ui = require(Client:WaitForChild("Ui"))
 
 local IndexView = {}
+IndexView.Dark = "?" -- the last page of the places while there are some they have not been to. The server knows nothing about it
 local make, CUT, hex = Ui.make, Kit.CUT, Color3.fromHex
 local CENTER, LEFT = Enum.TextXAlignment.Center, Enum.TextXAlignment.Left
 local WORDS = OfficeText.Index
@@ -25,7 +26,7 @@ local DARK = hex("4A4D55")
 
 export type Seen = { id: string, count: number, best: number, day: number }
 export type Page = { id: string, open: { Seen }, locked: { number } }
-export type Totals = { have: number, of: number, pages: { [string]: { have: number, of: number } } }
+export type Totals = { have: number, of: number, pages: { [string]: { have: number, of: number } }, more: boolean? } -- pages: only those they may know about. more: there are other places
 export type Act = { tab: (string) -> (), close: () -> (), page: (id: string) -> () }
 export type View = { panel: Frame, show: (boolean) -> (), totals: (Totals, bonus: any) -> (), draw: (Page?) -> (), leaves: ({ any }) -> (), at: () -> string, step: (by: number) -> () }
 type Spot = { seen: Seen?, rank: number, own: any? } -- own: the row of a loose leaf, as the server sent it
@@ -78,12 +79,32 @@ end
 function IndexView.new(gui: ScreenGui, act: Act): View
 	local desk = Kit.desk(gui, "Index")
 	local panel = desk.panel
-	local pages: { any } = table.clone(Index.Pages) -- and the loose leaves behind them, see leaves
+	local pages: { any } = {} -- see gather
+	local loose: { any } = {} -- the loose leaves behind them, see leaves
 	local at = 1 -- the page, as a number in pages
 	local spots: { Spot } = {}
 	local chosen = 1
 	local totals: Totals? = nil
 	local loading = true
+
+	-- All pages they may see: no place they have not been to, only one dark page that stands for all of those.
+	local function gather()
+		pages = {}
+		local among = false
+		for _, page in Index.Pages do
+			if among and page.group ~= "Places" and totals and totals.more then
+				table.insert(pages, { id = IndexView.Dark, name = WORDS.Unknown, group = "Places", entries = {}, dark = true })
+			end
+			among = page.group == "Places"
+			if not among or (totals and totals.pages[page.id]) then
+				table.insert(pages, page)
+			end
+		end
+		for _, one in loose do
+			table.insert(pages, { id = one.id, name = one.name, group = "Leaves", entries = {}, leaf = true, have = one.have, of = one.of })
+		end
+	end
+	gather()
 
 	-- From the back to the front: tabs, covers, pages, rings.
 	local parts: { Kit.Press } = {}
@@ -182,6 +203,10 @@ function IndexView.new(gui: ScreenGui, act: Act): View
 			end,
 		}
 	end)
+	local blank = make("Frame", { Name = "Dark", Position = UDim2.fromOffset(28, 134), Size = UDim2.fromOffset(318, 238), BackgroundTransparency = 1, Visible = false }, panel)
+	local card = Kit.box(blank, 89, 44, 140, 150, DARK, 22)
+	card.Rotation = -3
+	Kit.text(card, WORDS.Unknown, 0, 0, 140, 150, 48, CUT.White, CENTER, Kit.HAND)
 	local count = Kit.text(panel, "", 32, 386, 74, 36, 26, CUT.Ink, CENTER, Kit.COMIC)
 	local bar = Kit.box(panel, 108, 394, 124, 20, CUT.White, 10)
 	make("UIStroke", { Color = CUT.Ink, Thickness = 3 }, bar)
@@ -219,9 +244,10 @@ function IndexView.new(gui: ScreenGui, act: Act): View
 		large:ClearAllChildren()
 		local spot = spots[chosen]
 		local page = pages[at]
-		local kind = if page.leaf then "" else string.sub(page.entries[1], 1, 1)
+		local kind = if page.leaf or page.dark then "" else string.sub(page.entries[1], 1, 1)
 		if not spot then
-			title.Text, line.Text = "", if loading then WORDS.Loading else ""
+			title.Text, line.Text = if page.dark then WORDS.Unknown else "", if page.dark then WORDS.Elsewhere elseif loading then WORDS.Loading else ""
+			title.TextSize, line.TextSize = 24, Kit.size(line.Text, 292, 18, 2)
 			for _, row in rows do
 				row.all.Visible = false
 			end
@@ -293,11 +319,12 @@ function IndexView.new(gui: ScreenGui, act: Act): View
 		name.Text = page.name:upper()
 		name.TextSize = Kit.size(page.name, 206, 23)
 		local have, of = if page.leaf then page.have elseif mine then mine.have else 0, if page.leaf then page.of else #page.entries
-		count.Text = `{have}/{of}`
+		count.Text = if page.dark then "" else `{have}/{of}`
+		bar.Visible, blank.Visible = not page.dark, page.dark == true
 		count.TextSize = Kit.size(count.Text, 72, 26)
 		fill.Size, fill.Visible = UDim2.fromOffset(math.max(20, 124 * have / math.max(1, of)), 20), have > 0
 		prize.Text = (if have >= of then WORDS.Full else WORDS.Sales):format(percent(Index.PageSell))
-		burst.Visible = not page.leaf -- it is worth nothing, and says so
+		burst.Visible = not page.leaf and not page.dark -- it is worth nothing, and says so
 		burst.ImageColor3 = if have >= of then CUT.Leaf else CUT.White
 		local here = part(page)
 		for i, key in parts do
@@ -312,6 +339,20 @@ function IndexView.new(gui: ScreenGui, act: Act): View
 		drawLeft()
 		drawRight()
 		act.page(pages[at].id)
+	end
+
+	-- The same page stays open when others come or go.
+	local function again()
+		local id = pages[at].id
+		gather()
+		for number, page in pages do
+			if page.id == id then
+				at = number
+				drawLeft()
+				return
+			end
+		end
+		open(1)
 	end
 
 	Kit.keys(gui, panel, {
@@ -350,7 +391,7 @@ function IndexView.new(gui: ScreenGui, act: Act): View
 			end
 			bonusText.Text = if #good > 0 then WORDS.Bonus:format(table.concat(good, ", ")) else WORDS.NoBonus
 			bonusText.TextSize = Kit.size(bonusText.Text, 292, 15)
-			drawLeft()
+			again()
 		end,
 		draw = function(page) -- nil: something went wrong, the page stays empty
 			loading = false
@@ -383,16 +424,8 @@ function IndexView.new(gui: ScreenGui, act: Act): View
 			drawRight()
 		end,
 		leaves = function(list) -- { id, name, have, of }, what the server says is in this binder besides the index
-			local id = pages[at].id
-			pages = table.clone(Index.Pages)
-			for _, one in list do
-				table.insert(pages, { id = one.id, name = one.name, group = "Leaves", entries = {}, leaf = true, have = one.have, of = one.of })
-			end
-			at = 1
-			for number, page in pages do
-				at = if page.id == id then number else at
-			end
-			drawLeft()
+			loose = list
+			again()
 		end,
 		at = function()
 			return pages[at].id
@@ -424,10 +457,10 @@ function IndexView.example(gui: ScreenGui, page: string?): View
 		end,
 	})
 	local have, of = Index.count(book)
-	local all: Totals = { have = have, of = of, pages = {} }
+	local all: Totals = { have = have, of = of, pages = {}, more = true }
 	for _, one in Index.Pages do
 		local h, o = Index.count(book, one.id)
-		all.pages[one.id] = { have = h, of = o }
+		all.pages[one.id] = if Index.known(book, nil, one.id) then { have = h, of = o } else nil
 	end
 	view.totals(all, Index.bonus(book))
 	view.draw(Index.view(book, view.at()) :: any)

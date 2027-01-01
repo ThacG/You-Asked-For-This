@@ -123,6 +123,9 @@ local ACTIONS: { [string]: (Player, any, any) -> (string?, { [string]: any }?) }
 		return nil, { career = Perks.career(player) }
 	end,
 	Page = function(player, id)
+		if Index.page(id) and not Index.known(Perks.book(player), Perks.profile(player).stats.places, id) then
+			return "NoPage" -- a place they have not been to
+		end
 		local page = Index.view(Perks.book(player), id)
 		if not page and type(id) == "string" and #id <= 20 then -- a loose leaf: its rows come along, only those this player has
 			page = Extras.call("Lobby", "Page", player, id)

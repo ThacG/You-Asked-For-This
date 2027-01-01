@@ -544,6 +544,19 @@ return function(theatre: any, run: any, server: any, common: any, Party: any, Ro
 		ok(refused >= 7, "too many questions")
 		quiet(here)
 	end)
+	test("the index names no place they have not been to", function()
+		local here = lobby()
+		here.stores.Profiles = { User_1 = { xp = 5, stats = { places = { Beach = 1 } }, index = { [Index.page("Castle").entries[1]] = { 1, 5, 9 } } } }
+		local ann = here.join(1, "Ann"); here.run(3)
+		local index = here.ask(ann, "Mine").career.index
+		eq(index.more, true)
+		for _, one in Index.Pages do
+			eq(index.pages[one.id] ~= nil, one.place == nil or one.id == "Beach" or one.id == "Castle", one.id)
+		end
+		ok(here.ask(ann, "Page", "Beach").page, "been there"); ok(here.ask(ann, "Page", "Castle").page, "has something from there")
+		eq(here.ask(ann, "Page", "Desert").reason, "NoPage"); eq(here.ask(ann, "Page", "Desert").page, nil)
+		quiet(here)
+	end)
 	test("what is new stays until it was seen, and what came later stays, too", function()
 		local here = lobby()
 		here.play(function()

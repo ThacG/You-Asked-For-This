@@ -268,6 +268,16 @@ function Index.earned(book: Book): { string }
 	return list
 end
 
+-- May somebody know that this page exists? The page of a place only opens once they worked there, so that the index gives no map away.
+-- places: contracts by place, from the profile. Whoever has something from there has been there, too, even if it was never counted.
+function Index.known(book: Book, places: any, id: string): boolean
+	local one = Index.page(id)
+	if not one or not one.place then
+		return one ~= nil
+	end
+	return type(places) == "table" and (tonumber(places[one.place]) or 0) > 0 or (Index.count(book, id)) > 0
+end
+
 -- One page as its owner may see it. Of what is still locked a client learns only how rare it is, never which one is missing.
 function Index.view(book: Book, id: string): View?
 	local one = Index.page(id)

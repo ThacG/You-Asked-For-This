@@ -144,6 +144,15 @@ return function(run: any, common: any): string
 	end
 	eq(Index.view(book, "Nowhere"), nil, "no such page")
 	eq(Index.bonus(book).sell, 0, "no full page")
+	eq(Index.known(book, nil, "General"), true, "pages that are no place are always there")
+	eq(Index.known(book, nil, "Desert"), false, "a place nobody has been to")
+	eq(Index.known(book, { Beach = 2, Desert = 0 }, "Desert"), false, "been elsewhere")
+	eq(Index.known(book, { Desert = 1 }, "Desert"), true, "been there")
+	eq(Index.known({ [Index.page("Desert").entries[1]] = { 1, 1, 1 } }, nil, "Desert"), true, "has something from there")
+	eq(Index.known(book, { Nowhere = 1 }, "Nowhere"), false, "no such page")
+	for _, page in Index.Pages do
+		ok(not page.place or Difficulty.List.Place[page.place], `{page.id} counts under the same name as its contracts`)
+	end
 	for _, entry in general.entries do
 		Index.add(book, entry, 1, 1, 1)
 	end
