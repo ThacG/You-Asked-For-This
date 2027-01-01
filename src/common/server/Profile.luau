@@ -252,6 +252,20 @@ local function career(now: Shop.Profile, one: any, runId: string)
 	end
 end
 
+-- Studio only: as if they had worked their way up to this level, with everything it brings. Never down.
+function Profile.practice(userId: number, level: number): Shop.Profile
+	assert(Vault.IsStandIn, "only for practice")
+	return change(userId, function(now)
+		wake(now)
+		local missing = Levels.at(math.clamp(math.floor(level), 1, Levels.Most)) - (now.xp or 0)
+		if missing <= 0 then
+			return false
+		end
+		climb(now, missing)
+		return true
+	end)
+end
+
 -- What they own already belongs in the index, and whoever played before there were levels gets theirs. Safe to call every time they come:
 -- it only writes when something is new. stash: from the Bank. known: the profile as it was just read.
 function Profile.welcome(userId: number, stash: { Bank.Kept }, known: Shop.Profile): Shop.Profile

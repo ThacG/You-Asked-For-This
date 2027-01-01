@@ -72,7 +72,7 @@ local Shop = {}
 
 Shop.Sections = { "Items", "Abilities", "Gear", "Supplies", "Capsule", "Style", "Office" }
 Shop.Tabs = { Items = "Gear", Abilities = "Gear" } :: { [string]: string } -- sections that stand on the page of another one
-Shop.Slots = { "Title", "Trail", "Torch", "Mug", "Glow", "Desk", "Wall", "OfficeWall", "OfficeFloor", "OfficeDesk", "OfficeLamp" }
+Shop.Slots = { "Title", "Trail", "Torch", "Steps", "Cheer", "Mug", "Glow", "Desk", "Wall", "OfficeWall", "OfficeFloor", "OfficeDesk", "OfficeLamp" }
 Shop.Cabin = { "Glow", "Desk", "Wall" } -- slots that dress the capsule for the whole crew
 Shop.Room = { "OfficeWall", "OfficeFloor", "OfficeDesk", "OfficeLamp" } -- slots that dress the own office in the lobby
 Shop.Stack = 9 -- of one kind of supply
@@ -89,12 +89,11 @@ Shop.Perks = {
 	PerkCarry = { base = 1, limit = 1.15 }, -- walking speed with full arms
 	PerkHands = { base = 0, limit = 1 }, -- extra pockets
 	PerkHaggle = { base = 1, limit = 1.1 }, -- what the buyer pays
-	PerkCompass = { base = 0, limit = 1 }, -- shows the way home
+	PerkCompass = { base = 0, limit = 1 }, -- a mark on the strip for the nearest side job that is still open
 } :: { [string]: { base: number, limit: number } }
 
 -- Shown as COMING SOON and not for sale, because nothing in the game shows or uses them yet. Take an ID out as soon as it works.
 Shop.Waiting = {
-	Compass = true, -- needs an arrow on the screen
 	MugBoss = true, MugDuck = true, BobbleBoss = true, BobbleDuck = true, LavaLamp = true, DeskPlant = true, PosterDuck = true, PosterCalm = true, CuckooClock = true, FilingCabinet = true, -- need a model
 } :: { [string]: boolean }
 
@@ -152,7 +151,7 @@ Shop.List = {
 	gear("Gloves", "Moving gloves", "Heavy things slow you down less.", "PerkCarry", { 250, 900, 2500 }, { 0.05, 0.1, 0.15 }, { "5% faster", "10% faster", "15% faster" }),
 	gear("Manners", "Good manners", "The buyer pays a little more for what you bring home.", "PerkHaggle", { 300, 900, 2400, 5000, 9000 }, { 0.02, 0.04, 0.06, 0.08, 0.1 }, { "+2% pay", "+4% pay", "+6% pay", "+8% pay", "+10% pay" }),
 	gear("Pocket", "Extra pocket", "You can carry one more thing.", "PerkHands", { 7500 }, { 1 }, { "+1 pocket" }),
-	gear("Compass", "Way-home compass", "A small arrow points to the capsule.", "PerkCompass", { 600 }, { 1 }, { "Shows the way home" }),
+	gear("Compass", "Nosy compass", "A second needle points to the nearest side job that is still open.", "PerkCompass", { 600 }, { 1 }, { "Side jobs on your strip" }), -- everybody has the way home for free
 
 	-- Supplies: used up on the run they come along to
 	supply("EnergyBar", "Energy bar", "You catch your breath 25% faster for a whole run.", 35, "PerkRefill", 0.25),
@@ -167,6 +166,10 @@ Shop.List = {
 	look("Capsule", "Glow", "GlowMovie", "Movie night", "Deep blue lamps. Bring popcorn.", 900, "8FA8FF"),
 	look("Capsule", "Glow", "GlowSunset", "Golden hour", "It is always half past six in here.", 900, "FFB070"),
 	look("Capsule", "Glow", "GlowParty", "Office party", "Pink lamps. Nobody planned anything.", 1800, "FF9AD8"),
+	look("Capsule", "Glow", "GlowFridge", "Fridge light", "Somebody has left the door open.", 600, "D6F1FF"),
+	look("Capsule", "Glow", "GlowTide", "Slow tide", "Two blues that take turns. Very polite.", 4500, "5CC8FF", "5C7CFF"),
+	look("Capsule", "Glow", "GlowNorth", "Northern lamps", "Green, violet, green. No coat needed.", 7500, "6BF0B0", "B08CFF"),
+	look("Capsule", "Glow", "GlowDisco", "Disco capsule", "Every colour, one after the other. Seat belts on.", 10000, "Rainbow"),
 	look("Capsule", "Desk", "BobbleBoss", "Bobblehead of the boss", "Agrees with everything you do.", 700),
 	look("Capsule", "Desk", "BobbleDuck", "Bobblehead duck", "Agrees with nothing.", 1200),
 	look("Capsule", "Desk", "LavaLamp", "Lava lamp", "Safe lava. The only kind in this job.", 1500),
@@ -189,16 +192,45 @@ Shop.List = {
 	title("TooDeep", "Way Too Deep", "Head office has lost your number.", 5000, "B08CFF", "depth", 10),
 	title("Ducks", "Vice President of Ducks", "The ducks voted. It was close.", 8000, "FFCA38"),
 	title("Stapler", "Owns the Stapler", "Nobody else may touch it.", 15000, "FF6A5C"),
+	title("Meeting", "Meeting Survivor", "It could have been a memo.", 350, "BFD8C8"),
+	title("Password", "Forgot the Password", "It was the name of the duck.", 900, "FFC9A0"),
+	title("ReplyAll", "Replied to All", "Everybody knows now. Everybody.", 2200, "8FD0FF"),
+	title("Corner", "Has a Corner Office", "All four corners, in fact.", 3500, "FFC46B"),
+	title("Printer", "Speaks Fluent Printer", "Mostly beeping. Some begging.", 5000, "9FE8E0"),
+	title("Lunch", "Undefeated at Lunch", "Three helpings. One tray.", 6500, "FFB0A0"),
+	title("LiftLegend", "Legend of the Lift", "Knows all three buttons.", 9000, "D0B4FF"),
+	title("Exit", "Knows the Exit", "And still comes in every morning.", 20000, "7DFFC4"),
 	look("Style", "Trail", "TrailMint", "Mint trail", "A fresh breeze behind you.", 400, "65F5BE", "2E9C78"),
 	look("Style", "Trail", "TrailSun", "Sunny trail", "Leaves a bit of sunshine.", 400, "FFE27A", "FF9A3C"),
 	look("Style", "Trail", "TrailOcean", "Ocean trail", "Slightly wet.", 700, "7AD8FF", "2E62D8"),
 	look("Style", "Trail", "TrailGum", "Bubblegum trail", "Please do not stick it under the desk.", 700, "FFA8DC", "C95CE0"),
 	look("Style", "Trail", "TrailInk", "Printer ink trail", "Cartridge almost empty.", 1500, "5CF0FF", "FF5CC8"),
 	look("Style", "Trail", "TrailRainbow", "Rainbow trail", "All colours. No meetings.", 3500, "Rainbow"),
+	look("Style", "Trail", "TrailCoffee", "Spilled coffee trail", "Somebody should put up a sign.", 3500, "7A4A2A", "E8C79A"),
+	look("Style", "Trail", "TrailNight", "Overtime trail", "The colour of the window at ten to nine.", 6000, "4A4FC0", "9A7BFF"),
+	look("Style", "Trail", "TrailGossip", "Office gossip trail", "Everybody behind you has heard it already.", 8000, "FF5C8A", "FFD84D"),
 	look("Style", "Torch", "LampMint", "Mint light", "A headlamp with a hint of toothpaste.", 250, "B8FFE2"),
 	look("Style", "Torch", "LampSky", "Sky light", "A headlamp for daydreamers.", 250, "BFE4FF"),
 	look("Style", "Torch", "LampRose", "Rose light", "Makes every monster look friendlier. It is not.", 250, "FFC9DC"),
 	look("Style", "Torch", "LampViolet", "Violet light", "A headlamp for mysterious people.", 450, "D6C2FF"),
+	look("Style", "Torch", "LampCopier", "Copier light", "Please hold still and look at the glass.", 400, "C4F7D0"),
+	look("Style", "Torch", "LampDisco", "Disco headlamp", "All colours, slowly. The monsters are confused.", 5500, "Rainbow"),
+	look("Style", "Torch", "LampSun", "Pocket sun", "Warm, golden, and fits into a drawer.", 7500, "FFC46B"),
+
+	-- Footprints, and what flies into the air when they arrive and after every finished contract. Their shapes are in Flair
+	look("Style", "Steps", "StepsMud", "Muddy shoes", "The cleaners send their regards.", 200, "7A5638"),
+	look("Style", "Steps", "StepsDuck", "Duck feet", "Nobody will ever know it was you.", 900, "FF9A3C"),
+	look("Style", "Steps", "StepsNotes", "Sticky note steps", "A reminder of where you have just been.", 2000, "FFE45C"),
+	look("Style", "Steps", "StepsPaw", "Office cat", "We do not have an office cat.", 2500, "5A5266"),
+	look("Style", "Steps", "StepsRings", "Coffee rings", "Please use a coaster. Any coaster.", 4500, "8A5A34"),
+	look("Style", "Steps", "StepsDino", "Tiny dinosaur", "Extinct. Except on Mondays.", 7000, "6BB84A"),
+	look("Style", "Steps", "StepsStar", "Walk of fame", "A star for every step. You earned at least one.", 9000, "FFD24A"),
+	look("Style", "Cheer", "CheerPaper", "Paper confetti", "Made of old contracts. Mostly.", 300, "FF8AA8", "65D8F5"),
+	look("Style", "Cheer", "CheerStars", "Gold star", "You did it! Whatever it was.", 1500, "FFD24A"),
+	look("Style", "Cheer", "CheerBubbles", "Soap bubbles", "From the cleaning cupboard, with love.", 3000, "D8F4FF"),
+	look("Style", "Cheer", "CheerCoins", "Payday", "Chocolate coins. Accounting has checked.", 6000, "F2BE3A"),
+	look("Style", "Cheer", "CheerSnow", "Snow day", "Nobody has to come in. You came in.", 7500, "FFFFFF"),
+	look("Style", "Cheer", "CheerRocket", "Desk firework", "Approved for indoor use by nobody.", 14000, "FF7AC8", "7AE0FF"),
 	look("Style", "Mug", "MugBoss", "World's okayest boss mug", "Carried around the lobby with pride.", 350),
 	look("Style", "Mug", "MugDuck", "Duck mug", "It looks back at you.", 900),
 
@@ -209,22 +241,32 @@ Shop.List = {
 	room("OfficeWall", "WallBoxes", "Moving boxes", "For people who never quite unpacked.", 1000, "C79A62", "Cardboard", "OfficeWallBoxes.png"),
 	room("OfficeWall", "WallBrick", "Brick wall", "Talks back about as much as the boss.", 1800, "B4674A", "Brick", "OfficeWallBrick.png"),
 	room("OfficeWall", "WallMarble", "Marble wall", "Cold, shiny and very important.", 4500, "EFE6E0", "Marble", "OfficeWallMarble.png"),
+	room("OfficeWall", "WallPadded", "Padded wall", "For very loud phone calls.", 2500, "A8584A", "Leather"),
+	room("OfficeWall", "WallLogs", "Log cabin wall", "The forest is two floors down.", 5500, "9A6238", "WoodPlanks"),
+	room("OfficeWall", "WallIce", "Glacier wall", "Meetings in here are wonderfully short.", 8000, "BFE8F5", "Glacier"),
 	room("OfficeFloor", "FloorOak", "Oak floor", "Creaks when you have a good idea.", 500, "B9773F", "WoodPlanks", "OfficeFloorOak.png"),
 	room("OfficeFloor", "FloorPlum", "Plum carpet", "Your feet will say thank you.", 500, "7E4E8C", "Carpet", "OfficeFloorPlum.png"),
 	room("OfficeFloor", "FloorCheck", "Checked floor", "Your move.", 900, "C4A6AE", "CeramicTiles", "OfficeFloorCheck.png"),
 	room("OfficeFloor", "FloorLawn", "Office lawn", "Please water it before the weekend.", 1500, "6FAE4E", "Grass", "OfficeFloorLawn.png"),
 	room("OfficeFloor", "FloorPool", "Pool tiles", "The water is still in the post.", 2000, "7CCBD8", "CeramicTiles", "OfficeFloorPool.png"),
 	room("OfficeFloor", "FloorMarble", "Marble floor", "Good for sliding in socks.", 5000, "E6DEE4", "Marble", "OfficeFloorMarble.png"),
+	room("OfficeFloor", "FloorSand", "Beach floor", "Please empty your shoes before you leave.", 4000, "EBCF94", "Sand"),
+	room("OfficeFloor", "FloorSteel", "Steel floor", "Every step sounds like a decision.", 6500, "A9B2BA", "DiamondPlate"),
+	room("OfficeFloor", "FloorLava", "The floor is lava", "Not really. Everybody jumps anyway.", 12000, "FF7A3C", "CrackedLava"),
 	room("OfficeDesk", "DeskPine", "Pine desk", "Smells like a forest with deadlines.", 600, "D9A668", "Wood"),
 	room("OfficeDesk", "DeskMint", "Mint desk", "Fresh. Do not lick it.", 900, "8FDCC0", "SmoothPlastic"),
 	room("OfficeDesk", "DeskNight", "Midnight desk", "For very late ideas.", 1600, "3B3557", "Wood"),
 	room("OfficeDesk", "DeskStone", "Stone desk", "It took nine people and a lunch break.", 3200, "9AA0A8", "Slate"),
 	room("OfficeDesk", "DeskGold", "Golden desk", "Your pens feel underdressed.", 12000, "E8B23A", "Metal"),
+	room("OfficeDesk", "DeskIce", "Ice desk", "Keeps lunch fresh. Elbows, too.", 5000, "C4ECFA", "Ice"),
+	room("OfficeDesk", "DeskLava", "Volcano desk", "For hot topics only.", 8000, "E8683A", "CrackedLava"),
 	room("OfficeLamp", "LightMint", "Mint office light", "Everybody looks a little healthier.", 300, "B4FFE0"),
 	room("OfficeLamp", "LightSky", "Sky office light", "Like a window, without the pigeons.", 300, "B8DCFF"),
 	room("OfficeLamp", "LightRose", "Rose office light", "Even the bills look pretty.", 600, "FFB4CE"),
 	room("OfficeLamp", "LightViolet", "Violet office light", "Makes every drawer mysterious.", 600, "C8A8FF"),
 	room("OfficeLamp", "LightGold", "Golden office light", "It is always payday in here.", 1500, "FFD064"),
+
+	room("OfficeLamp", "LightTank", "Fish tank light", "The fish is on holiday.", 2000, "6FE0DC"),
 
 	-- With the golden badge
 	{ id = "GoldTitle", section = "Style", name = "Golden Employee", words = "Golden Employee", text = "Comes with the golden badge.", price = {}, slot = "Title", color = "FFD24A", pass = "GoldBadge" },
@@ -273,7 +315,7 @@ local used = active()
 table.move(Shop.List, 1, #Shop.List, #used + 1)
 table.move(used, 1, #used, 1, Shop.List)
 
--- The level at which each look can be bought, so that nearly every level from 2 to 50 has something new. Items and abilities have theirs in
+-- The level at which each look can be bought, so that nearly every level from 2 to 99 has something new. Items and abilities have theirs in
 -- Gear, ranks and prizes in Levels. Without a number: from the start.
 Shop.From = {
 	LampSky = 2, Minute = 3, TrailMint = 4, LampRose = 5, MugBoss = 5, LightSky = 6, Snacks = 6, GlowMint = 7, PosterCalm = 7, PaperPlum = 8, TrailSun = 9, FloorOak = 10,
@@ -281,6 +323,11 @@ Shop.From = {
 	Whisperer = 21, DeskMint = 22, GlowMovie = 24, MugDuck = 24, GlowSunset = 25, FloorCheck = 26, WallBoxes = 27, Panic = 28, BobbleDuck = 30,
 	LightGold = 32, TrailInk = 33, FloorLawn = 34, LavaLamp = 34, DeepEnd = 35, DeskNight = 36, WallBrick = 37, GlowParty = 38, NightShift = 39, CuckooClock = 40,
 	FloorPool = 41, DeskStone = 42, TrailRainbow = 43, Manager = 44, WallMarble = 45, FloorMarble = 46, TooDeep = 47, Ducks = 48, DeskGold = 49, Stapler = 50,
+	-- What came later, in the gaps and above level 50. Never two levels in a row without anything, see the suite looks
+	StepsMud = 4, CheerPaper = 6, GlowFridge = 8, Meeting = 10, LampCopier = 12, StepsDuck = 16, Password = 18, CheerStars = 23, StepsNotes = 29, ReplyAll = 31,
+	LightTank = 51, StepsPaw = 52, WallPadded = 54, CheerBubbles = 56, Corner = 57, TrailCoffee = 59, GlowTide = 61, FloorSand = 63, StepsRings = 65, DeskIce = 66, Printer = 67, LampDisco = 69,
+	CheerCoins = 71, WallLogs = 72, TrailNight = 74, StepsDino = 76, GlowNorth = 77, Lunch = 79, FloorSteel = 81, CheerSnow = 83, DeskLava = 85, TrailGossip = 86, WallIce = 87, StepsStar = 89,
+	GlowDisco = 91, LampSun = 92, LiftLegend = 94, FloorLava = 96, CheerRocket = 97, Exit = 99,
 } :: { [string]: number }
 
 local byId: { [string]: Item } = {}

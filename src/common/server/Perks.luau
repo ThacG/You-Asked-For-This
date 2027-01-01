@@ -601,6 +601,10 @@ local function arrive(player: Player)
 	if type(gift) == "number" then
 		Bank.pay(player.UserId, "DevCoins", gift)
 	end
+	local wish = if Vault.IsStandIn then workspace:GetAttribute("DevLevel") else nil
+	if type(wish) == "number" then
+		Profile.practice(player.UserId, wish)
+	end
 	while guests[player] == guest do
 		local ok, account = pcall(Bank.read, player.UserId)
 		local good, profile = pcall(Profile.read, player.UserId)

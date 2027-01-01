@@ -69,7 +69,7 @@ return function(theatre: any, Shop: any, Gear: any, Ladder: any, Rules: any, Gia
 				end
 			end
 		end
-		local ranks = { [23] = true, [30] = true, [40] = true }
+		local ranks = { [30] = true, [40] = true }
 		for level = 2, 50 do
 			assert(news[level] or ranks[level], `nothing at level {level}`)
 		end
