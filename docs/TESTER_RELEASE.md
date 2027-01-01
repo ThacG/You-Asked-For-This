@@ -12,11 +12,11 @@ How the game gets from this repository to testers. The lobby and the capsule run
 
 Step 3 decides what people get when they press Play. An agent never does it without a yes from Thac.
 
-## The big update · files of 1 January 2027, 14:05 · waiting for Thac
+## The big update · files of 1 January 2027, evening · waiting for Thac
 
 Three places this time. They share their saved data, so publish all of them one right after the other.
 
-**First the sounds.** Upload `Pack9.ogg` and `Pack10.ogg` from `Downloads/DoubleG Upload` on create.roblox.com (Creations → Development Items → Audio) as `YAFT Sounds 9` and `YAFT Sounds 10` and send the agent both numbers. It enters them into the three files and says when they are ready. Without this step everything works, but the new sounds stay silent.
+**First the sounds.** Packs 9 and 10 are uploaded, entered and allowed in the experience since 20:04. Upload `Pack11.ogg`, and `Pack12.ogg` if there is one, from `Downloads/DoubleG Upload` on create.roblox.com (Creations → Development Items → Audio) as `YAFT Sounds 11` and `YAFT Sounds 12`, and send the agent the numbers. It enters them into the three files and says when they are ready.
 
 1. Open `assets/.local/Release/New/Tutorial.rbxlx`. File → Publish to Roblox As → “You Asked For This!” → **Add as a new place**. The name has to be exactly `Tutorial`, because the lobby finds it by that name. Until it exists the lobby shows no tutorial.
 2. Open `assets/.local/Release/New/Capsule Run.rbxlx`. File → Publish to Roblox As → “You Asked For This!” → the place `Capsule Run` → overwrite.
@@ -26,6 +26,8 @@ Three places this time. They share their saved data, so publish all of them one 
 **New in the lobby:** the tutorial with the boss, sixteen offices behind the workshop, inventory without a limit, the index, levels and ranks, profiles, daily and playtime rewards, the contract of the day, buttons on both sides of the screen.
 
 **New in the capsule run:** the moon and the underwater place, octopus, frog, grandma, crocodile, Santa and rat as monsters, nine new things to catch from the potato to the crown, a real tornado, working tools, side jobs, locks and trouble on the way, crew awards, new effects, and the capsule no longer runs away with SWAP.
+
+**Also new since the files of 14:05:** the airport, the jungle and the swimming pool, the seven monsters, four objectives and four problems of the newest wave, a closing sound of its own for every place, and about forty sounds that had been finished but were never played: the game still used stand-ins for them.
 
 **Repaired:** the published game only ever gave 14 kinds of items, because 116 finished models had never been installed, and the lobby showed them with the wrong picture. The extra pocket was lost after the first contract. Things a trick had thrown sank into the floor. Monsters that attack from a distance could stop inside a wall. Displays such as WARMTH stayed on in the next place.
 
