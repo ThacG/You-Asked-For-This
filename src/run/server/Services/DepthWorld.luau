@@ -40,7 +40,7 @@ function World.new(map: any, sheet: any)
 		sites = DepthMap.new(map.layout, map.plan, map.loot, sheet.seed),
 		level = level,
 		load = Workload.plan(level, sheet.seed),
-		crew = math.clamp(#Players:GetPlayers(), 1, 4),
+		crew = math.clamp(#Players:GetPlayers() - (if sheet.shift then 1 else 0), 1, 4),
 		open = false,
 		live = true,
 		access = Access.new(),

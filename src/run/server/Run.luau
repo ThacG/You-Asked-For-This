@@ -4,18 +4,19 @@
 -- Once a run a contract that failed leads to Excuse, and from there to Vote or Ended.
 -- Items live in Ledger and the job itself in Contract. Nothing here knows about Roblox.
 local Modes = require(game:GetService("ReplicatedStorage").Common.Modes)
+local Shift = require(game:GetService("ReplicatedStorage").Run.MonsterShift)
 local Run = {}
 
-export type Phase = "Boarding" | "Ballot" | "Write" | "Reveal" | "Travel" | "Contract" | "Excuse" | "Vote" | "Ended"
+export type Phase = "Boarding" | "Pick" | "Break" | "Ballot" | "Write" | "Reveal" | "Travel" | "Contract" | "Excuse" | "Vote" | "Ended"
 export type Outcome = "Returned" | "Failed" | "Closed"
 export type Mate = { id: any, seat: number, here: boolean }
 export type Sheet = { depth: number, pay: number, [string]: any }
 -- Who fills which blank, and the job that comes out of the words. Both come from the caller.
-export type Desk = { quick: ((number, number) -> { any })?, share: (crew: { any }, turn: number) -> { [string]: any }, compose: (seed: number, depth: number, crew: number, words: { [string]: any }) -> Sheet, daily: ((day: number, crew: number) -> Sheet)? }
+export type Desk = { monster: any?, quick: ((number, number) -> { any })?, share: (crew: { any }, turn: number) -> { [string]: any }, compose: (seed: number, depth: number, crew: number, words: { [string]: any }) -> Sheet, daily: ((day: number, crew: number) -> Sheet)? }
 export type Saved = { mode: string?, id: string, capsule: string, crew: { any }, depth: number, damage: number, done: number, pot: number, seed: number, resume: Phase, sheet: Sheet?, status: string, missed: boolean?, daily: number?, excused: number? } -- daily: the day of a contract of the day, see Daily. excused: see Run
 export type Run = {
 	rules: any,
-	mode: Modes.Mode,
+	mode: Modes.Mode, shift: any?,
 	offers: { any }?,
 	desk: Desk,
 	id: string,
@@ -46,7 +47,7 @@ export type Run = {
 }
 
 local function build(rules: any, desk: Desk, saved: Saved, now: number, wait: number): Run
-	local mode = Modes.find(saved.mode) or Modes.Endless
+	local mode = Modes.find(saved.mode, saved.mode == "Monster" and desk.monster ~= nil) or Modes.Endless
 	-- Plan the maps before seating anybody, so the crew gets the full ten seconds.
 	local offers = if mode.ballot and not saved.sheet and desk.quick then desk.quick(saved.seed, #saved.crew) else nil
 	local crew = {}
@@ -54,6 +55,7 @@ local function build(rules: any, desk: Desk, saved: Saved, now: number, wait: nu
 		crew[seat] = { id = id, seat = seat, here = false }
 	end
 	return {
+		shift = if mode.id == "Monster" then (saved :: any).shift or Shift.new(saved.crew, saved.seed) else nil,
 		mode = mode, offers = offers, rules = rules, desk = desk, id = saved.id, capsule = saved.capsule, crew = crew,
 		depth = saved.depth, damage = saved.damage, done = saved.done, pot = saved.pot, seed = saved.seed,
 		phase = "Boarding", resume = saved.resume, endsAt = now + wait, settleAt = nil, votes = {},
@@ -93,7 +95,7 @@ function Run.save(run: Run): Saved
 		resume = "Travel"
 	end
 	return {
-		mode = run.mode.id, id = run.id, capsule = run.capsule, crew = crew, depth = run.depth, damage = run.damage, done = run.done, pot = run.pot,
+		shift = if run.shift then Shift.save(run.shift) else nil, mode = run.mode.id, id = run.id, capsule = run.capsule, crew = crew, depth = run.depth, damage = run.damage, done = run.done, pot = run.pot,
 		seed = run.seed, resume = resume, sheet = plain(run.sheet), status = run.outcome or "Running", missed = run.missed or nil, excused = run.excused, daily = run.daily,
 		notes = if next(run.notes) then table.clone(run.notes) else nil,
 	} :: any
@@ -161,6 +163,7 @@ function Run.arrive(run: Run, id: any, now: number): number?
 		return nil
 	end
 	mate.here = true
+	if run.shift then Shift.join(run.shift, id) end
 	if run.phase == "Boarding" then
 		run.endsAt = math.min(run.endsAt :: number, now + (run.mode.board or run.rules.BoardWait))
 		if #Run.here(run) == #run.crew and (not run.mode.ballot or run.sheet ~= nil) then
@@ -228,6 +231,8 @@ function Run.vote(run: Run, id: any, choice: any, now: number): boolean
 	local mate = Run.mate(run, id)
 	if not mate or not mate.here then
 		return false
+	elseif run.phase == "Pick" then
+		return Shift.choose(run.shift, id, choice, now)
 	elseif run.phase == "Ballot" then
 		if now >= (run.endsAt :: number) or (choice ~= 1 and choice ~= 2 and choice ~= 3) then return false end
 		run.votes[id] = choice
@@ -287,6 +292,15 @@ function Run.settleContract(run: Run, result: string, forced: boolean, now: numb
 		return false
 	end
 	run.damage += if forced then 1 else 0
+	if run.shift then
+		local s = run.shift
+		Shift.step(s, now, Run.here(run), result == "won")
+		Shift.finish(s, result == "won", run.sheet, run.desk.monster.xp(run.sheet), Run.here(run))
+		if result == "won" then run.done += 1 end
+		run.sheet = nil
+		if s.turn >= #s.order then finish(run, "Returned") else enter(run, "Break", 6, now) end
+		return true
+	end
 	if result == "won" then
 		run.done += 1
 		run.pot += math.floor((run.sheet :: Sheet).pay * (share or 1) + 0.5)
@@ -340,6 +354,31 @@ function Run.tick(run: Run, now: number): string?
 	end
 	if now < due or run.phase == "Ended" then
 		return nil
+	elseif run.shift and (run.phase == "Break" or (run.phase == "Boarding" and not run.sheet)) then
+		local here = Run.here(run)
+		if #here < 2 then
+			if #here == 1 and not run.shift.waited then
+				run.shift.waited, run.endsAt = true, now + run.rules.BoardWait
+				return nil
+			end
+		else
+			run.shift.waited = nil
+			if run.resume == "Pick" and run.phase == "Boarding" then
+				run.shift.untilPick = now + Shift.Pick
+				enter(run, "Pick", Shift.Pick, now)
+				return "pick"
+			elseif Shift.deal(run.shift, here, now) then
+				enter(run, "Pick", Shift.Pick, now)
+				return "pick"
+			end
+		end
+		finish(run, "Returned")
+		return "returned"
+	elseif run.phase == "Pick" then
+		run.sheet = Shift.sheet(run.shift, run.desk.monster.compose, #run.crew)
+		enter(run, "Reveal", 3, now)
+		run.shown = true
+		return "reveal"
 	elseif run.phase == "Boarding" then
 		if #Run.here(run) == 0 then
 			finish(run, "Failed")
@@ -377,6 +416,7 @@ function Run.tick(run: Run, now: number): string?
 			return nil
 		end
 		enter(run, "Contract", nil, now)
+		if run.shift then Shift.open(run.shift, now) end
 		return "open"
 	elseif run.phase == "Vote" then
 		if Run.count(run, "Deeper") <= Run.count(run, "Return") then

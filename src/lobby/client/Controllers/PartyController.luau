@@ -135,6 +135,7 @@ local actions: Ui.Actions = {
 		local current = Modes.find(form.mode, studio) or Modes.Endless
 		local index = table.find(Modes.List, current) or 1
 		local nextMode = Modes.List[index % #Modes.List + 1]
+		if studio then form.max = math.max(form.max, nextMode.from) end
 		form.mode = if nextMode.unfinished and not studio then "Endless" else nextMode.id
 		form.daily = false
 		refresh()
@@ -145,7 +146,7 @@ local actions: Ui.Actions = {
 		refresh()
 	end,
 	create = function()
-		if Modes.find(form.mode) then send("Create", form.max, form.access, form.daily, form.mode) end
+		if Modes.find(form.mode, studio and form.mode == "Monster") then send("Create", form.max, form.access, form.daily, form.mode) end
 	end,
 	start = function()
 		send("Start")

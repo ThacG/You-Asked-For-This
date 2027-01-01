@@ -3,7 +3,7 @@
 local HttpService = game:GetService("HttpService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
-local StateService = {}
+local StateService = { Hunt = nil :: any }
 local folder: Configuration, notice: RemoteEvent
 
 function StateService.Init()
@@ -23,6 +23,8 @@ function StateService.Init()
 	StateService.Zoo.Name, StateService.Zoo.Parent = "Zoo", folder
 	StateService.Gear = Instance.new("RemoteEvent") -- what an item or ability does, to every screen, see Gears/Reach
 	StateService.Gear.Name, StateService.Gear.Parent = "Gear", folder
+	StateService.Hunt = Instance.new("RemoteEvent")
+	StateService.Hunt.Name, StateService.Hunt.Parent = "Hunt", folder
 	notice = Instance.new("RemoteEvent")
 	notice.Name, notice.Parent = "Notice", folder
 	folder.Parent = ReplicatedStorage

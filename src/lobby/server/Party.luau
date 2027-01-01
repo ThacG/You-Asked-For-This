@@ -66,7 +66,7 @@ function Party.leave(party: Party, player: any): boolean
 	return true
 end
 
-function Party.create(party: Party, player: any, max: any, access: any, now: number, daily: any?, modeId: any?): boolean -- daily: the contract of the day instead of their own words
+function Party.create(party: Party, player: any, max: any, access: any, now: number, daily: any?, modeId: any?, studio: boolean?): boolean -- daily: the contract of the day instead of their own words
 	if party.phase ~= "Setup" or party.host ~= player then
 		return false
 	elseif type(max) ~= "number" or max % 1 ~= 0 or max < 1 or max > party.rules.MaxPlayers then
@@ -74,7 +74,7 @@ function Party.create(party: Party, player: any, max: any, access: any, now: num
 	elseif access ~= "Public" and access ~= "Friends" and access ~= "Private" then
 		return false
 	end
-	local mode = Modes.find(modeId)
+	local mode = Modes.find(modeId, studio and modeId == "Monster")
 	if not mode or max < mode.from or max > mode.to or (daily == true and not mode.form) then
 		return false
 	end
@@ -103,7 +103,7 @@ function Party.seal(party: Party, now: number)
 end
 
 function Party.startNow(party: Party, player: any, now: number): boolean
-	if party.phase ~= "Filling" or party.host ~= player then
+	if party.phase ~= "Filling" or party.host ~= player or (party.mode == "Monster" and #party.members < 2) then
 		return false
 	end
 	Party.seal(party, now)
@@ -115,6 +115,9 @@ function Party.tick(party: Party, now: number): string?
 	if not party.endsAt or now < party.endsAt then
 		return nil
 	elseif party.phase == "Setup" then
+		Party.reset(party)
+		return "expired"
+	elseif party.mode == "Monster" and #party.members < 2 then
 		Party.reset(party)
 		return "expired"
 	elseif party.phase == "Filling" then

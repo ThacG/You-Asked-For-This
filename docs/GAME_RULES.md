@@ -12,6 +12,20 @@ The leader picks the mode when creating a party. Everyone can see it above the p
 - The small maps are one-floor outdoor layouts up to eight by eight squares of 40 studs. The finished places that qualify are Beach, Forest, Desert, Graveyard, Farm, Moon, Underwater and Volcano. The clock uses the generated route to the farthest point and back with one minute for the task and any lock. It runs for five to six minutes. Even an extension stops at six minutes from opening. Overtime is left off these slips.
 - From the first seat allow up to six seconds to board, ten to vote, two to show the winning slip and three to travel. The opening target is within 30 seconds, including map building. The whole shift aims for five to eight minutes. At the end each player chooses ANOTHER SHIFT for a new ballot with those staying, or LOBBY.
 
+### Monster shift (Studio only, awaiting play)
+
+Two to four players take one turn each as the monster in seeded order. In Studio set Workspace.DevMode to Monster and DevCrew to 2, 3 or 4. The same party, contract, gear, index, loot and pay services are used. Each round is a four-minute catch contract for a duck. For testing, the supermarket and beach alternate. There is no vote to go deeper.
+
+- The hunter has ten seconds to choose one of three different monsters. The first is selected to start. The crew gets twenty seconds from opening before the hunter can move or attack. Move with WASD, the left stick or a drag on the left. Look with the mouse, right stick or a drag on the right. Click or RT attacks. Q or LT uses the special. Both actions have touch buttons.
+- Dinosaur bites and charges (12 seconds to recharge). Ghost chills and vanishes (14). Clown honks in a circle (10). Werewolf claws and howls to slow nearby runners (15). Zombie grabs and lunges (8). Zombie is the existing hunter the word list gives for chef.
+- A clean attack catches one person. Cover, safe areas, gear and the usual hit protection count. Get up back aboard after 15 seconds or sooner if carried home. In a duel the first aid intern brings this down to eight seconds. Everybody down at once does not end the round.
+- No catch within 30 studs of the door. After five seconds inside that line, or immediately within 12 studs of a fallen colleague, the hunter is moved away. Noise rings follow the existing hearing rules, including running, doors and dropped objects. Standing still or sneaking hides a character beyond 13 studs on the hunter's screen. Roblox still replicates these characters. A modified client can read their positions.
+- The monster gets 45 points per catch and one per second the duck is off the capsule. Deliver and leave to win as crew. Each crew member earns 360 minus those seconds for a win, prorated for time present. Highest score wins MONSTER OF THE MONTH. Seeded order breaks ties. A six-second score break separates turns.
+- Both sides earn the depth-one contract rate for their time playing together. Five minutes earn one full share of that contract's pay and one full contract's experience. The final receipt rounds once and includes ordinary loot. This rate needs a playtest against Quick shift.
+- A disconnected hunter stops until they return. The clock continues. Returning players keep their role and scores. Absent turns move behind present players, and late practice arrivals take the next unused seat and join the end of the order. If fewer than two remain between rounds, the capsule waits a boarding interval before settling. ANOTHER SHIFT starts a fresh order and score.
+
+The rules live in `MonsterShift.luau`, with `Run.luau` advancing the same run and `MonsterDriver.luau` driving the hunter. The native picker and scoreboard follow `assets/previews/Concept_Paper_A.jpg`. Existing attack sounds are DinosaurSnap, GhostWail, ClownHonk, WolfClaws and ZombieGrab. A separate Chef would need its own attack and special sounds. The intern rescue and round handoff have no dedicated cue yet.
+
 ## A run
 
 These steps describe Endless.

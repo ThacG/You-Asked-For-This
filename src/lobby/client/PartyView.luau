@@ -250,7 +250,8 @@ function PartyView.new(gui: ScreenGui, act: Ui.Actions): Ui.View
 		rule.Text = (PartyText.Access :: any)[model.access].line
 		local mode = Modes.find(model.mode, game:GetService("RunService"):IsStudio()) or Modes.Endless
 		modeName.Text, line.Text = mode.name:upper(), mode.line
-		create.set(not mode.unfinished, if mode.unfinished then PartyText.Preview else "CREATE PARTY")
+		local preview = mode.unfinished and mode.id ~= "Monster"
+		create.set(not preview and model.max >= mode.from, if preview then PartyText.Preview elseif model.max < mode.from then "NEEDS TWO" else "CREATE PARTY")
 		today.set(true, nil, if model.daily then CUT.Lilac else PALE)
 		todayTick.base.Visible = model.daily
 	end
@@ -263,7 +264,7 @@ function PartyView.new(gui: ScreenGui, act: Ui.Actions): Ui.View
 		capsule.Text = model.roomName
 		stubTitle.Text, stubClock.Text = words.title, if moving then words.line else PartyText.clock(model.seconds)
 		stubClock.TextSize = if moving then 27 else 40
-		chip.Text = if model.daily then PartyText.DailyChip elseif model.mode == "Quick" then "QUICK" else (PartyText.Access :: any)[model.access].title
+		chip.Text = if model.daily then PartyText.DailyChip elseif model.mode == "Monster" then "MONSTER" elseif model.mode == "Quick" then "QUICK" else (PartyText.Access :: any)[model.access].title
 		count.Text = `{#model.members} OF {model.max}`
 		for k, place in seats do
 			local member = model.members[k]

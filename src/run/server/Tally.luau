@@ -128,7 +128,7 @@ function Tally.contract(everybody: { any }, sheet: any, won: boolean)
 	local xp = Levels.contract(tonumber(sheet.hard) or Levels.Middle, sheet.depth or 1, won)
 	for _, who in everybody do
 		local one = person(who)
-		one.xp += xp
+		if not sheet.shift then one.xp += xp end
 		one.won += if won then 1 else 0
 		one.lost += if won then 0 else 1
 		local place = sheet.spec and sheet.spec.location

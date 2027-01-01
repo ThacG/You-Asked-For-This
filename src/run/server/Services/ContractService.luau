@@ -1138,7 +1138,7 @@ local function hit(player: Player, now: number)
 end
 
 -- A creature got somebody. It costs health and nothing else, except that a charge also throws you.
-local function strike(player: Player, how: string, away: Vector3, share: number?) -- share: how much of the damage, from the monster's size
+local function strike(player: Player, how: string, away: Vector3, share: number?, catch: boolean?) -- share: how much of the damage, from the monster's size
 	local now = workspace:GetServerTimeNow()
 	local root, humanoid = Body.root(player), Body.humanoid(player)
 	if not ContractService.IsOpen() or not root or not humanoid or now - (hitAt[player] or 0) < RunConfig.HitRest or CapsuleService.Contains(root.Position) or CurseService.Safe(player) then
@@ -1156,7 +1156,7 @@ local function strike(player: Player, how: string, away: Vector3, share: number?
 	if hurts[1] > 0 then -- a howl is only a howl
 		hitAt[player] = now
 		Depth.Hurt(player)
-		humanoid:TakeDamage(pain(hurts[1] * (share or 1)))
+		humanoid:TakeDamage(if catch then humanoid.Health else pain(hurts[1] * (share or 1)))
 	end
 	if hurts.slow then
 		player:SetAttribute("SlowUntil", now + hurts.slow)
@@ -1170,6 +1170,8 @@ local function strike(player: Player, how: string, away: Vector3, share: number?
 	end
 	Extras.call("Run", "Struck", player, how)
 end
+
+ContractService.ShiftStrike = strike
 
 local function dangers(crew: { Player }, now: number)
 	for _, player in crew do
@@ -1335,6 +1337,10 @@ function ContractService.Step(crew: { Player }, now: number): string?
 	Guard.run("Compass", CompassService.Step, crew, now, if wanted and body then body.Position else nil, state == "Floor" or ObjectiveService.Id() ~= "Catch", map and map.folder)
 	Guard.run("Curse", CurseService.Step, now)
 	local counted = count(crew)
+	if sheet.shift and counted.alive == 0 and now < round.deadline then
+		round.leaveAt = nil
+		return nil
+	end
 	if counted.alive == 0 and sheet.extra and sheet.extra.free then -- they wake up in the capsule
 		return nil
 	end
