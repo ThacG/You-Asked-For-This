@@ -19,6 +19,15 @@ local RunConfig = {
 	RevealStep = 1.1, -- for every line of the finished contract
 	RevealRest = 2.2, -- to read all of it
 	RevealSkip = 3, -- the same after a skip, when every line appears at once
+	-- The excuse after a failed contract, see Excuse
+	ExcuseWait = 1.6, -- the doors shut and everybody is back in their seat
+	ExcuseTime = 20,
+	ExcuseGrace = 1.5, -- words sent at the last moment may arrive this late
+	ExcuseMore = 10, -- somebody who takes over a blank gets at least this long
+	ExcuseThink = 3, -- how long the AI may take to laugh
+	ExcuseStep = 0.8, -- from one stamp to the next
+	ExcuseRest = 4.5, -- to read the answer
+	ExcuseMost = 150, -- after this it is refused, whatever went wrong
 	VoteTime = 30,
 	SettleTime = 3, -- once everyone has voted, this long to change their mind
 	AfterTime = 60, -- to choose between another run and the lobby. Whoever says nothing goes to the lobby

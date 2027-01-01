@@ -545,6 +545,20 @@ end
 -- pass: its number as text. ticket: the receipt of Roblox, or "credit:" and a number of ours.
 
 -- The newest state. read may be a few seconds behind, because Roblox remembers what a server has read.
+-- An excuse the crew wrote, under its short name, see Excuse. Only the last ones are kept.
+function Profile.excuse(userId: number, short: string): Shop.Profile
+	return change(userId, function(now)
+		local list = { short }
+		for _, old in (now :: any).excuses do
+			if old ~= short and #list < 20 then
+				table.insert(list, old)
+			end
+		end
+		(now :: any).excuses = list
+		return true
+	end)
+end
+
 function Profile.look(userId: number): Shop.Profile
 	return change(userId, function()
 		return false

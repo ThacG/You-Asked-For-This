@@ -8,6 +8,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Body = require(script.Parent.Parent.Body)
 local Bothers = require(ReplicatedStorage.Run.Bothers)
 local CapsuleService = require(script.Parent.CapsuleService)
+local CareService = require(script.Parent.CareService)
 local CreatureService = require(script.Parent.CreatureService)
 local Floor = require(script.Parent.Parent.Floor)
 local Grid = require(script.Parent.Parent.Creatures.Grid)
@@ -231,6 +232,7 @@ local function toss(now: Job, player: Player, root: BasePart)
 	now.map.folder:SetAttribute("Ball", string.format("%.1f,%.1f,%.1f;%.1f,%.1f,%.1f;%d", at.X, at.Y, at.Z, to.X, to.Y, to.Z, now.balls))
 	if hit and hit.player then
 		StateService.Tell(hit.player, "SnowHit")
+		CareService.Hurt(hit.player)
 		StateService.Tell(player, "SnowThrown", hit.player.DisplayName)
 	elseif hit then
 		if clock >= (now.fed[hit.hunter] or 0) then

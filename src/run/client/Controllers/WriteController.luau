@@ -175,7 +175,7 @@ local function drawForm()
 	local done = handedIn or sent
 	hint.Text = if #Players:GetPlayers() > 1 then "One word each. Keep it secret." else "One word each. The dice helps."
 	Ui.show(form, home(), #list > 0 and not done, Vector2.new(0, -14))
-	game:GetService("ProximityPromptService").Enabled = not form.Visible -- nothing to press behind the form
+	game:GetService("ProximityPromptService").Enabled = not form.Visible and State.get("Phase") ~= "Excuse" -- nothing to press behind the form, this one or the excuse
 end
 
 -- The finished contract ---------------------------------------------------------------------------------------

@@ -7,6 +7,7 @@ local RunService = game:GetService("RunService")
 local Body = require(script.Parent.Parent.Body)
 local CapsuleService = require(script.Parent.CapsuleService)
 local Capsules = require(ReplicatedStorage.Common.Capsules)
+local CareService = require(script.Parent.CareService)
 local CarryService = require(script.Parent.CarryService)
 local Contract = (require :: any)(ReplicatedStorage.Contracts.Contract)
 local CreatureArt = require(ReplicatedStorage.Run.CreatureArt)
@@ -155,6 +156,7 @@ end
 
 -- The caught bird fills both arms, waits on the floor where it was put down, or stands on the control once it is aboard.
 local function place(player: Player?, at: CFrame?)
+	CareService.Moved(carrier, player, delivered)
 	local body = bird and bird.PrimaryPart
 	if carrier then
 		carrier:SetAttribute("Carrying", nil)
@@ -218,6 +220,7 @@ local function pop()
 		return Giant.safe(sx, sz, 6)
 	end, Random.new())
 	mine:SetAttribute("PopAt", at)
+	CareService.Say("Itself")
 	mine:SetAttribute("Pop", (mine:GetAttribute("Pop") or 0) + 1) -- last, because clients wait for this one
 	place(nil, map.place(Vector3.new(if spot then spot.x else x, 0, if spot then spot.z else z)))
 	CreatureService.Noise("Clatter", at, Lifting.Loud)
@@ -259,8 +262,12 @@ function ContractService.PutDown(player: Player, byHand: boolean?): boolean -- b
 	end
 	local catcher = if Toys.throws(habit(), byHand) and root then catcherFor(player, root) else nil
 	if catcher then
+		CareService.Say("Throw")
 		throw(player, (Body.root(catcher) :: BasePart).Position, catcher)
 		return true
+	end
+	if byHand then
+		CareService.Say("Hand")
 	end
 	place(nil, if root then root.CFrame * CFrame.new(0, 0, -1.5) else last[player.UserId].at)
 	return true
@@ -586,6 +593,7 @@ function ContractService.Hatch(player: Player)
 	if not pace or carrier ~= player or not bird then
 		return
 	end
+	CareService.Say("Itself")
 	place(nil, (Body.root(player) :: BasePart).CFrame * CFrame.new(0, 0, 3))
 	local x, z = toMap((bird :: Model):GetPivot().Position)
 	led, leader, leaderBody = Toys.led(x, z), player.UserId, player.Character
@@ -601,6 +609,7 @@ function ContractService.Relay()
 	if not bird or delivered then
 		return
 	end
+	CareService.Say("Itself")
 	local nest = Toys.furthest(map.plan.loot) or map.plan.chicken
 	place(nil, map.place(Vector3.new(nest.x, 0, nest.z)))
 end
@@ -954,6 +963,7 @@ function ContractService.Load(newSheet: any)
 	prompt.Parent = body
 	prompt.Triggered:Connect(ContractService.Catch);
 	(bird :: Model).Parent = map.folder
+	CareService.Load(sheet)
 	if sheet.task ~= "Catch" then
 		prompt.Enabled, prompt.ActionText = false, "Pick up"
 		ObjectiveService.Load(bird :: Model)
@@ -1233,6 +1243,7 @@ local function wriggle(now: number)
 	elseif event == "Settle" then
 		StateService.Tell(holder :: Player, "Settled")
 	elseif event == "Jump" then
+		CareService.Say("Itself")
 		place(nil, (root :: BasePart).CFrame * CFrame.new(0, 0, -2))
 		StateService.Tell(holder :: Player, "JumpedDown")
 	end
@@ -1316,6 +1327,7 @@ function ContractService.Step(crew: { Player }, now: number): string?
 	if not Depth.Locked() then
 		Guard.run("Trick", TrickService.Step, now, ContractService.Target(), carrier, ObjectiveService.Owns())
 	end
+	Guard.run("Care", CareService.Step, now, bird, if delivered then nil else carrier, ContractService.Target(), ObjectiveService.Catchable() and not Depth.Locked(), ContractService.Left(now), crew)
 	Guard.run("Strike", StrikeService.Step, now)
 	-- Only what may be caught or carried. While a task is being worked on ObjectiveService says itself where it goes on.
 	local state, body = ContractService.Target(), bird and bird.PrimaryPart
@@ -1392,7 +1404,13 @@ function ContractService.Start()
 			end
 		end
 	end
-	TaleService.Deliver, TaleService.Hold = deliver, place
+	TaleService.Deliver = deliver
+	TaleService.Hold = function(player, at)
+		if not player then
+			CareService.Say("Itself")
+		end
+		place(player, at)
+	end
 	CreatureService.Hit = strike
 	CreatureService.Golden = ProblemService.Golden
 	CreatureService.Drop = function(player)
@@ -1434,7 +1452,12 @@ function ContractService.Start()
 	SmashService.Gone = StorageService.Settle
 	ProblemService.Hit = crush
 	ProblemService.Extend = ContractService.Extend
-	TrickService.Hit = trick
+	TrickService.Hit = function(player, damage, why, away)
+		CareService.Mercy = true -- its own fault
+		local done = trick(player, damage, why, away)
+		CareService.Mercy = false
+		return done
+	end
 	TrapService.Hit = function(player, damage, why, away)
 		if TrickService.Shades(player, why) then
 			StateService.Tell(player, "Shaded")
@@ -1470,12 +1493,16 @@ function ContractService.Start()
 		local body = bird and bird.Parent and bird.PrimaryPart
 		return if body and not delivered then body.Position else nil
 	end
-	TrickService.Throw = throw
+	TrickService.Throw = function(player, to)
+		CareService.Say("Itself")
+		throw(player, to)
+	end
 	TrickService.Hatch = ContractService.Hatch
 	TrickService.Light = light
 	TrickService.Fall = fell
 	TrickService.Relay = ContractService.Relay
 	TrickService.Drop = function(player)
+		CareService.Say("Itself")
 		ContractService.PutDown(player)
 	end
 end

@@ -7,7 +7,7 @@ local Index = require(script.Parent.Index)
 local RunText = require((ReplicatedStorage.Run :: any).RunText) :: any
 local Difficulty = require((ReplicatedStorage.Run :: any).Difficulty) :: any
 
-export type Kind = "Count" | "Time" | "Money" | "Distance" | "Word" | "Item"
+export type Kind = "Count" | "Time" | "Money" | "Distance" | "Word" | "Item" | "Stars"
 export type Row = { id: string, group: string, name: string, kind: Kind, tally: string?, top: boolean? } -- tally: what Tally counts in a run for it. top: the best of all runs, not the sum
 export type Thing = { k: string, v: number, m: { string }? } -- as in the storage of a player
 
@@ -31,6 +31,7 @@ Stats.List = {
 	{ id = "objectives", group = "Contracts", name = "Objectives done", kind = "Count" },
 	{ id = "objective", group = "Contracts", name = "Favourite objective", kind = "Word" },
 	{ id = "jobs", group = "Contracts", name = "Side jobs", kind = "Count", tally = "Job" },
+	{ id = "stars", group = "Contracts", name = "Average review", kind = "Stars", tally = "Stars" }, -- the sum is saved, see Stats.Reviews
 	{ id = "place", group = "Contracts", name = "Favourite place", kind = "Word" },
 
 	{ id = "money", group = "Money", name = "Money now", kind = "Money" },
@@ -53,6 +54,7 @@ Stats.List = {
 	{ id = "tools", group = "Out there", name = "Tools used", kind = "Count", tally = "Tool" },
 	{ id = "awards", group = "Out there", name = "Crew awards", kind = "Count" },
 } :: { Row }
+Stats.Reviews = "reviews" -- how many stars were given is in stats.stars, how many times in here
 Stats.Rows = {} :: { [string]: Row }
 Stats.Of = {} :: { [string]: string } -- what Tally counts -> where it is saved
 for _, row in Stats.List do
@@ -61,6 +63,7 @@ for _, row in Stats.List do
 		Stats.Of[row.tally] = row.id
 	end
 end
+Stats.Of.Review = Stats.Reviews
 
 local STUD = 0.28 -- metres
 
@@ -77,7 +80,9 @@ function Stats.text(id: string, value: any): string
 		return if type(value) == "string" and value ~= "" then value else "None yet"
 	end
 	local number = tonumber(value) or 0
-	if row.kind == "Money" then
+	if row.kind == "Stars" then
+		return if number > 0 then string.format("%.1f of 5", number) else "None yet"
+	elseif row.kind == "Money" then
 		return "$" .. commas(number)
 	elseif row.kind == "Time" then
 		local minutes = number // 60
@@ -110,6 +115,7 @@ function Stats.view(profile: any, earned: number): { [string]: any }
 	end
 	view.time = view.lobbyTime + view.runTime
 	view.earned, view.spent, view.money = earned, profile.spent, math.max(0, earned - profile.spent)
+	view.stars = view.stars / math.max(1, tonumber(stats[Stats.Reviews]) or 0)
 	view.best = profile.best
 	view.index = Index.count(profile.index)
 	local kinds: { [string]: { [string]: number } } = { O = {}, B = {}, M = {} }

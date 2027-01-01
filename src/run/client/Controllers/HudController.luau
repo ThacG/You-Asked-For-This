@@ -20,6 +20,7 @@ local Mutations = require(ReplicatedStorage:WaitForChild("Common"):WaitForChild(
 local MoodController = require(script.Parent:WaitForChild("MoodController"))
 local RunConfig = require(ReplicatedStorage:WaitForChild("Run"):WaitForChild("RunConfig"))
 local Objectives = require(ReplicatedStorage.Run:WaitForChild("Objectives"))
+local Excuse = require(ReplicatedStorage:WaitForChild("Run"):WaitForChild("Excuse"))
 local RunText = require(ReplicatedStorage.Run:WaitForChild("RunText"))
 local Tricks = require(ReplicatedStorage.Run:WaitForChild("Tricks"))
 local State = require(Client:WaitForChild("State"))
@@ -278,6 +279,8 @@ local function goalText(phase: string, sheet: any): (string, string)
 			end
 		end
 		return RunText.Phases.Write, if table.find(writing.sent, me) and #waiting > 0 then `Waiting for {table.concat(waiting, ", ")}` else `Depth {State.get("Depth")} · You get what you ask for`
+	elseif phase == "Excuse" then
+		return RunText.Phases.Excuse, Excuse.status(State.list("Excuse"), State.list("Crew") or {}, Players.LocalPlayer.UserId)
 	elseif phase == "Reveal" then
 		return RunText.Phases.Reveal, "No returns, no refunds"
 	end
@@ -751,7 +754,8 @@ local function drawEnding(phase: string)
 	local color = if result.kind == "Returned" or result.kind == "Closed" then GREEN else INK_RED
 	local short = select(2, words[1]:gsub(" ", "")) == 1 -- two words get a line each and fill the stamp
 	endTitle.Text, endTitle.TextColor3, stampLine.Color = if short then (words[1]:gsub(" ", "\n")) else words[1], color, color
-	endLine.Text = words[2]
+	local review = if result.kind == "Returned" then State.list("Review") else nil -- only of a last contract that was won
+	endLine.Text = if review then `{review.stars} of 5 stars from {string.lower(review.by)}: "{review.own}"` else words[2]
 	endPay[1].Text, endPay[2].Text, endPay[3].Text = RunText.money(pay.own), RunText.money(pay.share), RunText.money(pay.total)
 	local choice = State.list("After")
 	local mine = choice and choice.picks[tostring(Players.LocalPlayer.UserId)]
@@ -964,7 +968,7 @@ function HudController.Start()
 	buildToast()
 	bindHands()
 	StarterGui:SetCoreGuiEnabled(Enum.CoreGuiType.Backpack, false) -- it listens to the same keys
-	State.on({ "Phase", "EndsAt", "Job", "Target", "Soon", "Crew", "Items", "Risk", "Pot", "Depth", "Sheet", "Writing", "Ending", "After", "Surprise", "Bonus", "Lock", "Task" }, draw)
+	State.on({ "Phase", "EndsAt", "Job", "Target", "Soon", "Crew", "Items", "Risk", "Pot", "Depth", "Sheet", "Writing", "Excuse", "Ending", "After", "Surprise", "Bonus", "Lock", "Task" }, draw)
 	Players.LocalPlayer:GetAttributeChangedSignal("AwardsOpen"):Connect(draw)
 	UserInputService:GetPropertyChangedSignal("PreferredInput"):Connect(draw)
 	for _, name in { "Carrying", "Slot", "Holding", "TaskBag", "PerkHands", "Watching", "Kit", "KitSlot", "Glide", "MapOpen", "CanPoint", "Light", "Item1", "Item2", "ItemLeft1", "ItemLeft2", "Skill1", "Skill2" } do

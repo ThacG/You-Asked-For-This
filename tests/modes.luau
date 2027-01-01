@@ -36,6 +36,13 @@ return function(Modes, Party, Run, Config, Encore)
 	assert(Run.tick(hard, 31) == "open" and Run.settleContract(hard, "wiped", false, 70))
 	assert(hard.phase == "Ended" and hard.pot == 0)
 
+	local sorry = Run.new(Config, desk, "sorry", "Stapler", { 11 }, 4, 0, nil, "Quick") -- a good excuse saves the shift, but there is no second contract
+	Run.arrive(sorry, 11, 10)
+	assert(Run.tick(sorry, 16) == "ballot" and Run.tick(sorry, 26) == "reveal" and Run.tick(sorry, 28) == "travel")
+	Run.ready(sorry)
+	assert(Run.tick(sorry, 31) == "open" and Run.settleContract(sorry, "missed", false, 70, 1, true) and sorry.phase == "Excuse")
+	assert(Run.excuse(sorry, true, 90) and sorry.phase == "Ended" and sorry.outcome == "Returned")
+
 	local ids = { 11, 22, 33 }
 	for shift = 1, 2 do
 		local run = Run.new(Config, desk, tostring(shift), "Stapler", ids, shift, 0, nil, "Quick")

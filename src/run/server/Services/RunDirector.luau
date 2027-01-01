@@ -15,6 +15,7 @@ local Perks = require(ServerScriptService.Common.Perks)
 local Blanks = require(ReplicatedStorage.Run.Blanks)
 local Body = require(script.Parent.Parent.Body)
 local CapsuleService = require(script.Parent.CapsuleService)
+local CareService = require(script.Parent.CareService)
 local CarryService = require(script.Parent.CarryService)
 local Contract = (require :: any)(ReplicatedStorage.Contracts.Contract)
 local ContractService = require(script.Parent.ContractService)
@@ -22,6 +23,7 @@ local CreatureService = require(script.Parent.CreatureService)
 local CurseService = require(script.Parent.CurseService)
 local Desk = require(script.Parent.Parent.Desk)
 local Encore = require(script.Parent.Parent.Encore)
+local ExcuseService = require(script.Parent.ExcuseService)
 local Fit = require(ReplicatedStorage.Run.Fit)
 local GaitService = require(script.Parent.GaitService)
 local GearService = require(script.Parent.GearService)
@@ -85,7 +87,7 @@ function desk.compose(...: any): any
 	return Extras.swap(compose(...), run)
 end
 local reading: { [Player]: boolean } = {} -- their form is at the filter
-local filteredAt: { [number]: number } = {} -- when each player last sent a word of their own
+local filteredAt: { [number]: number } = ExcuseService.FilteredAt -- when each player last sent a word of their own
 
 local function crew(): { Player }
 	local list = {}
@@ -349,6 +351,9 @@ local function publish()
 			ends = nil
 		end
 	end
+	if current.phase == "Excuse" then
+		ends = ExcuseService.EndsAt()
+	end
 	if holdUntil and ends and ends < clock() then
 		ends = nil -- the clock has nothing to count
 	end
@@ -513,11 +518,13 @@ local function close(result: string)
 			end
 		end
 	end)
-	Run.settleContract(current, result, forced, clock(), CarryService.Share(left) + bonus)
+	Run.settleContract(current, result, forced, clock(), CarryService.Share(left) + bonus, #crew() > 0 and not (current.sheet :: any).extra)
+	local tip = if result == "won" then Guard.run("Review", CareService.Close, current.sheet, current.pot - before, crew()) or 0 else 0
 	if result ~= "wiped" then
 		current.pot = math.max(before, current.pot - (Guard.run("Bill", ContractService.Bill) or 0)) -- the minibar is paid out of this pay, never out of older savings
 		current.pot += Guard.run("Settle", Depth.Settle, current.pot - before) or 0
 	end
+	current.pot += tip -- last, so that it is a share of the pay alone
 	if result == "won" and bonus > 0 then
 		for _, player in crew() do
 			StateService.Tell(player, "BonusPaid")
@@ -528,9 +535,12 @@ local function close(result: string)
 			StateService.Tell(player, "CrewLeft", math.floor(100 * (1 - CarryService.Share(left)) + 0.5))
 		end
 	end
-	if result ~= "wiped" then
+	if current.phase == "Excuse" then
+		Guard.run("Excuse", ExcuseService.Begin, current.sheet, result == "missed", current.seed + current.depth)
+	end
+	if result ~= "wiped" or current.phase == "Excuse" then
 		task.delay(1.1, function() -- once the doors are shut
-			if run == current and (current.phase == "Vote" or current.phase == "Ended") then
+			if run == current and (current.phase == "Vote" or current.phase == "Ended" or current.phase == "Excuse") then
 				ContractService.Unload()
 				for _, player in crew() do
 					ContractService.Prepare(player)
@@ -541,7 +551,7 @@ local function close(result: string)
 	Extras.call("Run", "Close", result, current, crew())
 	if current.phase == "Vote" then
 		saveHere()
-	else
+	elseif current.phase == "Ended" then
 		finish()
 	end
 end
@@ -667,6 +677,16 @@ local function step()
 			close(result)
 		end
 	end
+	if current.phase == "Excuse" then
+		local accepted = Guard.run("Excuse", ExcuseService.Step, crew())
+		if accepted ~= nil and Run.excuse(current, accepted, now) then
+			if current.phase ~= "Ended" then
+				saveHere()
+			else
+				finish()
+			end
+		end
+	end
 	for player, at in downUntil do
 		if now >= at or (current.phase ~= "Contract" and current.phase ~= "Ended") then
 			task.spawn(wake, player)
@@ -724,6 +744,12 @@ local function write(player: Player, raw: any)
 	end
 	if #new > 0 then
 		local passed: { string } = {}
+		local pause = (filteredAt[id] or -math.huge) + RunConfig.WriteAgain - clock()
+		if pause > 0 and pause < left - 1 then -- right after an excuse: their form lies there until the filter takes it
+			reading[player] = true
+			task.wait(pause)
+			reading[player] = nil
+		end
 		if clock() - (filteredAt[id] or -math.huge) >= RunConfig.WriteAgain then
 			filteredAt[id], reading[player] = clock(), true
 			local list = {}
@@ -814,6 +840,10 @@ local function onRequest(player: Player, action: any, first: any, second: any, t
 		vote(player, first)
 	elseif action == "Write" then
 		write(player, first)
+	elseif action == "Excuse" then
+		if (run :: Run.Run).phase == "Excuse" then
+			ExcuseService.Take(player, first)
+		end
 	elseif action == "Torch" then
 		if type(first) == "boolean" then
 			player:SetAttribute("TorchOff", first)
@@ -872,6 +902,7 @@ local function board(new: Run.Run, items: { Ledger.Item }, tally: any)
 	StateService.Set("RunId", new.id)
 	StateService.Set("Ending", nil)
 	StateService.Set("After", nil)
+	ExcuseService.Reset()
 	StateService.Set("DepthReport", nil)
 	StateService.Set("Practice", Vault.IsStandIn)
 	run = new

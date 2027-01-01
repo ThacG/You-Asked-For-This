@@ -21,7 +21,7 @@ export type Entry = { id: string, page: string, kind: string, of: string, name: 
 export type Page = { id: string, name: string, group: string, place: string?, entries: { string } } -- group: "Items", "Places", "Mutations", "World"
 export type Book = { [string]: { number } }
 export type Bonus = { sell: number, mutation: number, luck: { [string]: number } } -- all as shares: 0.02 is 2%. luck: by place
-export type Seen = { id: string, count: number, best: number, day: number }
+export type Seen = { id: string, count: number, best: number, day: number } -- best: for a thing to catch 1 once its wish was found, see Wishes
 export type View = { id: string, open: { Seen }, locked: { number } } -- locked: only how rare each of them is
 
 local Index = {}

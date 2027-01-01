@@ -29,7 +29,7 @@ function Ending.summary(record: Records.Record?, total: number, goods: Bank.Good
 		career = { xp = xp, won = run.done or 0 }
 	end
 	return {
-		depth = math.max(run.done or 0, if won then run.depth else run.depth - 1), contracts = run.done or 0, objectives = run.objectives or run.done or 0, value = value, won = won,
+		depth = math.max(run.done or 0, if won and (run :: any).excused ~= run.depth then run.depth else run.depth - 1), contracts = run.done or 0, objectives = run.objectives or run.done or 0, value = value, won = won,
 		career = career,
 	}
 end

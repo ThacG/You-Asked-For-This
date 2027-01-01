@@ -6,7 +6,7 @@ For whoever adds a target, a monster, a problem or a place, person or agent. One
 
 | New | Needs | Its own thing goes in |
 | --- | --- | --- |
-| Something to catch | A row in Creatures/Pets, PetArt, Fit.Targets, Contract.targets, Blanks and RunText (Pets, TargetTips), models, sounds only if none fits | A row in Tricks. How it runs belongs in Pets, what it does to the crew in TrickService, the looks in TrickController |
+| Something to catch | A row in Creatures/Pets, PetArt, Fit.Targets, Contract.targets, Blanks and RunText (Pets, TargetTips), its wish in Wishes, models, sounds only if none fits | A row in Tricks. How it runs belongs in Pets, what it does to the crew in TrickService, the looks in TrickController |
 | Monster | A row in Creatures/Kinds, Fit, Blanks, CrowdArt and RunText (its lines, MonsterTips, Notices), models, sounds | A new attack in Creatures/Moves, or a new way to hunt in Hunter, and its own row in Kinds.Hurts. What a hit leaves behind goes in CurseService, what flies through the air in CurseController, the pose in Rigs (style.cast) |
 | Problem | A row in Problems, Blanks and RunText (Twists, Signals) | ProblemService for what must be fair, ProblemController for the screen |
 | Place | A row in Backrooms/Themes, Styles, Places and Furniture, in Fit, Blanks, Contract.places, RunText.PlaceTips and MoodController.MOODS, a set of models in ShopDress | One mechanic that no other place has, such as the moving walls of the back office |

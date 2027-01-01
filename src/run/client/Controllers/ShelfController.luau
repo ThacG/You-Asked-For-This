@@ -229,7 +229,7 @@ function ShelfController.Start()
 	end)
 	State.on({ "Phase" }, function()
 		local phase = State.get("Phase")
-		if open and (phase == "Ended" or phase == "Write" or phase == "Reveal") then -- something else needs the whole screen
+		if open and (phase == "Ended" or phase == "Write" or phase == "Reveal" or phase == "Excuse") then -- something else needs the whole screen
 			set(nil)
 		end
 	end)

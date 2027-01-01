@@ -38,6 +38,15 @@ local function answers(): boolean
 		end
 		return false
 	end
+	if phase == "Excuse" then
+		local excuse, id = State.list("Excuse") :: any, Players.LocalPlayer.UserId
+		for half, owner in if excuse and excuse.stage == "Write" then excuse.asks else {} do
+			if owner == id and not (excuse.sent and excuse.sent[half]) then
+				return true
+			end
+		end
+		return false
+	end
 	return phase == "Reveal" or phase == "Vote" or phase == "Ended" -- after a run everybody chooses between another one and the lobby
 end
 

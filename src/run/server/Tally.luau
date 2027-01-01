@@ -167,17 +167,19 @@ function Tally.close(crew: { number }, items: { any }?, seed: number?): { [strin
 	for _, who in crew do
 		local one = person(who)
 		local n, index = {}, {} :: { [string]: { number } }
-		local clock = {}
+		local clock, wishes = {}, {}
 		for name, value in one.n do
 			local day = string.match(name, "^Day(%d+)$")
 			if day then
 				clock[day] = math.floor(value)
+			elseif string.sub(name, 1, 4) == "Wish" then
+				wishes["C" .. string.sub(name, 5)] = true
 			else
 				n[name] = math.floor(value + 0.5)
 			end
 		end
 		for entry, count in one.open do
-			index[entry] = { count, 0 }
+			index[entry] = { count, if wishes[entry] then 1 else 0 } -- a thing to catch has no price, so 1 says that its wish was found
 		end
 		out[id(who)] = { n = n, xp = one.xp, won = one.won, lost = one.lost, places = table.clone(one.places), index = index, home = 0, clock = clock }
 	end
@@ -226,9 +228,25 @@ export type Look = { x: number, y: number, z: number, inside: boolean, air: bool
 local tracks: { [string]: Look } = {}
 local cameIn: { [string]: number } = {} -- when each of them last came back in, in looks since the doors opened
 local looked, anybody = 0, false -- anybody: somebody has gone out
+local atDoors: { [string]: number } = {} -- what the whole crew had counted by then
+
+local function together(): { [string]: number }
+	local sum = {}
+	for _, one in state.people do
+		for name, value in one.n do
+			sum[name] = (sum[name] or 0) + value
+		end
+	end
+	return sum
+end
 
 function Tally.doors() -- they open for a new contract
-	tracks, cameIn, looked, anybody = {}, {}, 0, false
+	tracks, cameIn, looked, anybody, atDoors = {}, {}, 0, false, together()
+end
+
+-- How much the whole crew has counted of something in this contract.
+function Tally.since(what: string): number
+	return (together()[what] or 0) - (atDoors[what] or 0)
 end
 
 local JUMP, NEAR, FAR = 40, 30, 90 -- studs: a larger step is a teleport. Colleagues closer than NEAR are company, further than FAR is alone.

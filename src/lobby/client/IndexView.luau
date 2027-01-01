@@ -10,6 +10,7 @@ local Items = require(Common:WaitForChild("Items")) :: any
 local Jokes = require(Common:WaitForChild("Jokes"))
 local Mutations = require(Common:WaitForChild("Mutations")) :: any
 local OfficeText = require(ReplicatedStorage:WaitForChild("Lobby"):WaitForChild("OfficeText"))
+local Wishes = require(ReplicatedStorage:WaitForChild("Run"):WaitForChild("Wishes"))
 local Client = script.Parent
 local Icons = require(Client:WaitForChild("Icons"))
 local ItemCard = require(Client:WaitForChild("ItemCard"))
@@ -394,6 +395,10 @@ function IndexView.new(gui: ScreenGui, act: Act): View
 				table.insert(list, { WORDS.Best, Kit.money(seen.best) })
 			end
 			line.Text = entry.line or Jokes[entry.of] or ""
+			local wish = if entry.kind == "C" then Wishes.of(entry.of) else nil
+			if wish then
+				line.Text = if seen.best > 0 then wish.index else WORDS.Wish
+			end
 		else
 			unknown()
 			local gain = Index.Prizes[spot.rank]

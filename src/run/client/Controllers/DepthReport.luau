@@ -14,7 +14,7 @@ local ROWS = { { "Target", "Contract" }, { "Jobs", "Side jobs" }, { "Loot", "Loo
 -- The HUD calls this once its screen is there. Not Start, because the loader calls that by itself.
 function Report.Attach(gui: ScreenGui)
 	local board, sheet = Jobs.Board(gui, "Receipt", UDim.new(1, -12), 72), nil :: Frame?
-	State.on({ "Phase", "DepthReport" }, function()
+	State.on({ "Phase", "DepthReport", "Review" }, function()
 		if sheet then
 			sheet:Destroy()
 			sheet, board.Visible = nil, false
@@ -30,6 +30,11 @@ function Report.Attach(gui: ScreenGui)
 			if i == 1 or money > 0 then
 				table.insert(lines, { row[2], money })
 			end
+		end
+		local review = State.list("Review")
+		if review and review.tip > 0 then
+			sum += review.tip
+			table.insert(lines, { "Tip", review.tip })
 		end
 		local row = if #lines > 3 and gui.AbsoluteSize.Y < 500 then 18 else ROW -- a long one stays clear of the vote on a phone
 		local high = 34 + row * #lines + 30
