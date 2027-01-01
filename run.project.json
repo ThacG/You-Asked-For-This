@@ -51,7 +51,8 @@
           },
           "Obey": {
             "$path": "src/lobby/client/Obey.luau"
-          }
+          },
+          "BossTalk": { "$path": "src/lobby/client/BossTalk.luau" }
         }
       }
     },
