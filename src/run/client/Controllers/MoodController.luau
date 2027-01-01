@@ -20,6 +20,7 @@ local Sfx = require(Client:WaitForChild("Sfx"))
 local SceneryController = require(script.Parent:WaitForChild("SceneryController"))
 local State = require(Client:WaitForChild("State"))
 local Weather = require(Client:WaitForChild("Weather"))
+local Vehicles = require(game:GetService("ReplicatedStorage"):WaitForChild("Run"):WaitForChild("Vehicles"))
 local Settings = require(game:GetService("ReplicatedStorage"):WaitForChild("Common"):WaitForChild("Settings"))
 local Shop = require(game:GetService("ReplicatedStorage"):WaitForChild("Common"):WaitForChild("Shop"))
 local Obey = require(script.Parent.Parent:WaitForChild("Obey"))
@@ -437,7 +438,10 @@ local function drawFear(dt: number, beasts: { Beast })
 	if humanoid then
 		local own = player.CameraMode == Enum.CameraMode.LockFirstPerson
 		local low = if own then GaitController.Low() * RunConfig.View.Crouch else 0
-		humanoid.CameraOffset = Vector3.new(0, (if thump > 0.01 then -0.45 * thump * math.cos(thump * 9) else 0) - low, if own and humanoid.SeatPart then -RunConfig.View.Lean else 0)
+		local seated = own and humanoid.SeatPart ~= nil
+		local id, drives = Vehicles.of(if seated then player:GetAttribute("Ride") else nil)
+		local sit = if id and drives then Vehicles.List[id].sit else nil -- over the steering wheel instead of into it
+		humanoid.CameraOffset = Vector3.new(0, (if thump > 0.01 then -0.45 * thump * math.cos(thump * 9) else 0) - low + (sit or 0), if seated and not sit then -RunConfig.View.Lean else 0)
 	end
 	local fear = 0
 	if root and humanoid and humanoid.Health > 0 and State.get("Phase") == "Contract" then

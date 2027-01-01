@@ -44,10 +44,11 @@ function Sight.spot(from: Vector3, way: Vector3, range: number): Vector3?
 	return Sight.ground(over, 60)
 end
 
--- Can a staple hold on to this? Not to a ceiling, the edge of the world, or something right in front of the nose.
+-- Can a staple hold on to this? Not to a ceiling, the edge of the world, or something right in front of the nose. The solid parts inside
+-- of models are invisible too, so the edge is told by CanQuery, which every map turns off for it.
 Sight.Nose = 7
 function Sight.holds(from: Vector3, hit: Hit?): string?
-	if not hit or hit.Normal.Y < -0.3 or hit.Instance.Transparency >= 1 then
+	if not hit or hit.Normal.Y < -0.3 or (hit.Instance.Transparency >= 1 and not hit.Instance.CanQuery) then
 		return "GearFar"
 	end
 	return if (hit.Position - from).Magnitude < Sight.Nose then "GearClose" else nil

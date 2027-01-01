@@ -14,6 +14,7 @@ export type Row = {
 	bend: number, calm: number, -- radians for each stud with the wheel all the way round, and how much of that is gone at full speed
 	half: number, long: number, up: number, -- half its width and length, and how high the middle of its body part is
 	pulse: number, pitch: number, horn: number, loud: number, -- the sound of its engine and of its horn
+	sit: number?, -- how much higher the eyes of its driver are, where the steering wheel would be in front of them
 	wheels: { Wheel },
 }
 
@@ -37,7 +38,7 @@ Vehicles.List = {
 	Tractor = {
 		name = "TRACTOR", drive = "Drive", ride = "Trailer", set = "FarmPieces", body = "FarmTractor", block = nil,
 		top = 20, back = 9, gain = 13, brake = 34, coast = 11, bend = 0.1, calm = 0.4, half = 4, long = 7, up = 3,
-		pulse = 0.85, pitch = 0.55, horn = 0.6, loud = 0.5,
+		pulse = 0.85, pitch = 0.55, horn = 0.6, loud = 0.5, sit = 1.3,
 		wheels = { wheel("WheelFront", 3.35, 1.95, 5.2, true), wheel("WheelFront", -3.35, 1.95, 5.2, true), wheel("WheelBack", 3.38, 3.4, -4.1, false), wheel("WheelBack", -3.38, 3.4, -4.1, false) },
 	},
 } :: { [string]: Row }

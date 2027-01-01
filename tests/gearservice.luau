@@ -89,7 +89,8 @@ return function(theatre: any, Gear: any): string
 
 	-- The world: a flat floor at 0, a wall at Z = 100 that is 10 high with a ledge on top, and a ceiling at 40.
 	local wall, edge = here.make("Part", "Wall"), here.make("Part", "Edge")
-	wall.Transparency, edge.Transparency = 0, 1
+	wall.Transparency, wall.CanQuery = 1, true -- the solid part inside of a model, nobody sees it
+	edge.Transparency, edge.CanQuery = 1, false
 	here.ray = function(from: any, go: any): any
 		local best, hit = 1, nil :: any
 		local function try(t: number, normal: any, part: any, ok: (any) -> boolean)

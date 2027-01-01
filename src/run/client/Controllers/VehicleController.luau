@@ -533,7 +533,9 @@ local function keys()
 	end
 	gasKey, brakeKey = action("Gas", { Enum.KeyCode.ButtonR2 }), action("Brake", { Enum.KeyCode.ButtonL2 })
 	action("Horn", { "KeyOther", "PadOther" }).Pressed:Connect(honk)
-	context.Parent = me:WaitForChild("PlayerGui")
+	local home = Instance.new("ScreenGui") -- what lies in PlayerGui itself is gone after the first knock-down
+	home.Name, home.ResetOnSpawn, home.Parent = "DriveKeys", false, me:WaitForChild("PlayerGui")
+	context.Parent = home
 end
 
 function VehicleController.Start()

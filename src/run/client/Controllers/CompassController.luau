@@ -28,6 +28,7 @@ type Mark = { base: Frame, head: Frame, words: TextLabel, floor: Frame, left: Fr
 
 local board: Frame, glass: Frame, tape: Frame, band: Frame, query: TextLabel, rise: Frame
 local marks: { [string]: Mark } = {}
+local letters: { { words: TextLabel, x: number } } = {} -- the names of the directions on the tape
 local shown: { [string]: Vector3 } = {} -- colleagues walk on between two messages
 local goals: { Point } = {} -- where a task goes on that is being worked on
 
@@ -45,7 +46,7 @@ local function build(gui: ScreenGui)
 		local name = Compass.Names[angle % 360]
 		local x = (angle + 90) * degree
 		if name then
-			Kit.text(tape, name, x - 10, 0, 20, ROW, 14, Hardware.STEEL_LIGHT, Enum.TextXAlignment.Center)
+			table.insert(letters, { words = Kit.text(tape, name, x - 10, 0, 20, ROW, 14, Hardware.STEEL_LIGHT, Enum.TextXAlignment.Center), x = x })
 		else
 			Kit.box(tape, x - 1, ROW - (if angle % 45 == 0 then 10 else 6), 2, if angle % 45 == 0 then 10 else 6, Hardware.STEEL)
 		end
@@ -245,6 +246,13 @@ local function draw(dt: number)
 	Compass.spread(list, LONG, GAP)
 	for _, one in list do
 		one.base.Position = UDim2.fromOffset(one.at, 0)
+	end
+	for _, letter in letters do -- whatever stands on the tape covers the letter behind it
+		local x, free = tape.Position.X.Offset + letter.x, true
+		for _, one in list do
+			free = free and math.abs(x - one.at) > one.wide / 2 + 8
+		end
+		letter.words.Visible = free and not (band.Visible and math.abs(x - band.Position.X.Offset - band.Size.X.Offset / 2) < 18)
 	end
 end
 

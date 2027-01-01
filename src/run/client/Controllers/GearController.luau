@@ -31,7 +31,7 @@ type Face = { base: Frame, key: TextLabel, count: TextLabel, shade: Frame, clock
 local faces: { [string]: Face } = {}
 local aiming: string?
 local asked: { [string]: number } = {} -- pressed here, no answer yet: until when the slot looks busy
-local ring: Part, dot: Part, glow: Highlight, words: TextLabel
+local ring: Part, edge: CylinderHandleAdornment, dot: Part, glow: Highlight, words: TextLabel
 local pad: InputContext
 
 local function now(): number
@@ -68,7 +68,7 @@ end
 local function say(text: string, good: boolean)
 	words.Text, words.TextColor3, words.Visible = text, if good then Kit.MINT else Kit.YELLOW, true
 	local color = if good then Kit.MINT else Kit.YELLOW
-	ring.Color, dot.Color, glow.FillColor = color, color, color
+	ring.Color, edge.Color3, dot.Color, glow.FillColor = color, color, color, color
 end
 
 local function colleague(from: Vector3, way: Vector3, reach: number, wide: number): any
@@ -102,6 +102,7 @@ local function aim()
 		ring.Parent, dot.Parent, glow.Adornee = if at then workspace else nil, nil, nil
 		if at then
 			local good = ((at - (State.get("Door") or Vector3.yAxis * -1e4)) * Vector3.new(1, 0, 1)).Magnitude >= Rules.Door + grade.radius
+			edge.Radius, edge.InnerRadius = grade.radius, grade.radius - 0.5
 			ring.Size, ring.CFrame = Vector3.new(0.15, grade.radius * 2, grade.radius * 2), CFrame.new(at + Vector3.yAxis * 0.15) * CFrame.Angles(0, 0, math.pi / 2)
 			say(if good then text.Here else text.GearHome, good)
 		else
@@ -167,7 +168,8 @@ local function release(slot: string)
 	end
 end
 
-local function bind()
+-- home: a screen that stays. What lies in PlayerGui itself is gone after the first knock-down.
+local function bind(home: ScreenGui)
 	local keys = Instance.new("InputContext")
 	keys.Name = "Gear"
 	pad = Instance.new("InputContext")
@@ -204,7 +206,7 @@ local function bind()
 		held(false)
 	end)
 	hold.Parent = keys
-	keys.Parent, pad.Parent = me:WaitForChild("PlayerGui"), me:WaitForChild("PlayerGui")
+	keys.Parent, pad.Parent = home, home
 end
 
 -- The slots -----------------------------------------------------------------------------------------------------------------------------
@@ -358,11 +360,15 @@ function GearController.Start()
 		part.Name, part.Anchored, part.CanCollide, part.CanTouch, part.CanQuery, part.CastShadow = "GearAim", true, false, false, false, false
 		part.Material, part.Transparency = Enum.Material.Neon, 0.55
 	end
+	ring.Transparency, ring.Material = 0.86, Enum.Material.SmoothPlastic -- the floor below stays visible
+	edge = Instance.new("CylinderHandleAdornment")
+	edge.Height, edge.Transparency, edge.CFrame = 0.25, 0.1, CFrame.Angles(0, math.pi / 2, 0)
+	edge.Adornee, edge.Parent = ring, ring
 	local gui = Kit.gui("RunGear", 6)
 	glow.FillTransparency, glow.OutlineColor, glow.Parent = 0.7, Kit.IVORY, gui
 	words = label(gui, 0, 0, 340, 26, 20, Kit.MINT)
 	words.AnchorPoint, words.Position, words.Visible = Vector2.new(0.5, 0), UDim2.new(0.5, 0, 0.5, 34), false
-	bind()
+	bind(gui)
 	RunService:BindToRenderStep("GearAim", Enum.RenderPriority.Camera.Value + 1, aim)
 	local remote = ReplicatedStorage:WaitForChild("RunState"):WaitForChild("Gear") :: RemoteEvent
 	remote.OnClientEvent:Connect(hear)

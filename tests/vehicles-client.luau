@@ -250,7 +250,7 @@ return function(theatre: any): string
 			end
 
 			-- Horn and off
-			local context = me:FindFirstChild("PlayerGui"):FindFirstChild("Driving")
+			local context = me:FindFirstChild("PlayerGui"):FindFirstChild("DriveKeys"):FindFirstChild("Driving") -- in a screen of its own, or it is gone after a knock-down
 			check("its keys count", context.Enabled == true)
 			view.Horn()
 			view.Horn()

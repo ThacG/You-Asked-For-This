@@ -151,7 +151,7 @@ end
 -- The line under the clock. excuse: what the server tells everybody. crew: the badges on the left.
 function Excuse.status(excuse: any, crew: { any }, me: any): string
 	if not excuse or excuse.stage == "Wait" then
-		return "Once a run, the boss listens"
+		return "The boss listens once a run"
 	elseif excuse.stage ~= "Write" then
 		return "Four stamps and the run goes on"
 	end
@@ -160,7 +160,7 @@ function Excuse.status(excuse: any, crew: { any }, me: any): string
 		for _, half in Excuse.Halves do
 			if excuse.asks[half] == mate.id and not (excuse.sent and excuse.sent[half]) then
 				if mate.id == me then
-					return "Once a run, the boss listens. Make him laugh."
+					return "He listens once a run. Be funny."
 				elseif not table.find(names, mate.name) then
 					table.insert(names, mate.name)
 				end
