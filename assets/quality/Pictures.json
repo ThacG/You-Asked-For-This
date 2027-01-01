@@ -3787,5 +3787,22 @@
    "clean": 8.0
   },
   "stamp": "7a7c828d7f72"
+ },
+ "Concept_Effect_HugePlant_A.png": {
+  "kind": "effect",
+  "by": "gpt-image-2.6-sunburst on ElevenLabs",
+  "faults": [
+   "In panel 2 the slabs lie on bare cracked clay although it is a meadow, and the flowers of panel 3 stay open while they sleep. In the game the ground is the one that is really there and the flowers close to buds"
+  ],
+  "on": "2027-01-02",
+  "marks": {
+   "recognise": 9.3,
+   "brief": 9.0,
+   "style": 9.2,
+   "design": 9.0,
+   "build": 8.8,
+   "clean": 9.0
+  },
+  "stamp": "b42d622e3fdd"
  }
 }
