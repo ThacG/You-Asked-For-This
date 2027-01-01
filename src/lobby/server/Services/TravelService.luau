@@ -18,8 +18,9 @@ local TravelService = {}
 TravelService.RunPlace = 0
 TravelService.IsStub = true -- until the run place is found
 
+-- story: the chapter and its checkpoint, for that mode.
 -- Returns the players who are still here afterwards. daily: for the contract of the day, whose date is taken here and never from a client.
-function TravelService.Send(players: { Player }, roomId: number, daily: boolean?, mode: string?): { Player }
+function TravelService.Send(players: { Player }, roomId: number, daily: boolean?, mode: string?, story: any?): { Player }
 	if TravelService.IsStub then
 		print(`[TravelService] STAND-IN: {#players} player(s) from room {roomId} would leave for the job now`)
 		return players
@@ -31,7 +32,7 @@ function TravelService.Send(players: { Player }, roomId: number, daily: boolean?
 	for seat, player in players do
 		crew[seat] = player.UserId
 	end
-	local ok, problem = pcall(Records.open, runId, Capsules.List[roomId].id, crew, math.random(1, 99999), workspace:GetServerTimeNow(), if daily then Daily.day(workspace:GetServerTimeNow()) else nil, nil, mode)
+	local ok, problem = pcall(Records.open, runId, Capsules.List[roomId].id, crew, math.random(1, 99999), workspace:GetServerTimeNow(), if daily then Daily.day(workspace:GetServerTimeNow()) else nil, nil, mode, story)
 	if not ok then
 		warn("[TravelService] the run could not be written down:", problem)
 		return players

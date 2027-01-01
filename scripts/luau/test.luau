@@ -412,7 +412,7 @@ end
 SUITES.ages = function()
 	local texts = {}
 	for path in known do
-		if string.find(path, "^src/.*%.luau?$") and not string.find(path, "/Ages.luau", 1, true) then
+		if (string.find(path, "^src/") or string.find(path, "/src/", 1, true)) and string.find(path, "%.luau?$") and not string.find(path, "/Ages.luau", 1, true) then
 			texts[path] = fs.readFile(path)
 		end
 	end
@@ -474,6 +474,22 @@ end
 -- studio = true gives the stand-ins of Vault. false gives data stores that copy everything, as the real ones do, and can be told to fail.
 local serde = require("@lune/serde")
 local START = os.time()
+-- Enums that are newer than lune. Their items are only ever compared.
+local newer: { [string]: any } = {}
+local ENUM = setmetatable({}, { __index = function(_, name: string): any
+	local ok, known_ = pcall(function()
+		return (roblox.Enum :: any)[name]
+	end)
+	if ok then
+		return known_
+	end
+	newer[name] = newer[name] or setmetatable({}, { __index = function(all: any, item: string): any
+		rawset(all, item, { Name = item })
+		return rawget(all, item)
+	end })
+	return newer[name]
+end })
+
 local function theatre(studio: boolean): any
 	local here: any = { now = 0, errors = {}, mail = {}, stores = {}, sorted = {}, asked = 0, warned = {}, budget = 100 }
 
@@ -567,7 +583,7 @@ local function theatre(studio: boolean): any
 		return item
 	end
 	local KINDS = { Part = { "BasePart", "PVInstance" }, Seat = { "BasePart", "PVInstance" }, TrussPart = { "BasePart", "PVInstance" }, Model = { "PVInstance" }, PointLight = { "Light" }, SurfaceLight = { "Light" } } :: { [string]: { string } }
-	local EVENTS = { "Changed$", "^On", "Added$", "Removing$", "Finished$", "Failed$", "^Triggered$", "HoldBegan$", "HoldEnded$", "^Destroying$", "^Pressed$", "^Released$", "^MouseButton1", "^MouseLeave$", "^Activated$", "^Input%u%l+ed$", "^InputBegan$", "FocusReleased$", "^FocusLost$", "^TextBoxFocused$" }
+	local EVENTS = { "Changed$", "^Touched$", "^Died$", "^On", "Added$", "Removing$", "Finished$", "Failed$", "^Triggered$", "HoldBegan$", "HoldEnded$", "^Destroying$", "^Pressed$", "^Released$", "^MouseButton1", "^MouseLeave$", "^Activated$", "^Input%u%l+ed$", "^InputBegan$", "FocusReleased$", "^FocusLost$", "^TextBoxFocused$" }
 	local methods, meta = {}, {}
 	local function raw(item: any): any
 		return rawget(item, "_")
@@ -1042,10 +1058,10 @@ local function theatre(studio: boolean): any
 		return #serde.encode("json", value)
 	end
 	here.heartbeat, here.services, here.signal = services.RunService.Heartbeat, services, signal
-	here.Vector3, here.CFrame = roblox.Vector3, roblox.CFrame
+	here.Vector3, here.CFrame, here.Enum = roblox.Vector3, roblox.CFrame, ENUM
 
 	local env = {
-		workspace = world, task = clock, Instance = { new = make }, TweenInfo = { new = function() end }, Rect = roblox.Rect, NumberSequenceKeypoint = roblox.NumberSequenceKeypoint, ColorSequence = roblox.ColorSequence, ColorSequenceKeypoint = roblox.ColorSequenceKeypoint, NumberSequence = roblox.NumberSequence,
+		Enum = ENUM, workspace = world, task = clock, Instance = { new = make }, TweenInfo = { new = function() end }, Rect = roblox.Rect, NumberSequenceKeypoint = roblox.NumberSequenceKeypoint, ColorSequence = roblox.ColorSequence, ColorSequenceKeypoint = roblox.ColorSequenceKeypoint, NumberSequence = roblox.NumberSequence,
 		game = {
 			BindToClose = function(_, act)
 				here.close = act
@@ -1122,6 +1138,13 @@ later("modes", function(test)
 	return test(load("src/common/shared/Modes.luau"), load("src/lobby/server/Party.luau"),
 		load(`{SERVER}/Run.luau`), load(`{RUN}/RunConfig.luau`), load(`{SERVER}/Encore.luau`))
 end)
+if known["tests/story.luau"] then -- the mode Story with harmless chapters
+	for _, part in { "rules", "solo", "crew" } do
+		SUITES[`story-{part}`] = function()
+			return load("tests/story.luau")(theatre, node("src/shared"), part, load(`{SERVER}/Run.luau`), load(`{RUN}/RunConfig.luau`), load(`{SERVER}/Story.luau`))
+		end
+	end
+end
 later("party", function(test)
 	return test(load("src/lobby/server/Party.luau"))
 end)

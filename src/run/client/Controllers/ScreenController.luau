@@ -82,7 +82,7 @@ local function board(part: BasePart): () -> ()
 			rows[3].value.Size = UDim2.fromOffset(W - 116, 27)
 		end
 		rows[4].value.Text = RunText.money(sheet.pay)
-		rows[5].value.Text = if sheet.extra and sheet.extra.free then "–" else RunText.clock(sheet.seconds)
+		rows[5].value.Text = if sheet.extra and (sheet.extra.free or sheet.extra.lasting) then "–" else RunText.clock(sheet.seconds)
 	end
 end
 

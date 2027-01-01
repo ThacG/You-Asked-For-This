@@ -120,7 +120,7 @@ end
 
 -- What a contract counts as. One that only the Extras know is work like any other, but opens nothing in the index.
 function Tally.plain(sheet: any): any
-	return if sheet and sheet.extra then { hard = sheet.hard, depth = sheet.depth, task = "Extra", spec = {} } else sheet
+	return if sheet and sheet.extra then { hard = sheet.hard, depth = sheet.depth, task = "Extra", spec = {}, story = sheet.story } else sheet
 end
 
 -- A contract is settled. everybody: who is still on the crew. won: done and home. sheet: from the desk.
@@ -128,7 +128,7 @@ function Tally.contract(everybody: { any }, sheet: any, won: boolean)
 	local xp = Levels.contract(tonumber(sheet.hard) or Levels.Middle, sheet.depth or 1, won)
 	for _, who in everybody do
 		local one = person(who)
-		if not sheet.shift then one.xp += xp end
+		if not sheet.shift and not sheet.story then one.xp += xp end -- those pay by the time, see RunDirector
 		one.won += if won then 1 else 0
 		one.lost += if won then 0 else 1
 		local place = sheet.spec and sheet.spec.location

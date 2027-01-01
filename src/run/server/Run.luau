@@ -5,6 +5,7 @@
 -- Items live in Ledger and the job itself in Contract. Nothing here knows about Roblox.
 local Modes = require(game:GetService("ReplicatedStorage").Common.Modes)
 local Shift = require(game:GetService("ReplicatedStorage").Run.MonsterShift)
+local Story = require(script.Parent.Story)
 local Run = {}
 
 export type Phase = "Boarding" | "Pick" | "Break" | "Ballot" | "Write" | "Reveal" | "Travel" | "Contract" | "Excuse" | "Vote" | "Ended"
@@ -12,11 +13,11 @@ export type Outcome = "Returned" | "Failed" | "Closed"
 export type Mate = { id: any, seat: number, here: boolean }
 export type Sheet = { depth: number, pay: number, [string]: any }
 -- Who fills which blank, and the job that comes out of the words. Both come from the caller.
-export type Desk = { monster: any?, quick: ((number, number) -> { any })?, share: (crew: { any }, turn: number) -> { [string]: any }, compose: (seed: number, depth: number, crew: number, words: { [string]: any }) -> Sheet, daily: ((day: number, crew: number) -> Sheet)? }
+export type Desk = { monster: any?, story: any?, quick: ((number, number) -> { any })?, share: (crew: { any }, turn: number) -> { [string]: any }, compose: (seed: number, depth: number, crew: number, words: { [string]: any }) -> Sheet, daily: ((day: number, crew: number) -> Sheet)? }
 export type Saved = { mode: string?, id: string, capsule: string, crew: { any }, depth: number, damage: number, done: number, pot: number, seed: number, resume: Phase, sheet: Sheet?, status: string, missed: boolean?, daily: number?, excused: number? } -- daily: the day of a contract of the day, see Daily. excused: see Run
 export type Run = {
 	rules: any,
-	mode: Modes.Mode, shift: any?,
+	mode: Modes.Mode, shift: any?, story: Story.State?, -- story: the chapter they play, see Story
 	offers: { any }?,
 	desk: Desk,
 	id: string,
@@ -47,7 +48,12 @@ export type Run = {
 }
 
 local function build(rules: any, desk: Desk, saved: Saved, now: number, wait: number): Run
-	local mode = Modes.find(saved.mode, saved.mode == "Monster" and desk.monster ~= nil) or Modes.Endless
+	local tale = if saved.mode == "Story" and desk.story then (saved :: any).story else nil -- a server without the chapter cannot play it
+	local checks = if tale then desk.story.checks(tale.n) else nil
+	local mode = Modes.find(saved.mode, (saved.mode == "Monster" and desk.monster ~= nil) or checks ~= nil) or Modes.Endless
+	if mode.id == "Story" and not checks then
+		mode = Modes.Endless
+	end
 	-- Plan the maps before seating anybody, so the crew gets the full ten seconds.
 	local offers = if mode.ballot and not saved.sheet and desk.quick then desk.quick(saved.seed, #saved.crew) else nil
 	local crew = {}
@@ -56,6 +62,7 @@ local function build(rules: any, desk: Desk, saved: Saved, now: number, wait: nu
 	end
 	return {
 		shift = if mode.id == "Monster" then (saved :: any).shift or Shift.new(saved.crew, saved.seed) else nil,
+		story = if mode.id == "Story" then Story.new(tale, checks) else nil,
 		mode = mode, offers = offers, rules = rules, desk = desk, id = saved.id, capsule = saved.capsule, crew = crew,
 		depth = saved.depth, damage = saved.damage, done = saved.done, pot = saved.pot, seed = saved.seed,
 		phase = "Boarding", resume = saved.resume, endsAt = now + wait, settleAt = nil, votes = {},
@@ -63,8 +70,8 @@ local function build(rules: any, desk: Desk, saved: Saved, now: number, wait: nu
 	}
 end
 
-function Run.new(rules: any, desk: Desk, id: string, capsule: string, crew: { any }, seed: number, now: number, daily: number?, mode: string?): Run
-	local saved: Saved = { mode = mode, id = id, capsule = capsule, crew = crew, depth = 1, damage = 0, done = 0, pot = 0, seed = seed, resume = "Write", sheet = nil, status = "Running", daily = daily }
+function Run.new(rules: any, desk: Desk, id: string, capsule: string, crew: { any }, seed: number, now: number, daily: number?, mode: string?, story: any?): Run
+	local saved: any = { mode = mode, story = story, id = id, capsule = capsule, crew = crew, depth = 1, damage = 0, done = 0, pot = 0, seed = seed, resume = "Write", sheet = nil, status = "Running", daily = daily }
 	return build(rules, desk, saved, now, rules.BoardWait)
 end
 
@@ -95,7 +102,7 @@ function Run.save(run: Run): Saved
 		resume = "Travel"
 	end
 	return {
-		shift = if run.shift then Shift.save(run.shift) else nil, mode = run.mode.id, id = run.id, capsule = run.capsule, crew = crew, depth = run.depth, damage = run.damage, done = run.done, pot = run.pot,
+		shift = if run.shift then Shift.save(run.shift) else nil, story = if run.story then Story.save(run.story) else nil, mode = run.mode.id, id = run.id, capsule = run.capsule, crew = crew, depth = run.depth, damage = run.damage, done = run.done, pot = run.pot,
 		seed = run.seed, resume = resume, sheet = plain(run.sheet), status = run.outcome or "Running", missed = run.missed or nil, excused = run.excused, daily = run.daily,
 		notes = if next(run.notes) then table.clone(run.notes) else nil,
 	} :: any
@@ -164,6 +171,7 @@ function Run.arrive(run: Run, id: any, now: number): number?
 	end
 	mate.here = true
 	if run.shift then Shift.join(run.shift, id) end
+	if run.story then Story.join(run.story, id) end
 	if run.phase == "Boarding" then
 		run.endsAt = math.min(run.endsAt :: number, now + (run.mode.board or run.rules.BoardWait))
 		if #Run.here(run) == #run.crew then
@@ -401,6 +409,11 @@ function Run.tick(run: Run, now: number): string?
 		elseif run.resume == "Vote" then
 			enter(run, "Vote", run.rules.VoteTime, now)
 			return "vote"
+		elseif run.story and not run.sheet then -- the chapter is printed already
+			run.sheet = run.desk.story.sheet(run.story)
+			run.seed = (run.sheet :: any).seed
+			enter(run, "Reveal", run.rules.RevealStep * #((run.sheet :: Sheet).lines or {}) + run.rules.RevealRest, now)
+			return "reveal"
 		elseif run.daily and run.desk.daily and not run.sheet then
 			run.sheet = run.desk.daily(run.daily, #run.crew)
 			run.seed = (run.sheet :: any).seed or run.seed

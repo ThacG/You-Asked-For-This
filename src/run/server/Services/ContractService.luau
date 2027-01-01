@@ -49,6 +49,7 @@ local ShiftService = require(script.Parent.ShiftService)
 local SmashService = require(script.Parent.SmashService)
 local StateService = require(script.Parent.StateService)
 local StorageService = require(script.Parent.StorageService)
+local StoryService = require(script.Parent.StoryService)
 local StormService = require(script.Parent.StormService)
 local Whirl = require(script.Parent.Parent.Creatures.Whirl)
 local StrikeService = require(script.Parent.StrikeService)
@@ -363,6 +364,7 @@ end
 -- Every part ends by itself. One that fails must not keep the next map from being built.
 function ContractService.Unload()
 	Extras.call("Run", "Unload")
+	Guard.run("End StoryService.Unload", StoryService.Unload)
 	Guard.run("Pair", PairService.Unload)
 	RewriteService.Unload()
 	RunText.Other = nil
@@ -889,7 +891,7 @@ function ContractService.Load(newSheet: any)
 	local beast = sheet.monster
 	local tall = workspace:GetAttribute("DevGiant") ~= nil
 		or beast ~= nil and (beast.form == "Outside" or Sizes.power((Fit.Rows.Monsters[beast.id] or {} :: any).power or 2, beast.size) >= 4)
-	local own = if extra then Extras.call("Run", "Build", CapsuleService.Threshold, sheet) else nil -- a place of their own, as Maps/Supermarket returns one
+	local own = if extra and not sheet.story then Extras.call("Run", "Build", CapsuleService.Threshold, sheet) else nil -- a place of their own, as Maps/Supermarket returns one
 	map = if type(own) == "table" and own.folder and own.place and own.loot and own.objective then own else (require :: any)(builder).Build(CapsuleService.Threshold, sheet.seed, { lamps = RunConfig.depth(sheet.depth).lamps, sealed = has("LowGravity"), slick = has("Slippery"), finds = if extra then nil else FindService.Roll(sheet), flat = tall, land = extra and extra.land }, sheet.spec.location)
 	if not map.seconds and sheet.spec.target ~= "Duck" then -- the first shop only has birds
 		sheet.spec = table.clone(sheet.spec)
@@ -920,7 +922,9 @@ function ContractService.Load(newSheet: any)
 		player:SetAttribute("SlowUntil", nil)
 	end
 	map.folder:SetAttribute("Turn", CapsuleService.Threshold) -- clients need it to place threats
-	Extras.call("Run", "Map", map, sheet)
+	if not sheet.story then
+		Extras.call("Run", "Map", map, sheet)
+	end
 	map.folder.Parent = workspace
 
 	local kinds, total = {}, 0
@@ -976,7 +980,7 @@ function ContractService.Load(newSheet: any)
 
 	if map.calm then
 		SmashService.Load(map, sheet.seed)
-		bird = CreatureService.Load(map, sheet.seed, sheet.depth, twists(sheet.twists), sheet.monster, sheet.spec.target, sheet.size)
+		bird = CreatureService.Load(map, sheet.seed, sheet.depth, twists(sheet.twists), if sheet.story and not sheet.monster then { id = "Dinosaur", form = "Outside", scale = 1 } else sheet.monster, sheet.spec.target, sheet.size)
 		for i, id in if workspace:GetAttribute("DevDinosaur") == "Off" then {} else sheet.company or {} do -- whoever else came along
 			CreatureService.Bring({ id = id, form = "Whole", scale = 1 }, sheet.seed + 97 * i, true)
 		end
@@ -1016,11 +1020,14 @@ function ContractService.Load(newSheet: any)
 		end
 		TrapService.Load(map, sheet, spots, around)
 	end
-	if not (extra and extra.free) then
+	if not (extra and (extra.free or extra.lasting)) then
 		Guard.run("Rack", RackService.Load, sheet.task) -- a contract without its tools can still be done
 	end
 	Guard.run("Gear", GearService.Load, map)
-	if extra then
+	if sheet.story then
+		StoryService.Load(map, sheet, bird)
+		return
+	elseif extra then
 		Extras.call("Run", "Load", map, sheet, bird)
 		return
 	end
@@ -1132,7 +1139,11 @@ function ContractService.Open(now: number)
 	Guard.run("Start GiantService", GiantService.Open, now)
 	Guard.run("Start ProblemService", ProblemService.Open, now)
 	Guard.run("Start CompassService", CompassService.Open, now)
-	Extras.call("Run", "Open", now, round.deadline)
+	if sheet.story then
+		Guard.run("Start StoryService", StoryService.Open, now)
+	else
+		Extras.call("Run", "Open", now, round.deadline)
+	end
 	if sheet.extra and sheet.extra.free then -- nothing has to be done, so LEAVE works from the start
 		Contract.step(round, now, "catch", true)
 		delivered = true
@@ -1264,7 +1275,11 @@ local function strike(player: Player, how: string, away: Vector3, share: number?
 		StateService.Tell(player, if CurseService.Spares(player, how) then "LetGo" else how, away)
 		CurseService.Struck(player, how)
 	end
-	Extras.call("Run", "Struck", player, how)
+	if sheet.story then
+		StoryService.Struck(player, how)
+	else
+		Extras.call("Run", "Struck", player, how)
+	end
 end
 
 ContractService.ShiftStrike = strike
@@ -1435,6 +1450,19 @@ function ContractService.Step(crew: { Player }, now: number): string?
 	Guard.run("Compass", CompassService.Step, crew, now, if wanted and body then body.Position else nil, state == "Floor" or ObjectiveService.Id() ~= "Catch", map and map.folder)
 	Guard.run("Curse", CurseService.Step, now)
 	local counted = count(crew)
+	if sheet.story then -- no clock, and nobody loses. It is over when the chapter says so, or when they leave after it is done
+		round.deadline = math.max(round.deadline, now + 600)
+		local ended = Guard.run("Story", StoryService.Step, now)
+		if ended == "won" then
+			round.phase = "won"
+			return "won"
+		elseif counted.alive == 0 then
+			return nil
+		elseif round.leaveAt and now >= round.leaveAt and counted.aboard > 0 then
+			StoryService.Win()
+			return nil
+		end
+	end
 	if sheet.shift and counted.alive == 0 and now < round.deadline then
 		round.leaveAt = nil
 		return nil
@@ -1498,6 +1526,10 @@ local function trick(player: Player, damage: number, why: string, away: Vector3?
 end
 
 function ContractService.Start()
+	StoryService.Home = function()
+		Contract.step(round, workspace:GetServerTimeNow(), "catch", true)
+		delivered = true
+	end
 	TaleService.Took = function(reason)
 		if round and round.phase == "search" then
 			Contract.step(round, workspace:GetServerTimeNow(), "catch", true)

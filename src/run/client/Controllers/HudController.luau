@@ -190,7 +190,7 @@ local function goalText(phase: string, sheet: any): (string, string)
 		if lock then
 			return `{RunText.LockGoals[lock.kind]}  {lock.have}/{lock.need}`, RunText.Locks[lock.kind]
 		end
-		local free = if sheet.extra and sheet.extra.free and not State.get("Soon") then sheet.extra else nil
+		local free = if sheet.extra and (sheet.extra.free or sheet.extra.lasting) and not State.get("Soon") then sheet.extra else nil
 		if free then -- nothing has to be done here
 			return free.goal or "", if free.tips then free.tips[1 + math.floor(workspace:GetServerTimeNow() / 8) % #free.tips] else ""
 		elseif State.get("Job") == "returning" then
@@ -309,7 +309,7 @@ local function crewState(mate: any, phase: string): (string, Color3, string?)
 	local after = if phase == "Ended" then State.list("After") else nil
 	if after and mate.here then -- the run is over, and everybody sees who goes on
 		local choice = after.picks[tostring(mate.id)]
-		return if choice == "Again" then (if (State.get("Mode") == "Quick" or State.get("Mode") == "Monster") then "ANOTHER SHIFT" else "ANOTHER RUN") elseif choice == "Lobby" then "TO THE LOBBY" else "THINKING", if choice == "Again" then Kit.MINT elseif choice == "Lobby" then GREY else Kit.YELLOW, if choice == "Again" then "Tick" elseif choice == "Lobby" then "House" else nil
+		return if choice == "Again" then (if State.get("Mode") == "Story" then "GOES ON" elseif (State.get("Mode") == "Quick" or State.get("Mode") == "Monster") then "ANOTHER SHIFT" else "ANOTHER RUN") elseif choice == "Lobby" then "TO THE LOBBY" else "THINKING", if choice == "Again" then Kit.MINT elseif choice == "Lobby" then GREY else Kit.YELLOW, if choice == "Again" then "Tick" elseif choice == "Lobby" then "House" else nil
 	elseif not mate.here then
 		return "AWAY", GREY, nil
 	elseif phase == "Contract" and (State.list("MonsterShift") or {}).owner == mate.id then
@@ -765,6 +765,10 @@ local function drawEnding(phase: string)
 		local winner = Players:GetPlayerByUserId(shift.winner)
 		endLine.Text = RunText.Shift.Wins:format(if winner then winner.DisplayName else RunText.Shift.Away)
 	end
+	if result.chapter then
+		endTitle.TextScaled, endLine.Text = true, if result.chapter.won then RunText.Story.DoneText else RunText.Story.OpenText
+		endTitle.Text, endTitle.TextColor3, stampLine.Color = if result.chapter.won then RunText.Story.Done else RunText.Story.Open, GREEN, GREEN
+	end
 	endPay[1].Text, endPay[2].Text, endPay[3].Text = RunText.money(pay.own), RunText.money(pay.share), RunText.money(pay.total)
 	local choice = State.list("After")
 	local mine = choice and choice.picks[tostring(Players.LocalPlayer.UserId)]
@@ -773,8 +777,9 @@ local function drawEnding(phase: string)
 	local open = choice ~= nil and mine ~= "Lobby"
 	;(toLobby.Parent :: Frame).Visible, (another.Parent :: Frame).Visible = open, open
 	local lamps = if choice and choice.here > 1 then choice.here * 22 + 10 else 0
-	again.TextSize = if lamps > 0 and (State.get("Mode") == "Quick" or State.get("Mode") == "Monster") then 22 else 27
-	again.Text = if (State.get("Mode") == "Quick" or State.get("Mode") == "Monster") then "ANOTHER SHIFT" else RunText.After.Again
+	again.TextSize = if lamps > 0 and (result.chapter or State.get("Mode") == "Quick" or State.get("Mode") == "Monster") then 22 else 27
+	local goesOn = if result.chapter then (if result.chapter.more then RunText.Story.Next elseif result.chapter.won then RunText.Story.Replay else RunText.Story.Retry) else nil
+	again.Text = if goesOn then goesOn elseif (State.get("Mode") == "Quick" or State.get("Mode") == "Monster") then "ANOTHER SHIFT" else RunText.After.Again
 	again.Size = UDim2.new(1, -36 - lamps, 1, 0)
 	local going = 0
 	for _, one in if choice then choice.picks else {} do

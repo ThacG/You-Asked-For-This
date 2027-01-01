@@ -1,11 +1,23 @@
 --!strict
 -- The game is for all ages: nothing of ours may use a word from Ages, and nobody may get one printed.
 -- texts: file name to source, every script that ships.
+-- Every text in quotes, and every one in backticks without what is filled in.
+local function literals(source: string): { string }
+	local plain, list = string.gsub(source, "%-%-[^\n]*", ""), {}
+	for literal in string.gmatch(plain, '"([^"\n]*)"') do
+		table.insert(list, literal)
+	end
+	for literal in string.gmatch(plain, "`([^`\n]*)`") do
+		table.insert(list, (string.gsub(literal, "%b{}", " ")))
+	end
+	return list
+end
+
 return function(Ages: any, Blanks: any, Desk: any, texts: { [string]: string }): string
 	local failed: { string } = {}
 	local count = 0
 	for file, source in texts do
-		for literal in string.gmatch(string.gsub(source, "%-%-[^\n]*", ""), '"([^"\n]*)"') do
+		for _, literal in literals(source) do
 			local plain = string.gsub(string.gsub(literal, "(%l)(%u)", "%1 %2"), "[Ss]moke [Bb]reak", "smokebreak") -- WineRack is wine, too
 			for word in string.gmatch(plain, "%a+") do
 				count += 1

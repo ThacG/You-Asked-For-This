@@ -1,5 +1,9 @@
 # Current state · 1 January 2027
 
+## Story, 2 January 2027
+
+The machinery is implemented and tested without Studio: Chapters in src/common/server (what a chapter is, who has opened which one), Story and StoryService in src/run/server (time, pay, checkpoints, the stage a chapter plays on), hooks in RunDirector and ContractService, and the choice of a chapter on the party panel. Chapters come from an optional private module. Suites: story-rules, story-solo and story-crew with two dummy chapters, and tests/story-stage.luau plays any chapter with one to four pretend players. Nothing was seen in Studio yet, and no two real players have tried it.
+
 ## Quick shift, 2 January 2027
 
 Implemented the mode catalogue, host choice, saved ticket, Quick ballot, one-contract settlement and another shift. See GAME_RULES for map selection and timings. Lune measured 200 trios for each crew size. All 2,400 offers across eight places printed 300 seconds. The quick suite reuses route measurements for identical place and seed pairs across crew sizes. The modes, run, party, ages and objectives suites passed, including 1,620 objective rounds. The compiler accepted 445 scripts. No Studio, upload or production verification in this worktree.

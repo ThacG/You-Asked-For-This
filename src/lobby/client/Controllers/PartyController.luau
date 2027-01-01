@@ -22,7 +22,8 @@ local states: Instance
 local view: Ui.View?
 local screen: ScreenGui?
 local invited: { [number]: { state: string, again: number? } } = {} -- what the server said about those we asked, again: server time
-local form = { room = 0, max = RoomConfig.MaxPlayers, access = "Public", mode = "Endless", daily = false }
+local form = { room = 0, max = RoomConfig.MaxPlayers, access = "Public", mode = "Endless", daily = false, chapter = 0 }
+local chapters: { any }? = nil -- the chapters of the story I have opened. The server never names any other
 local shown, wait = "", 0
 
 local function myRoom(): (number?, Instance?)
@@ -48,9 +49,9 @@ local function read(): Ui.Model
 		table.insert(members, { id = userId, name = if player then player.DisplayName else "…", host = userId == hostId, you = userId == me.UserId, level = if player then player:GetAttribute("Level") else nil })
 	end
 	if form.room ~= id then
-		form = { room = id, max = RoomConfig.MaxPlayers, access = "Public", mode = "Endless", daily = me:GetAttribute("WantDaily") == true } -- they came from the screen of the day
+		form = { room = id, max = RoomConfig.MaxPlayers, access = "Public", mode = "Endless", daily = me:GetAttribute("WantDaily") == true, chapter = 0 } -- they came from the screen of the day
 		me:SetAttribute("WantDaily", nil)
-		invited = {}
+		invited, chapters = {}, nil
 	end
 	local guests: { Ui.Guest } = {}
 	local busy = {} -- in this party or any other
@@ -82,6 +83,7 @@ local function read(): Ui.Model
 		max = if isForm then form.max else value:GetAttribute("Max"),
 		access = if isForm then form.access else value:GetAttribute("Access"),
 		mode = if isForm then form.mode else value:GetAttribute("Mode"),
+		chapter = if isForm and form.mode == "Story" and chapters then chapters[form.chapter] else nil,
 		daily = if isForm then form.daily else value:GetAttribute("Daily") == true,
 		members = members,
 		guests = guests,
@@ -132,13 +134,25 @@ local actions: Ui.Actions = {
 		refresh()
 	end,
 	pickMode = function()
-		local current = Modes.find(form.mode, studio) or Modes.Endless
-		local index = table.find(Modes.List, current) or 1
-		local nextMode = Modes.List[index % #Modes.List + 1]
+		local index = table.find(Modes.List, Modes.find(form.mode, true) or Modes.Endless) or 1
+		local nextMode
+		repeat -- what cannot be played here is not offered
+			index = index % #Modes.List + 1
+			nextMode = Modes.List[index]
+		until not nextMode.unfinished or (if nextMode.id == "Story" then states:GetAttribute("Story") == true else studio)
 		if studio then form.max = math.max(form.max, nextMode.from) end
-		form.mode = if nextMode.unfinished and not studio then "Endless" else nextMode.id
+		form.mode = nextMode.id
+		if form.mode == "Story" and not chapters then
+			(states:WaitForChild("Chapters") :: RemoteEvent):FireServer()
+		end
 		form.daily = false
 		refresh()
+	end,
+	pickChapter = function()
+		if chapters and #chapters > 0 then
+			form.chapter = form.chapter % #chapters + 1
+			refresh()
+		end
 	end,
 	pickDaily = function()
 		form.mode = "Endless"
@@ -146,7 +160,10 @@ local actions: Ui.Actions = {
 		refresh()
 	end,
 	create = function()
-		if Modes.find(form.mode, studio and form.mode == "Monster") then send("Create", form.max, form.access, form.daily, form.mode) end
+		local picked = if form.mode == "Story" and chapters then chapters[form.chapter] else nil
+		if Modes.find(form.mode, (studio and form.mode == "Monster") or picked ~= nil) then
+			send("Create", form.max, form.access, form.daily, form.mode, if picked then picked.n else nil)
+		end
 	end,
 	start = function()
 		send("Start")
@@ -173,6 +190,13 @@ function PartyController.Start()
 			refresh()
 		end)
 	end
+	(states:WaitForChild("Chapters") :: RemoteEvent).OnClientEvent:Connect(function(list: { any }, newest: number)
+		chapters, form.chapter = list, 1
+		for i, one in list do
+			form.chapter = if one.n == newest then i else form.chapter
+		end
+		refresh()
+	end);
 	(states:WaitForChild("Notice") :: RemoteEvent).OnClientEvent:Connect(function(reason: string, room: number, host: string?)
 		local text = PartyText.Notices[reason]
 		if text and view then

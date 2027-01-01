@@ -265,6 +265,9 @@ RunText.Notices = {
 	Hit = { "OUCH", "Watch the painted lanes.", "danger" },
 	HitDropped = { "OUCH", "You dropped what was in your hand.", "danger" },
 	Down = { "YOU ARE DOWN", "You will wake up in your seat.", "danger" },
+	DownStory = { "YOU ARE DOWN", "You wake up at the last checkpoint.", "danger" },
+	Checkpoint = { "CHECKPOINT", "From now on you start again from here.", "good" },
+	BackAgain = { "EVERYBODY IS DOWN", "Back to the last checkpoint. Nothing is lost.", "warn" },
 	DownCarry = { "YOU ARE DOWN", "A teammate can carry you to the capsule.", "danger" },
 	MateDown = { "TEAMMATE DOWN", "Carry %s to the capsule.", "danger" },
 	PickedUp = { "GOING FOR A RIDE", "A teammate is carrying you.", "info" },
@@ -689,6 +692,11 @@ RunText.Notices = {
 RunText.Awards = { Title = "STAFF AWARDS", Level = "LEVEL", Up = "LEVEL UP!", Promoted = "NOW %s!", Fine = "NICE!" }
 
 RunText.After = { Again = "ANOTHER RUN", Lobby = "LOBBY", Ask = "What now? Lobby in %d s.", Wait = "Waiting for the crew: %d s.", Flying = "Flying back to the lobby.", Next = "The next run is on its way." }
+RunText.Story = {
+	Next = "NEXT CHAPTER", Retry = "GO ON", Replay = "PLAY AGAIN", Done = "CHAPTER\nDONE", DoneText = "Filed, stamped and put back.",
+	Open = "TO BE\nCONTINUED", OpenText = "It goes on from your last checkpoint.",
+	Wear = "NEW TO WEAR", WearText = "%s is waiting in your office. Nobody can buy it.",
+}
 RunText.Endings = {
 	Returned = { "SHIFT OVER", "Everything aboard is banked." },
 	Missed = { "CONTRACT MISSED", "What you found in this one is gone. Everything from before is yours." },

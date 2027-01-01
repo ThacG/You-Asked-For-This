@@ -2,7 +2,7 @@
 -- Every word of the capsule party UI and the capsule signs.
 local PartyText = {
 	Mode = "MODE",
-	Preview = "IN PROGRESS",
+	Chapter = "CHAPTER %d", Going = "GO ON", Loading = "LOOKING...",
 	Title = "CREW UP!",
 	CrewSize = "Dear Boss, how many of us are going?",
 	WhoCanJoin = "Who may join?",
