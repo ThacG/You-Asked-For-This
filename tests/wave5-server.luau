@@ -44,7 +44,10 @@ return function(theatre: any): string
 		return {}
 	end, Publish = function()
 		published += 1
-	end, Refresh = function() end, Old = function(id)
+	end, Refresh = function() end, Gild = function(item, value)
+		item.value = value
+		published += 1
+	end, Old = function(id)
 		return olds[id] == true
 	end })
 	here.stand(base .. "Ledger.luau", { get = function(_, id)
@@ -161,7 +164,7 @@ return function(theatre: any): string
 	check("no statue before the doors open", not Problems.Golden(ann))
 	local t = 2000
 	Problems.Open(t)
-	items[1] = { id = 1, value = 10, owner = 1 }
+	items[1] = { id = 1, kind = "Mug", value = 10, owner = 1 }
 	held = items[1]
 	Problems.Step(t + 0.1)
 	Problems.Step(t + 0.2)
@@ -170,7 +173,7 @@ return function(theatre: any): string
 	check("one statue each", Problems.Golden(ann) and not Problems.Golden(ann))
 	local function pick(id: number, value: number, z: number)
 		root.Position = V.new(0, 3, z)
-		items[id] = { id = id, value = value, owner = 1 }
+		items[id] = { id = id, kind = "Mug", value = value, owner = 1 }
 		held = items[id]
 		Problems.Step(t + 0.3)
 		held = nil
@@ -186,6 +189,10 @@ return function(theatre: any): string
 	pick(3, 10, 60)
 	check("nor what was brought from an earlier contract", items[3].value == 10)
 	pick(4, 10, 60)
+	items[5] = { id = 5, kind = "ToolGlove", value = 10, owner = 1 }
+	held = items[5]
+	Problems.Step(t + 0.3)
+	check("a tool stays a tool", items[5].value == 10)
 	check("screens are told of the new value", items[4].value == 15 and published > shown)
 	root.Position = V.new(0, 3, 60)
 	held = nil
