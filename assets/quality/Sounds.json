@@ -1572,33 +1572,39 @@
   ],
   "older": "061aa6c49e40",
   "heard": {
-   "on": "2026-12-30",
-   "stamp": "a08a5b24dd0f",
+   "on": "2027-01-01",
+   "stamp": "117fc9a1262f",
    "marks": {
-    "recognise": 9.5,
+    "recognise": 3,
     "loud": 9.5,
     "real": 9.5,
     "clean": 9.5
    },
-   "faults": []
+   "faults": [
+    "sounds like a rocket launch 91%, not like a whoosh of a person flying past"
+   ]
   },
   "judge": {
    "by": "Astra",
    "on": "2027-01-01",
-   "stamp": "a08a5b24dd0f",
    "listened": true,
-   "mark": 7.2,
+   "redo": "",
+   "hearings": 1,
+   "others": [
+    7.2
+   ],
+   "stamp": "117fc9a1262f",
+   "mark": 8.0,
    "marks": {
-    "recognise": 6.7,
-    "mood": 6.8,
-    "body": 7.1,
-    "shape": 7.3,
-    "clean": 8.2
+    "recognise": 8.0,
+    "mood": 7.5,
+    "body": 8.2,
+    "shape": 8.3,
+    "clean": 8.0
    },
-   "heard": "fast object swooshing past",
-   "good": "clean directional sweep",
-   "improve": "sustain turbulent wind to convey prolonged airborne travel",
-   "redo": ""
+   "heard": "aircraft swooping past",
+   "good": "strong rushing trajectory",
+   "improve": "add playful flutter and continued wind"
   }
  },
  "Capsule": {
@@ -1704,7 +1710,42 @@
   "words": "pulling a card out of a slot",
   "like": "ContractStamp",
   "brief": "the time card is pulled out of the slot of the punch clock",
-  "kin": []
+  "kin": [],
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-01",
+   "listened": true,
+   "redo": "",
+   "hearings": 1,
+   "others": [
+    7.2
+   ],
+   "stamp": "cde1a38df526",
+   "mark": 8.3,
+   "marks": {
+    "recognise": 8.3,
+    "mood": 8.1,
+    "body": 8.4,
+    "shape": 8.2,
+    "clean": 8.5
+   },
+   "heard": "stiff paper yanked through a mechanism",
+   "good": "convincing friction and release",
+   "improve": "soften the closing crunch"
+  },
+  "heard": {
+   "on": "2027-01-01",
+   "stamp": "cde1a38df526",
+   "marks": {
+    "recognise": 3,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like slime squishing 100%, not like pulling a card out of a slot"
+   ]
+  }
  },
  "CardPunch": {
   "kind": "sound",
@@ -2424,7 +2465,42 @@
   "words": "a clipboard clip snapping",
   "like": "ContractStamp",
   "brief": "the contract sheet opens, the clip of a clipboard snaps softly",
-  "kin": []
+  "kin": [],
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-01",
+   "listened": true,
+   "redo": "",
+   "hearings": 1,
+   "others": [
+    7.9
+   ],
+   "stamp": "73d727c54869",
+   "mark": 8.2,
+   "marks": {
+    "recognise": 8.3,
+    "mood": 8.0,
+    "body": 8.2,
+    "shape": 8.3,
+    "clean": 8.4
+   },
+   "heard": "mechanical click followed by sliding paper",
+   "good": "distinct fastener and sheet movement",
+   "improve": "shorten the slightly exaggerated scraping sound"
+  },
+  "heard": {
+   "on": "2027-01-01",
+   "stamp": "73d727c54869",
+   "marks": {
+    "recognise": 3,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like rustling paper 100%, not like a clipboard clip snapping"
+   ]
+  }
  },
  "Clock": {
   "kind": "sound",
@@ -3680,7 +3756,40 @@
   "brief": "a treasure detector has found something, one friendly electronic blip with a little buzz",
   "kin": [
    "a robot beeping"
-  ]
+  ],
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-01",
+   "listened": true,
+   "redo": "",
+   "hearings": 1,
+   "others": [
+    6.7
+   ],
+   "stamp": "9a640129021b",
+   "mark": 8.2,
+   "marks": {
+    "recognise": 8.5,
+    "mood": 8.4,
+    "body": 7.6,
+    "shape": 8.1,
+    "clean": 8.3
+   },
+   "heard": "electronic confirmation chirp",
+   "good": "playful pitch movement",
+   "improve": "blend the buzzy finish more smoothly into the beep"
+  },
+  "heard": {
+   "on": "2027-01-01",
+   "stamp": "9a640129021b",
+   "marks": {
+    "recognise": 9.5,
+    "loud": 8.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
  },
  "DevilLaugh": {
   "kind": "sound",
@@ -4159,10 +4268,10 @@
   ],
   "older": "dbf021e112a3",
   "heard": {
-   "on": "2026-12-30",
-   "stamp": "a4ae6a90b96a",
+   "on": "2027-01-01",
+   "stamp": "313f1aa2800f",
    "marks": {
-    "recognise": 9.5,
+    "recognise": 9,
     "loud": 9.5,
     "real": 9.5,
     "clean": 9.5
@@ -4172,20 +4281,25 @@
   "judge": {
    "by": "Astra",
    "on": "2027-01-01",
-   "stamp": "a4ae6a90b96a",
    "listened": true,
-   "mark": 7.6,
+   "redo": "",
+   "hearings": 1,
+   "others": [
+    7.5,
+    7.6
+   ],
+   "stamp": "313f1aa2800f",
+   "mark": 8.1,
    "marks": {
-    "recognise": 7.2,
-    "mood": 7.8,
-    "body": 6.8,
-    "shape": 8.1,
-    "clean": 8.0
+    "recognise": 8.2,
+    "mood": 8.5,
+    "body": 7.6,
+    "shape": 8.3,
+    "clean": 8.1
    },
-   "heard": "sharp wet crunch with debris",
-   "good": "startling close detail",
-   "improve": "heavier jaw collision, more displaced air",
-   "redo": ""
+   "heard": "monster lunging and chomping",
+   "good": "vicious breath and impact",
+   "improve": "harder tooth clack, deeper jaw resonance"
   }
  },
  "DinosaurSnap2": {
@@ -4390,7 +4504,42 @@
   "kind": "sound",
   "words": "a big wind-up key of a toy being turned, ratchet clicks",
   "like": "WrenchTurn",
-  "kin": []
+  "kin": [],
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-01",
+   "listened": true,
+   "redo": "",
+   "hearings": 1,
+   "others": [
+    7.9
+   ],
+   "stamp": "19261756b7cf",
+   "mark": 8.2,
+   "marks": {
+    "recognise": 8.8,
+    "mood": 8.0,
+    "body": 8.5,
+    "shape": 7.6,
+    "clean": 8.2
+   },
+   "heard": "mechanical ratchet being cranked",
+   "good": "tangible metal teeth and resistance",
+   "improve": "finish with a spring settling"
+  },
+  "heard": {
+   "on": "2027-01-01",
+   "stamp": "19261756b7cf",
+   "marks": {
+    "recognise": 3,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like a laser 100%, not like a big wind-up key of a toy being turned, ratchet clicks"
+   ]
+  }
  },
  "DoorKnock": {
   "kind": "sound",
@@ -4630,7 +4779,42 @@
   "kind": "sound",
   "words": "an elephant trumpeting, short and friendly",
   "like": "CowMoo",
-  "kin": []
+  "kin": [],
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-01",
+   "listened": true,
+   "redo": "",
+   "hearings": 1,
+   "others": [
+    7.6
+   ],
+   "stamp": "13e1911be42f",
+   "mark": 8.1,
+   "marks": {
+    "recognise": 9.0,
+    "mood": 7.5,
+    "body": 7.8,
+    "shape": 8.4,
+    "clean": 8.0
+   },
+   "heard": "cartoon elephant trumpet",
+   "good": "expressive rising nasal call",
+   "improve": "soften shrill peak for friendliness"
+  },
+  "heard": {
+   "on": "2027-01-01",
+   "stamp": "13e1911be42f",
+   "marks": {
+    "recognise": 3,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like a wolf howling 98%, not like an elephant trumpeting, short and friendly"
+   ]
+  }
  },
  "ErrorRip": {
   "kind": "sound",
@@ -4764,12 +4948,12 @@
   ],
   "older": "3219b0f9f919",
   "heard": {
-   "on": "2026-12-30",
-   "stamp": "74cef27e9c54",
+   "on": "2027-01-01",
+   "stamp": "3baa86749157",
    "marks": {
     "recognise": 9.5,
-    "loud": 9.5,
-    "real": 7.5,
+    "loud": 8.5,
+    "real": 9.5,
     "clean": 9.5
    },
    "faults": []
@@ -4777,20 +4961,24 @@
   "judge": {
    "by": "Astra",
    "on": "2027-01-01",
-   "stamp": "74cef27e9c54",
    "listened": true,
-   "mark": 7.4,
+   "redo": "",
+   "hearings": 1,
+   "others": [
+    7.7
+   ],
+   "stamp": "3baa86749157",
+   "mark": 8.1,
    "marks": {
-    "recognise": 6.4,
-    "mood": 8.8,
-    "body": 7.3,
-    "shape": 7.9,
-    "clean": 8.6
+    "recognise": 8.1,
+    "mood": 8.6,
+    "body": 7.5,
+    "shape": 7.8,
+    "clean": 8.5
    },
-   "heard": "ethereal, wavering synthesizer choir",
-   "good": "lovely suspended harmonies",
-   "improve": "add subtle capsule ventilation and interior resonance",
-   "redo": ""
+   "heard": "drifting sci-fi synth pad with electronic chirp",
+   "good": "lovely suspended harmony",
+   "improve": "add subtle capsule ventilation"
   }
  },
  "FilmLand": {
@@ -6078,7 +6266,42 @@
   "brief": "something new is entered in the index, a stamp on paper and a sparkle",
   "kin": [
    "a bell ringing"
-  ]
+  ],
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-01",
+   "listened": true,
+   "redo": "",
+   "hearings": 1,
+   "others": [
+    7.9
+   ],
+   "stamp": "36bfe72fc2fd",
+   "mark": 8.4,
+   "marks": {
+    "recognise": 8.5,
+    "mood": 8.7,
+    "body": 8.0,
+    "shape": 8.4,
+    "clean": 8.6
+   },
+   "heard": "thump followed by a reward chime",
+   "good": "satisfying playful payoff",
+   "improve": "add a rubbery stamp rebound and paper contact"
+  },
+  "heard": {
+   "on": "2027-01-01",
+   "stamp": "36bfe72fc2fd",
+   "marks": {
+    "recognise": 3,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like glass breaking 66%, not like a stamp and a magical chime"
+   ]
+  }
  },
  "InviteKnock": {
   "kind": "sound",
@@ -7607,7 +7830,40 @@
   "words": "turning a page",
   "like": "ContractStamp",
   "brief": "one page of a ring binder is turned",
-  "kin": []
+  "kin": [],
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-01",
+   "listened": true,
+   "redo": "",
+   "hearings": 1,
+   "others": [
+    7.5
+   ],
+   "stamp": "e3d04522377e",
+   "mark": 8.3,
+   "marks": {
+    "recognise": 8.5,
+    "mood": 8.0,
+    "body": 8.5,
+    "shape": 8.3,
+    "clean": 8.2
+   },
+   "heard": "substantial paper page turning",
+   "good": "detailed travel and convincing landing",
+   "improve": "trim the sustained hiss slightly"
+  },
+  "heard": {
+   "on": "2027-01-01",
+   "stamp": "e3d04522377e",
+   "marks": {
+    "recognise": 9,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
  },
  "ParcelOpen": {
   "kind": "sound",
@@ -7694,33 +7950,39 @@
   ],
   "older": "d50ba33ccf04",
   "heard": {
-   "on": "2026-12-30",
-   "stamp": "d50ba33ccf04",
+   "on": "2027-01-01",
+   "stamp": "0debcebb30c7",
    "marks": {
-    "recognise": 9.5,
+    "recognise": 6,
     "loud": 9.5,
     "real": 9.5,
     "clean": 9.5
    },
-   "faults": []
+   "faults": [
+    "sounds like a huge dinosaur roaring 99%, not like a stone door opening with a gust of air"
+   ]
   },
   "judge": {
    "by": "Astra",
    "on": "2027-01-01",
-   "stamp": "d50ba33ccf04",
    "listened": true,
-   "mark": 4.8,
+   "redo": "",
+   "hearings": 1,
+   "others": [
+    6.9
+   ],
+   "stamp": "0debcebb30c7",
+   "mark": 8.2,
    "marks": {
-    "recognise": 3.8,
-    "mood": 6.5,
-    "body": 5.8,
-    "shape": 5.6,
-    "clean": 8.4
+    "recognise": 8.3,
+    "mood": 8.0,
+    "body": 8.6,
+    "shape": 8.2,
+    "clean": 8.0
    },
-   "heard": "cinematic swoosh and bass thump",
-   "good": "convincing displaced air",
-   "improve": "add sustained stone grinding, grit and dusty exhalation",
-   "redo": ""
+   "heard": "giant grinding mechanism followed by cavernous wind",
+   "good": "impressive scale and reveal",
+   "improve": "add loose stone debris"
   }
  },
  "PencilTick1": {
@@ -7742,7 +8004,42 @@
   "words": "a pencil writing on paper",
   "like": "ContractStamp",
   "brief": "an item is marked to be sold, a pencil makes a quick tick mark on paper",
-  "kin": []
+  "kin": [],
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-01",
+   "listened": true,
+   "redo": "",
+   "hearings": 1,
+   "others": [
+    5.6
+   ],
+   "stamp": "b2b481dfc713",
+   "mark": 8.0,
+   "marks": {
+    "recognise": 8.0,
+    "mood": 8.1,
+    "body": 7.3,
+    "shape": 8.4,
+    "clean": 8.3
+   },
+   "heard": "quick pen checkmark",
+   "good": "compact connected gesture",
+   "improve": "replace the airy squeak with finer pencil grit"
+  },
+  "heard": {
+   "on": "2027-01-01",
+   "stamp": "b2b481dfc713",
+   "marks": {
+    "recognise": 3,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like steam hissing 58%, not like a pencil writing on paper"
+   ]
+  }
  },
  "PenguinHonk": {
   "kind": "sound",
@@ -8095,8 +8392,8 @@
   ],
   "older": "8bd352ccad06",
   "heard": {
-   "on": "2026-12-30",
-   "stamp": "1de9f823d474",
+   "on": "2027-01-01",
+   "stamp": "309cf9566634",
    "marks": {
     "recognise": 9.5,
     "loud": 9.5,
@@ -8108,20 +8405,25 @@
   "judge": {
    "by": "Astra",
    "on": "2027-01-01",
-   "stamp": "1de9f823d474",
    "listened": true,
-   "mark": 6.0,
+   "redo": "",
+   "hearings": 1,
+   "others": [
+    6.8,
+    7.4
+   ],
+   "stamp": "309cf9566634",
+   "mark": 8.1,
    "marks": {
-    "recognise": 5.0,
-    "mood": 5.8,
-    "body": 6.5,
-    "shape": 7.2,
-    "clean": 8.0
+    "recognise": 8.1,
+    "mood": 8.2,
+    "body": 8.5,
+    "shape": 8.0,
+    "clean": 7.8
    },
-   "heard": "water glugging through a drain",
-   "good": "varied individual bubble sizes",
-   "improve": "thicken bubbling, add sustained sizzling and subterranean rumble",
-   "redo": ""
+   "heard": "thick liquid boiling over a low rumble",
+   "good": "substantial bubbling",
+   "improve": "add sharper intermittent steam escapes"
   }
  },
  "ProblemMeteor": {
@@ -8435,7 +8737,40 @@
   "kind": "sound",
   "words": "a short quiz show jingle and then a ticking clock for the time to answer",
   "like": "OfferChime",
-  "kin": []
+  "kin": [],
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-01",
+   "listened": true,
+   "redo": "",
+   "hearings": 1,
+   "others": [
+    7.5
+   ],
+   "stamp": "2101db8f628c",
+   "mark": 8.4,
+   "marks": {
+    "recognise": 9.2,
+    "mood": 8.5,
+    "body": 7.5,
+    "shape": 8.6,
+    "clean": 8.4
+   },
+   "heard": "trumpet fanfare followed by clock ticks",
+   "good": "immediately readable sequence",
+   "improve": "soften synthetic brass articulation"
+  },
+  "heard": {
+   "on": "2027-01-01",
+   "stamp": "2101db8f628c",
+   "marks": {
+    "recognise": 9,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
  },
  "QuizRight": {
   "kind": "sound",
@@ -9123,33 +9458,39 @@
   ],
   "older": "b1dd2686ca9f",
   "heard": {
-   "on": "2026-12-30",
-   "stamp": "bf6933353382",
+   "on": "2027-01-01",
+   "stamp": "b3bbfdc710b4",
    "marks": {
-    "recognise": 9,
+    "recognise": 3,
     "loud": 9.5,
     "real": 9.5,
     "clean": 9.5
    },
-   "faults": []
+   "faults": [
+    "sounds like an elephant trumpeting 56%, not like canvas flapping in the wind"
+   ]
   },
   "judge": {
    "by": "Astra",
    "on": "2027-01-01",
-   "stamp": "bf6933353382",
    "listened": true,
-   "mark": 6.3,
+   "redo": "",
+   "hearings": 1,
+   "others": [
+    7.5
+   ],
+   "stamp": "b3bbfdc710b4",
+   "mark": 8.1,
    "marks": {
-    "recognise": 5.3,
-    "mood": 5.8,
-    "body": 7.8,
-    "shape": 7.7,
-    "clean": 7.2
+    "recognise": 8.7,
+    "mood": 8.5,
+    "body": 8.0,
+    "shape": 7.8,
+    "clean": 7.5
    },
-   "heard": "heavy tarpaulin whipping in gusts",
-   "good": "tangible fabric movement",
-   "improve": "introduce an unmistakable wheezing organ and spacious tent reflections",
-   "redo": ""
+   "heard": "haunted fairground in gusty weather",
+   "good": "wonderfully crooked organ",
+   "improve": "distinguish canvas snaps from wooden clattering"
   }
  },
  "RoomCity": {
@@ -9203,8 +9544,8 @@
   ],
   "older": "c6825a64d85b",
   "heard": {
-   "on": "2026-12-30",
-   "stamp": "07b31eaa87a6",
+   "on": "2027-01-01",
+   "stamp": "c0d465f1ff2a",
    "marks": {
     "recognise": 9,
     "loud": 9.5,
@@ -9216,20 +9557,24 @@
   "judge": {
    "by": "Astra",
    "on": "2027-01-01",
-   "stamp": "07b31eaa87a6",
    "listened": true,
-   "mark": 5.5,
+   "redo": "",
+   "hearings": 1,
+   "others": [
+    7.8
+   ],
+   "stamp": "c0d465f1ff2a",
+   "mark": 8.0,
    "marks": {
-    "recognise": 4.5,
-    "mood": 6.6,
-    "body": 6.8,
-    "shape": 7.3,
-    "clean": 7.8
+    "recognise": 8.1,
+    "mood": 8.0,
+    "body": 8.2,
+    "shape": 8.4,
+    "clean": 7.5
    },
-   "heard": "coastal wind and surging surf",
-   "good": "broad sweeping gusts",
-   "improve": "remove watery wash, add granular sand skitter and dry whistles",
-   "redo": ""
+   "heard": "howling wind carrying gritty debris",
+   "good": "convincing gusts",
+   "improve": "reduce watery crackle and theatrical whistling"
   }
  },
  "RoomForest": {
@@ -9756,7 +10101,7 @@
   "older": "f6d3e23f5336",
   "heard": {
    "on": "2027-01-01",
-   "stamp": "ad01c19288cf",
+   "stamp": "ecf203861a95",
    "marks": {
     "recognise": 3,
     "loud": 9.5,
@@ -9765,26 +10110,30 @@
     "scary": 9.5
    },
    "faults": [
-    "sounds like bubbles 92%, not like a shark breaking through a floor"
+    "sounds like a rocket launch 97%, not like a shark breaking through a floor"
    ]
   },
   "judge": {
    "by": "Astra",
    "on": "2027-01-01",
-   "stamp": "ad01c19288cf",
    "listened": true,
-   "mark": 6.7,
+   "redo": "",
+   "hearings": 1,
+   "others": [
+    7.6
+   ],
+   "stamp": "ecf203861a95",
+   "mark": 8.3,
    "marks": {
-    "recognise": 5.7,
-    "mood": 7.53,
-    "body": 8.0,
-    "shape": 7.6,
-    "clean": 8.13
+    "recognise": 8.2,
+    "mood": 8.0,
+    "body": 8.5,
+    "shape": 8.6,
+    "clean": 8.1
    },
-   "heard": "heavy object plunging into water",
-   "good": "detailed spreading splash",
-   "improve": "reverse the movement impression with an ascending surge and jaw snap",
-   "redo": ""
+   "heard": "huge splash with a snapping jaw",
+   "good": "convincing eruption and bite",
+   "improve": "give the snap more organic crunch"
   }
  },
  "SharkRumble": {
@@ -10697,7 +11046,42 @@
   "kind": "sound",
   "words": "a soft wet snowball hitting somebody",
   "like": "SlimeSplat",
-  "kin": []
+  "kin": [],
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-01",
+   "listened": true,
+   "redo": "",
+   "hearings": 1,
+   "others": [
+    7.8
+   ],
+   "stamp": "3b7bdc0e4f4b",
+   "mark": 8.0,
+   "marks": {
+    "recognise": 7.5,
+    "mood": 8.5,
+    "body": 7.8,
+    "shape": 8.1,
+    "clean": 8.0
+   },
+   "heard": "wet cartoon splat",
+   "good": "satisfying cushioned impact",
+   "improve": "introduce granular snow breakup beneath splash"
+  },
+  "heard": {
+   "on": "2027-01-01",
+   "stamp": "3b7bdc0e4f4b",
+   "marks": {
+    "recognise": 3,
+    "loud": 9.5,
+    "real": 9.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like bubbles 51%, not like a soft wet snowball hitting somebody"
+   ]
+  }
  },
  "SpeakerChime": {
   "kind": "sound",
@@ -10929,7 +11313,7 @@
   "older": "699acaacaffa",
   "heard": {
    "on": "2027-01-01",
-   "stamp": "28e4bcec08ba",
+   "stamp": "1629ad037149",
    "marks": {
     "recognise": 3,
     "loud": 9.5,
@@ -10938,26 +11322,30 @@
     "scary": 9.5
    },
    "faults": [
-    "sounds like a bear growling 76%, not like a heavy stone scraping over the floor"
+    "sounds like a bear growling 81%, not like a heavy stone scraping over the floor"
    ]
   },
   "judge": {
    "by": "Astra",
    "on": "2027-01-01",
-   "stamp": "28e4bcec08ba",
    "listened": true,
-   "mark": 6.5,
+   "redo": "",
+   "hearings": 1,
+   "others": [
+    7.3
+   ],
+   "stamp": "1629ad037149",
+   "mark": 8.0,
    "marks": {
-    "recognise": 5.53,
-    "mood": 7.47,
-    "body": 7.63,
-    "shape": 7.3,
+    "recognise": 7.8,
+    "mood": 8.2,
+    "body": 8.3,
+    "shape": 8.1,
     "clean": 7.6
    },
-   "heard": "growling engine dragging something metallic",
-   "good": "ominous resistance and weight",
-   "improve": "replace motorlike pitching with gritty stone friction",
-   "redo": ""
+   "heard": "massive rough object dragging then stopping",
+   "good": "decisive heavy stopping impact",
+   "improve": "reduce mechanical resonance and add crumbling grit"
   }
  },
  "StoneFall": {
@@ -11046,8 +11434,8 @@
   ],
   "older": "1a3f0c44e714",
   "heard": {
-   "on": "2026-12-30",
-   "stamp": "1a3f0c44e714",
+   "on": "2027-01-01",
+   "stamp": "6238e75e388f",
    "marks": {
     "recognise": 9,
     "loud": 9.5,
@@ -11059,20 +11447,24 @@
   "judge": {
    "by": "Astra",
    "on": "2027-01-01",
-   "stamp": "1a3f0c44e714",
    "listened": true,
-   "mark": 7.1,
+   "redo": "",
+   "hearings": 1,
+   "others": [
+    7.0
+   ],
+   "stamp": "6238e75e388f",
+   "mark": 8.1,
    "marks": {
-    "recognise": 6.2,
-    "mood": 7.2,
-    "body": 6.5,
-    "shape": 7.8,
-    "clean": 8.0
+    "recognise": 8.1,
+    "mood": 8.5,
+    "body": 8.3,
+    "shape": 8.2,
+    "clean": 7.4
    },
-   "heard": "strong gusting wind",
-   "good": "convincing surging gusts",
-   "improve": "add abrasive sand impacts and turbulent bass",
-   "redo": ""
+   "heard": "violent wind driving debris past me",
+   "good": "powerful surging pressure",
+   "improve": "distinguish abrasive sand from rain-like splatter"
   }
  },
  "StormSiren": {
@@ -11456,14 +11848,80 @@
   "words": "pulling out a cardboard card",
   "like": "ContractStamp",
   "brief": "another tab of the index is chosen, a card divider is pulled up",
-  "kin": []
+  "kin": [],
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-01",
+   "listened": true,
+   "redo": "",
+   "hearings": 1,
+   "others": [
+    6.7
+   ],
+   "stamp": "346b83d19017",
+   "mark": 8.2,
+   "marks": {
+    "recognise": 8.2,
+    "mood": 8.0,
+    "body": 8.2,
+    "shape": 8.1,
+    "clean": 8.4
+   },
+   "heard": "card pulled from a tight holder",
+   "good": "satisfying resistance",
+   "improve": "distinguish its release from the punch clock"
+  },
+  "heard": {
+   "on": "2027-01-01",
+   "stamp": "346b83d19017",
+   "marks": {
+    "recognise": 9,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
  },
  "TabPull2": {
   "kind": "sound",
   "words": "pulling out a cardboard card",
   "like": "ContractStamp",
   "brief": "another tab of the index is chosen, a card divider is pulled up",
-  "kin": []
+  "kin": [],
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-01",
+   "listened": true,
+   "redo": "",
+   "hearings": 1,
+   "others": [
+    6.6
+   ],
+   "stamp": "ee88ab22af15",
+   "mark": 8.2,
+   "marks": {
+    "recognise": 8.1,
+    "mood": 8.1,
+    "body": 8.0,
+    "shape": 8.2,
+    "clean": 8.5
+   },
+   "heard": "stiff card sliding free",
+   "good": "crisp scrape and release",
+   "improve": "add a lighter flutter at the tip"
+  },
+  "heard": {
+   "on": "2027-01-01",
+   "stamp": "ee88ab22af15",
+   "marks": {
+    "recognise": 9,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
  },
  "TabPull3": {
   "kind": "sound",
@@ -12086,7 +12544,42 @@
   "words": "a tornado roaring",
   "like": "StormLoop",
   "brief": "standing close to a giant tornado, a deep roaring wind with things rattling in it, a loop",
-  "kin": []
+  "kin": [],
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-01",
+   "listened": true,
+   "redo": "",
+   "hearings": 1,
+   "others": [
+    7.0
+   ],
+   "stamp": "20fc2dda5f82",
+   "mark": 8.0,
+   "marks": {
+    "recognise": 8.0,
+    "mood": 8.2,
+    "body": 8.0,
+    "shape": 7.8,
+    "clean": 7.8
+   },
+   "heard": "violent wind shaking loose metal",
+   "good": "convincing debris movement and scale",
+   "improve": "vary rattle materials and gust direction"
+  },
+  "heard": {
+   "on": "2027-01-01",
+   "stamp": "20fc2dda5f82",
+   "marks": {
+    "recognise": 6,
+    "loud": 9.5,
+    "real": 9.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like ocean waves 100%, not like a tornado roaring"
+   ]
+  }
  },
  "TornadoSiren": {
   "kind": "sound",
@@ -12227,7 +12720,40 @@
   "words": "a typewriter key",
   "like": "ContractStamp",
   "brief": "a letter is typed, one soft stroke of a typewriter key",
-  "kin": []
+  "kin": [],
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-01",
+   "listened": true,
+   "redo": "",
+   "hearings": 1,
+   "others": [
+    7.5
+   ],
+   "stamp": "45bf1a2dc609",
+   "mark": 8.1,
+   "marks": {
+    "recognise": 8.4,
+    "mood": 7.8,
+    "body": 8.0,
+    "shape": 8.2,
+    "clean": 8.3
+   },
+   "heard": "typewriter key strike",
+   "good": "satisfying mechanical bite",
+   "improve": "soften the leading crack for repeated typing"
+  },
+  "heard": {
+   "on": "2027-01-01",
+   "stamp": "45bf1a2dc609",
+   "marks": {
+    "recognise": 9,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
  },
  "TypeKey3": {
   "kind": "sound",
@@ -12270,21 +12796,122 @@
   "words": "a typewriter key",
   "like": "ContractStamp",
   "brief": "a letter is typed, one soft stroke of a typewriter key",
-  "kin": []
+  "kin": [],
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-01",
+   "listened": true,
+   "redo": "",
+   "hearings": 1,
+   "others": [
+    7.7
+   ],
+   "stamp": "9e0a8a3c35ec",
+   "mark": 8.0,
+   "marks": {
+    "recognise": 8.1,
+    "mood": 7.8,
+    "body": 7.9,
+    "shape": 8.1,
+    "clean": 8.3
+   },
+   "heard": "typewriter key tapping",
+   "good": "believable impact and release",
+   "improve": "tame the hard leading edge for rapid repetition"
+  },
+  "heard": {
+   "on": "2027-01-01",
+   "stamp": "9e0a8a3c35ec",
+   "marks": {
+    "recognise": 9,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
  },
  "TypeKey5": {
   "kind": "sound",
   "words": "a typewriter key",
   "like": "ContractStamp",
   "brief": "a letter is typed, one soft stroke of a typewriter key",
-  "kin": []
+  "kin": [],
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-01",
+   "listened": true,
+   "redo": "",
+   "hearings": 1,
+   "others": [
+    7.6
+   ],
+   "stamp": "ff50727cc6fa",
+   "mark": 8.2,
+   "marks": {
+    "recognise": 8.3,
+    "mood": 8.0,
+    "body": 8.2,
+    "shape": 8.2,
+    "clean": 8.4
+   },
+   "heard": "typewriter key striking and returning",
+   "good": "convincing two-stage mechanism",
+   "improve": "tame the secondary clatter slightly"
+  },
+  "heard": {
+   "on": "2027-01-01",
+   "stamp": "ff50727cc6fa",
+   "marks": {
+    "recognise": 9,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
  },
  "UiClose": {
   "kind": "sound",
   "words": "sliding a sheet of paper",
   "like": "ContractStamp",
   "brief": "a screen closes, a sheet of paper is swished off a desk",
-  "kin": []
+  "kin": [],
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-01",
+   "listened": true,
+   "redo": "",
+   "hearings": 1,
+   "others": [
+    7.4
+   ],
+   "stamp": "f29a346394f9",
+   "mark": 8.2,
+   "marks": {
+    "recognise": 8.4,
+    "mood": 8.3,
+    "body": 8.2,
+    "shape": 8.1,
+    "clean": 7.8
+   },
+   "heard": "paper shuffled and whisked away",
+   "good": "lively layered handling",
+   "improve": "soften the initial bump slightly"
+  },
+  "heard": {
+   "on": "2027-01-01",
+   "stamp": "f29a346394f9",
+   "marks": {
+    "recognise": 3,
+    "loud": 8.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like steam hissing 51%, not like sliding a sheet of paper"
+   ]
+  }
  },
  "UiHover1": {
   "kind": "sound",
@@ -12305,7 +12932,42 @@
   "words": "a tiny tap on paper",
   "like": "ContractStamp",
   "brief": "the pointer moves over a paper button, one faint soft paper tick, heard all the time",
-  "kin": []
+  "kin": [],
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-01",
+   "listened": true,
+   "redo": "",
+   "hearings": 1,
+   "others": [
+    6.3
+   ],
+   "stamp": "6ad792f2fe20",
+   "mark": 8.0,
+   "marks": {
+    "recognise": 8.1,
+    "mood": 7.8,
+    "body": 7.7,
+    "shape": 8.3,
+    "clean": 7.9
+   },
+   "heard": "tiny card edge flick",
+   "good": "concise, dry, repeatable",
+   "improve": "round off the brightest attack slightly"
+  },
+  "heard": {
+   "on": "2027-01-01",
+   "stamp": "6ad792f2fe20",
+   "marks": {
+    "recognise": 3,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like a small metal click 100%, not like a tiny tap on paper"
+   ]
+  }
  },
  "UiNo": {
   "kind": "sound",
@@ -12400,14 +13062,84 @@
   "words": "tapping on cardboard",
   "like": "ContractStamp",
   "brief": "a button is pressed, a finger pushes thick card down on a desk, soft and satisfying",
-  "kin": []
+  "kin": [],
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-01",
+   "listened": true,
+   "redo": "",
+   "hearings": 1,
+   "others": [
+    7.6
+   ],
+   "stamp": "f35efbaaa4eb",
+   "mark": 8.0,
+   "marks": {
+    "recognise": 7.2,
+    "mood": 8.1,
+    "body": 8.0,
+    "shape": 8.2,
+    "clean": 8.6
+   },
+   "heard": "padded knuckle tapping wood",
+   "good": "pleasing cushioned weight",
+   "improve": "add subtle cardstock flex before impact"
+  },
+  "heard": {
+   "on": "2027-01-01",
+   "stamp": "f35efbaaa4eb",
+   "marks": {
+    "recognise": 3,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like a drum hit 100%, not like tapping on cardboard"
+   ]
+  }
  },
  "UiTap4": {
   "kind": "sound",
   "words": "tapping on cardboard",
   "like": "ContractStamp",
   "brief": "a button is pressed, a finger pushes thick card down on a desk, soft and satisfying",
-  "kin": []
+  "kin": [],
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-01",
+   "listened": true,
+   "redo": "",
+   "hearings": 1,
+   "others": [
+    7.8
+   ],
+   "stamp": "af5a5178cb81",
+   "mark": 8.2,
+   "marks": {
+    "recognise": 8.2,
+    "mood": 8.1,
+    "body": 8.4,
+    "shape": 8.2,
+    "clean": 8.1
+   },
+   "heard": "padded stamp pressed onto a desk",
+   "good": "satisfying weight and cushioned contact",
+   "improve": "add faint paper movement"
+  },
+  "heard": {
+   "on": "2027-01-01",
+   "stamp": "af5a5178cb81",
+   "marks": {
+    "recognise": 3,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like a slap 56%, not like tapping on cardboard"
+   ]
+  }
  },
  "VampireHiss": {
   "kind": "sound",
