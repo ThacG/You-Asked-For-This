@@ -45,6 +45,7 @@ local bag: { [BasePart]: Item } = {} -- what a task made you pick up, except ani
 local frame = CFrame.identity
 local rise, step, stride, sway, last = 0, 0, 0, Vector2.zero, CFrame.identity
 local showing = ""
+local jab, jabAt = 0, 0 -- a tool goes off: how far the hand shoots forward, and since when
 
 local BONES = { { "Hand", "Wrist", nil }, { "LowerArm", "Elbow", "Wrist" }, { "UpperArm", "Shoulder", "Elbow" } } :: { { string } }
 
@@ -389,6 +390,9 @@ local function draw(dt: number)
 	end
 	local breath = if calm then 0 else math.sin(os.clock() * 1.7) * 0.012
 	local shift = V(sway.X + math.sin(step) * 0.05 * stride, sway.Y + breath - math.abs(math.cos(step)) * 0.06 * stride - (1 - rise) * 1.3, 0)
+	local since = os.clock() - jabAt
+	local out = if since < 0.07 then since / 0.07 elseif since < 0.4 then (1 - (since - 0.07) / 0.33) ^ 2 else 0
+	shift += V(-0.35, 0.3, -1) * (if calm then 0 else jab * out)
 	frame = camera.CFrame * CFrame.new(shift * NEAR) * CFrame.Angles(0, 0, sway.X * -0.25)
 	if what == "" then
 		return
@@ -439,6 +443,11 @@ end
 
 function HandsController.Eyes(now: boolean)
 	own = now
+end
+
+-- Forward when it punches or throws, and back with a minus when it kicks.
+function HandsController.Jab(strength: number)
+	jab, jabAt = strength, os.clock()
 end
 
 function HandsController.Start()

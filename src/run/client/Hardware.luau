@@ -395,6 +395,7 @@ function Hardware.bay(parent: Instance, name: string, size: number, act: () -> (
 		end,
 		set = function(kind: string?, value: number?, caption: string?, mutations: { string }?)
 			price.Text = caption or (if value then RunText.money(value) else "")
+			price.TextSize = if #price.Text > 6 then 10 else 14
 			local odd = mutations or {}
 			local key = if kind then `{kind} {table.concat(odd, ",")}` else nil
 			if key == shown then

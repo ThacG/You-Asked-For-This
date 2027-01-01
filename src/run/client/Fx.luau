@@ -306,6 +306,34 @@ function Fx.Sparkle(at: Vector3)
 	end
 end
 
+-- The boxing glove of the Motivator hits something, or only the air.
+function Fx.Punch(at: Vector3, hit: boolean)
+	if seen(at) then
+		local part = stand(CFrame.new(at), 1)
+		emit(part, "Impact", 1, { Size = S(if hit then 2.2 else 1, if hit then 5 else 1.8), Lifetime = N(0.16), Speed = N(0), Rotation = N(0, 360), LightInfluence = 0, LightEmission = 0.6, Transparency = S(if hit then 0 else 0.45, 1), Color = ColorSequence.new(Color3.fromHex("FFE08A")) })
+		if hit then
+			emit(part, "Star", 6, { Size = S(0.9, 0), Lifetime = N(0.35, 0.6), Speed = N(9, 16), SpreadAngle = Vector2.new(180, 180), Drag = 4, Rotation = N(-30, 30), LightInfluence = 0, LightEmission = 0.5, Color = ColorSequence.new(WARM) })
+		end
+	end
+end
+
+-- Party crackers: one flash and a cone of paper squares that flutter down.
+function Fx.Confetti(at: Vector3, way: Vector3)
+	if not seen(at) then
+		return
+	end
+	local part = stand(CFrame.lookAt(at, at + way), 3.4)
+	emit(part, "Impact", 1, { Size = S(1.4, 5), Lifetime = N(0.16), Speed = N(0), LightInfluence = 0, LightEmission = 1, Transparency = S(0, 1), Color = ColorSequence.new(Color3.fromHex("FFF0C0")) })
+	for _, color in { "FF4F72", "FFC21F", "3F9DF2", "4FD6A0" } do
+		emit(part, "Star", 13, {
+			Texture = "rbxasset://textures/ui/InGameMenu/WhiteSquare.png", EmissionDirection = Enum.NormalId.Front, SpreadAngle = Vector2.new(34, 34), Speed = N(14, 44), Drag = 4.5, Acceleration = V(0, -11, 0), Lifetime = N(1.4, 3),
+			Size = NumberSequence.new({ NumberSequenceKeypoint.new(0, 0.28, 0.08), NumberSequenceKeypoint.new(0.85, 0.28, 0.08), NumberSequenceKeypoint.new(1, 0) }),
+			Squash = NumberSequence.new({ NumberSequenceKeypoint.new(0, 0.6), NumberSequenceKeypoint.new(0.2, -0.7), NumberSequenceKeypoint.new(0.4, 0.6), NumberSequenceKeypoint.new(0.6, -0.7), NumberSequenceKeypoint.new(0.8, 0.6), NumberSequenceKeypoint.new(1, -0.7) }),
+			Rotation = N(0, 360), RotSpeed = N(-260, 260), LightInfluence = 0.35, Color = ColorSequence.new(Color3.fromHex(color)),
+		})
+	end
+end
+
 -- Somebody feels better.
 function Fx.Heal(at: Vector3)
 	if seen(at) then

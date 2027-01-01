@@ -21,6 +21,7 @@ local Service = {}
 local ctx: any
 local devices: { any } = {}
 local stock: { [number]: any } = {}
+local used = 0
 Service.Buy = nil :: ((Player, number, () -> boolean) -> boolean)?
 Service.Photo = nil :: ((Player, any) -> ())?
 
@@ -147,7 +148,8 @@ local function clear(a: Vector3, b: Vector3): boolean
 	return Grid.sees(ctx.sites.floor, { x = x, z = z }, { x = u, z = v })
 end
 
-local function affect(p: Player, name: string, at: Vector3, aim: Vector3): boolean
+-- Did it meet somebody, and how far away?
+local function affect(p: Player, name: string, at: Vector3, aim: Vector3): (boolean, number)
 	local row = Tools.List[name]
 	local best, near = nil, math.huge
 	for _, target in Creatures.Subjects() do
@@ -198,10 +200,16 @@ local function affect(p: Player, name: string, at: Vector3, aim: Vector3): boole
 			best:SetAttribute("SlowUntil", math.max(best:GetAttribute("SlowUntil") or 0, workspace:GetServerTimeNow() + Tools.Friendly))
 			State.Tell(best, "ToolCaught")
 		end
+		if root and name == "Jam" then
+			RackService.Drape(root, 4, 1.2, 1.9, Tools.Friendly)
+		end
 	elseif best then
 		Creatures.Apply(best, p, row.source, row.hold, aim)
+		if name == "Jam" then
+			best.model:SetAttribute("Netted", workspace:GetServerTimeNow() + row.hold) -- CreatureController draws it
+		end
 	end
-	return best ~= nil
+	return best ~= nil, near
 end
 
 -- id: of the item in the pocket, or "Kit" for what was borrowed from the rack.
@@ -230,6 +238,7 @@ function Service.Use(p: Player, id: any, yaw: any, extra: any)
 	local name, now = tool.name, workspace:GetServerTimeNow()
 	local aim, at = Vector3.new(math.sin(yaw), 0, math.cos(yaw)), root.Position
 	local row = Tools.List[name]
+	local hit, range = false, 0
 	if name == "Duck" or name == "Trap" then
 		local to = at + aim * row.reach
 		while (to - at).Magnitude > 2 and not clear(at, to) do
@@ -254,11 +263,13 @@ function Service.Use(p: Player, id: any, yaw: any, extra: any)
 		if not Tools.use(tool, now) then
 			return
 		end
-		affect(p, name, at, aim)
+		hit, range = affect(p, name, at, aim)
 		if name == "Crackers" then
 			Creatures.Noise("Clatter", at, Tools.Noise)
 		end
 	end
+	used += 1 -- everybody sees and hears it, see ToolController
+	p:SetAttribute("ToolUsed", `{name} {used} {if hit then math.floor(range) else -1} {math.floor(yaw * 100)}`)
 	Tally.add(p, "Tool")
 	if row.uses > 0 and tool.left == 0 then
 		stock[id] = nil

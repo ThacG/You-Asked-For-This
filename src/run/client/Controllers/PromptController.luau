@@ -88,7 +88,7 @@ local function anchor(prompt: ProximityPrompt): Vector3?
 		local at, box = on:GetBoundingBox()
 		return at.Position + Vector3.yAxis * math.min(box.Y / 2 + 0.4, 2.5)
 	elseif on:IsA("BasePart") then -- above small things, so the tag does not hide them. In the middle of large ones.
-		return on.Position + Vector3.yAxis * (if on.Size.Y < 4 then math.min(on.ExtentsSize.Y / 2 + 0.4, 2.5) else 0)
+		return on.Position + Vector3.yAxis * (if on.Size.Y < 4.5 then math.min(on.ExtentsSize.Y / 2 + 0.4, 2.5) else 0)
 	end
 	return nil
 end

@@ -11,9 +11,9 @@ local ART = {
 
 -- Models that are kept under another name.
 local OTHER = { ToolJam = "ToolNet" } :: { [string]: string }
--- How large these were modelled, because the game asks for other sizes: the shutter as wide as its door, the machine smaller in the capsule, the desk for parcels larger.
+-- How large these were modelled, because the game asks for other sizes: the net as large as whoever it caught, the shutter as wide as its door, the machine smaller in the capsule, the desk for parcels larger.
 -- Everything else is asked for in exactly the size of its model, see scripts/blender/depth/table.py and tests/depth.luau.
-Pieces.Built = { Shutter = Vector3.new(12, 10, 1), Vending = Vector3.new(3, 5, 2), ParcelDesk = Vector3.new(1.6, 1.6, 1.6) } :: { [string]: Vector3 }
+Pieces.Built = { ToolNetCast = Vector3.new(4, 0.5, 4), Shutter = Vector3.new(12, 10, 1), Vending = Vector3.new(3, 5, 2), ParcelDesk = Vector3.new(1.6, 1.6, 1.6) } :: { [string]: Vector3 }
 -- The colours of the lamps on a model. Its parts are called Glow_red and so on.
 Pieces.Lamps = { red = "B8281E", yellow = "E0A030", mint = "3A8C6E" } :: { [string]: string }
 local PLAIN = { red = "FF4949", yellow = "FFCA38", mint = "65F5BE" } :: { [string]: string }

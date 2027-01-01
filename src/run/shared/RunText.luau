@@ -116,7 +116,7 @@ RunText.Phases = {
 -- One line per notice: title, body, and which signal colour to use.
 RunText.Locks = {
 	Code = "Read the signs. Start with the star.",
-	Keycards = "Find cards or sneak behind the hunter.",
+	Keycards = "Find cards. A hunter may carry one.",
 	Generators = "Hold for four seconds. Loud.",
 	Weight = "Loan loot to the scale. Get it back.",
 	Bait = "Find the food and lay it on the tray.",

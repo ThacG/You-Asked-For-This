@@ -23,9 +23,9 @@ local function add(id: string, fail: boolean?)
 	end
 end
 
--- The sign that says Lead, only as long as nobody does.
-local function offer(part: BasePart, on: boolean)
-	local prompt = part:FindFirstChildOfClass("ProximityPrompt")
+-- The sign that says Lead, only as long as nobody does. The sign of the parcel desk, only as long as somebody brings the parcel.
+local function offer(part: BasePart?, on: boolean)
+	local prompt = part and part:FindFirstChildOfClass("ProximityPrompt")
 	if prompt then
 		prompt.Enabled = on
 	end
@@ -80,6 +80,7 @@ function Service.Hurt(p: Player)
 		add("Fragile", true)
 		ctx.parcel = nil
 		ctx.box:Destroy()
+		offer(ctx.desk, false)
 	end
 end
 
@@ -94,17 +95,18 @@ function Service.Unload()
 	Tools.Photo = nil
 end
 
-local function pickup(id: string, name: string, label: string, action: string, on: (Player, BasePart) -> (), size: Vector3?)
+local function pickup(id: string, name: string, label: string, action: string, on: (Player, BasePart) -> (), size: Vector3?): BasePart?
 	size = size or Vector3.new(1.6, 1.6, 1.6)
 	local deep = if name == "Machine" or name == "ParcelDesk" then (size :: Vector3).Z else nil -- these stand against a wall
 	local site = DepthMap.take(ctx.sites, id == "Delivery", deep)
 	if not site then
-		return
+		return nil
 	end
 	local part = World.part(ctx, name, site, size :: Vector3, label)
 	World.prompt(ctx, part, label, action, if id == "Maintenance" then 2 else 0.35, function(p)
 		on(p, part)
 	end)
+	return part
 end
 
 local function build(r: any)
@@ -166,9 +168,10 @@ local function build(r: any)
 			end
 			ctx.parcel, ctx.box = p, part
 			hold(p, root, part)
+			offer(ctx.desk, true)
 			State.Tell(p, "Glass")
 		end)
-		pickup(id, "ParcelDesk", "Parcel desk", "Deliver", function(p, part)
+		ctx.desk = pickup(id, "ParcelDesk", "Parcel desk", "Deliver", function(p, part)
 			if ctx.parcel ~= p then
 				return
 			end
@@ -177,6 +180,7 @@ local function build(r: any)
 			ctx.parcel = nil
 			add(id)
 		end, Vector3.new(3, 3, 3))
+		offer(ctx.desk, false)
 	elseif id == "Intern" then
 		pickup(id, "Intern", "Lost intern", "Lead", function(p, part)
 			offer(part, false)

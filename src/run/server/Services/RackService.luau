@@ -228,6 +228,16 @@ local function heard(player: Player, name: string)
 	Tally.add(player, "Tool")
 end
 
+-- A net that hangs over somebody for so long, from the top of them down. Also for the one out of a cabinet, see ToolService.
+-- high: where its middle is, seen from the middle of the body.
+function RackService.Drape(body: BasePart, wide: number, tall: number, high: number, seconds: number)
+	local cast, weld = Pieces.make("ToolNetCast", Vector3.new(wide, tall, wide), Color3.fromHex("65F5BE")), Instance.new("Weld")
+	cast.CFrame, cast.Anchored = body.CFrame * CFrame.new(0, high, 0), false
+	weld.Part0, weld.Part1, weld.C0, weld.Parent = body, cast, CFrame.new(0, high, 0), cast
+	cast.Parent = body
+	Debris:AddItem(cast, seconds)
+end
+
 local function net(player: Player, root: BasePart, aim: Vector3): boolean
 	local row, look = Tools.List.Net, CreatureService.Look()
 	local x, z = Floor.map(root.Position)
@@ -244,11 +254,7 @@ local function net(player: Player, root: BasePart, aim: Vector3): boolean
 	if not body then
 		return false
 	end
-	local cast, weld = Pieces.make("ToolNetCast", Vector3.new(4, 0.5, 4), Color3.fromHex("65F5BE")), Instance.new("Weld")
-	cast.CFrame, cast.Anchored = body.CFrame * CFrame.new(0, 1.6, 0), false
-	weld.Part0, weld.Part1, weld.C0, weld.Parent = body, cast, CFrame.new(0, 1.6, 0), cast
-	cast.Parent = body
-	Debris:AddItem(cast, row.hold)
+	RackService.Drape(body, 4, 1, 1.4, row.hold)
 	return true
 end
 

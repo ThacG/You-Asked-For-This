@@ -12,6 +12,7 @@ local Art = require(game:GetService("ReplicatedStorage"):WaitForChild("Common"):
 local CreatureArt = require(Run:WaitForChild("CreatureArt"))
 
 local LootArt = require(Run:WaitForChild("LootArt"))
+local DepthPieces = require(Run:WaitForChild("DepthPieces"))
 
 local Doubles = require(script.Parent.Parent:WaitForChild("Doubles"))
 local Songs = require(script.Parent.Parent:WaitForChild("Songs"))
@@ -37,6 +38,7 @@ type Animal = { gold: { [BasePart]: Color3 }?, trace: Model?, over: number?, dim
 	haul: BasePart?, hauls: string?, -- what it stole
 	flock: { CFrame }, -- where they are right now
 	crows: { { Piece } }?, -- the birds of a scarecrow
+	net: Model?, -- hangs over it after a good shot
 	reach: Reach?, -- how much room it takes in your own arms
 }
 local animals: { [Model]: Animal } = {}
@@ -268,6 +270,9 @@ local function remove(model: Model)
 		if animal.haul then
 			animal.haul:Destroy()
 		end
+		if animal.net then
+			animal.net:Destroy()
+		end
 		for _, bird in animal.crows or {} do
 			for _, piece in bird do
 				piece.part:Destroy()
@@ -290,6 +295,35 @@ local function remove(model: Model)
 				part.Parent = nil
 			end
 		end
+	end
+end
+
+-- The net out of a cabinet lies over the head of whoever it caught, as wide as they are at that moment.
+local function catch(animal: Animal, feet: CFrame)
+	local now = ((animal.model:GetAttribute("Netted") or 0) :: number) > workspace:GetServerTimeNow() and not animal.dim
+	if now and not animal.net then
+		local low, high = Vector3.one * math.huge, Vector3.one * -math.huge
+		for _, piece in animal.pieces do
+			local at, half = feet:ToObjectSpace(piece.part.CFrame), piece.part.Size / 2
+			local reach = Vector3.zero -- of a turned box along each axis
+			for _, side in { at.RightVector * half.X, at.UpVector * half.Y, at.LookVector * half.Z } do
+				reach += side:Abs()
+			end
+			low, high = low:Min(at.Position - reach), high:Max(at.Position + reach)
+		end
+		local size, middle = high - low, (high + low) / 2
+		local wide = math.max(size.X, size.Z, 2) * 1.05
+		local tall = math.min(size.Y * 0.45, wide * 0.26) -- or its rope gets as thick as a barrel
+		local net, cast = Instance.new("Model"), DepthPieces.make("ToolNetCast", Vector3.new(wide, tall, wide), Color3.fromHex("65F5BE"))
+		net:SetAttribute("At", Vector3.new(middle.X, high.Y - math.max(tall * 0.47, size.Y * 0.17), middle.Z))
+		cast.Parent, net.PrimaryPart = net, cast
+		net.Name, net.Parent, animal.net = "Net", art, net
+	elseif not now and animal.net then
+		animal.net:Destroy()
+		animal.net = nil
+	end
+	if animal.net then -- it fights it
+		animal.net:PivotTo(feet * CFrame.new(animal.net:GetAttribute("At") :: Vector3) * CFrame.Angles(math.sin(animal.clock * 9) * 0.05, 0, math.cos(animal.clock * 11) * 0.06))
 	end
 end
 
@@ -911,6 +945,7 @@ local function draw(animal: Animal, dt: number)
 			animal.gold = nil
 		end
 	end
+	catch(animal, feet)
 	if animal.kind == "Scarecrow" then
 		birds(animal, feet * CFrame.Angles(0, math.pi, 0), scale, dt)
 	end

@@ -4,9 +4,12 @@
 local CollectionService = game:GetService("CollectionService")
 local Players = game:GetService("Players")
 local ProximityPromptService = game:GetService("ProximityPromptService")
+local RunService = game:GetService("RunService")
 local Input = game:GetService("UserInputService")
 local Run = game:GetService("ReplicatedStorage"):WaitForChild("Run")
 local Tools = require(Run:WaitForChild("Tools"))
+local Pieces = require(Run:WaitForChild("DepthPieces"))
+local HandsController = require(script.Parent:WaitForChild("HandsController"))
 local PhotoController = require(script.Parent:WaitForChild("PhotoController"))
 local State = require(script.Parent.Parent:WaitForChild("State"))
 local Kit = require(script.Parent.Parent:WaitForChild("Kit"))
@@ -30,6 +33,10 @@ local beepAt = 0
 local ACTS = { Camera = "AIM", Net = "THROW", Whistle = "WHISTLE", Horn = "HONK" } :: { [string]: string }
 -- What everybody around hears when a borrowed one is used, how loud and how far. Silent until the sound is there.
 local SOUNDS = { Camera = { "CameraShutter", 0.7, 50 }, Net = { "NetThrow", 0.7, 60 }, Whistle = { "Whistle", 0.7, 90 }, Horn = { "AirHorn", 0.8, 120 }, Cover = { "BasketDrop", 0.4, 30 } } :: { [string]: { any } }
+-- The same for those out of a cabinet.
+SOUNDS.Jam, SOUNDS.Glove, SOUNDS.Crackers, SOUNDS.Flash = { "NetThrow", 0.7, 60 }, { "NetThrow", 0.5, 40, 1.5 }, { "ClownPop", 0.9, 120 }, { "CameraShutter", 0.7, 50 }
+local SHOWS = {} :: { [string]: (Vector3, Vector3, number?) -> () }
+local JABS = { Glove = 2.2, Jam = 1.1, Net = 1.1, Crackers = -0.9, Trap = 0.7, Duck = 0.7, Horn = -0.5 } :: { [string]: number }
 local WORK = { Wrench = "WrenchTurn", Key = "KeyWind" } :: { [string]: string }
 
 type Held = { name: string, borrowed: boolean, id: any }
@@ -178,14 +185,70 @@ local function buildDial(gui: ScreenGui)
 	warm.ZIndex = 3
 end
 
+-- What everybody sees of a tool out of a cabinet. far: how far away it met somebody, nil when it did not.
+local function fly(from: Vector3, way: Vector3, far: number?)
+	local long = far or 22
+	local wall = workspace:Raycast(from, way * long)
+	if wall and wall.Instance.CanCollide and not far then
+		long = math.max(1, wall.Distance - 1)
+	end
+	local cast = Pieces.make("ToolNetCast", Vector3.new(4, 0.5, 4), Color3.fromHex("65F5BE"))
+	local net = Instance.new("Model")
+	cast.Parent, net.PrimaryPart, net.Parent = net, cast, workspace.CurrentCamera
+	local seconds, start = math.max(0.12, long / 75), os.clock()
+	while true do
+		local t = math.min((os.clock() - start) / seconds, 1)
+		net:ScaleTo(0.25 + 0.75 * t)
+		net:PivotTo(CFrame.new(from + way * (2 + (long - 2) * t) + Vector3.yAxis * math.sin(t * math.pi) * 1.5) * CFrame.Angles(0, t * 9, 0))
+		if t >= 1 then
+			break
+		end
+		RunService.PreRender:Wait()
+	end
+	if not far then -- it drops to the floor and is gone. On whoever it caught the server lays one.
+		for i = 1, 12 do
+			net:PivotTo(net:GetPivot() - Vector3.yAxis * 0.22)
+			RunService.PreRender:Wait()
+		end
+	end
+	net:Destroy()
+end
+
+SHOWS.Jam = fly
+SHOWS.Glove = function(from: Vector3, way: Vector3, far: number?)
+	Fx.Punch(from + way * (far or 5), far ~= nil)
+	if far then
+		Sfx.at(from + way * far, "GateBonk", 0.7, 60, 1.25)
+	end
+end
+SHOWS.Crackers = function(from: Vector3, way: Vector3)
+	Fx.Confetti(from + way * 2, (way + Vector3.yAxis * 0.35).Unit)
+end
+SHOWS.Flash = function(from: Vector3, way: Vector3)
+	Fx.Sparkle(from + way * 3)
+end
+
 -- Everybody nearby hears what somebody does with theirs.
 local function listen(player: Player)
 	player:GetAttributeChangedSignal("ToolUsed"):Connect(function()
 		local text = player:GetAttribute("ToolUsed")
-		local sound = type(text) == "string" and SOUNDS[text:match("^%a+") or ""]
+		local name = type(text) == "string" and text:match("^%a+") or ""
 		local root = player.Character and player.Character.PrimaryPart
-		if sound and root then
-			Sfx.at(root.Position, sound[1], sound[2], sound[3])
+		if not root then
+			return
+		end
+		local sound = SOUNDS[name]
+		if sound then
+			Sfx.at(root.Position, sound[1], sound[2], sound[3], sound[4])
+		end
+		if player == me then
+			HandsController.Jab(JABS[name] or 0)
+		end
+		local range, yaw = (text :: string):match("^%a+ %d+ (%-?%d+) (%-?%d+)")
+		local show = SHOWS[name]
+		if show and range and yaw then
+			local turn, far = (tonumber(yaw) :: number) / 100, tonumber(range) :: number
+			show(root.Position + Vector3.yAxis * 0.6, Vector3.new(math.sin(turn), 0, math.cos(turn)), if far >= 0 then far else nil)
 		end
 	end)
 end
@@ -244,16 +307,5 @@ function Controller.Attach(gui: ScreenGui)
 	for _, player in Players:GetPlayers() do
 		listen(player)
 	end
-	me:GetAttributeChangedSignal("ToolReady"):Connect(function()
-		local tool = held()
-		local root = me.Character and me.Character.PrimaryPart
-		if root and tool and not tool.borrowed and waits() > 0 then
-			local loud = tool.name == "Crackers"
-			if loud or tool.name == "Flash" then
-				Fx.Sparkle(root.Position + root.CFrame.LookVector * 3)
-			end
-			Sfx.at(root.Position, if loud then "SmashCans" else "ProblemSwap", 0.55, 60)
-		end
-	end)
 end
 return Controller

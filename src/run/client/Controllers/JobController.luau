@@ -1,5 +1,6 @@
 --!strict
 local Input = game:GetService("UserInputService")
+local RunService = game:GetService("RunService")
 local Jobs = require(game:GetService("ReplicatedStorage").Run:WaitForChild("Jobs"))
 local Kit = require(script.Parent.Parent:WaitForChild("Kit"))
 local State = require(script.Parent.Parent:WaitForChild("State"))
@@ -38,6 +39,54 @@ local function meter(model: Model)
 	bar.Parent = root
 end
 
+-- The server moves the lost intern in steps and in one piece. On the screen it walks: smooth, with a waddle, and it trembles when it panics.
+local function walk(part: BasePart)
+	local body = Instance.new("Model")
+	local root = part:Clone()
+	for _, item in root:GetDescendants() do
+		if item:IsA("BasePart") then
+			item.Anchored, item.CanCollide, item.CanQuery, item.CanTouch = true, false, false, false
+		elseif item:IsA("WeldConstraint") or item:IsA("ProximityPrompt") or item:IsA("LayerCollector") then
+			item:Destroy()
+		end
+	end
+	root.Name, root.Anchored, root.CanCollide, root.CanQuery, root.CanTouch, root.Parent = "Walker", true, false, false, false, body
+	root:SetAttribute("DepthLabel", nil)
+	body.Name, body.PrimaryPart, body.Parent = "Walker", root, workspace.CurrentCamera
+	local function hide(item: Instance)
+		if item:IsA("BasePart") then
+			item.LocalTransparencyModifier = 1
+		end
+	end
+	hide(part)
+	for _, item in part:GetDescendants() do
+		hide(item)
+	end
+	part.DescendantAdded:Connect(hide)
+	local at, step, pace = part.CFrame, 0, 0
+	local link: RBXScriptConnection
+	link = RunService.PreRender:Connect(function(dt)
+		if not part:IsDescendantOf(workspace) then
+			link:Disconnect()
+			body:Destroy()
+			return
+		end
+		local goal = part.CFrame
+		local before = at.Position
+		at = if (goal.Position - before).Magnitude > 20 then goal else at:Lerp(goal, 1 - math.exp(-7 * dt))
+		local speed = (at.Position - before).Magnitude / math.max(dt, 0.001)
+		pace += (math.clamp(speed / Jobs.Walk, 0, 1.2) - pace) * (1 - math.exp(-8 * dt))
+		step += dt * 11 * pace
+		local scared = part:GetAttribute("DepthLabel") == "HELP!"
+		local calm = Ui.calm()
+		local shake = if scared and not calm then math.sin(os.clock() * 46) * 0.05 else 0
+		local sway = if calm then 0 else math.sin(step) * 0.11 * pace
+		local hop = if calm then 0 else math.abs(math.cos(step)) * 0.22 * pace
+		local foot = CFrame.new(0, -part.Size.Y / 2, 0) -- leans over from the feet
+		body:PivotTo(at * foot * CFrame.new(shake, hop, 0) * CFrame.Angles(-0.05 * pace, math.sin(step) * 0.08 * pace, sway) * foot:Inverse())
+	end)
+end
+
 local function mark(part: Instance)
 	if part:IsA("Model") and part:GetAttribute("Hunter") then
 		meter(part)
@@ -61,7 +110,9 @@ local function mark(part: Instance)
 	end
 	update()
 	part:GetAttributeChangedSignal("DepthLabel"):Connect(update)
-	if part.Name == "Decoy" then
+	if part.Name == "Intern" then
+		task.defer(walk, part) -- once all of it is here
+	elseif part.Name == "Decoy" then
 		part:GetAttributeChangedSignal("Squeak"):Connect(function()
 			Sfx.at(part.Position, "DuckQuack", 0.7, 125)
 		end)
