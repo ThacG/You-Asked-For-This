@@ -178,7 +178,7 @@ local function throw(high: number, way: Vector3?)
 	humanoid:ChangeState(Enum.HumanoidStateType.Jumping)
 	local flat = way or root.AssemblyLinearVelocity * Vector3.new(1, 0, 1)
 	root.AssemblyLinearVelocity = Vector3.new(flat.X, Candy.launch(workspace.Gravity, high), flat.Z)
-	Sfx.play("Boing", 0.6, 1)
+	Sfx.play("TurtlePop", 0.6, 1)
 end
 
 local function mine()

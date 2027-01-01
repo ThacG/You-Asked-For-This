@@ -247,7 +247,7 @@ local function follow(model: Model)
 		Sfx.at(body.Position, "SmashCans", 0.6, 90, 0.8)
 		Fx.Step(body.Position, 0.5)
 	end)
-	for name, sound in { Honks = { "ClownHorn", 0.7, 90, 1.5 }, Cries = { "GooseHonk", 0.5, 90, 1.7 }, Cracks = { "SlimeSquish", 0.7, 60, 1.6 } } do
+	for name, sound in { Honks = { "ClownHonk", 0.7, 90, 1.5 }, Cries = { "GooseHonk", 0.5, 90, 1.7 }, Cracks = { "SlimeSquish", 0.7, 60, 1.6 } } do
 		model:GetAttributeChangedSignal(name):Connect(function()
 			Sfx.at(body.Position, sound[1] :: string, sound[2] :: number, sound[3] :: number, sound[4] :: number)
 		end)

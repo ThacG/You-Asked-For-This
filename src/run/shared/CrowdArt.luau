@@ -192,7 +192,7 @@ return {
 	Gingerbread = { -- The line it draws and its crumbs are drawn by CreatureController.
 		rig = "Person", pace = 1.2, joints = COOKIE, order = CRUMBS, plain = crumbs(figure("C07A3A", "B86E30", "C07A3A")),
 		style = { warn = 1.2, arms = -0.4, bend = -0.2, hunch = 0.15, loll = 0.05, limp = 0, lunge = 1, stride = 0.8 },
-		sounds = { Attack = { "ClownHorn", 0.8, 130 }, Crumble = { "FurnitureCrash", 0.6, 100 }, Whole = { "SlimeSquish", 0.5, 60 }, Step = { "ZombieStep", 0.25, 45 }, Idle = { "WizardMumble", 0.2, 45 } },
+		sounds = { Attack = { "ClownHonk", 0.8, 130 }, Crumble = { "SmashWood", 0.6, 100 }, Whole = { "SlimeSquish", 0.5, 60 }, Step = { "ZombieStep", 0.25, 45 }, Idle = { "WizardMumble", 0.2, 45 } },
 	},
 	Gnome = { -- Knee high, and silent until it is seen.
 		rig = "Person", pace = 0.9, order = { "Body", "Head", "LegL", "LegR" },
@@ -256,7 +256,7 @@ return {
 			ShinL = { parent = "LegL", at = V(0.78, 1.1, 0) }, ShinR = { parent = "LegR", at = V(-0.78, 1.1, 0) },
 		},
 		style = { warn = 1, arms = -0.1, bend = 0.1, hunch = 0.15, loll = 0.1, limp = 0.1, lunge = 0.8, stride = 0.3 },
-		sounds = { Ask = { "WizardMumble", 0.5, 60 }, Tut = { "WizardMumble", 0.4, 50 }, Attack = { "FurnitureCrash", 0.6, 80 }, Idle = { "WizardMumble", 0.2, 40 } },
+		sounds = { Ask = { "WizardMumble", 0.5, 60 }, Tut = { "WizardMumble", 0.4, 50 }, Attack = { "SmashWood", 0.6, 80 }, Idle = { "WizardMumble", 0.2, 40 } },
 	},
 	Crocodile = { -- a long low log with eyes and teeth. Its back legs belong to the log.
 		rig = "Person", pace = 0.8, order = { "Body", "Head", "Jaw", "LegL", "LegR" },
@@ -268,7 +268,7 @@ return {
 			Jaw = { one(0, 0.4, 3.8, 2, 0.35, 2.8, "8FA36A"), one(0, 0.65, 5.1, 1.8, 0.2, 0.2, "F4F9FF") },
 		},
 		style = { warn = 0.45, arms = 0, bend = 0, hunch = 0, loll = 0, limp = 0, low = -0.04, lunge = 1, stride = 0.45 },
-		sounds = { Attack = { "FurnitureCrash", 0.6, 90 }, Idle = { "WizardMumble", 0.12, 30 } },
+		sounds = { Attack = { "SmashWood", 0.6, 90 }, Idle = { "WizardMumble", 0.12, 30 } },
 	},
 	Santa = { -- the sack on his back, the clipboard in his left hand. His jaw is the beard, which wags while he counts.
 		rig = "Person", pace = 0.7, order = { "Body", "Head", "Jaw", "ArmL", "ArmR", "ForeL", "ForeR", "LegL", "LegR" }, plain = figure("C4332B", "E3A982", "C4332B"),

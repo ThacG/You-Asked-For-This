@@ -135,7 +135,7 @@ local function take()
 	flies = nil
 	mine = { rope = rope, swing = Jungle.grab(rope.vine, root.Position.X, root.Position.Z, way.X, way.Z, look.X, look.Z), since = os.clock(), sure = false }
 	humanoid.PlatformStand = true
-	Sfx.at(root.Position, "Throw", 0.5, 60, 0.9)
+	Sfx.at(root.Position, "NetThrow", 0.5, 60, 0.9)
 end
 
 local function let(hop: boolean)
@@ -212,7 +212,7 @@ local function move(dt: number)
 			s.w = -s.w * 0.6
 			s.a = before + math.sign(s.w) * 0.02
 			if math.abs(s.w) * Jungle.Hang > 8 then
-				Sfx.at(root.Position, "Thud", 0.4, 60)
+				Sfx.at(root.Position, "LootThud", 0.4, 60)
 			end
 			at = root.Position
 		end
@@ -343,7 +343,7 @@ local function plant(hook: Instance)
 		local state = (hook:GetAttribute("State") :: string?) or "Open"
 		one.state, one.since = state, os.clock()
 		if state == "Hold" or state == "Hunter" or state == "Chew" then
-			Sfx.at(hook.Position, "Bite", 0.6, 90, 1.3)
+			Sfx.at(hook.Position, "DinosaurSnap", 0.6, 90, 1.3)
 		elseif state == "Yawn" then
 			Sfx.at(hook.Position, "SlimeBlorp", 0.6, 90, 1.2)
 			Props.burst(hook.Position + Vector3.yAxis * 4, GLOW, if Ui.calm() then 3 else 9, 4)
@@ -400,7 +400,7 @@ local function flock(hook: Instance)
 	link(hook:GetAttributeChangedSignal("Flown"), function()
 		one.up = os.clock()
 		Sfx.at(hook.Position, "RabbitSqueak", 0.7, Jungle.Loud, 0.75)
-		Sfx.at(hook.Position, "Throw", 0.7, Jungle.Loud, 1.4)
+		Sfx.at(hook.Position, "NetThrow", 0.7, Jungle.Loud, 1.4)
 		Fx.Feathers(hook.Position + Vector3.yAxis * 2, if Ui.calm() then 3 else 8)
 	end)
 end
@@ -504,7 +504,7 @@ local function rolled() -- the stone has hit you: off to the side, and up again
 	stand()
 	humanoid:ChangeState(Enum.HumanoidStateType.Jumping)
 	root.AssemblyLinearVelocity = way * 42 + Vector3.yAxis * 38
-	Sfx.play("Boing", 0.6, 0.8)
+	Sfx.play("TurtlePop", 0.6, 0.8)
 end
 
 -- Bridges, platforms, water ------------------------------------------------------------------------------------------------
@@ -527,7 +527,7 @@ local function bridge(home: Instance)
 	link(home:GetAttributeChangedSignal("Torn"), function()
 		local at = home:GetAttribute("At") :: Vector3
 		Sfx.at(at, "SmashWood", 1, 200, 0.8)
-		Sfx.at(at, "Throw", 0.9, 200, 0.6)
+		Sfx.at(at, "NetThrow", 0.9, 200, 0.6)
 		Props.puffs(at - Vector3.yAxis * 2, 3, 1)
 	end)
 end
@@ -541,7 +541,7 @@ local function nest(model: Instance)
 		elseif phase == "Sink" or phase == "Rise" then
 			Sfx.at(at, "CeilingCreak", 0.7, 120, 0.7)
 		elseif phase == "Down" then
-			Sfx.at(at, "Thud", 0.8, 120)
+			Sfx.at(at, "LootThud", 0.8, 120)
 			Props.puffs(at - Vector3.yAxis, 3, 1.1)
 		end
 	end)

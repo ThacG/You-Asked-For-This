@@ -474,7 +474,7 @@ local function pen(note: Instance)
 		end
 	end)
 	link(note:GetAttributeChangedSignal("Open"), function()
-		Sfx.at(within(yard, 0, Zoo.Mouth.v, 4).Position, if of("Open") then "ProblemYawn" else "Bite", 1, 150, 0.6)
+		Sfx.at(within(yard, 0, Zoo.Mouth.v, 4).Position, if of("Open") then "ProblemYawn" else "DinosaurSnap", 1, 150, 0.6)
 	end)
 	link(note:GetAttributeChangedSignal("Roar"), function()
 		local stand = Zoo.Stands.Lion[2]
@@ -698,7 +698,7 @@ local function enter(new: Instance)
 		flown = (folder:GetAttribute("Flown") or -99) :: number
 		local at = world(park.aviary.X, 14, park.aviary.Z).Position
 		Sfx.at(at, "RabbitSqueak", 0.9, 260, 0.75)
-		Sfx.at(at, "Throw", 0.9, 260, 1.4)
+		Sfx.at(at, "NetThrow", 0.9, 260, 1.4)
 		Fx.Feathers(at, if Ui.calm() then 3 else 10)
 	end)
 	link(folder:GetAttributeChangedSignal("Bumps"), function()

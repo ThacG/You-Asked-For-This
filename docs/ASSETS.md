@@ -28,8 +28,9 @@ All sounds are made with ElevenLabs or by our own scripts, except that these als
 | Typewriter sounds (OpenGameArt) | Cassie-OrbitGames | TypeKey2 |
 | Page turning sounds (OpenGameArt) | StarNinjas | UiClose |
 | [100 CC0 SFX](https://opengameart.org/content/100-cc0-sfx) | rubberduck | BasketDrop |
-| [4 dry snow steps](https://opengameart.org/content/4-dry-snow-steps) | qubodup | SnowStep1, SnowStep2, SnowStep3, SnowStep4 |
-| [9 wet snow steps](https://opengameart.org/content/9-wet-snow-steps) | qubodup | SnowStep1, SnowStep2, SnowStep4 |
+| [4 dry snow steps](https://opengameart.org/content/4-dry-snow-steps) | qubodup | SnowStep1, SnowStep2, SnowStep3, SnowStep4, SnowRoll |
+| [9 wet snow steps](https://opengameart.org/content/9-wet-snow-steps) | qubodup | SnowStep1, SnowStep2, SnowStep4, SnowRoll |
+| [41 snow shoe steps](https://opengameart.org/content/41-snow-shoe-steps) | qubodup | SnowRoll |
 | [75 CC0 breaking, falling and hit sounds](https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx) | rubberduck | ChestUp, SmashPots |
 | [Cave In](https://opengameart.org/content/cave-in) | StarNinjas | ChestUp |
 | [80 CC0 RPG SFX](https://opengameart.org/content/80-cc0-rpg-sfx) | rubberduck | SharkSwim |

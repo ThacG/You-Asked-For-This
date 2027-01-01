@@ -226,7 +226,7 @@ local function jump()
 	local index = if wave() and y < 10 then Pool.hold(holds, x, z, Pool.Hold.reach) else nil
 	if index then
 		begin("Hold", index, false, root.CFrame)
-		Sfx.at(root.Position, "Thud", 0.3, 40, 1.4)
+		Sfx.at(root.Position, "LootThud", 0.3, 40, 1.4)
 		return
 	end
 	local dx, dz = Pool.duck(net, drifted())

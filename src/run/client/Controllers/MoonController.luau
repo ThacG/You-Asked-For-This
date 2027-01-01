@@ -102,7 +102,7 @@ local function gone(mark: Instance)
 	one.shadow:Destroy()
 	one.rock:Destroy()
 	Props.puffs(one.at, if Ui.calm() then 3 else 9, 3)
-	Sfx.at(one.at, "Thud", 0.8, 70)
+	Sfx.at(one.at, "LootThud", 0.8, 70)
 end
 
 local function crater(mark: Instance)
