@@ -6378,34 +6378,32 @@
   "older": "f77b855d1cff",
   "heard": {
    "on": "2027-01-01",
-   "stamp": "830ec91f5a88",
+   "stamp": "34a15c457828",
    "marks": {
-    "recognise": 3,
+    "recognise": 9,
     "loud": 9.5,
     "real": 9.5,
     "clean": 9.5
    },
-   "faults": [
-    "sounds like glass breaking 100%, not like a whoosh of things falling"
-   ]
+   "faults": []
   },
   "judge": {
    "by": "Astra",
    "on": "2027-01-01",
-   "stamp": "830ec91f5a88",
    "listened": true,
-   "mark": 7.6,
+   "redo": "",
+   "stamp": "34a15c457828",
+   "mark": 8.1,
    "marks": {
-    "recognise": 6.63,
-    "mood": 8.63,
-    "body": 7.43,
-    "shape": 8.2,
-    "clean": 8.03
+    "recognise": 7.77,
+    "mood": 8.43,
+    "body": 7.7,
+    "shape": 8.43,
+    "clean": 7.93
    },
-   "heard": "cartoon spaceship accelerating into kitchenware",
-   "good": "funny delayed collision",
-   "improve": "broaden the airborne movement and diversify landing objects",
-   "redo": ""
+   "heard": "cartoon rising swoop followed by tumbling furniture / Accelerating cartoon whistle followed by tumbling furniture / cartoon rocket rising into furniture crashing",
+   "good": "excellent comic landing",
+   "improve": "broaden the airborne rush // Add spatial movement through the ascent. // make the ascent less engine-like"
   }
  },
  "ProblemGust": {
@@ -7294,12 +7292,12 @@
   ],
   "older": "6c99981b4618",
   "heard": {
-   "on": "2026-12-30",
-   "stamp": "6c99981b4618",
+   "on": "2027-01-01",
+   "stamp": "6b30bf9f188d",
    "marks": {
-    "recognise": 9,
-    "loud": 8,
-    "real": 8.5,
+    "recognise": 9.5,
+    "loud": 9.5,
+    "real": 9.5,
     "clean": 9.5
    },
    "faults": []
@@ -7307,20 +7305,20 @@
   "judge": {
    "by": "Astra",
    "on": "2027-01-01",
-   "stamp": "6c99981b4618",
    "listened": true,
-   "mark": 6.2,
+   "redo": "",
+   "stamp": "6b30bf9f188d",
+   "mark": 8.1,
    "marks": {
-    "recognise": 5.2,
-    "mood": 6.8,
-    "body": 6.4,
-    "shape": 6.9,
-    "clean": 7.6
+    "recognise": 7.93,
+    "mood": 8.27,
+    "body": 8.17,
+    "shape": 8.03,
+    "clean": 7.97
    },
-   "heard": "windy yard with rattling shutters and knocks",
-   "good": "irregular unsettling impacts",
-   "improve": "establish stone reflections, torch crackle and longer timber creaks",
-   "redo": ""
+   "heard": "gusty wind around a crackling fire with heavy clanks / windy courtyard with crackling fire and clanking gates / gusty wind around a crackling hearth and rattling shutters",
+   "good": "layered depth and turbulent gusts",
+   "improve": "soften conspicuously close impacts // make metallic knocks less abrupt // give sharp knocks longer stone reflections"
   }
  },
  "RoomCavern": {
@@ -7607,33 +7605,35 @@
   ],
   "older": "de6b1e73e629",
   "heard": {
-   "on": "2026-12-30",
-   "stamp": "5576fdfbec8e",
+   "on": "2027-01-01",
+   "stamp": "98d624afb668",
    "marks": {
-    "recognise": 9,
+    "recognise": 3,
     "loud": 9.5,
     "real": 9.5,
     "clean": 9.5
    },
-   "faults": []
+   "faults": [
+    "sounds like a clock ticking 60%, not like an old house creaking"
+   ]
   },
   "judge": {
    "by": "Astra",
    "on": "2027-01-01",
-   "stamp": "5576fdfbec8e",
    "listened": true,
-   "mark": 7.5,
+   "redo": "",
+   "stamp": "98d624afb668",
+   "mark": 8.3,
    "marks": {
-    "recognise": 7.2,
-    "mood": 8.0,
-    "body": 7.3,
-    "shape": 7.1,
+    "recognise": 8.73,
+    "mood": 8.5,
+    "body": 8.0,
+    "shape": 8.1,
     "clean": 8.0
    },
-   "heard": "wind rattling a wooden door",
-   "good": "ominous gusts",
-   "improve": "sustain clock ticking, lengthen timber groans",
-   "redo": ""
+   "heard": "ticking grandfather clock in a ghostly house / ticking grandfather clock in a windswept haunted house / grandfather clock in a draughty haunted house",
+   "good": "excellent wind movement and mechanical detail",
+   "improve": "distinguish wooden groans from metallic clanks // distinguish wooden strain from metallic knocks // distinguish timber strains from metallic knocks"
   }
  },
  "RoomMuseum": {
@@ -7762,33 +7762,35 @@
   ],
   "older": "3c5b405bee57",
   "heard": {
-   "on": "2026-12-30",
-   "stamp": "4cfc15471c06",
+   "on": "2027-01-01",
+   "stamp": "22659cfe81c3",
    "marks": {
-    "recognise": 9.5,
+    "recognise": 3,
     "loud": 9.5,
-    "real": 7.5,
+    "real": 9.5,
     "clean": 9.5
    },
-   "faults": []
+   "faults": [
+    "sounds like a flamethrower 62%, not like machines humming in a space station"
+   ]
   },
   "judge": {
    "by": "Astra",
    "on": "2027-01-01",
-   "stamp": "4cfc15471c06",
    "listened": true,
-   "mark": 7.6,
+   "redo": "",
+   "stamp": "22659cfe81c3",
+   "mark": 8.1,
    "marks": {
-    "recognise": 7.5,
-    "mood": 7.3,
-    "body": 7.8,
-    "shape": 7.2,
-    "clean": 8.3
+    "recognise": 8.53,
+    "mood": 8.17,
+    "body": 8.23,
+    "shape": 7.83,
+    "clean": 7.77
    },
-   "heard": "aircraft cabin with electronic alerts",
-   "good": "layered mechanical airflow",
-   "improve": "introduce distinctive futuristic machinery textures",
-   "redo": ""
+   "heard": "enclosed spacecraft engine room / spacecraft engine room with circulating machinery / spacecraft engine room with circulating air",
+   "good": "layered rotating machinery and convincing airflow",
+   "improve": "soften crackly transients, vary motor cycles // introduce independent ventilation fluctuations // smooth fluttering texture, vary mechanical cycles"
   }
  },
  "SandDig": {
@@ -8327,34 +8329,32 @@
   "older": "9248579406c1",
   "heard": {
    "on": "2027-01-01",
-   "stamp": "a568e9f44e93",
+   "stamp": "c548bb86e128",
    "marks": {
     "recognise": 9.5,
-    "loud": 7.5,
-    "real": 7.5,
+    "loud": 8.5,
+    "real": 9.5,
     "clean": 9.5
    },
-   "faults": [
-    "too quiet, 0.13 of 1 at its loudest"
-   ]
+   "faults": []
   },
   "judge": {
    "by": "Astra",
    "on": "2027-01-01",
-   "stamp": "a568e9f44e93",
    "listened": true,
-   "mark": 7.6,
+   "redo": "",
+   "stamp": "c548bb86e128",
+   "mark": 8.0,
    "marks": {
-    "recognise": 7.83,
-    "mood": 8.73,
-    "body": 6.57,
-    "shape": 7.77,
-    "clean": 8.1
+    "recognise": 8.17,
+    "mood": 8.33,
+    "body": 7.83,
+    "shape": 7.83,
+    "clean": 7.67
    },
-   "heard": "cartoon goo gulping and squelching",
-   "good": "wonderfully wet elasticity",
-   "improve": "slow the rebounds, give each landing more mass",
-   "redo": ""
+   "heard": "thick liquid glugging and squelching / A large wet blob bouncing and squelching / chunky wet blobs bouncing around",
+   "good": "satisfyingly wet elasticity",
+   "improve": "emphasize heavy rhythmic landings and rebounds // Extend secondary jiggles between landings. // extend the elastic wobble between landings"
   }
  },
  "SlimeSplat": {

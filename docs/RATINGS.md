@@ -19,11 +19,11 @@ Everything in the game with its rating, worst first. Written by `scripts/quality
 | --- | ---: | ---: | ---: | ---: | ---: |
 | [Places](#places) | 22 | 8.5 | 22 | 0 | 0 |
 | [Characters](#characters) | 88 | 8.3 | 88 | 0 | 0 |
-| [Models](#models) | 1087 | 8.1 | 843 | 0 | 0 |
+| [Models](#models) | 1158 | 8.2 | 914 | 0 | 0 |
 | [Screens](#screens) | 20 | 8.8 | 20 | 0 | 0 |
 | [Effects](#effects) | 9 | 8.2 | 9 | 0 | 0 |
 | [Film](#film) | 1 | 8.0 | 1 | 0 | 0 |
-| [Sounds](#sounds) | 342 | 8.0 | 171 | 9 | 123 |
+| [Sounds](#sounds) | 342 | 8.0 | 176 | 9 | 119 |
 | [Music](#music) | 26 | 8.1 | 25 | 0 | 1 |
 | [Concept art](#concept-art) | 138 | 8.9 | 138 | 0 | 0 |
 
@@ -578,6 +578,22 @@ Average 8.5 · [picture](../assets/previews/sheets/Forest.jpg)
 | **8.8** | Picnic Table, Red Toadstools, Lantern Post |
 | **9** | Ranger Tower, Hollow Tree, Log Cabin, Ranger Hut, Old Bus, Cave Mouth |
 
+### Tutorial
+
+Average 8.5
+
+| Mark | Models |
+| ---: | --- |
+| **8.1** | Desk Tape |
+| **8.2** | Plant Pot, Cardboard Crowd |
+| **8.3** | Desk Lamp |
+| **8.4** | Front Desk, Book Row, Book Row High, Tape Roll, Mug Stand, Flag, Painted Ring, Floor Arrow, Door Flap, Banner, Lantern String |
+| **8.5** | Boss Door, Carpet, Wall Lamp, Ruler, Awning, Hanging Lamp, Painted Trees, Desk Books |
+| **8.6** | Bell, Bell Dome, Jump Board, Wind Up Dinosaur Wheel Front, Wind Up Dinosaur Wheel Back, Wind Up Dinosaur Jaw, Floor Star, Pencil Rest, Desk Pencil, Desk Mug |
+| **8.7** | Computer, Wall Clock, Rope Post, Shelf Blue, Shelf Green, Shelf Purple, Checkout, Mug, Wind Up Dinosaur, Wind Up Dinosaur Key, Crate Middle, Crate Side, Locker |
+| **8.8** | Home Pad, Lantern |
+| **9** | Lunch Capsule |
+
 ### Desert
 
 Average 8.6
@@ -626,6 +642,20 @@ Average 8.6
 | **8.6** | Ring Wall, Ring Wall Broken, Draw Bridge, Stable Row, Big Catapult |
 | **8.8** | Gate House, Gate Grille, Chapel Small, Blacksmith House, Castle Banner, Castle Stall |
 | **9** | Keep, Corner Tower, Stacked Barrels, Court Well |
+
+### Moon
+
+Average 8.6
+
+| Mark | Models |
+| ---: | --- |
+| **8.3** | Crater Rim, Moon Rock A, Moon Rock B |
+| **8.4** | Glass Tunnel |
+| **8.5** | Base Dome, Air Lock, Oxygen Tank, Strap Crate, Walk Plate, Shy Alien |
+| **8.6** | Wheels, Dish, Moon Drill, Landing Lamp |
+| **8.7** | Moon Rover, Solar Panel, Radar Dish, Crystal Cluster |
+| **8.8** | Lunar Lander, Blank Flag, Telescope |
+| **9** | Freight Rocket |
 
 ### SchoolHall
 
@@ -729,7 +759,6 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **5.8** | Stapler | Astra: enlarge spring tension and housing resonance | Astra |
 | **6** | Problem Lava | Astra: thicken bubbling, add sustained sizzling and subterranean rumble | Astra |
 | **6.1** | Smash Pots | Astra: replace bright ringing with chunky ceramic impacts | Astra |
-| **6.2** | Room Castle | Astra: establish stone reflections, torch crackle and longer timber creaks | Astra |
 | **6.3** | Room Circus | Astra: introduce an unmistakable wheezing organ and spacious tent reflections | Astra |
 | **6.3** | Spider Step | Astra: layer overlapping claw patterns and heavier foot contacts | Astra |
 | **6.5** | Statue Scrape | Astra: replace motorlike pitching with gritty stone friction | Astra |
@@ -847,14 +876,11 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **–** | Photo Print | nobody has judged it yet | computer |
 | **–** | Pin In | nobody has judged it yet | computer |
 | **–** | Pin Out | nobody has judged it yet | computer |
-| **–** | Problem Flip | not heard yet | computer |
 | **–** | Problem Splash | not heard yet | computer |
 | **–** | Problem Swap | not heard yet | computer |
 | **–** | Purchase Denied | not heard yet | computer |
 | **–** | Rank Up | nobody has judged it yet | computer |
 | **–** | Room Graveyard | not heard yet | computer |
-| **–** | Room Mansion | not heard yet | computer |
-| **–** | Room Station | not heard yet | computer |
 | **–** | Scroll Paper 1 | nobody has judged it yet | computer |
 | **–** | Scroll Paper 2 | nobody has judged it yet | computer |
 | **–** | Scroll Paper 3 | nobody has judged it yet | computer |
@@ -862,7 +888,6 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **–** | Shop Heartbeat | not heard yet | computer |
 | **–** | Skeleton Rattle | not heard yet | computer |
 | **–** | Slider Tick | nobody has judged it yet | computer |
-| **–** | Slime Blorp | not heard yet | computer |
 | **–** | Slime Squish | not heard yet | computer |
 | **–** | Spider Hiss | not heard yet | computer |
 | **–** | Streak Reward | nobody has judged it yet | computer |
@@ -890,7 +915,7 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **–** | Whistle | nobody has judged it yet | computer |
 | **–** | Wrench Turn | nobody has judged it yet | computer |
 
-<details><summary>171 sounds that are good enough</summary>
+<details><summary>176 sounds that are good enough</summary>
 
 | Mark | What | What is weak | Judged by |
 | ---: | --- | --- | --- |
@@ -919,6 +944,7 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **8** | Robot Charge | Astra: layered mechanical acceleration | Astra |
 | **8** | Saucer Beam | Astra: amusing suction finish | Astra |
 | **8** | Shop Power Cut | Astra: convincing cascading shutdown | Astra |
+| **8** | Slime Blorp | Astra: satisfyingly wet elasticity | Astra |
 | **8** | Smash Cactus | Astra: layered fibrous tearing | Astra |
 | **8** | Stone Fall | Astra: massive impact and convincing reflections | Astra |
 | **8** | Switch On | Astra: decisive compact snap | Astra |
@@ -937,7 +963,10 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **8.1** | Fire Light | Astra: clear ignition sequence | Astra |
 | **8.1** | Ninja Smoke | Astra: rounded burst and dispersing air | Astra |
 | **8.1** | Penguin Honk | Astra: amusing conversational phrasing | Astra |
+| **8.1** | Problem Flip | Astra: excellent comic landing | Astra |
+| **8.1** | Room Castle | Astra: layered depth and turbulent gusts | Astra |
 | **8.1** | Room Prison | Astra: spacious echoes and heavy slam | Astra |
+| **8.1** | Room Station | Astra: layered rotating machinery and convincing airflow | Astra |
 | **8.1** | Shark Rumble | Astra: convincing underground movement | Astra |
 | **8.1** | Smash Cans | Astra: distinctive hollow rattling decay | Astra |
 | **8.1** | Snake Gulp | Astra: wonderfully exaggerated wet throat movement | Astra |
@@ -985,6 +1014,7 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **8.3** | Light Lock | Astra: unmistakable positive resolution | Astra |
 | **8.3** | Monkey Scream | Astra: unmistakable escalating animal calls | Astra |
 | **8.3** | Mummy Wrap | Astra: lively rhythmic wrapping | Astra |
+| **8.3** | Room Mansion | Astra: excellent wind movement and mechanical detail | Astra |
 | **8.3** | Saucer Hum | Astra: unmistakable playful pitch modulation | Astra |
 | **8.3** | Shark Spot | Astra: immediate danger cue | Astra |
 | **8.3** | Slime Splat | Astra: wonderfully disgusting texture | Astra |
