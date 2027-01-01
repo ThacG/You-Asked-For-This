@@ -6,6 +6,7 @@
 -- Pure rules: no parts, no players.
 local Layout = require(script.Parent.Shop.Layout)
 local Maze = require(script.Parent.Backrooms.Maze)
+local Slides = require(script.Parent.Backrooms.Slides)
 
 export type Stair = { room: number, x: number, z: number, dx: number, dz: number, from: number, to: number, solid: boolean } -- the middle of the stairwell on its lower number of storey, the way it leads, and the two storeys. solid: no other wall closes its far end
 export type Portal = { ax: number, az: number, bx: number, bz: number } -- from here straight on to there, the same way back
@@ -19,13 +20,14 @@ Storeys.Wide = 17 -- between the walls of a stairwell
 Storeys.Flat = 4 -- this much level ground at both ends of the stairs
 Storeys.Gate = 8 -- how far from the wall at the end a body leaves one storey and arrives on the next
 Storeys.Tries = 40
+Storeys.Spares = 8 -- this many other grounds a place may try that needs its upper storey
 Storeys.Longest = 480 -- seconds, before Places.time
 local WAYS = { { 1, 0 }, { -1, 0 }, { 0, 1 }, { 0, -1 } }
 
 -- Which storeys a place has besides the ground: 1 is above, -1 below. Places.Floors has the number of all of them.
 Storeys.Levels = {
 	School = { 1 }, Mansion = { 1 }, Museum = { 1 },
-	Hospital = { 1, 2 }, Prison = { 1, 2 }, Hotel = { 1, 2 }, Airport = { 1 },
+	Hospital = { 1, 2 }, Prison = { 1, 2 }, Hotel = { 1, 2 }, Airport = { 1 }, Pool = { 1 },
 	Station = { -1 }, Cavern = { -1 },
 } :: { [string]: { number } }
 
@@ -181,7 +183,7 @@ local function storey(plan: any, theme: any, random: Random, hostIndex: number, 
 	if (#cells < 3 and #picked > 1) or #cells > 13 then
 		return nil
 	end
-	local want = math.max(#cells + 5, random:NextInteger(13, 17))
+	local want = math.max(#cells + 5, random:NextInteger(13, 17)) + (if theme.basin then 6 else 0) -- the slides need something over every large room
 	while #cells < want do
 		local edge, best = {}, 0
 		for _, cell in cells do
@@ -508,7 +510,7 @@ local function storey(plan: any, theme: any, random: Random, hostIndex: number, 
 end
 
 -- The plan with every storey its place should have. flat: only the ground, for something that needs the sky or is too big for a ceiling.
-function Storeys.add(plan: any, layout: any, id: string, seed: number, flat: boolean?): any
+function Storeys.add(plan: any, layout: any, id: string, seed: number, flat: boolean?, spare: number?): any
 	local levels, theme = Storeys.Levels[id], layout.Theme
 	if flat or not levels or not theme then
 		return plan
@@ -518,13 +520,24 @@ function Storeys.add(plan: any, layout: any, id: string, seed: number, flat: boo
 	for index, level in levels do
 		local up = level > 0
 		local made, found = nil :: any, nil :: any
-		for try = 1, Storeys.Tries do
-			made, found = storey(top, theme, Random.new(seed * 97 + index * 1009 + try * 7), index - 1, index, up, if try <= 10 then 0 elseif try <= 24 then 1 else 2, wells) -- far apart if possible, and one stairwell is better than no storey
+		for try = 1, (if theme.basin then 16 else Storeys.Tries) do
+			local random = Random.new(seed * 97 + index * 1009 + try * 7)
+			local before = if theme.basin then { [0] = table.clone(wells[index - 1] or {}), table.clone(wells[index] or {}) } else nil
+			made, found = storey(top, theme, random, index - 1, index, up, if try <= 10 then 0 elseif try <= 24 then 1 else 2, wells) -- far apart if possible, and one stairwell is better than no storey
+			if made and before then -- a storey the slides do not fit into is none
+				made = Slides.lay(made, random)
+				if not made then
+					wells[index - 1], wells[index] = before[0], before[1]
+				end
+			end
 			if made then
 				break
 			end
 		end
-		if not made then
+		if not made and theme.basin and (spare or 0) < Storeys.Spares then -- a pool without its slides is none, so another ground
+			local again = (spare or 0) + 1
+			return Storeys.add(layout.plan(seed + again * 15485863), layout, id, seed, flat, again)
+		elseif not made then
 			break
 		end
 		-- Sometimes what the crew came for is not on the ground.

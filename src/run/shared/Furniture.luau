@@ -30,6 +30,8 @@ Furniture.List = {
 	FindCavernHoard = row(12, 8, 6, "Firm", "Wood", "D9A238"),
 	-- The layer cake of Candyland, a find. As big as a house.
 	CandyCake = row(20, 20, 18, "Fixed", "Food", "E88FB0"),
+	-- The deep basin of the swimming pool. Only its place in the plan, PoolHall builds it.
+	PoolBasin = row(70, 50, 0.1, "Fixed", "Stone", "7FC7C0"),
 	-- School
 	SchoolLockers = row(18, 4, 7.5, "Tall", "Metal", "3E8FA8"), SchoolLocker = row(5, 3, 7.5, "Tall", "Metal", "E0A63A"),
 	PupilDesk = row(4, 5, 3, "Light", "Wood", "D9A55C"), TeacherDesk = row(9, 5, 3.4, "Firm", "Wood", "A8693A"), ChalkBoard = row(10, 1.5, 7, "Tall", "Wood", "2F6B4A"),

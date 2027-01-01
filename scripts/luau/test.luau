@@ -186,7 +186,7 @@ local SUITES: { [string]: () -> string } = {
 	end,
 }
 
-local PLACES = { "School", "Hospital", "Prison", "Mansion", "Station", "Forest", "Beach", "Museum", "Circus", "Castle", "Cavern", "Hotel", "Airport" }
+local PLACES = { "School", "Hospital", "Prison", "Mansion", "Station", "Forest", "Beach", "Museum", "Circus", "Castle", "Cavern", "Hotel", "Airport", "Pool" }
 for _, id in PLACES do
 	SUITES[`maze-{string.lower(id)}`] = function()
 		return load("tests/maze.luau")(load(maze).of(id), 40, load(`{RUN}/Furniture.luau`).List)
@@ -196,7 +196,7 @@ end
 SUITES.decks = function()
 	return load("tests/decks.luau")(load(`{SERVER}/Shop/Decks.luau`), load(`{RUN}/Furniture.luau`), load(`{SERVER}/Open/Field.luau`), load(layout))
 end
-for _, id in { "School", "Hospital", "Prison", "Mansion", "Station", "Hotel", "Museum", "Cavern", "Airport" } do -- every building with more than one storey
+for _, id in { "School", "Hospital", "Prison", "Mansion", "Station", "Hotel", "Museum", "Cavern", "Airport", "Pool" } do -- every building with more than one storey
 	SUITES[`storeys-{string.lower(id)}`] = function()
 		return load("tests/storeys.luau")(load(`{SERVER}/Storeys.luau`), load(maze), load(`{SERVER}/Backrooms/Secrets.luau`), load(creatures.Grid), load(creatures.Brain), load(creatures.Stimuli), load(`{RUN}/Places.luau`), id, 12, load(`{SERVER}/Toys.luau`), load(`{SERVER}/Train.luau`), load(`{SERVER}/Rolling.luau`))
 	end
@@ -219,7 +219,7 @@ for id in load(`{SERVER}/Open/Lands.luau`).List do
 	end
 end
 
-for part, ids in { [""] = { "School", "Hospital", "Museum" }, ["-b"] = { "Prison", "Mansion", "Station" }, ["-c"] = { "Forest", "City", "Beach" }, ["-d"] = { "Circus", "Castle", "Desert" }, ["-e"] = { "Cavern", "Graveyard", "Farm", "Arctic", "Hotel", "Candyland" }, ["-f"] = { "Airport" } } :: { [string]: { string } } do
+for part, ids in { [""] = { "School", "Hospital", "Museum" }, ["-b"] = { "Prison", "Mansion", "Station" }, ["-c"] = { "Forest", "City", "Beach" }, ["-d"] = { "Circus", "Castle", "Desert" }, ["-e"] = { "Cavern", "Graveyard", "Farm", "Arctic", "Hotel", "Candyland" }, ["-f"] = { "Airport" }, ["-g"] = { "Pool" } } :: { [string]: { string } } do
 	SUITES[`places{part}`] = function() -- in parts, so that they can run side by side
 		local function of(id: string): any
 			return if load(`{SERVER}/Open/Lands.luau`).List[id] then load(field).of(id) else load(maze).of(id)
@@ -406,7 +406,7 @@ end
 SUITES.finds = function()
 	return load("tests/finds.luau")(node(RUN), node(SERVER), load(layout), load(maze))
 end
-for _, place in { "Supermarket", "Backrooms", "Hospital", "Prison", "Mansion", "Station", "Museum", "Circus", "Castle", "Forest", "Beach", "Desert", "Cavern", "Graveyard", "Farm", "Arctic", "Hotel", "Candyland", "Underwater", "Airport" } do -- the plans with everything rare in them
+for _, place in { "Supermarket", "Backrooms", "Hospital", "Prison", "Mansion", "Station", "Museum", "Circus", "Castle", "Forest", "Beach", "Desert", "Cavern", "Graveyard", "Farm", "Arctic", "Hotel", "Candyland", "Underwater", "Airport", "Pool" } do -- the plans with everything rare in them
 	SUITES[`finds-{string.lower(place)}`] = function()
 		return load("tests/finds.luau")(node(RUN), node(SERVER), load(layout), load(maze), { place })
 	end
@@ -1124,6 +1124,14 @@ end)
 for part = 1, 4 do -- 240 seeds in all
 	SUITES[`jungle-map{part}`] = function()
 		return load("tests/jungle-map.luau")(node(RUN), node(SERVER), load(field), part * 60 - 59, part * 60)
+	end
+end
+for part = 1, 5 do -- 250 pools in all
+	SUITES[`pool-maps{part}`] = function()
+		return load("tests/pool-maps.luau")({
+			maze = load(maze).of("Pool"), Storeys = load(`{SERVER}/Storeys.luau`), Grid = load(`{SERVER}/Creatures/Grid.luau`), DepthMap = load(`{SERVER}/DepthMap.luau`),
+			TrapPlan = load(`{SERVER}/TrapPlan.luau`), Pool = load(`{RUN}/Pool.luau`), Furniture = load(`{RUN}/Furniture.luau`), Smash = load(`{SERVER}/Smash.luau`),
+		}, part * 50 - 49, part * 50)
 	end
 end
 later("volcano", function(test)
