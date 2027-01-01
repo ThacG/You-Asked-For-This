@@ -102,15 +102,38 @@ function Props.burst(at: Vector3, color: Color3, count: number, wide: number)
 	end
 end
 
--- Painted flames, a loop of 16 frames. The part they rise from may be as wide as a shelf.
-function Props.flames(from: BasePart | Attachment, size: number, rate: number, lasts: NumberRange?): ParticleEmitter
+-- Flames that stand and loop, filmed in 3D with Flare 2.0 (vfx/Fire). The part they rise from may be as wide as a shelf. Until the film is
+-- uploaded a live game shows the painted ones from before, and so does a flame that gets a colour of its own: orange cannot be dyed.
+function Props.flames(from: BasePart | Attachment, size: number, rate: number, lasts: NumberRange?, dyed: Color3?): ParticleEmitter
+	local filmed = not dyed and Art.known("FxFire.png")
 	local item = Instance.new("ParticleEmitter")
-	item.Texture, item.Rate, item.EmissionDirection = Art.of("FxFlame.png"), rate * Obey.look().particles, Enum.NormalId.Top
-	item.FlipbookLayout, item.FlipbookMode, item.FlipbookFramerate, item.FlipbookStartRandom = Enum.ParticleFlipbookLayout.Grid4x4, Enum.ParticleFlipbookMode.Loop, NumberRange.new(13, 17), true
-	item.Size = NumberSequence.new({ NumberSequenceKeypoint.new(0, size * 0.7, size * 0.1), NumberSequenceKeypoint.new(0.3, size, size * 0.15), NumberSequenceKeypoint.new(1, size * 0.6, size * 0.1) })
-	item.Lifetime, item.Speed, item.LightEmission, item.LightInfluence, item.Brightness = lasts or NumberRange.new(0.7, 1.1), NumberRange.new(0.5, 1.5), 0.4, 0, 1.5
+	item.Texture, item.Rate, item.EmissionDirection = Art.of(if filmed then "FxFire.png" else "FxFlame.png"), rate * Obey.look().particles, Enum.NormalId.Top
+	item.FlipbookLayout, item.FlipbookFramerate = if filmed then Enum.ParticleFlipbookLayout.Grid8x8 else Enum.ParticleFlipbookLayout.Grid4x4, if filmed then NumberRange.new(25, 30) else NumberRange.new(13, 17)
+	item.FlipbookMode, item.FlipbookStartRandom, item.FlipbookBlendFrames = Enum.ParticleFlipbookMode.Loop, true, filmed
+	local full = size * (if filmed then 1.15 else 1)
+	item.Size = NumberSequence.new({ NumberSequenceKeypoint.new(0, full * 0.7, full * 0.1), NumberSequenceKeypoint.new(0.3, full, full * 0.15), NumberSequenceKeypoint.new(1, full * 0.6, full * 0.1) })
+	item.Lifetime, item.Speed, item.LightEmission, item.LightInfluence, item.Brightness = lasts or NumberRange.new(0.7, 1.1), NumberRange.new(0.5, 1.5), if filmed then 0.15 else 0.4, 0, if filmed then 1.3 else 1.5
 	item.Transparency = NumberSequence.new({ NumberSequenceKeypoint.new(0, 1), NumberSequenceKeypoint.new(0.15, 0), NumberSequenceKeypoint.new(0.7, 0.1), NumberSequenceKeypoint.new(1, 1) })
+	item.Color = ColorSequence.new(dyed or Color3.new(1, 1, 1))
 	item.Parent = from
+	return item
+end
+
+-- A breath of fire out of a mouth. from looks where it goes. Balls of burning gas fly along, open, roll and go out, and the first of them is
+-- always where the danger is: speed and flies (seconds) come from the strike. Without the film it is a row of the painted flames.
+function Props.breath(from: BasePart, speed: number, flies: number, wide: number): ParticleEmitter
+	local filmed = Art.known("FxBreath.png")
+	local item = Props.flames(from, wide, 34, NumberRange.new(flies, flies * 1.05))
+	item.EmissionDirection, item.Speed, item.SpreadAngle = Enum.NormalId.Front, NumberRange.new(speed * 0.97, speed), Vector2.new(3, 3)
+	local full = wide * (if filmed then 1.5 else 1)
+	item.Size = NumberSequence.new({ NumberSequenceKeypoint.new(0, full * 0.36, full * 0.04), NumberSequenceKeypoint.new(0.3, full * 0.72, full * 0.08), NumberSequenceKeypoint.new(1, full, full * 0.12) })
+	item.Transparency = NumberSequence.new({ NumberSequenceKeypoint.new(0, 0.1), NumberSequenceKeypoint.new(0.85, 0), NumberSequenceKeypoint.new(1, 1) })
+	if filmed then
+		item.Texture, item.FlipbookLayout, item.FlipbookMode, item.FlipbookStartRandom = Art.of("FxBreath.png"), Enum.ParticleFlipbookLayout.Grid8x8, Enum.ParticleFlipbookMode.OneShot, false
+		item.Rotation, item.RotSpeed = NumberRange.new(-180, 180), NumberRange.new(-50, 50)
+	else
+		item.Rotation = NumberRange.new(-25, 25)
+	end
 	return item
 end
 

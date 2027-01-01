@@ -723,8 +723,7 @@ function gadgets.Trade(part)
 	candle.CFrame, candle.Transparency = part.CFrame * CFrame.new(2.6, part.Size.Y / 2 + 0.55, 0), if modelled then 1 else 0
 	local tip = Instance.new("Attachment")
 	tip.Position, tip.Parent = Vector3.new(0, 0.8, 0), candle
-	local flame = Props.flames(tip, 1.1, if calm() then 2 else 4)
-	flame.Color = ColorSequence.new(MINT)
+	local flame = Props.flames(tip, 1.1, if calm() then 2 else 4, nil, MINT)
 	ready(part, MINT, 14, function(on)
 		flame.Enabled = on
 	end)
@@ -765,7 +764,8 @@ local function burn(part: Instance)
 		if part:GetAttribute("Surface") == "Glow_warm" then
 			local bowl = Instance.new("Attachment") -- one point, so no flame hangs below the bowl
 			bowl.Position, bowl.Parent = Vector3.new(0, size * 0.36, 0), part
-			Props.flames(bowl, size, if calm() then 2 else 4).LockedToPart = true
+			local flame = Props.flames(bowl, size, if calm() then 1.2 else 2, NumberRange.new(1.6, 2.2)) -- long lives, so the film is seen to move
+			flame.LockedToPart, flame.Speed = true, NumberRange.new(0.1)
 		end
 	end
 end
