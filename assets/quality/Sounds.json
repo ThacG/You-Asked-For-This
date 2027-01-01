@@ -12264,12 +12264,12 @@
   ],
   "older": "8c25ea37eaff",
   "heard": {
-   "on": "2026-12-30",
-   "stamp": "2dd8f45ecf04",
+   "on": "2027-01-01",
+   "stamp": "0e892c32edae",
    "marks": {
-    "recognise": 9,
+    "recognise": 8,
     "loud": 9.5,
-    "real": 7.5,
+    "real": 9.5,
     "clean": 9.5
    },
    "faults": []
@@ -12277,20 +12277,21 @@
   "judge": {
    "by": "Astra",
    "on": "2027-01-01",
-   "stamp": "2dd8f45ecf04",
    "listened": true,
-   "mark": 6.3,
+   "redo": "",
+   "hearings": 1,
+   "stamp": "0e892c32edae",
+   "mark": 8.1,
    "marks": {
-    "recognise": 5.5,
-    "mood": 6.7,
-    "body": 5.3,
-    "shape": 7.3,
-    "clean": 8.6
+    "recognise": 8.4,
+    "mood": 8.2,
+    "body": 7.5,
+    "shape": 8.3,
+    "clean": 8.0
    },
-   "heard": "fingers drumming on wood",
-   "good": "nimble tapping rhythm",
-   "improve": "layer overlapping claw patterns and heavier foot contacts",
-   "redo": ""
+   "heard": "frantic wooden clattering footsteps",
+   "good": "convincing many-legged scuttle",
+   "improve": "deepen alternating impacts, sharpen hard-floor reflections"
   }
  },
  "Stapler": {

@@ -23,7 +23,7 @@ Everything in the game with its rating, worst first. Written by `scripts/quality
 | [Screens](#screens) | 32 | 8.8 | 32 | 0 | 0 |
 | [Effects](#effects) | 13 | 8.3 | 13 | 0 | 0 |
 | [Film](#film) | 1 | 8.0 | 1 | 0 | 0 |
-| [Sounds](#sounds) | 376 | 8.2 | 364 | 4 | 1 |
+| [Sounds](#sounds) | 376 | 8.2 | 365 | 4 | 1 |
 | [Music](#music) | 26 | 8.1 | 26 | 0 | 0 |
 | [Concept art](#concept-art) | 171 | 9.0 | 171 | 0 | 0 |
 
@@ -865,7 +865,6 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **4.8** | Room | Astra: add indoor reflections, computer fans and occasional desk ticks | Astra |
 | **4.8** | Room School | Astra: randomise creaks, introduce fluorescent ballast buzz | Astra |
 | **5.8** | Snow Roll | Astra: build accelerating snowy compression and growing mass | Astra |
-| **6.3** | Spider Step | Astra: layer overlapping claw patterns and heavier foot contacts | Astra |
 | **6.6** | Robot Roll | Astra: isolate electric whine and rubber contact | Astra |
 | **6.7** | Zombie Grab | Astra: add grabbing contact and a wetter undead snarl | Astra |
 | **7.4** | Problem Lava | Astra: add sharper intermittent steam escapes | Astra |
@@ -874,7 +873,7 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **7.8** | Room Circus | Astra: distinguish canvas snaps from wooden clattering | Astra |
 | **–** | Mirror Turn | nobody has judged it yet | computer |
 
-<details><summary>364 sounds that are good enough</summary>
+<details><summary>365 sounds that are good enough</summary>
 
 | Mark | What | What is weak | Judged by |
 | ---: | --- | --- | --- |
@@ -1007,6 +1006,7 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **8.1** | Snake Gulp | Astra: wonderfully exaggerated wet throat movement | Astra |
 | **8.1** | Snow Step 1 | Astra: distinct compression and scatter | Astra |
 | **8.1** | Snow Step 3 | Astra: substantial cushioned impact | Astra |
+| **8.1** | Spider Step | Astra: convincing many-legged scuttle | Astra |
 | **8.1** | Storm Siren | Astra: convincing vintage rising wail | Astra |
 | **8.1** | Surprise Jam | Astra: convincing mechanical struggle | Astra |
 | **8.1** | Tab Pull 1 | Astra: lively upward motion | Astra |
