@@ -15,7 +15,9 @@ The red block is a temporary microwave. Replace it with a model facing along its
 
 ## Real recordings in our sounds
 
-All sounds are made with ElevenLabs or by our own scripts, except that these also contain real recordings. Every pack comes from OpenGameArt, and its page showed the licence CC0 when it was read on 1 January 2027. CC0 asks for no credit, so this list is for us.
+All sounds are made with ElevenLabs or by our own scripts, except that these also contain real recordings. Every pack and library showed the licence CC0 on its page when it was read on 1 January 2027. CC0 asks for no credit, so this list is for us.
+
+**Agents fetch nothing more from OpenGameArt or BigSoundBank, by any route.** Their robots.txt closes both sites to AI assistants, which was noticed only after the packs below were on disk. New recordings come from archive.org, from the collections Red Library, SSE Library and Designer's Choice, each with the CC0 1.0 address on its page. Not from its item office-sound-effects: the file names there point to Mixkit and Pixabay. Some of the recordings begin with a voice that says their name, so cut it off.
 
 | Pack | Author | In |
 | --- | --- | --- |
@@ -28,3 +30,10 @@ All sounds are made with ElevenLabs or by our own scripts, except that these als
 | [9 wet snow steps](https://opengameart.org/content/9-wet-snow-steps) | qubodup | SnowStep1, SnowStep2, SnowStep4 |
 | [75 CC0 breaking, falling and hit sounds](https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx) | rubberduck | ChestUp, SmashPots |
 | [Cave In](https://opengameart.org/content/cave-in) | StarNinjas | ChestUp |
+| [80 CC0 RPG SFX](https://opengameart.org/content/80-cc0-rpg-sfx) | rubberduck | SharkSwim |
+| [Fantozzi's footsteps](https://opengameart.org/content/fantozzis-footsteps-grasssand-stone) | qubodup | SharkSwim |
+| [Bowling ball rolling](https://opengameart.org/content/bowling-ball-rolling) | qubodup | SharkSwim |
+| [Water splash and sand footsteps](https://opengameart.org/content/water-splash-and-sand-footsteps) | Peludo | SandDig |
+| [Different steps on wood, stone, leaves, gravel and mud](https://opengameart.org/content/different-steps-on-wood-stone-leaves-gravel-and-mud) | TinyWorlds | TurtleStep |
+| [Red Library, Impacts](https://archive.org/details/Red_Library_Impacts): R28-56 Sand Bags Dropped onto Wood Floor | Red Library on archive.org | TurtleStep |
+| [Red Library, Foley Props 1](https://archive.org/details/Red_Library_Foley_Props_1): R10-12 Heavy Leather and Wood Foley | Red Library on archive.org | TurtleStep |
