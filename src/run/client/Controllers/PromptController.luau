@@ -3,6 +3,7 @@
 -- It only draws. The engine still decides which prompt shows and when it counts, and the server checks what it does.
 -- The tags are on the screen and not in the world, so they stay sharp, never leave the screen and never lie on top of each other.
 local CollectionService = game:GetService("CollectionService")
+local Players = game:GetService("Players")
 local ProximityPromptService = game:GetService("ProximityPromptService")
 local RunService = game:GetService("RunService")
 local TextService = game:GetService("TextService")
@@ -305,8 +306,31 @@ local function outlines()
 	end
 end
 
+-- Prompts that are only there for whoever has something, such as full arms. The server checks it once more.
+local function needs()
+	local me = Players.LocalPlayer
+	local function look(item: Instance)
+		local name = item:GetAttribute("Needs")
+		if item:IsA("ProximityPrompt") and type(name) == "string" then
+			item.Enabled = me:GetAttribute(name) ~= nil
+		end
+	end
+	CollectionService:GetInstanceAddedSignal("NeedsPrompt"):Connect(look)
+	me.AttributeChanged:Connect(function(name)
+		for _, item in CollectionService:GetTagged("NeedsPrompt") do
+			if item:GetAttribute("Needs") == name then
+				look(item)
+			end
+		end
+	end)
+	for _, item in CollectionService:GetTagged("NeedsPrompt") do
+		look(item)
+	end
+end
+
 function PromptController.Start()
 	task.spawn(outlines)
+	needs()
 	gui = Kit.gui("RunPrompts", 4) -- over the slits of a locker, under the rest of the HUD
 	gui.IgnoreGuiInset = true
 	local function ours(item: Instance)

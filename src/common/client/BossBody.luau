@@ -22,6 +22,7 @@ BossBody.Poses = {
 } :: { [string]: Turns }
 BossBody.High = 9.3 -- studs at scale 1, horns included
 local FIST = V(-0.45, -2, 0.45) -- from his elbow, the arm hanging down
+local EYES = Color3.fromHex("FFE6B0") -- in the dark
 local OPEN = 47 -- turn of a lid that is shut
 
 export type Body = {
@@ -43,7 +44,8 @@ function BossBody.ready(): boolean
 	return ReplicatedStorage:FindFirstChild("BossPieces") ~= nil
 end
 
-function BossBody.new(parent: Instance, scale: number?): Body?
+-- shade: all of him in this one colour without any picture on it, and only his eyes glow. For somebody who stands in the dark
+function BossBody.new(parent: Instance, scale: number?, shade: Color3?): Body?
 	local folder = ReplicatedStorage:FindFirstChild("BossPieces")
 	if not folder then
 		return nil
@@ -59,6 +61,18 @@ function BossBody.new(parent: Instance, scale: number?): Body?
 			local joint, centre = source:GetAttribute("Joint") :: Vector3, source:GetAttribute("Centre") :: Vector3
 			part.Anchored, part.CanCollide, part.CanTouch, part.CanQuery, part.Massless = true, false, false, false, true
 			part.Size *= size
+			if shade then
+				local eye = string.sub(name, 1, 5) == "Pupil"
+				part.Color, part.Material, part.CastShadow = if eye then EYES else shade, if eye then Enum.Material.Neon else Enum.Material.SmoothPlastic, false
+				if part:IsA("MeshPart") then
+					part.TextureID = ""
+				end
+				for _, item in part:GetChildren() do
+					if item:IsA("SurfaceAppearance") then
+						item:Destroy()
+					end
+				end
+			end
 			pieces[name] = { part = part, name = name, joint = joint, offset = centre - joint, under = source:GetAttribute("Under") :: string }
 			part.Parent = model
 		end

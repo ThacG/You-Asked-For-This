@@ -11,6 +11,7 @@ local Client = script.Parent.Parent
 local Art = require(ReplicatedStorage:WaitForChild("Common"):WaitForChild("Art"))
 local Deep = require(ReplicatedStorage:WaitForChild("Run"):WaitForChild("Deep"))
 local Drift = require(Client:WaitForChild("Drift"))
+local Hardware = require(Client:WaitForChild("Hardware"))
 local Kit = require(Client:WaitForChild("Kit"))
 local Obey = require(Client:WaitForChild("Obey"))
 local Props = require(Client:WaitForChild("Props"))
@@ -43,7 +44,7 @@ local whale: { { part: BasePart, at: CFrame } }? = nil
 local sung = 0
 local shafts: { { beam: Beam, top: Attachment, foot: Attachment, x: number, z: number, lean: number } } = {}
 local fish: { { part: BasePart, school: number, k: number } } = {}
-local meter: { gui: ScreenGui, word: TextLabel, rounds: { Frame } }?
+local meter: { gui: ScreenGui, word: TextLabel, rounds: { Frame }, lamp: Hardware.Lamp }?
 local wasLow = false
 
 local function bubble(size: number, color: Color3?): Part
@@ -55,17 +56,21 @@ end
 
 local function hang()
 	local gui = Kit.gui("RunAir", 3)
-	local base = Ui.make("Frame", { Name = "Air", AnchorPoint = Vector2.new(0, 0.5), Position = UDim2.new(0, 8, 0.63, 0), Size = UDim2.fromOffset(168, 54), BackgroundTransparency = 1 }, gui)
+	-- On the right, under the gear. Letters that somebody reads lie on the left.
+	local base = Ui.make("Frame", { Name = "Air", AnchorPoint = Vector2.new(1, 0), Position = UDim2.new(1, -12, 0, 66), Size = UDim2.fromOffset(182, 72), BackgroundTransparency = 1 }, gui)
 	Kit.fit(gui, base)
-	local plate = Kit.box(base, 0, 0, 168, 54, Kit.WELL, 8)
-	local word = Kit.text(plate, "AIR", 10, 3, 148, 22, 18, Kit.IVORY)
+	local steel = Hardware.steel(base, 0, 0, 182, 72)
+	local lamp = Hardware.lamp(steel, UDim2.fromOffset(26, 15), 20)
+	lamp.set(Kit.BLUE, nil)
+	local word = Kit.text(steel, "AIR", 40, 4, 126, 22, 18, Kit.IVORY)
+	local plate = Hardware.window(steel, 8, 28, 166, 36)
 	local rounds = {}
 	for i = 1, Deep.Bubbles do
-		local round = Kit.box(plate, 10 + (i - 1) * 25, 28, 20, 20, BUBBLE, 10)
+		local round = Kit.box(plate, 7 + (i - 1) * 25, 5, 20, 20, BUBBLE, 10)
 		Ui.make("UIStroke", { Color = Kit.IVORY, Thickness = 2 }, round)
 		rounds[i] = round
 	end
-	return { gui = gui, word = word, rounds = rounds }
+	return { gui = gui, word = word, rounds = rounds, lamp = lamp }
 end
 
 local function breathe()
@@ -87,6 +92,9 @@ local function breathe()
 	end
 	now.word.Text = if player:GetAttribute("Turtle") then "TURTLE RIDE" elseif low then "AIR LOW" else "AIR"
 	now.word.TextColor3 = if low then Kit.YELLOW else Kit.IVORY
+	if low ~= wasLow then
+		now.lamp.set(if low then Kit.YELLOW else Kit.BLUE, if low then "Bang" else nil)
+	end
 	if low and not wasLow then
 		Sfx.play("OrbHum", 0.25, 1.8) -- soft, until it has a sound of its own
 	end

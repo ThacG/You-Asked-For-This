@@ -374,6 +374,17 @@ local function stage(now: Live): any
 			part.CFrame = at
 		end
 	end
+	function self.clear(x: number, z: number, w: number, d: number) -- what only lies on the ground there for its looks goes, so that something can stand there
+		local litter = if gone() then nil else now.map.folder:FindFirstChild("Litter", true)
+		for _, item in if litter then litter:GetChildren() else {} do
+			if item:IsA("PVInstance") then
+				local ix, iz = Floor.map(item:GetPivot().Position)
+				if math.abs(ix - x) < w / 2 and math.abs(iz - z) < d / 2 then
+					item:Destroy()
+				end
+			end
+		end
+	end
 	function self.model(name: string, x: number, z: number, high: number, turn: number?, scale: number?): boolean -- one of the models of our maps. False when it is missing
 		if gone() or not ShopDress.Has(name) then
 			return false
@@ -386,6 +397,10 @@ local function stage(now: Live): any
 		gui.Name, gui.Face, gui.PixelsPerStud, gui.SizingMode, gui.LightInfluence, gui.MaxDistance = "Words", (Enum.NormalId :: any)[face], 40, Enum.SurfaceGuiSizingMode.PixelsPerStud, 0.2, 110
 		label.Size, label.Position, label.BackgroundTransparency = UDim2.fromScale(0.92, 0.9), UDim2.fromScale(0.04, 0.05), 1
 		label.Text, label.TextColor3, label.TextScaled, label.TextWrapped, label.FontFace = text, Color3.fromHex(color), true, true, if hand then HAND else FONT
+		if face == "Top" then -- lines run from side to side and not along Z. Turned by 180 degrees, whoever comes from the capsule reads it
+			label.AnchorPoint, label.Position, label.Rotation = Vector2.new(0.5, 0.5), UDim2.fromScale(0.5, 0.5), 90
+			label.Size = UDim2.fromOffset(on.Size.X * 40 * 0.92, on.Size.Z * 40 * 0.9)
+		end
 		label.Parent, gui.Parent = gui, on
 		return function(new: string, ink: string?)
 			label.Text = new
@@ -413,7 +428,8 @@ local function stage(now: Live): any
 			now.map.air, now.map.refuge = rule, refuge
 		end
 	end
-	function self.prompt(on: BasePart, object: string, action: string, hold: number, act: (number) -> ()): any
+	-- needs: an attribute of a player, such as Carrying. Only who has it gets to see the prompt, see PromptController.
+	function self.prompt(on: BasePart, object: string, action: string, hold: number, act: (number) -> (), needs: string?): any
 		local item = Instance.new("ProximityPrompt")
 		item.ObjectText, item.ActionText, item.HoldDuration, item.MaxActivationDistance, item.RequiresLineOfSight = object, action, hold, REACH, false
 		item.Triggered:Connect(function(player: Player)
@@ -427,6 +443,10 @@ local function stage(now: Live): any
 			local new = Instance.new("Attachment")
 			new.Name, new.CFrame, new.Parent = "Below", on.CFrame:ToObjectSpace(CFrame.new(on.Position - Vector3.yAxis * (on.Size.Y / 2 + LOW))), on
 			low = new
+		end
+		if needs then
+			item:SetAttribute("Needs", needs)
+			CollectionService:AddTag(item, "NeedsPrompt")
 		end
 		item.Parent = low
 		return item
@@ -503,10 +523,10 @@ local function stage(now: Live): any
 			end else nil
 		end
 	end
-	function self.hurt(id: number, damage: number) -- something of the chapter fell on them. The same short mercy as after every other hit
+	function self.hurt(id: number, damage: number, why: string?) -- something of the chapter fell on them. why: one of RunText.Notices. The same short mercy as after every other hit
 		local player = Players:GetPlayerByUserId(id)
 		if not gone() and not now.home and player and person(player) and StoryService.Hit then
-			StoryService.Hit(player, damage, "Stomp")
+			StoryService.Hit(player, damage, why or "Stomp")
 		end
 	end
 	function self.set(id: number, x: number, z: number) -- puts them down somewhere else
@@ -574,8 +594,18 @@ end
 
 local said: { [string]: boolean } = {} -- which parts of the chapter have had an error
 
+-- Everybody reads on their own screen what their sign says, see SignController.
+local function tell(now: Live?)
+	for _, player in Players:GetPlayers() do
+		local sign = if now then now.signs[player.UserId] else nil
+		player:SetAttribute("SignText", if sign then sign.text else nil)
+		player:SetAttribute("SignColor", if sign then Color3.fromHex(sign.color) else nil)
+	end
+end
+
 -- Hangs the signs on whoever should wear one. Somebody who got up again has a new body.
 local function hang(now: Live)
+	tell(now)
 	for id, sign in now.signs do
 		local player = Players:GetPlayerByUserId(id)
 		local root = if player then Body.root(player) else nil
@@ -591,6 +621,8 @@ local function hang(now: Live)
 			part.Name, part.Size, part.Color, part.Material = "Sign", Vector3.new(1.9, 0.8, 1.5), Color3.fromHex(sign.color), Enum.Material.SmoothPlastic
 			part.CanCollide, part.CanTouch, part.CanQuery, part.Massless, part.CastShadow = false, false, false, true, false
 			part.CFrame = root.CFrame * CFrame.new(0, 0.5, 0)
+			part:SetAttribute("Wearer", id) -- hidden on their own screen, where it would fill the lower part of it
+			CollectionService:AddTag(part, "WornSign")
 			for _, face in { Enum.NormalId.Front, Enum.NormalId.Back } do
 				local gui, label = Instance.new("SurfaceGui"), Instance.new("TextLabel")
 				gui.Name, gui.Face, gui.PixelsPerStud, gui.SizingMode, gui.MaxDistance = "Words", face, 50, Enum.SurfaceGuiSizingMode.PixelsPerStud, 70
@@ -851,6 +883,7 @@ function StoryService.Unload()
 	live = nil
 	if one then
 		point(nil)
+		tell(nil)
 		plain(one)
 		for id in table.clone(one.hands) do
 			let(one, id)
