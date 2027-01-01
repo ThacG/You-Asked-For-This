@@ -987,7 +987,7 @@ function ContractService.Load(newSheet: any)
 		CurseService.Load(map, sheet.monster, Random.new(sheet.seed + 77))
 		ShiftService.Load(map, sheet.seed)
 		map.depth = sheet.depth
-		if not extra then
+		if not extra or extra.place then
 			PlaceService.Load(map, sheet.spec.location, sheet.seed, RunConfig.depth(sheet.depth).reward)
 		end
 		PyramidService.Load(map, sheet.seed, RunConfig.depth(sheet.depth).reward)

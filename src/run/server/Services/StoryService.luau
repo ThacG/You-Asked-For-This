@@ -103,7 +103,7 @@ function StoryService.Sheet(state: Story.State): any
 		depth = 1, pay = 0, seed = chapter.seed, seconds = RunConfig.ContractTime, threats = 0, loot = 0, hard = chapter.hard, lines = lines, task = "Catch", size = 1, twists = {}, company = {},
 		story = chapter.number, monster = monster,
 		spec = { objective = "Catch", target = chapter.target or "Duck", location = chapter.place, modifier = "Normal", hazard = "Quiet" },
-		extra = { names = chapter.names, goal = chapter.goal, tips = table.clone(chapter.tips), lasting = true },
+		extra = { names = chapter.names, goal = chapter.goal, tips = table.clone(chapter.tips), lasting = true, place = chapter.lives },
 	}
 end
 
@@ -469,6 +469,9 @@ local function stage(now: Live): any
 		if not gone() then
 			CreatureService.Noise("Clatter", now.map.place(Vector3.new(x, 2, z)).Position, loud)
 		end
+	end
+	function self.unwrap(id: number, far: number, wait: number): boolean -- a clown in his present does not wait for this one to come close
+		return not gone() and CreatureService.Unwrap(id, far, wait)
 	end
 	function self.unseen(rule: ((number) -> boolean)?) -- whom hunters do not see, by their id. What they hear stays what it is
 		if not gone() then

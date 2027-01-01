@@ -1079,7 +1079,11 @@ local function theatre(studio: boolean): any
 			end,
 		},
 		warn = function(...)
-			table.insert(here.warned, tostring((...)))
+			local said = {}
+			for i, one in { ... } do
+				said[i] = tostring(one)
+			end
+			table.insert(here.warned, table.concat(said, " "))
 		end,
 		RaycastParams = {
 			new = function()

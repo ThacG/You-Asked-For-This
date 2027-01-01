@@ -147,7 +147,7 @@ return function(theatre: any, shared: any, part: string, Run: any, Config: any, 
 		local one = chapter(number, change)
 		local act, film = one.play, one.film
 		one.play = function(stage: any)
-			stage.Vector3 = here.Vector3
+			stage.Vector3, play.stage = here.Vector3, stage
 			return act(stage)
 		end
 		one.film = function(when: string, facts: any)
@@ -209,6 +209,23 @@ return function(theatre: any, shared: any, part: string, Run: any, Config: any, 
 		play.opened()
 		check("and the next chapter follows", play.run().story.n == 2 and play.run().story.k == 0)
 		check("with its monster", #play.Creatures.Hunters() == 1)
+		play.stage.sign(1, "TEST")
+		play.stage.unseen(function(id: number): boolean
+			return id == 1
+		end)
+		play.pass(0.3)
+		check("a sign to wear", play.part("Sign") and play.part("Sign"):FindFirstChildWhichIsA("WeldConstraint").Part0 == ann.Character.HumanoidRootPart)
+		check("nobody hunts whom they do not see", play.Creatures.Unseen(nil, { id = 1 }) and not play.Creatures.Unseen(nil, { id = 2 }))
+		local old = play.stage
+		play.kill(ann)
+		play.pass(5)
+		check("a new try begins without any of it", play.part("Sign") == nil and play.Creatures.Unseen == nil)
+		old.sign(1, "OLD")
+		old.unseen(function(): boolean
+			return true
+		end)
+		play.pass(0.3)
+		check("and the old one can do nothing any more", play.part("Sign") == nil and play.Creatures.Unseen == nil)
 		play.press(ann, play.part("Button1"))
 		play.pass(0.5)
 		play.quit(ann)

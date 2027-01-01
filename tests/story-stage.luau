@@ -21,8 +21,10 @@ return function(here: any, shared: any): any
 		end }
 	end }
 	here.replicated.Contracts = shared
+	local ground = here.make("Part", "Ground", here.workspace)
+	ground.Anchored = true
 	here.ray = function(from: any, way: any): any -- the floor, and nothing else
-		return if way.Y < -1 and from.Y > here.floor and from.Y + way.Y < here.floor then { Position = V.new(from.X, here.floor, from.Z), Distance = from.Y - here.floor, Normal = V.new(0, 1, 0) } else nil
+		return if way.Y < -1 and from.Y > here.floor and from.Y + way.Y < here.floor then { Position = V.new(from.X, here.floor, from.Z), Distance = from.Y - here.floor, Normal = V.new(0, 1, 0), Instance = ground } else nil
 	end
 	local function of(name: string): any
 		return here.load(`src/run/server/Services/{name}.luau`)
@@ -100,6 +102,7 @@ return function(here: any, shared: any): any
 				each()
 			end
 			here.run(0.1)
+			here.heartbeat:Fire(0.1)
 			skip()
 		end
 	end
@@ -213,6 +216,7 @@ return function(here: any, shared: any): any
 		end
 		local players = {}
 		Contract.Start()
+		Creatures.Start() -- whoever hunts really moves
 		for i = 1, by.crew or 1 do
 			players[i] = play.join(i, ({ "Ann", "Bob", "Cat", "Dan" })[i])
 		end

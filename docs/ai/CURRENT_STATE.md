@@ -2,7 +2,7 @@
 
 ## Story, 2 January 2027
 
-The machinery is implemented and tested without Studio: Chapters in src/common/server (what a chapter is, who has opened which one), Story and StoryService in src/run/server (time, pay, checkpoints, the stage a chapter plays on), hooks in RunDirector and ContractService, and the choice of a chapter on the party panel. Chapters come from an optional private module. Suites: story-rules, story-solo and story-crew with two dummy chapters, and tests/story-stage.luau plays any chapter with one to four pretend players. Nothing was seen in Studio yet, and no two real players have tried it.
+The machinery is implemented and tested without Studio: Chapters in src/common/server (what a chapter is, who has opened which one), Story and StoryService in src/run/server (time, pay, checkpoints, the stage a chapter plays on), hooks in RunDirector and ContractService, and the choice of a chapter on the party panel. Chapters come from an optional private module. Suites: story-rules, story-solo and story-crew with two dummy chapters, and tests/story-stage.luau plays any chapter with one to four pretend players. In those tests the monsters really hunt. A chapter may also hang signs on players, decide whom hunters see, and keep the rules of its place (field lives, such as the air under water). Nothing was seen in Studio yet, and no two real players have tried it.
 
 ## Quick shift, 2 January 2027
 

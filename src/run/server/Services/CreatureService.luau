@@ -981,6 +981,24 @@ function CreatureService.Trip(x: number, z: number, radius: number, seconds: num
 	return any
 end
 
+-- A present that has stood there for a while opens by itself, for this one person within far, and he knows where they are.
+function CreatureService.Unwrap(id: number, far: number, wait: number): boolean
+	for _, hunter in if scene and scene.open then scene.hunters else {} do
+		local mind, now = hunter.mind, (scene :: Scene).now
+		if mind.mode == "Box" and now - mind.since >= wait then
+			for _, person in hunter.world.people do
+				if person.id == id and Brain.away(mind, person) < far then
+					mind.target = id
+					Brain.become(mind, now, "Pop")
+					Brain.say(mind, "Spot", 90, hunter.world)
+					return true
+				end
+			end
+		end
+	end
+	return false
+end
+
 -- Music: whatever hunts within radius stops where it is, sways and forgets what it was doing. Told again as long as it plays.
 function CreatureService.Lull(x: number, z: number, radius: number, seconds: number)
 	for _, hunter in if scene then scene.hunters else {} do
