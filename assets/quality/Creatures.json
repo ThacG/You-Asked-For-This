@@ -2642,6 +2642,558 @@
      "stamp": "fbbe3a428f08"
     }
    ]
+  },
+  "Baby": {
+   "class": "normal",
+   "picture": "Concept_Monsters8_A.png",
+   "box": [
+    0.0039,
+    0.0139,
+    0.2344,
+    0.4472
+   ],
+   "turn": 15,
+   "height": 10,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.5,
+      "detail": 8.0,
+      "surface": 8.5,
+      "clean": 8.5
+     },
+     "faults": [
+      "Smaller body under the head than in the picture, no dirt on the romper"
+     ],
+     "stamp": "03b97b0123a1"
+    }
+   ]
+  },
+  "Elephant": {
+   "class": "normal",
+   "picture": "Concept_Monsters8_A.png",
+   "box": [
+    0.2266,
+    0.0069,
+    0.4625,
+    0.4417
+   ],
+   "turn": 22,
+   "height": 10,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.5,
+      "clean": 8.0
+     },
+     "faults": [
+      "The front of the vest hangs like a board, hide has an even grain instead of wrinkles"
+     ],
+     "stamp": "45e665cb596f"
+    }
+   ]
+  },
+  "Troll": {
+   "class": "normal",
+   "picture": "Concept_Monsters8_A.png",
+   "box": [
+    0.4648,
+    0.0139,
+    0.7406,
+    0.4472
+   ],
+   "turn": 12,
+   "height": 10,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 7.5,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "Less moss and fewer toadstools than in the picture, and the skin is smoother"
+     ],
+     "stamp": "a0fc022d96f0"
+    }
+   ]
+  },
+  "GiantCrab": {
+   "class": "normal",
+   "picture": "Concept_Monsters8_A.png",
+   "box": [
+    0.7359,
+    0.0208,
+    1.0,
+    0.4444
+   ],
+   "turn": 20,
+   "height": 10,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "Paint peels less than in the picture, the claws are smoother and close like hooks"
+     ],
+     "stamp": "ee89da285aa6"
+    }
+   ]
+  },
+  "Bat": {
+   "class": "normal",
+   "picture": "Concept_Monsters8_A.png",
+   "box": [
+    0.0938,
+    0.4653,
+    0.3242,
+    0.9333
+   ],
+   "turn": 0,
+   "height": 10,
+   "hangs": true,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 7.5,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "Wings do not close around the body, the fur is a pattern with a few tufts, and there is no pipe"
+     ],
+     "stamp": "475a5574f25a"
+    }
+   ]
+  },
+  "Nutcracker": {
+   "class": "normal",
+   "picture": "Concept_Monsters8_A.png",
+   "box": [
+    0.3773,
+    0.4417,
+    0.525,
+    0.9833
+   ],
+   "turn": 15,
+   "height": 10,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.5,
+      "detail": 8.5,
+      "surface": 8.0,
+      "clean": 8.5
+     },
+     "faults": [
+      "Less worn paint and a narrower mouth than in the picture"
+     ],
+     "stamp": "a464771fa42b"
+    }
+   ]
+  },
+  "Noob": {
+   "class": "normal",
+   "picture": "Concept_Monsters8_A.png",
+   "box": [
+    0.6094,
+    0.4903,
+    0.8609,
+    0.975
+   ],
+   "turn": 12,
+   "height": 10,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.5,
+      "detail": 8.5,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "Trousers are less wrinkled, the cap sits like a helmet from the front"
+     ],
+     "stamp": "3831ae62d917"
+    }
+   ]
+  },
+  "Trophy": {
+   "class": "normal",
+   "picture": "Concept_Targets6_A.png",
+   "box": [
+    0.0117,
+    0.0861,
+    0.2,
+    0.4208
+   ],
+   "turn": 15,
+   "height": 10,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.5,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.5
+     },
+     "faults": [
+      "Gold is darker than in the picture, short legs"
+     ],
+     "stamp": "46a73b0b90c9"
+    }
+   ]
+  },
+  "WinnerPodium": {
+   "class": "normal",
+   "picture": "Concept_Targets6_A.png",
+   "box": [
+    0.2016,
+    0.1556,
+    0.3984,
+    0.3861
+   ],
+   "turn": 15,
+   "height": 12,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.5,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.5
+     },
+     "faults": [
+      "Lower than in the picture so that it can be climbed, wear is mostly on top"
+     ],
+     "stamp": "71333976cce4"
+    }
+   ]
+  },
+  "RaceBell": {
+   "class": "small",
+   "picture": "Concept_Targets6_A.png",
+   "box": [
+    0.3227,
+    0.3333,
+    0.3891,
+    0.425
+   ],
+   "turn": 10,
+   "height": 10,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.5,
+      "detail": 8.0,
+      "surface": 7.5,
+      "clean": 8.5
+     },
+     "faults": [
+      "Base is lighter and cleaner than in the picture, the gold has few marks"
+     ],
+     "stamp": "1bff807d8e8e"
+    }
+   ]
+  },
+  "Turtle": {
+   "class": "normal",
+   "picture": "Concept_Targets6_A.png",
+   "box": [
+    0.4203,
+    0.0583,
+    0.6078,
+    0.4222
+   ],
+   "turn": 30,
+   "height": 10,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.5,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "Longer legs and neck than in the picture because the game rig needs them, moss is angular"
+     ],
+     "stamp": "fd3cbdb50938"
+    }
+   ]
+  },
+  "TreasureMap": {
+   "class": "normal",
+   "picture": "Concept_Targets6_A.png",
+   "box": [
+    0.6273,
+    0.0764,
+    0.7891,
+    0.4167
+   ],
+   "turn": 10,
+   "height": 10,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.5,
+      "match": 7.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.5
+     },
+     "faults": [
+      "Has a face, arms and boots the picture lacks, and the map is drawn more simply"
+     ],
+     "stamp": "120524fcfcd7"
+    }
+   ]
+  },
+  "Chest": {
+   "class": "normal",
+   "picture": "Concept_Targets6_A.png",
+   "box": [
+    0.8047,
+    0.1736,
+    0.9922,
+    0.425
+   ],
+   "turn": 25,
+   "height": 15,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 7.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.5
+     },
+     "faults": [
+      "Walks on boots with a face, the picture shows a chest in the earth"
+     ],
+     "stamp": "589aed98603a"
+    }
+   ]
+  },
+  "RobotDog": {
+   "class": "normal",
+   "picture": "Concept_Targets6_A.png",
+   "box": [
+    0.0094,
+    0.5417,
+    0.1984,
+    0.9222
+   ],
+   "turn": 30,
+   "height": 10,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.5
+     },
+     "faults": [
+      "Higher on its legs and with a smaller head than in the picture"
+     ],
+     "stamp": "46f81f1fbe3e"
+    }
+   ]
+  },
+  "RaceFlag": {
+   "class": "normal",
+   "picture": "Concept_Targets6_A.png",
+   "box": [
+    0.225,
+    0.5111,
+    0.3805,
+    0.9333
+   ],
+   "turn": 10,
+   "height": 10,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "Taller pole and smaller base than in the picture, the cloth is hardly worn"
+     ],
+     "stamp": "943c939a6232"
+    }
+   ]
+  },
+  "OfficeHorn": {
+   "class": "normal",
+   "picture": "Concept_Targets6_A.png",
+   "box": [
+    0.4047,
+    0.5514,
+    0.5844,
+    0.8681
+   ],
+   "turn": 25,
+   "height": 10,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.5
+     },
+     "faults": [
+      "Stands on a pole instead of a wall bracket, little chipped paint"
+     ],
+     "stamp": "cd1c109e2854"
+    }
+   ]
+  },
+  "PhoneHandset": {
+   "class": "small",
+   "picture": "Concept_Targets6_A.png",
+   "box": [
+    0.8164,
+    0.6181,
+    0.9781,
+    0.7361
+   ],
+   "turn": 20,
+   "height": 10,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 7.5,
+      "surface": 8.0,
+      "clean": 8.5
+     },
+     "faults": [
+      "No worn edges and no cord"
+     ],
+     "stamp": "e04ef4240f17"
+    }
+   ]
+  },
+  "TreasureMound": {
+   "class": "small",
+   "picture": "Concept_Targets6_A.png",
+   "box": [
+    0.8008,
+    0.2708,
+    0.9938,
+    0.425
+   ],
+   "turn": 25,
+   "height": 15,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.5,
+      "match": 7.5,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.5
+     },
+     "faults": [
+      "Flatter and greyer than the earth around the chest"
+     ],
+     "stamp": "5d043e8b5e45"
+    }
+   ]
+  },
+  "Snowball": {
+   "class": "small",
+   "picture": "Concept_Items_Arctic.png",
+   "box": [
+    0.0391,
+    0.0875,
+    0.2859,
+    0.4389
+   ],
+   "turn": 10,
+   "height": 10,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.5,
+      "match": 7.5,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "No picture of its own, judged beside the perfect snowball of the arctic. The thumb mark has a ragged edge"
+     ],
+     "stamp": "c0ca0b522eb9"
+    }
+   ]
   }
  }
 }

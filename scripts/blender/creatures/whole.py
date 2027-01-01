@@ -11,6 +11,8 @@ import sys
 
 import numpy as np
 
+import joints7
+
 ROOT = pathlib.Path(__file__).resolve().parents[3]
 LOCAL = ROOT / "assets/.local/Creatures"
 BOOK = ROOT / "assets/quality/Creatures.json"
@@ -34,6 +36,7 @@ RUNNER = ("Body", "Eyes", "Lids", "WingL", "WingR", "LegL", "LegR")
 BENT = {"Potato": {"Lids": ("x", -1.05, (0, -1.12, 2.55)), "WingL": ("y", -2.5, (1.45, 0, 2.15)), "WingR": ("y", 2.5, (-1.45, 0, 2.15))},
         "Unicorn": {"Lids": ("x", -1.05, (0, -2.06, 3.2))},
         "LuckyBlock": {"Lids": ("x", -1.05, (0, -1.08, 2.84))}, "Umbrella": {"Lids": ("x", -1.05, (0, -.44, 2.5))},
+        "TreasureMap": {"Lids": ("x", -1.05, (0, -.21, 2.18))}, "Chest": {"Lids": ("x", -1.05, (0, -.64, 2.2))},
         "Star": {"Lids": ("x", -1.05, (0, -.88, 2.5))}, "Crown": {"Lids": ("x", -1.05, (0, -1.3, 2.16))}}
 
 
@@ -49,12 +52,20 @@ def parts(name):
     I = np.eye(3)
     if name in SINGLE:
         return [(name, I, (0, 0, 0))]
+    if name in joints7.JOINTS:                                       # held as in the concept picture
+        poses = {k: np.array(joints7.place(name, k)) for k in joints7.JOINTS[name]}
+        if name == "Bat":                                            # it hangs from something, so lift it off the ground
+            poses = {k: np.array(joints7.shift(0, 0, 2.3)) @ m for k, m in poses.items()}
+        return [(f"{name}_{k}", m[:3, :3], tuple(m[:3, 3])) for k, m in poses.items() if (LOCAL / f"models/{name}_{k}.json").exists()]
+    if name in PAIRS:
+        return [(f"{name}_{k}", I, (0, 0, 0)) for k in PAIRS[name]]
     wave = {"Gingerbread": PERSON, "Gnome": ("Body", "Head", "LegL", "LegR"),
             "Tornado": ("Body", "Mid", "Top", "Face"),
             "Octopus": ("Body", "Head", "ForeL", "ForeR", "ArmL", "ArmR", "CurlL", "CurlR"),
             "Frog": ("Body", "Head", "Jaw", "ArmL", "ArmR", "LegL", "LegR"), "Grandma": PERSON,
             "Crocodile": ("Body", "Head", "Jaw", "LegL", "LegR"), "Santa": ("Body", "Head", "Jaw", "ArmL", "ArmR", "ForeL", "ForeR", "LegL", "LegR"), "Rat": ("Body", "Head", "LegL", "LegR"),
             "Potato": RUNNER, "NestEgg": [k for k in RUNNER if k != "Lids"], "Teddy": [k for k in RUNNER if k != "Lids"],
+            "Trophy": [k for k in RUNNER if k != "Lids"], "TreasureMap": RUNNER, "Chest": RUNNER, "Turtle": [k for k in FOUR if k != "TailTip"], "RobotDog": ("Body", "Head", "Tail", "PawFL", "PawFR", "PawBL", "PawBR"),
             "Unicorn": [k for k in FOUR if k != "TailTip"], "ToyCar": ("Body", "PawFL", "PawFR", "PawBL", "PawBR"),
             "LuckyBlock": RUNNER, "Umbrella": RUNNER[:5], "Star": RUNNER, "Crown": RUNNER}
     if name in wave:
@@ -132,7 +143,8 @@ def save(name, baked):
     return tris, ent["size"]
 
 
-SINGLE = {"BirthdayHat", "BubbleHorn", "PartyGift", "Gingerbread_Pieces"}
+PAIRS = {"RaceFlag": ("Pole", "Cloth"), "OfficeHorn": ("Pole", "Bell")}
+SINGLE = {"WinnerPodium", "RaceBell", "TreasureMound", "PhoneHandset", "Snowball", "BirthdayHat", "BubbleHorn", "PartyGift", "Gingerbread_Pieces"}
 
 
 def write(names):

@@ -290,12 +290,12 @@ return {
 		style = { warn = 1, arms = 0, bend = 0, hunch = 0, loll = 0, limp = 0, low = -0.04, lunge = 0.3, stride = 1 },
 		sounds = { Idle = { "DoubleGiggle", 0.08, 30 } },
 	},
-	-- Stand-ins until they have models, see "Wave 7 in detail" in docs/plans/MORE_WORDS.md. mood: poses of their own, see the client's Moods.
+	-- The joints are the same as in scripts/blender/creatures/joints7.py. The plain shapes stand in until the models are in place, see "Wave 7 in detail" in docs/plans/MORE_WORDS.md. mood: poses of their own, see the client's Moods.
 	Baby = { -- modelled sitting, legs stretched out to the front
 		rig = "Person", pace = 0.5, mood = "Baby", order = { "Body", "Head", "Jaw", "ArmL", "ArmR", "ForeL", "ForeR", "LegL", "LegR" },
 		joints = {
-			Body = { at = V(0, 1.2, 0) }, Head = { parent = "Body", at = V(0, 5.2, 0) }, Jaw = { parent = "Head", at = V(0, 6.4, 1.6) }, LegL = { at = V(1.3, 1.1, 0.8) }, LegR = { at = V(-1.3, 1.1, 0.8) },
-			ArmL = { parent = "Body", at = V(2, 4.4, 0) }, ArmR = { parent = "Body", at = V(-2, 4.4, 0) }, ForeL = { parent = "ArmL", at = V(3.1, 3.4, 0.4) }, ForeR = { parent = "ArmR", at = V(-3.1, 3.4, 0.4) },
+			Body = { at = V(0, 1.2, 0) }, Head = { parent = "Body", at = V(0, 5.2, 0) }, Jaw = { parent = "Head", at = V(0, 6.4, 1.6) }, LegL = { at = V(1.4, 1.3, 0.5) }, LegR = { at = V(-1.4, 1.3, 0.5) },
+			ArmL = { parent = "Body", at = V(2, 4.3, 0) }, ArmR = { parent = "Body", at = V(-2, 4.3, 0) }, ForeL = { parent = "ArmL", at = V(3, 3.3, 0.35) }, ForeR = { parent = "ArmR", at = V(-3, 3.3, 0.35) },
 		},
 		plain = {
 			Body = { one(0, 2.9, 0, 4.6, 4.6, 3.8, "8FB8DE"), one(0, 2.9, 1.95, 3.4, 0.5, 0.1, "FFF4D3") },
@@ -311,8 +311,8 @@ return {
 	Elephant = { -- the trunk is its jaw, and the vest on its back is where the load goes
 		rig = "Person", pace = 0.45, mood = "Elephant", order = { "Body", "Head", "Jaw", "ArmL", "ArmR", "LegL", "LegR" },
 		joints = {
-			Body = { at = V(0, 3.6, 0) }, Head = { parent = "Body", at = V(0, 6, 2.8) }, Jaw = { parent = "Head", at = V(0, 5.2, 4.9) },
-			ArmL = { at = V(1.4, 3.4, 1.9) }, ArmR = { at = V(-1.4, 3.4, 1.9) }, LegL = { at = V(1.4, 3.4, -2) }, LegR = { at = V(-1.4, 3.4, -2) },
+			Body = { at = V(0, 3.6, 0) }, Head = { parent = "Body", at = V(0, 6, 2.4) }, Jaw = { parent = "Head", at = V(0, 5.3, 4.5) }, LegL = { at = V(1.45, 3.4, -2) }, LegR = { at = V(-1.45, 3.4, -2) },
+			ArmL = { at = V(1.45, 3.4, 1.9) }, ArmR = { at = V(-1.45, 3.4, 1.9) },
 		},
 		plain = {
 			Body = { one(0, 5, -0.2, 4.4, 4, 6.6, "8C93A0"), one(0, 6.2, -0.2, 4.7, 2.2, 3.4, "F2CF5B"), one(0, 4.6, -3.7, 0.3, 2, 0.3, "767D8A") },
@@ -326,8 +326,8 @@ return {
 	Troll = { -- modelled sitting. His right hand is the one that is held out
 		rig = "Person", pace = 0.5, mood = "Troll", order = { "Body", "Head", "Jaw", "ArmL", "ArmR", "ForeL", "ForeR", "LegL", "LegR" },
 		joints = {
-			Body = { at = V(0, 1.2, 0) }, Head = { parent = "Body", at = V(0, 4.9, 0.4) }, Jaw = { parent = "Head", at = V(0, 5.3, 1) }, LegL = { at = V(1.3, 1.2, 0.6) }, LegR = { at = V(-1.3, 1.2, 0.6) },
-			ArmL = { parent = "Body", at = V(2, 4.2, 0) }, ArmR = { parent = "Body", at = V(-2, 4.2, 0) }, ForeL = { parent = "ArmL", at = V(2.7, 2.8, 0.3) }, ForeR = { parent = "ArmR", at = V(-2.7, 2.8, 0.3) },
+			Body = { at = V(0, 1.2, 0) }, Head = { parent = "Body", at = V(0, 4.9, 0.4) }, Jaw = { parent = "Head", at = V(0, 5.4, 0.6) }, LegL = { at = V(1.4, 1.3, 0.5) }, LegR = { at = V(-1.4, 1.3, 0.5) },
+			ArmL = { parent = "Body", at = V(2.3, 4.2, 0) }, ArmR = { parent = "Body", at = V(-2.3, 4.2, 0) }, ForeL = { parent = "ArmL", at = V(3, 2.9, 0.3) }, ForeR = { parent = "ArmR", at = V(-3, 2.9, 0.3) },
 		},
 		plain = {
 			Body = { one(0, 2.9, 0, 4.2, 3.8, 3.2, "6B8E4E"), one(0, 3, 1.8, 1.4, 1, 0.8, "B5573E") },
@@ -342,8 +342,8 @@ return {
 	GiantCrab = { -- the chest of drawers is its body. Claws are arms, the two legs are the front pairs
 		rig = "Person", pace = 0.9, mood = "Crab", order = { "Body", "Head", "Jaw", "ArmL", "ArmR", "ForeL", "ForeR", "LegL", "LegR" },
 		joints = {
-			Body = { at = V(0, 1.6, 0) }, Head = { parent = "Body", at = V(0, 2.4, 1.6) }, Jaw = { parent = "Body", at = V(0, 5, 1.2) }, LegL = { at = V(1.8, 1.6, 0) }, LegR = { at = V(-1.8, 1.6, 0) },
-			ArmL = { parent = "Body", at = V(2, 2.2, 1.2) }, ArmR = { parent = "Body", at = V(-2, 2.2, 1.2) }, ForeL = { parent = "ArmL", at = V(3.6, 2.6, 1.8) }, ForeR = { parent = "ArmR", at = V(-3.6, 2.6, 1.8) },
+			Body = { at = V(0, 1.6, 0) }, Head = { parent = "Body", at = V(0, 2.5, 1.6) }, Jaw = { parent = "Body", at = V(1.2, 4.4, 0.4) }, LegL = { at = V(1.9, 1.8, -0.1) }, LegR = { at = V(-1.9, 1.8, -0.1) },
+			ArmL = { parent = "Body", at = V(1.9, 2.1, 1.2) }, ArmR = { parent = "Body", at = V(-1.9, 2.1, 1.2) }, ForeL = { parent = "ArmL", at = V(3.1, 2.5, 2.1) }, ForeR = { parent = "ArmR", at = V(-3.1, 2.5, 2.1) },
 		},
 		plain = {
 			Body = { one(0, 1.7, 0.2, 4.4, 1.4, 3.4, "C4432F"), one(0, 4.4, -0.4, 3.8, 4, 2.8, "9A6B43"), one(0, 3.6, 1.05, 3.2, 0.9, 0.2, "B98757") },
@@ -358,8 +358,8 @@ return {
 	Bat = { -- wings are arms, wing tips are forearms. Upside down it is the same model, turned over
 		rig = "Person", pace = 1.6, mood = "Bat", order = { "Body", "Head", "Jaw", "ArmL", "ArmR", "ForeL", "ForeR", "LegL", "LegR" },
 		joints = {
-			Body = { at = V(0, 2, 0) }, Head = { parent = "Body", at = V(0, 2.9, 0) }, Jaw = { parent = "Head", at = V(0, 3.3, 0.7) }, LegL = { parent = "Body", at = V(0.4, 1.1, 0) }, LegR = { parent = "Body", at = V(-0.4, 1.1, 0) },
-			ArmL = { parent = "Body", at = V(0.8, 2.6, 0) }, ArmR = { parent = "Body", at = V(-0.8, 2.6, 0) }, ForeL = { parent = "ArmL", at = V(2.5, 2.7, 0) }, ForeR = { parent = "ArmR", at = V(-2.5, 2.7, 0) },
+			Body = { at = V(0, 2, 0) }, Head = { parent = "Body", at = V(0, 2.9, 0) }, Jaw = { parent = "Head", at = V(0, 3.1, 0.7) }, LegL = { parent = "Body", at = V(0.4, 1.1, 0) }, LegR = { parent = "Body", at = V(-0.4, 1.1, 0) },
+			ArmL = { parent = "Body", at = V(0.8, 2.6, 0) }, ArmR = { parent = "Body", at = V(-0.8, 2.6, 0) }, ForeL = { parent = "ArmL", at = V(2.5, 2.9, 0) }, ForeR = { parent = "ArmR", at = V(-2.5, 2.9, 0) },
 		},
 		plain = {
 			Body = { one(0, 2, 0, 1.9, 2, 1.6, "7A4FA3") },
@@ -373,12 +373,20 @@ return {
 	},
 	Nutcracker = { -- a stiff wooden man. The drum hangs at his left side and belongs to the body
 		rig = "Person", pace = 0.75, mood = "Nutcracker", order = LIMBS, plain = figure("E8B98C", "2F8F8A", "F4F0E0"),
-		joints = PERSON, style = { warn = 1.2, arms = -0.2, bend = -0.1, hunch = -0.05, loll = 0, limp = 0, lunge = 0.9, stride = 1 },
+		joints = {
+			Body = { at = V(0, 2.45, 0) }, Head = { parent = "Body", at = V(0, 4.6, 0) }, Jaw = { parent = "Head", at = V(0, 5, 0) }, LegL = { at = V(0.52, 2.3, 0) }, LegR = { at = V(-0.52, 2.3, 0) }, ShinL = { parent = "LegL", at = V(0.52, 1.55, 0) }, ShinR = { parent = "LegR", at = V(-0.52, 1.55, 0) },
+			ArmL = { parent = "Body", at = V(1.35, 4.15, 0) }, ArmR = { parent = "Body", at = V(-1.35, 4.15, 0) }, ForeL = { parent = "ArmL", at = V(1.4, 3.1, 0) }, ForeR = { parent = "ArmR", at = V(-1.4, 3.1, 0) },
+		},
+		style = { warn = 1.2, arms = -0.2, bend = -0.1, hunch = -0.05, loll = 0, limp = 0, lunge = 0.9, stride = 1 },
 		sounds = { Beat = { "DoorKnock", 0.25, 60 }, Salute = { "ClownStep", 0.6, 60 }, Attack = { "TeacherWhistle", 0.7, 150 }, Crack = { "SmashWood", 0.8, 90 }, Dismissed = { "DoorKnock", 0.4, 50 } },
 	},
 	Noob = { -- round, blue and keen. The backpack belongs to the body, the map to the left forearm
 		rig = "Person", pace = 1.1, mood = "Noob", order = LIMBS, plain = figure("5B9BD5", "5B9BD5", "E08A3C"),
-		joints = PERSON, style = { warn = 1, arms = -0.5, bend = -0.8, hunch = 0, loll = 0.25, limp = 0, lunge = 0.6, stride = 0.9, bounce = 0.5 },
+		joints = {
+			Body = { at = V(0, 1.7, 0) }, Head = { parent = "Body", at = V(0, 3.1, 0) }, Jaw = { parent = "Head", at = V(0, 3.6, 0.2) }, LegL = { at = V(0.7, 1.5, 0) }, LegR = { at = V(-0.7, 1.5, 0) }, ShinL = { parent = "LegL", at = V(0.75, 0.8, 0) }, ShinR = { parent = "LegR", at = V(-0.75, 0.8, 0) },
+			ArmL = { parent = "Body", at = V(1.15, 3, 0) }, ArmR = { parent = "Body", at = V(-1.15, 3, 0) }, ForeL = { parent = "ArmL", at = V(1.5, 2.25, 0) }, ForeR = { parent = "ArmR", at = V(-1.5, 2.25, 0) },
+		},
+		style = { warn = 1, arms = -0.5, bend = -0.8, hunch = 0, loll = 0.25, limp = 0, lunge = 0.6, stride = 0.9, bounce = 0.5 },
 		sounds = { Friend = { "DoubleGiggle", 0.5, 60 }, Attack = { "SurpriseBeep", 0.7, 90 }, PickUp = { "LootThud", 0.5, 50 }, Done = { "SurpriseChime", 0.5, 60 }, Wrong = { "SurpriseJam", 0.5, 60 }, Nod = { "DoubleGiggle", 0.4, 50 }, Huh = { "ThingMumble", 0.5, 50 }, Idle = { "ThingMumble", 0.3, 45 } },
 	},
 	Snowman = { -- stand-in until it has a model. Three balls of snow, the bottom one rolls, see CreatureController.

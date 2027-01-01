@@ -36,7 +36,10 @@ MORE = {"cactus": ("587334", "moss"), "berry": ("BF2A66", "pink"), "redrock": ("
         "lagoon": ("3E9C96", "teal"), "shell": ("F1D9C4", "cream"), "pine": ("4A7440", "leafC"), "pineL": ("8AA63A", "moss"), "mossy": ("A3A32C", "moss"), "autumn": ("C07A2E", "crust"), "mossrock": ("938A84", "stone"),
         "mossrockD": ("756E6C", "stoneD"), "oldwood": ("8A6A4C", "woodD"), "birch": ("EAE3D3", "ceramic"), "bus": ("E3A42C", "yellow"), "tarp": ("C6AC92", "tan"), "fern": ("8FB23A", "moss"), "streamw": ("5E9FA8", "glazeL"), "leafD": ("55803A", "leafC"), "tarpD": ("A08872", "tan"), "patch": ("9A4A48", "darkred"),
         "coon": ("93796A", "stone"), "coonD": ("4B352E", "furD"), "coonL": ("F0DEC6", "cream"), "coonP": ("D9AE97", "skin"), "enamel": ("E2D5B8", "cream"), "enamelG": ("2F6353", "darkgreen"), "mustard": ("B9812F", "crust"), "awning": ("8CC7A6", "mint"),
-        "gust": ("94A8C8", "stone"), "gustD": ("6B80A4", "stoneD"), "gustL": ("C0CEE2", "steel")}
+        "gust": ("94A8C8", "stone"), "gustD": ("6B80A4", "stoneD"), "gustL": ("C0CEE2", "steel"),
+        "baby": ("EBA896", "skin"), "babyD": ("DB7F72", "skin"), "denim": ("747CA0", "stone"), "dummy": ("6E9AA8", "glazeL"), "hide": ("8D837D", "stone"), "hideD": ("6C625D", "stoneD"), "trollN": ("B8917A", "skin"), "hatblue": ("434A63", "navy"), "drawers": ("98583F", "brick"), "drawersD": ("7E4431", "brick"), "trollM": ("A3A01F", "moss"), "troll": ("9C8F5C", "moss"), "trollL": ("ACA473", "moss"),
+        "trollD": ("66683A", "moss"), "crab": ("CF5234", "brick"), "crabL": ("E6B07C", "tan"), "crabD": ("A83C26", "brick"), "plum": ("7D5579", "fur"), "plumD": ("553A5E", "furD"), "blob": ("7C93C6", "stone"), "workwear": ("DE7630", "orange"),
+        "turtle": ("A9B26E", "moss"), "turtleD": ("78864A", "moss")}
 SWATCHES.update({n: (c, *SWATCHES[like][1:]) for n, (c, like) in MORE.items()})
 
 
