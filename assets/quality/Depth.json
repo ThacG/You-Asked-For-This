@@ -359,6 +359,486 @@
      "stamp": "82795dc59a47"
     }
    ]
+  },
+  "Staples": {
+   "class": "normal",
+   "most": 3000,
+   "picture": "Concept_Depth_Models2.png",
+   "box": [
+    0.0293,
+    0.0043,
+    0.2393,
+    0.2604
+   ],
+   "turn": 30,
+   "height": 32,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.3,
+      "match": 8.0,
+      "detail": 8.3,
+      "surface": 8.0,
+      "clean": 8.6
+     },
+     "faults": [
+      "lies open flat, because it may only be 0.3 studs high"
+     ],
+     "stamp": "05b34993f9d4"
+    }
+   ]
+  },
+  "Decoy": {
+   "class": "normal",
+   "most": 3000,
+   "picture": "Concept_Depth_Models2.png",
+   "box": [
+    0.3027,
+    0.0087,
+    0.459,
+    0.2474
+   ],
+   "turn": -60,
+   "height": 16,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.2,
+      "match": 8.5,
+      "detail": 8.1,
+      "surface": 8.0,
+      "clean": 8.4
+     },
+     "faults": [
+      "feathers are three drawn lines, key rings a little angular"
+     ],
+     "stamp": "8df5c09726db"
+    }
+   ]
+  },
+  "CompanyDuck": {
+   "class": "normal",
+   "most": 3000,
+   "picture": "Concept_Depth_Models2.png",
+   "box": [
+    0.5469,
+    0.0,
+    0.6836,
+    0.2604
+   ],
+   "turn": -12,
+   "height": 12,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.5,
+      "detail": 8.4,
+      "surface": 8.0,
+      "clean": 8.1
+     },
+     "faults": [
+      "badge partly under the tie, feet flat and angular"
+     ],
+     "stamp": "cd417285a692"
+    }
+   ]
+  },
+  "Snack": {
+   "class": "normal",
+   "most": 3000,
+   "picture": "Concept_Depth_Models2.png",
+   "box": [
+    0.7788,
+    0.0043,
+    0.9473,
+    0.2474
+   ],
+   "turn": 20,
+   "height": 16,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.5,
+      "detail": 8.3,
+      "surface": 8.1,
+      "clean": 8.6
+     },
+     "faults": [
+      "cube instead of a wide box, metal bluer than in the picture"
+     ],
+     "stamp": "28987b849d66"
+    }
+   ]
+  },
+  "Fragile": {
+   "class": "normal",
+   "most": 3000,
+   "picture": "Concept_Depth_Models2.png",
+   "box": [
+    0.0439,
+    0.2691,
+    0.2197,
+    0.5252
+   ],
+   "turn": 26,
+   "height": 20,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.1,
+      "match": 8.7,
+      "detail": 8.4,
+      "surface": 8.1,
+      "clean": 8.4
+     },
+     "faults": [
+      "vase narrower, glass grainy in the preview only"
+     ],
+     "stamp": "dc3e077b067f"
+    }
+   ]
+  },
+  "CodeSign": {
+   "class": "normal",
+   "most": 3000,
+   "picture": "Concept_Depth_Models2.png",
+   "box": [
+    0.3027,
+    0.2517,
+    0.4468,
+    0.5295
+   ],
+   "turn": -28,
+   "height": 14,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.3,
+      "match": 8.6,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.8
+     },
+     "faults": [
+      "narrower feet than in the picture, because it is half a stud deep"
+     ],
+     "stamp": "fca76a73ff12"
+    }
+   ]
+  },
+  "BaitTray": {
+   "class": "normal",
+   "most": 3000,
+   "picture": "Concept_Depth_Models2.png",
+   "box": [
+    0.5078,
+    0.3082,
+    0.7178,
+    0.5035
+   ],
+   "turn": 4,
+   "height": 30,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.6,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.7
+     },
+     "faults": [
+      "steel without brush marks"
+     ],
+     "stamp": "ef28129b54fa"
+    }
+   ]
+  },
+  "Scale": {
+   "class": "normal",
+   "most": 3000,
+   "picture": "Concept_Depth_Models2.png",
+   "box": [
+    0.7666,
+    0.2474,
+    0.9521,
+    0.5295
+   ],
+   "turn": 28,
+   "height": 24,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.2,
+      "detail": 8.1,
+      "surface": 8.0,
+      "clean": 8.5
+     },
+     "faults": [
+      "dial sits low, because the whole may only be one stud high"
+     ],
+     "stamp": "df97c3d5f22a"
+    }
+   ]
+  },
+  "Bait": {
+   "class": "normal",
+   "most": 3000,
+   "picture": "Concept_Depth_Models2.png",
+   "box": [
+    0.0415,
+    0.5122,
+    0.2148,
+    0.7856
+   ],
+   "turn": 8,
+   "height": 20,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.2,
+      "match": 8.5,
+      "detail": 8.4,
+      "surface": 8.1,
+      "clean": 8.2
+     },
+     "faults": [
+      "sack flat from the side, the print is made of five pieces"
+     ],
+     "stamp": "73b7ca0d8cf2"
+    }
+   ]
+  },
+  "CardHolder": {
+   "class": "normal",
+   "most": 3000,
+   "picture": "Concept_Depth_Models2.png",
+   "box": [
+    0.2881,
+    0.5295,
+    0.4712,
+    0.7856
+   ],
+   "turn": -24,
+   "height": 14,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.1,
+      "match": 9.0,
+      "detail": 8.3,
+      "surface": 8.0,
+      "clean": 8.7
+     },
+     "faults": [
+      "back is plain"
+     ],
+     "stamp": "eb3b480e5d68"
+    }
+   ]
+  },
+  "HunterCard": {
+   "class": "normal",
+   "most": 3000,
+   "picture": "Concept_Depth_Models2.png",
+   "box": [
+    0.5225,
+    0.5252,
+    0.6885,
+    0.7769
+   ],
+   "turn": -14,
+   "height": 10,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.4,
+      "detail": 8.1,
+      "surface": 8.0,
+      "clean": 8.8
+     },
+     "faults": [
+      "upright instead of wide, by its size in the game"
+     ],
+     "stamp": "bfc38f9f3f3a"
+    }
+   ]
+  },
+  "ToolNet": {
+   "class": "normal",
+   "most": 1500,
+   "picture": "Concept_Depth_Models2.png",
+   "box": [
+    0.7373,
+    0.5382,
+    0.9595,
+    0.7769
+   ],
+   "turn": 112,
+   "height": 14,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.5,
+      "match": 8.8,
+      "detail": 8.3,
+      "surface": 8.0,
+      "clean": 8.5
+     },
+     "faults": [
+      "side plates larger and plainer than in the picture"
+     ],
+     "stamp": "15cde8fb109f"
+    }
+   ]
+  },
+  "ToolTrap": {
+   "class": "normal",
+   "most": 1500,
+   "picture": "Concept_Depth_Models2.png",
+   "box": [
+    0.0464,
+    0.7899,
+    0.2075,
+    0.9939
+   ],
+   "turn": 112,
+   "height": 14,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.8,
+      "detail": 8.3,
+      "surface": 8.0,
+      "clean": 8.4
+     },
+     "faults": [
+      "top is angular"
+     ],
+     "stamp": "1cdb2259069d"
+    }
+   ]
+  },
+  "ToolGlove": {
+   "class": "normal",
+   "most": 1500,
+   "picture": "Concept_Depth_Models2.png",
+   "box": [
+    0.2637,
+    0.7986,
+    0.4639,
+    0.9939
+   ],
+   "turn": 104,
+   "height": 14,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.3,
+      "match": 8.6,
+      "detail": 8.1,
+      "surface": 8.0,
+      "clean": 8.4
+     },
+     "faults": [
+      "few folds in the glove, spring angular"
+     ],
+     "stamp": "08b6af6646fa"
+    }
+   ]
+  },
+  "ToolCrackers": {
+   "class": "normal",
+   "most": 1500,
+   "picture": "Concept_Depth_Models2.png",
+   "box": [
+    0.5029,
+    0.7899,
+    0.7227,
+    0.9939
+   ],
+   "turn": 90,
+   "height": 30,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.5,
+      "match": 8.1,
+      "detail": 8.2,
+      "surface": 8.0,
+      "clean": 8.1
+     },
+     "faults": [
+      "bow is stiff, few stars"
+     ],
+     "stamp": "71f013db68ef"
+    }
+   ]
+  },
+  "ToolDuck": {
+   "class": "normal",
+   "most": 1500,
+   "picture": "Concept_Depth_Models2.png",
+   "box": [
+    0.7593,
+    0.8073,
+    0.9521,
+    0.9939
+   ],
+   "turn": 112,
+   "height": 14,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.9,
+      "match": 8.4,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.3
+     },
+     "faults": [
+      "wings stand up, tail pointed"
+     ],
+     "stamp": "df940db1414c"
+    }
+   ]
   }
  }
 }

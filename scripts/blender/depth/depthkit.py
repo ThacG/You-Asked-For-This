@@ -7,6 +7,7 @@ import sys
 sys.dont_write_bytecode = True
 here = os.path.dirname(os.path.abspath(__file__))
 sys.path[:0] = [here, *(os.path.join(here, f) for f in ("../items", "../boss_desk", "../../materials"))]
+import numpy as np  # noqa: F401,E402
 import depthpaint  # noqa: F401,E402
 from bits import *  # noqa: F403,E402
 from bits import rad, sin, cos, pi  # noqa: E402,F401
@@ -178,3 +179,64 @@ def plinth(r=.4, h=.24):
     for s in (-1, 1):
         nut(s*r*.33, h*.69, -r*.84, .012, BRASSD, n=5)
     return h
+
+
+TOP = (-90, 0, 0)            # inside at(rot=TOP) everything made for a front lies on its back and looks up: x stays, z becomes y, height is -y
+
+
+def slab(pts, w, m, x=0, b=.02, seg=1):
+    """An outline in YZ as thick as w across x, with x its middle."""
+    with at((x-w/2, 0, 0), SIDE):
+        P(pts, w, m, b=b, seg=seg)
+
+
+def skin(shape, pts, m, lift=.006, side=0, rings=2):
+    """A print on a sculpted form, put on from the front. side -1 or 1: from that side of x, then pts are (y, z). side 2: from above, pts are (x, y)."""
+    way = {0: (0, 1, 0), 1: (-1, 0, 0), -1: (1, 0, 0), 2: (0, 0, -1)}[side]
+    def put(a, b_):
+        at_ = {0: (a, -5, b_), 1: (5, a, b_), -1: (-5, a, b_), 2: (a, b_, 5)}[side]
+        p = S.touch(shape, at_, way, 10)
+        return Vector(p)-Vector(way)*lift if p is not None else None
+    cx, cy = (sum(p[i] for p in pts)/len(pts) for i in (0, 1))
+    bm = bmesh.new()
+    mid = bm.verts.new(put(cx, cy))
+    rows = []
+    for k in range(1, rings+1):
+        row = []
+        for a, b_ in pts:
+            p = put(cx+(a-cx)*k/rings, cy+(b_-cy)*k/rings)
+            row.append(bm.verts.new(p if p is not None else rows[-1][len(row)].co))
+        rows.append(row)
+    n = len(pts)
+    for i in range(n):
+        j = (i+1) % n
+        bm.faces.new((mid, rows[0][i], rows[0][j]))
+        for a, b_ in zip(rows, rows[1:]):
+            bm.faces.new((a[i], b_[i], b_[j], a[j]))
+    bm.normal_update()
+    if sum(f.normal.dot(Vector(way))*f.calc_area() for f in bm.faces) > 0:
+        bmesh.ops.reverse_faces(bm, faces=bm.faces)
+    emit(bm, m, 80)
+
+
+def grain(c, r, ms, n, flat=.6, lo=.07, hi=.1):
+    """A heap of crumbs on a round spot: c its middle, r how far it reaches, flat how high it stands."""
+    for i in range(n):
+        q = (i+.5)/n
+        a, d = i*2.39996, r*math.sqrt(q)
+        s = u(lo, hi)
+        ico((c[0]+d*cos(a), c[1]+d*sin(a), c[2]+flat*r*(1-q)), (s, s*u(.75, 1), s*u(.6, .85)), ms[i % len(ms)], 1, rot=(u(0, 90), u(0, 90), u(0, 180)))
+
+
+def see(form, x, z, r, n=8, deep=.45, glint=True):
+    """Two round eyes that sit in the front of a sculpted head."""
+    for s in (-1, 1):
+        p = stick(form, s*x, z, -3)
+        ball((p[0], p[1]+r*deep, p[2]), r, "vink:gloss", n=n)
+        if glint:
+            ico((p[0]+r*.3, p[1]-r*.42, p[2]+r*.42), r*.28, "vwhite:gloss", 1)
+
+
+def blush(form, x, z, a, b, m="xblush"):
+    for s in (-1, 1):
+        skin(form, [(s*x+a*cos(2*pi*i/8), z+b*sin(2*pi*i/8)) for i in range(8)], m, .004)
