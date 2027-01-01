@@ -1524,7 +1524,7 @@ local function step(now: Scene)
 
 	-- Between two thoughts they still have to know where everyone really is, or a charge would miss.
 	for _, person in if now.hunters[1] then prey.world.people else {} do -- the same ones that every hunter looks at
-		local player = Players:GetPlayerByUserId(person.id)
+		local player = if type(person.id) == "number" then Players:GetPlayerByUserId(person.id) else nil -- the target sees hunters as people too
 		local root = player and Body.root(player)
 		if root then
 			person.x, person.z = toMap(root.Position)

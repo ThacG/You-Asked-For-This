@@ -793,6 +793,7 @@ local function theatre(studio: boolean): any
 		return players:GetChildren()
 	end
 	function methods:GetPlayerByUserId(id: number): any
+		assert(type(id) == "number", "Unable to cast string to User") -- as strict as the real one
 		return child(players, "UserId", id :: any)
 	end
 	function methods:GetServerTimeNow(): number
