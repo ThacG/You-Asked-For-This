@@ -5,45 +5,42 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from bits import *
 
-MAHOG, OLD = "vmahog:oldpaint", "vbrassD:gilt"
+MAHOG, OLD = "vmahog:oldpaint", "vbrassO:aged"
 
 
 def swan():
     """A napkin somebody folded with far too much time, on its saucer."""
-    lathe([(0, .0), (.34, .0), (.37, .03), (.37, .05), (.62, .11), (.745, .175), (.755, .2), (.74, .205), (.6, .155), (.58, .15), (.36, .1), (0, .095)],
-          ["vcream:ceramic"]*5+["vbrassY:gilt"]+["vnavy:gloss"]*2+["vbrassY:gilt"]+["vcream:ceramic"]*2, n=34, angle=50)
+    lathe([(0, .0), (.34, .0), (.37, .05), (.62, .11), (.745, .175), (.755, .2), (.74, .205), (.6, .155), (.58, .15), (.36, .1), (0, .095)],
+          ["vcream:ceramic"]*4+["vbrassY:gilt"]+["vnavy:gloss"]*2+["vbrassY:gilt"]+["vcream:ceramic"]*2, n=32, angle=50)
     c = "vlinen:cloth"
-    crest = curve([(0, -.2, .3), (0, -.43, .5), (0, -.45, .76), (0, -.3, 1.0), (0, -.17, 1.2), (0, -.21, 1.36), (0, -.36, 1.42)], 2)
+    crest = curve([(0, -.2, .28), (0, -.43, .48), (0, -.45, .76), (0, -.3, 1.0), (0, -.17, 1.2), (0, -.21, 1.36), (0, -.36, 1.42)], 2)
     n = len(crest)
-    neck = S.path(crest, [.24-.15*min(1, (i/(n-1))**.6) for i in range(n)], .04)
+    neck = S.path(crest, [.22-.13*min(1, (i/(n-1))**.6) for i in range(n)], .04)
     head = S.join(S.ball((0, -.38, 1.405), (.095, .15, .09)), S.rod((0, -.46, 1.37), (0, -.68, 1.19), .07, .012), k=.05)
-    body = S.join(S.ball((0, -.1, .3), (.35, .42, .24)), S.ball((0, .2, .24), (.34, .36, .17)), k=.1)
-    shape = S.join(S.join(neck, head, k=.03), body, k=.07)
-    S.sculpt(lambda p: np.maximum(shape(p), .1-p[:, 2]), (-.5, -.8, .09), (.5, .7, 1.6), c, 1000, 100)
-    for s in (-1, 1):                                                                # the folds run up the neck
-        W([(s*(.1-.006*i), y-.07+.01*i, z) for i, (_, y, z) in enumerate(crest[1:-3])], [.006]+[.014]*(n-6)+[.006], c, 4)
-    for k, (tip, out, low) in enumerate((((.2, 1.13), .05, .0), ((.5, .93), .15, .03), ((.66, .68), .26, .05))):   # a fan of three folds on each side
+    shape = S.join(S.join(neck, head, k=.03), S.ball((0, -.08, .26), (.28, .38, .2)), k=.07)
+    S.sculpt(lambda p: np.maximum(shape(p), .1-p[:, 2]), (-.5, -.8, .09), (.5, .7, 1.6), c, 900, 100)
+    for s in (-1, 1):                                                                # a hem runs up each side of the neck
+        W([(s*(.17-.009*i), y-.02, z) for i, (_, y, z) in enumerate(crest[1:-3])], [.012]+[.03]*(n-6)+[.012], c, 5)
+    for k, (tip, out, wide) in enumerate((((.34, 1.24), .08, .2), ((.58, 1.0), .18, .23), ((.7, .68), .29, .25))):   # three folds on each side fan out from the breast
         for s in (-1, 1):
-            y1, z1 = tip
+            a = Vector((-.32, .22+.03*(2-k)))
+            d = Vector(tip)-a
+            q = Vector((-d.y, d.x)).normalized()
             rows = []
-            for i in range(6):                                                       # from the breast to the tip, folded along its middle
-                t = i/5
-                mid = (-.22+(y1+.22)*t, .2+(z1-.2)*t**.85)
-                w = .25*(1-t)**.55*(1 if t < .99 else 0)+.004
-                x = s*(.1+out*1.0*min(1, .55+t*.6))
-                rows.append([(x*.72, mid[0]-w*.75, mid[1]+w*.55), (x+s*.085*(1-t), mid[0], mid[1]), (x*1.02, mid[0]+w*.95, mid[1]-w*.95+low)][::s])
-            sheet(rows, c, .03, 35)
-    sheet([[(x*(1-t)*.24, -.05+.45*t+abs(x)*.03, .35+.72*t) for x in (-1, 0, 1)] for t in (0, .33, .66, .97)], c, .035, 35)
+            for t, w in ((0, .15), (.3, .7), (.66, 1), (.83, .6), (1, .03)):
+                m = a+d*t
+                x = s*(.12+(out-.04)*min(1, t*1.6)+.03)
+                up, low = m+q*wide*w, m-q*wide*w*1.05
+                rows.append([(x-s*.05*w, up.x, max(.12, up.y)), (x+s*.05*w, m.x, max(.12, m.y)), (x-s*.03*w, low.x, max(.12, low.y))][::s])
+            sheet(rows, c, .035, 20)
+    sheet([[(x*(1-t)*.24, -.05+.55*t+abs(x)*.03, .35+.9*t) for x in (-1, 0, 1)] for t in (0, .33, .66, .95)], c, .035, 20)
 
 
 def gong():
     w = MAHOG
     for s in (-1, 1):
         R((s*.66, .02, .09), (.2, .62, .17), w, .03, .02, seg=1)                      # feet with brass shoes
-        with at((s*.66, 0, 0)):
-            F([(-.345, .0), (-.17, .0), (-.17, .17), (-.24, .195), (-.32, .15), (-.35, .07)], .224, OLD, (-.112, 0, 0), .012, SIDE)
-        for z in (.06,):
-            ball((s*.66, -.35, .1), (.024, .012, .024), "vbrassY:gilt", n=6)
+        P([(-.345, .0), (-.17, .0), (-.17, .18), (-.24, .2), (-.32, .15), (-.35, .07)], .224, OLD, (s*.66-.112, 0, 0), SIDE, .012)
         B((s*.66, .05, .82), (.155, .155, 1.36), w, .022)
         R((s*.66, .05, 1.5), (.2, .2, .2), w, .05, .03, seg=2)
         with at((s*.66, -.055, 1.42), UP):
@@ -51,78 +48,75 @@ def gong():
         B((s*.83, .05, 1.42), (.16, .13, .14), w, .035)
     B((0, .05, 1.42), (1.3, .13, .16), w, .022), B((0, .05, .24), (1.24, .11, .11), w, .018)
     with at((0, .0, .79), (90, 0, 0)):                                               # the gong: its rim is turned back, its heart is beaten out
-        prof = [(.47, -.1), (.53, -.09), (.545, -.05), (.53, 0), (.49, .018), (.47, .012), (.38, .02), (.37, .012), (.27, .024), (.26, .016), (.165, .03), (.15, .03), (.125, .075), (.07, .105), (0, .115)]
-        lathe(prof, ["vbronzeD:gilt", "vbronzeD:gilt", OLD, OLD, "vbronzeD:gilt", OLD, "vbronzeD:gilt", "vbrassY:gilt", "vbronzeD:gilt", "vbrassY:gilt", "vbronzeD:gilt", OLD, "vbrassY:gilt", "vbrassY:gilt"], n=36, angle=30)
+        prof = [(.5, -.1), (.555, -.09), (.57, -.05), (.555, 0), (.5, .018), (.49, .012), (.4, .02), (.392, .014), (.3, .024), (.292, .018), (.18, .03), (.165, .03), (.135, .085), (.07, .125), (0, .135)]
+        lathe(prof, ["vbronzeD:aged"]*2+[OLD]*2+["vbronzeD:aged", OLD, "vbronzeD:aged", OLD, "vbronzeD:aged", OLD, "vbronzeD:aged", OLD, "vbrassD:aged", "vbrassD:aged"], n=36, angle=30)
         lathe([(0, -.03), (.48, -.03)], "vbronzeD:gilt", n=24, inside=True)
     for s in (-1, 1):
-        link((s*.26, .03, 1.37), .1, .17, .02, "vrope:cloth", UP, 12, 5)
-        W(curve([(s*.26, -.04, 1.24), (s*.27, -.06, 1.16), (s*.27, -.02, 1.1), (s*.27, .06, 1.13)], 2), .02, "vrope:cloth", 5)
-    with at((.5, -.46, .0), (-15, 15, 0)):                                            # the mallet leans on the post
+        link((s*.26, .03, 1.37), .1, .17, .02, "vbear:cloth", UP, 12, 5)
+        W(curve([(s*.26, -.04, 1.24), (s*.27, -.06, 1.16), (s*.27, -.02, 1.1), (s*.27, .06, 1.13)], 2), .02, "vbear:cloth", 5)
+    with at((.24, -.52, .0), (-12, 27, 0)):                                            # the mallet leans on the post
         lathe([(0, .0), (.06, .0), (.072, .04), (.055, .1), (.042, .2), (.045, .72), (.0, .73)], "vbrown:wood", n=10, angle=50)
         lathe([(.058, .66), (.07, .68), (.07, .72), (.05, .75)], "vcrimson:cloth", n=12, angle=50)
         ball((0, 0, .85), (.15, .15, .145), "vcream:cloth", n=12)
 
 
 def lantern():
-    b, g = OLD, "vbronzeD:gilt"
-    lathe([(0, 0), (.5, 0), (.53, .03), (.53, .2), (.5, .22), (.5, .26), (.46, .285), (.42, .29)], [g, b, b, b, g, b, b], n=28, angle=35)
-    ribs = []
-    for i in range(7):                                                               # red glass in rings
-        z = .3+.083*i
-        ribs += [(.385, z), (.415, z+.02), (.415, z+.06), (.385, z+.08)]
-    lathe(ribs, "vred:gloss", n=24, angle=50)
+    b, g, y = OLD, "vbronzeD:aged", "vbrassD:aged"
+    lathe([(0, 0), (.5, 0), (.53, .03), (.53, .2), (.49, .22), (.49, .26), (.42, .29)], [g, b, b, b, g, b], n=24, angle=35)
+    ribs = [(.4, .29)]
+    for i in range(6):                                                               # red glass in rings
+        z = .3+.097*i
+        ribs += [(.385, z), (.425, z+.05)]
+    lathe(ribs+[(.385, .885)], "vred:gloss", n=20, angle=20)
     for i in range(4):                                                               # and the flame behind it
         a = 90*i
-        for r, m, lift in ((1.0, "vopalR:gloss", .034), (.66, "g_fire", .04), (.34, "g_warm", .046)):
-            pts = [(a+22*r*math.sin(rad(q))*(1 if q > 90 or q < -90 else max(.25, 1-.55*abs(math.cos(rad(q))))), .56+.235*r*math.cos(rad(q))) for q in range(-180, 180, 30)]
+        for r, m, lift in ((1.0, "vopalR:gloss", .045), (.68, "g_fire", .05), (.36, "g_warm", .055)):
+            pts = [(a+22*r*math.sin(rad(q))*(1 if q > 90 or q < -90 else max(.25, 1-.55*abs(math.cos(rad(q))))), .56+.235*r*math.cos(rad(q))) for q in range(-180, 180, 45)]
             wrap(pts, lambda z: .385, m, lift, rings=1)
-    lathe([(.42, .875), (.5, .89), (.54, .91), (.54, 1.0), (.5, 1.02), (.46, 1.03), (.47, 1.05), (.44, 1.14), (.3, 1.235), (.2, 1.26), (.19, 1.4), (.15, 1.43), (.1, 1.47), (0, 1.48)], [b, b, b, b, g, b, b, b, g, b, b, b, b], n=28, angle=35)
+    lathe([(.42, .875), (.54, .9), (.54, 1.0), (.47, 1.02), (.47, 1.06), (.44, 1.14), (.3, 1.235), (.2, 1.26), (.19, 1.4), (.1, 1.46), (0, 1.47)], [b, b, b, g, b, b, b, g, b, b], n=24, angle=35)
     for i in range(8):
         a = 45*i+22.5
         ca, sa = cos(rad(a)), sin(rad(a))
-        W([(q*ca, q*sa, z) for q, z in ((.49, .25), (.555, .36), (.58, .58), (.555, .8), (.5, .92))], .026, b, 6)
-        for q, z in ((.535, .11), (.545, .955)):
-            ball((q*ca, q*sa, z), .032, "vbrassY:gilt", n=6)
+        W([(q*ca, q*sa, z) for q, z in ((.49, .24), (.565, .4), (.575, .74), (.5, .93))], .026, b, 5)
+        for q, z in ((.53, .11), (.54, .95)):
+            with at((q*ca, q*sa, z), (0, 90, a)):
+                lathe([(.036, 0), (.026, .02), (0, .026)], y, n=6, angle=80)
         if i % 2 == 0:                                                               # holes that let the smoke out
-            with at((.385*ca, .385*sa, 1.187), (0, 42, a)):
-                C((0, 0, .0), .05, .014, "vink", b=0, n=10)
-    T((0, 0, .58), .58, .026, b, n=28, k=6)
-    for s in (-1, 1):
-        with at((s*.2, 0, 1.36), (0, 90, 0)):
-            C((0, 0, 0), .045, .06, "vbrassY:gilt", n=8)
-    T((0, 0, 1.66), .2, .032, "vbrassY:gilt", UP, 20, 6)
+            with at((.385*ca, .385*sa, 1.187), (0, 34, a)):
+                C((0, 0, .0), .055, .014, "vink", b=0, n=8)
+    T((0, 0, .58), .585, .026, b, n=24, k=5)
+    T((0, 0, 1.65), .2, .032, y, UP, 18, 6)
 
 
 def anchor():
     """Hand luggage: an anchor with a handle that pulls out, and two wheels."""
-    iron, steel = "viron:carved", "vsteelL:bare"
-    shank = S.join(S.block((0, 0, .72), (.25, .22, .95), .05), S.block((0, 0, .36), (.31, .24, .3), .06), k=.08)
-    eye = S.cut(S.join(S.ball((0, 0, 1.24), (.25, .13, .19)), k=0), S.ball((0, 0, 1.25), (.135, .5, .082)), k=.03)
-    arms = []
+    iron, steel = "vironW:iron", "vsteelL:bare"
+    def arm(s, a0, a1, w0, w1, r=.66, z=.82):
+        out = [((r+w0+(w1-w0)*t)*cos(rad(a0+(a1-a0)*t)), z+(r+w0+(w1-w0)*t)*sin(rad(a0+(a1-a0)*t))) for t in (0, .25, .5, .75, 1)]
+        ins = [((r-w0-(w1-w0)*t)*cos(rad(a0+(a1-a0)*t)), z+(r-w0-(w1-w0)*t)*sin(rad(a0+(a1-a0)*t))) for t in (1, .75, .5, .25, 0)]
+        pts = [(s*x, q) for x, q in out+ins]
+        return pts if s > 0 else pts[::-1]
     for s in (-1, 1):
-        arms.append(S.path([(0, 0, .2), (s*.28, 0, .22), (s*.5, 0, .36), (s*.62, 0, .62)], [.17, .145, .12, .085], .06))
-        fl = S.both(S.ball((s*.63, 0, .68), (.24, .115, .24)), lambda p, s=s: np.maximum(np.abs((p[:, 0]-s*.6)*.94+s*(p[:, 2]-.9)*.3)-(.93-p[:, 2])*.62, .52-p[:, 2]+s*(p[:, 0]-s*.6)*.35), .03)
-        arms.append(fl)
-    shape = S.join(S.join(shank, eye, k=.06), *arms, k=.07)
-    shape = S.join(shape, S.block((0, 0, .17), (.34, .25, .26), .07), k=.08)
-    shape = S.rough(shape, .008, .1)
-    edge = lambda p: "vbronzeD:bare" if (abs(p[0]) > .8 and p[2] > .6) or p[2] > .97 and abs(p[0]) < .3 and abs(abs(p[1])-.1) < .03 and math.sin(p[0]*40+p[2]*31) > .55 else None
-    S.sculpt(shape, (-.95, -.22, .02), (.95, .22, 1.5), iron, 1350, 110, tone=edge)
+        F(arm(s, -94, -8, .17, .1), .22, iron, (0, .11, 0), .055)
+        pts = [(.42, .64), (.46, .58), (.9, .5), (.94, .56), (.8, 1.06), (.74, 1.06)][::-1]
+        F([(s*x, z) for x, z in pts][::-s], .3, iron, (0, .15, 0), .05)
+    F([(-.16, .1), (0, .02), (.16, .1), (.17, .34), (.115, 1.06), (-.115, 1.06), (-.17, .34)], .26, iron, (0, .13, 0), .05)
+    F([(-.24, .36), (-.14, .2), (.14, .2), (.24, .36), (.12, .48), (-.12, .48)], .25, iron, (0, .125, 0), .05)
+    W([(.2*cos(rad(a)), 0, 1.17+.135*sin(rad(a))) for a in range(-90, 283, 12)], .078, iron, 8)
     for s in (-1, 1):                                                                # wheels in their forks
-        x = s*.38
-        with at((x, -.03, .13), (0, 90, 0)):
-            lathe([(0, -.05), (.08, -.05), (.125, -.045), (.135, -.02), (.135, .02), (.125, .045), (.08, .05), (0, .05)], ["vsteel:bare"]+["vink:rubber"]*5+["vsteel:bare"], n=16, angle=35)
+        x = s*.36
+        with at((x, -.17, .13), (0, 90, 0)):
+            lathe([(0, -.055), (.08, -.055), (.125, -.045), (.135, 0), (.125, .045), (.08, .055), (0, .055)], ["vsteel:bare"]+["vink:rubber"]*4+["vsteel:bare"], n=16, angle=35)
         for q in (-1, 1):
-            B((x+q*.072, -.03, .2), (.024, .15, .2), OLD, .008)
-            with at((x+q*.084, -.03, .13), (0, q*90, 0)):
-                lathe([(.03, 0), (.026, .014), (0, .018)], "vbrassY:gilt", n=8)
-        B((x, -.03, .3), (.19, .18, .05), OLD, .012)
+            B((x+q*.078, -.15, .2), (.026, .15, .22), OLD, .008)
+            with at((x+q*.09, -.17, .13), (0, q*90, 0)):
+                lathe([(.034, 0), (.026, .016), (0, .02)], "vbrassD:aged", n=7)
+        B((x, -.15, .31), (.2, .18, .05), OLD, .012)
         x = s*.19                                                                    # the handle
-        C((x, .03, 1.4), .05, .34, steel, n=10), C((x, .03, 1.55), .058, .05, "vsteelD:bare", n=10), C((x, .03, 1.7), .036, .34, steel, n=10)
-        C((x, .03, 1.27), .062, .1, "vsteelD:bare", n=10)
-    W(curve([(-.19, .03, 1.82), (-.2, .03, 1.92), (-.13, .03, 1.955), (0, .03, 1.96), (.13, .03, 1.955), (.2, .03, 1.92), (.19, .03, 1.82)], 2), .058, "vink:rubber", 8)
-    W(curve([(.1, -.08, 1.17), (.13, -.15, 1.08), (.2, -.17, 1.02), (.27, -.17, .98), (.2, -.15, 1.04), (.12, -.1, 1.17)], 2), .014, "vrope:cloth", 4)    # its tag
-    with at((.35, -.175, .78), (90, 0, 0)):
+        C((x, .05, 1.4), .05, .4, steel, n=10), C((x, .05, 1.59), .06, .05, "vsteelD:bare", n=10), C((x, .05, 1.74), .036, .34, steel, n=10)
+    W(curve([(-.19, .05, 1.86), (-.2, .05, 1.96), (-.13, .05, 1.995), (0, .05, 2.0), (.13, .05, 1.995), (.2, .05, 1.96), (.19, .05, 1.86)], 2), .058, "vink:rubber", 8)
+    W(curve([(.14, -.06, 1.1), (.16, -.15, 1.06), (.22, -.17, 1.0), (.29, -.17, .95), (.2, -.16, 1.02), (.12, -.1, 1.1)], 2), .014, "vbear:cloth", 4)    # its tag
+    with at((.36, -.175, .76), (90, 0, 0)):
         with at(rot=(0, 0, 12)):
             P([(-.13, -.2), (.13, -.2), (.13, .1), (.07, .18), (-.07, .18), (-.13, .1)], .024, "vcream:paper", b=.004)
             lathe([(.034, .024), (.034, .03), (.016, .03)], "vred:satin", (0, .12, 0), n=10)
@@ -135,61 +129,62 @@ def anchor():
 def bottle():
     w = MAHOG
     Z = .78
-    R((0, 0, .2), (1.02, .3, .16), w, .03, .02, seg=1)
+    R((0, 0, .2), (.94, .3, .17), w, .03, .02, seg=1)
     for s in (-1, 1):                                                                # the cradle
-        pts = [(-.34, 0), (-.2, 0), (-.16, .08), (.16, .08), (.2, 0), (.34, 0), (.3, .42), (.24, .44)]
-        arc = [(.52*cos(rad(a)), Z+.52*sin(rad(a))) for a in (-54, -70, -90, -110, -126)]
-        F(pts+[(y, z) for y, z in arc]+[(-.24, .44), (-.3, .42)], .15, w, (s*.47-.075, 0, 0), .012, SIDE)
+        arc = [(.515*cos(rad(a)), Z+.515*sin(rad(a))) for a in (-54, -72, -90, -108, -126)]
+        P([(-.38, 0), (-.2, 0), (-.15, .07), (.15, .07), (.2, 0), (.38, 0), (.35, .43)]+arc+[(-.35, .43)], .17, w, (s*.5-.085, 0, 0), SIDE, .016)
     with at((0, -.152, .2), UP):
-        R((0, 0, .004), (.36, .1, .016), OLD, .02, .0)
+        R((0, 0, .004), (.4, .11, .016), "vbrassD:aged", .02, .0)
         for s in (-1, 1):
-            ball((s*.15, 0, .014), .012, "vbrassY:gilt", n=6)
+            ball((s*.165, 0, .014), .013, "vbrassY:gilt", n=6)
     with at((0, 0, Z), (0, 90, 0)):
-        lathe([(0, -.79), (.36, -.79), (.45, -.76), (.5, -.68), (.505, -.5), (.505, .36), (.48, .52), (.38, .66), (.24, .74), (.175, .78), (.165, .98)], "glass", n=26, angle=80)
-        lathe([(.165, .97), (.205, .97), (.215, 1.0), (.205, 1.04), (.165, 1.045)], "vglassC:gloss", n=18, angle=80)
-        lathe([(0, .86), (.135, .86), (.155, 1.04), (.175, 1.06), (.18, 1.24), (.165, 1.265), (0, 1.27)], "vcork:stone", n=14, angle=50)
-    sea = lambda x, y: .55+.03*math.sin(x*13+y*5)+.02*math.sin(y*17-x*6)
-    rows = []
-    for i in range(15):
-        x = -.72+1.3*i/14
-        half = math.sqrt(max(.001, .475**2-(sea(x, 0)-Z)**2))*(1 if -.66 < x < .42 else .8)
-        rows.append([(x, half*t, sea(x, t*half)) for t in (-1, -.66, -.33, 0, .33, .66, 1)])
-    sheet(rows, "vblue2D:gloss", .03, 50)
-    lathe([(.0, -.7), (.43, -.68), (.47, -.5), (.475, .34), (.42, .46), (0, .48)], "vnavy:gloss", (0, 0, Z), (0, 90, 0), n=12, arc=96, start=-48)
-    for i in range(13):                                                              # foam
-        x = -.6+.085*i
-        y = -.3+.1*math.sin(i*2.1)
-        W([(x-.045, y, sea(x, y)+.02), (x, y-.02, sea(x, y)+.045), (x+.05, y+.01, sea(x+.05, y)+.02)], [.006, .015, .006], "vsnow:satin", 4)
-    hull = [(-.42, .0, .17), (-.4, .1, .13), (-.28, .135, .07), (-.05, .14, .03), (.2, .12, .05), (.34, .06, .09), (.46, .0, .14)]
-    with at((-.04, -.03, .56), (0, -4, 0)):                                          # the ship: hull, deck, three masts, sails
+        lathe([(0, -.79), (.36, -.79), (.47, -.74), (.505, -.62), (.505, .36), (.48, .52), (.38, .66), (.24, .74), (.175, .78), (.165, .98)], "glass", n=24, angle=80)
+        lathe([(.165, .95), (.21, .96), (.22, 1.0), (.21, 1.04), (.165, 1.045)], "vglassC:gloss", n=18, angle=80)
+        lathe([(0, .86), (.135, .86), (.155, 1.04), (.18, 1.06), (.185, 1.25), (.165, 1.275), (0, 1.28)], "vcork:stone", n=14, angle=50)
+    sea = lambda x, y: .6+.03*math.sin(x*13+y*5)+.02*math.sin(y*17-x*6)
+    top, low = [], []
+    for i in range(13):
+        x = -.72+1.24*i/12
+        r = .45 if 0 < i < 12 else .38
+        half = math.sqrt(r*r-(.6-Z)**2)
+        e = math.degrees(math.atan2(half, Z-.6))
+        top.append([(x, half*t, sea(x, t*half)) for t in (-1, -.6, -.2, .2, .6, 1)])
+        low.append([(x, r*sin(rad(e*t)), (Z-r*cos(rad(e*t)) if 0 < i < 12 else .6) if abs(t) < 1 else sea(x, t*half)) for t in (1, .5, 0, -.5, -1)])
+    sheet(top, "vblue2D:gloss", .015, 50), sheet(low, "vnavy:gloss", .012, 60)
+    for i in range(12):                                                              # foam
+        x = -.62+.092*i
+        y = -.31+.07*math.sin(i*2.1)
+        W([(x-.05, y, sea(x-.05, y)+.01), (x, y-.02, sea(x, y)+.04), (x+.06, y+.01, sea(x+.06, y)+.01)], [.008, .022, .008], "vsnow:satin", 4)
+    hull = [(-.46, .0, .2), (-.44, .1, .16), (-.3, .135, .08), (-.05, .14, .03), (.2, .12, .05), (.36, .06, .1), (.5, .0, .16)]
+    with at((-.06, -.05, .6), (0, -4, 0)):                                           # the ship: hull, deck, three masts, sails
         for s in (-1, 1):
-            sheet([[(x, s*y*f, z*g+h) for f, g, h in ((.18, 0, -.03), (.75, .0, .03), (1, .55, .09), (1.02, 1, .13))][::s] for x, y, z in hull], "vbrown:wood", .016, 50)
-            sheet([[(x, s*(y*1.03+.008), z+h) for h in (.118, .14)][::s] for x, y, z in hull], "vhoney:wood", .014, 50)
-            for i in range(6):
-                C((-.29+.1*i, s*(.137 if 0 < i < 5 else .125), .11), .016, .012, "vink", (90, 0, 0), 0, 6)
+            sheet([[(x, s*y*f, z*g+h) for f, g, h in ((.18, 0, -.05), (.8, .1, .0), (1, .6, .07), (1.02, 1, .13))][::s] for x, y, z in hull], "vbrown:wood", .016, 50)
+            for h0, h1, m in ((.118, .145, "vhoney:wood"), (.02, .04, "vdark:wood")):
+                sheet([[(x, s*(y*1.03+.01), z+h) for h in (h0, h1)][::s] for x, y, z in hull], m, .014, 50)
+            for i in range(5):
+                C((-.27+.115*i, s*.142, .145), .022, .014, "vink", (90, 0, 0), 0, 6)
         sheet([[(x, t*y*.95, z+.1) for t in (-1, 0, 1)] for x, y, z in hull], "vtan:wood", .014, 50)
-        B((-.33, 0, .25), (.16, .16, .09), "vbrown:wood", .01)
-        W([(.42, 0, .25), (.62, 0, .35)], [.014, .007], "vdark:wood", 5)
-        cream = "vcream:cloth"
-        for x, h, sails in ((-.24, .62, ((.27, .2, .15), (.46, .15, .13))), (.02, .76, ((.24, .27, .2), (.47, .22, .17), (.64, .14, .09))), (.24, .64, ((.26, .2, .17), (.46, .14, .13)))):
-            W([(x, 0, .1), (x, 0, h)], [.016, .009], "vdark:wood", 6)
+        W([(.46, 0, .27), (.68, 0, .38)], [.014, .007], "vdark:wood", 5)
+        cream, (dx, dy) = "vcream:cloth", (.86, -.5)
+        for x, h, sails in ((-.27, .64, ((.24, .17, .17), (.44, .13, .14))), (.02, .75, ((.2, .21, .22), (.45, .16, .17))), (.29, .6, ((.25, .14, .2),))):
+            W([(x, 0, .1), (x, 0, h)], [.016, .009], "vdark:wood", 5)
             for z, half, high in sails:                                              # full of wind, and there is none in there
-                sheet([[(x+.018+.06*math.sin(pi*v)*(1-.3*u*u), u*half*(1-.16*v), z+high*v) for v in (0, .5, 1)] for u in (-1, -.5, 0, .5, 1)], cream, .012, 70)
-                W([(x+.01, -half*.9, z+high), (x+.01, half*.9, z+high)], .009, "vdark:wood", 4)
-        for p, q, r in (((.27, 0, .6), (.58, 0, .34), (.3, 0, .27)),):
-            F([(p[0], p[2]), (r[0], r[2]), (q[0], q[2])][::-1], .012, cream, (0, .006, 0), 0)
-        F([(.02, .76), (.02, .7), (-.1, .715), (-.07, .735), (-.1, .76)][::-1], .01, "vred:cloth", (0, .005, 0), 0)
+                sheet([[(x+u*half*(1-.2*v)*dx+b*.45, u*half*(1-.2*v)*dy-b-.014, z+high*v) for u in (-1, 0, 1) for b in (.06*math.sin(pi*v)*(1-.4*u*u),)] for v in (0, .5, 1)], cream, .012, 70)
+                W([(x-half*.9*dx, -half*.9*dy-.01, z+high), (x+half*.9*dx, half*.9*dy-.01, z+high)], .01, "vdark:wood", 4)
+        F([(.3, .58), (.33, .3), (.64, .37)], .012, cream, (0, .006, 0), 0)
+        F([(.02, .8), (-.12, .76), (-.08, .735), (-.12, .71), (.02, .7)][::-1], .012, "vred:cloth", (0, .006, 0), 0)
 
 
 def compass():
-    g, d = GOLD, GOLDD
-    with at((0, -.06, .02), (28, 0, 0)):
+    g, d = "vbrassD:aged", OLD
+    W([(0, .47, .49), (0, .62, .03)], .03, d, 6), B((0, .63, .015), (.3, .07, .03), d, .01)          # a leg folds out behind it
+    with at((0, -.06, .31), (28, 0, 0)):
         with at((0, .0, .0)):
-            lathe([(0, .0), (.5, .0), (.6, .05), (.645, .13), (.645, .29), (.665, .3), (.665, .35), (.645, .37), (.59, .37), (.565, .35), (.56, .27)], [d, d, g, g, d, g, g, g, d, d], n=40, angle=35)
-            lathe([(.562, .27), (.53, .272), (.46, .272), (.45, .274), (0, .276)], ["vcream:satin", "vblue2E:satin", "vbrassY:gilt", "vblue2E:satin"], n=40, angle=30)
-            for i in range(36):
-                big = i % 9 == 0
-                with at((0, 0, .277), (0, 0, 10*i)):
+            lathe([(0, .0), (.5, .0), (.6, .05), (.645, .13), (.645, .29), (.665, .3), (.665, .35), (.645, .37), (.59, .37), (.565, .35), (.56, .27)], [d, d, g, g, d, g, g, g, d, d], n=32, angle=35)
+            lathe([(.562, .27), (.53, .272), (.46, .272), (.45, .274), (0, .276)], ["vcream:satin", "vblue2E:satin", "vbrassY:gilt", "vblue2E:satin"], n=32, angle=30)
+            for i in range(24):
+                big = i % 6 == 0
+                with at((0, 0, .277), (0, 0, 15*i)):
                     B((0, .497, 0), (.016 if big else .009, .05 if i % 3 == 0 else .03, .006), "vcream:satin", 0)
             for k, l, w_, z in ((4, .3, .07, .278), (4, .43, .09, .284)):             # the rose, light and dark on each point
                 for i in range(k):
@@ -203,10 +198,10 @@ def compass():
                 C((x, .645, .36), .058, .1, g, (0, 90, 0), .01, 10)
             with at((0, .66, .38), (88, 0, 0)):                                       # the lid stands open
                 with at((0, .64, 0)):
-                    lathe([(0, -.12), (.3, -.11), (.52, -.07), (.63, -.01), (.655, .05), (.655, .085), (.62, .095), (.6, .07), (.56, .03), (.44, -.02), (.43, -.03), (.3, -.05), (.29, -.06), (0, -.08)], [g, d, g, g, g, g, d, g, g, d, g, d, g], n=40, angle=35)
-            with at((0, -.66, .17), (90, 0, 0)):
+                    lathe([(0, -.12), (.3, -.11), (.52, -.07), (.63, -.01), (.655, .05), (.655, .085), (.62, .095), (.6, .07), (.56, .03), (.44, -.02), (.43, -.03), (.3, -.05), (.29, -.06), (0, -.08)], [g, d, g, g, g, g, d, g, g, d, g, d, g], n=32, angle=35)
+            with at((0, -.64, .17), (90, 0, 0)):
                 lathe([(.07, -.02), (.075, .03), (.05, .06), (.06, .1), (.05, .14), (0, .15)], g, n=12, angle=50)
-    T((0, -.80, .17), .145, .034, g, (62, 0, 0), 20, 7)
+    T((0, -.97, .09), .15, .034, g, (22, 0, 0), 18, 6)
 
 
 if __name__ == "__main__":

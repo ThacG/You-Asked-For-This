@@ -5745,6 +5745,180 @@
      "stamp": "cecec69bd2be"
     }
    ]
+  },
+  "CruiseRoll": {
+   "class": "small",
+   "picture": "Concept_Items_ZooCruise.png",
+   "box": [
+    0,
+    0.59,
+    0.165,
+    0.92
+   ],
+   "turn": -40,
+   "height": 16,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.2,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.3
+     },
+     "faults": [
+      "The linen is smoother than in the picture and the gold rim has no chips"
+     ],
+     "stamp": "30c3582de303"
+    }
+   ]
+  },
+  "CruiseLoud": {
+   "class": "small",
+   "picture": "Concept_Items_ZooCruise.png",
+   "box": [
+    0.155,
+    0.54,
+    0.345,
+    0.95
+   ],
+   "turn": 26,
+   "height": 10,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.4,
+      "detail": 8.2,
+      "surface": 8.0,
+      "clean": 8.2
+     },
+     "faults": [
+      "Ropes are thin where they pass the beam, the back is a plain plate"
+     ],
+     "stamp": "7d728828ab37"
+    }
+   ]
+  },
+  "CruiseGlow": {
+   "class": "small",
+   "picture": "Concept_Items_ZooCruise.png",
+   "box": [
+    0.345,
+    0.5,
+    0.485,
+    0.92
+   ],
+   "turn": 0,
+   "height": 10,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.3,
+      "detail": 8.2,
+      "surface": 8.2,
+      "clean": 8.2
+     },
+     "faults": [
+      "No green patina, the flame is drawn on the glass instead of behind it"
+     ],
+     "stamp": "4f2992e97e36"
+    }
+   ]
+  },
+  "CruiseHeavy": {
+   "class": "small",
+   "picture": "Concept_Items_ZooCruise.png",
+   "box": [
+    0.485,
+    0.49,
+    0.65,
+    0.95
+   ],
+   "turn": 24,
+   "height": 10,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.8,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.1,
+      "clean": 8.0
+     },
+     "faults": [
+      "The flukes are plainer than in the picture and have no barbs"
+     ],
+     "stamp": "49cababe2362"
+    }
+   ]
+  },
+  "CruiseFragile": {
+   "class": "small",
+   "picture": "Concept_Items_ZooCruise.png",
+   "box": [
+    0.645,
+    0.61,
+    0.86,
+    0.93
+   ],
+   "turn": 20,
+   "height": 12,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.2,
+      "match": 8.3,
+      "detail": 8.3,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "The sea ends in a straight edge inside the bottle, no rigging"
+     ],
+     "stamp": "a7dd080dc44b"
+    }
+   ]
+  },
+  "CruiseTreasure": {
+   "class": "small",
+   "picture": "Concept_Items_ZooCruise.png",
+   "box": [
+    0.85,
+    0.49,
+    0.995,
+    0.95
+   ],
+   "turn": -24,
+   "height": 12,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.2,
+      "match": 8.4,
+      "detail": 8.3,
+      "surface": 8.3,
+      "clean": 8.1
+     },
+     "faults": [
+      "Brushed brass of the lid is smoother than in the picture"
+     ],
+     "stamp": "405b0f9fdf03"
+    }
+   ]
   }
  }
 }
