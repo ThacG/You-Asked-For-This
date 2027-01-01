@@ -1,6 +1,6 @@
 # Contract props
 
-**State on 1 January 2027:** everything here is modelled and has passed the gate. It has been looked at in Blender, not yet in Studio.
+**State on 1 January 2027:** everything here is modelled and has passed the gate. It has been looked at in Blender, and most of it in Studio.
 
 | Part of the list | Source | Goes into |
 | --- | --- | --- |
@@ -14,7 +14,7 @@ What the code has to know:
 - A model in one part is a MeshPart. One with glass, ice or lamps is a Model with parts called Body, Glass, Ice or Glow_colour.
 - TargetCrate has three lamps: Glow_red with a cross, Glow_yellow with a bar and Glow_mint with a check mark. Red is lit at first. The signs stay visible without light.
 - `Pieces.light` lights one of these lamps and darkens the others.
-- Shutter is 12 wide. `Pieces.make` stretches it to its doorway and turns it, and makes Vending and Briefing smaller, see `Pieces.Built`. Everything else is asked for in exactly its own size, which tests/depth.luau checks against table.py.
+- Shutter is 12 wide. `Pieces.make` stretches it to its doorway and turns it, and makes Vending smaller, see `Pieces.Built`. Everything else is asked for in exactly its own size, which tests/depth.luau checks against table.py.
 - The model ToolNet of this pack is the paper jam, which the game calls `ToolJam`, because `ToolNet` is the butterfly net in `LootPieces`. Nothing has to be staged again for that.
 
 Each one is a Model or BasePart under `ReplicatedStorage.DepthPieces`, exactly named below. Every pivot is the bounding-box centre. Dimensions are X × Y × Z in studs. The runtime supplies the root, welds, prompts and collision. Author a rigid assembly without scripts or constraints. The shutter is the only blocking root. All colours need a readable silhouette or symbol as well.
@@ -25,7 +25,7 @@ Each one is a Model or BasePart under `ReplicatedStorage.DepthPieces`, exactly n
 | --- | --- | --- |
 | ToolCabinet | 3 × 5 × 2 | Yellow steel cabinet with a recessed grab handle |
 | Vending | 3 × 5 × 2 | Glazed spiral dispenser with a payroll reader |
-| Briefing | 5 × 3 × 0.3 | Charcoal clipboard with a clear +Z screen face |
+| Briefing | 5 × 3 × 0.3 | Charcoal clipboard with a clear +Z screen face. **Not used any more:** the contract is read on the sheet outside |
 | Staples | 3 × 0.3 × 3 | Open stapler jaws on a flat warning plate |
 | Decoy | 1 × 1 × 1 | Squeezing duck with a wind-up key |
 | Flagpole | 1 × 6 × 1 | Bare telescoping mast and footplate |
