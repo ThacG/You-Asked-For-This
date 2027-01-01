@@ -2767,5 +2767,75 @@
    "clean": 9.0
   },
   "stamp": "4ea50bfe8872"
+ },
+ "Concept_Jungle_A.png": {
+  "kind": "map",
+  "by": "Claude Code",
+  "faults": [
+   "the vines are drawn without a free path to swing along, in the game they hang alone",
+   "the gorge is wider than the 34 studs of the plan"
+  ],
+  "on": "2027-01-01",
+  "marks": {
+   "recognise": 10.0,
+   "brief": 9.0,
+   "style": 9.0,
+   "design": 10.0,
+   "build": 8.0,
+   "clean": 9.0
+  },
+  "stamp": "e01540da1877"
+ },
+ "Concept_Jungle_Models1.png": {
+  "kind": "models",
+  "by": "Claude Code",
+  "faults": [
+   "the crown of tree deck and vine are cut off at the top of the sheet",
+   "wall and column are one piece in the picture, in the game they are two"
+  ],
+  "on": "2027-01-01",
+  "marks": {
+   "recognise": 10.0,
+   "brief": 9.0,
+   "style": 9.0,
+   "design": 9.0,
+   "build": 9.0,
+   "clean": 8.0
+  },
+  "stamp": "b519243a191e"
+ },
+ "Concept_Monsters8_A.png": {
+  "kind": "creature",
+  "by": "Claude Code",
+  "faults": [
+   "The new colleague is a blue monster and not a blocky beginner, so its name has to come from the overall and the upside-down map"
+  ],
+  "on": "2027-01-01",
+  "marks": {
+   "recognise": 9.0,
+   "brief": 9.0,
+   "style": 9.0,
+   "design": 9.0,
+   "build": 8.0,
+   "clean": 9.0
+  },
+  "stamp": "b65a6f5d658c"
+ },
+ "Concept_Targets6_A.png": {
+  "kind": "models",
+  "by": "Claude Code",
+  "faults": [
+   "The trophy's legs are small, so its run has to be read from the whole cup"
+  ],
+  "on": "2027-01-01",
+  "marks": {
+   "recognise": 9.0,
+   "brief": 9.0,
+   "style": 9.0,
+   "design": 9.0,
+   "build": 9.0,
+   "clean": 9.0
+  },
+  "stamp": "3a8cb891fae7"
  }
 }

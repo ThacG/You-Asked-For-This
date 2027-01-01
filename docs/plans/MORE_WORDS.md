@@ -112,9 +112,33 @@ Words that today lead to something that only resembles them: airport to the pris
 
 A lucky block is a thing in the game and costs nothing. It is never sold, and nothing in it depends on money.
 
+## Wave 7
+
+In work since 1 January 2027. The number is the difficulty.
+
+| Word | Kind | What is its own: it … |
+| --- | --- | --- |
+| Baby, also toddler, infant, crying (4) | Monster | … sleeps, until somebody wakes it. It is ten studs tall, sits in the middle of a big room with a dummy and snores. Anything louder than 90 studs takes a third of its sleep away, three of them and it crawls to whoever was loudest and hugs them for 5 seconds, crying so that everything hears it. Put it back to bed: stand beside it and crouch three times in the rhythm of the lullaby, two people do it twice as fast |
+| Elephant, also mammoth, trunk (6) | Monster | … never forgets. It follows the first one it saw carrying something, calmly, at walking pace, for the whole contract, and no wall stops it: it walks straight through and leaves a doorway behind. Give it something to eat and it remembers you as a friend instead. Then it carries one heavy thing to the capsule on its back |
+| Troll, also ogre, bridge troll, toll (5) | Monster | … wants a toll. It sits down in the doorway that most ways lead through and holds out its hand. Any one thing lets the whole crew pass for 60 seconds. Whoever squeezes past without paying is thrown back 20 studs and owes two. Other monsters have to pay as well, and they have nothing |
+| Giant crab, also lobster, claw, pincers (5) | Monster | … only goes sideways. It wears a piece of furniture as its house, so look for legs. It is very fast to its left and right, and needs 3 seconds to turn. Stand in front of it and it cannot do a thing. It snips one pocket, and what was in it falls out |
+| Bat, also bats, flying mouse, sonar (5) | Monster | … sees with its ears. Every 4 seconds it squeaks, and a ring of light runs over floor and walls, 60 studs far. Whoever moves while the ring passes is found, whoever stands still is furniture. It hangs from the ceiling in between. Carried lamps do not matter to it |
+| Nutcracker, also toy soldier, tin soldier, guard parade (6) | Monster | … respects the salute. He marches his round on a drum beat and only turns on the beat. Stand in front of him and crouch twice: he salutes and marches behind you for 40 seconds, and his jaw opens one lock, one crate or one safe. Run away from him and he blows the alarm |
+| Noob, also newbie, beginner, new player, rookie (2) | Monster | … wants to help. A new colleague with the helmet on back to front and the map upside down. He follows whoever was nice to him, presses every button, opens every door and carries loot somewhere, one time in two to the capsule. Point at something and he brings it, or something that looks like it. He cannot hurt anybody, he is only very loud about it |
+| Trophy, also cup, medal, winner, gold medal (5) | Objective | … has to be won. It stands on a podium and cannot be lifted. Ring the bell beside it and five flags light up, one after the other. Somebody has to run through all five in time, and the crew may split them up. Then it comes along, and whoever won it gets the spotlight |
+| Turtle, also tortoise, slow (4) | Objective | … walks home by itself, at the speed of a turtle. Nobody can lift it. It knows the way, but it pulls its head in as soon as something loud or something with teeth is within 30 studs, for 6 seconds each time. Sweep the way clean, and lay lettuce for a faster step |
+| Treasure map, also map, x marks the spot, chest (5) | Objective | … needs a guide. Whoever unfolds it has it in front of their eyes, sees the cross and nothing else. So somebody has to lead them by voice or chat. On the cross: dig for 3 seconds, and there it is. Fold it and you can run, but the cross moves a little |
+| Robot dog, also robodog, robot pet, toy robot (4) | Objective | … fetches. It runs away with a flat battery in zigzags until it is empty, then it has to be wound up for 2 seconds. From then on it belongs to the crew: point at loot and it brings it, one piece every 12 seconds, until the key on its back has run down. It barks at hunters before you see them |
+| Snow, also snowfall, blizzard, snowball (4) | Problem | … falls inside as well. It grows a little every 20 seconds and makes everybody slower, monsters too, except where many feet have trodden a path. Crouch and take a snowball: a monster that is hit shakes its head for 2 seconds, a colleague laughs |
+| Loudspeaker, also announcement, megaphone, microphone (5) | Problem | … tells on you. Every 30 seconds a friendly voice announces over the whole building what somebody is doing and where: "Somebody is carrying a lamp in the east." Every hunter listens. Whoever stands still and holds nothing is never mentioned. Turn the horn on the wall around and it praises the wrong corner |
+| Quiz, also question, exam, maths, test (3) | Problem | … wants an answer. Every 50 seconds the lights turn blue and a simple question with pictures hangs in the air, one answer on the left, one on the right. The crew steps to one side within 8 seconds. Right: 15 seconds of extra time and applause. Wrong: a buzzer that is heard 150 studs away |
+| Meeting, also phone call, call, conference, boss calls (4) | Problem | … could have been a letter. Every 45 seconds somebody's phone rings, louder with every ring. They have to stand still and say "Mm-hm" three times at the right moment, or hang up, which the boss takes personally and calls everybody. Monsters that hear it wait politely until it is over |
+
+Words that move here from others: baby (Monkey, Zombie), elephant (Pig, Dinosaur), troll (Zombie), crab and lobster (Spider, Fish), bat (Vampire, Chicken), noob (Monkey, Zombie), trophy (Diamond), turtle (Capybara, Shark), snow and blizzard (Slippery).
+
 ## Later
 
-Zoo, stadium, western town, jungle and a swimming pool without end as places. A baby, an elephant and a mermaid as characters.
+Zoo, stadium, western town and a swimming pool without end as places. A mermaid as a character.
 
 ## Underwater in detail
 
@@ -427,6 +451,72 @@ Width, depth and height in studs. Names in the order of the sheet.
 | SweetsCabinet | 12 x 4 x 10 | 3,000 | Sweets, teddies and perfume, no bottles to drink |
 | RopePosts | 9 x 1.5 x 4.5 | 800 | |
 | ControlDesk | 13 x 7 x 7 | 3,000 | Lever is a piece of its own |
+
+## Jungle in detail
+
+**The feeling:** the company bought an old temple for the parking spaces. The jungle has not signed yet. Everything here wants you off the ground, and then wants you back on it.
+
+Typed as jungle, rainforest, temple, amazon, vines, safari or swamp. **Not a second forest:** the forest is night, campfires and quiet. The jungle is golden daylight, height and speed.
+
+**The map.** Open ground from a seed, 380 by 340 studs, in three parts. In front the clearing with the capsule, in the middle a gorge 34 wide and 20 deep with a shallow stream and a waterfall at one end, behind it the temple, the landmark.
+
+**Vines** are what the place is about.
+
+- At least 14 hang from the giant trees: over the gorge, between the platforms and in the clearings. Jump at one and you hold it. You swing by yourself, W and S make it wider, and jump lets go with all the speed you have.
+- A good swing carries 45 studs, a perfect one 60. Nothing that walks can follow, and a hunter you swing into falls over for 4 seconds.
+- Whoever carries something heavy cannot hold on. Somebody who hangs on a vine already can take one thing from a teammate below.
+- On a phone the jump button takes and lets go, and the stick swings.
+
+**Three more ways over the gorge,** so nobody is ever stuck.
+
+- Two **rope bridges.** Every crossing takes a plank: 8 light ones, a heavy load counts three. Afterwards the bridge hangs down and is a ladder. A big monster tears it at once, falls in and needs 12 seconds to climb out.
+- One **fallen trunk,** hollow, wide enough for everything. It never breaks, but it lies at the end of the map.
+- Whoever falls into the gorge lands softly in the stream. Rope ladders lead out on both sides every 60 studs. Loot that falls in floats to the pool beside the clearing in 40 seconds.
+
+**The temple.** The mouth of the stone sloth is the way in. On a pedestal inside lies one good thing, epic or better. Take it, and two seconds later the boulder comes down the ramp, out of the mouth and across the clearing behind it. It knocks people over for 25 and monsters for 8 seconds, breaks what stands in its way and comes to rest in the gorge. Lay something of the same weight on the plate first, and nothing happens. The side niches are always safe.
+
+**Snapping plants.** Nine stand in the clearings. Whoever steps in is held for 6 seconds, hunters 9, and a teammate frees you at once. It tickles, it does not hurt. Throw them something: they chew on it for 20 seconds and spit it out polished, worth a quarter more. Never the objective.
+
+**Parrots.** Twelve flocks sit on the ground. Whoever runs past sends them up with a noise of 130 studs, sneaking passes. They rise for hunters too, so they tell you where one is.
+
+**Safe houses:** the platforms, for everything that cannot climb or fly. A platform holds for 40 seconds, then the ropes creak and it sinks to the ground for a while.
+
+**Breaking:** trees fall, and a fallen tree can lie across the gorge.
+
+**Finds:** the parrot with a tie (12%): it repeats the last joke and then tells where the most valuable thing lies. The sloth on break (6%): it hands you something legendary, very slowly. Stand still beside it for 20 seconds.
+
+**Treasure catch:** it lies inside a snapping plant that is asleep. Give it something else first.
+
+**Difficulty:** 6. **Floors:** 2, the platforms and their bridges lie 18 studs up. **Traps:** the puddle is a mud hole.
+
+**Items:** Helmet coconut (Roll, common), Frog whistle (Loud, uncommon), Beetle lantern (Glow, rare), Temple doorstop (Heavy, epic), Orchid under glass (Fragile, legendary), The golden sloth (Treasure, mythic).
+
+### Models
+
+Width, depth and height in studs.
+
+| Model | Size | Limit | Remarks |
+| --- | --- | ---: | --- |
+| SlothTemple | 74 x 64 x 48 | 20,000 | The landmark. The mouth is 14 wide and 12 high, the ramp inside 14 wide. Ramp, niches and boulder place free |
+| KapokTree | 34 x 34 x 58 | 8,000 | Free trunk up to 30 |
+| TreeDeck | 18 x 18 x 5 | 3,000 | Round the trunk, railing with two gaps |
+| RopeBridgePart | 7 x 8 x 5 | 1,000 | Ropes only. Plank is a piece of its own |
+| Vine | 1.6 x 1.6 x 24 | 800 | Pivot at the top |
+| FallenTrunk | 16 x 52 x 15 | 3,000 | Hollow, way through of 9 x 9 |
+| SnapPlant | 10 x 10 x 9 | 3,000 | JawL and JawR are pieces of their own, hinge at the base |
+| BananaPlant | 11 x 11 x 14 | 1,500 | |
+| GiantLeaves | 9 x 9 x 7 | 1,000 | |
+| TempleBoulder | 12 x 12 x 12 | 1,500 | Pivot in the middle |
+| IdolStand | 5 x 5 x 5 | 1,500 | Plate is a piece of its own |
+| BrokenColumn | 7 x 7 x 12 | 1,500 | |
+| TempleWall | 16 x 4 x 9 | 1,500 | |
+| FlameBowl | 4 x 4 x 8 | 800 | |
+| WaterfallCliff | 38 x 16 x 34 | 8,000 | The water is an effect |
+| RopeLadder | 3 x 1 x 20 | 500 | |
+| LostJeep | 9 x 15 x 9 | 3,000 | |
+| HammockCamp | 14 x 7 x 9 | 3,000 | With the coffee machine |
+| FernRock | 9 x 8 x 6 | 1,500 | |
+| Parrot, TieParrot, BreakSloth | 1.6 to 4 | 1,500 | Wings and arm are pieces of their own |
 
 ## Candyland in detail
 

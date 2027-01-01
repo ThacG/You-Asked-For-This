@@ -25,7 +25,7 @@ Everything in the game with its rating, worst first. Written by `scripts/quality
 | [Film](#film) | 1 | 8.0 | 1 | 0 | 0 |
 | [Sounds](#sounds) | 342 | 8.1 | 279 | 8 | 37 |
 | [Music](#music) | 26 | 8.1 | 26 | 0 | 0 |
-| [Concept art](#concept-art) | 150 | 8.9 | 150 | 0 | 0 |
+| [Concept art](#concept-art) | 154 | 8.9 | 154 | 0 | 0 |
 
 ## Make these again first
 
@@ -1254,6 +1254,7 @@ Pictures from before the gate are not listed. Every new one is rated before anyt
 | **8.8** | [Items School](../assets/previews/Concept_Items_School.png) | globe shows very fine coastlines | gate |
 | **8.8** | [Items Station](../assets/previews/Concept_Items_Station.png) | station badge is small | gate |
 | **8.8** | [Monsters 6 A](../assets/previews/Concept_Monsters6_A.png) | The far tools are hidden behind the head in profile, so use the front view for arm spacing. | gate |
+| **8.8** | [Monsters 8 A](../assets/previews/Concept_Monsters8_A.png) | The new colleague is a blue monster and not a blocky beginner, so its name has to come from the overall and the upside-down map | gate |
 | **8.8** | [Party B Seats](../assets/previews/Concept_Party_B_Seats.jpg) | the door has to be drawn three times, and the cabin once for every kind of capsule | gate |
 | **8.8** | [Prompt Slots A](../assets/previews/Concept_Prompt_Slots_A.jpg) | The price tags are blank and the empty bay has a tag too. In the game the tags carry the price and an empty bay has none. | gate |
 | **8.8** | [Pyramid A](../assets/previews/Concept_Pyramid_A.png) | Inside and outside share one picture, so the size of the inside has to be guessed | gate |
@@ -1284,8 +1285,11 @@ Pictures from before the gate are not listed. Every new one is rated before anyt
 | **9** | [HUD A](../assets/previews/Concept_HUD_A.jpg) | the three round buttons stand higher than a thumb rests, so the game puts them around the jump button; empty fourth bay still has a price tag | gate |
 | **9** | [Items Extra](../assets/previews/Concept_Items_Extra.png) | the tray of the tool stand has a rim that would hide what lies on it | gate |
 | **9** | [Items Moon](../assets/previews/Concept_Items_Moon.png) | the anvil stands on a stone instead of floating above it, held by its strap | gate |
+| **9** | [Jungle A](../assets/previews/Concept_Jungle_A.png) | the vines are drawn without a free path to swing along, in the game they hang alone; the gorge is wider than the 34 studs of the plan | gate |
+| **9** | [Jungle Models 1](../assets/previews/Concept_Jungle_Models1.png) | the crown of tree deck and vine are cut off at the top of the sheet; wall and column are one piece in the picture, in the game they are two | gate |
 | **9** | [Monsters 7 A](../assets/previews/Concept_Monsters7_A.png) | fur of the rat and trim of Santa have to become chunky tufts | gate |
 | **9** | [Offices A](../assets/previews/Concept_Offices_A.png) | violet is stronger than in the lobby; two storeys need a wide stair for the camera | gate |
+| **9** | [Targets 6 A](../assets/previews/Concept_Targets6_A.png) | The trophy's legs are small, so its run has to be read from the whole cup | gate |
 | **9** | [Underwater A](../assets/previews/Concept_Underwater_A.png) | very many corals, build few kinds and repeat them; light on the sand by texture | gate |
 | **9.1** | [Boss B](../assets/previews/Concept_Boss_B.png) | an angry moustached manager is the more common idea | gate |
 | **9.1** | [Boss C](../assets/previews/Concept_Boss_C.png) | more realistic wood than the rest of the lobby | gate |
