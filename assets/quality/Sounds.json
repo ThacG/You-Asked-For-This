@@ -4073,30 +4073,30 @@
    "by": "Astra",
    "on": "2027-01-01",
    "listened": true,
-   "redo": "the same file got 6.7 and 8.2, made again",
+   "redo": "",
    "hearings": 2,
    "others": [
-    6.7,
-    8.2
+    8.1,
+    7.9
    ],
-   "stamp": "9a640129021b",
-   "mark": 7.4,
+   "stamp": "f4341828fe06",
+   "mark": 8.0,
    "marks": {
-    "recognise": 7.8,
-    "mood": 7.8,
-    "body": 6.7,
-    "shape": 7.4,
-    "clean": 8.3
+    "recognise": 8.5,
+    "mood": 8.7,
+    "body": 7.1,
+    "shape": 8.4,
+    "clean": 8.6
    },
-   "heard": "electronic confirmation chirp",
-   "good": "playful pitch movement",
-   "improve": "blend the buzzy finish more smoothly into the beep"
+   "heard": "cheerful electronic notification whistle",
+   "good": "lively pitch movement",
+   "improve": "add subtle vibrating detector texture"
   },
   "heard": {
    "on": "2027-01-01",
-   "stamp": "9a640129021b",
+   "stamp": "f4341828fe06",
    "marks": {
-    "recognise": 9.5,
+    "recognise": 9,
     "loud": 8.5,
     "real": 7.5,
     "clean": 9.5
@@ -10026,7 +10026,7 @@
   }
  },
  "RobotRoll": {
-  "kind": "sound",
+  "kind": "loop",
   "brief": "a robot rolling along on rubber wheels, even electric motor whir, no start and no stop",
   "words": "a small electric motor driving",
   "kin": [
@@ -12276,7 +12276,7 @@
   }
  },
  "SpiderStep": {
-  "kind": "sound",
+  "kind": "loop",
   "brief": "many hard legs of a giant spider tapping quickly over a hard floor, even, for several seconds",
   "words": "quick tapping legs",
   "kin": [
@@ -12379,7 +12379,7 @@
   }
  },
  "StatueScrape": {
-  "kind": "sound",
+  "kind": "loop",
   "brief": "a heavy stone statue scraping over the floor by itself, frightening",
   "words": "a heavy stone scraping over the floor",
   "kin": [],

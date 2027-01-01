@@ -23,7 +23,7 @@ Everything in the game with its rating, worst first. Written by `scripts/quality
 | [Screens](#screens) | 32 | 8.8 | 32 | 0 | 0 |
 | [Effects](#effects) | 13 | 8.3 | 13 | 0 | 0 |
 | [Film](#film) | 1 | 8.0 | 1 | 0 | 0 |
-| [Sounds](#sounds) | 376 | 8.2 | 347 | 5 | 1 |
+| [Sounds](#sounds) | 376 | 8.2 | 348 | 5 | 1 |
 | [Music](#music) | 26 | 8.1 | 26 | 0 | 0 |
 | [Concept art](#concept-art) | 167 | 9.0 | 167 | 0 | 0 |
 
@@ -873,7 +873,6 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **6.8** | Office Hum | Astra: foreground electrical ballast buzz and empty-room reflections | Astra |
 | **6.8** | Pencil Tick 3 | Astra: replace the airy squeak with finer pencil grit | Astra |
 | **7.2** | Ui Hover 3 | Astra: round off the brightest attack slightly | Astra |
-| **7.4** | Detector Beep | Astra: blend the buzzy finish more smoothly into the beep | Astra |
 | **7.4** | Problem Lava | Astra: add sharper intermittent steam escapes | Astra |
 | **7.4** | Tab Pull 1 | Astra: distinguish its release from the punch clock | Astra |
 | **7.4** | Tab Pull 2 | Astra: add a lighter flutter at the tip | Astra |
@@ -892,7 +891,7 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **7.9** | Page Flip 4 | Astra: trim the sustained hiss slightly | Astra |
 | **–** | Mirror Turn | nobody has judged it yet | computer |
 
-<details><summary>347 sounds that are good enough</summary>
+<details><summary>348 sounds that are good enough</summary>
 
 | Mark | What | What is weak | Judged by |
 | ---: | --- | --- | --- |
@@ -909,6 +908,7 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **8** | Clown Giggle | Astra: wonderfully unhinged pitch contour | Astra |
 | **8** | Contract Stamp | Astra: decisive double action | Astra |
 | **8** | Daily Stamp | Astra: delightful bounce | Astra |
+| **8** | Detector Beep | Astra: lively pitch movement | Astra |
 | **8** | Dinosaur Roar 2 | Thac on 30 December: 'they're all good'. No number was given, so this is the lowest mark that passes | Thac |
 | **8** | Dinosaur Step 2 | Astra: grounded thud and settling texture | Astra |
 | **8** | Dragon Roar | Astra: powerful rising bellow | Astra |
