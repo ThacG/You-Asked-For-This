@@ -25,7 +25,7 @@ Everything in the game with its rating, worst first. Written by `scripts/quality
 | [Film](#film) | 1 | 8.0 | 1 | 0 | 0 |
 | [Sounds](#sounds) | 376 | 8.1 | 284 | 8 | 66 |
 | [Music](#music) | 26 | 8.1 | 26 | 0 | 0 |
-| [Concept art](#concept-art) | 160 | 8.9 | 160 | 0 | 0 |
+| [Concept art](#concept-art) | 162 | 9.0 | 162 | 0 | 0 |
 
 ## Make these again first
 
@@ -1386,7 +1386,9 @@ Pictures from before the gate are not listed. Every new one is rated before anyt
 | **9.3** | [ui/Awards A](../assets/previews/ui/Concept_Awards_A.png) | four certificates side by side are narrow on a phone | gate |
 | **9.4** | [Arctic Models 1](../assets/previews/Concept_Arctic_Models1.png) | the mammoth fills its block, so the ice needs a clear part of its own in the game | gate |
 | **9.4** | [Circus A](../assets/previews/Concept_Circus_A.png) | The tent is one big landmark, its cloth needs a baked picture and not single folds | gate |
+| **9.4** | [Cruise Models 1](../assets/previews/Concept_Cruise_Models1.png) | funnel stands upright and short; engine lower than on the place picture | gate |
 | **9.4** | [Loading Desert](../assets/previews/Concept_Loading_Desert.jpg) |  | gate |
 | **9.4** | [Monsters 4 A](../assets/previews/Concept_Monsters4_A.png) | long fur of capybara and tiger has to become painted colour and a few clumps, and the snowman's brows look a little fierce | gate |
 | **9.4** | [Targets 3 A](../assets/previews/Concept_Targets3_A.png) | The piano has both wheels and feet. It keeps the wheels and loses its shoes | gate |
 | **9.4** | [Zoo A](../assets/previews/Concept_Zoo_A.png) | the train has open wagons without seats; gates are low for hunters | gate |
+| **9.4** | [Zoo Models 1](../assets/previews/Concept_Zoo_Models1.png) | aviary flatter than on the place picture, the place picture counts for its height; yellow lever small | gate |

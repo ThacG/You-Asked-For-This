@@ -2939,5 +2939,39 @@
    "clean": 9.0
   },
   "stamp": "e14913857724"
+ },
+ "Concept_Zoo_Models1.png": {
+  "kind": "models",
+  "by": "Claude Code",
+  "faults": [
+   "aviary flatter than on the place picture, the place picture counts for its height; yellow lever small"
+  ],
+  "on": "2027-01-01",
+  "marks": {
+   "recognise": 10.0,
+   "brief": 9.5,
+   "style": 9.0,
+   "design": 9.0,
+   "build": 9.0,
+   "clean": 10.0
+  },
+  "stamp": "dff48ed3db41"
+ },
+ "Concept_Cruise_Models1.png": {
+  "kind": "models",
+  "by": "Claude Code",
+  "faults": [
+   "funnel stands upright and short; engine lower than on the place picture"
+  ],
+  "on": "2027-01-01",
+  "marks": {
+   "recognise": 10.0,
+   "brief": 9.5,
+   "style": 9.0,
+   "design": 9.0,
+   "build": 9.0,
+   "clean": 10.0
+  },
+  "stamp": "5ad3212f58ed"
  }
 }
