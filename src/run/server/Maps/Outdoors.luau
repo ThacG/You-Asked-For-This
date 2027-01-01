@@ -12,8 +12,10 @@ local Fair = require(script.Parent.Parent.Open.Fair)
 local Field = require(script.Parent.Parent.Open.Field)
 local Floor = require(script.Parent.Parent.Floor)
 local Furniture = require(ReplicatedStorage.Run.Furniture)
+local Lands = require(script.Parent.Parent.Open.Lands)
 local Gadgets = require(script.Parent.Parent.Backrooms.Gadgets)
 local MapBoard = require(script.Parent.MapBoard)
+local RunText = require(ReplicatedStorage.Run.RunText)
 local Secrets = require(script.Parent.Parent.Backrooms.Secrets)
 local ShopDress = require(script.Parent.ShopDress)
 local Soils = require(script.Parent.Parent.Open.Soils)
@@ -182,10 +184,11 @@ local function earth(threshold: CFrame, plan: Field.Plan, id: string, tomb: CFra
 	workspace.Terrain:WriteVoxelChannels(region, VOXEL, { SolidOccupancy = solid, SolidMaterialIndex = kind })
 end
 
-export type Options = { lamps: number?, sealed: boolean?, slick: boolean?, finds: { string }? }
+export type Options = { lamps: number?, sealed: boolean?, slick: boolean?, finds: { string }?, land: string? }
 
 function Outdoors.Build(threshold: CFrame, seed: number, options: Options?, id: string): any
-	local layout = Field.of(id)
+	local own = if options and options.land and Lands.List[options.land] then options.land else id -- a land of its own under the name of a known place
+	local layout = Field.of(own)
 	local plan: Field.Plan = Secrets.add(layout.plan(seed), layout, if options then options.finds else nil, seed)
 	Decks.clear(plan)
 	local land, height = plan.land, plan.height
@@ -243,7 +246,7 @@ function Outdoors.Build(threshold: CFrame, seed: number, options: Options?, id: 
 		Floor.set(nil)
 		workspace.Terrain:Clear()
 	end)
-	earth(threshold, plan, id, tomb)
+	earth(threshold, plan, own, tomb)
 
 	local function group(name: string): Folder
 		local item = Instance.new("Folder")
@@ -514,7 +517,7 @@ function Outdoors.Build(threshold: CFrame, seed: number, options: Options?, id: 
 		end
 	end
 	for _, one in plan.pieces do
-		local home = Instance.new("Folder")
+		local home = Instance.new(if own ~= id then "Model" else "Folder") :: any -- only a model can have a line around it, see EdgeController
 		home.Name, home.Parent = "Thing", places[one.room]
 		local core = piece(home, one.kind, place(Vector3.new(one.x, FEET, one.z)) * CFrame.Angles(0, one.turn, 0))
 		for _, index in one.things do
@@ -696,7 +699,7 @@ function Outdoors.Build(threshold: CFrame, seed: number, options: Options?, id: 
 				color = if room.kind == "Home" then MINT else MapBoard.tone(Color3.fromHex("C9B27A"), room.kind),
 			})
 		end
-		MapBoard.draw(board, areas, { title = `{string.upper(id)} · VISITOR MAP` })
+		MapBoard.draw(board, areas, { title = `{string.upper(if own ~= id then RunText.name(id) else id)} · VISITOR MAP` })
 	end
 	local beacon = block(shell, "Beacon", Vector3.new(150, 1.6, 1.6), threshold * CFrame.new(0, 88, -10) * CFrame.Angles(0, 0, math.pi / 2), FRAME, { Shape = Enum.PartType.Cylinder, Material = Enum.Material.Neon, Transparency = 0.45, CanCollide = false, CanQuery = false, CastShadow = false })
 	beacon:SetAttribute("Home", true)

@@ -9,6 +9,7 @@ local UserInputService = game:GetService("UserInputService")
 
 local Common = ReplicatedStorage:WaitForChild("Common")
 local Passes = require(Common:WaitForChild("Passes"))
+local Rows = require(Common:WaitForChild("Rows"))
 local Shop = require(Common:WaitForChild("Shop"))
 local OfficeText = require(ReplicatedStorage:WaitForChild("Lobby"):WaitForChild("OfficeText"))
 local Client = script.Parent
@@ -275,7 +276,11 @@ function ShopView.new(gui: ScreenGui, act: Act): View
 		table.clear(cards)
 		local passes = section == "Passes"
 		local ids = {}
-		for _, thing in (if passes then Passes.List else Shop.List) :: { any } do
+		local all = table.clone((if passes then Passes.List else Shop.List) :: { any })
+		for _, thing in if passes or not seen then {} else Rows.goods((seen :: any).owned) do -- rewards that are in no list, only for those who have them
+			table.insert(all, thing)
+		end
+		for _, thing in all do
 			local hidden = not passes and thing.earned and not (seen and mine(thing, seen)) -- a reward is only there for those who have it
 			if not hidden and (passes or thing.section == section) then
 				table.insert(ids, thing.id)

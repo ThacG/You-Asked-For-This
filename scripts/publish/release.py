@@ -6,6 +6,7 @@ import json
 import pathlib
 import sys
 
+from extras import folder
 from upload import FOLDERS, ROOT, book, sha, staged
 from studio_folder import textures
 
@@ -31,6 +32,8 @@ def main(kind):
                 photo[f.stem.rsplit("_", 1)[0]] = name
     files["__grounds"] = {n: {"base": b, "studs": s, **{p: photo[f"Ground{n}_{p}"] for p in ("diff", "nor", "rough")}} for n, (_, b, _, _, s) in GROUNDS.items()}
     files["__skin"] = {slot: {m: lobby[f] for m, f in maps.items()} for slot, maps in SKIN.items()}
+    place = folder()  # optional modules, only on this computer. Without them the published place has none either
+    files["__extras"] = {f.stem: f.read_text(encoding="utf-8") for f in sorted(place.glob("*.luau"))} if place else {}
     home = textures(FOLDERS[0])
     n = 1 + max([int("".join(c for c in f.stem if c.isdigit())) for f in home.glob("Release*.rbxmx")] or [0])
     for f in home.glob("Release*.rbxmx"):

@@ -73,6 +73,7 @@ function AmbientController.Start()
 			return
 		end
 		local t = workspace:GetServerTimeNow() % 3600
+		local wait = ((workspace:GetAttribute("HoverRest") or 0) :: number) > workspace:GetServerTimeNow() -- they all stop and look
 		for item, entry in homes do
 			local before = entry.aside
 			if entry.room then
@@ -81,7 +82,7 @@ function AmbientController.Start()
 				entry.aside = if math.abs(goal - before) < 0.002 then goal else before + (goal - before) * (1 - math.exp(-3 * dt))
 			end
 			local moved = entry.aside ~= before
-			if moved or (not still and (extras or not entry.extra) and (entry.home.Position - camera.CFrame.Position).Magnitude < RANGE) then
+			if moved or (not still and not (wait and entry.extra) and (extras or not entry.extra) and (entry.home.Position - camera.CFrame.Position).Magnitude < RANGE) then
 				local pose = if still then entry.home else entry.move(entry.home, t, entry.home.X * 0.7)
 				if entry.aside > 0 then
 					local a = entry.aside * entry.aside * (3 - 2 * entry.aside)

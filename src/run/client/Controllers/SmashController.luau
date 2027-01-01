@@ -455,7 +455,7 @@ function SmashController.Start()
 			burst(item)
 			return
 		end
-		if item.Name == "Thing" and item:IsA("Folder") then
+		if item.Name == "Thing" and (item:IsA("Folder") or item:IsA("Model")) then
 			if item:GetAttribute("Broken") then
 				broken(item)
 			else

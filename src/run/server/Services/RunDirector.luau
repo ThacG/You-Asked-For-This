@@ -9,6 +9,7 @@ local TextService = game:GetService("TextService")
 
 local Bank = require(ServerScriptService.Common.Bank)
 local Ending = require(ServerScriptService.Common.Ending)
+local Extras = require(ServerScriptService.Common.Extras)
 local Perks = require(ServerScriptService.Common.Perks)
 local Blanks = require(ReplicatedStorage.Run.Blanks)
 local Body = require(script.Parent.Parent.Body)
@@ -28,6 +29,7 @@ local Clock = require(ServerScriptService.Common.Clock)
 local Daily = require(ReplicatedStorage.Common.Daily)
 local Floor = require(script.Parent.Parent.Floor)
 local Ledger = require(script.Parent.Parent.Ledger)
+local Notes = require(ServerScriptService.Common.Notes)
 local Records = require(ServerScriptService.Common.Records)
 local Run = require(script.Parent.Parent.Run)
 local RackService = require(script.Parent.RackService)
@@ -65,6 +67,10 @@ local function clock(): number
 end
 
 local desk = Desk.new(Contract, RunConfig, Blanks, Fit)
+local compose = desk.compose
+function desk.compose(...: any): any
+	return Extras.swap(compose(...), run)
+end
 local reading: { [Player]: boolean } = {} -- their form is at the filter
 local filteredAt: { [number]: number } = {} -- when each player last sent a word of their own
 
@@ -214,6 +220,7 @@ function RunDirector.Arrive(player: Player)
 		return
 	end
 	met[player.UserId] = true
+	Extras.call("Run", "Arrive", player)
 	if player:GetAttribute("ProfileReady") and Perks.profile(player).stats.runs >= 1 then
 		Watcher.join(player, "SecondRun")
 	end
@@ -242,6 +249,7 @@ function RunDirector.Depart(player: Player)
 	downUntil[player] = nil
 	CarryService.PutDown(player)
 	CarryService.Clear(player)
+	Extras.call("Run", "Depart", player)
 	local current = run
 	if not current or not Run.mate(current, player.UserId) then
 		return
@@ -439,7 +447,7 @@ local function report(current: Run.Run, result: string)
 		funnel(current, "Home")
 	end
 	local first = crew()[1]
-	if first then
+	if first and not sheet.extra then
 		Watcher.result(first, {
 			place = sheet.spec.location, monster = sheet.monster and sheet.monster.id or "None", objective = sheet.task or "Catch", problem = (sheet.twists or {})[1] or "None",
 			depth = current.depth, difficulty = sheet.hard or 4.5, seconds = math.floor(clock() - openedAt), result = result,
@@ -464,7 +472,7 @@ local function close(result: string)
 	Guard.run("Count", function()
 		local here = Run.here(current)
 		Tally.shut()
-		Tally.contract(here, current.sheet, result == "won")
+		Tally.contract(here, Tally.plain(current.sheet), result == "won")
 		report(current, result)
 		if current.daily and Daily.open(current.daily, clock()) then -- played to its end. A win keeps at least a second on the clock.
 			for _, id in here do
@@ -497,6 +505,7 @@ local function close(result: string)
 			end
 		end)
 	end
+	Extras.call("Run", "Close", result, current, crew())
 	if current.phase == "Vote" then
 		saveHere()
 	else
@@ -588,6 +597,9 @@ local function step()
 	elseif event == "returned" or event == "failed" then
 		finish()
 	end
+	if event then
+		Extras.call("Run", "Phase", event, current)
+	end
 	if holdUntil then
 		local everyone = true
 		for _, player in crew() do
@@ -604,6 +616,7 @@ local function step()
 	Guard.run("Watch", look, now)
 	if current.phase == "Contract" then
 		Guard.run("Carry", CarryService.Step)
+		Extras.call("Run", "Step", now, crew())
 		local result = Guard.run("Contract", ContractService.Step, crew(), now)
 		if result then
 			close(result)
@@ -657,7 +670,10 @@ local function write(player: Player, raw: any)
 	if current.phase ~= "Write" or reading[player] or current.sent[id] then
 		return
 	end
+	local left = (current.endsAt or clock()) - clock()
 	local words, new, refused = Desk.read(Blanks, current.asks, id, raw)
+	local spoiled: { [string]: boolean } = {} -- blanks with something in them that nobody may see
+	local typed: { [string]: string } = {} -- what stands in the others, as they spelled it
 	if refused > 0 then
 		StateService.Tell(player, "Censored")
 	end
@@ -683,8 +699,17 @@ local function write(player: Player, raw: any)
 				StateService.Tell(player, "Censored")
 			end
 		end
+	end
+	for blank, owner in if type(raw) == "table" then current.asks else {} do
+		local word = if owner == id then Blanks.clean(raw[blank], blank) else ""
+		if word ~= "" then
+			typed[blank], spoiled[blank] = if words[blank] then word else nil, if words[blank] then nil else true
+		end
+	end
+	local others = Extras.read(player, words, { typed = typed, refused = spoiled, left = left, asks = current.asks, run = current })
+	if #new > 0 then
 		reading[player] = true
-		GuessService.Near(words, RunConfig.GuessTime)
+		GuessService.Near(others, RunConfig.GuessTime)
 		reading[player] = nil
 	end
 	if run == current and player.Parent then
@@ -693,7 +718,7 @@ local function write(player: Player, raw: any)
 		end
 		if Run.write(current, id, words, clock()) then
 			Watcher.join(player, "FirstContractWritten")
-			WordService.Count(words)
+			WordService.Count(others)
 		end
 	end
 end
@@ -879,6 +904,10 @@ function RunDirector.Start()
 		while writes > 0 and os.clock() < limit do
 			task.wait(0.1)
 		end
+	end)
+	Notes.start()
+	Extras.call("Run", "Start", function()
+		return run
 	end)
 	begin()
 	while run do

@@ -54,7 +54,7 @@ local function board(part: BasePart): () -> ()
 			title.Text = "NOT WRITTEN YET. That is your job."
 			return
 		end
-		title.Text = Objectives.title(sheet.task, RunText.name(sheet.spec.target):upper())
+		title.Text = if sheet.extra and sheet.extra.goal then sheet.extra.goal else Objectives.title(sheet.task, RunText.name(sheet.spec.target):upper())
 		local monsters, problems = {}, {}
 		if sheet.monster then
 			local size = sheet.monster.size

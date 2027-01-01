@@ -31,7 +31,7 @@ local CreatureController = {}
 type Piece = { part: BasePart, joint: string, offset: CFrame, size: Vector3 }
 type Pose = { [string]: number } -- angles in radians, distances in studs
 type Reach = { low: Vector3, size: Vector3, trunk: number, turn: CFrame }
-type Animal = { gold: { [BasePart]: Color3 }?, dim: boolean?, wide: number?,
+type Animal = { gold: { [BasePart]: Color3 }?, trace: Model?, over: number?, dim: boolean?, wide: number?,
 	scale: number, echo: boolean, rage: boolean, model: Model, body: BasePart, kind: string, art: any, shimmer: number?, warning: BasePart?, torch: Torch?, stars: Fx.Stars?, steps: number, breath: number, pieces: { Piece }, at: CFrame, phase: number, clock: number, pose: Pose, since: number, mode: string, say: number, feather: Vector3, voice: AudioEmitter,
 	seed: number, near: number, freeze: number, heldAt: number, rig: Rigs.Rig?, tall: number, first: number, fade: number, -- for the rigs
 	haul: BasePart?, hauls: string?, -- what it stole
@@ -275,6 +275,9 @@ local function remove(model: Model)
 		end
 		for _, piece in animal.pieces do
 			piece.part:Destroy()
+		end
+		if animal.trace then
+			animal.trace:Destroy()
 		end
 		if animal.warning then
 			animal.warning:Destroy()
@@ -814,6 +817,16 @@ local function draw(animal: Animal, dt: number)
 		animal.reach = nil
 		whisper(animal, false)
 	end
+	if animal.model:GetAttribute("Over") then -- it came upside down, and lives with it
+		if not animal.over then
+			local top = 0
+			for _, piece in animal.pieces do
+				top = math.max(top, (placed[piece.joint] * piece.offset).Y + piece.size.Y / animal.first / 2)
+			end
+			animal.over = top
+		end
+		feet *= CFrame.new(0, animal.over * scale, 0) * CFrame.Angles(0, 0, math.pi)
+	end
 	local tall = pose.tall or 1
 	local wide = (animal.model:GetAttribute("Build") or 1) :: number / math.sqrt(tall)
 	local function world(at: CFrame): CFrame
@@ -837,7 +850,27 @@ local function draw(animal: Animal, dt: number)
 			Fx.Step(feet.Position, 0.35)
 		end
 	end
-	local dim = animal.model:GetAttribute("Dim") == true -- a star that went out
+	local bare = animal.model:GetAttribute("Bare") == true -- nothing to see, whatever it is. For a while only its outline
+	local trace = bare and ((animal.model:GetAttribute("Trace") or 0) :: number) > workspace:GetServerTimeNow()
+	if trace ~= (animal.trace ~= nil) then
+		if trace then
+			local home, line = Instance.new("Model"), Instance.new("Highlight")
+			home.Name, home.Parent = "Trace", art
+			line.FillColor, line.OutlineColor, line.FillTransparency, line.DepthMode = Color3.fromHex("FDFCF7"), Color3.fromHex("3B3550"), 0.15, Enum.HighlightDepthMode.Occluded
+			line.Parent = home
+			for _, piece in animal.pieces do
+				piece.part.Parent = home
+			end
+			animal.trace = home
+		else
+			for _, piece in animal.pieces do
+				piece.part.Parent = art
+			end
+			(animal.trace :: Model):Destroy()
+			animal.trace = nil
+		end
+	end
+	local dim = animal.model:GetAttribute("Dim") == true or (bare and not trace) -- or a star that went out
 	if dim then
 		fade = 1
 	end

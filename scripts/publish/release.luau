@@ -19,6 +19,22 @@ return function()
 			table.insert(log, "removed " .. at[2])
 		end
 	end
+	-- The optional modules, always exactly those that lie on this computer now.
+	local scripts, modules = game:GetService("ServerScriptService"), 0
+	local before = scripts:FindFirstChild("Extras")
+	if before then
+		before:Destroy()
+	end
+	if next(FILES.__extras) then
+		local folder = Instance.new("Folder")
+		folder.Name, folder.Parent = "Extras", scripts
+		for name, source in FILES.__extras do
+			local module = Instance.new("ModuleScript")
+			module.Name, (module :: any).Source, module.Parent = name, source, folder
+			modules += 1
+		end
+	end
+	table.insert(log, modules .. " optional modules")
 	local starter = game:GetService("StarterPlayer").StarterPlayerScripts
 	for _, name in { "BossDeskSkin", "AutoTask" } do -- AutoTask holds prompts by itself, for tests
 		local old = starter:FindFirstChild(name)

@@ -118,15 +118,16 @@ end
 -- Sells what has these numbers. Numbers that are not in the stash are ignored, so selling twice pays once. So are things that are locked or
 -- stand in the office. factor: a better price.
 -- Returns what it brought in, how many things went, and the account afterwards.
-function Bank.sell(userId: number, numbers: { number }, factor: number?): (number, number, Account)
+function Bank.sell(userId: number, numbers: { number }, factor: number?): (number, number, Account, { Kept })
 	local wanted: { [number]: boolean } = {}
 	for _, number in numbers do
 		wanted[number] = true
 	end
 	local earned, count = 0, 0
+	local gone: { Kept } = {}
 	local seen: Account
 	Bank.Store.change(key(userId), function(old)
-		earned, count = 0, 0
+		earned, count, gone = 0, 0, {}
 		local now = fill(old)
 		seen = now
 		local left = {}
@@ -134,6 +135,7 @@ function Bank.sell(userId: number, numbers: { number }, factor: number?): (numbe
 			if wanted[thing.i] and not kept(thing) then
 				earned += thing.v
 				count += 1
+				table.insert(gone, thing)
 			else
 				table.insert(left, thing)
 			end
@@ -146,7 +148,7 @@ function Bank.sell(userId: number, numbers: { number }, factor: number?): (numbe
 		now.coins += earned
 		return now
 	end, { userId })
-	return earned, count, seen
+	return earned, count, seen, gone
 end
 
 -- Changes marks on things in this stash. how: gets a copy of each thing, and returns whether it changed something.

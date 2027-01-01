@@ -146,6 +146,9 @@ end
 -- Any map can be dark all night, or only while the power is out.
 local function refresh(map: Instance)
 	if map.Parent and (map:GetAttribute("Dark") or map:GetAttribute("Mood") or map:GetAttribute("PowerCut")) then
+		if map:GetAttribute("Air") then
+			Weather.learn(map:GetAttribute("Mood") :: string, map:GetAttribute("Air"))
+		end
 		shop, dark = map, map:GetAttribute("Blackout") == true or map:GetAttribute("PowerCut") == true
 	elseif shop == map then
 		shop, dark = nil, false
@@ -225,7 +228,7 @@ local function close()
 		lamp.diesAt = if lamp.state == "Exit" then math.huge else os.clock() + 0.5 + 2.8 * (1 - lamp.at.Z / far)
 	end
 	local place = shop and shop:GetAttribute("Place") :: string?
-	local cue = if place then CUES[place] else nil
+	local cue = if place then CUES[place] or (if shop and shop:GetAttribute("Cue") then { shop:GetAttribute("Cue"), 1, 0 } else nil) else nil
 	if not dark and not (shop and shop:GetAttribute("Open")) then -- off all along, or there is no power out here
 		Sfx.play("ShopPowerCut", 0.8)
 	end

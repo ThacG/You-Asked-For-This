@@ -13,6 +13,7 @@ local Ledger = require(script.Parent.Parent.Ledger)
 local Items = require(ReplicatedStorage.Common.Items)
 local LootArt = require(ReplicatedStorage.Run.LootArt)
 local Mutations = require(ReplicatedStorage.Common.Mutations)
+local Rows = require(ReplicatedStorage.Common.Rows)
 local RunConfig = require(ReplicatedStorage.Run.RunConfig)
 local RunText = require(ReplicatedStorage.Run.RunText)
 local StateService = require(script.Parent.StateService)
@@ -103,6 +104,7 @@ end
 
 -- longest: how long it may be where it stands.
 local function make(item: Ledger.Item, longest: number?): BasePart
+	Rows.show({ item.kind })
 	local body = LootArt.make(item.kind, item.m, longest)
 	body:SetAttribute("Kind", item.kind)
 	if item.m then -- every client gives it its look, see LootController
@@ -123,9 +125,11 @@ end
 
 -- What it is called, with everything that is odd about it.
 local function title(item: Ledger.Item): string
-	return Mutations.title(RunConfig.Loot[item.kind].name, item.m)
+	local name = Mutations.title(RunConfig.Loot[item.kind].name, item.m)
+	return if StorageService.Tag and item.place == "World" then `{StorageService.Tag} · {name}` else name
 end
 
+StorageService.Tag = nil :: string? -- one word on the label of everything that lies around
 StorageService.Landed = nil :: ((Vector3, Player) -> ())?
 StorageService.Bonus = { mutation = 0, luck = {} :: { [string]: number } } -- what the index of the crew is good for, see Index.crew
 StorageService.Barred = nil :: ((Player) -> string?)? -- why somebody cannot pick anything up right now, as a notice
@@ -386,6 +390,21 @@ function StorageService.Trade(id: number, kind: string, value: number, at: CFram
 		context.old[item.id] = true
 	end
 	show(item)
+end
+
+-- What somebody holds turns into something else. Its mutations and its finder stay.
+function StorageService.Become(item: Ledger.Item, kind: string, value: number)
+	item.kind, item.value = kind, value
+	for player, hand in hands do
+		if hand.id == item.id then
+			hand.body:Destroy()
+			hands[player] = nil
+		end
+	end
+	if item.place == "World" then
+		show(item)
+	end
+	publish()
 end
 
 -- The weights of a lock belong to its scale and are nothing to trade.

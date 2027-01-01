@@ -36,6 +36,7 @@ export type Run = {
 	outcome: Outcome?,
 	missed: boolean,
 	daily: number?, -- the contract of this day: nothing to write, one contract, and home
+	notes: { [string]: any }, -- what the Extras remember for the length of a run. Saved with it, never shown
 }
 
 local function build(rules: any, desk: Desk, saved: Saved, now: number, wait: number): Run
@@ -47,7 +48,7 @@ local function build(rules: any, desk: Desk, saved: Saved, now: number, wait: nu
 		rules = rules, desk = desk, id = saved.id, capsule = saved.capsule, crew = crew,
 		depth = saved.depth, damage = saved.damage, done = saved.done, pot = saved.pot, seed = saved.seed,
 		phase = "Boarding", resume = saved.resume, endsAt = now + wait, settleAt = nil, votes = {},
-		asks = {}, words = {}, sent = {}, sheet = saved.sheet, loaded = false, shown = false, outcome = nil, missed = false, daily = saved.daily,
+		asks = {}, words = {}, sent = {}, sheet = saved.sheet, loaded = false, shown = false, outcome = nil, missed = false, daily = saved.daily, notes = (saved :: any).notes or {},
 	}
 end
 
@@ -85,7 +86,8 @@ function Run.save(run: Run): Saved
 	return {
 		id = run.id, capsule = run.capsule, crew = crew, depth = run.depth, damage = run.damage, done = run.done, pot = run.pot,
 		seed = run.seed, resume = resume, sheet = plain(run.sheet), status = run.outcome or "Running", missed = run.missed or nil, daily = run.daily,
-	}
+		notes = if next(run.notes) then table.clone(run.notes) else nil,
+	} :: any
 end
 
 function Run.mate(run: Run, id: any): Mate?

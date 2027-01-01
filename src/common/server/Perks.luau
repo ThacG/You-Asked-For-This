@@ -15,6 +15,7 @@ local Profile = require(script.Parent.Profile)
 local Daily = require(ReplicatedStorage.Common.Daily)
 local Levels = require(ReplicatedStorage.Common.Levels)
 local Passes = require(ReplicatedStorage.Common.Passes)
+local Rows = require(ReplicatedStorage.Common.Rows)
 local Settings = require(ReplicatedStorage.Common.Settings)
 local Shop = require(ReplicatedStorage.Common.Shop)
 local TimeCard = require(ReplicatedStorage.Common.TimeCard)
@@ -97,6 +98,11 @@ end
 function Perks.stash(player: Player, account: Bank.Account)
 	if player.Parent then
 		player:SetAttribute("Stash", #account.stash)
+		local kinds = {}
+		for _, thing in account.stash do
+			table.insert(kinds, thing.k)
+		end
+		Rows.show(kinds)
 		local shown = Bank.shown(account, Career.view(Perks.profile(player)).stands)
 		player:SetAttribute("Shown", if #shown > 0 then HttpService:JSONEncode(shown) else nil)
 	end
@@ -297,6 +303,9 @@ function Perks.update(player: Player, profile: Shop.Profile?, coins: number?)
 		end
 		local given = profile.extra - guest.profile.extra
 		guest.profile = profile
+		for id in profile.owned do
+			Rows.show({ id })
+		end
 		if guest.loaded and given > 0 then
 			Watcher.money(player, given, Profile.purse(profile, math.max(guest.coins, coins or 0)), "Gameplay", "Rewards")
 		end

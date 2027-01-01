@@ -14,6 +14,7 @@ local Dinosaur = require(script.Parent.Parent.Creatures.Dinosaur)
 local Granny = require(script.Parent.Parent.Creatures.Granny)
 local Octopus = require(script.Parent.Parent.Creatures.Octopus)
 local Rat = require(script.Parent.Parent.Creatures.Rat)
+local Extras = require(game:GetService("ServerScriptService").Common.Extras)
 local Fit = require(game:GetService("ReplicatedStorage").Run.Fit)
 local Floor = require(script.Parent.Parent.Floor)
 local Grid = require(script.Parent.Parent.Creatures.Grid)
@@ -124,6 +125,9 @@ end
 
 -- One sound, seen and heard: clients play it from the attribute, the bubble shows it to everyone who cannot hear it.
 local function voice(animal: Animal, kind: string)
+	if animal.model:GetAttribute("Mute") then
+		return
+	end
 	animal.model:SetAttribute("Say", `{kind}#{math.random(1, 1e6)}`)
 	local lines = ((RunText :: any)[animal.name] or {})[kind]
 	if not lines and RunText.Pets[animal.name] then
@@ -489,7 +493,7 @@ function CreatureService.Bring(want: Size, seed: number, extra: boolean?)
 	if extra then
 		rooms = {}
 	end
-	local usual, kind = Kinds.List[want.id], HUNTERS[want.id]
+	local usual, kind = Extras.call("Run", "Kind", want.id) or Kinds.List[want.id], HUNTERS[want.id]
 	local row = if usual then Sizes.row(usual, want.scale) else nil
 	local wide = if row then Hunter.floor(Layout, if row.climbs then Smash.without(plan, BREAKS) else plan, row.body) else Dinosaur.floor(Layout, plan)
 	table.clear(rooms)
@@ -557,7 +561,7 @@ function CreatureService.Bring(want: Size, seed: number, extra: boolean?)
 			mind.lands = math.huge -- until StormService has sounded the siren
 			mind.bare = Grid.new(Layout, Smash.without(plan, BREAKS), 0)
 		end
-		if row and row ~= usual then
+		if row and row ~= Kinds.List[want.id] then
 			mind.kind, mind.push, mind.twist = row, (row.push or 60) * want.scale ^ -0.3, (row.twist or 6) * want.scale ^ -0.4
 		end
 		mind.size, mind.power = scale, math.min(4, Sizes.power(Fit.Rows.Monsters[want.id].power or 2, want.size) + (if odd.rage then 1 else 0)) -- an angry one goes through walls

@@ -8,6 +8,7 @@ local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 
+local Extras = require(game:GetService("ServerScriptService").Common.Extras)
 local Invites = require(script.Parent.Parent.Invites)
 local Party = require(script.Parent.Parent.Party)
 local ReturnService = require(script.Parent.ReturnService)
@@ -157,6 +158,7 @@ local function launch(room: Room)
 		end
 	end
 	room.flying = true
+	Extras.call("Lobby", "Launch", room.capsule, table.clone(room.party.members))
 	task.spawn(function()
 		TravelService.Send(table.clone(room.party.members), room.id, room.party.daily)
 		room.flying = false
