@@ -2646,5 +2646,91 @@
    "clean": 9.0
   },
   "stamp": "8a805494b1d4"
+ },
+ "Concept_Depth_Models1.png": {
+  "kind": "models",
+  "by": "Claude Code",
+  "faults": [
+   "dashed outline beside the bare pole is no model, the flag sticks out sideways and would not fit its box: sheet 5 has the narrow one"
+  ],
+  "on": "2027-01-01",
+  "marks": {
+   "recognise": 9.5,
+   "brief": 8.5,
+   "style": 9.0,
+   "design": 8.5,
+   "build": 9.0,
+   "clean": 8.5
+  },
+  "stamp": "e182a6e6b7e6"
+ },
+ "Concept_Depth_Models2.png": {
+  "kind": "models",
+  "by": "Claude Code",
+  "faults": [
+   "trap and scale are higher than their boxes allow, so they are built flatter"
+  ],
+  "on": "2027-01-01",
+  "marks": {
+   "recognise": 9.5,
+   "brief": 9.0,
+   "style": 9.0,
+   "design": 9.0,
+   "build": 8.5,
+   "clean": 9.0
+  },
+  "stamp": "3b585545c6fd"
+ },
+ "Concept_Depth_Models3.png": {
+  "kind": "models",
+  "by": "Claude Code",
+  "faults": [
+   "the clown nose is missing and the snake has two trouser legs: both are on sheet 5",
+   "eight socks are a lot for 1200 triangles"
+  ],
+  "on": "2027-01-01",
+  "marks": {
+   "recognise": 9.0,
+   "brief": 8.0,
+   "style": 8.5,
+   "design": 9.5,
+   "build": 8.0,
+   "clean": 8.5
+  },
+  "stamp": "e35c2e1564f3"
+ },
+ "Concept_Depth_Models4.png": {
+  "kind": "models",
+  "by": "Claude Code",
+  "faults": [
+   "the goose badge is missing, it is on sheet 5"
+  ],
+  "on": "2027-01-01",
+  "marks": {
+   "recognise": 9.5,
+   "brief": 8.5,
+   "style": 8.5,
+   "design": 9.5,
+   "build": 8.0,
+   "clean": 9.0
+  },
+  "stamp": "0475150a6954"
+ },
+ "Concept_Depth_Models5.png": {
+  "kind": "models",
+  "by": "Claude Code",
+  "faults": [
+   "the banner hangs beside the pole, which needs the whole width of its box"
+  ],
+  "on": "2027-01-01",
+  "marks": {
+   "recognise": 9.5,
+   "brief": 9.0,
+   "style": 9.0,
+   "design": 9.0,
+   "build": 8.5,
+   "clean": 9.0
+  },
+  "stamp": "56e10eea0386"
  }
 }

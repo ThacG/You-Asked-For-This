@@ -1,0 +1,364 @@
+{
+ "models": {
+  "ToolCabinet": {
+   "class": "normal",
+   "most": 3000,
+   "picture": "Concept_Depth_Models1.png",
+   "box": [
+    0.0562,
+    0.0,
+    0.2271,
+    0.3516
+   ],
+   "turn": 24,
+   "height": 14,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.5,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.8
+     },
+     "faults": [
+      "taller and plainer at the back than the picture"
+     ],
+     "stamp": "09c5d30450e4"
+    }
+   ]
+  },
+  "Vending": {
+   "class": "normal",
+   "most": 3000,
+   "picture": "Concept_Depth_Models1.png",
+   "box": [
+    0.2734,
+    0.0,
+    0.4541,
+    0.3516
+   ],
+   "turn": 24,
+   "height": 14,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.2,
+      "detail": 8.5,
+      "surface": 8.0,
+      "clean": 8.3
+     },
+     "faults": [
+      "hood stands out from the back half, the goods are pale behind the glass in the preview"
+     ],
+     "stamp": "bb6266650c65"
+    }
+   ]
+  },
+  "Briefing": {
+   "class": "normal",
+   "most": 3000,
+   "picture": "Concept_Depth_Models1.png",
+   "box": [
+    0.4858,
+    0.0,
+    0.7495,
+    0.3429
+   ],
+   "turn": 12,
+   "height": 14,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.6,
+      "match": 9.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.8
+     },
+     "faults": [
+      "the screen is empty by design, without its text it is a plain board"
+     ],
+     "stamp": "0d6d79c87231"
+    }
+   ]
+  },
+  "Machine": {
+   "class": "normal",
+   "most": 3000,
+   "picture": "Concept_Depth_Models1.png",
+   "box": [
+    0.7739,
+    0.0,
+    0.9595,
+    0.3516
+   ],
+   "turn": 22,
+   "height": 14,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.6,
+      "match": 8.5,
+      "detail": 8.6,
+      "surface": 8.0,
+      "clean": 8.3
+     },
+     "faults": [
+      "gears are partly hidden, lid lies too far on top"
+     ],
+     "stamp": "0fd730de5644"
+    }
+   ]
+  },
+  "Safe": {
+   "class": "normal",
+   "most": 3000,
+   "picture": "Concept_Depth_Models1.png",
+   "box": [
+    0.0293,
+    0.3559,
+    0.2393,
+    0.6771
+   ],
+   "turn": 24,
+   "height": 14,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.3,
+      "match": 9.0,
+      "detail": 8.6,
+      "surface": 8.2,
+      "clean": 8.8
+     },
+     "faults": [
+      "sides and back are plain"
+     ],
+     "stamp": "ba56f6ef8946"
+    }
+   ]
+  },
+  "TargetCrate": {
+   "class": "normal",
+   "most": 3000,
+   "picture": "Concept_Depth_Models1.png",
+   "box": [
+    0.2661,
+    0.3689,
+    0.4883,
+    0.6684
+   ],
+   "turn": 20,
+   "height": 14,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.6,
+      "detail": 8.5,
+      "surface": 8.1,
+      "clean": 8.6
+     },
+     "faults": [
+      "behind the boards it is dark instead of see-through"
+     ],
+     "stamp": "34565c430a8f"
+    }
+   ]
+  },
+  "Generator": {
+   "class": "normal",
+   "most": 3000,
+   "picture": "Concept_Depth_Models1.png",
+   "box": [
+    0.5103,
+    0.3385,
+    0.7373,
+    0.6727
+   ],
+   "turn": 18,
+   "height": 14,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.2,
+      "match": 8.8,
+      "detail": 8.6,
+      "surface": 8.1,
+      "clean": 8.5
+     },
+     "faults": [
+      "pull cord thinner than in the picture"
+     ],
+     "stamp": "30a2331ee184"
+    }
+   ]
+  },
+  "Intern": {
+   "class": "normal",
+   "most": 3000,
+   "picture": "Concept_Depth_Models1.png",
+   "box": [
+    0.8008,
+    0.3342,
+    0.9326,
+    0.6814
+   ],
+   "turn": -12,
+   "height": 10,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.5,
+      "detail": 8.5,
+      "surface": 8.2,
+      "clean": 8.3
+     },
+     "faults": [
+      "head smaller than in the picture, because the body has to fill four studs"
+     ],
+     "stamp": "265b663dd588"
+    }
+   ]
+  },
+  "Shutter": {
+   "class": "normal",
+   "most": 3000,
+   "picture": "Concept_Depth_Models1.png",
+   "box": [
+    0.0293,
+    0.6858,
+    0.2515,
+    0.9896
+   ],
+   "turn": -14,
+   "height": 10,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.1,
+      "match": 8.8,
+      "detail": 8.4,
+      "surface": 8.0,
+      "clean": 8.6
+     },
+     "faults": [
+      "slots are printed, not cut"
+     ],
+     "stamp": "6e69f6f8e6d2"
+    }
+   ]
+  },
+  "Flagpole": {
+   "class": "normal",
+   "most": 3000,
+   "picture": "Concept_Depth_Models1.png",
+   "box": [
+    0.3052,
+    0.6771,
+    0.3955,
+    0.9896
+   ],
+   "turn": 10,
+   "height": 14,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.1,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.6
+     },
+     "faults": [
+      "much thinner than in the picture, its box is one by six"
+     ],
+     "stamp": "419def038d47"
+    }
+   ]
+  },
+  "Flag": {
+   "class": "normal",
+   "most": 3000,
+   "picture": "Concept_Depth_Models5.png",
+   "box": [
+    0.7969,
+    0.0278,
+    0.9766,
+    0.9028
+   ],
+   "turn": 10,
+   "height": 14,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.8,
+      "match": 8.3,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.5
+     },
+     "faults": [
+      "hangs in front of the mast instead of beside it, plain from behind"
+     ],
+     "stamp": "719f10fd67ab"
+    }
+   ]
+  },
+  "ParcelDesk": {
+   "class": "normal",
+   "most": 3000,
+   "picture": "Concept_Depth_Models1.png",
+   "box": [
+    0.752,
+    0.6944,
+    0.9766,
+    0.9896
+   ],
+   "turn": -24,
+   "height": 18,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.6,
+      "match": 8.4,
+      "detail": 8.2,
+      "surface": 8.0,
+      "clean": 8.3
+     },
+     "faults": [
+      "cube instead of a wide desk, few marks of use"
+     ],
+     "stamp": "82795dc59a47"
+    }
+   ]
+  }
+ }
+}

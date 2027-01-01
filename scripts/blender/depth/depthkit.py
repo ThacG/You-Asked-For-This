@@ -1,0 +1,180 @@
+"""What the models for side jobs, locks, tools and trophies share: prints, screws, hazard stripes, ducks and the plinth of every trophy.
+
+Everything else comes from the kit of the items. Studs, Z up, front -Y. Hand tools point away from whoever holds them, to +Y."""
+import os
+import sys
+
+sys.dont_write_bytecode = True
+here = os.path.dirname(os.path.abspath(__file__))
+sys.path[:0] = [here, *(os.path.join(here, f) for f in ("../items", "../boss_desk", "../../materials"))]
+import depthpaint  # noqa: F401,E402
+from bits import *  # noqa: F403,E402
+from bits import rad, sin, cos, pi  # noqa: E402,F401
+
+YEL, INK, IRON, IRONL, STEEL, STEELD = "xyel:chipped", "vink:satin", "xiron:chipped", "xironL:chipped", "vsteel:bare", "vsteelD:bare"
+RED, IVO, JADE, BLUE, BRASS, BRASSD = "xred:chipped", "xivory:chipped", "xjade:chipped", "xblue:chipped", "vbrassY:gilt", "vbrassD:gilt"
+PAPER, WHITE, WOOD, RUB = "xpaper:paper", "vwhite:gloss", "xwood:timber", "xrub:rubber"
+AWAY = (0, 0, 180)
+
+
+def FR(x, z, w, h, back, deep, m, r=.1, b=.03, seg=2, rot=0):
+    """A box with round corners as seen from the front: x, z its middle, its back at y=back."""
+    with at((x, back, z), UP):
+        with at(rot=(0, 0, rot)):
+            emit(rbox_bm((w, h, deep), r, b, seg, 1), m)
+
+
+def pr(pts, m, x=0, z=0, y=0, s=1, rot=0):
+    """A print on a front: an outline without thickness that looks to the front."""
+    a = sum(pts[i][0]*pts[(i+1) % len(pts)][1]-pts[(i+1) % len(pts)][0]*pts[i][1] for i in range(len(pts)))
+    pts = pts if a > 0 else pts[::-1]
+    with at((x, y, z), UP, s):
+        with at(rot=(0, 0, rot)):
+            bm = bmesh.new()
+            bm.faces.new([bm.verts.new((*p, 0)) for p in pts])
+            emit(bm, m, 1)
+
+
+def ring_pr(r0, r1, m, x=0, z=0, y=0, n=20):
+    with at((x, y, z), UP):
+        lathe([(r0, 0), (r1, 0)], m, n=n)
+
+
+def line(a, b, r, m, y=0):
+    """One stroke with round ends, seen from the front."""
+    pr(limb(a, b, r, r, 2), m, y=y)
+
+
+def scrib(pts, r, m, y=0, caps=False):
+    """A drawn line as one flat ribbon."""
+    P_ = [Vector(p) for p in pts]
+    L, R_ = [], []
+    for i, p in enumerate(P_):
+        t = (P_[min(i+1, len(P_)-1)]-P_[max(i-1, 0)]).normalized()
+        q = Vector((-t.y, t.x))*r
+        L.append(p+q), R_.append(p-q)
+    with at((0, y, 0), UP):
+        bm = bmesh.new()
+        a, b_ = [bm.verts.new((*p, 0)) for p in L], [bm.verts.new((*p, 0)) for p in R_]
+        for i in range(len(a)-1):
+            bm.faces.new((b_[i], b_[i+1], a[i+1], a[i]))
+        emit(bm, m, 1)
+
+
+def lines(x, z, w, n, step, m="vink", y=0, t=.012, rot=0):
+    for i in range(n):
+        pr(rect(w*(1 if i < n-1 else .8), t*2), m, x-(0 if i < n-1 else w*.1), z-i*step, y, rot=rot)
+
+
+def hazard(x0, x1, z0, z1, y, n, m="vink", lean=1):
+    """Dark stripes over something yellow, cut off where the band ends."""
+    h, w = z1-z0, (x1-x0)/n
+    for i in range(-int(h/w)-1, n):
+        a = x0+i*w+w*.25
+        pts = [(a, z0), (a+w*.5, z0), (a+w*.5+h*lean, z1), (a+h*lean, z1)]
+        out = []
+        for (px, pz), (qx, qz) in zip(pts, pts[1:]+pts[:1]):           # clip to x0..x1
+            out.append((px, pz))
+            for lim in sorted((x0, x1), key=lambda v: abs(v-px)):
+                if (px-lim)*(qx-lim) < 0:
+                    out.append((lim, pz+(qz-pz)*(lim-px)/(qx-px)))
+        out = [(min(x1, max(x0, a_)), b_) for a_, b_ in out if x0-1e-6 <= a_ <= x1+1e-6]
+        if len(out) > 2:
+            pr(out, m, y=y)
+
+
+def nut(x, z, y, r=.05, m=STEELD, rot=UP, n=7):
+    """A round screw head that looks to the front."""
+    with at((x, y, z), rot):
+        lathe([(r, 0), (r*.85, r*.45), (0, r*.6)], m, n=n)
+
+
+def nuts(xs, zs, y, r=.05, m=STEELD, n=7):
+    for x in xs:
+        for z in zs:
+            nut(x, z, y, r, m, n=n)
+
+
+STAR = star(5, 1, .46)
+CHECK = [(-.9, .05), (-.55, .4), (-.2, .05), (.6, .9), (.95, .55), (-.2, -.65)]
+CROSS = [(.25, 0), (.8, .55), (.55, .8), (0, .25), (-.55, .8), (-.8, .55), (-.25, 0), (-.8, -.55), (-.55, -.8), (0, -.25), (.55, -.8), (.8, -.55)]
+BOLT = [(.25, 1), (-.55, -.12), (-.05, -.12), (-.25, -1), (.55, .2), (.06, .2)]
+ARROW = [(-.3, 1), (.3, 1), (.3, 0), (.75, 0), (0, -1), (-.75, 0), (-.3, 0)]
+TRI = [(-.1, .98), (.1, .98), (1.02, -.62), (.92, -.8), (-.92, -.8), (-1.02, -.62)]
+MOON = [(.62*cos(rad(a))+.0, .0+.95*sin(rad(a))) for a in ()] + arcpts(1, 60, 300, 12)+arcpts(.8, 285, 75, 9, (.42, 0))
+WRENCH = [(-.2, -.55), (-.2, .45), (-.48, .62), (-.48, 1.05), (-.2, 1.2), (-.2, .85), (0, .74), (.2, .85), (.2, 1.2), (.48, 1.05), (.48, .62), (.2, .45), (.2, -.55), (.48, -.72), (.48, -1.15), (.2, -1.3), (.2, -.95), (0, -.84), (-.2, -.95), (-.2, -1.3), (-.48, -1.15), (-.48, -.72)]
+
+
+def sun_pr(x, z, y, s, m="xsun", rays=8):
+    pr(disc(.5, 12), m, x, z, y, s)
+    for k in range(rays):
+        a = 360*k/rays
+        pr([(.64, -.13), (1, 0), (.64, .13)], m, x, z, y, s, a)
+
+
+def paw(x, z, y, s, m="vdark"):
+    pr([(0, -.62), (.3, -.72), (.58, -.6), (.6, -.3), (.34, .02), (0, .14), (-.34, .02), (-.6, -.3), (-.58, -.6), (-.3, -.72)], m, x, z, y, s)
+    for px, pz, a, r in ((-.68, .16, 24, .2), (-.27, .56, 8, .22), (.27, .56, -8, .22), (.68, .16, -24, .2)):
+        pr([(r*.85*cos(2*pi*k/8), r*1.3*sin(2*pi*k/8)) for k in range(8)], m, x+px*s, z+pz*s, y, s, a)
+
+
+def ico_warn(x, z, y, s, sign="bang", edge="vink", fill="xyel", thick=.03, ink="vink"):
+    """A warning triangle with a sign, a shape one knows without its colour."""
+    F([(a*s, b_*s) for a, b_ in TRI], thick, edge+":gloss", (x, y, z), thick*.3)
+    pr([(a*.8, b_*.8-.02) for a, b_ in TRI], fill, x, z, y-thick-.004, s)
+    if sign == "bang":
+        pr([(-.11, .5), (.11, .5), (.07, -.16), (-.07, -.16)], ink, x, z, y-thick-.009, s)
+        pr(disc(.11, 8), ink, x, z-.4*s, y-thick-.009, s)
+    else:
+        pr([(a*.5, b_*.52-.08) for a, b_ in BOLT], ink, x, z, y-thick-.009, s)
+
+
+def vents(x, z, w, n, step, y, h=.05, m="vink"):
+    for i in range(n):
+        pr(limb((-w/2, 0), (w/2, 0), h, h, 2), m, x, z-i*step, y)
+
+
+def pole(c, r, h, m, n=10, rot=(0, 0, 0)):
+    """A plain upright tube, open at both ends: for what ends inside something else."""
+    lathe([(r, 0), (r, h)], m, c, rot, n)
+
+
+def duck_form(c, r, head, hr, tail=.9, up=.55, look=0, k=.3, tip=None):
+    """Body, neck and tail of a rubber duck that looks to -Y. r: radii of the body. head: middle of its head."""
+    x, y, z = c
+    parts = [S.ball(c, r), S.ball(head, (hr, hr, hr*.96)), S.rod((x, y-r[1]*.35, z+r[2]*.3), head, hr*.8, hr*.7)]
+    end = tip or (x, y+r[1]*1.05, z+r[2]*up)
+    parts.append(S.rod((x, y+r[1]*.55, z+r[2]*.15), end, r[2]*.5, r[2]*.12))
+    return S.join(*parts, k=k*r[2])
+
+
+def bill(c, s, m="xbeak:gloss", open_=18, rot=(0, 0, 0), wide=1, flat=.34, n=8):
+    """Upper and lower half of a duck's bill that looks to -Y."""
+    with at(c, rot, s):
+        for up_, mm in ((1, m), (-1, m)):
+            rows = []
+            for t, w, h in ((.25, .34, .34), (-.25, .4, .3), (-.7, .5, .17), (-1.0, .42, .11), (-1.14, .2, .05)):
+                l = t if up_ > 0 else t*.86+.02
+                rows.append([(w*wide*cos(rad(a)), l, up_*h*flat/.34*sin(rad(a))) for a in [180*i/n for i in range(n+1)]])
+            with at(rot=(-open_*.35 if up_ > 0 else open_, 0, 0)):
+                loft(rows if up_ < 0 else [r_[::-1] for r_ in rows], mm, 50)
+
+
+def eye(p, r, out, white=None):
+    """A round dark eye with a glint. out: the way it looks."""
+    q = Vector(out).normalized()
+    if white:
+        ball(p, r*1.5, white, n=8)
+        p = tuple(Vector(p)+q*r*.85)
+    ball(p, r, "vink:gloss", n=8)
+    g = Vector(p)+q*r*.8+Vector((r*.25, 0, r*.45))
+    ico(tuple(g), r*.32, "vwhite:gloss", 1)
+
+
+def plinth(r=.4, h=.24):
+    """The brass base of every trophy, with a blank plaque. Gives back how high its top is."""
+    lathe([(r, 0), (r, h*.3), (r*.93, h*.42), (r*.8, h*.44), (r*.77, h*.92), (r*.72, h), (0, h)], [BRASSD, BRASSD, BRASS, BRASSD, BRASS, BRASSD], n=18)
+    FR(0, h*.69, r*.84, h*.36, -r*.74, r*.1, "xplate:gilt", .02, .008, 1)
+    for s in (-1, 1):
+        nut(s*r*.33, h*.69, -r*.84, .012, BRASSD, n=5)
+    return h
