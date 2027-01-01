@@ -7488,40 +7488,12 @@
    ]
   }
  },
- "MirrorTurnLoop": {
-  "kind": "loop",
-  "brief": "a stone mirror turning on its base while a player pushes it, a loop",
+ "MirrorTurn": {
+  "kind": "sound",
+  "brief": "a heavy stone mirror grinding one notch round on its stone base",
   "words": "heavy stone grinding on stone",
-  "kin": [],
-  "heard": {
-   "on": "2026-12-31",
-   "stamp": "5601f3f83d80",
-   "marks": {
-    "recognise": 9,
-    "loud": 9.5,
-    "real": 9.5,
-    "clean": 9.5
-   },
-   "faults": []
-  },
-  "judge": {
-   "by": "Astra",
-   "on": "2027-01-01",
-   "stamp": "5601f3f83d80",
-   "listened": true,
-   "mark": 6.7,
-   "marks": {
-    "recognise": 5.7,
-    "mood": 6.8,
-    "body": 7.1,
-    "shape": 7.4,
-    "clean": 6.9
-   },
-   "heard": "rusty machinery grinding and squealing",
-   "good": "palpable rotational resistance",
-   "improve": "replace metallic squeals with granular stone friction",
-   "redo": ""
-  }
+  "like": "StatueScrape",
+  "kin": []
  },
  "MonkeyChatter": {
   "kind": "sound",
@@ -11192,33 +11164,36 @@
   ],
   "older": "733727e7efb6",
   "heard": {
-   "on": "2026-12-30",
-   "stamp": "d6f47522db63",
+   "on": "2027-01-01",
+   "stamp": "59ff2ca22081",
    "marks": {
-    "recognise": 9.5,
+    "recognise": 3,
     "loud": 9.5,
     "real": 9.5,
     "clean": 9.5
    },
-   "faults": []
+   "faults": [
+    "sounds like plastic bag crinkling 72%, not like something cutting fast through the ground"
+   ]
   },
   "judge": {
    "by": "Astra",
    "on": "2027-01-01",
-   "stamp": "d6f47522db63",
    "listened": true,
-   "mark": 7.4,
+   "redo": "",
+   "hearings": 1,
+   "stamp": "59ff2ca22081",
+   "mark": 8.0,
    "marks": {
-    "recognise": 6.6,
-    "mood": 7.5,
-    "body": 7.7,
-    "shape": 7.3,
-    "clean": 8.0
+    "recognise": 8.0,
+    "mood": 7.7,
+    "body": 8.7,
+    "shape": 8.1,
+    "clean": 7.5
    },
-   "heard": "something large splashing into water",
-   "good": "detailed watery turbulence",
-   "improve": "sustain slicing wake instead of splash",
-   "redo": ""
+   "heard": "something enormous burrowing through rock",
+   "good": "powerful subterranean displacement",
+   "improve": "sharpen the leading edge and soften the bass wobble"
   }
  },
  "ShopClosing": {
@@ -13739,7 +13714,39 @@
   "kind": "sound",
   "words": "a big troll asking with one deep questioning hm",
   "like": "ThingMumble",
-  "kin": []
+  "kin": [],
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-01",
+   "listened": true,
+   "redo": "",
+   "hearings": 1,
+   "stamp": "b9a4a1cd6826",
+   "mark": 8.7,
+   "marks": {
+    "recognise": 8.9,
+    "mood": 8.6,
+    "body": 8.8,
+    "shape": 8.6,
+    "clean": 8.5
+   },
+   "heard": "enormous sleepy creature questioning something",
+   "good": "rich rumbling lead-in",
+   "improve": "tighten the initial hesitation"
+  },
+  "heard": {
+   "on": "2027-01-01",
+   "stamp": "b9a4a1cd6826",
+   "marks": {
+    "recognise": 3,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like a zombie groaning 95%, not like a big troll asking with one deep questioning hm"
+   ]
+  }
  },
  "TrollPaid": {
   "kind": "sound",

@@ -23,7 +23,7 @@ Everything in the game with its rating, worst first. Written by `scripts/quality
 | [Screens](#screens) | 32 | 8.8 | 32 | 0 | 0 |
 | [Effects](#effects) | 13 | 8.3 | 13 | 0 | 0 |
 | [Film](#film) | 1 | 8.0 | 1 | 0 | 0 |
-| [Sounds](#sounds) | 376 | 8.2 | 360 | 5 | 3 |
+| [Sounds](#sounds) | 376 | 8.2 | 362 | 5 | 3 |
 | [Music](#music) | 26 | 8.1 | 26 | 0 | 0 |
 | [Concept art](#concept-art) | 167 | 9.0 | 167 | 0 | 0 |
 
@@ -869,17 +869,15 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **5.8** | Snow Roll | Astra: build accelerating snowy compression and growing mass | Astra |
 | **6.3** | Spider Step | Astra: layer overlapping claw patterns and heavier foot contacts | Astra |
 | **6.6** | Robot Roll | Astra: isolate electric whine and rubber contact | Astra |
-| **6.7** | Mirror Turn Loop | Astra: replace metallic squeals with granular stone friction | Astra |
 | **6.7** | Zombie Grab | Astra: add grabbing contact and a wetter undead snarl | Astra |
 | **6.8** | Office Hum | Astra: foreground electrical ballast buzz and empty-room reflections | Astra |
 | **6.9** | Sand Dig | Astra: add granular scoops and cascading sand | Astra |
-| **7.4** | Shark Swim | Astra: sustain slicing wake instead of splash | Astra |
 | **7.4** | Wolf Claws | Astra: add parallel claw scrapes and tearing texture | Astra |
-| **–** | Troll Ask | nobody has judged it yet | computer |
+| **–** | Mirror Turn | nobody has judged it yet | computer |
 | **–** | Turtle Step | nobody has judged it yet | computer |
 | **–** | Ui Hover 1 | nobody has judged it yet | computer |
 
-<details><summary>360 sounds that are good enough</summary>
+<details><summary>362 sounds that are good enough</summary>
 
 | Mark | What | What is weak | Judged by |
 | ---: | --- | --- | --- |
@@ -930,6 +928,7 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **8** | Room Hospital | Astra: resonant metallic knock | Astra |
 | **8** | Saucer Beam | Astra: amusing suction finish | Astra |
 | **8** | Scroll Paper 2 | Astra: clear friction and arrest | Astra |
+| **8** | Shark Swim | Astra: powerful subterranean displacement | Astra |
 | **8** | Shop Power Cut | Astra: convincing cascading shutdown | Astra |
 | **8** | Skeleton Rattle | Astra: playful irregular articulation | Astra |
 | **8** | Slider Tick | Astra: unobtrusive and repeatable | Astra |
@@ -1224,6 +1223,7 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **8.7** | Noob Hello 1 | Astra: playful pitch bounce | Astra |
 | **8.7** | Purchase Done | Astra: satisfying mechanical sequence and bell | Astra |
 | **8.7** | Tag You | Astra: cheeky bouncing pitch and crisp timing | Astra |
+| **8.7** | Troll Ask | Astra: rich rumbling lead-in | Astra |
 | **8.7** | Turtle Pop | Astra: excellent comic anticipation | Astra |
 | **8.7** | Whistle | Astra: unmistakable piercing flutter | Astra |
 | **8.7** | Witch Cackle | Astra: excellent transition into sly giggles | Astra |
