@@ -20,7 +20,7 @@ Everything in the game with its rating, worst first. Written by `scripts/quality
 | [Places](#places) | 26 | 8.5 | 26 | 0 | 0 |
 | [Characters](#characters) | 88 | 8.3 | 88 | 0 | 0 |
 | [Models](#models) | 1302 | 8.2 | 1058 | 0 | 0 |
-| [Screens](#screens) | 27 | 8.8 | 27 | 0 | 0 |
+| [Screens](#screens) | 30 | 8.8 | 30 | 0 | 0 |
 | [Effects](#effects) | 13 | 8.3 | 13 | 0 | 0 |
 | [Film](#film) | 1 | 8.0 | 1 | 0 | 0 |
 | [Sounds](#sounds) | 342 | 8.1 | 279 | 8 | 37 |
@@ -756,9 +756,11 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **8.7** | Daily | tried with a simulated phone, not with a finger on a real one; shares the base picture of the staff file | gate |
 | **8.7** | Passes | every pass says SOON until Thac makes them, controller only checked in code | gate |
 | **8.7** | Settings | monster hides half its eyes behind the board, controller only checked in code | gate |
+| **8.7** | Small Print | On a phone its corner hides behind the clock plate | gate |
 | **8.7** | Storage | the contract sign peeks out behind the panel on a phone; no worn paint and no handles as in the picture; not tried with a finger on a real phone | gate |
 | **8.8** | Lobby HUD | tried with a simulated phone, not with a finger on a real one | gate |
 | **8.8** | Profile | tried with a simulated phone, not with a finger on a real one; a long award line wraps close to the edge of the paper | gate |
+| **8.8** | Receipt | On a phone its corner hides behind the clock plate | gate |
 | **8.8** | Shop | controller only checked in code, no real device | gate |
 | **8.9** | Contract | the steel frame below the slip is missing, because it would cover the room | gate |
 | **8.9** | Index | tried with a simulated phone, not with a finger on a real one; unknown things are one grey tile instead of their own outline | gate |
@@ -770,6 +772,7 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **8.9** | Wall | the paper has no texture | gate |
 | **9** | Form | flat and wide instead of tall, so that it fits a phone, and without the mug doodle | gate |
 | **9** | Sell | the hint slip hangs over the lower edge | gate |
+| **9** | Trouble |  | gate |
 | **9.1** | HUD | no worn paper edges and no price tag on empty bays, on purpose | gate |
 | **9.1** | Loading | on a phone a long hint breaks into two lines; not tried on a real slow phone | gate |
 
