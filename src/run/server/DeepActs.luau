@@ -77,6 +77,9 @@ return function(tools: any): { [string]: any }
 			return true
 		end
 		local x, z = toMap(position)
+		if now.map.air then -- a chapter of the story says itself where there is air, see StoryService
+			return now.map.air(x, z)
+		end
 		for i, home in now.map.plan.homes do
 			if SmashService.Stands(i) and math.abs(x - home.x) <= DOME and math.abs(z - home.z) <= DOME then
 				return true
@@ -113,7 +116,11 @@ return function(tools: any): { [string]: any }
 		local state: Sea = now.deep
 		local x, z = toMap(root.Position)
 		local bell = state.bells[Deep.nearest(state.bells, x, z) or 0]
-		local at = if bell then bell.stand else ground(now, 0, 12, 0)
+		local at = if bell and not now.map.air then bell.stand else ground(now, 0, 12, 0)
+		local safe = if now.map.air and now.map.refuge then now.map.refuge() else nil
+		if safe then
+			at = ground(now, safe.x, safe.z, 0)
+		end
 		local held = StorageService.Held(player)
 		if held then -- what they held lies on the ground below them, where somebody can pick it up
 			local floor = ground(now, x, z, 0).Y + humanoid.HipHeight + root.Size.Y / 2
@@ -185,7 +192,7 @@ return function(tools: any): { [string]: any }
 		if not taken then
 			local full = filling(now, root.Position)
 			one.air = Deep.breathe(one.air, dt, full)
-			for i, vent in state.vents do
+			for i, vent in if now.map.air then {} else state.vents do
 				local blow = Deep.blow(clock, i)
 				if blow and one.blown[i] ~= blow and (x - vent.x) ^ 2 + (z - vent.z) ^ 2 <= Deep.VentReach ^ 2 then
 					one.blown[i] = blow

@@ -11,6 +11,7 @@
 --   left(id)            somebody is gone for good, or down. What they carried lies on the floor already
 -- When everybody is down at the same time the stage is cleared and the chapter begins again at its last checkpoint, with a new play(stage).
 -- So a chapter never has to clean up, and nothing can be lost or stuck.
+local CollectionService = game:GetService("CollectionService")
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local ServerScriptService = game:GetService("ServerScriptService")
@@ -41,12 +42,13 @@ local REACH, REST = 9, 0.3 -- how far away something can be pressed, and the pau
 local FONT = Font.new("rbxasset://fonts/families/BuilderSans.json", Enum.FontWeight.ExtraBold)
 local HAND = Font.new("rbxasset://fonts/families/PatrickHand.json")
 -- No hands free, or somewhere else altogether.
-local BUSY = { "Swallowed", "Frozen", "Flight", "Whirled", "Detention", "Pawed", "Bubble", "Pillowed", "Frog" }
+local BUSY = { "Swallowed", "Frozen", "Flight", "Whirled", "Detention", "Pawed", "Bubble", "Pillowed", "Frog", "Turtle" }
 
 type Thing = { part: BasePart, x: number, z: number, high: number, name: string, by: number?, prompt: ProximityPrompt? }
+type Sign = { text: string, color: string, part: BasePart?, root: BasePart? }
 type Live = {
 	map: any, sheet: any, chapter: Chapters.Chapter, state: Story.State, folder: Instance, floor: Grid.Floor?, play: any, take: number, opened: number?, last: number, noise: number,
-	hands: { [number]: Thing }, later: { { at: number, act: () -> () } }, pressed: { [number]: number }, spot: { x: number, z: number }?, home: boolean, over: boolean, showing: boolean, wiped: boolean,
+	hands: { [number]: Thing }, later: { { at: number, act: () -> () } }, pressed: { [number]: number }, spot: { x: number, z: number }?, signs: { [number]: Sign }, home: boolean, hid: boolean, over: boolean, showing: boolean, wiped: boolean,
 }
 local live: Live? = nil
 local getRun: () -> any = function()
@@ -381,6 +383,21 @@ local function stage(now: Live): any
 		local light = Instance.new("PointLight")
 		light.Color, light.Range, light.Shadows, light.Parent = Color3.fromHex(color), range, false, on
 	end
+	function self.hum(on: BasePart, sound: string?, loud: number?, far: number?) -- it sounds for as long as it is there, or until it is told to stop
+		CollectionService:RemoveTag(on, "Humming")
+		if sound and not gone() then
+			on:SetAttribute("Sound", sound)
+			on:SetAttribute("Loud", loud or 0.5)
+			on:SetAttribute("Far", far or 80)
+			CollectionService:AddTag(on, "Humming")
+		end
+	end
+	-- Under water: air is where air(x, z) says so and nowhere else, and whoever has none left is brought to refuge().
+	function self.air(rule: ((number, number) -> boolean)?, refuge: (() -> { x: number, z: number })?)
+		if not gone() then
+			now.map.air, now.map.refuge = rule, refuge
+		end
+	end
 	function self.prompt(on: BasePart, object: string, action: string, hold: number, act: (number) -> ()): any
 		local item = Instance.new("ProximityPrompt")
 		item.ObjectText, item.ActionText, item.HoldDuration, item.MaxActivationDistance, item.RequiresLineOfSight = object, action, hold, REACH, false
@@ -425,6 +442,18 @@ local function stage(now: Live): any
 		return now.hands[id]
 	end
 
+	-- A sign somebody wears in front and on the back, for everybody to read. Without a text it is gone.
+	function self.sign(id: number, text: string?, color: string?)
+		if gone() then
+			return
+		end
+		local old = now.signs[id]
+		if old and old.part then
+			old.part:Destroy()
+		end
+		now.signs[id] = if text then { text = text, color = color or "FFF9EC" } else nil
+	end
+
 	-- Whoever hunts, and the animals
 	function self.hunt(id: string, far: number?)
 		if not gone() and #CreatureService.Hunters() == 0 then
@@ -439,6 +468,14 @@ local function stage(now: Live): any
 	function self.call(x: number, z: number, loud: number) -- a noise that it comes to look at
 		if not gone() then
 			CreatureService.Noise("Clatter", now.map.place(Vector3.new(x, 2, z)).Position, loud)
+		end
+	end
+	function self.unseen(rule: ((number) -> boolean)?) -- whom hunters do not see, by their id. What they hear stays what it is
+		if not gone() then
+			now.hid = rule ~= nil
+			CreatureService.Unseen = if rule then function(_mind: any, person: any): boolean
+				return rule(person.id)
+			end else nil
 		end
 	end
 	function self.flock(count: number, x: number, z: number): { any } -- more of the animal this chapter has, that nobody can catch
@@ -486,6 +523,44 @@ local function stage(now: Live): any
 end
 StoryService.Saved = nil :: (() -> ())? -- a checkpoint was reached. Set by RunDirector
 
+-- Hunters see everybody again, and the place has its own air.
+local function plain(now: Live)
+	now.map.air, now.map.refuge = nil, nil
+	if now.hid then
+		now.hid, CreatureService.Unseen = false, nil
+	end
+end
+
+-- Hangs the signs on whoever should wear one. Somebody who got up again has a new body.
+local function hang(now: Live)
+	for id, sign in now.signs do
+		local player = Players:GetPlayerByUserId(id)
+		local root = if player then Body.root(player) else nil
+		if root == sign.root and (not root or (sign.part and sign.part.Parent)) then
+			continue
+		end
+		if sign.part then
+			sign.part:Destroy()
+		end
+		sign.part, sign.root = nil, root
+		if root then
+			local part = Instance.new("Part")
+			part.Name, part.Size, part.Color, part.Material = "Sign", Vector3.new(1.9, 0.8, 1.5), Color3.fromHex(sign.color), Enum.Material.SmoothPlastic
+			part.CanCollide, part.CanTouch, part.CanQuery, part.Massless, part.CastShadow = false, false, false, true, false
+			part.CFrame = root.CFrame * CFrame.new(0, 0.5, 0)
+			for _, face in { Enum.NormalId.Front, Enum.NormalId.Back } do
+				local gui, label = Instance.new("SurfaceGui"), Instance.new("TextLabel")
+				gui.Name, gui.Face, gui.PixelsPerStud, gui.SizingMode, gui.MaxDistance = "Words", face, 50, Enum.SurfaceGuiSizingMode.PixelsPerStud, 70
+				label.Size, label.BackgroundTransparency, label.Text, label.TextColor3, label.TextScaled, label.FontFace = UDim2.fromScale(1, 1), 1, sign.text, Color3.fromHex("20202A"), true, HAND
+				label.Parent, gui.Parent = gui, part
+			end
+			local weld = Instance.new("WeldConstraint")
+			weld.Part0, weld.Part1, weld.Parent = root, part, part
+			part.Parent, sign.part = now.folder, part
+		end
+	end
+end
+
 -- Everything of the chapter goes, and it starts at the last checkpoint.
 local function begin(now: Live)
 	for id in table.clone(now.hands) do
@@ -494,7 +569,9 @@ local function begin(now: Live)
 	now.take += 1
 	now.folder:ClearAllChildren()
 	table.clear(now.later)
+	table.clear(now.signs)
 	now.wiped = false
+	plain(now)
 	CreatureService.Crumble(function()
 		return true
 	end)
@@ -548,7 +625,7 @@ function StoryService.Load(map: any, sheet: any, prey: Model?)
 	end
 	live = {
 		map = map, sheet = sheet, chapter = chapter, state = state, folder = folder, floor = nil, play = nil, take = 0, opened = nil, last = 0, noise = math.huge,
-		hands = {}, later = {}, pressed = {}, spot = nil, home = false, over = false, showing = false, wiped = false,
+		hands = {}, later = {}, pressed = {}, spot = nil, signs = {}, home = false, hid = false, over = false, showing = false, wiped = false,
 	}
 end
 
@@ -587,7 +664,7 @@ function StoryService.Step(now: number): string?
 	Story.watch(state, here, now)
 	for id in table.clone(one.hands) do
 		local player = Players:GetPlayerByUserId(id)
-		if not player or not person(player) then
+		if not player or not person(player) or player:GetAttribute("Turtle") then
 			let(one, id)
 			ask(one, "left", id)
 		end
@@ -623,6 +700,7 @@ function StoryService.Step(now: number): string?
 		ask(one, "heard", noise.x, noise.z, noise.loud)
 	end
 	ask(one, "step", now - one.opened :: number, dt)
+	hang(one)
 	if one.over then
 		StoryService.Win()
 	end
@@ -704,6 +782,7 @@ function StoryService.Unload()
 	local one = live
 	live = nil
 	if one then
+		plain(one)
 		for id in table.clone(one.hands) do
 			let(one, id)
 		end
