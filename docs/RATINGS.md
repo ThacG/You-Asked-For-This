@@ -19,13 +19,13 @@ Everything in the game with its rating, worst first. Written by `scripts/quality
 | --- | ---: | ---: | ---: | ---: | ---: |
 | [Places](#places) | 29 | 8.5 | 29 | 0 | 0 |
 | [Characters](#characters) | 121 | 8.3 | 121 | 0 | 0 |
-| [Models](#models) | 1471 | 8.2 | 1226 | 0 | 0 |
+| [Models](#models) | 1475 | 8.2 | 1230 | 0 | 0 |
 | [Screens](#screens) | 38 | 8.7 | 38 | 0 | 0 |
 | [Effects](#effects) | 20 | 8.5 | 20 | 0 | 0 |
 | [Film](#film) | 1 | 8.0 | 1 | 0 | 0 |
 | [Sounds](#sounds) | 476 | 8.2 | 435 | 0 | 0 |
 | [Music](#music) | 26 | 8.1 | 26 | 0 | 0 |
-| [Concept art](#concept-art) | 204 | 9.0 | 204 | 0 | 0 |
+| [Concept art](#concept-art) | 205 | 8.9 | 205 | 0 | 0 |
 
 ## Make these again first
 
@@ -831,13 +831,14 @@ Average 8.7 · [picture](../assets/previews/sheets/Beach.jpg)
 
 ### Zoo
 
-Average 9.0
+Average 8.9
 
 | Mark | Models |
 | ---: | --- |
+| **8.4** | Zoo Gate |
 | **8.7** | Hippo Jaw |
-| **8.8** | Hippo |
-| **9** | Zoo Giraffe, Zoo Flamingo, Sleeping Lion |
+| **8.8** | Hippo, Stone Elephant, Zoo Booth |
+| **9** | Zoo Giraffe, Zoo Flamingo, Sleeping Lion, Zoo Aviary |
 | **9.1** | Giraffe Neck, Zoo Meerkat, Lion Head |
 
 ### Lobby
@@ -1456,6 +1457,7 @@ Pictures from before the gate are not listed. Every new one is rated before anyt
 | **8.5** | [FX Capsule Run A](../assets/previews/Concept_FX_CapsuleRun_A.png) | The dinosaur has much longer forelimbs in the windup than in the charge. | gate |
 | **8.5** | [Mansion Models 1](../assets/previews/Concept_Mansion_Models1.png) | The canopy hides the far bedpost and the secret door and organ have very little vertical separation. | gate |
 | **8.5** | [Party A Phone](../assets/previews/Concept_Party_A_Phone.jpg) | the small line under each key is too small for a phone, and the chosen key is hard to tell apart in grey | gate |
+| **8.5** | [Party D Chapter](../assets/previews/Concept_Party_D_Chapter.png) | the card and CREATE PARTY pull at the eye equally hard, and the line under STORY is small for a phone | gate |
 | **8.5** | [School Hall Models 1](../assets/previews/Concept_SchoolHall_Models1.png) | Dot scoreboard resembles a button panel without the court context | gate |
 | **8.5** | [Station Hall Models 1](../assets/previews/Concept_StationHall_Models1.png) | Planet window reads as a standalone display more than a repeating pane | gate |
 | **8.6** | [Depth Models 3](../assets/previews/Concept_Depth_Models3.png) | the clown nose is missing and the snake has two trouser legs: both are on sheet 5; eight socks are a lot for 1200 triangles | gate |

@@ -113,7 +113,8 @@ HINGES = {"HippoJaw": ("Hippo", (0, 5, 4), -.95, (0, 0, 5.5)), "GiraffeNeck": ("
 SQUARE = ("ZooAviary",)
 HANGS = (*HINGES, "ZooFlamingo")
 # what has to stay empty, measured in the finished mesh by go.py --audit: (x0, x1), (y0, y1), (z0, z1) in Blender axes
-FREE = {"Hippo": [((-4.4, 4.4), (-10.6, -4.6), (1.3, 7)), ((-2, 2), (-13, -4.6), (1.5, 7))]}
+FREE = {"Hippo": [((-4.4, 4.4), (-10.6, -4.6), (1.3, 7)), ((-2, 2), (-13, -4.6), (1.5, 7))],
+        "ZooAviary": [((-7.8, 7.8), (-32, -23), (.3, 11)), ((-7.8, 7.8), (23, 32), (.3, 11)), ((-32, -23), (-7.8, 7.8), (.3, 11)), ((23, 32), (-7.8, 7.8), (.3, 11)), ((-17, 17), (-17, -6.5), (.3, 12)), ((-17, 17), (6.5, 17), (.3, 12))]}
 
 made, book = {}, {}
 for line in rows.strip().splitlines():
