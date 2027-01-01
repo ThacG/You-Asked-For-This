@@ -204,135 +204,247 @@ MODELS.update(Gnome_Body=gnome, Gnome_Head=gnome_head,
               Gnome_LegL=partial(boot,1), Gnome_LegR=partial(boot,-1))
 
 
-WIND, STORM, FOAM = "gust:cloth", "gustD:cloth", "gustL:cloth"
-GUSTS = (WIND, "gustL:cloth", WIND, "chrome:cloth", STORM, FOAM, WIND, "snow:cloth")
-FLARE = ([0, .5, 1.2, 2.42, 3.6, 4.68, 5.8, 6.7, 7.3], [.3, .52, .74, 1.3, 1.95, 2.55, 3.15, 3.55, 3.6])
-BANDS = [(0, 2.42), (2.42, 4.68), (4.68, 7.3)]
+# The tornado is a pompous old removal man made of wind. Every piece is modelled where the concept picture has it, and the controller moves it
+# around the joints in CrowdArt.luau. The colours are crest and groove of the strands: warm dust below, a storm cloud on top.
+DUST = [(4, "beach", "tan"), (99, "tan", "tarpD")]
+FUZZ = ":velvet"
+SKULL = [(a+FUZZ, b+FUZZ) for a, b in (("tan", "tarpD"), ("tarpD", "coon"), ("hide", "hideD"))]      # from the cheeks up to the cloud
 
 
-def flare(z):
-    return float(np.interp(z, *FLARE))
+def dusty(z):
+    return next((a+FUZZ, b+FUZZ) for top, a, b in DUST if z < top)
 
 
-def strand(a, span, z, rise, wide, m, lift=.05, fly=0, deep=.1, n=8, inner=None):
-    """One lick of wind, thin at both ends, laid around the funnel. fly: how far its end comes loose. inner: on the open top, from this radius to that one."""
-    bm, rings_ = bmesh.new(), []
-    for i in range(n+1):
-        t = i/n
-        q, h = a+span*t, z+rise*t+.05*sin(5*t+a*3)
-        r = flare(h)+lift+fly*t*t if inner is None else inner[0]+(inner[1]-inner[0])*t
-        u, e = Vector((sin(q), -cos(q), 0)), max(.05, sin(pi*(.03+.94*t))**.7)
-        c = u*r+Vector((0, 0, h))
-        out, up = (u, Vector((0, 0, 1))+u*.42) if inner is None else (Vector((0, 0, 1)), u)
-        rings_.append([bm.verts.new(c+out*(deep*e*x)+up*(wide*e*y)) for x, y in [(-.7, 1), (.8, .5), (.8, -.5), (-.7, -1)]])
-    loose = fly or inner                                         # the side towards the funnel only shows where it comes off
-    for p, q in zip(rings_, rings_[1:]):
-        for i in range(4 if loose else 3):
-            j = (i+1) % 4
-            bm.faces.new((p[i], p[j], q[j], q[i]))
-    emit(bm, [m], 80)
+def strands(point, cols, coils, colour, steps=(0, .3, .72), poles=True):
+    """A closed form out of strands that lie side by side. point(angle, 0 to 1 along, 1 on a strand and 0 in the groove) gives the place,
+    colour(middle of a face, number of the strand) the crest and the groove."""
+    bm, rows = bmesh.new(), []
+    marks = [(i+s, .0 if s == 0 else 1.0) for i in range(coils) for s in steps]+[(coils, 0.0)]
+    for m, high in marks:
+        if poles and m in (0, coils):
+            rows.append([bm.verts.new(point(0, m/coils, 0))])
+        else:
+            rows.append([bm.verts.new(point(2*pi*i/cols, m/coils, high)) for i in range(cols)])
+    names = []
+    for j, (a, b) in enumerate(zip(rows, rows[1:])):
+        for i in range(cols):
+            k = (i+1) % cols
+            vs = [a[0]] if len(a) == 1 else [a[i], a[k]]
+            vs += [b[0]] if len(b) == 1 else [b[k], b[i]]
+            f = bm.faces.new(vs)
+            crest, groove = colour(f.calc_center_median(), j//len(steps))
+            name = groove if j % len(steps) == 0 else crest
+            if name not in names:
+                names.append(name)
+            f.material_index = names.index(name)
+    if not poles:
+        for row in (rows[0], rows[-1]):
+            bm.faces.new(row).material_index = 0
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    emit(bm, names, 62)
 
 
-def funnel(level):
-    # Every band turns on its own around the middle, so all of it stays round and close to its own height.
-    lo, hi = BANDS[level]
-    rows = [(flare(z)-.1+.07*sin(9*z), z) for z in np.linspace(lo, hi, 7)]
-    if level == 2:
-        rows += [(3.3, 7.52), (2.6, 7.6), (1.8, 7.42), (1, 7.0), (.35, 6.5)]
-    spin(rows, STORM, 18)
-    count = (8, 10, 12)[level]
-    for i in range(count):
-        t = (i+.5)/count
-        z = lo+.08+(hi-lo-.3)*t
-        big = .2+.07*flare(z)
-        strand(i*2.4+level, 3.1+.8*sin(i*1.7), z, .3+.2*sin(i*2.3), big*(1+.3*sin(i*3.1)), GUSTS[(i*5+level) % 8],
-               .0+.06*(i % 3), .4 if i % 4 == 1 else 0, .13+.04*(i % 2), 11 if level < 2 else 13)
-    for j in range(3):
-        q, z = 1.1+2.1*j+level*.8, lo+(hi-lo)*(.3+.22*j)
-        with at((0, 0, 0), (0, 0, math.degrees(q))):
-            tuft((0, -flare(z)-.16, z), (16, 67+20*j, 0), .5, .17, "kelp:leaf" if j % 2 else "straw:leaf", .09, 5, .4, 2)
-    if level == 2:
-        for i in range(8):                                       # the open top turns inwards
-            strand(i*.7, 2.9, 7.6, -.12 if i % 2 else .04, .3, GUSTS[(i*3+1) % 8], deep=.12, inner=(3.4-.2*(i % 3), 1.2 if i % 2 else 2.5), n=9)
-        for i in range(5):                                       # what the wind throws over the edge
-            strand(i*1.257+.3, 2, 6.8+.15*(i % 2), .55, .24, GUSTS[(i*3) % 8], .1, .7, .1, 9)
-        with at((-2.45, -2.2, 7.42), (12, -19, -28)):
-            block((0,0,0),(.98,1.4,.58),"red:paint",.054)
-            cyl((0,0,.27),.49,1.39,"red:paint",UPRIGHT,.035,14)
-            cyl((0,-.715,.25),.42,.04,"stoneD:metal",UPRIGHT,0,14)
-            block((0,-.72,.021),(.83,.037,.52),"stoneD:metal",.01)
-            block((0,-.98,-.19),(.91,.56,.066),"red:paint",.02,(14,0,0))
-            block((.12,-.9,.1),(.5,.5,.05),"white:paper",.01,(8,0,14))
-            block((.514,0,.6),(.068,.085,1),"darkred:paint",.01)
-            block((.514,-.116,1.04),(.081,.34,.22),"red:paint",.012)
-        with at((2.45,-2.05,7.6),(-13,19,17)):
-            wood="woodM:wood"
-            block((0,0,0),(1.16,1.08,.155),wood)
-            for s in SIDES:
-                for y in (-.43,.43):
-                    block((s*.475,y,-.24),(.127,.125,.56),wood,.012)
-            for x in (-.48,-.16,.16,.48):
-                block((x,.43,.5),(.127,.12,1.02),wood,.012)
-            block((0,.43,1),(1.2,.175,.22),wood)
-    if level==1:
-        with at((-1.25, -1.85, 3.35),(15,24,-34)):
-            spin([(.223,-.41),(.246,.22),(.319,.27),(.32,.348),(.32,.416),(.32,.49),(.303,.54)],
-                 ["cream:cloth","cream","red","cream","red","cream"],12)
-            ball((-.119,-.05,-.412),(.389,.253,.209),"cream:cloth",n=10)
-    if not level:
-        with at((.75,-1.2,1.95),(0,0,32)):
-            ball((0,0,-.11),(.41,.465,.294),"yellow",n=11)
-            ball((0,-.279,.194),.253,"yellow",n=10)
-            ball((0,-.506,.137),(.169,.179,.065),"orange",n=8)
-            for s in SIDES:
-                ball((s*.145,-.47,.241),.042,"ink",n=6)
-                ball((s*.346,0,-.066),(.112,.29,.165),"gold",n=8)
+SWIRL = ([0, .6, 1.5, 2.6, 3.3, 4.2, 4.9, 5.65], [.45, .72, 1.12, 1.72, 2.08, 2.45, 2.62, 2.2])
 
 
-def onface(x, z, lift=0):
-    """A point on the still part of the storm that carries the face."""
-    r = 2.95+.5*(z-4.9)+lift
-    return Vector((r*sin(x/2.9), -r*cos(x/2.9), z))
+def swirl(lo, hi, cols, coils, turn):
+    # The strands lie askew, so the band seems to wind upwards when it turns.
+    def point(a, t, high):
+        z = lo+(hi-lo)*t
+        r = float(np.interp(z, *SWIRL))*(1 if high else .88)
+        return r*sin(a), -r*cos(a), z+.13*r*sin(a+turn)*min(1, 4*t, 4*(1-t))
+    strands(point, cols, coils, lambda p, n: dusty(p.z), poles=False)
 
 
-def cloud_face():
-    # A bank of cloud that follows the funnel and does not turn. Its ends sink into the wind.
-    grid = []
-    for t in np.linspace(0, 1, 7):
-        z = 4.35+2.35*t
-        half = 2.55+.5*sin(pi*t)+.16*sin(9*t)
-        grid.append([onface(half*u, z+.09*sin(4*u+6*t), -.62*abs(u)**5-.42*abs(2*t-1)**4+.05*sin(13*t+2*u)) for u in np.linspace(-1, 1, 11)])
-    sheet(grid, .16, WIND, WIND, WIND)
-    for i, (x, z, w, h, m) in enumerate([(-1.6, 6.3, 1.5, .15, 1), (.5, 6.52, 1.7, .13, 3), (-2.2, 5.45, 1.05, .13, 3), (1.45, 5.5, 1.2, .13, 1),
-                                         (-1.9, 4.95, 1.1, .11, 4), (.95, 4.55, 1.6, .13, 1), (-1.7, 4.5, 1.5, .12, 3)]):
-        pts = [onface(x+w*u, z+.1*sin(3*u+i), .08) for u in np.linspace(0, 1, 8)]
-        sweep(pts, [max(.012, h*sin(pi*(.04+.92*u))) for u in np.linspace(0, 1, 8)], GUSTS[m], 4)
-    # A wide cheeky grin: a dark hollow, a tongue, and lips of cloud.
-    up = lambda u: 5.3+.3*u*u
-    down = lambda u: 5.3+.3*u*u-.62*(1-abs(u)**2.2)
-    sheet([[onface(.92*u, down(u)+(up(u)-down(u))*t, .13) for u in np.linspace(-1, 1, 13)] for t in (0, .5, 1)], .05, "ink")
-    sheet([[onface(.46*u, 4.78+.09*u*u+(.24*(1-u*u)+.02)*t, .175) for u in np.linspace(-1, 1, 9)] for t in (0, .5, 1)], .05, "pink")
-    rim = [onface(.95*u, up(u)+.02, .16) for u in np.linspace(-1, 1, 9)]+[onface(.95*u, down(u)-.03, .16) for u in np.linspace(.88, -.88, 9)]
-    sweep(rim, .075, FOAM, 5, closed=True)
+def storm_head():
+    c, r = Vector((0, 0, 8.75)), Vector((3.62, 3.1, 2.5))
+    def point(a, t, high):
+        h = -.5*pi+pi*t
+        h += .17*sin(a*2+1.1+3*t)*cos(h)+.07*sin(3*a+5*t)*cos(h)
+        low = max(0, -sin(h))
+        wide = cos(h)**.82 if cos(h) > 0 else 0                      # a square old skull
+        k = 1+(.035 if high else -.045)
+        cheek = 1+.13*low*abs(sin(a))
+        face = min(1, max(0, (cos(a)-.35)/.4))
+        low_ = .95 if t == 0 else 2.55-1.6*face*face*(3-2*face)      # flat in front, or it would hang into the mouth
+        return c+Vector((r.x*wide*sin(a)*k*cheek, -r.y*wide*cos(a)*k, (r.z if h > 0 else low_)*sin(h)*k))
+    strands(point, 24, 7, lambda p, n: SKULL[min(n//2, 2)])
+
+
+def mouth_form(loops, cols, e=.74, puff=0):
+    """Rings around the line of sight, from the back of the jaw over the lips down the throat. loops: (y, half width, half height, middle, colour).
+    e: 1 is round, less is squarer. puff: how far the cheeks bulge forward beside the mouth."""
+    bm, rows, names = bmesh.new(), [], []
+    for y, w, h, z, _ in loops:
+        if not w:
+            rows.append([bm.verts.new((0, y, z))])
+            continue
+        ring = []
+        for i in range(cols):
+            a = 2*pi*i/cols
+            s, c_ = sin(a), cos(a)
+            ring.append(bm.verts.new((w*abs(s)**e*(1 if s > 0 else -1), y+.1*sin(2*a+y*2)*(y > -2.6)-puff*s*s*max(0, 1-((y+2.6)/1.1)**2), z+h*abs(c_)**e*(1 if c_ > 0 else -1))))
+        rows.append(ring)
+    for j, (a, b) in enumerate(zip(rows, rows[1:])):
+        for i in range(cols):
+            k = (i+1) % cols
+            vs = ([a[0]] if len(a) == 1 else [a[i], a[k]])+([b[0]] if len(b) == 1 else [b[k], b[i]])
+            f = bm.faces.new(vs)
+            m = loops[j+1][4]
+            if m not in names:
+                names.append(m)
+            f.material_index = names.index(m)
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    emit(bm, names, 62)
+
+
+SKIN_, CREASE, THROAT = "tan"+FUZZ, "tarpD"+FUZZ, ("trunkD"+FUZZ, "coffee"+FUZZ)
+
+
+def storm_shout():
+    mouth_form([(2.3, 0, 0, 6.9, ""), (1.9, 1.5, .8, 6.9, SKIN_), (1.3, 2.35, 1.25, 6.85, SKIN_), (.5, 2.8, 1.5, 6.8, SKIN_), (.25, 2.66, 1.42, 6.8, CREASE),
+                (-.5, 2.98, 1.6, 6.78, SKIN_), (-1.3, 2.86, 1.62, 6.76, SKIN_), (-1.55, 2.66, 1.52, 6.76, CREASE), (-2.3, 2.6, 1.6, 6.76, SKIN_), (-3.0, 2.34, 1.5, 6.76, SKIN_),
+                (-3.45, 2.1, 1.42, 6.76, SKIN_), (-3.58, 1.86, 1.26, 6.76, CREASE), (-3.4, 1.66, 1.12, 6.76, THROAT[0]),
+                (-2.5, 1.48, 1.0, 6.76, THROAT[1]), (-2.0, 1.16, .8, 6.74, THROAT[0]), (-1.5, .8, .55, 6.7, THROAT[1]), (-1.1, .42, .3, 6.66, THROAT[0]), (-.9, 0, 0, 6.65, THROAT[1])], 20)
+    for x, z, turn in ((-.8, 7.42, 4), (.86, 7.38, -5), (-1.05, 5.86, -5), (1.02, 5.9, 4)):
+        box((x, -3.5, z), (.66, .36, .56), "shell:ceramic", .11, (0, turn, x*-4), 1)
+
+
+def storm_suck():
+    mouth_form([(1.8, 0, 0, 6.75, ""), (1.4, 1.7, .9, 6.75, SKIN_), (.8, 2.6, 1.35, 6.7, SKIN_), (.2, 3.15, 1.65, 6.65, SKIN_), (-.05, 3.1, 1.62, 6.65, CREASE),
+                (-.7, 3.5, 1.86, 6.58, SKIN_), (-1.6, 3.55, 1.9, 6.52, SKIN_), (-1.85, 3.42, 1.84, 6.5, CREASE), (-2.5, 3.1, 1.74, 6.44, SKIN_), (-3.05, 2.5, 1.5, 6.36, SKIN_),
+                (-3.25, 2.1, 1.34, 6.3, CREASE), (-3.6, 1.55, 1.12, 6.22, SKIN_), (-3.95, 1.2, .96, 6.18, SKIN_), (-4.1, .84, .72, 6.16, CREASE), (-3.9, .7, .62, 6.16, THROAT[0]),
+                (-3.3, .58, .5, 6.18, THROAT[1]), (-2.9, .4, .35, 6.2, THROAT[0]), (-2.6, 0, 0, 6.2, THROAT[1])], 20, .96, .55)
+
+
+EYE, EYES = (1.2, -2.78, 9.2), (1.04, .7, 1.02)
+
+
+def storm_eye(s):
+    ball((s*EYE[0], EYE[1], EYE[2]), EYES, "noteY:eye", (0, 0, s*16), n=12)
+
+
+def storm_pupil(s):
+    with at((s*EYE[0], EYE[1], EYE[2]), (7, 0, s*16-s*24)):
+        ball((0, -.705, 0), (.27, .07, .31), "ink:eye", n=8)
+        ball((-.08, -.765, .12), (.075, .03, .075), "white:eye", n=5)
+
+
+def storm_lids():
     for s in SIDES:
-        c = onface(s*.7, 5.98, .02)
-        ball(c, (.68, .46, .7), "white:eye", (0, 0, s*13), n=13)
-        ball(c+Vector((-s*.13, -.415, -.02)), (.32, .1, .34), "ink:eye", n=10)
-        ball(c+Vector((-s*.13-.1, -.505, .11)), .085, "white", n=6)
-        for x, z, big in [(.24, 6.36, .3), (.56, 6.62, .36), (.92, 6.84, .37), (1.29, 6.86, .32), (1.58, 6.68, .23)]:      # brows of cloud, low in the middle
-            ball(onface(s*x, z, .36), (big, .28, big*.82), "snow:cloth", (0, -s*28, 0), n=8)
-        cord([onface(s*2.25, 5.35, -.12), Vector((s*2.95, -1.85, 5.12)), Vector((s*3.3, -1.95, 4.86)), Vector((s*3.62, -2, 4.75))],
-             [.42, .36, .27, .24], WIND, 8)
-        for j in range(4):                                       # a cuff of cloud
-            q = j*pi/2+.4
-            ball((s*3.5, -1.93+.24*cos(q), 4.77+.27*sin(q)), (.24, .19, .23), "snow:cloth", n=6)
-        ball((s*3.95, -2, 4.72), (.52, .33, .5), "chrome:cloth", n=9)
-        for q in (-.95, -.32, .3, 1.35):
-            ball((s*(3.95+.56*cos(q)), -2.1, 4.72+.59*sin(q)), (.34, .24, .22), "chrome:cloth", (0, -s*math.degrees(q), 0), n=7)
+        with at((s*EYE[0], EYE[1], EYE[2]), (-40, 0, s*16), (1.12, .95, 1.11)):
+            lathe([(.97, .0), (1.05, .02), (1.02, .3), (.82, .62), (.45, .9), (0, 1)], "hideD"+FUZZ, n=10, angle=80)
 
 
-MODELS.update(Tornado_Body=partial(funnel,0), Tornado_Mid=partial(funnel,1),
-              Tornado_Top=partial(funnel,2), Tornado_Face=cloud_face)
+def twine(pts, radii, m, k=9, deep=.24, turn=.42):
+    """A lock of three strands that wind around each other, thin at its end. m: crest and groove."""
+    P, T, X = frames(pts)
+    bm, rows = bmesh.new(), []
+    for i, (p, t, x) in enumerate(zip(P, T, X)):
+        y = t.cross(x)
+        rows.append([bm.verts.new(p+(x*cos(q)+y*sin(q))*radii[i]*(1-deep*(j % 3 == 0))) for j, q in ((j, 2*pi*j/k+turn*i) for j in range(k))])
+    for a, b in zip(rows, rows[1:]):
+        for j in range(k):
+            bm.faces.new((a[j], a[(j+1) % k], b[(j+1) % k], b[j])).material_index = int(j % 3 == 0)
+    bm.faces.new(rows[0][::-1]), bm.faces.new(rows[-1])
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    emit(bm, m, 75)
+
+
+def storm_brow(s):
+    pts = [(.34, -3.4, 9.42), (.62, -3.62, 9.68), (1.15, -3.68, 10.16), (1.85, -3.42, 10.56), (2.5, -2.85, 10.7), (3.0, -2.2, 10.54), (3.27, -1.85, 10.2), (3.25, -1.8, 9.9)]
+    twine([(s*x, y, z) for x, y, z in pts], [.2, .36, .47, .5, .44, .34, .24, .1], ["charcoal"+FUZZ, "ink"+FUZZ])
+
+
+def storm_nose():
+    c = Vector((.06, -3.9, 8.42))
+    def point(a, t, high):
+        h, k = pi*t, 1 if high else .92
+        return c+Vector((1.2*sin(h)*sin(a)*k, -.92*cos(h)*k, .84*sin(h)*cos(a)*k))
+    strands(point, 12, 4, lambda p, n: ("sandstoneD"+FUZZ, "drawers"+FUZZ))
+
+
+def storm_moustache():
+    for s in SIDES:
+        pts = curve([(s*x, y, z) for x, y, z in [(0, -3.45, 8.1), (.9, -3.8, 8.0), (1.9, -3.72, 7.66), (2.9, -3.25, 7.36), (3.8, -2.72, 7.5), (4.28, -2.45, 8.08), (4.02, -2.4, 8.75),
+                                                  (3.42, -2.5, 8.98), (2.98, -2.62, 8.62), (3.14, -2.72, 8.24), (3.45, -2.75, 8.36)]], 2)
+        size = np.interp(np.linspace(0, 10, len(pts)), range(11), [.34, .56, .7, .68, .6, .49, .4, .33, .27, .22, .1])
+        twine(pts, [float(v) for v in size], ["cream"+FUZZ, "beach"+FUZZ])
+
+
+def storm_hand(s):
+    """Open, with the palm to the front."""
+    p = lambda x, y, z: (s*x, y, z)
+    form = S.join(S.ball(p(5.45, -.5, 5.6), (1.12, .8, 1.06)),
+                  S.join(S.rod(p(5.55, -.55, 6), p(5.8, -.75, 7.0), .42, .46), S.ball(p(5.86, -.85, 7.2), .62), k=.25),
+                  S.join(S.rod(p(5.9, -.55, 5.8), p(6.85, -.75, 5.86), .44, .46), S.ball(p(7.0, -.85, 5.86), .66), k=.25),
+                  S.join(S.rod(p(5.8, -.55, 5.3), p(6.5, -.75, 4.5), .42, .44), S.ball(p(6.62, -.85, 4.35), .6), k=.25),
+                  S.join(S.rod(p(5.1, -.65, 5.3), p(4.45, -1.0, 4.98), .38, .4), S.ball(p(4.34, -1.06, 4.95), .52), k=.25), k=.34)
+    clay(form, (-8, -2, 3.4) if s < 0 else (3.5, -2, 3.4), (-3.5, .7, 8.1) if s < 0 else (8, .7, 8.1), "beach"+FUZZ, 480, fine=80)
+
+
+def storm_fist():
+    roll = lambda z, x, r: S.join(S.rod((x-.55, -1.28, z), (x+.5, -1.12, z-.03), r, r*.96), S.rod((x+.5, -1.12, z-.03), (x+.72, -.3, z), r*.96, r*.9), k=.2)
+    form = S.join(S.ball((6, -.35, 7.45), (1.0, .85, 1.25)), S.rod((5.7, -.2, 6.5), (5.5, -.1, 6.2), .8, .7), k=.3)
+    form = S.join(form, roll(8.42, 6.16, .41), roll(7.76, 6.24, .43), roll(7.08, 6.22, .42), roll(6.45, 6.12, .38), S.path([(5.15, -.6, 6.9), (5.02, -1.05, 7.5), (5.2, -1.3, 8.05)], [.42, .43, .4], .2), k=.07)
+    clay(form, (4.2, -2.1, 5.2), (7.6, .9, 9.1), "beach"+FUZZ, 540, fine=84)
+
+
+def storm_arm():
+    # One whirl of an arm around the origin, which lies along z. The arms are as many of these as they need.
+    def point(a, t, high):
+        h = -.56+1.12*t
+        r = (.86 if high else .74)*(1-.25*abs(2*t-1)**3)
+        return r*sin(a), -r*cos(a), h+.12*sin(a)*min(1, 4*t, 4*(1-t))
+    strands(point, 10, 2, lambda p, n: ("tan"+FUZZ, "tarpD"+FUZZ), (0, .28, .72), False)
+
+
+CONE = ((.5, -.75, 10.98), (4, 10, 8))
+
+
+def storm_cone():
+    # Sat on, run over and worn with pride.
+    with at(*CONE):
+        half = [(-1.32, -1.2), (1.28, -1.3), (1.38, 1.15), (-1.2, 1.3)]
+        grid = []
+        for v in np.linspace(0, 1, 5):
+            row = []
+            for u in np.linspace(0, 1, 5):
+                x = (half[0][0]*(1-u)+half[1][0]*u)*(1-v)+(half[3][0]*(1-u)+half[2][0]*u)*v
+                y = (half[0][1]*(1-u)+half[1][1]*u)*(1-v)+(half[3][1]*(1-u)+half[2][1]*u)*v
+                lift = .2*((abs(x)+abs(y))/2.6)**3*(-1 if x*y > 0 else .7)
+                row.append((x, y, .12+lift))
+            grid.append(row)
+        sheet(grid, .2, "orange:plastic", "orange:plastic", "workwear:plastic")
+        dent = lambda a, j, z: (-.09*max(0, cos(a-.7))*(j in (3, 4)), .1*sin(a*2+1)*(j > 5))
+        rows = [(1.02, .1), (.95, .3), (.8, .68), (.74, .72), (.62, 1.18), (.57, 1.22), (.47, 1.6), (.43, 1.72), (.33, 1.7), (.27, 1.3)]
+        with at((.05, 0, 0), (0, 5, 0)):
+            spin(rows, ["workwear:plastic", "orange:plastic", "orange:plastic", "snow:plastic", "orange:plastic", "orange:plastic", "orange:plastic", "workwear:plastic", "coffee:plastic"], 12, dent)
+
+
+def storm_belt():
+    # A road barrier, bent round and bolted together again.
+    n, bm = 24, bmesh.new()
+    rows = [[bm.verts.new(((r+.03*sin(3*a))*sin(a), -(r+.03*sin(3*a))*cos(a), z+.06*sin(2*a+.6))) for a in (2*pi*(i+lean)/n for i in range(n))]
+            for r, z, lean in ((2.4, 2.7, 0), (2.5, 2.78, .1), (2.54, 3.56, 1.5), (2.44, 3.64, 1.6), (2.22, 3.6, 1.6), (2.2, 2.74, 0))]
+    for j in range(6):
+        for i in range(n):
+            a, b = rows[j], rows[(j+1) % 6]
+            bm.faces.new((a[i], a[(i+1) % n], b[(i+1) % n], b[i])).material_index = (i//2) % 2 if j < 3 else 2
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    emit(bm, ["red:paint", "snow:paint", "steel:paint"], 50)
+    for q in (-48, 48, 180):
+        with at((0, 0, 3.17), (0, 0, q)):
+            box((0, -2.58, 0), (.62, .2, 1.2), "steel:metal", .05, (4, 0, 0), 1)
+            for z in (-.34, .34):
+                cyl((0, -2.72+z*.06, z), .13, .14, "chrome:metal", UPRIGHT, 0, 6)
+
+
+MODELS.update(Tornado_Low=partial(swirl, 0, 2.75, 14, 4, 0), Tornado_Waist=partial(swirl, 2.4, 4.35, 16, 3, 2), Tornado_Chest=partial(swirl, 4.0, 5.65, 18, 3, 4),
+              Tornado_Head=storm_head, Tornado_Shout=storm_shout, Tornado_Suck=storm_suck, Tornado_EyeL=partial(storm_eye, 1), Tornado_EyeR=partial(storm_eye, -1),
+              Tornado_PupilL=partial(storm_pupil, 1), Tornado_PupilR=partial(storm_pupil, -1), Tornado_Lids=storm_lids, Tornado_BrowL=partial(storm_brow, 1), Tornado_BrowR=partial(storm_brow, -1),
+              Tornado_Nose=storm_nose, Tornado_Moustache=storm_moustache, Tornado_HandL=partial(storm_hand, 1), Tornado_HandR=partial(storm_hand, -1), Tornado_Fist=storm_fist,
+              Tornado_Arm=storm_arm, Tornado_Cone=storm_cone, Tornado_Belt=storm_belt)
 
 
 def runner_leg(s):

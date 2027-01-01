@@ -57,10 +57,11 @@ def parts(name):
         if name == "Bat":                                            # it hangs from something, so lift it off the ground
             poses = {k: np.array(joints7.shift(0, 0, 2.3)) @ m for k, m in poses.items()}
         return [(f"{name}_{k}", m[:3, :3], tuple(m[:3, 3])) for k, m in poses.items() if (LOCAL / f"models/{name}_{k}.json").exists()]
+    if name in STORM:
+        return storm(name)
     if name in PAIRS:
         return [(f"{name}_{k}", I, (0, 0, 0)) for k in PAIRS[name]]
     wave = {"Gingerbread": PERSON, "Gnome": ("Body", "Head", "LegL", "LegR"),
-            "Tornado": ("Body", "Mid", "Top", "Face"),
             "Octopus": ("Body", "Head", "ForeL", "ForeR", "ArmL", "ArmR", "CurlL", "CurlR"),
             "Frog": ("Body", "Head", "Jaw", "ArmL", "ArmR", "LegL", "LegR"), "Grandma": PERSON,
             "Crocodile": ("Body", "Head", "Jaw", "LegL", "LegR"), "Santa": ("Body", "Head", "Jaw", "ArmL", "ArmR", "ForeL", "ForeR", "LegL", "LegR"), "Rat": ("Body", "Head", "LegL", "LegR"),
@@ -96,6 +97,28 @@ def parts(name):
     if name == "Brainrot":                                          # it never stops talking: the jaw as the game holds it while it hunts
         c, s = math.cos(.4), math.sin(.4)
         out = [(k, np.array([[1, 0, 0], [0, c, -s], [0, s, c]]), (0, -.5+c*.5+s*5.2, 5.2+s*.5-c*5.2)) if k.endswith("Jaw") else (k, m, at) for k, m, at in out]
+    return out
+
+
+STORM = {"Tornado": ("Shout", "Fist"), "TornadoSuck": ("Suck", "HandL")}      # its two moods: the mouth and what the left arm ends in
+
+
+def storm(name):
+    """The tornado as in its picture. Its arms are the same whirl again and again, along a bow from the shoulder to the hand."""
+    I, mouth, left = np.eye(3), *STORM[name]
+    out = [(f"Tornado_{k}", I, (0, 0, 0)) for k in ("Low", "Waist", "Chest", "Head", mouth, "EyeL", "EyeR", "PupilL", "PupilR", "Lids", "Cone", "Belt", "HandR", left)]
+    full = mouth == "Suck"
+    out += [("Tornado_Moustache", I, (0, -.35*full, .3*full)), ("Tornado_Nose", I, (0, -.35*full, .15*full))]      # the cheeks push them up
+    out += [(f"Tornado_Brow{s}", I, (0, 0, .3*full)) for s in "LR"]
+    bows = [((-2.3, .1, 5.3), (-3.4, .1, 6.0), (-4.75, -.35, 5.65)), ((2.2, .1, 5.2), (4.3, .1, 4.9), (5.55, -.1, 6.2)) if left == "Fist" else ((2.3, .1, 5.3), (3.4, .1, 6.0), (4.75, -.35, 5.65))]
+    for a, b, c in np.array(bows):
+        for t in (.1, .36, .62, .88):
+            at, way = a*(1-t)**2+b*2*t*(1-t)+c*t*t, (b-a)*(1-t)+(c-b)*t
+            z = way/np.linalg.norm(way)
+            x = np.cross((0, 1, 0), z)
+            x /= np.linalg.norm(x)
+            size = np.array([1.06-.2*t, 1.06-.2*t, .95])
+            out.append(("Tornado_Arm", np.column_stack([x, np.cross(z, x), z])*size, tuple(at)))
     return out
 
 

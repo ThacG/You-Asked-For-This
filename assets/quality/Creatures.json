@@ -1868,15 +1868,15 @@
    ]
   },
   "Tornado": {
-   "picture": "Concept_Monsters5_A.png",
+   "picture": "Concept_Tornado_B.png",
    "box": [
-    0.023,
-    0.64,
-    0.27,
-    1
+    0.01,
+    0,
+    0.63,
+    0.87
    ],
-   "turn": 15,
-   "height": 12,
+   "turn": 0,
+   "height": 6,
    "class": "normal",
    "rounds": [
     {
@@ -1908,6 +1908,21 @@
       "Ends of loose strands are cut sharply, and the top is a flat lid from above"
      ],
      "stamp": "9a196aa326d3"
+    },
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "the strands look like layered clay, the picture has soft hairy cloud; the dust has to soften the outline in the game"
+     ],
+     "stamp": "ed2b817543fd"
     }
    ]
   },
@@ -3236,6 +3251,35 @@
       "No picture of its own, judged as the white beach it makes"
      ],
      "stamp": "122720bbb129"
+    }
+   ]
+  },
+  "TornadoSuck": {
+   "picture": "Concept_Tornado_B.png",
+   "box": [
+    0.667,
+    0,
+    0.995,
+    0.44
+   ],
+   "turn": 0,
+   "height": 6,
+   "class": "normal",
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "the cheeks are one wide form and less round than the two in the picture; strands look like layered clay; raised brows stand a little off the head at their outer ends"
+     ],
+     "stamp": "5d188552fd8c"
     }
    ]
   }

@@ -17,6 +17,7 @@ local MoodController = require(script.Parent:WaitForChild("MoodController"))
 local Obey = require(Client:WaitForChild("Obey"))
 local Poses = require(Client:WaitForChild("Poses"))
 local Sfx = require(Client:WaitForChild("Sfx"))
+local StormFace = require(Client:WaitForChild("StormFace"))
 local Ui = require(Client:WaitForChild("Ui"))
 local Whirling = require(Run:WaitForChild("Whirling"))
 
@@ -35,10 +36,10 @@ local AWAY = CFrame.new(0, -500, 0)
 
 type Storm = {
 	model: Model, body: BasePart, shape: Whirling.Shape, lands: number, number: number, eye: Vector3, folder: Folder,
-	parts: { BasePart }, frames: { CFrame }, rings: number, bits: number, face: { { part: BasePart, at: Vector3 } }, -- parts: rings first, then what flies around
+	parts: { BasePart }, frames: { CFrame }, rings: number, bits: number, face: StormFace.Face, -- parts: rings first, then what flies around, then the face
 	billows: { ParticleEmitter }, heaps: number, thin: number, map: Instance?, -- billows: one for each band. thin: how see-through they are right now
 	dust: ParticleEmitter, clods: ParticleEmitter, foot: BasePart, wind: ParticleEmitter, box: BasePart, loop: AudioPlayer, sky: ColorCorrectionEffect,
-	siren: boolean, seen: number, swayAt: number, tookAt: number, frame: number, covered: boolean, lookAt: number, links: { RBXScriptConnection },
+	siren: boolean, seen: number, solid: number, swayAt: number, tookAt: number, frame: number, covered: boolean, lookAt: number, watchAt: number, watches: BasePart?, links: { RBXScriptConnection },
 }
 type Flight = { over: number, from: Vector3, to: CFrame, seed: number, by: number, release: Vector3?, flung: boolean }
 local storms: { [Model]: Storm } = {}
@@ -110,6 +111,7 @@ local function billow(band: BasePart, wide: number, tall: number, color: Color3)
 	item.Rotation, item.RotSpeed = NumberRange.new(2, 22), NumberRange.new(0)
 	item.Transparency = NumberSequence.new({ NumberSequenceKeypoint.new(0, 1), NumberSequenceKeypoint.new(0.2, 0.08), NumberSequenceKeypoint.new(0.8, 0.08), NumberSequenceKeypoint.new(1, 1) })
 	item.Color, item.LightInfluence = ColorSequence.new(color), 0.75
+	item.ZOffset = -wide / 2 -- as far back as the middle, so that the dust never hides the face in front of it
 	item.Parent = band
 	return item
 end
@@ -149,7 +151,7 @@ local function make(model: Model, body: BasePart)
 	local ground, billows = soil(body.Position), {}
 	for i = 1, rings do
 		local share = (i - 0.5) / rings
-		local part = band(if share < 0.3 then "Body" elseif share < 0.75 then "Mid" else "Top", folder)
+		local part = band(if share < 0.3 then "Low" elseif share < 0.75 then "Waist" else "Chest", folder)
 		local wide = Whirling.wide(shape, share) * (if i % 2 == 0 then 1.12 else 1)
 		part.Size = Vector3.new(wide, tall * 1.7, wide) -- they overlap, so no light falls through between them
 		part.Transparency = 1
@@ -163,14 +165,15 @@ local function make(model: Model, body: BasePart)
 		quiet(part, folder)
 		parts[rings + i] = part
 	end
-	local face = {}
-	local look = CreatureArt.pieces("Tornado", "Face")
-	local first = look[1] and look[1].at.Position or Vector3.zero
-	for _, piece in look do
-		local more = shape.base / 2.4 / math.max(piece.part.Size.X, 0.5) * (if #look > 1 then 0.4 else 1)
-		piece.part.Size *= more
-		quiet(piece.part, folder)
-		table.insert(face, { part = piece.part, at = (piece.at.Position - first) * more })
+	local face = StormFace.make(shape.high, shape.small, few(), function(height: number): number
+		return Whirling.wide(shape, height / shape.high) / 2 * 1.12
+	end, function(part: BasePart)
+		quiet(part, folder)
+	end)
+	StormFace.Shout(face, (model:GetAttribute("Lands") :: number) + GROW) -- his entrance
+	table.move(face.parts, 1, #face.parts, #parts + 1, parts)
+	for i = #frames + 1, #parts do
+		frames[i] = AWAY
 	end
 	local foot, box = unseen("Foot", Vector3.new(shape.base * 2.4, 1, shape.base * 2.4), folder), unseen("Streaks", Vector3.new(4, 14, 1), folder)
 	-- The skirt: dust that jumps up where it touches the ground and rolls away to all sides.
@@ -196,12 +199,14 @@ local function make(model: Model, body: BasePart)
 	local storm: Storm = {
 		model = model, body = body, shape = shape, lands = model:GetAttribute("Lands") :: number, number = get("Storm", 1), eye = body.Position - Vector3.yAxis * 1.5, folder = folder,
 		parts = parts, frames = frames, rings = rings, bits = bits, face = face, billows = billows, heaps = if few() then FEWER else HEAPS, thin = 0, map = model.Parent, dust = dust, clods = clods, foot = foot, wind = Fx.Wind(box), box = box, loop = loop, sky = sky,
-		siren = false, seen = -1, swayAt = 0, tookAt = 0, frame = 0, covered = false, lookAt = 0, links = {},
+		siren = false, seen = -1, solid = -1, swayAt = 0, tookAt = 0, frame = 0, covered = false, lookAt = 0, watchAt = 0, watches = nil, links = {},
 	}
 	storms[model] = storm
 	paint(storm)
 	table.insert(storm.links, model:GetAttributeChangedSignal("Took"):Connect(function()
 		paint(storm)
+		local words = model:GetAttribute("Took") :: string?
+		StormFace.Took(face, workspace:GetServerTimeNow(), if words and words ~= "" then string.split(words, ",")[1] else nil)
 		if os.clock() - storm.tookAt > 0.8 then
 			storm.tookAt = os.clock()
 			Sfx.at(storm.eye + Vector3.yAxis * 5, "TornadoLift", 0.5, 120, random:NextNumber(0.95, 1.15))
@@ -210,6 +215,27 @@ local function make(model: Model, body: BasePart)
 	table.insert(storm.links, model:GetAttributeChangedSignal("Tore"):Connect(function()
 		Sfx.at(storm.eye + Vector3.yAxis * 6, "HouseTear", 0.9, 180, random:NextNumber(0.9, 1.1))
 	end))
+end
+
+-- Whom his eyes follow: somebody who circles around him, or else whoever is closest.
+local function watch(storm: Storm): Vector3?
+	local body = storm.watches
+	if os.clock() > storm.watchAt then
+		storm.watchAt = os.clock() + 0.3
+		local best = FAR
+		body = nil
+		for _, who in Players:GetPlayers() do
+			local root = who.Character and who.Character.PrimaryPart
+			if root then
+				local away = if who:GetAttribute("Whirled") and who:GetAttribute("WhirlBy") == storm.number then 0 else (root.Position - storm.eye).Magnitude
+				if away < best then
+					best, body = away, root
+				end
+			end
+		end
+		storm.watches = body
+	end
+	return if body then body.Position else nil
 end
 
 local function draw(storm: Storm, dt: number)
@@ -264,11 +290,15 @@ local function draw(storm: Storm, dt: number)
 	local clear = if hidden then 1 else 1 - (1 - bare) * grown * (if down then 0.4 else 1) * (1 - thin * 1.2)
 	if math.abs(clear - storm.seen) > 0.01 then
 		storm.seen = clear
-		for i = 1, storm.rings do
-			storm.parts[i].Transparency = clear
+		for i = 1, storm.rings do -- where the head is, the funnel leaves room for it
+			storm.parts[i].Transparency = if StormFace.covers(storm.face.scale, shape.high * (i - 0.5) / storm.rings) then 1 else clear
 		end
-		for _, piece in storm.face do
-			piece.part.Transparency = if hidden then 1 else math.max(0, 1 - grown)
+	end
+	local solid = if hidden then 1 else 1 - grown
+	if storm.solid ~= solid then
+		storm.solid = solid
+		for _, piece in storm.face.parts do
+			piece.Transparency = solid
 		end
 	end
 	for i, item in storm.billows do
@@ -301,12 +331,12 @@ local function draw(storm: Storm, dt: number)
 			storm.frames[storm.rings + i] = AWAY
 		end
 	end
+	local bend = 0.6 * shape.high * lean -- as much as the funnel bends at the height of the face
+	StormFace.draw(storm.face, {
+		eye = eye + Vector3.yAxis * above, lean = Vector3.new(math.sin(now % 3600 * 0.8 + 1.56) * bend, 0, math.cos(now % 3600 * 0.6 + 1.2) * bend), look = storm.body.CFrame.LookVector,
+		target = watch(storm), now = now, dt = if close then dt else dt * 4, spin = spin, down = down, calm = calm,
+	}, storm.frames, storm.rings + storm.bits)
 	workspace:BulkMoveTo(storm.parts, storm.frames, Enum.BulkMoveMode.FireCFrameChanged)
-	local look = storm.body.CFrame.LookVector
-	local front = CFrame.lookAlong(eye + Vector3.yAxis * (shape.high * 0.34 + above) + look * (Whirling.wide(shape, 0.34) / 2 - 0.4), look)
-	for _, piece in storm.face do
-		piece.part.CFrame = front * CFrame.new(piece.at) * CFrame.Angles(0.05 * math.sin(now * 1.7), 0, 0)
-	end
 	local share = if hidden then 0 elseif grown > 0.6 then part * (if down then 0.3 else 1) else 0 -- the skirt only starts when it touches the ground
 	if share > 0 and storm.dust.Rate == 0 and not down and away < GONE and not calm then
 		storm.dust:Emit(math.ceil(10 * share)) -- the moment it lands
@@ -332,6 +362,11 @@ local function carry(now: number)
 			flight = { over = over, from = who:GetAttribute("WhirlFrom") :: Vector3, to = who:GetAttribute("WhirlTo") :: CFrame, seed = (who:GetAttribute("WhirlSeed") or 0) :: number, by = (who:GetAttribute("WhirlBy") or 1) :: number, flung = false }
 			flights[who] = flight
 			Sfx.at(flight.from, "TornadoLift", 1, 140)
+			for _, one in storms do
+				if one.number == flight.by then
+					StormFace.Took(one.face, now)
+				end
+			end
 			if who == me then
 				rested = over + 12
 			end
@@ -349,6 +384,7 @@ local function carry(now: number)
 		local at = Whirling.at(storm.shape, flight.from, storm.eye, flight.to.Position, since, flight.seed, flight.release, calm)
 		if since >= Whirling.Circles and not flight.flung then
 			flight.flung, flight.release = true, at
+			StormFace.Shout(storm.face, now)
 			Sfx.at(at, "TornadoFling", 1, 160)
 		end
 		-- Others tumble. Your own body does not, because your eyes are in it.
