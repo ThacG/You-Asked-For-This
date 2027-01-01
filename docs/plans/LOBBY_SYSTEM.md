@@ -239,6 +239,10 @@ The server sets every value. These places have to read it. Lines are from 31 Dec
 
 Take an ID out of `Shop.Waiting` once it can be seen or felt. Nothing in that list can be bought.
 
+### Keys
+
+Nothing names a key or a button in code. `src/common/client/Keys.luau` knows what each player has chosen: `Keys.attach(action, "KeyDrop")` for an InputAction, `Keys.code("PadDrop")` to compare, `Keys.name` and `Keys.sign` for labels, `Keys.follow(draw)` to draw them again. Prompts keep E, F and R and X, Y and B on the server, every client puts its own there. A setting of the kind Key is for keyboards, Pad for controllers and Spot for a thumb button, which `Thumbs.place` puts where it belongs and `ThumbView` moves. To add one: a line in `Settings.List`. A controller has 13 buttons to choose from and each has exactly one job, so a new action there has to share one.
+
 ### Settings
 
 | Setting | Files that must read it |

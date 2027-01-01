@@ -59,7 +59,7 @@ Nothing in here can be bought. The numbers are in [progression](plans/PROGRESSIO
 
 - **Experience** comes from contracts, more for harder and deeper ones. A failed one still brings a third. Side jobs and the contract of the day bring some, too. Nothing else does: the index, the time clock and the tutorial pay money and things, never experience.
 - **100 levels**, from Intern to The Boss, and golden stars after that. Every level pays money. Some bring supplies, titles, lamps, decorations and more stands for the office. Rewards come by themselves.
-- **Index:** items, mutations, monsters, objectives, problems and secrets. An entry stays hidden until they brought it home, met it or did it, and then it pays once. The page of a place only appears once they worked there, or own something from there. Until then one dark page stands for all the others, without saying how many. A thing counts for whoever has it in their hands or locker at the end, out of the cargo for whoever picked it up first.
+- **Index:** items, mutations, monsters, objectives, problems and secrets. An entry stays hidden until they brought it home, met it or did it, and then it pays once. The page MAPS has one card for every place. It stays "???" until they worked there, or own something from there. Then it shows the name, how often they worked there and how much they found, and opens the items of that place. A thing counts for whoever has it in their hands or locker at the end, out of the cargo for whoever picked it up first.
 - **Full pages help:** each one makes everything sell for 2% more, up to 30%. A full page of a place makes better finds there likelier. Collecting mutations makes mutations likelier. Of a crew, the best bonus counts for everybody.
 - **Crew awards:** after a run everybody gets one or more friendly titles for what they did.
 
@@ -288,7 +288,7 @@ Held back outside Studio until the models are there. Until then the words mean w
 - **Loudspeaker** (problem): every 30 seconds it says what somebody is doing and where, also in writing, and hunters go there. Turn one of the horns around, and the next one is about the opposite corner.
 - **Quiz** (problem): every 50 seconds a picture question for 8 seconds. Stand left or right, and most people decide. Right gives 15 seconds more, for everything in the contract. Wrong, or nobody, is a buzzer heard 150 studs.
 - **Meeting** (problem): every 45 seconds a phone rings, four times, louder each time. Standing still takes the call. Press "Mm-hm" three times when it lights up. Hunters nearby wait politely meanwhile. Three slips or hanging up, and every phone rings.
-- **Keys:** R points (right on the cross of a controller). Q throws the snowball and says "Mm-hm" (right on the cross), X hangs up (left on the cross). All of them are buttons on the screen too.
+- **Keys:** R points (right on the cross of a controller). Q throws the snowball and says "Mm-hm" (right on the cross), X hangs up (left on the cross). All of them are buttons on the screen too. These are the keys everybody starts with. In the settings every key and every button of a controller can be changed, and on a touch screen sprint, sneak, drop, torch and point can be moved and made smaller or larger.
 
 ## Items
 
