@@ -26,6 +26,16 @@ For whoever adds a target, a monster, a problem or a place, person or agent. One
 - Names of characters and brands that belong to somebody else may be understood as a word (`meant` in Blanks), but they are never printed and never copied.
 - Test with `sh scripts/luau/test.sh`, then look at it in Studio beside a player.
 
+## Optional modules
+
+ServerScriptService.Extras may hold modules called `Talk`, `Run` and `Lobby`. They lie outside Git, [extras.py](../scripts/publish/extras.py) packs them, and the game builds, runs and passes its tests without them.
+
+- The game calls them through [Extras.luau](../src/common/server/Extras.luau). A missing module, a missing function or an error in one changes nothing.
+- Hooks of `Run`: Start, Arrive, Depart, Read, Swap, Phase, Kind, Map, Load, Open, Struck, Step, Close, Unload. Hooks of `Lobby`: Start, Arrive, Depart, Step, Page, Leaves, Sold, Launch, Room.
+- Things and rewards of their own get kinds that begin with `X_`, see [Rows.luau](../src/common/shared/Rows.luau). They never stand in one of our lists, so nothing can roll or sell them by accident.
+- Clients only draw what the server sends at that moment: [Notes.luau](../src/common/server/Notes.luau) for a line, a paper or a sound, and attributes and tags on models.
+- Tests: `extras` uses made-up modules. Modules that bring a tests folder are tested as `extras-<name>`.
+
 ## Traps found the hard way
 
 - **Never use a rounded number as a text key.** `math.round(-0.3)` prints as `-0`, which is another key than `0`. That filled half of the middle of every cavern with rock, from the door of the capsule on. Use a whole number as the key, such as `cell` in [Rock.luau](../src/run/server/Maps/Rock.luau), or add 0 first.
