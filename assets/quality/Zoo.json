@@ -358,6 +358,153 @@
      "stamp": "2917b7117d34"
     }
    ]
+  },
+  "LookoutTower": {
+   "picture": "Concept_Zoo_Models1.png",
+   "class": "normal",
+   "most": 8000,
+   "turn": -24,
+   "box": [
+    0.82969,
+    0.00833,
+    0.98125,
+    0.29444
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.7,
+      "surface": 8.7,
+      "clean": 8.5
+     },
+     "faults": [
+      "The stairs run inside because the map climbs there, the sheet shows one stair outside, and the roof is flatter than the straw cone of the sheet"
+     ],
+     "stamp": "0a4b5f8e9413"
+    }
+   ]
+  },
+  "ReptileHouse": {
+   "picture": "Concept_Zoo_Models1.png",
+   "class": "normal",
+   "most": 8000,
+   "turn": 0,
+   "box": [
+    0.19219,
+    0.56111,
+    0.41406,
+    0.75556
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.9,
+      "match": 8.4,
+      "detail": 8.7,
+      "surface": 8.8,
+      "clean": 8.5
+     },
+     "faults": [
+      "The middle bay is the open way into the dark room, so only two lit windows face the front instead of three"
+     ],
+     "stamp": "eabb8ff1f2ea"
+    }
+   ]
+  },
+  "MonkeyHut": {
+   "picture": "Concept_Zoo_Models1.png",
+   "class": "normal",
+   "most": 7500,
+   "turn": -14,
+   "box": [
+    0.41563,
+    0.54722,
+    0.62969,
+    0.75556
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.3,
+      "detail": 8.6,
+      "surface": 8.7,
+      "clean": 8.5
+     },
+     "faults": [
+      "The roof is flat on top so that a monkey can sit there, which makes it look like a cap instead of the pointed straw cone"
+     ],
+     "stamp": "6da37bc2efe5"
+    }
+   ]
+  },
+  "MonkeyTyre": {
+   "picture": "Concept_Zoo_Models1.png",
+   "class": "normal",
+   "most": 500,
+   "turn": -20,
+   "hangs": true,
+   "swims": true,
+   "box": [
+    0.56875,
+    0.61667,
+    0.60313,
+    0.72778
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.6,
+      "detail": 8.1,
+      "surface": 8.3,
+      "clean": 8.6
+     },
+     "faults": [
+      "The tread of the tyre is smooth, without grooves"
+     ],
+     "stamp": "e8a04f81466b"
+    }
+   ]
+  },
+  "HabitatSign": {
+   "picture": "Concept_Zoo_A.png",
+   "class": "normal",
+   "most": 1500,
+   "turn": -20,
+   "box": [
+    0.23438,
+    0.70833,
+    0.32422,
+    0.93056
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.7,
+      "match": 8.0,
+      "detail": 8.3,
+      "surface": 8.5,
+      "clean": 8.5
+     },
+     "faults": [
+      "Neither picture shows a sign, it is made up out of the logs, straw and green iron paint of the other pieces"
+     ],
+     "stamp": "327b768a4ea4"
+    }
+   ]
   }
  },
  "map": {

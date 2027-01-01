@@ -19,13 +19,13 @@ Everything in the game with its rating, worst first. Written by `scripts/quality
 | --- | ---: | ---: | ---: | ---: | ---: |
 | [Places](#places) | 29 | 8.5 | 29 | 0 | 0 |
 | [Characters](#characters) | 121 | 8.3 | 121 | 0 | 0 |
-| [Models](#models) | 1475 | 8.2 | 1230 | 0 | 0 |
+| [Models](#models) | 1480 | 8.2 | 1235 | 0 | 0 |
 | [Screens](#screens) | 38 | 8.7 | 38 | 0 | 0 |
 | [Effects](#effects) | 20 | 8.5 | 20 | 0 | 0 |
 | [Film](#film) | 1 | 8.0 | 1 | 0 | 0 |
 | [Sounds](#sounds) | 476 | 8.2 | 435 | 0 | 0 |
 | [Music](#music) | 26 | 8.1 | 26 | 0 | 0 |
-| [Concept art](#concept-art) | 205 | 8.9 | 205 | 0 | 0 |
+| [Concept art](#concept-art) | 206 | 8.9 | 206 | 0 | 0 |
 
 ## Make these again first
 
@@ -831,12 +831,14 @@ Average 8.7 · [picture](../assets/previews/sheets/Beach.jpg)
 
 ### Zoo
 
-Average 8.9
+Average 8.8
 
 | Mark | Models |
 | ---: | --- |
-| **8.4** | Zoo Gate |
-| **8.7** | Hippo Jaw |
+| **8.4** | Zoo Gate, Habitat Sign |
+| **8.5** | Monkey Tyre |
+| **8.6** | Lookout Tower, Monkey Hut |
+| **8.7** | Hippo Jaw, Reptile House |
 | **8.8** | Hippo, Stone Elephant, Zoo Booth |
 | **9** | Zoo Giraffe, Zoo Flamingo, Sleeping Lion, Zoo Aviary |
 | **9.1** | Giraffe Neck, Zoo Meerkat, Lion Head |
@@ -1555,6 +1557,7 @@ Pictures from before the gate are not listed. Every new one is rated before anyt
 | **9** | [Effect Gear Overtime A](../assets/previews/Concept_Effect_GearOvertime_A.png) | the toner wake is as large as the tapes | gate |
 | **9** | [Effect Gear Stamp A](../assets/previews/Concept_Effect_GearStamp_A.png) | the ink jets are as large as the stamp and fill a third of the picture | gate |
 | **9** | [Effect Gear Swap A](../assets/previews/Concept_Effect_GearSwap_A.png) | The arriving shapes stand in the air beside the corner marks | gate |
+| **9** | [Effect Huge Colossus A](../assets/previews/Concept_Effect_HugeColossus_A.png) | the snore is a strong green and could be read as gas, make it pale. The guest sits on the head instead of the bench | gate |
 | **9** | [Farm Feed Store](../assets/previews/Concept_Farm_FeedStore.png) | the shop is drawn smaller than the 36 studs it needs inside | gate |
 | **9** | [Finds Models](../assets/previews/Concept_Finds_Models.png) | The lace cloth and the vines need simple cards or a cut-out picture, or they cost too many triangles. | gate |
 | **9** | [Forest A](../assets/previews/Concept_Forest_A.png) | tiny garbled sign on the front of the bus, leave it blank in the model | gate |

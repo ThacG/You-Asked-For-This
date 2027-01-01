@@ -111,7 +111,7 @@ def sag(a, b, drop, r=.13, m=ROPE, k=4, n=6):
     sweep([a.lerp(b, i / n) - Z * drop * sin(pi * i / n) for i in range(n + 1)], r, m, k, caps=False, angle=70)
 
 
-def thatch(c, R, h, top=.5, layers=4, n=22, hang=.9, square=0., under=True, ms=(TH, THB, THL)):
+def thatch(c, R, h, top=.5, layers=4, n=22, hang=.9, square=0., under=True, ms=(TH, THB, THL), jag=.3):
     """A roof of straw in layers that hang over each other with a ragged edge. c: the middle of the eaves. square 0 is round."""
     c = Vector(c)
     def ring(r, z, jag=0., off=0):
@@ -128,11 +128,22 @@ def thatch(c, R, h, top=.5, layers=4, n=22, hang=.9, square=0., under=True, ms=(
         r0, z0 = prof(t0)
         r1, z1 = prof(t1)
         rm, zm = prof((t0 + t1) / 2)
-        low = ring(r0 * 1.02 + .1, z0 - hang * (.75 if l else 1), .2, l % 2 * .5)
+        low = ring(r0 * 1.02 + .1, z0 - hang * (.75 if l else 1), jag, l % 2 * .5)
         inner = [c + (v - c) * .93 + Z * (v.z - c.z) * .07 + Z * .12 for v in low]
         rows = [inner, low, ring(rm * 1.0 + .2, zm + .22, .05, l % 2 * .5), ring(r1 * .99 + .03, z1 + .08, .02, l % 2 * .5)]
         tint = [rnd.choice(ms) for _ in range(n)]
         grid(rows, lambda i, j: THD if i == 0 else tint[j], 45, True)
+        for i in range(n):                                    # bundles that hang out below the edge
+            a, b = low[i], low[(i + 1) % n]
+            way = (a + b) / 2 - c
+            way.z = 0
+            for u, v in ((0, .55), (.45, 1)):
+                p, q = a.lerp(b, u), a.lerp(b, v)
+                t = (p + q) / 2 - Z * hang * rnd.uniform(.35, .75) + way.normalized() * rnd.uniform(-.05, .12)
+                up = Z * .12
+                skin([((p + up, q + up, t), way)], rnd.choice(ms), 45)
+                if l == 0:
+                    skin([((p + up, q + up, t), -way)], THD, 45)
     z = prof(1)
     lathe([(top + .25, z[1] - .15), (top + .32, z[1] + .1), (top * .8, z[1] + .3), (0, z[1] + .36)], THL, tuple(c), n=10, angle=60)
     if under:                                                 # the dark inside

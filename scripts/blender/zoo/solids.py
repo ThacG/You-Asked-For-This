@@ -15,7 +15,7 @@ ZooAviary 64 64 48 20000 Fixed Glass 3E6B52 28 2 292 206 8
 ZooGate 26 3 16 3000 Fixed Metal 3E6B52 312 24 556 206 0
 StoneElephant 9 8 13 3000 Fixed Stone 9A968C 596 6 768 210 -55
 ZooBooth 10 10 14 3000 Firm Wood B5483A 840 8 1020 212 0
-LookoutTower 14 14 30 8000 Fixed Wood 8A6540 1062 6 1256 212 24
+LookoutTower 14 14 33 8000 Fixed Wood 8A6540 1062 6 1256 212 24
 Hippo 16 24 13 8000 Fixed Plastic 8C7C88 48 228 250 390 -52
 HippoJaw 11 11 5 3000 Fixed Plastic 8C7C88 156 228 250 320 -52
 ZooGiraffe 8 16 14 5000 Fixed Plastic D9A24A 328 200 436 392 -40
@@ -28,7 +28,7 @@ LionCave 30 20 16 8000 Fixed Stone 8E8C88 0 410 244 544 0
 MeerkatMound 20 16 7 3000 Fixed Stone C9A06A 1042 426 1276 544 0
 ReptileHouse 34 14 13 8000 Fixed Wood 5E7A4A 246 404 530 544 0
 MonkeyHut 24 18 18 7500 Fixed Wood 8A6540 532 394 806 544 14
-MonkeyTyre 4 1.4 4 500 Light Plastic 2E2E32 728 444 772 524 20
+MonkeyTyre 4 1.4 12.4 500 Light Plastic 2E2E32 728 444 772 524 20
 IceRock 24 16 12 5000 Fixed Stone CFE6EE 806 394 1040 544 0
 ZooEngine 6 14 9 8000 Fixed Metal B5342C 28 548 242 712 58
 ZooWagon 6 11 5 3000 Fixed Metal 2F7F5C 284 584 520 706 62
@@ -68,7 +68,7 @@ def tower():
     angle = math.degrees(math.atan2(6, 7))
     long, thick = math.hypot(6, 7), .6
     drop = thick / 2 / math.cos(math.radians(angle))
-    out = [st(a * 6.5, 14, b * 6.5, 1, 28, 1) for a in S for b in S] + [st(0, 29, 0, 14, 2, 14)]
+    out = [st(a * 6.5, 15, b * 6.5, 1, 30, 1) for a in S for b in S] + [st(0, 31.5, 0, 14, 3, 14)]       # six studs above the deck, so that people fit
     flights = [(5.25, 0, angle, 0), (0, -5.25, 0, -angle), (-5.25, 0, -angle, 0), (0, 5.25, 0, angle)]
     for i, (x, z, tx, tz) in enumerate(flights):
         out.append(st(x, 6 * i + 3 - drop, z, 3.5 if tx else long, thick, long if tx else 3.5, tx, tz))
@@ -105,11 +105,11 @@ BOX = {
     "ZooStaffDoor": [st(a * 3.5, 4.5, 0, 1, 9, 2) for a in S] + [st(0, 9.4, 0, 8, 1.2, 2)],
 }
 # One box for the planner, where people can walk into the model.
-BLOCK = {"LookoutTower": st(0, 15, 0, 14, 30, 14), "Hippo": st(0, 6.5, 0, 15, 13, 24), "LionCave": st(0, 8, 0, 30, 16, 20), "MeerkatMound": st(0, 3.5, 0, 20, 7, 16), "IceRock": st(0, 6, 0, 24, 12, 16)}
+BLOCK = {"LookoutTower": st(0, 16.5, 0, 14, 33, 14), "Hippo": st(0, 6.5, 0, 15, 13, 24), "LionCave": st(0, 8, 0, 30, 16, 20), "MeerkatMound": st(0, 3.5, 0, 20, 7, 16), "IceRock": st(0, 6, 0, 24, 12, 16)}
 # Where the parts with a life of their own are on the model they belong to, in Studio axes as in ZooController: the hinge, the turn around X in
 # radians (the pose of the pictures) and the way from the hinge to the origin of the part.
 HINGES = {"HippoJaw": ("Hippo", (0, 5, 4), -.95, (0, 0, 5.5)), "GiraffeNeck": ("ZooGiraffe", (0, 13, 5), .35, (0, 0, 0)), "LionHead": ("SleepingLion", (4, 3, 3), 0, (0, -2.5, 1.5)),
-          "MonkeyTyre": ("MonkeyHut", (0, 13, 14), 0, (0, -12, 0)), "GateLeverArm": ("GateLever", (0, 2, 0), .6, (0, 0, 0))}
+          "MonkeyTyre": ("MonkeyHut", (0, 13, 9), 0, (0, -12, 0)), "GateLeverArm": ("GateLever", (0, 2, 0), .6, (0, 0, 0))}
 SQUARE = ("ZooAviary",)
 HANGS = (*HINGES, "ZooFlamingo")
 # what has to stay empty, measured in the finished mesh by go.py --audit: (x0, x1), (y0, y1), (z0, z1) in Blender axes
