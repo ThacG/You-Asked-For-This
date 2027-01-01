@@ -4,6 +4,10 @@
   "Concept_Airport_Models1.png": [
    1280,
    720
+  ],
+  "Concept_Items_Airport.png": [
+   1280,
+   720
   ]
  },
  "models": {
@@ -343,6 +347,66 @@
     625
    ],
    "turn": 22
+  },
+  "BeltCase1": {
+   "class": "normal",
+   "most": 2000,
+   "px": [
+    8,
+    445,
+    262,
+    640
+   ],
+   "turn": -24,
+   "picture": "Concept_Items_Airport.png"
+  },
+  "BeltCase2": {
+   "class": "normal",
+   "most": 2000,
+   "px": [
+    262,
+    400,
+    512,
+    635
+   ],
+   "turn": -22,
+   "picture": "Concept_Items_Airport.png"
+  },
+  "BeltCase3": {
+   "class": "normal",
+   "most": 2000,
+   "px": [
+    518,
+    425,
+    728,
+    640
+   ],
+   "turn": 0,
+   "picture": "Concept_Items_Airport.png"
+  },
+  "BeltCase4": {
+   "class": "normal",
+   "most": 2000,
+   "px": [
+    728,
+    430,
+    992,
+    622
+   ],
+   "turn": -24,
+   "picture": "Concept_Items_Airport.png"
+  },
+  "RingingCase": {
+   "class": "normal",
+   "most": 3000,
+   "px": [
+    975,
+    362,
+    1275,
+    655
+   ],
+   "turn": -24,
+   "picture": "Concept_Items_Airport.png"
   }
  }
 }

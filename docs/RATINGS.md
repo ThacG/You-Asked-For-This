@@ -19,13 +19,13 @@ Everything in the game with its rating, worst first. Written by `scripts/quality
 | --- | ---: | ---: | ---: | ---: | ---: |
 | [Places](#places) | 26 | 8.5 | 26 | 0 | 0 |
 | [Characters](#characters) | 88 | 8.3 | 88 | 0 | 0 |
-| [Models](#models) | 1302 | 8.2 | 1058 | 0 | 0 |
+| [Models](#models) | 1313 | 8.2 | 1069 | 0 | 0 |
 | [Screens](#screens) | 30 | 8.8 | 30 | 0 | 0 |
 | [Effects](#effects) | 13 | 8.3 | 13 | 0 | 0 |
 | [Film](#film) | 1 | 8.0 | 1 | 0 | 0 |
-| [Sounds](#sounds) | 342 | 8.1 | 279 | 8 | 37 |
+| [Sounds](#sounds) | 342 | 8.1 | 281 | 8 | 35 |
 | [Music](#music) | 26 | 8.1 | 26 | 0 | 0 |
-| [Concept art](#concept-art) | 154 | 8.9 | 154 | 0 | 0 |
+| [Concept art](#concept-art) | 158 | 8.9 | 158 | 0 | 0 |
 
 ## Make these again first
 
@@ -259,9 +259,11 @@ Average 8.0
 | **8** | Coupons, Wet Sign, Cake, Suggestions, Weekend, Supermarket Fragile, School Glow, School Fragile, Castle Roll, Castle Loud, Castle Heavy, Museum Loud, Prison Glow, Prison Treasure, Station Loud, Station Heavy, Mansion Roll, Mansion Loud, Forest Loud, Forest Heavy, Forest Treasure, City Loud, City Glow, Beach Loud, Beach Treasure, Circus Loud, Farm Loud, Graveyard Fragile, Cavern Glow, Cavern Heavy, Cavern Fragile, Cavern Treasure, Tool Cover, Tool Prism |
 | **8.1** | Tool Net, Tool Lunchbox, Tool Basket, Tool Wrench, Tool Stick, Tool Net Cast, Arctic Glow, Arctic Heavy, Candyland Loud, Candyland Fragile, Volcano Glow, Volcano Fragile, Volcano Treasure, Moon Glow, Moon Heavy |
 | **8.2** | Stapler, Reply All, Parking, Printer, Supermarket Loud, Supermarket Glow, Supermarket Treasure, Backrooms Glow, Backrooms Heavy, Backrooms Treasure, School Loud, School Heavy, School Treasure, Hospital Loud, Hospital Treasure, Castle Treasure, Museum Heavy, Mansion Glow, Forest Roll, City Treasure, Circus Roll, Desert Heavy, Farm Fragile, Cavern Loud, Tool Camera, Tool Cover On, Tool Key, Arctic Roll, Candyland Treasure, Hotel Roll, Hotel Fragile, Volcano Heavy, Warm Egg, Moon Fragile, Underwater Loud, Underwater Glow, Underwater Fragile |
-| **8.3** | Tool Whistle, Tool Horn, Tool Detector, Arctic Loud, Arctic Fragile, Candyland Roll, Hotel Loud, Hotel Glow, Hotel Heavy, Hotel Treasure, Volcano Loud, Moon Crystal, Moon Roll, Underwater Heavy, Underwater Treasure |
-| **8.4** | Circus Treasure, Tool Rack, Photo Frame, Arctic Treasure, Candyland Glow, Candyland Heavy, Volcano Roll, Moon Treasure, Underwater Roll |
+| **8.3** | Tool Whistle, Tool Horn, Tool Detector, Arctic Loud, Arctic Fragile, Candyland Roll, Hotel Loud, Hotel Glow, Hotel Heavy, Hotel Treasure, Volcano Loud, Moon Crystal, Moon Roll, Underwater Heavy, Underwater Treasure, Airport Roll |
+| **8.4** | Circus Treasure, Tool Rack, Photo Frame, Arctic Treasure, Candyland Glow, Candyland Heavy, Volcano Roll, Moon Treasure, Underwater Roll, Airport Loud, Airport Glow, Airport Treasure |
+| **8.5** | Airport Fragile |
 | **8.6** | Moon Loud |
+| **8.7** | Airport Heavy |
 
 ### Hospital
 
@@ -441,18 +443,6 @@ Average 8.4
 | **9** | Circus Tent, Circus Lantern |
 | **9.2** | Star Drum |
 
-### Airport
-
-Average 8.4
-
-| Mark | Models |
-| ---: | --- |
-| **8** | Carousel Ring, Carousel Rubber, Hatch Lamp, Gate Lamp |
-| **8.2** | Belt Straight Rubber, Belt Corner Rubber, Hatch Strips, Arch Lamp, Control Lever |
-| **8.4** | Belt Straight, Belt Corner, Belt Hatch, Check In Desk, Flap Board, Gate Seats, Gate Leaf, Boarding Bridge, Baggage Cart, Luggage Pile, Rope Posts |
-| **8.6** | Metal Arch, Scanner Tunnel, Gate Door, Baggage Tug, Stair Truck, Luggage Cart, Sweets Cabinet, Control Desk, Old Airliner |
-| **9** | Baggage Tower |
-
 ### Boss
 
 Average 8.4
@@ -498,6 +488,20 @@ Average 8.4
 | **8.6** | Grave Leaning, Grave Double, Grave Obelisk, Cypress Tree |
 | **8.7** | Grave Round, Grave Fence, Grave Lantern |
 | **9** | Chapel |
+
+### Airport
+
+Average 8.4
+
+| Mark | Models |
+| ---: | --- |
+| **8** | Carousel Ring, Carousel Rubber, Hatch Lamp, Gate Lamp |
+| **8.2** | Belt Straight Rubber, Belt Corner Rubber, Hatch Strips, Arch Lamp, Control Lever |
+| **8.3** | Belt Case 4 |
+| **8.4** | Belt Straight, Belt Corner, Belt Hatch, Check In Desk, Flap Board, Gate Seats, Gate Leaf, Boarding Bridge, Baggage Cart, Luggage Pile, Rope Posts, Belt Case 1 |
+| **8.5** | Belt Case 3 |
+| **8.6** | Metal Arch, Scanner Tunnel, Gate Door, Baggage Tug, Stair Truck, Luggage Cart, Sweets Cabinet, Control Desk, Old Airliner, Belt Case 2, Ringing Case |
+| **9** | Baggage Tower |
 
 ### Museum
 
@@ -832,7 +836,6 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **7.6** | Dinosaur Snap | Astra: heavier jaw collision, more displaced air | Astra |
 | **–** | Basket Drop | nobody has judged it yet | computer |
 | **–** | Card Out | nobody has judged it yet | computer |
-| **–** | Catalog Open | nobody has judged it yet | computer |
 | **–** | Clipboard Open | nobody has judged it yet | computer |
 | **–** | Closing Backrooms | nobody has judged it yet | computer |
 | **–** | Closing Hospital | nobody has judged it yet | computer |
@@ -856,7 +859,6 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **–** | Tab Pull 3 | nobody has judged it yet | computer |
 | **–** | Tornado Loop | nobody has judged it yet | computer |
 | **–** | Type Key 2 | nobody has judged it yet | computer |
-| **–** | Type Key 3 | nobody has judged it yet | computer |
 | **–** | Type Key 4 | nobody has judged it yet | computer |
 | **–** | Type Key 5 | nobody has judged it yet | computer |
 | **–** | Ui Close | nobody has judged it yet | computer |
@@ -868,7 +870,7 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **–** | Ui Tap 3 | nobody has judged it yet | computer |
 | **–** | Ui Tap 4 | nobody has judged it yet | computer |
 
-<details><summary>279 sounds that are good enough</summary>
+<details><summary>281 sounds that are good enough</summary>
 
 | Mark | What | What is weak | Judged by |
 | ---: | --- | --- | --- |
@@ -917,6 +919,7 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **8** | Thing Caught | Astra: hilarious protesting cadence | Astra |
 | **8** | Thing Mumble | Astra: expressive nonsense syllables | Astra |
 | **8** | Type Key 1 | Astra: compact mechanical impact | Astra |
+| **8** | Type Key 3 | Astra: satisfying compact mechanism | Astra |
 | **8** | Waterfall | Astra: sustained cascade with lively gurgles | Astra |
 | **8** | Yeti Roar | Astra: imposing scale and atmospheric decay | Astra |
 | **8.1** | Alien Chatter | Astra: animated inflection and convincing final grunt | Astra |
@@ -979,6 +982,7 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **8.2** | Box Open | Astra: readable release and outward motion | Astra |
 | **8.2** | Card Punch | Astra: authoritative clunk and rebound | Astra |
 | **8.2** | Cat Caught | Astra: expressive nasal complaint | Astra |
+| **8.2** | Catalog Open | Astra: convincing layered paper | Astra |
 | **8.2** | Closing Candyland | Astra: charming deceleration | Astra |
 | **8.2** | Closing Cavern | Astra: convincing cavernous decay | Astra |
 | **8.2** | Closing Circus | Astra: lively phrasing and comic punctuation | Astra |
@@ -1315,6 +1319,8 @@ Pictures from before the gate are not listed. Every new one is rated before anyt
 | **9.2** | [City Models 1](../assets/previews/Concept_City_Models1.png) | House windows are many small panes, so they must be drawn on a texture and not modelled one by one | gate |
 | **9.2** | [Farm A](../assets/previews/Concept_Farm_A.png) | the corn stands too thick to build stalk by stalk, so it becomes clumps of 6 studs | gate |
 | **9.2** | [Farm Models 1](../assets/previews/Concept_Farm_Models1.png) | The silo is cut close to the top edge | gate |
+| **9.2** | [Items Airport](../assets/previews/Concept_Items_Airport.png) | Snow and the vapour ring in the globe are too fine for the triangle limit, a few big flakes have to do | gate |
+| **9.2** | [Items Jungle Pool](../assets/previews/Concept_Items_JunglePool.png) | The swan is only readable through its clear ice, in the game it needs pale blue edges | gate |
 | **9.2** | [Loading Lobby](../assets/previews/Concept_Loading_Lobby.jpg) | the lunchbox looks smaller than the crew needs | gate |
 | **9.2** | [Monster Brainrot](../assets/previews/Concept_Monster_Brainrot.png) | The flakes of the moustache are finer than 8,000 triangles allow, so make them five or six chunky ones | gate |
 | **9.2** | [Monster Goose](../assets/previews/Concept_Monster_Goose.png) | many small feathers, so they become three thick rows on the body | gate |
@@ -1323,6 +1329,8 @@ Pictures from before the gate are not listed. Every new one is rated before anyt
 | **9.2** | [Paintings A](../assets/previews/Concept_Paintings_A.png) | Six flat paintings, so nothing to build but frames. | gate |
 | **9.2** | [Panels A](../assets/previews/Concept_Panels_A.jpg) | domes and curled paper need many frames in the game, so they are built flatter; the tall sheet has to be split into three separate screens | gate |
 | **9.2** | [Paper A](../assets/previews/Concept_Paper_A.jpg) | tall sheet, so on a phone it has to become wide; TODAYS without an apostrophe, the game writes TODAY'S | gate |
+| **9.2** | [Pool A](../assets/previews/Concept_Pool_A.png) | The water fills the round basin up to the floor, in the game it lies a little lower so that one sees the edge | gate |
+| **9.2** | [Pool Models 1](../assets/previews/Concept_Pool_Models1.png) | The slide pieces are whole slides and have to be cut into parts that fit together | gate |
 | **9.2** | [Props Extra](../assets/previews/Concept_Props_Extra.png) | the straw between the crates is finer than the models can be | gate |
 | **9.2** | [Targets 5 A](../assets/previews/Concept_Targets5_A.png) | the umbrella has no legs, it hops on its hook | gate |
 | **9.2** | [Task Models](../assets/previews/Concept_Task_Models.png) | The jackal lies instead of sitting, which suits the guard posts better. The tools on the board stay flat shapes. | gate |
