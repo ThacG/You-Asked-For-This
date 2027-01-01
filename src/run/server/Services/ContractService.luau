@@ -1632,6 +1632,7 @@ function ContractService.Start()
 		local body = bird and bird.Parent and bird.PrimaryPart
 		return if body and not delivered then body.Position else nil
 	end
+	HugeService.Target = FindService.Target
 	TrickService.Throw = function(player, to)
 		CareService.Say("Itself")
 		throw(player, to)

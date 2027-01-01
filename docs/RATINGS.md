@@ -19,13 +19,13 @@ Everything in the game with its rating, worst first. Written by `scripts/quality
 | --- | ---: | ---: | ---: | ---: | ---: |
 | [Places](#places) | 29 | 8.5 | 29 | 0 | 0 |
 | [Characters](#characters) | 112 | 8.3 | 112 | 0 | 0 |
-| [Models](#models) | 1414 | 8.2 | 1170 | 0 | 0 |
+| [Models](#models) | 1430 | 8.2 | 1186 | 0 | 0 |
 | [Screens](#screens) | 38 | 8.7 | 38 | 0 | 0 |
 | [Effects](#effects) | 17 | 8.5 | 17 | 0 | 0 |
 | [Film](#film) | 1 | 8.0 | 1 | 0 | 0 |
 | [Sounds](#sounds) | 411 | 8.2 | 399 | 0 | 0 |
 | [Music](#music) | 26 | 8.1 | 26 | 0 | 0 |
-| [Concept art](#concept-art) | 191 | 8.9 | 191 | 0 | 0 |
+| [Concept art](#concept-art) | 196 | 8.9 | 196 | 0 | 0 |
 
 ## Make these again first
 
@@ -298,7 +298,7 @@ Average 8.0
 | **8.4** | Circus Treasure, Tool Rack, Photo Frame, Arctic Treasure, Candyland Glow, Candyland Heavy, Volcano Roll, Moon Treasure, Underwater Roll, Airport Loud, Airport Glow, Airport Treasure, Jungle Loud, Jungle Treasure, Pool Loud, Zoo Roll, Zoo Fragile, Cruise Loud, Cruise Glow, Cruise Fragile |
 | **8.5** | Airport Fragile, Jungle Heavy, Jungle Fragile, Pool Roll, Pool Glow, Pool Heavy, Pool Fragile, Cruise Treasure |
 | **8.6** | Moon Loud, Pool Treasure |
-| **8.7** | Airport Heavy |
+| **8.7** | Airport Heavy, Tool Pen |
 
 ### School
 
@@ -569,6 +569,19 @@ Average 8.4
 | **8.6** | Treasure Crate, Temple Gate, Whale Bones |
 | **8.8** | Diving Bell |
 | **9** | Sunken Ship |
+
+### Decor
+
+Average 8.4
+
+| Mark | Models |
+| ---: | --- |
+| **8.2** | Decor Cuckoo Bird |
+| **8.3** | Decor Mug Boss, Decor Bobble Boss Head, Decor Bobble Duck, Decor Bobble Duck Head, Decor Lava Blob, Decor Desk Plant, Decor Cuckoo Pendulum |
+| **8.4** | Decor Mug Duck, Decor Lava Lamp |
+| **8.5** | Decor Bobble Boss, Decor Cuckoo Clock |
+| **8.6** | Decor Filing Cabinet |
+| **8.9** | Decor Poster Duck, Decor Poster Calm |
 
 ### StationHall
 
@@ -1384,6 +1397,7 @@ Pictures from before the gate are not listed. Every new one is rated before anyt
 | **8.8** | [Characters E](../assets/previews/Concept_Characters_E.png) | Bee has no legs at the back and wings need clear material the game does not have; the slime's bits are small for the triangle budget | gate |
 | **8.8** | [Characters F](../assets/previews/Concept_Characters_F.png) | Fur in long tufts is more than 8,000 triangles can show, so the build has to use fewer and larger tufts; bear and werewolf are at the scary end | gate |
 | **8.8** | [Characters G](../assets/previews/Concept_Characters_G.png) | Pinstripes and small stars belong in the surface, not in the mesh; the ninja's paper clip stars are thin | gate |
+| **8.8** | [Decor Models 1](../assets/previews/Concept_Decor_Models1.png) | every edge is chipped about equally much, and the shaped leaves and the roof shingles need care to stay within 3,000 triangles | gate |
 | **8.8** | [Depth Models 1](../assets/previews/Concept_Depth_Models1.png) | dashed outline beside the bare pole is no model, the flag sticks out sideways and would not fit its box: sheet 5 has the narrow one | gate |
 | **8.8** | [Depth Models 4](../assets/previews/Concept_Depth_Models4.png) | the goose badge is missing, it is on sheet 5 | gate |
 | **8.8** | [Desert Broken A](../assets/previews/Concept_DesertBroken_A.png) | the wrecks stand too upright for something people walk over | gate |
@@ -1396,6 +1410,7 @@ Pictures from before the gate are not listed. Every new one is rated before anyt
 | **8.8** | [Huge Centipede A](../assets/previews/Concept_Huge_Centipede_A.png) | about twenty segments instead of fourteen, and every shoe is another model, so the shoes have to repeat | gate |
 | **8.8** | [Huge Colossus A](../assets/previews/Concept_Huge_Colossus_A.png) | sits with its legs folded, so how it stands and walks is not visible; moss in loose tufts has to become flat patches | gate |
 | **8.8** | [Huge Cyclops A](../assets/previews/Concept_Huge_Cyclops_A.png) | the fingers of the raised hand touch the upper edge of the picture; the kilt hides the knees, so walking needs a wide kilt | gate |
+| **8.8** | [Huge Plant Sheet](../assets/previews/Concept_Huge_Plant_Sheet.png) | The flowers on the plant have closed eyes and the single one open ones, the face runs on a curved stem that cannot be put together from straight pieces, and the fringe still hangs like a row | gate |
 | **8.8** | [Huge Sandworm B](../assets/previews/Concept_Huge_Sandworm_B.png) | the petals are as thick as cushions and look stuck in the open position, the closed mouth is not visible here | gate |
 | **8.8** | [Huge Sandworm Sheet](../assets/previews/Concept_Huge_Sandworm_Sheet.png) | the petals of the closed bud are coloured differently from each other, in the model all five are the same leather | gate |
 | **8.8** | [Items Arctic](../assets/previews/Concept_Items_Arctic.png) | clear ice and glass have to be simpler in the game | gate |
@@ -1423,6 +1438,7 @@ Pictures from before the gate are not listed. Every new one is rated before anyt
 | **8.8** | [Pyramid A](../assets/previews/Concept_Pyramid_A.png) | Inside and outside share one picture, so the size of the inside has to be guessed | gate |
 | **8.8** | [Shop C](../assets/previews/Concept_Shop_C.png) | shelves are four storeys high, the game keeps its low ceiling | gate |
 | **8.8** | [Storage A](../assets/previews/Concept_Storage_A.png) | empty locker slots show a hand, a shelf outline would fit better | gate |
+| **8.8** | [Tools Pen](../assets/previews/Concept_Tools_Pen.png) | the capsule on the seal reads as a pill, which has no place in a game for children, so the model gets a paper clip there | gate |
 | **8.8** | [Volcano Models 1](../assets/previews/Concept_Volcano_Models1.png) | The sensor mast has a short stem and could read as a portable instrument. | gate |
 | **8.8** | [ui/Party C2 Avatars](../assets/previews/ui/Concept_Party_C2_Avatars.png) | person 3 stands closer than the others | gate |
 | **8.9** | [Backrooms D](../assets/previews/Concept_Backrooms_D.png) | no furniture in it, which the game has from the older pictures | gate |
@@ -1450,6 +1466,7 @@ Pictures from before the gate are not listed. Every new one is rated before anyt
 | **9** | [Graveyard A](../assets/previews/Concept_Graveyard_A.png) | the workers hold burning torches, the crew has electric ones | gate |
 | **9** | [Graveyard Models 1](../assets/previews/Concept_Graveyard_Models1.png) | grass and leaves grow round every model, keep those as separate small pieces | gate |
 | **9** | [HUD A](../assets/previews/Concept_HUD_A.jpg) | the three round buttons stand higher than a thumb rests, so the game puts them around the jump button; empty fourth bay still has a price tag | gate |
+| **9** | [Huge Colossus Sheet](../assets/previews/Concept_Huge_Colossus_Sheet.png) | The head sits at one side although the camp is in the middle, a hand has five fingers and the fist four, and the hanging moss is finer than the budget | gate |
 | **9** | [Huge Cyclops Sheet](../assets/previews/Concept_Huge_Cyclops_Sheet.png) | the side view faces right although it was asked from the left, and the toes show a different number of bumps from view to view | gate |
 | **9** | [Huge Haunted House A](../assets/previews/Concept_Huge_HauntedHouse_A.png) | crosses on graves in the background, leave them out on the map; much fine trim that has to be simplified in the model | gate |
 | **9** | [Huge Haunted House Sheet](../assets/previews/Concept_Huge_HauntedHouse_Sheet.png) | roots, ivy and gingerbread are too fine for 20,000 triangles and have to become fewer, thicker pieces | gate |
@@ -1490,6 +1507,7 @@ Pictures from before the gate are not listed. Every new one is rated before anyt
 | **9.2** | [Cruise A](../assets/previews/Concept_Cruise_A.png) | decks bend, in the game they stay level and only the things move; the cabin corridor is a ramp, in the game it is a floor of its own | gate |
 | **9.2** | [Farm A](../assets/previews/Concept_Farm_A.png) | the corn stands too thick to build stalk by stalk, so it becomes clumps of 6 studs | gate |
 | **9.2** | [Farm Models 1](../assets/previews/Concept_Farm_Models1.png) | The silo is cut close to the top edge | gate |
+| **9.2** | [Huge Throws Sheet](../assets/previews/Concept_Huge_Throws_Sheet.png) | The lion heads on the tub, the ivy and the crackle of the enamel are finer than 3,000 triangles can carry, and the feet look a little different from behind | gate |
 | **9.2** | [Items Airport](../assets/previews/Concept_Items_Airport.png) | Snow and the vapour ring in the globe are too fine for the triangle limit, a few big flakes have to do | gate |
 | **9.2** | [Items Jungle Pool](../assets/previews/Concept_Items_JunglePool.png) | The swan is only readable through its clear ice, in the game it needs pale blue edges | gate |
 | **9.2** | [Loading Lobby](../assets/previews/Concept_Loading_Lobby.jpg) | the lunchbox looks smaller than the crew needs | gate |

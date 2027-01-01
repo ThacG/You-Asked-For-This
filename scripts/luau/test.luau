@@ -325,9 +325,9 @@ end
 SUITES["giant-sizes"] = function()
 	return load("tests/giant.luau")(load(layout), load(maze), load(creatures.Giant), "sizes")
 end
-for suite, part in { ["huge-sandworm"] = "Sandworm", ["huge-cyclops"] = "Cyclops", ["huge-house"] = "HauntedHouse" } :: { [string]: string } do -- the three that are huge by nature
+for suite, part in { ["huge-sandworm"] = "Sandworm", ["huge-cyclops"] = "Cyclops", ["huge-house"] = "HauntedHouse", ["huge-colossus"] = "Colossus", ["huge-plant"] = "Flytrap", ["huge-hydra"] = "Hydra", ["huge-jellyfish"] = "Jellyfish" } :: { [string]: string } do -- those that are huge by nature
 	SUITES[suite] = function()
-		return load("tests/huge.luau")(part, load, { layout = layout, maze = maze, field = field, server = SERVER, run = RUN })
+		return load("tests/huge.luau")(part, load, { layout = layout, maze = maze, field = field, server = SERVER, run = RUN, more = if fs.isFile(`tests/{suite}.luau`) then load(`tests/{suite}.luau`) else nil })
 	end
 end
 SUITES["giant-roams"] = function() -- its walk over every open map
@@ -1169,6 +1169,12 @@ end)
 later("huge-service", function(test) -- the sandworm, the cyclops and the haunted house on the pretend server
 	return test(theatre)
 end)
+SUITES["huge-draw"] = function() -- how each of them is drawn, over the same server
+	return load("tests/huge-service.luau")(theatre, load("tests/huge-draw.luau"))
+end
+SUITES["huge-hands"] = function() -- and whoever came after them
+	return load("tests/huge-service.luau")(theatre, load("tests/huge-hands.luau"))
+end
 later("gearservice", function(test) -- the same on the pretend server: requests, monsters, colleagues, giants, loot and the next contract
 	return test(theatre, load("src/common/shared/Gear.luau"))
 end)

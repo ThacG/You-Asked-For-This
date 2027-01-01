@@ -50,9 +50,13 @@ Fit.Rows = {
 	Monsters = {
 		Dinosaur = { high = 12, wide = 6, least = 0.6, needs = "Ground", power = 2 },
 		Kaiju = { high = 54, wide = 30, least = 0.8, needs = "Ground", outside = "Roof", power = 4 }, -- a small one would only be a lizard
-		Sandworm = { high = 40, wide = 20, least = 0.8, needs = "Ground", outside = "Roof", power = 4 }, -- these three are huge at every size, see Huge
+		Sandworm = { high = 40, wide = 20, least = 0.8, needs = "Ground", outside = "Roof", power = 4 }, -- these are huge at every size, see Huge
 		Cyclops = { high = 54, wide = 28, least = 0.8, needs = "Ground", outside = "Roof", power = 4 },
 		HauntedHouse = { high = 44, wide = 20, least = 0.8, needs = "Ground", outside = "Roof", power = 4 },
+		Colossus = { high = 44, wide = 28, least = 0.8, needs = "Ground", outside = "Roof", power = 4 },
+		Jellyfish = { high = 70, wide = 34, least = 0.8, needs = "Ground", outside = "Roof", power = 4 },
+		Hydra = { high = 42, wide = 26, least = 0.8, needs = "Ground", outside = "Roof", power = 4 },
+		Flytrap = { high = 42, wide = 20, least = 0.8, needs = "Ground", outside = "Roof", power = 4 },
 		Zombie = { high = 6.4, wide = 3, least = 0.6, needs = "Ground", power = 1 },
 		Ghost = { high = 7.5, wide = 4, least = 0.6, power = 0 },
 		Statue = { high = 7.2, wide = 3, least = 0.6, needs = "Ground", power = 2 },

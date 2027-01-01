@@ -31,6 +31,10 @@ end
 local UNTIL = { TrollAsk = "ThingMumble", TurtleStep = "doubleg_bossdesk/PadStep", MirrorTurn = "LeverPull",
 	WormDig = "SurpriseRumble", WormBurst = "KaijuRoar", WormDive = "SurpriseCrash", WormSpit = "SnakeGulp",
 	CyclopsGrunt = "YetiRoar", CyclopsPick = "ElephantLean", CyclopsThrow = "KaijuTail", CyclopsBlind = "TrollAsk", BoulderLand = "SurpriseCrash",
+	JellyHum = "BabySnore", JellyLift = "KaijuTail", JellyCharge = "SurpriseRumble", JellyShock = "RobotZap", JellyOut = "SnakeGulp", JellyHoist = "CeilingCreak", JellyDown = "KaijuTail",
+	HydraPeck = "KaijuBite", HydraShuffle = "ElephantLean", HydraMutter = "TrollAsk", HydraQuarrel = "YetiRoar", HydraSulk = "BabySnore", HydraTear = "SmashWood",
+	PlantGrow = "CeilingCreak", PlantWhip = "KaijuTail", PlantSnap = "KaijuBite", PlantSqueeze = "SmashWood", PlantShut = "doubleg_bossdesk/PadStep", PlantYawn = "BabySnore", PlantSpit = "SnakeGulp",
+	ColossusWake = "CeilingCreak", ColossusStep = "KaijuStep", ColossusRock = "SurpriseRumble", ColossusHum = "BabySnore", ColossusScratch = "ElephantLean",
 	HouseShutter = "doubleg_bossdesk/PadStep", HouseRise = "CeilingCreak", HouseStep = "ElephantLean", HouseSit = "SmashWood", HouseKnock = "DoorKnock", HouseSnore = "BabySnore", HouseThrow = "KaijuTail",
 } :: { [string]: string }
 

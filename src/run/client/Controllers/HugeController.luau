@@ -14,12 +14,30 @@ local HugeArt = require(Client:WaitForChild("HugeArt"))
 local MoodController = require(script.Parent:WaitForChild("MoodController"))
 local Sfx = require(Client:WaitForChild("Sfx"))
 
+-- What came after the first three: one module each with its plain blocks, how it moves, and where its guests sit.
+type Body = {
+	kinds: { [string]: any }, -- for HugeArt, by name. The first one is called like the monster
+	draw: (now: any, time: number, dt: number) -> (),
+	changed: ((now: any, mode: string) -> ())?, -- once, when it starts something else
+	seat: ((now: any, player: Player, time: number) -> CFrame?)?, -- where somebody it has is right now
+	busy: { [string]: boolean }, -- what it does then is close enough for the music
+	out: string?, -- the sound when it lets somebody go
+	part: ((now: any) -> ())?, -- it is gone
+}
+local BODIES: { [string]: Body } = {}
+for _, name in { "Colossus", "Flytrap", "Hydra", "Jellyfish" } do
+	BODIES[name] = require(Client:WaitForChild("HugeBodies"):WaitForChild(name)) :: any
+	for kind, row in BODIES[name].kinds do
+		HugeArt.add(kind, row)
+	end
+end
+
 local HugeController = { Near = false } -- Near: one of them is busy with somebody, for the music
 
 type Foot = { from: Vector3, at: Vector3, to: Vector3?, lands: number, swing: number }
 type Shown = {
 	rig: HugeArt.Rig, part: BasePart, kind: string, mode: string, at: Vector3, yaw: number, clock: number, feet: { [string]: Foot }, scale: number,
-	nextAt: number, lift: number, lean: number, look: number, shut: number, door: number, cover: number, throwAt: number, holding: BasePart?, holds: string?, knock: number, low: number, done: { [string]: number }, arc: { from: Vector3, to: Vector3, at: number, out: boolean?, down: boolean? }?,
+	own: any, nextAt: number, lift: number, lean: number, look: number, shut: number, door: number, cover: number, throwAt: number, holding: BasePart?, holds: string?, knock: number, low: number, done: { [string]: number }, arc: { from: Vector3, to: Vector3, at: number, out: boolean?, down: boolean? }?,
 }
 type Throw = { part: BasePart, from: Vector3, to: Vector3, start: number, lands: number, spin: CFrame }
 type Held = { parts: { BasePart }, hidden: boolean, sparks: { ParticleEmitter }, flew: boolean }
@@ -397,7 +415,10 @@ local DRAW = { Sandworm = worm, Cyclops = cyclops, HauntedHouse = house } :: { [
 
 -- What one hears once, when it starts something else.
 local function changed(now: Shown, mode: string)
-	if now.kind == "Cyclops" and mode == "Pick" then
+	local body = BODIES[now.kind]
+	if body and body.changed then
+		body.changed(now, mode)
+	elseif now.kind == "Cyclops" and mode == "Pick" then
 		Sfx.at(now.at, "CyclopsGrunt", 0.9, 260, 0.75, CHANNEL)
 	elseif now.kind == "HauntedHouse" and (mode == "Stir" or mode == "Lean") then
 		Sfx.at(now.at, "HouseRise", 1, 150, 0.7, CHANNEL)
@@ -408,7 +429,7 @@ local function meet(part: BasePart): Shown
 	local kind, scale = part:GetAttribute("Creature") :: string, part:GetAttribute("Scale") or 1
 	local now: Shown = {
 		rig = HugeArt.build(kind, scale), part = part, kind = kind, mode = "", at = part.Position, yaw = facing(part.CFrame.LookVector), clock = 0, feet = {}, scale = scale,
-		nextAt = 0, lift = if kind == "Sandworm" then -9 else 0, lean = 0, look = 0, shut = 0, door = 1, cover = 0, throwAt = -10, holding = nil, holds = nil, knock = workspace:GetServerTimeNow(), low = 0, done = {}, arc = nil,
+		own = {}, nextAt = 0, lift = if kind == "Sandworm" then -9 else 0, lean = 0, look = 0, shut = 0, door = 1, cover = 0, throwAt = -10, holding = nil, holds = nil, knock = workspace:GetServerTimeNow(), low = 0, done = {}, arc = nil,
 	}
 	for _, name in if kind == "Cyclops" then { "L", "R" } else {} do
 		local at = (part:GetAttribute("Foot" .. name) :: Vector3?) or part.Position
@@ -422,6 +443,10 @@ local function meet(part: BasePart): Shown
 end
 
 local function part(now: Shown)
+	local body = BODIES[now.kind]
+	if body and body.part then
+		body.part(now)
+	end
 	HugeArt.destroy(now.rig)
 	if now.holding then
 		now.holding:Destroy()
@@ -451,6 +476,7 @@ local function carry(player: Player, time: number)
 	local what, mine = player:GetAttribute("Swallowed") :: string?, held[player]
 	local character = player.Character
 	local root = character and character:FindFirstChild("HumanoidRootPart") :: BasePart?
+	local body = if what then BODIES[what] else nil
 	if not what or not HugeArt.has(what) or not root or not character then
 		if mine then
 			see(mine, false)
@@ -486,12 +512,17 @@ local function carry(player: Player, time: number)
 		if not own.flew then
 			own.flew = true
 			see(own, false)
-			Sfx.at(from, if what == "Sandworm" then "WormSpit" else "HouseThrow", 1, 150, nil, CHANNEL)
+			Sfx.at(from, if body then body.out or "HouseThrow" elseif what == "Sandworm" then "WormSpit" else "HouseThrow", 1, 150, nil, CHANNEL)
 		end
 		local t = math.clamp((time - out) / Huge.Fly, 0, 1)
 		root.CFrame = CFrame.new(Huge.flight(from, to.Position, t)) * to.Rotation * CFrame.Angles(-t * math.pi * 2, 0, 0)
 	elseif by then
-		if what == "Sandworm" then
+		if body then
+			local at = if body.seat then body.seat(by, player, time) else nil
+			if at then
+				root.CFrame = at
+			end
+		elseif what == "Sandworm" then
 			see(own, true)
 			if by.arc then
 				root.CFrame = by.rig.joints.Head.frame
@@ -527,9 +558,10 @@ local function draw(dt: number)
 				now.mode = mode
 				changed(now, mode)
 			end
-			DRAW[now.kind](now, time, dt)
+			local body = BODIES[now.kind]
+			;(if body then body.draw else DRAW[now.kind])(now, time, dt)
 			HugeArt.draw(now.rig)
-			near = near or mode == "Hunt" or mode == "Rise" or mode == "Arc" or mode == "Pick" or mode == "Aim" or mode == "Blind" or mode == "Stir"
+			near = near or (body ~= nil and body.busy[mode] == true) or mode == "Hunt" or mode == "Rise" or mode == "Arc" or mode == "Pick" or mode == "Aim" or mode == "Blind" or mode == "Stir"
 		end
 	end
 	HugeController.Near = near

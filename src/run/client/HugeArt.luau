@@ -88,24 +88,30 @@ local function plain(row: Plain): Piece
 	return { part = part, at = NEW(row[2]) * (row[5] or CFrame.identity) }
 end
 
+-- Whoever came later brings its own plain blocks, see the folder HugeBodies, with the joints for as long as it has no model:
+-- { order, joints = { [name] = { at, parent } }, plain = { [name] = blocks }, sole }
+function HugeArt.add(name: string, kind: any)
+	KINDS[name] = kind
+end
+
 -- Is there a body for this one at all?
 function HugeArt.has(kind: string): boolean
 	return KINDS[kind] ~= nil
 end
 
 function HugeArt.build(kind: string, scale: number): Rig
-	local art, own = (CreatureArt.Kinds :: any)[kind], KINDS[kind]
+	local art, own = (CreatureArt.Kinds :: any)[kind], KINDS[kind] :: any
 	local folder = Instance.new("Folder")
 	folder.Name = kind
-	local rig: Rig = { kind = kind, folder = folder, joints = {}, order = art.order, scale = scale, parts = {}, frames = {}, sole = art.sole }
+	local rig: Rig = { kind = kind, folder = folder, joints = {}, order = if art then art.order else own.order, scale = scale, parts = {}, frames = {}, sole = (if art then art.sole else own.sole) or 0 }
 	for _, name in rig.order do
-		local at: Vector3 = art.joints[name].at
-		local joint: Joint = { parent = art.joints[name].parent, at = at, pieces = {}, frame = AWAY }
-		for _, item in CreatureArt.pieces(kind, name) do
+		local at: Vector3 = if art then art.joints[name].at else own.joints[name][1]
+		local joint: Joint = { parent = if art then art.joints[name].parent else own.joints[name][2], at = at, pieces = {}, frame = AWAY }
+		for _, item in if art then CreatureArt.pieces(kind, name) else {} do
 			table.insert(joint.pieces, { part = item.part, at = NEW(-at) * item.at })
 		end
 		if #joint.pieces == 0 then -- its models are not in this place
-			for _, row in own[name] do
+			for _, row in (own.plain or own)[name] do
 				table.insert(joint.pieces, plain(row))
 			end
 		end

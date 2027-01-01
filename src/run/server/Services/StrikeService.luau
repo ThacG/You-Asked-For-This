@@ -190,15 +190,61 @@ function land.Sit(strike)
 	SmashService.Clear(strike.x, strike.z, strike.radius)
 	SmashService.Crush(strike.x, strike.z, strike.radius, true)
 end
+function land.Stomp(strike) -- a foot of stone, and everything above it comes along
+	SmashService.Roof(strike.x, strike.z, 20)
+	SmashService.Breach(strike.x, strike.z, strike.radius * 2)
+	SmashService.Clear(strike.x, strike.z, strike.radius)
+	SmashService.Crush(strike.x, strike.z, strike.radius, true)
+end
+function land.Sprout(strike) -- along the whole piece, through furniture and inner walls
+	local long = math.sqrt((strike.x - strike.fromX) ^ 2 + (strike.z - strike.fromZ) ^ 2)
+	for off = 0, long, 4 do
+		local x, z = strike.fromX + (strike.x - strike.fromX) * off / long, strike.fromZ + (strike.z - strike.fromZ) * off / long
+		if Giant.safe(x, z, 4) then
+			SmashService.Breach(x, z, 5, 3)
+			SmashService.Crush(x, z, 2.5, true)
+		end
+	end
+	SmashService.Crush(strike.x, strike.z, strike.radius * 0.8, true)
+end
+function land.Snatch() end
+function land.Snap(strike)
+	SmashService.Breach(strike.x, strike.z, strike.radius * 1.3, 3)
+	SmashService.Clear(strike.x, strike.z, strike.radius * 0.7)
+	SmashService.Crush(strike.x, strike.z, strike.radius * 0.9, true)
+end
+function land.Squeeze(strike) -- a whole house
+	SmashService.Breach(strike.x, strike.z, 22, 4)
+	SmashService.Crush(strike.x, strike.z, strike.radius, true)
+end
+function land.Peck(strike) -- a nose, and it goes through a cupboard
+	SmashService.Breach(strike.x, strike.z, strike.radius * 1.3, 3)
+	SmashService.Crush(strike.x, strike.z, strike.radius * 0.8, true)
+end
+function land.Belly(strike) -- a whole path of it, flat
+	SmashService.Roof(strike.x, strike.z, 20)
+	SmashService.Breach(strike.x, strike.z, strike.radius * 1.3)
+	SmashService.Clear(strike.x, strike.z, strike.radius * 0.8)
+	SmashService.Crush(strike.x, strike.z, strike.radius, true)
+end
+function land.Tear(strike) -- what it gets hold of comes off by HugeService
+	SmashService.Breach(strike.x, strike.z, strike.radius, 4)
+end
+land.Scrap = land.Boulder
+function land.Shock(strike) -- only what is light jumps
+	SmashService.Crush(strike.x, strike.z, strike.radius * 0.6)
+end
+function land.Hoist() end -- HugeService takes it away
+land.Cargo = land.Boulder
 function land.Lean(strike) -- a hole in the outer wall, and its door is in there
 	SmashService.Breach(strike.x, strike.z, 12, 4)
 	SmashService.Clear(strike.x, strike.z, strike.radius)
 	SmashService.Crush(strike.x, strike.z, strike.radius, true)
 end
 
-local LOUD = { Erupt = 70, Dive = 60, Boulder = 60, Tread = 35, Sit = 50, Lean = 50, Step = 45, Bite = 60, Rubble = 45, Parcel = 45, Burst = 70, Pounce = 40, Zap = 40, Meteor = 55, Ball = 60, Brew = 35, Wrap = 20, Gulp = 20, Hurl = 60, Abduct = 25, Ambush = 20 } :: { [string]: number }
+local LOUD = { Shock = 30, Hoist = 30, Cargo = 55, Peck = 30, Belly = 35, Tear = 60, Scrap = 50, Sprout = 18, Snatch = 20, Snap = 45, Squeeze = 65, Stomp = 45, Erupt = 70, Dive = 60, Boulder = 60, Tread = 35, Sit = 50, Lean = 50, Step = 45, Bite = 60, Rubble = 45, Parcel = 45, Burst = 70, Pounce = 40, Zap = 40, Meteor = 55, Ball = 60, Brew = 35, Wrap = 20, Gulp = 20, Hurl = 60, Abduct = 25, Ambush = 20 } :: { [string]: number }
 
-local MOVES = { Bone = true, Bats = true, Star = true, Ring = true, Cage = true, Snowball = true, Breath = true } :: { [string]: boolean }
+local MOVES = { Roll = true, Bone = true, Bats = true, Star = true, Ring = true, Cage = true, Snowball = true, Breath = true } :: { [string]: boolean }
 
 local function step(one: Live, clock: number)
 	local strike = one.strike
@@ -254,6 +300,10 @@ local function step(one: Live, clock: number)
 			elseif strike.kind == "Snowball" then
 				local size = Giant.snow(strike.radius, t)
 				SmashService.Crush(strike.x + (strike.toX - strike.x) * t, strike.z + (strike.toZ - strike.z) * t, size, size > 3)
+			elseif strike.kind == "Roll" then -- a street of splinters, and through the walls of a room
+				local x, z = strike.x + (strike.toX - strike.x) * t, strike.z + (strike.toZ - strike.z) * t
+				SmashService.Breach(x, z, strike.radius * 1.5, 3)
+				SmashService.Crush(x, z, strike.radius, true)
 			elseif strike.kind == "Breath" and StrikeService.Passed then
 				StrikeService.Passed("Fire", strike.x + (strike.toX - strike.x) * t, strike.z + (strike.toZ - strike.z) * t, strike.radius)
 			end

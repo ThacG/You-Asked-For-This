@@ -422,15 +422,24 @@ return function(theatre: any, shared: any, part: string): string
 		clean("the giant")
 
 		-- Everything that hunts can be written, and crossed out again
+		local Huges, List = of("HugeService"), here.load("src/run/shared/Huge.luau").List
 		for id in Fit.Rows.Monsters do
 			if id == "Kaiju" then
 				continue
 			end
-			sheet.monster = { id = id, form = "Whole", scale = 1, size = "Usual" }
+			sheet.monster = { id = id, form = if List[id] then "Outside" else "Whole", scale = 1, size = "Usual" }
 			Rewrites.Apply("Monster", here.workspace:GetServerTimeNow())
 			pass(10.3)
 			put(ann, world(6, 60))
-			pass(1)
+			pass(if List[id] then 25 else 1) -- those that are huge by nature take longer to get going
+			if List[id] then
+				check(`{id} is there`, Huges.Look() ~= nil and folder():FindFirstChild("Huge") ~= nil)
+			elseif Huges.Look() ~= nil or folder():FindFirstChild("Huge") then
+				check(`something huge is still there with {id}`, false)
+			end
+			if Service.Left(here.workspace:GetServerTimeNow()) < 130 then
+				Service.Extend(200)
+			end
 			home(ann)
 			clean(`after {id}`)
 		end

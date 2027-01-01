@@ -19,6 +19,7 @@ export type World = {
 	now: number, depth: number, rage: boolean?, people: { Person }, noises: { Noise }?,
 	broken: { [number]: boolean }?, stands: ((number) -> boolean)?, -- what already lies there, and which houses still stand
 	left: number?, -- seconds until the doors shut
+	dark: boolean?, -- there is no light here but torches
 }
 export type Side = { x: number, z: number, outX: number, outZ: number } -- a spot in an outer wall, and the way out
 export type Field = { left: number, right: number, far: number, rooms: { any }, plan: any, floor: Grid.Floor, open: boolean, home: { [number]: number }, sides: { Side }, firm: { any } }
@@ -215,6 +216,73 @@ function Common.crowd(world: World, x: number, z: number, radius: number, but: {
 		end
 	end
 	return false
+end
+
+-- Every place where something this wide can sit down, on ground that is level enough, with a way round it. half: from its middle to its
+-- side. keep: no closer to the capsule than this. Houses that stand there already, and whatever is to be avoided, stay free.
+function Common.spots(field: Field, half: number, keep: number, avoid: { Point }?): { Point }
+	local plan = field.plan
+	for _, strict in { { 2, 8 }, { 3.5, 7 }, { 6, 5 }, { 99, 4 } } do
+		local list = {}
+		for x = field.left + half + 7, field.right - half - 7, 8 do
+			for z = half + 7, field.far - half - 7, 8 do
+				if math.sqrt(x * x + z * z) < keep or Common.firm(field, x, z, half + 3) then
+					continue
+				end
+				local free, low, high = 0, math.huge, -math.huge
+				for i = 0, 7 do
+					local sx, sz = x + math.sin(i * math.pi / 4) * (half + 4), z + math.cos(i * math.pi / 4) * (half + 4)
+					free += if Common.stand(field, sx, sz) then 1 else 0
+					local level = if plan.height then plan.height(x + math.sin(i * math.pi / 4) * half, z + math.cos(i * math.pi / 4) * half) else 0
+					low, high = math.min(low, level), math.max(high, level)
+				end
+				local ok = free >= strict[2] and high - low <= strict[1]
+				for _, home in plan.homes or {} do
+					ok = ok and far(home, { x = x, z = z }) > half + 17
+				end
+				for _, one in avoid or {} do
+					ok = ok and far(one, { x = x, z = z }) > half + 13
+				end
+				if ok then
+					table.insert(list, { x = x, z = z })
+				end
+			end
+		end
+		if #list >= 6 then
+			return list
+		end
+	end
+	return {}
+end
+
+-- The one of these spots that is farthest from everybody.
+function Common.lonely(spots: { Point }, crew: { Point }): Point?
+	local best, most = nil :: Point?, -1
+	for _, spot in spots do
+		local near = math.huge
+		for _, one in crew do
+			near = math.min(near, far(one, spot))
+		end
+		if near > most then
+			best, most = spot, near
+		end
+	end
+	return best
+end
+
+-- The side of a building to come to next: near somebody, and not the one it was at the last time.
+function Common.side(field: Field, world: World, random: any, last: number): number?
+	local best, bestScore = nil :: number?, math.huge
+	for i, side in field.sides do
+		local score = random:NextNumber(0, 60) + (if i == last then 200 else 0)
+		for _, person in world.people do
+			score += if person.safe then 0 else far(side, person) / #world.people
+		end
+		if score < bestScore then
+			best, bestScore = i, score
+		end
+	end
+	return best
 end
 
 export type Meal = { x: number, z: number, index: number?, house: number?, kind: string }
