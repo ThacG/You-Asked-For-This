@@ -14,12 +14,12 @@ EXE = "C:/Program Files/Blender Foundation/Blender 5.2/blender.exe"
 sys.path[:0] = [str(HERE), str(ROOT/"scripts/materials"), str(ROOT/"scripts/quality"), str(ROOT/"scripts/blender/boss_desk")]
 os.environ.update(BLENDER=EXE, PYTHONDONTWRITEBYTECODE="1")
 BOOK = json.loads((HERE/"sheet.json").read_text())
-SMALL = {"RoomWall", "RoomFloor", "Nameplate", "Plinth", "PlinthHigh", "Shelf", "DeskBits", "OfficeLamp", "LikeStamp", "VacantNote", "LiftCar", "LiftBell", "NoteBlock", "Planter", "ClipRail", "OfficeDesk", "OfficeChair", "RulerEdge", "RoomTrim"}
-HANGS = {"RoomWall", "Nameplate", "RoomTrim", "Shelf", "VacantNote", "RulerEdge", "DrawerHandle", "PencilLamp", "DeskBits", "OfficeLamp", "LiftCar"}      # they hang on something else
+SMALL = {"RoomWall", "RoomFloor", "Nameplate", "Plinth", "PlinthHigh", "Shelf", "DeskBits", "OfficeLamp", "LikeStamp", "VacantNote", "LiftCar", "LiftBell", "NoteBlock", "Planter", "ClipRail", "OfficeDesk", "OfficeChair", "RulerEdge", "RoomTrim", "EndDoorLeaf", "EndRoom"}
+HANGS = {"RoomWall", "Nameplate", "RoomTrim", "Shelf", "VacantNote", "RulerEdge", "DrawerHandle", "PencilLamp", "DeskBits", "OfficeLamp", "LiftCar", "EndDoorLeaf", "EndRoom"}      # they hang on something else
 # Three pictures for everything: the fronts, what stands in an office, and the hall.
 SHEETS = ({"FrontLowA", "FrontLowB", "FrontUpA", "FrontUpB", "FrontUpC", "Nameplate"},
           {"Plinth", "PlinthHigh", "Shelf", "OfficeDesk", "DeskBits", "OfficeChair", "OfficeLamp", "Planter", "LikeStamp", "VacantNote", "RoomTrim", "ClipRail"},
-          {"RulerEdge", "Carpet", "FoldStairs", "DrawerHandle", "PencilLamp", "ArchiveBox", "ArchiveBoxB", "NoteBlock", "LiftCar", "LiftFrame", "LiftBell", "ExitDoor", "Yonder"}, {"RoomWall", "RoomFloor"})
+          {"RulerEdge", "Carpet", "FoldStairs", "DrawerHandle", "PencilLamp", "ArchiveBox", "ArchiveBoxB", "NoteBlock", "LiftCar", "LiftFrame", "LiftBell", "ExitDoor", "Yonder"}, {"RoomWall", "RoomFloor"}, {"EndDoor", "EndDoorLeaf", "EndRoom"})
 
 
 def enter():

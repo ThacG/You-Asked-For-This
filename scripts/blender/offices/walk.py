@@ -57,4 +57,6 @@ for side in (-1, 1):
         bad += walk(f"{who} {bay} upstairs by the stairs", [(0, 0, 6), (0, 0, L.LAST-6.5), (side*26.5, 0, L.LAST-6.5), (side*26.5, 0, z(bay)), (side*48, 0, z(bay))])
     bad += walk(f"{who} to the lift", [(0, 0, 6), (side*18, 0, -9), (side*27, 0, -12)])
     bad += walk(f"{who} 1 upstairs from the lift", [(side*26.5, 15, -18), (side*26.5, 15, z(1)), (side*48, 15, z(1))])
+bad += walk("to the door at the end", [(0, 0, 6), (0, 0, L.END+1.6)])
+bad += walk("through it, once it is open", [(0, 0, L.END+1.6), (0, 0, L.END-2-L.DEEP/2)])
 sys.exit(bool(bad))

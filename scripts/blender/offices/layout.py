@@ -15,6 +15,8 @@ STRIP = 13                                             # the part behind the las
 END, SOUTH, SIDE, TOP = LAST-STRIP, 22, 78, 42      # the four walls of the drawer
 OUT = 6.5                                              # the lift is this far from the hall's edge
 
+END_DOOR = {"wide": 5.2, "high": 9, "gap": .24}        # one more door, between the stairs
+
 AMBIENT = (88, 70, 116)                                # what Lighting.Ambient should be in here
 P, SOLID, LIGHTS, ANCHORS = [], [], [], {}             # models, collision, lamps, named places
 
@@ -140,8 +142,16 @@ def build():
     put("NoteBlock", 16.6, 7.5, 1, -30, scale=.62), put("Carpet", 0, 0, FIRST-46, 0), put("PencilLamp", 0, TOP, -40, 27)
     put("DrawerHandle", 0, 25, END, 0, scale=1.2), put("ExitDoor", 0, 0, SOUTH, 180)
     solid("Ground", (-SIDE, -1, END), (SIDE, 0, SOUTH), "planks"), solid("Ceiling", (-SIDE, TOP, END), (SIDE, TOP+2, SOUTH), "wood")
-    solid("DrawerEnd", (-SIDE, -1, END-2), (SIDE, TOP, END), "wood"), solid("DrawerBack", (-SIDE, -1, SOUTH), (SIDE, TOP, SOUTH+2), "wood")
-    ANCHORS["Hall"] = {"Arrive": [0, .2, 6, 180], "Exit": [0, 5, SOUTH-1.2, 180]}
+    a, top, back = END_DOOR["wide"]/2, END_DOOR["high"], END-2-DEEP       # the end of the drawer with the way through. The long seam lies behind a beam.
+    solid("DrawerEnd", (-SIDE, 14.6, END-2), (SIDE, TOP, END), "wood"), solid("DrawerEnd", (-a, top, END-2), (a, 14.6, END), "wood")
+    for s in (-1, 1):
+        solid("DrawerEnd", (min(s*a, s*SIDE), -1, END-2), (max(s*a, s*SIDE), 14.6, END), "wood")
+        solid("EndSide", (min(s*12, s*13), 0, back), (max(s*12, s*13), CLEAR, END-2))
+    solid("EndGround", (-13, -1, back-1), (13, .04, END)), solid("EndBack", (-13, 0, back-1), (13, CLEAR, back)), solid("EndTop", (-13, CLEAR, back-1), (13, CLEAR+1, END-2))
+    put("EndDoor", 0, 0, END), put("EndDoorLeaf", -a, 0, END-.1)
+    put("RoomWall", 0, 0, END-2, 0, "Wall", "EndRoom"), put("RoomFloor", 0, .04, END-2, 0, "Floor", "EndRoom"), put("EndRoom", 0, 0, END-2, 0, "Trim", "EndRoom")
+    solid("DrawerBack", (-SIDE, -1, SOUTH), (SIDE, TOP, SOUTH+2), "wood")
+    ANCHORS["Hall"] = {"Arrive": [0, .2, 6, 180], "Exit": [0, 5, SOUTH-1.2, 180], "EndSign": [0, 10.42, END+.84, 0], "EndGlow": [0, .12, END-.6, 0], "EndSpot": [0, .1, back+DEEP/2, 180]}
     LIGHTS.extend([{"at": [0, 27.5, z], "colour": [255, 214, 150], "range": 60, "bright": b, "name": "HallLight", "group": "Hall"} for z, b in ((-40, 2.6), (-98, 1.7), (4, 1.4))])
     LIGHTS.append({"at": [0, 26.5, -40], "colour": [255, 214, 150], "range": 60, "bright": 1.4, "name": "LampShadow", "group": "Hall", "spot": 150, "shadows": True})
 

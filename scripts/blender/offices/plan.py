@@ -98,6 +98,7 @@ def draw():
             d.ellipse((X(0)-12, Z(6)-12, X(0)+12, Z(6)+12), fill=MINT, outline=INK, width=3)
             d.text((X(0), Z(11)), "ARRIVE", fill=INK, font=font(24), anchor="mm")
             d.rectangle((X(-6), Z(L.SOUTH)-10, X(6), Z(L.SOUTH)+4), fill=RED)
+            d.rectangle((X(-2.6), Z(L.END)-5, X(2.6), Z(L.END)+7), fill="#573A98", outline=INK, width=2)
             d.text((X(0), Z(L.SOUTH)-26), "EXIT", fill=INK, font=font(24), anchor="mm")
         d.text((ox+WIDE/2, TOP-14), "GROUND FLOOR, height 0" if not floor else f"UPPER FLOOR, height {L.STOREY}", fill=INK, font=font(28), anchor="mb")
     y, x = TOP+high+34, GAP

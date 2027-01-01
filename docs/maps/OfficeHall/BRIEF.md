@@ -8,6 +8,8 @@ It is task 13 of the [big update](../../plans/BIG_UPDATE.md). The picture is [Co
 
 ![An office from the hall](../../../assets/previews/OfficeHall_Office.jpg)
 
+![The far end](../../../assets/previews/OfficeHall_End.jpg)
+
 ## Idea
 
 The workshop door in the desk drawer opens at last. Inside the drawer the staff have built two storeys of offices out of folders, rulers and paper clips. Everyone on the server has an office, and shows what they brought home.
@@ -22,6 +24,7 @@ The workshop door in the desk drawer opens at last. Inside the drawer the staff 
 | --- | --- |
 | To an office downstairs | 64 to 142 studs, 4 to 9 s |
 | Upstairs by the stairs | 200 to 278 studs, 13 to 17 s |
+| To the door at the end | 137 studs, 9 s |
 | To the lift | 33 studs, 2 s, and 32 studs from it to the first office upstairs |
 
 Offices 1 to 4 are downstairs on the left, 5 to 8 downstairs on the right, 9 to 12 upstairs on the left and 13 to 16 upstairs on the right, from near to far.
@@ -39,6 +42,7 @@ Studs, Y up. The hall stands at (3000, 0, 0), about 2,000 away from the edge of 
 | Walk upstairs | 9 wide, 15 up, with a rail of 3.6 |
 | Stairs | 10.5 wide, 18 long, one on each side at the far end |
 | Lift | One on each side beside the first office |
+| Door at the end | 5.2 wide, 9 high, with a gap of 0.24 at the floor |
 | Stands | 11 on the floor and 13 on shelves, for things up to 3 studs |
 
 ## Names for the code
@@ -62,6 +66,9 @@ Everything is in `Workspace.OfficeHall`. Marks are invisible parts that nobody t
 | --- | --- |
 | `Hall.Arrive`, `Hall.Exit` | Where visitors land, and the door back to the plaza |
 | `LiftL`, `LiftR` | `Car` is the platform, `Low` and `High` are the positions where it stops (keep the turn of `Car`), `BellLow` and `BellHigh` the two bells |
+| `Hall.EndDoor`, `Hall.EndDoorLeaf` | One more door, at the far end between the stairs. The pivot of the leaf is at its hinges: `PivotTo(GetPivot() * CFrame.Angles(0, angle, 0))` opens it. It stops people while it is closed. |
+| `Hall.EndSign`, `Hall.EndGlow`, `Hall.EndSpot` | Its empty plate, the gap below the leaf and the middle of the room behind it |
+| `EndRoom` | That room, bare and as large as an office: `Wall`, `Floor` and `Trim` |
 | `Collision` | Floors, walls, rails and the ramps of the stairs |
 
 The stands are in the order in which they should appear. The first 6 are the ones a visitor sees first, so an intern's office does not look empty. Hide the others until the rank has them. A `SurfaceGui` on a model of the hall uses the face `Back`.
@@ -76,12 +83,12 @@ The stands are in the order in which they should appear. The first 6 are the one
 
 | What | Number |
 | --- | --- |
-| Models | 33, shared by all offices |
-| Mesh parts | 676 |
-| Instances | 1,798 without finds |
-| Triangles of the hall | 217,860 altogether, 213,464 at most in view, from the entrance |
+| Models | 36, shared by all offices |
+| Mesh parts | 681 |
+| Instances | 1,821 without finds |
+| Triangles of the hall | 220,064 altogether, about 215,000 at most in view, from the entrance |
 | Triangles of one office | 10,331 with all 24 stands |
-| Pictures | 3 shared sheets of the models and 10 that repeat |
+| Pictures | 4 shared sheets of the models and 10 that repeat |
 | Lights | 24, one with shadows |
 
 **The finds are the heavy part.** There are 1,900 triangles in an average one, so 16 full offices have about 744,000. All of them can be in view from the entrance. The code should therefore show finds only within 60 studs of the player and hide them again beyond 70. That is at most 81 finds and 157,000 triangles in the four views measured. The same goes for signs and name plates with a `SurfaceGui`.
@@ -92,7 +99,7 @@ These numbers come from the models, not from a phone. Measure on one before the 
 
 1. `python scripts/blender/offices/go.py` builds the models. `--bake` makes their pictures, `--textures` the repeating ones.
 2. `sh scripts/blender/offices/look.sh 64 concept office inside` renders views into assets/.local/CapsuleRun/Offices/shots.
-3. `python scripts/blender/offices/walk.py` walks all 20 routes.
+3. `python scripts/blender/offices/walk.py` walks all 22 routes.
 4. `python scripts/blender/offices/stage.py` writes the pack `OfficeHall<n>.rbxmx` and prints the line for Studio.
 5. `uv run --with pillow python scripts/blender/offices/plan.py` draws the plan and the comparison.
 

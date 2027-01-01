@@ -425,6 +425,65 @@ def exit_door():
     return {"ground": 0}
 
 
+def end_door():
+    """One more door, at the end of the hall: the frame. Older and plainer than the fronts of the offices. The wall is y = 0, the way through 5.2 x 9."""
+    a, top = L.END_DOOR["wide"]/2, L.END_DOOR["high"]
+    hole = rounded(2*a, -1, top, .45, 3)
+    F(rounded(3.6, 11, 13.1, .6, 3), .4, "oplinthD:paintwood", 0, .1, x=-1.3)
+    holed(rounded(8.6, 0, 12.1, .9, 4), hole, .7, VD.split(":")[0]+":paintwood", .1, .14, 2)
+    holed(rounded(2*a+.9, 0, top+.45, .7, 3), hole, .22, "oplinthD:paintwood", -.6, .06)
+    for s in (-1, 1):                                       # one old pencil on each side, cut off at different heights
+        with at((s*(a+1.0), -.95, 0)):
+            h = 9.9 if s < 0 else 10.5
+            cyl((0, 0, h/2+.3), .42, h, PINED, b=.07, n=6)
+            B((0, .05, .16), (1.15, 1.1, .32), "oplinthD:paintwood", .08)
+            B((0, .1, 3 if s < 0 else 6.2), (1.0, 1.0, .5), "opaper:paper", .05, (0, 4*s, 0))      # held by tape
+    F(rounded(4.6, 9.72, 11.12, .22, 2, .22), .2, BRD, -.55, .06)                                   # the plate, empty
+    holed(rounded(4.3, 9.86, 10.98, .16, 1, .16), rounded(4.06, 9.96, 10.88, .12, 1, .12), .07, BR, -.74, .01)
+    for s in (-1, 1):
+        screw((s*2.1, -.75, 10.42), .09, BRD)
+    B((0, .1, .03), (2*a, 1.6, .08), BRD, .02)
+    return {"ground": 0}
+
+
+def end_leaf():
+    """Its leaf. The origin is on the axis of the hinges, on the floor: it turns around the height. The gap below it stays open."""
+    w, h, low = L.END_DOOR["wide"]-.12, L.END_DOOR["high"]-.1, L.END_DOOR["gap"]
+    x, old = w/2+.06, "oviolet:paintwood"
+    B((x, 0, (h+low)/2), (w-.02, .22, h-low-.02), "ovioletD:paintwood", .03)
+    for y in (-.16, .16):
+        for s in (-1, 1):
+            B((x+s*(w/2-.38), y, (h+low)/2), (.76, .14, h-low), old, .04)
+        for z, t in ((low+.5, 1.0), (4.3, .7), (h-.4, .8)):
+            B((x, y, z), (w-1.4, .14, t), old, .04)
+        with at((w-.34, y*1.3, 4.35), (90 if y < 0 else -90, 0, 0)):
+            lathe([(.27, 0), (.27, .05), (.1, .08), (.1, .22), (.25, .32), (.27, .44), (.17, .55), (0, .57)], BR, n=14)
+    for z in (1.4, h-1.3):
+        cyl((.02, -.2, z), .11, .8, BRD, b=.03, n=8)
+        B((.42, -.25, z), (.7, .05, .5), BRD, .02)
+
+
+def end_room():
+    """What the room behind it has besides its walls and its floor: the wall with the way in, the ceiling, the skirting and a blind window. y = 0 is its front."""
+    x, a, top = W/2-1, L.END_DOOR["wide"]/2, L.END_DOOR["high"]
+    b, lo, hi = L.WINDOW[0]/2, L.WINDOW[1], L.WINDOW[2]
+    m = "oplum:board"
+    quad((-x, 0, H), (-x, D, H), (x, D, H), (x, 0, H), m)
+    for p, q, u, v in ((-x, -a, 0, H), (a, x, 0, H), (-a, a, top, H)):
+        quad((q, 0, u), (p, 0, u), (p, 0, v), (q, 0, v), m)
+    for s in (-1, 1):                                       # through the wall of the drawer
+        quad(*[(s*a, *q) for q in (((-2, 0), (0, 0), (0, top), (-2, top)) if s < 0 else ((0, 0), (-2, 0), (-2, top), (0, top)))], "ovioletD:board")
+        B((s*(x-.12), D/2, .32), (.24, D, .64), DESKD, .06), B((s*(x+a)/2, .12, .32), (x-a, .24, .64), DESKD, .06)
+    quad((-a, -2, top), (-a, 0, top), (a, 0, top), (a, -2, top), "ovioletD:board")
+    quad((-a, -2, .03), (a, -2, .03), (a, 0, .03), (-a, 0, .03), PINED)
+    B((0, D-.12, .32), (2*x, .24, .64), DESKD, .06)
+    out, hole = [(-b-.5, lo-.5), (b+.5, lo-.5), (b+.5, hi+.5), (-b-.5, hi+.5)], [(-b, lo), (b, lo), (b, hi), (-b, hi)]
+    holed(out, hole, .9, PINED, D+.5, .1)
+    B((0, D-.45, lo-.45), (2*b+1.8, .9, .3), PINED, .08)
+    B((0, D+.1, (lo+hi)/2), (.28, .3, hi-lo), PINED, .05), B((0, D+.1, lo+(hi-lo)*.62), (2*b, .3, .28), PINED, .05)
+    quad((-b, D+.3, lo), (b, D+.3, lo), (b, D+.3, hi), (-b, D+.3, hi), "oclip:satin")
+
+
 def yonder():
     """What lies in the drawer behind the offices, seen through the windows: forgotten things as large as houses. 44 along X, front -Y."""
     z = 0
@@ -458,7 +517,7 @@ def yonder():
 MODELS = {"Nameplate": nameplate, "RoomWall": wall, "RoomFloor": floor, "RoomTrim": trim, "Plinth": plinth(1.9), "PlinthHigh": plinth(2.9), "Shelf": shelf, "OfficeDesk": desk, "DeskBits": desk_bits,
           "OfficeChair": chair, "OfficeLamp": lamp, "Planter": planter, "LikeStamp": like, "VacantNote": vacant, "RulerEdge": ruler, "ClipRail": rail, "Carpet": carpet, "FoldStairs": stairs, "DrawerHandle": handle,
           "PencilLamp": pencil_lamp, "ArchiveBox": archive(), "ArchiveBoxB": archive(16, 13, 15, "oblue:board", "ochairD:board"), "NoteBlock": notes, "LiftCar": lift_car, "LiftFrame": lift_frame, "LiftBell": button,
-          "ExitDoor": exit_door, "Yonder": yonder}
+          "ExitDoor": exit_door, "Yonder": yonder, "EndDoor": end_door, "EndDoorLeaf": end_leaf, "EndRoom": end_room}
 for _name, _look in FRONTS.items():
     MODELS[_name] = lambda look=_look, low=_name.startswith("FrontLow"): front(*look, low=low)
 

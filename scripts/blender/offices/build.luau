@@ -7,7 +7,7 @@ local data = Http:JSONDecode([==[__DATA__]==])
 local GLOW = { warm = "FFD79A", yellow = "FFE2A0", mint = "3A8C6E" } -- neon burns brighter than its colour
 local TILE = { felt = "OfficeFelt", wall = "OfficeWallPlum", floor = "OfficeFloorOak" }
 local BLOCK = { planks = { "OfficePlanks", 16, "C98249" }, wood = { "OfficeWood", 24, "7E4648" }, cover = { "OfficeCover", 10, "7557B8" } } :: { [string]: { any } }
-local STOPS = { Plinth = true, PlinthHigh = true, OfficeDesk = true, LiftCar = true } -- everything else has a simple block, or none
+local STOPS = { Plinth = true, PlinthHigh = true, OfficeDesk = true, LiftCar = true, EndDoorLeaf = true } -- everything else has a simple block, or none
 local SHADOW = { OfficeDesk = true, OfficeChair = true, PencilLamp = true, FoldStairs = true, ArchiveBox = true, ArchiveBoxB = true }
 
 return function(): string
@@ -23,7 +23,7 @@ return function(): string
 		new.Name, new.Parent = name, parent
 		return new
 	end
-	local groups: { [string]: Folder } = { Hall = folder("Hall", root) }
+	local groups: { [string]: Folder } = { Hall = folder("Hall", root), EndRoom = folder("EndRoom", root) }
 	for i = 1, 16 do
 		groups["Office" .. i] = folder("Office" .. i, root)
 	end
@@ -113,6 +113,8 @@ return function(): string
 				attach(part, "Prompt", cf * CFrame.new(0, 3.6, 0))
 			elseif p.name == "Chair" then
 				attach(part, "Sit", cf * CFrame.new(0, 2.1, 0))
+			elseif p.name == "EndDoorLeaf" then
+				part.PivotOffset = part.CFrame:ToObjectSpace(cf) -- PivotTo turns it around its hinges
 			end
 		end
 		if i % 120 == 0 then
@@ -138,6 +140,9 @@ return function(): string
 		elseif name == "Hall" then
 			mark("Arrive", Vector3.new(16, 0.2, 8), spot(a.Arrive) * AROUND, groups.Hall)
 			mark("Exit", Vector3.new(9, 10, 1.5), spot(a.Exit), groups.Hall)
+			mark("EndSign", Vector3.new(4, 0.9, 0.05), spot(a.EndSign) * AROUND, groups.Hall)
+			mark("EndGlow", Vector3.new(5, 0.2, 0.2), spot(a.EndGlow) * AROUND, groups.Hall)
+			mark("EndSpot", Vector3.new(4, 0.2, 4), spot(a.EndSpot) * AROUND, groups.Hall)
 		else
 			local lift = folder(name, root)
 			for k, v in a do
