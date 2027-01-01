@@ -16,6 +16,7 @@ local CreatureService = require(script.Parent.CreatureService)
 local Deep = require(ReplicatedStorage.Run.Deep)
 local Finds = require(ReplicatedStorage.Run.Finds)
 local Furniture = require(ReplicatedStorage.Run.Furniture)
+local Jokes = require(ReplicatedStorage.Common.Jokes)
 local LootArt = require(ReplicatedStorage.Run.LootArt)
 local Moon = require(ReplicatedStorage.Run.Moon)
 local RunConfig = require(ReplicatedStorage.Run.RunConfig)
@@ -38,9 +39,9 @@ type Shy = { body: Model, x: number, z: number, way: number, trust: { [any]: num
 type Golf = { ball: BasePart, open: (number, number) -> boolean, from: { x: number, z: number }?, to: { x: number, z: number }?, since: number?, by: Player? }
 type Item = {
 	row: Finds.Find, act: { [string]: any }, at: any, part: BasePart, prompt: ProximityPrompt?, home: Instance?, stand: CFrame,
-	used: number, readyAt: number, met: boolean, shy: Shy?, golf: Golf?, gone: boolean, had: { [number]: boolean }, warm: number?, cake: Candy.Cake?, candles: { BasePart }?, lifted: { [Player]: number }?, player: Player?, playing: number?, passes: number?, passAt: number?,
+	used: number, readyAt: number, met: boolean, shy: Shy?, golf: Golf?, gone: boolean, had: { [number]: boolean }, warm: number?, cake: Candy.Cake?, candles: { BasePart }?, lifted: { [Player]: number }?, player: Player?, playing: number?, passes: number?, passAt: number?, still: { [Player]: { at: Vector3, since: number } }?,
 }
-type Scene = { map: any, ctx: any, reward: number, random: Random, items: { Item }, lookAt: number, seeUntil: number, hushUntil: number, hush: number }
+type Scene = { map: any, ctx: any, reward: number, random: Random, items: { Item }, lookAt: number, seeUntil: number, bestUntil: number?, hushUntil: number, hush: number }
 local scene: Scene?
 
 local BEAT = 0.5 -- seconds between two looks around
@@ -512,6 +513,57 @@ function acts.Fortune(now, item)
 	everybody("FindSeen")
 end
 
+-- The parrot repeats something and then tells on the most valuable thing that lies about.
+function acts.Listen(now, item)
+	local clock = workspace:GetServerTimeNow()
+	local said = {}
+	for _, lying in StorageService.Lying() do
+		local thing = StorageService.Ledger().items[lying.id]
+		if thing and Jokes[thing.kind] then
+			table.insert(said, Jokes[thing.kind])
+		end
+	end
+	table.sort(said)
+	item.part:SetAttribute("Says", if #said > 0 then said[now.random:NextInteger(1, #said)] else "Overtime! Overtime!")
+	now.bestUntil = clock + item.act.lasts
+	pause(item, clock)
+	everybody("FindParrot")
+end
+
+-- Whoever stands still beside the sloth for long enough gets what it holds.
+local function linger(now: Scene, item: Item, clock: number)
+	local still = item.still or {}
+	item.still = still
+	local longest = 0
+	for _, player in Players:GetPlayers() do
+		local root, humanoid = Body.root(player), Body.humanoid(player)
+		local here = if root and humanoid and humanoid.Health > 0 and (root.Position - item.part.Position).Magnitude <= item.act.reach then root.Position else nil
+		local one = still[player]
+		if not here then
+			still[player] = nil
+		elseif not one or (one.at - here).Magnitude > 1.5 then
+			still[player] = { at = here, since = clock }
+		else
+			longest = math.max(longest, clock - one.since)
+			if clock - one.since >= item.act.wait then
+				local x, z = Floor.map(here)
+				local way = Vector3.new(x - item.at.x, 0, z - item.at.z)
+				way = if way.Magnitude > 0.1 then way.Unit else Vector3.new(0, 0, 1)
+				item.at.outX, item.at.outZ = way.X, way.Z
+				acts.Chest(now, item, player)
+				StateService.Tell(player, "FindSloth")
+				return
+			end
+		end
+	end
+	for player in still do
+		if not player.Parent then
+			still[player] = nil
+		end
+	end
+	item.part:SetAttribute("Waited", math.floor(longest / item.act.wait * 20) / 20)
+end
+
 function acts.Hush(now, item)
 	local clock = workspace:GetServerTimeNow()
 	now.hushUntil, now.hush = clock + item.act.lasts, item.act.sight
@@ -573,10 +625,24 @@ local function thawing(item: Item): boolean
 end
 
 -- Where everything is, for as long as it lasts. Sent, because far away models do not exist on every client.
-local function reveal(now: Scene)
+local function reveal(now: Scene, best: boolean?)
 	local list = {}
 	local function add(at: Vector3, kind: string)
 		table.insert(list, { x = math.round(at.X), y = math.round(at.Y), z = math.round(at.Z), k = kind })
+	end
+	if best then -- only the one thing that is worth most
+		local top, where = 0, nil :: Vector3?
+		for _, lying in StorageService.Lying() do
+			local thing = StorageService.Ledger().items[lying.id]
+			if thing and thing.value > top and lying.position.Y > -300 then
+				top, where = thing.value, lying.position
+			end
+		end
+		if where then
+			add(where, "Goal")
+		end
+		now.map.folder:SetAttribute("Revealed", HttpService:JSONEncode(list))
+		return
 	end
 	local target = if FindService.Target then FindService.Target() else nil
 	if target then
@@ -694,6 +760,9 @@ function FindService.Step(clock: number)
 				acts.Whale(now, item)
 			end
 		end
+		if item.row.act == "Linger" and not item.gone then
+			linger(now, item, clock)
+		end
 		if item.playing and not item.gone then
 			play(item)
 		end
@@ -741,6 +810,14 @@ function FindService.Step(clock: number)
 			reveal(now)
 		else
 			now.seeUntil = 0
+			now.map.folder:SetAttribute("Revealed", nil)
+		end
+	end
+	if now.bestUntil and now.seeUntil == 0 then
+		if clock < now.bestUntil then
+			reveal(now, true)
+		else
+			now.bestUntil = nil
 			now.map.folder:SetAttribute("Revealed", nil)
 		end
 	end

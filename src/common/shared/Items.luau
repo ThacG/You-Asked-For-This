@@ -191,6 +191,14 @@ Items.Places = {
 		{ trait = "Fragile", name = "Jar of pure silence", value = 170, size = Vector3.new(1.2, 1.8, 1.2), color = hex("CBE6F2") },
 		{ trait = "Treasure", name = "The Moon's spare key", value = 370, size = Vector3.new(0.6, 1.9, 1.1), color = hex("D9D4FF") },
 	},
+	Jungle = {
+		{ trait = "Roll", name = "Helmet coconut", value = 12, size = Vector3.new(1.3, 1.3, 1.3), color = hex("7A4E2C"), food = true },
+		{ trait = "Loud", name = "Frog whistle", value = 26, size = Vector3.new(0.9, 1, 1.5), color = hex("6FB04A") },
+		{ trait = "Glow", name = "Beetle lantern", value = 48, size = Vector3.new(1, 1.6, 1), color = hex("B8E04A") },
+		{ trait = "Heavy", name = "Temple doorstop", value = 93, size = Vector3.new(2.2, 2, 2), color = hex("B9A57E") },
+		{ trait = "Fragile", name = "Orchid under glass", value = 170, size = Vector3.new(1.2, 1.9, 1.2), color = hex("D9A8E8") },
+		{ trait = "Treasure", name = "The golden sloth", value = 375, size = Vector3.new(1.2, 1.8, 1.1), color = hex("FFC933") },
+	},
 	Arctic = {
 		{ trait = "Roll", name = "Perfect snowball", value = 12, size = Vector3.new(1.3, 1.3, 1.3), color = hex("EAF4FA") },
 		{ trait = "Loud", name = "Icebreaker bell", value = 27, size = Vector3.new(1.2, 1.5, 1.2), color = hex("B8893C") },

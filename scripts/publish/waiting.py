@@ -6,8 +6,8 @@ take the name out here, upload, and run gate.py check."""
 import re
 
 # Every place with a set of models of its own, and the name of that set. HELD are the ones that are not finished.
-BOOKS = {"City": "Town", "Graveyard": "Graveyard", "Cavern": "Cavern", "Farm": "Farm", "Museum": "Museum", "Castle": "Keep", "Arctic": "Arctic", "Circus": "Fair", "Hotel": "Hotel", "Candyland": "Candy", "Volcano": "Volcano", "Underwater": "Underwater", "Moon": "Moon"}
-HELD: tuple[str, ...] = ()
+BOOKS = {"City": "Town", "Graveyard": "Graveyard", "Cavern": "Cavern", "Farm": "Farm", "Museum": "Museum", "Castle": "Keep", "Arctic": "Arctic", "Circus": "Fair", "Hotel": "Hotel", "Candyland": "Candy", "Volcano": "Volcano", "Underwater": "Underwater", "Moon": "Moon", "Jungle": "Jungle"}
+HELD: tuple[str, ...] = ("Jungle",)
 PLACES = {p: BOOKS[p] for p in HELD}
 MONSTERS: list[str] = []
 OBJECTIVES: list[str] = []

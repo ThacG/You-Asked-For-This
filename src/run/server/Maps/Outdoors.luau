@@ -22,6 +22,9 @@ local Soils = require(script.Parent.Parent.Open.Soils)
 local Streets = require(script.Parent.Streets)
 local Tomb = require(script.Parent.Tomb)
 local SweetsBuild = require(script.Parent.Sweets)
+local Vines = require(script.Parent.Vines)
+local Vale = require(script.Parent.Parent.Open.Vale)
+local Jungle = require(ReplicatedStorage.Run.Jungle)
 local Town = require(script.Parent.Parent.Open.Town)
 local TombPlan = require(ReplicatedStorage.Run.Tomb)
 local Trades = require(ReplicatedStorage.Run.Trades)
@@ -95,7 +98,7 @@ local function earth(threshold: CFrame, plan: Field.Plan, id: string, tomb: CFra
 		x1, x2, z2 = math.min(x1, room.box.x - room.box.w / 2), math.max(x2, room.box.x + room.box.w / 2), math.max(z2, room.box.z + room.box.d / 2)
 	end
 	local a, b = threshold * Vector3.new(-x2 - MARGIN, 0, -24 - MARGIN), threshold * Vector3.new(-x1 + MARGIN, 0, z2 + MARGIN)
-	local low = Vector3.new(math.min(a.X, b.X), threshold.Y - (if plan.volcano then STEPS else DEEP), math.min(a.Z, b.Z))
+	local low = Vector3.new(math.min(a.X, b.X), threshold.Y - (if plan.volcano or plan.vale then STEPS else DEEP), math.min(a.Z, b.Z))
 	local high = Vector3.new(math.max(a.X, b.X), threshold.Y + 44, math.max(a.Z, b.Z))
 	local region = Region3.new(low, high):ExpandToGrid(VOXEL)
 	local size = region.Size / VOXEL
@@ -111,7 +114,7 @@ local function earth(threshold: CFrame, plan: Field.Plan, id: string, tomb: CFra
 		paths = {}
 	elseif plan.fair then
 		paths = Fair.paths(plan.rooms, plan.homes)
-	elseif plan.shore or plan.stream or plan.river then
+	elseif plan.shore or plan.stream or plan.river or plan.vale then
 		paths = Field.paths(plan)
 	end
 	local solid, kind = table.create(wide), table.create(wide)
@@ -170,6 +173,8 @@ local function earth(threshold: CFrame, plan: Field.Plan, id: string, tomb: CFra
 				name = soil.water or "Stream"
 			elseif plan.river and Candy.near(plan.river, x, z) <= Candy.Half + 1 then
 				name = soil.water
+			elseif plan.vale and Jungle.down(plan.vale, x, z) > 1 then -- bare rock, and mud below
+				name = if Jungle.down(plan.vale, x, z) > Jungle.Deep - 1 then soil.water else soil.edge
 			end
 			if Field.bare(x, z) and z > -34 then
 				name = soil.path
@@ -368,6 +373,9 @@ function Outdoors.Build(threshold: CFrame, seed: number, options: Options?, id: 
 	-- The chocolate river, its bridges, the jellies and the caramel. CandyActs works them, CandyController draws them.
 	local sweets = if plan.river then SweetsBuild.build(group("Candy"), threshold, FEET, plan, place, block) else nil
 
+	-- The gorge of the jungle with everything that crosses it, the vines, the platforms, the plants and the stone. JungleActs works them.
+	local wild = if plan.vale then Vines.build(group("Jungle"), threshold, FEET, plan, place, block) else nil
+
 	-- The ice of the lake, one slab for every square that can give way, and the dark water under it. ArcticActs opens and closes them.
 	local ice: { [number]: BasePart } = {}
 	local lake = plan.lake
@@ -400,7 +408,7 @@ function Outdoors.Build(threshold: CFrame, seed: number, options: Options?, id: 
 	local corners: { [string]: { any } } = {}
 	local seen: { { any } } = {}
 	for i, edge in plan.border do
-		if (plan.volcano and edge.outZ == 1) or (plan.shore and edge.x * plan.shore.side > plan.shore.line - 35) or (plan.stream and Field.distance(plan.stream, edge.x, edge.z) < 34) or (land.walled and edge.z > Field.Ring) then
+		if (plan.volcano and edge.outZ == 1) or (plan.shore and edge.x * plan.shore.side > plan.shore.line - 35) or (plan.vale and edge.outX ~= 0 and math.abs(edge.z - Jungle.Middle) < 34) or (plan.stream and Field.distance(plan.stream, edge.x, edge.z) < 34) or (land.walled and edge.z > Field.Ring) then
 			continue
 		end
 		seen[#seen + 1] = { i, math.noise(edge.x / 75, edge.z / 75, plan.seed % 89 + 0.5) }
@@ -444,6 +452,8 @@ function Outdoors.Build(threshold: CFrame, seed: number, options: Options?, id: 
 			-- The lake of lava lies open behind.
 		elseif plan.stream and Field.distance(plan.stream, edge.x, edge.z) < 34 then
 			-- Keep the source and the outlet clear.
+		elseif plan.vale and edge.outX ~= 0 and math.abs(edge.z - Jungle.Middle) < 34 then
+			-- The waterfall and the end of the gorge.
 		elseif land.walled and edge.z > Field.Ring then
 			wall("RingWall", edge.x + edge.outX * 4, edge.z + edge.outZ * 4, -angle)
 			for _ = 1, 4 do
@@ -477,7 +487,7 @@ function Outdoors.Build(threshold: CFrame, seed: number, options: Options?, id: 
 			end
 		end
 		local tall, mid = 60, 26
-		if plan.volcano then -- all the way down to the lowest terrace
+		if plan.volcano or plan.vale then -- all the way down to the lowest terrace, or into the gorge
 			tall, mid = 90, 11
 		end
 		block(shell, "Border", Vector3.new(if edge.outX == 0 then 41 else 1, tall, if edge.outX == 0 then 1 else 41), threshold * CFrame.new(-edge.x, mid, edge.z), INK, { Transparency = 1, CanQuery = false, CastShadow = false })
@@ -523,7 +533,8 @@ function Outdoors.Build(threshold: CFrame, seed: number, options: Options?, id: 
 	for _, one in plan.pieces do
 		local home = Instance.new(if own ~= id then "Model" else "Folder") :: any -- only a model can have a line around it, see EdgeController
 		home.Name, home.Parent = "Thing", places[one.room]
-		local core = piece(home, one.kind, place(Vector3.new(one.x, FEET, one.z)) * CFrame.Angles(0, one.turn, 0))
+		local base = if one.kind == "SlothTemple" then threshold * CFrame.new(-one.x, FEET, one.z) else place(Vector3.new(one.x, FEET, one.z)) -- the floor climbs inside the temple
+		local core = piece(home, one.kind, base * CFrame.Angles(0, one.turn, 0))
 		for _, index in one.things do
 			homes[index] = home
 		end
@@ -672,7 +683,7 @@ function Outdoors.Build(threshold: CFrame, seed: number, options: Options?, id: 
 				return false
 			end
 		end
-		return not (plan.lake and Cold.cell(plan.lake, x, z)) and not (plan.river and Candy.near(plan.river, x, z) < Candy.Half + 5) and not (plan.volcano and (Volcano.stream(plan.volcano, x, z) or z > Volcano.Back - 10))
+		return not (plan.lake and Cold.cell(plan.lake, x, z)) and not (plan.river and Candy.near(plan.river, x, z) < Candy.Half + 5) and not (plan.volcano and (Volcano.stream(plan.volcano, x, z) or z > Volcano.Back - 10)) and not (plan.vale and (Jungle.off(plan.vale, x, z, 2) or not Vale.clear(plan.vale, { x = x, z = z, w = 3, d = 3 }, true)))
 	end
 	for _, room in plan.rooms do
 		for _ = 1, if room.wide and room.id > 1 then room.w * room.h else 0 do
@@ -805,14 +816,17 @@ function Outdoors.Build(threshold: CFrame, seed: number, options: Options?, id: 
 		table.insert(loot, Vector3.new(spot.x, 1.1, spot.z))
 	end
 	return {
-		upper = Decks.upper(plan), deck = function(x: number, z: number, y: number): number?
+		upper = if wild then wild.upper else Decks.upper(plan), deck = function(x: number, z: number, y: number): number?
+			if wild then
+				return wild.deck(x, z, y)
+			end
 			return Decks.level(plan, x, z, y)
 		end,
 		folder = folder, place = place, loot = loot, plan = plan, layout = layout, homes = homes, roofs = {}, top = 30, open = true,
 		objective = { Vector3.new(plan.chicken.x, 1.5, plan.chicken.z) },
 		setback = { near = Vector3.new(0, 3, 8), far = Vector3.new(0, 3, 8) },
 		seconds = plan.seconds, lootShare = 2.5, calm = true, float = 12,
-		id = id, gadgets = gadgets, rooms = places, tomb = room, shelters = shelters, flatten = flatten, gate = gate, ice = ice, candy = sweets, worth = worth,
+		id = id, gadgets = gadgets, rooms = places, tomb = room, shelters = shelters, flatten = flatten, gate = gate, ice = ice, candy = sweets, jungle = wild, worth = worth,
 	}
 end
 

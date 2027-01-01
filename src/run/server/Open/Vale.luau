@@ -185,6 +185,9 @@ function Vale.fixed(random: any, board: any, pieces: { any }, things: { any }, t
 				continue
 			end
 			table.insert(v.nests, { x = x, z = z, y = 0, decks = { { x = x - half, z = z }, { x = x + half, z = z } }, trees = { mark + 1, mark + 2 } })
+			for _, side_ in { -1, 1 } do -- the feet of the two ladders
+				table.insert(v.doors, { x = x + side_ * half, z = z + side_ * 11, w = 7, d = 8 })
+			end
 			hang(x - half - 16, z, mark + 1, #v.nests)
 			hang(x + half + 16, z, mark + 2, #v.nests)
 			made = true
@@ -287,6 +290,20 @@ function Vale.settle(random: any, plan: any): string?
 	return if #v.flocks < Jungle.Flocks then "too few parrots" else nil
 end
 
+-- The same plan with the gorge as walls, for whoever works out ways before the contract begins. At play it is a pit, so that everybody sees
+-- across it. Every other place is given back as it is.
+function Vale.solid(plan: any): any
+	if not plan or not plan.vale then
+		return plan
+	end
+	local copy = table.clone(plan)
+	copy.walls = table.clone(plan.walls)
+	for _, one in Jungle.gulf(plan.vale) do
+		table.insert(copy.walls, one)
+	end
+	return copy
+end
+
 -- The ground: soft hills, flat where something long stands, and the gorge cut into it.
 function Vale.height(seed: number, land: any, plan: any, flats: { any }): (number, number) -> number
 	local v: Jungle.Vale = plan.vale
@@ -309,6 +326,9 @@ function Vale.height(seed: number, land: any, plan: any, flats: { any }): (numbe
 	end
 	for _, vine in v.vines do
 		vine.y = if vine.deck then v.nests[vine.deck].y + Jungle.Up + 26 elseif vine.line then Jungle.Tied else height(vine.x, vine.z) + Jungle.Tied
+	end
+	plan.wading = function(x: number, z: number): boolean
+		return Jungle.down(v, x, z) > Jungle.Deep - Jungle.Water + 0.2
 	end
 	return height
 end

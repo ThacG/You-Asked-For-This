@@ -82,6 +82,8 @@ return function(ids: { string }, of: (string) -> any, Gadgets: any, Places: any,
 				check("both kinds", low >= 3 and #beams - low >= 3)
 			elseif row.only == "Tractor" then
 				check("every can can be reached", #list == row.least)
+			elseif row.only == "Vines" then
+				check("the jungle needs no gadgets", #list == 0)
 			elseif row.only == "Prints" then
 				check("the moon needs no gadgets", #list == 0)
 			elseif row.only == "Ceiling" then
