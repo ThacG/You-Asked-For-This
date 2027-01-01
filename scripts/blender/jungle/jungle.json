@@ -1,0 +1,517 @@
+{
+ "SlothTemple": {
+  "size": [
+   74.0,
+   64.0,
+   48.0
+  ],
+  "solid": [
+   [
+    -25,
+    -18,
+    9,
+    24,
+    28,
+    18
+   ],
+   [
+    25,
+    -18,
+    9,
+    24,
+    28,
+    18
+   ],
+   [
+    -10,
+    -26.5,
+    9,
+    6,
+    11,
+    18
+   ],
+   [
+    10,
+    -26.5,
+    9,
+    6,
+    11,
+    18
+   ],
+   [
+    -10,
+    -8.5,
+    9,
+    6,
+    9,
+    18
+   ],
+   [
+    10,
+    -8.5,
+    9,
+    6,
+    9,
+    18
+   ],
+   [
+    -26,
+    4.5,
+    9,
+    22,
+    17,
+    18
+   ],
+   [
+    26,
+    4.5,
+    9,
+    22,
+    17,
+    18
+   ],
+   [
+    0,
+    22.5,
+    9,
+    74,
+    19,
+    18
+   ],
+   [
+    0,
+    0,
+    22,
+    74,
+    64,
+    8
+   ],
+   [
+    0,
+    0,
+    32,
+    54,
+    46,
+    12
+   ],
+   [
+    0,
+    0,
+    43,
+    30,
+    26,
+    10
+   ]
+  ],
+  "weight": "Fixed",
+  "material": "Stone",
+  "colour": "B9A57E",
+  "limit": 20000,
+  "hides": true,
+  "square": true
+ },
+ "KapokTree": {
+  "size": [
+   34.0,
+   34.0,
+   58.0
+  ],
+  "solid": [
+   [
+    0,
+    0,
+    17,
+    7,
+    7,
+    34
+   ]
+  ],
+  "weight": "Fixed",
+  "material": "Wood",
+  "colour": "7A6248",
+  "limit": 8000,
+  "hides": false
+ },
+ "TreeDeck": {
+  "size": [
+   18.0,
+   18.0,
+   5.0
+  ],
+  "solid": [],
+  "weight": "Firm",
+  "material": "Wood",
+  "colour": "A87B4C",
+  "limit": 3000,
+  "hides": false
+ },
+ "RopeBridgePart": {
+  "size": [
+   7.0,
+   8.0,
+   5.0
+  ],
+  "solid": [],
+  "weight": "Light",
+  "material": "Cloth",
+  "colour": "C9A870",
+  "limit": 1000,
+  "hides": false,
+  "parts": [
+   "BridgePlank"
+  ]
+ },
+ "BridgePlank": {
+  "size": [
+   7.0,
+   7.0,
+   0.5
+  ],
+  "solid": [],
+  "weight": "Light",
+  "material": "Wood",
+  "colour": "9C7448",
+  "limit": 300,
+  "hides": false
+ },
+ "Vine": {
+  "size": [
+   1.6,
+   1.6,
+   24.0
+  ],
+  "solid": [],
+  "weight": "Light",
+  "material": "Plant",
+  "colour": "5F7F3A",
+  "limit": 800,
+  "hides": false
+ },
+ "FallenTrunk": {
+  "size": [
+   16.0,
+   52.0,
+   15.0
+  ],
+  "solid": [],
+  "weight": "Fixed",
+  "material": "Wood",
+  "colour": "6A5238",
+  "limit": 3000,
+  "hides": false
+ },
+ "SnapPlant": {
+  "size": [
+   10.0,
+   10.0,
+   9.0
+  ],
+  "solid": [],
+  "weight": "Fixed",
+  "material": "Plant",
+  "colour": "7C4E9C",
+  "limit": 3000,
+  "hides": false,
+  "parts": [
+   "SnapJawTop",
+   "SnapJawLow"
+  ]
+ },
+ "BananaPlant": {
+  "size": [
+   11.0,
+   11.0,
+   14.0
+  ],
+  "solid": [
+   [
+    0,
+    0,
+    5,
+    2.6,
+    2.6,
+    10
+   ]
+  ],
+  "weight": "Firm",
+  "material": "Plant",
+  "colour": "6FA04A",
+  "limit": 1500,
+  "hides": false
+ },
+ "GiantLeaves": {
+  "size": [
+   9.0,
+   9.0,
+   7.0
+  ],
+  "solid": [],
+  "weight": "Light",
+  "material": "Plant",
+  "colour": "3F7F4A",
+  "limit": 1000,
+  "hides": false
+ },
+ "TempleBoulder": {
+  "size": [
+   12.0,
+   12.0,
+   12.0
+  ],
+  "solid": [],
+  "weight": "Fixed",
+  "material": "Stone",
+  "colour": "A8987C",
+  "limit": 1500,
+  "hides": false
+ },
+ "IdolStand": {
+  "size": [
+   5.0,
+   5.0,
+   5.0
+  ],
+  "solid": [
+   [
+    0,
+    0,
+    2,
+    3.6,
+    3.6,
+    4
+   ]
+  ],
+  "weight": "Fixed",
+  "material": "Stone",
+  "colour": "C2AE86",
+  "limit": 1500,
+  "hides": false,
+  "parts": [
+   "IdolPlate"
+  ]
+ },
+ "BrokenColumn": {
+  "size": [
+   7.0,
+   7.0,
+   12.0
+  ],
+  "solid": [
+   [
+    0,
+    0,
+    6,
+    5,
+    5,
+    12
+   ]
+  ],
+  "weight": "Firm",
+  "material": "Stone",
+  "colour": "B9A57E",
+  "limit": 1500,
+  "hides": false
+ },
+ "TempleWall": {
+  "size": [
+   16.0,
+   4.0,
+   9.0
+  ],
+  "solid": [
+   [
+    0,
+    0,
+    4.5,
+    16,
+    3.4,
+    9
+   ]
+  ],
+  "weight": "Fixed",
+  "material": "Stone",
+  "colour": "AC9A78",
+  "limit": 1500,
+  "hides": false
+ },
+ "FlameBowl": {
+  "size": [
+   4.0,
+   4.0,
+   8.0
+  ],
+  "solid": [
+   [
+    0,
+    0,
+    3.2,
+    2.2,
+    2.2,
+    6.4
+   ]
+  ],
+  "weight": "Light",
+  "material": "Stone",
+  "colour": "9C8A6A",
+  "limit": 800,
+  "hides": false
+ },
+ "WaterfallCliff": {
+  "size": [
+   38.0,
+   16.0,
+   34.0
+  ],
+  "solid": [],
+  "weight": "Fixed",
+  "material": "Stone",
+  "colour": "7E8468",
+  "limit": 8000,
+  "hides": false
+ },
+ "RopeLadder": {
+  "size": [
+   3.0,
+   1.0,
+   20.0
+  ],
+  "solid": [],
+  "weight": "Light",
+  "material": "Cloth",
+  "colour": "C9A870",
+  "limit": 500,
+  "hides": false
+ },
+ "LostJeep": {
+  "size": [
+   9.0,
+   15.0,
+   9.0
+  ],
+  "solid": [
+   [
+    0,
+    0,
+    3.2,
+    8,
+    14,
+    6.4
+   ]
+  ],
+  "weight": "Firm",
+  "material": "Metal",
+  "colour": "C98A3A",
+  "limit": 3000,
+  "hides": false
+ },
+ "HammockCamp": {
+  "size": [
+   14.0,
+   7.0,
+   9.0
+  ],
+  "solid": [
+   [
+    -6,
+    0,
+    4,
+    1.4,
+    1.4,
+    8
+   ],
+   [
+    6,
+    0,
+    4,
+    1.4,
+    1.4,
+    8
+   ],
+   [
+    0,
+    2,
+    1.6,
+    4,
+    2.6,
+    3.2
+   ]
+  ],
+  "weight": "Firm",
+  "material": "Cloth",
+  "colour": "D8743A",
+  "limit": 3000,
+  "hides": false
+ },
+ "FernRock": {
+  "size": [
+   9.0,
+   8.0,
+   6.0
+  ],
+  "solid": [
+   [
+    0,
+    0,
+    2.8,
+    8,
+    7,
+    5.6
+   ]
+  ],
+  "weight": "Firm",
+  "material": "Stone",
+  "colour": "77806A",
+  "limit": 1500,
+  "hides": false
+ },
+ "Parrot": {
+  "size": [
+   2.6,
+   3.0,
+   2.4
+  ],
+  "solid": [],
+  "weight": "Light",
+  "material": "Plant",
+  "colour": "D8392E",
+  "limit": 1500,
+  "hides": false,
+  "parts": [
+   "ParrotWingL",
+   "ParrotWingR"
+  ]
+ },
+ "TieParrot": {
+  "size": [
+   2.8,
+   3.2,
+   2.8
+  ],
+  "solid": [],
+  "weight": "Light",
+  "material": "Plant",
+  "colour": "D8392E",
+  "limit": 1500,
+  "hides": false,
+  "parts": [
+   "TieParrotWingL",
+   "TieParrotWingR"
+  ]
+ },
+ "BreakSloth": {
+  "size": [
+   3.0,
+   2.6,
+   4.0
+  ],
+  "solid": [],
+  "weight": "Light",
+  "material": "Cloth",
+  "colour": "A08A68",
+  "limit": 1500,
+  "hides": false,
+  "parts": [
+   "BreakSlothArm"
+  ]
+ }
+}

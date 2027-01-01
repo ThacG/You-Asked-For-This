@@ -20,11 +20,13 @@ local Frozen = require(script.Parent.Frozen)
 local Sweets = require(script.Parent.Sweets)
 local Candy = require(game:GetService("ReplicatedStorage").Run.Candy)
 local Town = require(script.Parent.Town)
+local Vale = require(script.Parent.Vale)
+local Jungle = require(game:GetService("ReplicatedStorage").Run.Jungle)
 
 export type Rect = Maze.Rect
 export type Piece = { kind: string, room: number, x: number, z: number, turn: number, things: { number }, scale: number? }
 export type Tractor = { x: number, z: number, turn: number, cans: { any } } -- where it is parked, and where its fuel lies
-export type Plan = Maze.Plan & { river: Candy.Line?, bridges: { Rect }?, jellies: { any }?, caramel: { any }?, corn: Corn.Corn?, tractor: Tractor?, wading: ((number, number) -> boolean)?, shore: Ground.Shore?, stream: { Ground.Point }?, crossings: { any }?, town: Town.Town?, breach: { x: number, z: number }?, scenery: { any }?, volcano: any?, moon: Lunar.Ground?, pieces: { Piece }, litter: { any }, border: { any }, homes: { any }, height: (number, number) -> number, land: Lands.Land }
+export type Plan = Maze.Plan & { river: Candy.Line?, bridges: { Rect }?, jellies: { any }?, caramel: { any }?, corn: Corn.Corn?, tractor: Tractor?, wading: ((number, number) -> boolean)?, shore: Ground.Shore?, stream: { Ground.Point }?, crossings: { any }?, town: Town.Town?, breach: { x: number, z: number }?, scenery: { any }?, volcano: any?, vale: Jungle.Vale?, moon: Lunar.Ground?, pieces: { Piece }, litter: { any }, border: { any }, homes: { any }, height: (number, number) -> number, land: Lands.Land }
 
 local Field = { distance = Ground.distance, Bank = Ground.Bank } :: any
 local CELL, GRID, HALF, STEP, SIDE = Maze.Cell, Maze.Grid, Maze.Half, Maze.Step, Maze.Side
@@ -103,7 +105,7 @@ end
 
 -- The rooms and the outline -----------------------------------------------------------------------------------
 
-type Board = { river: Candy.Line?, volcano: any?, face: { [number]: number }?, shore: Ground.Shore?, stream: { Ground.Point }?, town: Town.Town?, crossings: { any }, breach: any?, rooms: { Maze.Room }, at: { [number]: Maze.Room | false }, turned: { [number]: boolean } } -- at: false for land nobody uses yet
+type Board = { river: Candy.Line?, volcano: any?, vale: any?, face: { [number]: number }?, shore: Ground.Shore?, stream: { Ground.Point }?, town: Town.Town?, crossings: { any }, breach: any?, rooms: { Maze.Room }, at: { [number]: Maze.Room | false }, turned: { [number]: boolean } } -- at: false for land nobody uses yet
 
 local function outline(random: Random, land: Lands.Land): Board
 	local board: Board = { rooms = {}, at = {}, turned = {}, crossings = {} }
@@ -450,6 +452,9 @@ local function furnish(random: Random, land: Lands.Land, board: Board, homes: { 
 			if board.volcano and not Crater.clear(board.volcano, box) then
 				return false
 			end
+			if board.vale and kind ~= "SlothTemple" and not Vale.clear(board.vale, box) then
+				return false
+			end
 			if land.lake and not Frozen.Stands[kind] and Frozen.wet(box.x, box.z, box.w, box.d) then
 				return false
 			end
@@ -652,6 +657,10 @@ local function furnish(random: Random, land: Lands.Land, board: Board, homes: { 
 		return nil
 	end
 
+	if board.vale and not Vale.fixed(random, board, yard.pieces, yard.things, try, key) then
+		return nil
+	end
+
 	-- What the whole place is about, spread over all of it.
 	for _, wish in land.spread do
 		local cells, spots, tries = {}, {}, 0
@@ -741,7 +750,7 @@ local function litter(random: Random, land: Lands.Land, board: Board, yard: Yard
 		table.insert(roofs, { x = home.x, z = home.z, w = 40, d = 40 })
 	end
 	for _, piece in yard.pieces do
-		if piece.kind == "Chapel" or piece.kind == "Keep" or piece.kind == "CircusTent" then
+		if piece.kind == "Chapel" or piece.kind == "Keep" or piece.kind == "CircusTent" or piece.kind == "SlothTemple" then
 			local row = Furniture.List[piece.kind]
 			local turned = math.abs(math.sin(piece.turn)) > 0.5
 			table.insert(roofs, { x = piece.x, z = piece.z, w = if turned then row.d else row.w, d = if turned then row.w else row.d })
@@ -761,6 +770,9 @@ local function litter(random: Random, land: Lands.Land, board: Board, yard: Yard
 						continue
 					end
 					if board.volcano and not Crater.clear(board.volcano, { x = px, z = pz, w = 2, d = 2 }, true) then
+						continue
+					end
+					if board.vale and not Vale.clear(board.vale, { x = px, z = pz, w = 2, d = 2 }, true) then
 						continue
 					end
 					local clear = not Field.bare(px, pz)
@@ -853,7 +865,7 @@ Field.walk = walk
 
 function Field.onDeck(crossings: { any }, x: number, z: number): boolean
 	for _, deck in crossings do
-		if math.abs(x - deck.x) <= deck.w / 2 and math.abs(z - deck.z) <= deck.d / 2 then
+		if not deck.gone and math.abs(x - deck.x) <= deck.w / 2 and math.abs(z - deck.z) <= deck.d / 2 then
 			return true
 		end
 	end
@@ -941,7 +953,7 @@ end
 function Field.attempt(seed: number, try: number, land: Lands.Land): (Plan?, string?)
 	local random = Random.new(seed * 64 + try)
 	local board = outline(random, land)
-	local homes = if board.town then Town.lay(random, land, board, put, key) elseif land.lake then Frozen.lay(random, land, board, put, key) elseif land.fair then Fair.lay(random, land, board, put, key) elseif land.candy then Sweets.lay(random, land, board, put, key) elseif land.volcano then Crater.lay(random, land, board, put, key) else zones(random, land, board)
+	local homes = if board.town then Town.lay(random, land, board, put, key) elseif land.lake then Frozen.lay(random, land, board, put, key) elseif land.fair then Fair.lay(random, land, board, put, key) elseif land.candy then Sweets.lay(random, land, board, put, key) elseif land.volcano then Crater.lay(random, land, board, put, key) elseif land.jungle then Vale.lay(random, land, board, put, key) else zones(random, land, board)
 	if not homes then
 		return nil, "the zones did not fit"
 	end
@@ -957,9 +969,9 @@ function Field.attempt(seed: number, try: number, land: Lands.Land): (Plan?, str
 		seed = seed, tries = try, rooms = board.rooms, links = links, walls = walls, things = yard.things, breach = board.breach,
 		-- The gate counts as a wall that moves. It starts open.
 		shifts = if land.walled then { { wall = { x = 0, z = Field.Ring, w = Field.GateWide, d = 1.4 }, link = 0 } } else {}, loot = {}, food = {}, hides = {},
-		shore = board.shore, stream = board.stream, town = board.town, fair = land.fair, crossings = if board.stream or board.river then board.crossings else nil,
+		shore = board.shore, stream = board.stream, town = board.town, fair = land.fair, crossings = if board.stream or board.river or board.vale then board.crossings else nil,
 		river = board.river, bridges = if board.river then board.crossings else nil,
-		pieces = yard.pieces, border = border, homes = homes, land = land, volcano = board.volcano,
+		pieces = yard.pieces, border = border, homes = homes, land = land, volcano = board.volcano, vale = board.vale,
 	} :: any
 	if land.corn then
 		plan.corn = Corn.lay(random, board.rooms, yard.things, table.move(yard.doors, 1, #yard.doors, 2, { { x = 0, z = 26, w = 44, d = 52 } }))
@@ -977,6 +989,11 @@ function Field.attempt(seed: number, try: number, land: Lands.Land): (Plan?, str
 	local solid = #walls
 	if board.volcano then
 		for _, one in Crater.streams(board.volcano) do
+			table.insert(walls, one)
+		end
+	end
+	if board.vale then -- and so does the gorge
+		for _, one in Jungle.gulf(board.vale) do
 			table.insert(walls, one)
 		end
 	end
@@ -1019,6 +1036,12 @@ function Field.attempt(seed: number, try: number, land: Lands.Land): (Plan?, str
 					table.remove(spots, i)
 				end
 			end
+		end
+	end
+	if board.vale then
+		local why_ = Vale.settle(random, plan)
+		if why_ then
+			return nil, why_
 		end
 	end
 	if plan.river then -- nothing anybody needs starts in the chocolate, and every bank is reached over a bridge
@@ -1178,6 +1201,10 @@ function Field.attempt(seed: number, try: number, land: Lands.Land): (Plan?, str
 		local start = stream[1]
 		plan.scenery = if land.walled then nil else { { kind = "Waterfall", x = start.x - Furniture.List.Waterfall.d / 2, z = start.z, turn = -math.pi / 2, y = -Ground.Bed } }
 	end
+	if board.vale then
+		plan.height = Vale.height(seed + try * 13, land, plan, flats)
+		return plan, nil
+	end
 	local town = board.town
 	if town then
 		plan.height = function(x: number, z: number): number
@@ -1207,6 +1234,11 @@ function Field.paths(plan: Plan): { { number } }
 	end
 	if plan.river then -- the biscuit path goes over the bridges
 		for _, wall in Candy.walls(plan.river, plan.bridges :: any) do
+			table.insert(route.walls, wall)
+		end
+	end
+	if plan.vale then -- the trail goes over whatever crosses the gorge
+		for _, wall in Jungle.gulf(plan.vale) do
 			table.insert(route.walls, wall)
 		end
 	end

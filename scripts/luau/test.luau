@@ -416,6 +416,13 @@ SUITES["places-moon"] = function()
 	return load("tests/places.luau")({ "Moon" }, load(field).of, load(`{SERVER}/Backrooms/Gadgets.luau`), load(`{RUN}/Places.luau`), load("src/shared/Contract.lua"), load(`{RUN}/RunText.luau`), load(`{RUN}/Fit.luau`), load(`{SERVER}/Smash.luau`), load(`{RUN}/Furniture.luau`))
 end
 
+SUITES["finds-jungle"] = function()
+	return load("tests/finds.luau")(node(RUN), node(SERVER), load(layout), load(maze), { "Jungle" })
+end
+SUITES["places-jungle"] = function()
+	return load("tests/places.luau")({ "Jungle" }, load(field).of, load(`{SERVER}/Backrooms/Gadgets.luau`), load(`{RUN}/Places.luau`), load("src/shared/Contract.lua"), load(`{RUN}/RunText.luau`), load(`{RUN}/Fit.luau`), load(`{SERVER}/Smash.luau`), load(`{RUN}/Furniture.luau`))
+end
+
 for _, name in { "ceiling", "jobs", "lock", "nerve", "tools", "treasures", "trouble" } do
 	SUITES[name] = function()
 		return load(`tests/{name}.luau`)(node(RUN), node(SERVER), load(layout), load(maze))
@@ -1072,6 +1079,14 @@ end)
 later("moon", function(test)
 	return test(node(RUN), node(SERVER), load(field), theatre)
 end)
+later("jungle", function(test)
+	return test(node(RUN), node(SERVER), load(field), theatre)
+end)
+for part = 1, 4 do -- 240 seeds in all
+	SUITES[`jungle-map{part}`] = function()
+		return load("tests/jungle-map.luau")(node(RUN), node(SERVER), load(field), part * 60 - 59, part * 60)
+	end
+end
 later("volcano", function(test)
 	return test(node(RUN), node(SERVER), load(field), theatre)
 end)
