@@ -1347,6 +1347,9 @@ end)
 later("cruise", function(test)
 	return test(node(RUN), theatre)
 end)
+later("cruise-client", function(test)
+	return test(theatre)
+end)
 later("cruise-build", function(test)
 	return test(load(maze).of("Cruise"), theatre)
 end)
@@ -1402,7 +1405,7 @@ later("homeward", function(test) -- who may be moved by a problem or a monster, 
 	local Lands = load(`{SERVER}/Open/Lands.luau`)
 	return test(load(`{SERVER}/Homeward.luau`), load(`{SERVER}/Creatures/Grid.luau`), load(`{RUN}/Problems.luau`), load(`{RUN}/RunConfig.luau`), load(`{RUN}/Places.luau`), function(place: string): any
 		return if place == "Supermarket" then load(layout) elseif Lands.List[place] then load(`{SERVER}/Open/Field.luau`).of(place) else load(maze).of(place)
-	end, { "School", "Supermarket", "Backrooms", "Hospital", "Mansion", "Station", "Museum", "Hotel", "Forest", "City", "Castle", "Beach", "Farm", "Desert", "Cavern", "Arctic", "Airport", "Pool" }, theatre)
+	end, { "School", "Supermarket", "Backrooms", "Hospital", "Mansion", "Station", "Museum", "Hotel", "Forest", "City", "Castle", "Beach", "Farm", "Desert", "Cavern", "Arctic", "Airport", "Pool", "Cruise" }, theatre)
 end)
 later("storm-face", function(test) -- the face of the tornado, as the real script of a client draws it
 	return test(theatre)
@@ -1439,7 +1442,7 @@ end)
 later("compass-client", function(test)
 	return test(theatre)
 end)
-for _, id in { "Supermarket", "Backrooms", "School", "Hospital", "Prison", "Mansion", "Station", "Museum", "Hotel", "Airport", "Pool", "Cavern" } do
+for _, id in { "Supermarket", "Backrooms", "School", "Hospital", "Prison", "Mansion", "Station", "Museum", "Hotel", "Airport", "Pool", "Cruise", "Cavern" } do
 	SUITES[`signs-{string.lower(id)}`] = function()
 		local shop = id == "Supermarket"
 		return load("tests/signs.luau")(load(`{SERVER}/Signs.luau`), if shop then load(layout) else load(maze).of(id), if shop then nil else load(`{SERVER}/Storeys.luau`), load(`{SERVER}/Backrooms/Secrets.luau`), if shop then nil else load(`{SERVER}/Maps/Styles.luau`), id, 30)

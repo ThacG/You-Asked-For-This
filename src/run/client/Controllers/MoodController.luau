@@ -54,6 +54,7 @@ local MOODS = {
 	Hotel = { day = light("5A4A44", "171210", 70, 320), dusk = light("20222A", "06070A", 30, 170), drone = "RoomMansion", loud = 0.3 }, -- warm lamps, long corridors
 	Airport = { day = light("4E4C4A", "10131A", 70, 320), dusk = light("16171D", "050609", 30, 170), drone = "RoomStation", loud = 0.25 }, -- warm lamps, a blue night behind the glass
 	Pool = { day = light("857E6C", "3B5A54", 90, 420), dusk = light("2C3634", "0B1E1F", 36, 200), drone = "RoomHospital", loud = 0.2 }, -- warm lamps over green tiles, and a little steam
+	Cruise = { day = light("5C4C40", "1C1418", 75, 360), dusk = light("2A2430", "0A080E", 34, 190), drone = "RoomStation", loud = 0.25 }, -- amber lamps on dark wood, and engines far below
 	Museum = { day = light("5E564F", "15110F", 70, 320), dusk = light("20222A", "06070A", 30, 170), drone = "RoomMuseum", loud = 0.3 }, -- closed for the night, only the show cases are lit
 	Circus = { day = light("4A3850", "1A0E20", 55, 280), dusk = light("2A2032", "0D0712", 38, 200), drone = "RoomCircus", loud = 0.3 }, -- coloured bulbs and an organ far away
 	Candyland = { day = light("9A7A78", "E0A890", 90, 520), dusk = light("6A4A62", "A86C78", 60, 320), drone = "RoomCircus", loud = 0.25 }, -- a golden evening
@@ -69,6 +70,8 @@ local MOODS = {
 } :: { [string]: Mood }
 -- On the way only the lamps and the window light the capsule.
 local FLIGHT = { Ambient = Color3.fromRGB(66, 64, 74), OutdoorAmbient = Color3.fromRGB(66, 64, 74), Brightness = 0 } :: { [string]: any }
+-- On the open deck of a ship: stars, the black sea and a pale horizon, see CruiseController.
+local DECK = { Ambient = Color3.fromRGB(70, 78, 104), OutdoorAmbient = Color3.fromRGB(70, 78, 104), Brightness = 0, ClockTime = 14, FogColor = Color3.fromRGB(16, 26, 44), FogStart = 160, FogEnd = 900 } :: { [string]: any }
 local OFF = Color3.fromRGB(46, 48, 54)
 local HUNTS = { Chase = 1, Notice = 1, Windup = 1, Charge = 1, Snap = 1, Proud = 1, Stunned = 0.8, Air = 1, Pop = 1, Rest = 0.8, Won = 0.8, Scan = 0.7, Box = 0.25, Search = 0.55, Investigate = 0.5, Stalk = 0.3 } :: { [string]: number }
 
@@ -96,7 +99,7 @@ local OPEN = {} :: { [string]: any } -- stands for the sky of an open place, whi
 local function drone()
 	local name = shop and shop:GetAttribute("Mood") or ""
 	local mood, open = MOODS[name], Weather.Places[name]
-	local file = if mood and worn == mood.day then mood.drone elseif open and worn == OPEN then open.drone else nil
+	local file = if mood and (worn == mood.day or worn == DECK) then mood.drone elseif open and worn == OPEN then open.drone else nil
 	if file and not hum then
 		local sound = Sfx.make(file, (mood or open).loud or 0.25)
 		sound.Looping = true
@@ -113,6 +116,9 @@ local function dress()
 	local want: { [string]: any }? = if Players.LocalPlayer:GetAttribute("InCinematic") then nil elseif not docked or not workspace:FindFirstChild("ContractMap") then FLIGHT elseif shop then (if shop:GetAttribute("Open") then OPEN elseif dark then PITCH elseif not mood then NIGHT elseif closedAt and os.clock() - closedAt > 2 then mood.dusk else mood.day) else nil
 	local fog = shop ~= nil and want ~= nil and want ~= FLIGHT and want ~= OPEN and shop:GetAttribute("Fog") == true
 	local steam = want ~= nil and Players.LocalPlayer:GetAttribute("InSteam") == true -- see PoolController
+	if mood and want == mood.day and Players.LocalPlayer:GetAttribute("OnDeck") == true then
+		want = DECK
+	end
 	if want == worn and fog == misty and steam == steamy then
 		return
 	end
@@ -238,6 +244,7 @@ local CUES = {
 	Volcano = { "ClosingVolcano", 1, 0 }, Moon = { "ClosingMoon", 1, 0 }, Airport = { "OfferChime", 3, 1.1 },
 	Zoo = { "ProblemWhistle", 3, 1.2 }, -- the keeper blows, until it has a signal of its own
 	Jungle = { "TideHorn", 2, 1.6 }, -- like a horn from the temple, until it has a signal of its own
+	Cruise = { "AirHorn", 2, 1.8 }, -- all ashore, until it has a signal of its own
 	Pool = { "ProblemWhistle", 4, 0.55 }, -- closing time, everybody out
 } :: { [string]: { any } }
 
