@@ -48,7 +48,7 @@ function DeskFan.use(ask: Reach.Ask): string?
 	local stops = begins + grade.lasts
 	local part = Reach.lay("Fan", CFrame.lookAlong(at, face), { From = ask.now, Begins = begins, Until = stops, Long = grade.long, Wide = grade.wide, Push = grade.push, By = ask.player.UserId })
 	table.insert(fans, { player = ask.player, at = at, face = face, begins = begins, stops = stops, last = begins, grade = grade, level = ask.level, part = part, hums = begins, slides = {}, told = {} })
-	Reach.tell("DeskFan", "Cast", ask.player, at, begins, ask.level, { from = ask.now, stops = stops, face = face })
+	Reach.tell("DeskFan", "Cast", ask.player, at, begins, ask.level, { from = ask.now, stops = stops, face = face, long = grade.long, wide = grade.wide })
 	return nil
 end
 

@@ -27,7 +27,8 @@ local LATE = 0.25 -- a beat that is over for longer than this is not caught up
 GearFx.VIOLET, GearFx.ORANGE, GearFx.IVORY, GearFx.INK, GearFx.CHAR = Color3.fromHex("6B3FD4"), Color3.fromHex("FF8A3C"), Color3.fromHex("FFF1D2"), Color3.fromHex("171024"), Color3.fromHex("1C1A20")
 GearFx.Pictures = { "GearPrint", "GearPrintDry", "GearFrame", "GearShade", "GearCracks", "GearJet", "GearDrops", "GearToner", "GearShock", "GearMarks", "GearTape", "GearTapeEnd", "GearTapeBurn", "GearScrap", "GearLines", "GearFoil", "GearPop", "GearChain",
 	"GlueString", "GlueTorn", "GlueDrops", "GlueRing", "GlueShade", "GluePrint", "GlueEdge",
-	"PaperTurn", "PaperPuff", "PaperWind", "PaperOrbit", "PaperShadow", "PaperDoodle", "PaperEdge" }
+	"PaperTurn", "PaperPuff", "PaperWind", "PaperOrbit", "PaperShadow", "PaperDoodle", "PaperEdge",
+	"FanLine", "FanBlur", "FanSweep", "FanLeaf" }
 
 -- Easing ----------------------------------------------------------------------------------------------------------------------------------
 
@@ -108,6 +109,16 @@ function GearFx.stop(name: string)
 		cast.undo[i]()
 	end
 	cast.folder:Destroy()
+end
+
+-- A number for one body, because two monsters may have the same name.
+local ids, lastId = setmetatable({}, { __mode = "k" }) :: { [Instance]: number }, 0
+function GearFx.id(body: Instance): number
+	if not ids[body] then
+		lastId += 1
+		ids[body] = lastId
+	end
+	return ids[body]
 end
 
 function GearFx.get(name: string): Cast?
@@ -302,7 +313,7 @@ function GearFx.spot(cast: Cast, at: CFrame): Attachment
 end
 
 -- Particles that are thrown at once. props as in Studio, numbers and colours may be plain.
-local LAYOUT = { GearToner = Enum.ParticleFlipbookLayout.Grid4x4, GearScrap = Enum.ParticleFlipbookLayout.Grid4x4, GearDrops = Enum.ParticleFlipbookLayout.Grid2x2, GearPop = Enum.ParticleFlipbookLayout.Grid2x2, GlueDrops = Enum.ParticleFlipbookLayout.Grid2x2, PaperTurn = Enum.ParticleFlipbookLayout.Grid4x4, PaperPuff = Enum.ParticleFlipbookLayout.Grid2x2 } :: { [string]: Enum.ParticleFlipbookLayout }
+local LAYOUT = { GearToner = Enum.ParticleFlipbookLayout.Grid4x4, GearScrap = Enum.ParticleFlipbookLayout.Grid4x4, GearDrops = Enum.ParticleFlipbookLayout.Grid2x2, GearPop = Enum.ParticleFlipbookLayout.Grid2x2, GlueDrops = Enum.ParticleFlipbookLayout.Grid2x2, PaperTurn = Enum.ParticleFlipbookLayout.Grid4x4, PaperPuff = Enum.ParticleFlipbookLayout.Grid2x2, FanLeaf = Enum.ParticleFlipbookLayout.Grid2x2 } :: { [string]: Enum.ParticleFlipbookLayout }
 function GearFx.emitter(on: Instance, art: string, props: { [string]: any }): ParticleEmitter
 	local item = Instance.new("ParticleEmitter") :: any
 	item.Name, item.Texture, item.Enabled, item.Rate = art, Art.of(`Fx{art}.png`), false, 0

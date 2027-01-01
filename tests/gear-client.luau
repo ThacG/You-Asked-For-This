@@ -325,6 +325,47 @@ return function(theatre: any, Shop: any): string
 	pour(1.5)
 	film(2.4)
 	check("one that dries ends by itself", #folders() == 0)
+	-- The fan: the same, and what it does to a body is taken back
+	local function fan(ago: number, seconds: number): any
+		local part = here.make("Part", "Fan", world)
+		part.CFrame = CF.lookAlong(V.new(0, 0, 70), V.new(0, 0, 1))
+		for name, value in { From = now() - ago - 0.6, Begins = now() - ago, Until = now() + seconds, Long = 24, Wide = 20, Push = 13, By = 2 } :: { [string]: any } do
+			part:SetAttribute(name, value)
+		end
+		return part
+	end
+	local blows = fan(3, 20)
+	before = #sounds
+	film(0.5)
+	check("a fan that blows already is seen, without its gust", #folders() == 1 and count("Beam") > 3 and table.find(sounds, "DfGust", before + 1) == nil)
+	check(`it has no more parts than planned, {count("Part") + count("MeshPart")}`, count("Part") + count("MeshPart") <= 18 and count("PointLight") == 0)
+	local light_ = here.make("Model", "Mob", here.workspace)
+	local middle = here.make("Part", "Root", light_)
+	middle.Size, middle.CFrame, light_.PrimaryPart = V.new(3, 4, 3), CF.new(0, 2, 80), middle
+	remote.OnClientEvent:Fire({ kind = "DeskFan", what = "Push", by = 2, body = light_, at = V.new(0, 0, 80), when = now(), face = V.new(0, 0, 1), much = 0.8, level = 1 })
+	film(0.3)
+	check("a monster leans in the wind", GearFx.Tugs[light_] ~= nil)
+	film(2)
+	check("and stands up when it is out of it", GearFx.Tugs[light_] == nil and #folders() == 1)
+	light_:Destroy()
+	blows:Destroy()
+	remote.OnClientEvent:Fire({ kind = "DeskFan", what = "Over", by = 2, at = V.new(0, 0, 70), when = now(), face = V.new(0, 0, 1), way = V.new(1, 0, 0), level = 1 })
+	film(0.6)
+	check("one that is kicked over lies there for a moment", #folders() == 1 and table.find(sounds, "DfCrash", before + 1) ~= nil)
+	film(3)
+	check("and is gone", #folders() == 0)
+	blows = fan(3, 20)
+	film(0.3)
+	blows:Destroy()
+	film(0.5)
+	check("one that is taken away goes at once", #folders() == 0)
+	blows = fan(3, 0.5)
+	film(0.5)
+	blows:Destroy()
+	film(1)
+	check("one whose time is over dies slowly", #folders() == 1)
+	film(3)
+	check("and goes", #folders() == 0)
 	world:Destroy()
 	check("still no effect broke: " .. tostring(here.warned[1]), #here.warned == 0)
 	check("an event nobody knows does no harm", pcall(function()

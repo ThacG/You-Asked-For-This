@@ -466,7 +466,7 @@ function GearFxGlue.Hold(event: any)
 	local free = false
 	local cast: Fx.Cast
 	held += 1
-	cast = Fx.start(`Stuck {event.who or tostring(body)}`, event.when, seconds + 3.2, function(t)
+	cast = Fx.start(`Stuck {event.who or Fx.id(body :: Model)}`, event.when, seconds + 3.2, function(t)
 		local feet = stands()
 		if not feet then
 			Fx.stop(cast.name)

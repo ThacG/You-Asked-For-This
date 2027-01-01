@@ -770,6 +770,54 @@ function scenes.paper(eyes: string)
 	end }
 end
 
+-- A desk fan that blows along the hall. over: a large one kicks it. flat: a giant treads on it.
+function scenes.fan(eyes: string)
+	corridor()
+	local caster = person(1, CF.lookAlong(V(2, 3, -14), V(0, 0, 1)))
+	local sails = person(2, CF.lookAlong(V(-3, 7, 9), V(0, 0, 1)))
+	local stands = person(3, CF.lookAlong(V(3.2, 3, 2), V(0, 0, -1)))
+	me = if eyes == "own" then sails else caster
+	local at, face = V(0, 0, -9), V(0, 0, 1)
+	local begins = START + 0.6
+	local stops = begins + (if eyes == "end" then 1.4 else 10)
+	local part = lie("Fan", CF.lookAlong(at, face), { From = START, Begins = begins, Until = stops, Long = 24, Wide = 20, Push = 13, By = 1 })
+	play({ kind = "DeskFan", what = "Cast", by = 1, at = at, when = begins, from = START, stops = stops, face = face, long = 24, wide = 20 })
+	if eyes == "end" then
+		later(stops - START, function()
+			part:Destroy()
+		end)
+	elseif eyes == "over" or eyes == "flat" then
+		later(1.6, function()
+			part:Destroy()
+			Show.Play({ kind = "DeskFan", what = if eyes == "over" then "Over" else "Flat", by = 1, at = at, when = clock, face = face, way = V(0.8, 0, 0.6), level = 1 })
+		end)
+	end
+	local pose
+	if eyes ~= "over" and eyes ~= "flat" then
+		local creature
+		creature, pose = beast(CF.lookAlong(if eyes == "picture" then V(5, 0, 6) elseif eyes == "own" then V(7, 0, 12) else V(-4, 0, 3), V(0, 0, -1)))
+		for i = 0, 20 do
+			later(0.7 + 0.4 * i, function()
+				if clock < stops then
+					Show.Play({ kind = "DeskFan", what = "Push", by = 1, body = creature, at = V(-4, 0, 3), when = clock, face = face, much = 0.55, level = 1 })
+				end
+			end)
+		end
+	end
+	local times = if eyes == "over" or eyes == "flat" then { 1.58, 1.64, 1.7, 1.78, 1.84, 1.9, 2.0, 2.2, 2.4, 2.7, 3.1, 3.5, 3.7, 4.2 } elseif eyes == "end" then { 1.95, 2.05, 2.15, 2.3, 2.5, 2.7, 2.95, 3.1, 3.3, 3.4, 3.5, 3.6, 4, 4.8 } elseif eyes == "picture" then { 1.2, 2, 3 }
+		else { 0.06, 0.16, 0.28, 0.33, 0.42, 0.52, 0.58, 0.62, 0.66, 0.72, 0.8, 0.95, 1.15, 1.6, 2.4, 4 }
+	return { times = times, each = function(t)
+		stand(caster, CF.lookAlong(V(2, 3, -14), V(0, 0, 1)))
+		stand(sails, CF.lookAlong(V(-3, if eyes == "picture" then 8.4 else 7, if eyes == "picture" then 9 else 2 + t * 3), V(0, 0, 1)))
+		stand(stands, CF.lookAlong(V(3.2, 3, 2), V(0, 0, -1)))
+		if pose then
+			pose()
+		end
+		camera.FieldOfView = 70
+		camera.CFrame = if eyes == "own" then CF.lookAlong(sails.Character.HumanoidRootPart.Position + V(0, 1.6, 0.3), V(0, -0.2, 1)) elseif eyes == "caster" then CF.lookAlong(V(2, 4.6, -13.7), V(-0.1, -0.2, 1)) elseif eyes == "picture" then CF.lookAt(V(-12.5, 6, -3.5), V(0, 2.8, 2)) elseif eyes == "over" or eyes == "flat" or eyes == "end" then CF.lookAt(V(-6.5, 4.6, -3), V(0.5, 2, -8)) else CF.lookAt(V(-11, 7, -13), V(0.5, 2.4, -2))
+	end }
+end
+
 -- The film --------------------------------------------------------------------------------------------------------------------------------
 local function list3(v: any): { number }
 	return { v.X, v.Y, v.Z }
