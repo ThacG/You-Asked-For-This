@@ -1904,7 +1904,36 @@
   "words": "flipping through a magazine",
   "like": "ContractStamp",
   "brief": "the shop catalogue opens, a magazine is flicked open",
-  "kin": []
+  "kin": [],
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-01",
+   "listened": true,
+   "redo": "",
+   "stamp": "c83f91ee57a6",
+   "mark": 8.2,
+   "marks": {
+    "recognise": 8.43,
+    "mood": 8.03,
+    "body": 8.23,
+    "shape": 8.2,
+    "clean": 7.93
+   },
+   "heard": "a booklet rapidly thumbed through",
+   "good": "convincing layered paper",
+   "improve": "soften final heavy slap"
+  },
+  "heard": {
+   "on": "2027-01-01",
+   "stamp": "c83f91ee57a6",
+   "marks": {
+    "recognise": 9,
+    "loud": 8.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
  },
  "CatapultThrow": {
   "kind": "sound",
@@ -11891,7 +11920,36 @@
   "words": "a typewriter key",
   "like": "ContractStamp",
   "brief": "a letter is typed, one soft stroke of a typewriter key",
-  "kin": []
+  "kin": [],
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-01",
+   "listened": true,
+   "redo": "",
+   "stamp": "efd01f168a4e",
+   "mark": 8.0,
+   "marks": {
+    "recognise": 7.97,
+    "mood": 7.7,
+    "body": 7.7,
+    "shape": 8.03,
+    "clean": 8.4
+   },
+   "heard": "a chunky mechanical key press",
+   "good": "satisfying compact mechanism",
+   "improve": "soften bottoming out, add faint spring return"
+  },
+  "heard": {
+   "on": "2027-01-01",
+   "stamp": "efd01f168a4e",
+   "marks": {
+    "recognise": 9,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
  },
  "TypeKey4": {
   "kind": "sound",
