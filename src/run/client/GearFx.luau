@@ -26,8 +26,8 @@ local FAR = 130 -- nothing is drawn past this many studs
 local LATE = 0.25 -- a beat that is over for longer than this is not caught up
 GearFx.VIOLET, GearFx.ORANGE, GearFx.IVORY, GearFx.INK, GearFx.CHAR = Color3.fromHex("6B3FD4"), Color3.fromHex("FF8A3C"), Color3.fromHex("FFF1D2"), Color3.fromHex("171024"), Color3.fromHex("1C1A20")
 GearFx.Pictures = { "GearPrint", "GearPrintDry", "GearFrame", "GearShade", "GearCracks", "GearJet", "GearDrops", "GearToner", "GearShock", "GearMarks", "GearTape", "GearTapeEnd", "GearTapeBurn", "GearScrap", "GearLines", "GearFoil", "GearPop", "GearChain",
-	"GlueString", "GlueTorn", "GlueDrops", "GlueRing", "GlueShine", "GlueShade", "GluePrint", "GlueEdge",
-	"PaperTurn", "PaperPuff", "PaperWind", "PaperShadow", "PaperDoodle", "PaperEdge" }
+	"GlueString", "GlueTorn", "GlueDrops", "GlueRing", "GlueShade", "GluePrint", "GlueEdge",
+	"PaperTurn", "PaperPuff", "PaperWind", "PaperOrbit", "PaperShadow", "PaperDoodle", "PaperEdge" }
 
 -- Easing ----------------------------------------------------------------------------------------------------------------------------------
 
@@ -252,6 +252,21 @@ function GearFx.pose(model: Model, at: CFrame, wide: number, high: number, clear
 		piece.part.Size = if piece.turn then V(piece.size.X * high, piece.size.Y * wide, piece.size.Z * wide) else piece.size * scale
 		piece.part.CFrame = at * CFrame.new(piece.at * scale) * (piece.turn or CFrame.identity)
 		piece.part.Transparency = clear or 0
+	end
+end
+
+-- The same round its own origin, for pieces that fit together, hang on a body or turn.
+function GearFx.set(model: Model, at: CFrame, scale: Vector3, clear: number?)
+	scale = scale:Max(Vector3.one * 0.01)
+	for _, piece in model.pieces do
+		piece.part.Size = if piece.turn then V(piece.size.X * scale.Y, piece.size.Y * scale.X, piece.size.Z * scale.Z) else piece.size * scale
+		piece.part.CFrame = at * CFrame.new((piece.centre or piece.at) * scale) * (piece.turn or CFrame.identity)
+		piece.part.Transparency = clear or 0
+	end
+end
+function GearFx.hide(model: Model)
+	for _, piece in model.pieces do
+		piece.part.Transparency = 1
 	end
 end
 

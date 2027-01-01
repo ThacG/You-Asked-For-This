@@ -14,13 +14,12 @@ local GearFxGlue = {}
 
 local V, S, K, N = Vector3.new, NumberSequence.new, NumberSequenceKeypoint.new, NumberRange.new
 local UP, FLAT = Vector3.yAxis, Vector3.new(1, 0, 1)
-local GLUE, THICK, PALE, MINT = Color3.fromHex("FFD995"), Color3.fromHex("C9812E"), Color3.fromHex("FFF0CC"), Color3.fromHex("7CF0C0")
-local MADE, TOP = 4.4, 0.6 -- of the finished puddle: half as wide as it is, and how high its skin is
+local GLUE, THICK, PALE, MINT = Color3.fromHex("DDAE62"), Color3.fromHex("B8741F"), Color3.fromHex("FFF0CC"), Color3.fromHex("7CF0C0")
+local MADE, TOP, LOW = 4.4, 0.55, 0.37 -- of the finished puddle: half as wide as it is, how high its rim is, and its thin middle
 local AGES = 2 -- seconds in which it dries at the end
 local FLIES = 0.45 -- seconds in the air, which the flight is made for
 local BODIES = 4 -- more than these are not drawn with strings
--- Where its fingers end: the turn from its longest one, and how far out.
-local TIPS = { { 0, 4.3 }, { 0.79, 3.9 }, { 1.57, 4.2 }, { 2.36, 3.9 }, { 3.14, 4.3 }, { 3.93, 3.9 }, { 4.71, 4.2 }, { 5.11, 4.2 } }
+local RIM, MIDDLE, CLEAR = 0.12, 0.27, 0.56 -- how much of the floor shows through the thick rim, the thin middle and a bubble
 local span, soft, out, over, keys, roll = Fx.span, Fx.soft, Fx.out, Fx.over, Fx.keys, Fx.roll
 
 GearFxGlue.Sound = function(_: string, _: Vector3, _: number, _: number) end -- set by GearShow
@@ -33,6 +32,10 @@ local function puddle(cast: Fx.Cast, name: string): Fx.Model
 		{ "Puddle", V(0.5, 8.2, 8.2), V(0, 0.25, 0), GLUE, Enum.PartType.Cylinder },
 		{ "Finger", V(0.44, 3.6, 3.6), V(0, 0.22, 2.9), GLUE, Enum.PartType.Cylinder },
 	}, V(MADE * 2, 0.5, MADE * 2))
+end
+-- One of the smaller models round its own origin, or something plain of that size in its place.
+local function bit(cast: Fx.Cast, name: string, size: Vector3, at: Vector3, color: Color3): Fx.Model
+	return Fx.model(cast, name) or Fx.plain(cast, { { "Bit", size, at, color } }, size)
 end
 local function lump(cast: Fx.Cast): Fx.Model
 	return Fx.model(cast, "GearGlueLump") or Fx.plain(cast, { { "Lump", V(2.2, 1.6, 2.2), V(0, 0.5, 0), GLUE, LUMPY } }, V(2.5, 1.27, 2.4))
@@ -73,66 +76,58 @@ local function ripple(at: Vector3, wide: number, hard: number)
 	end
 end
 
-local function lay(part: BasePart, clock: number)
+local function lay(part: BasePart)
 	local lands, till = part:GetAttribute("Lands") :: number, part:GetAttribute("Until") :: number
 	local big = ((part:GetAttribute("Radius") or 4.5) :: number) / 4.5
 	local normal = (part:GetAttribute("Normal") or UP) :: Vector3
 	local spot = part.Position
 	local calm = Fx.calm()
+	local few = Fx.few(10) < 7 -- a phone draws one bubble and one form
 	local down = normal * FLAT -- the longest finger runs down the slope
 	local turn = roll(lands % 91, 3) * math.pi * 2
 	local way = if down.Magnitude > 0.06 then down.Unit else V(math.sin(turn), 0, math.cos(turn))
 	local middle = lying(spot, normal, -way) -- its longest finger is at +Z
 	local lasts = till - lands
-	local wet: Fx.Model, first: Fx.Model, dry: Fx.Model
+	local wet: Fx.Model, thin: Fx.Model, first: Fx.Model, dry: Fx.Model
 	local shade: BasePart, shaded: Decal
-	local bubbles: { { part: BasePart, at: Vector3, from: number, grows: number, size: number, done: boolean } } = {}
-	local scraps: { { part: BasePart, at: CFrame } } = {}
-	local glint: { { spot: Attachment, item: ParticleEmitter } } = {}
-	local shone = 0
+	local bubbles: { { shell: Fx.Model, shine: Fx.Model, at: Vector3, from: number, stays: number, size: number, popped: boolean } } = {}
+	local notes: { { model: Fx.Model, at: CFrame } } = {}
+	local gleams: { Fx.Model } = {}
 	local one: Lies
 	local cast: Fx.Cast
 	local function skin(x: number, z: number, high: number): Vector3
 		return (middle * CFrame.new(x * big, high * big, z * big)).Position
 	end
+	local function rises(i: number, from: number): Vector3 -- where the next bubble comes up, each on its own side
+		local a, far = i * 2.6 + cast.seed + 1.7 * roll(from, i), 1.0 + 1.1 * roll(from, i + 3)
+		return skin(math.sin(a) * far, math.cos(a) * far, LOW)
+	end
 	cast = Fx.start(`Glue {math.round(spot.X)} {math.round(spot.Z)} {lands}`, lands, lasts + 0.35, function(t)
 		if not wet then
 			wet, first, dry = puddle(cast, "GearGluePuddle"), puddle(cast, "GearGluePuddle"), puddle(cast, "GearGlueDry")
+			thin = bit(cast, "GearGlueCore", V(6.6, 0.08, 6.6), V(0, 0.3, 0), GLUE)
+			gleams = { bit(cast, "GearGlueGleam", V(0.3, 0.02, 1.2), V(0.9, 0.55, 2.9), PALE), bit(cast, "GearGlueGleamB", V(1.2, 0.02, 0.3), V(-2.4, 0.55, 1), PALE) }
 			shade, shaded = plate(cast, "Shade", "GlueShade")
 			for i = 1, 3 do
 				local ring, art = plate(cast, "Ring", "GlueRing")
 				one.rings[i] = { part = ring, art = art, from = -9, wide = 1, at = spot }
 			end
-			for i = 1, 3 do
-				local ball = Fx.part(cast, "Bubble", V(1, 1, 1), PALE)
-				;(ball :: any).Shape = Enum.PartType.Ball
-				ball.Transparency = 1
-				bubbles[i] = { part = ball, at = spot, from = ({ 0.34, 0.5, 2.6 })[i], grows = ({ 0.34, 0.42, 1.2 })[i], size = ({ 1.5, 1.05, 1.3 })[i], done = false }
+			for i = 1, 2 do
+				local from = ({ 0.5, 1.1 })[i]
+				bubbles[i] = { shell = bit(cast, "GearGlueBubble", V(1.7, 0.86, 1.7), V(0, 0.43, 0), PALE), shine = bit(cast, "GearGlueBubbleGleam", V(0.3, 0.02, 0.3), V(0.3, 0.86, 0.3), PALE), at = spot, from = from, stays = 3.2 + 2.5 * roll(cast.seed, i), size = ({ 1.15, 0.72 })[i], popped = false }
+				bubbles[i].at = rises(i, from)
 			end
-			for i = 1, 3 do -- what lay there sticks to it
-				local a, far = roll(cast.seed, i) * 6.3, 1.4 + 1.9 * roll(cast.seed, i + 5)
-				local sheet = Fx.part(cast, "Sheet", V(0.95, 0.04, 0.7), Fx.IVORY, Enum.Material.Fabric)
-				sheet.Transparency = 1
-				scraps[i] = { part = sheet, at = middle * CFrame.new(math.sin(a) * far * big, (TOP - 0.02) * big, math.cos(a) * far * big) * CFrame.Angles(0.28 * (roll(cast.seed, i + 11) - 0.3), a * 2, 0.35 * (roll(cast.seed, i + 15) - 0.5)) }
-			end
-			for i, tip in TIPS do
-				local at = skin(math.sin(tip[1]) * tip[2] * 0.9, math.cos(tip[1]) * tip[2] * 0.9, TOP * 0.75)
-				local on = Fx.spot(cast, CFrame.new(at + normal * 0.1))
-				glint[i] = { spot = on, item = Fx.emitter(on, "GlueShine", { Lifetime = 0.95, Speed = 0, LightInfluence = 0.1, LightEmission = 0.25, ZOffset = 0.9, Size = S({ K(0, 0.3 * big), K(0.35, 0.85 * big), K(1, 0.4 * big) }), Transparency = S({ K(0, 1), K(0.3, 0), K(0.6, 0.1), K(1, 1) }) }) }
+			for i = 1, 2 do -- forms that lay there and stick to it
+				local a, far = i * 3.0 + 0.9 + cast.seed, 1.7 + 0.5 * roll(cast.seed, i + 5)
+				notes[i] = { model = bit(cast, "GearGlueNote", V(1.3, 0.05, 1), V(0, 0.15, 0), Fx.IVORY), at = middle * CFrame.new(math.sin(a) * far * big, (LOW - 0.02) * big, math.cos(a) * far * big) * CFrame.Angles(0.12 * (roll(cast.seed, i + 11) - 0.5), a * 1.7, 0.2 * (roll(cast.seed, i + 15) - 0.5)) }
 			end
 		end
 		local now = cast.when + t
 		if Fx.far(spot) or t < 0 then
-			for _, model in { wet, first, dry } do
-				Fx.pose(model, middle, 0.02, 0.02, 1)
+			for _, model in { wet, thin, first, dry, gleams[1], gleams[2], notes[1].model, notes[2].model, bubbles[1].shell, bubbles[1].shine, bubbles[2].shell, bubbles[2].shine } do
+				Fx.hide(model)
 			end
 			shaded.Transparency = 1
-			for _, sheet in scraps do
-				sheet.part.Transparency = 1
-			end
-			for _, bubble in bubbles do
-				bubble.part.Transparency = 1
-			end
 			for _, ring in one.rings do
 				ring.art.Transparency = 1
 			end
@@ -147,12 +142,32 @@ local function lay(part: BasePart, clock: number)
 		local comes = if calm then soft(t / 0.3) else 1
 		local gone = soft(span(ages, 1.25, 1.95))
 		if ages < 0 then
-			Fx.pose(wet, middle, big * wide * (1 + breath + shake * 0.3), big * high * (1 + breath * 2 + shake), 1 - comes)
-			Fx.pose(dry, middle, 0.02, 0.02, 1)
+			local across, up = big * wide * (1 + breath + shake * 0.3), big * high * (1 + breath * 2 + shake)
+			local scale = V(across, up, across)
+			Fx.set(wet, middle, scale, 1 - comes * (1 - RIM))
+			Fx.set(thin, middle, scale, 1 - comes * (1 - MIDDLE))
+			Fx.hide(dry)
+			-- The light of the lamps: it goes from one side of the rim to the other and back, and always lies on the skin
+			local turns = if calm then 0.5 else 0.5 + 0.5 * math.sin((t - 0.6) * 1.15)
+			local wakes = soft(span(t, 0.35, 0.8)) * (1 - soft(span(ages, -0.9, -0.1)))
+			for i, gleam in gleams do
+				local share = (if i == 1 then turns else 1 - turns) * wakes
+				if wakes < 0.5 then
+					Fx.hide(gleam)
+				else
+					Fx.set(gleam, middle, scale, 0.58 - 0.5 * share)
+				end
+			end
 		else -- dull, cracked, and then it shrinks to flakes
 			local pinch = keys(ages, { 0, 1, 0.16, 0.975, 0.3, 0.99, 0.7, 0.985, 1.2, 0.95 })
-			Fx.pose(wet, middle, big * pinch, big * math.max(0.02, 1 - ages * 2.4), if ages < 0.3 then 0 else 1)
-			Fx.pose(dry, middle * CFrame.Angles(0, 0.5 * gone, 0), big * pinch * (1 - 0.9 * gone), big * 1.25 * (1 - 0.6 * gone), if ages < 0.12 or gone >= 1 then 1 else 0)
+			local sinks = V(big * pinch, big * math.max(0.02, 1 - ages * 2.4), big * pinch)
+			Fx.set(wet, middle, sinks, if ages < 0.3 then RIM else 1)
+			Fx.set(thin, middle, sinks, if ages < 0.3 then MIDDLE else 1)
+			for _, gleam in gleams do
+				Fx.hide(gleam)
+			end
+			local flakes = big * pinch * (1 - 0.9 * gone)
+			Fx.set(dry, middle * CFrame.Angles(0, 0.5 * gone, 0), V(flakes, big * 1.25 * (1 - 0.6 * gone), flakes), if ages < 0.12 or gone >= 1 then 1 else 0)
 			Fx.beat(cast, ages, 1.3, "flakes", function()
 				Fx.throw(Fx.spot(cast, middle * CFrame.new(0, 0.4, 0)), "GearScrap", 10, { Color = THICK, EmissionDirection = Enum.NormalId.Top, Speed = N(6, 15), SpreadAngle = Vector2.new(80, 80), Drag = 2, Acceleration = UP * -18, Lifetime = N(0.5, 0.9), Size = S(0.45 * big, 0.2) })
 			end)
@@ -162,34 +177,44 @@ local function lay(part: BasePart, clock: number)
 			end)
 		end
 		local early = not calm and t < 0.9
-		Fx.pose(first, middle * CFrame.Angles(0, 2.5, 0), big * (if early then keys(t, { 0, 0.3, 0.07, 0.62, 0.3, 0.68, 0.9, 0.6 }) else 0.02), big * (if early then keys(t, { 0, 0.5, 0.08, 1.3, 0.35, 1.5, 0.9, 0.5 }) else 0.02), if early then 0 else 1)
-		shade.Size, shade.CFrame = V(MADE * 2.9 * big * wide, 0.05, MADE * 2.9 * big * wide), middle * CFrame.new(0, 0.03, 0)
-		shaded.Color3, shaded.Transparency = Color3.fromHex("3A1E08"), 1 - 0.55 * comes * (1 - soft(span(ages, 0.9, 1.9)))
-		for i, sheet in scraps do
-			sheet.part.CFrame = sheet.at * CFrame.new(0, if calm then 0 else 0.04 * math.sin(t * 1.3 + i), 0)
-			sheet.part.Transparency = if t < 0.25 + 0.1 * i or ages > 1.3 then 1 else 0
+		if early then
+			local across = big * keys(t, { 0, 0.3, 0.07, 0.62, 0.3, 0.68, 0.9, 0.6 })
+			Fx.set(first, middle * CFrame.Angles(0, 2.5, 0), V(across, big * keys(t, { 0, 0.5, 0.08, 1.3, 0.35, 1.5, 0.9, 0.5 }), across), RIM)
+		else
+			Fx.hide(first)
 		end
-		-- Two bubbles while it creeps, and one now and then
+		shade.Size, shade.CFrame = V(MADE * 2.9 * big * wide, 0.05, MADE * 2.9 * big * wide), middle * CFrame.new(0, 0.03, 0)
+		shaded.Color3, shaded.Transparency = Color3.fromHex("3A1E08"), 1 - 0.42 * comes * (1 - soft(span(ages, 0.9, 1.9)))
+		for i, note in notes do
+			if t < 0.3 + 0.1 * i or ages > 1.3 or (few and i == 2) then
+				Fx.hide(note.model)
+			else
+				Fx.set(note.model, note.at * CFrame.new(0, if calm then 0 else 0.03 * math.sin(t * 1.3 + i), 0), Vector3.one * 0.92 * big ^ 0.5)
+			end
+		end
+		-- Large clear bubbles. They swell out of it, tremble for a while, and burst
 		for i, bubble in bubbles do
 			local u = t - bubble.from
-			if u < 0 or ages > -0.5 or calm then
-				bubble.part.Transparency = 1
+			local grown = if calm then 1 else over(u / 0.9, 1.1) * (1 + 0.015 * math.sin(t * 2.6 + i) + (if u > bubble.stays - 0.35 then 0.12 * soft((u - bubble.stays + 0.35) / 0.35) + 0.025 * math.sin(u * 60) else 0))
+			if u < 0 or ages > -0.3 or (few and i == 2) then
+				Fx.hide(bubble.shell)
+				Fx.hide(bubble.shine)
+			elseif u < bubble.stays or calm then
+				local size = math.max(0.05, bubble.size * big ^ 0.75 * grown)
+				local at = lying(bubble.at, normal, way) * CFrame.Angles(0, i * 2, 0)
+				local scale = V(size, size * (if calm then 1 else 0.6 + 0.4 * math.min(1, u / 0.6)), size)
+				Fx.set(bubble.shell, at, scale, CLEAR)
+				Fx.set(bubble.shine, at, scale, 0.18)
 			else
-				if bubble.part.Transparency == 1 and not bubble.done then
-					local a = roll(cast.seed + bubble.from, i) * 6.3
-					bubble.at = skin(math.sin(a) * (1 + i * 0.6), math.cos(a) * (1 + i * 0.6), TOP - 0.05)
+				Fx.hide(bubble.shell)
+				Fx.hide(bubble.shine)
+				if u < bubble.stays + 0.3 then
+					ripple(bubble.at, bubble.size * 3.4, 0.4)
+					drops(CFrame.new(bubble.at + normal * 0.5), cast, 5, 0.42 * big, N(8, 16), 55, N(0.3, 0.45))
 				end
-				local size = bubble.size * big * over(u / bubble.grows, 1.4) * (1 + (if u > bubble.grows * 0.8 then 0.06 * math.sin(u * 70) else 0))
-				bubble.part.Size, bubble.part.CFrame = Vector3.one * math.max(0.05, size), CFrame.new(bubble.at - normal * size * 0.14)
-				bubble.part.Transparency = 0.38
-				if u > bubble.grows then
-					bubble.part.Transparency, bubble.done = 1, false
-					if u < bubble.grows + 0.3 then
-						ripple(bubble.at, bubble.size * 2.1, 0.3)
-						drops(CFrame.new(bubble.at), cast, 3, 0.5 * big, N(8, 15), 45, N(0.3, 0.45))
-					end
-					bubble.from, bubble.grows = t + 2.2 + 3.5 * roll(t, i) + i, 0.9 + 0.5 * roll(t, i + 3)
-				end
+				bubble.from = t + 0.7 + 1.5 * roll(t, i)
+				bubble.stays = 3.5 + 3 * roll(t, i + 3)
+				bubble.at = rises(i, bubble.from)
 			end
 		end
 		for _, ring in one.rings do
@@ -197,23 +222,12 @@ local function lay(part: BasePart, clock: number)
 			ring.art.Transparency = if u < 0 or u >= 1 then 1 else 0.15 + 0.85 * soft(u)
 			if u < 1 then
 				local size = ring.wide * (0.45 + 1.1 * out(u, 2))
-				ring.part.Size, ring.part.CFrame = V(size, 0.05, size), (middle - middle.Position) + (ring.at - normal * (ring.at - spot):Dot(normal) + normal * (TOP + 0.06) * big)
-			end
-		end
-		-- The light of a window wanders along the rim, one finger after the other
-		if t > 0.5 and ages < -0.8 and math.floor(t / 0.42) ~= shone then
-			shone = math.floor(t / 0.42)
-			glint[shone % #glint + 1].item:Emit(1)
-			if shone % 3 == 0 then
-				glint[(shone * 5 + 4) % #glint + 1].item:Emit(1)
+				ring.part.Size, ring.part.CFrame = V(size, 0.05, size), (middle - middle.Position) + (ring.at - normal * (ring.at - spot):Dot(normal) + normal * (LOW + 0.1) * big)
 			end
 		end
 	end)
 	one = { cast = cast, part = part, at = middle, big = big, shaken = -9, rings = {}, next = 0 }
 	lies[part] = one
-	if clock - lands > 1.2 then
-		shone = math.floor((clock - lands) / 0.42)
-	end
 end
 
 -- Called a few times each second.
@@ -229,7 +243,7 @@ function GearFxGlue.Watch(clock: number)
 	end
 	for _, part in if world then world:GetChildren() else {} do
 		if part.Name == "Glue" and not lies[part :: BasePart] and part:GetAttribute("Until") and part:GetAttribute("Until") :: number > clock then
-			lay(part :: BasePart, clock)
+			lay(part :: BasePart)
 		end
 	end
 end
@@ -258,7 +272,7 @@ function GearFxGlue.Cast(event: any)
 	local blob: Fx.Model, crown: Fx.Model, inner: Fx.Model
 	local beads: { BasePart } = {}
 	local shade: BasePart, shaded: Decal, ring: BasePart, rung: Decal
-	local blots: { { part: BasePart, way: Vector3, size: number } } = {}
+	local blots: { { model: Fx.Model, way: Vector3, size: number } } = {}
 	local sizes, heard = { 0.72, 0.5, 0.34 }, GearFxGlue.Sound
 	local function along(u: number): Vector3
 		return from:Lerp(at + normal * 0.9, u) + UP * bow * 4 * u * (1 - u)
@@ -276,11 +290,8 @@ function GearFxGlue.Cast(event: any)
 			shade, shaded = plate(cast, "Shade", "GlueShade")
 			ring, rung = plate(cast, "Ring", "GlueRing")
 			for i = 1, 6 do -- blots that stay where they fall
-				local ball = Fx.part(cast, "Blot", Vector3.one, GLUE)
-				;(ball :: any).Shape = Enum.PartType.Ball
-				ball.Transparency = 1
 				local a = (roll(cast.seed, i) - 0.5) * 2.6 + (if i % 3 == 0 then math.pi else 0)
-				blots[i] = { part = ball, way = CFrame.Angles(0, a, 0):VectorToWorldSpace(way) * radius * (1.25 + 0.55 * roll(cast.seed, i + 8)), size = (0.42 + 0.45 * roll(cast.seed, i + 4)) * big }
+				blots[i] = { model = bit(cast, "GearGlueBlot", V(0.9, 0.3, 0.9), V(0, 0.15, 0), GLUE), way = CFrame.Angles(0, a, 0):VectorToWorldSpace(way) * radius * (1.25 + 0.55 * roll(cast.seed, i + 8)), size = (0.42 + 0.45 * roll(cast.seed, i + 4)) * big }
 			end
 		end
 		Fx.beat(cast, t, -FLIES * pace, "squirt", function()
@@ -347,9 +358,12 @@ function GearFxGlue.Cast(event: any)
 			local shrinks = blot.size * (1 - soft(span(t, 2.5 + 0.1 * i, 3.3)))
 			local slap = if down >= 1 then 1 + 0.5 * math.exp(-(t - 0.4) * 12) else 1
 			local depth = -normal:Dot(blot.way) / math.max(0.5, normal.Y)
-			blot.part.CFrame = lying(lands + UP * depth * v, normal, way)
-			blot.part.Size = V(shrinks * (1 + 0.9 * down) * slap, math.max(0.05, shrinks * (1 - 0.66 * down)), shrinks * (1 + 0.9 * down) * slap)
-			blot.part.Transparency = if t < 0 or shrinks < 0.05 then 1 else 0
+			if t < 0 or shrinks < 0.05 then
+				Fx.hide(blot.model)
+			else
+				local across = shrinks * (0.9 + 0.9 * down) * slap
+				Fx.set(blot.model, lying(lands + UP * depth * v, normal, way), V(across, shrinks * (2.4 - 1.5 * down), across), 0.06)
+			end
 		end
 	end)
 end
@@ -433,11 +447,13 @@ function GearFxGlue.Hold(event: any)
 		return
 	end
 	local thick = math.clamp(wide / 1.1, 0.75, 3.4) ^ 0.75
-	local reach = ((event.radius or 4.5) :: number) * 0.84
+	local reach = ((event.radius or 4.5) :: number) * 0.62
 	local calm = Fx.calm()
 	local seconds = math.max(0.45, event.stops - event.when)
 	local list = pulls(seconds)
-	local strings: { { beam: Beam, from: Attachment, to: Attachment, side: number, up: number, far: number, snaps: number, size: number, torn: boolean } } = {}
+	local strings: { { model: Fx.Model, mound: Fx.Model, side: number, up: number, far: number, turn: number, snaps: number, size: number, torn: boolean } } = {}
+	local tails: { { model: Fx.Model, from: number, at: Vector3, to: Vector3, size: number, hangs: boolean } } = {} -- what is left of the last two that snapped
+	local nextTail = 0
 	local lumps: { Fx.Model } = {}
 	local prints: { { part: BasePart, art: Decal, at: number } } = {}
 	local stepped, steps = first.Position, 0
@@ -458,15 +474,22 @@ function GearFxGlue.Hold(event: any)
 		end
 		local seen = not Fx.own(player)
 		if #strings == 0 then
-			local count = if few then 4 else 8
+			-- The thin ones go first, one or two with each tug, and the thickest at the very end
+			local count = if few then 4 else 6
 			for i = 1, count do
-				local from, to = Fx.spot(cast, feet), Fx.spot(cast, feet)
-				local size = ({ 1.5, 0.95, 1.25, 0.8, 1.1, 0.7, 1.35, 0.85 })[i] * thick * (if player then 1.35 else 1.15)
-				local beam = Fx.beam(cast, "GlueString", from, to, { Width0 = size, Width1 = size, LightInfluence = 0.55, ZOffset = 0.05 })
-				beam.Enabled = false
-				-- The thin ones first, and the thickest at the very end
-				local order = ({ 8, 4, 6, 2, 5, 1, 7, 3 })[i] / 8
-				strings[i] = { beam = beam, from = from, to = to, side = ({ -0.35, 0.3, 0.75, -0.8, 0.05, -0.15, -0.6, 0.55 })[i], up = high * (if player then 1.2 else 1) * ({ 0.40, 0.55, 0.26, 0.33, 0.50, 0.14, 0.18, 0.44 })[i], far = (if i == 6 then -1.5 else ({ 2.1, 3.1, 1.3, 1.7, 2.7, 1, 1.1, 2.3 })[i] + 0.5 * roll(cast.seed, i + 6)) * thick, snaps = seconds - 0.34 * (1 - order), size = size, torn = false }
+				local rank = ({ 6, 3, 5, 1, 4, 2 })[i]
+				if few then
+					rank = ({ 4, 2, 3, 1 })[i]
+				end
+				local tug = list[math.clamp(math.ceil(rank / count * #list), 1, #list)]
+				strings[i] = {
+					model = bit(cast, "GearGlueString", V(0.35, 0.35, 4), V(0, 0, -2), GLUE), mound = bit(cast, "GearGlueMound", V(0.8, 0.9, 0.8), V(0, 0.45, 0), GLUE), side = ({ 0.6, -0.45, -0.95, 1.0, 0.05, 0.7 })[i], up = high * ({ 0.56, 0.47, 0.34, 0.30, 0.62, 0.20 })[i],
+					far = ({ 0.95, 1.0, 0.8, 0.85, 1.0, 0.9 })[i], turn = ({ 0.55, -0.40, -1.15, 1.45, 0.08, 2.3 })[i] + 0.25 * (roll(cast.seed, i + 6) - 0.5), snaps = if rank == count then seconds else math.min(seconds - 0.05 * (count - rank), tug.at + 0.12 + 0.05 * (rank % 2)),
+					size = ({ 1.35, 0.95, 1.2, 0.8, 1.05, 0.85 })[i] * thick ^ 0.8, torn = false,
+				}
+			end
+			for i = 1, 4 do
+				tails[i] = { model = bit(cast, "GearGlueTorn", V(0.3, 0.3, 2), V(0, 0, -1), GLUE), from = -9, at = feet.Position, to = feet.Position, size = 1, hangs = i % 2 == 0 }
 			end
 			for i = 1, 2 do
 				lumps[i] = lump(cast)
@@ -489,8 +512,8 @@ function GearFxGlue.Hold(event: any)
 		end
 		-- Free before the time was over: the server has let go of them
 		if player and not free and t > 0.35 and t < seconds - 0.35 and not player:GetAttribute("Stuck") then
-			for _, one in strings do
-				one.snaps -= seconds - t
+			for i, one in strings do
+				one.snaps = math.min(one.snaps, t + 0.03 * i)
 			end
 			seconds = t
 		end
@@ -515,58 +538,82 @@ function GearFxGlue.Hold(event: any)
 			local side = if i == 1 then -1 else 1
 			local grows = keys(t, { 0, 0.3, 0.07, 1.25, 0.14, 0.9, 0.22, 1 })
 			local spot, stays = feet * CFrame.new(side * wide * 0.52, 0, 0.1 * wide), true
-			local size = 0.56 * thick
+			local size = if player then 0.76 * wide else 0.66 * thick
 			if t > seconds then
 				local foot = if player then player.Character and (player.Character:FindFirstChild("RightFoot") or player.Character:FindFirstChild("Right Leg")) :: BasePart? else nil
 				stays = i == 2 and foot ~= nil and t < seconds + 2.9
 				if foot then -- one lump goes along on the shoe
 					spot = foot.CFrame * CFrame.new(0, -foot.Size.Y / 2 - 0.12, 0)
-					size *= 0.62 * (1 - soft(span(t, seconds + 2.2, seconds + 2.9)))
+					size *= 0.5 * (1 - soft(span(t, seconds + 2.2, seconds + 2.9)))
 				end
 			end
-			Fx.pose(model, spot, size * (1 + 0.12 * math.max(0, pull)), size * grows * (1 + 0.45 * math.max(0, pull)), if seen and stays and t >= 0 then 0 else 1)
+			Fx.pose(model, spot, size * (1 + 0.12 * math.max(0, pull)), size * grows * (1 + 0.45 * math.max(0, pull)), if seen and stays and t >= 0 then 0.06 else 1)
 		end
 		for i, one in strings do
 			-- They trail behind it, from its back and its legs into the puddle, and one stands in front
-			local base = feet.Position - away * (wide * 0.5 + one.far) + axis * one.side * (wide * 1.3 + one.far * 0.25)
-			local off = (base - pool) * FLAT
-			base = pool + (if off.Magnitude > reach then off.Unit * reach else off) + UP * TOP * 0.5
-			local holds = onto(0, one.up, 0) + lean:VectorToWorldSpace(axis * one.side * wide * 0.62 - away * wide * (if one.far < 0 then -0.35 else 0.42))
+			-- Spread over the puddle behind it, like a fan, and never closer to the body than it is wide
+			local open = CFrame.fromAxisAngle(UP, one.turn):VectorToWorldSpace(-away)
+			local base = pool + open * reach * one.far
+			local off = (base - feet.Position) * FLAT
+			if off.Magnitude < wide * 1.15 then
+				base += open * (wide * 1.15 - off.Magnitude)
+				local out = (base - pool) * FLAT
+				base = pool + (if out.Magnitude > reach * 1.2 then out.Unit * reach * 1.2 else out)
+			end
+			base += UP * (LOW - 0.13 * one.size)
+			local holds = onto(0, one.up, 0) + lean:VectorToWorldSpace(axis * one.side * wide * 0.5 - away * wide * 0.36 * math.cos(one.turn))
 			local u = t - one.snaps
 			local starts = 0.04 + 0.03 * i
-			if not seen or t < starts or u > 0.2 then
-				one.beam.Enabled = false
+			if not seen or t < starts then
+				Fx.hide(one.model)
+				Fx.hide(one.mound)
 			elseif u < 0 then
-				local climbs = out(span(t, starts, starts + 0.13), 2)
-				local top = base:Lerp(holds, climbs)
-				local long = (top - base).Magnitude
-				local slack = math.max(0, 1 - pull * 1.5)
-				-- Longer and thinner when the body pulls, and sagging when it gives up
-				one.from.WorldCFrame = CFrame.fromMatrix(top, (base - top).Unit:Lerp(-UP, 0.5 * slack + 0.15), axis)
-				one.to.WorldCFrame = CFrame.fromMatrix(base, ((base - top) * FLAT + UP * -0.4 * long * (0.35 + slack)).Unit, axis)
-				one.beam.CurveSize0, one.beam.CurveSize1 = long * 0.34, long * (0.22 + 0.25 * slack)
-				local thin = 1 / (1 + 0.55 * math.max(0, pull) * (if u > -0.12 then 1.6 else 1))
-				one.beam.Width0, one.beam.Width1 = one.size * 0.85 * thin, one.size * 1.1 * (0.55 + 0.45 * thin)
-				one.beam.Enabled = true
-			else -- it lets go at the top and whips back into the puddle
-				if not one.torn then
+				local climbs = out(span(t, starts, starts + 0.16), 2)
+				-- Longer and thinner when the body pulls, fat and lazy when it gives up
+				local hard = math.max(0, pull)
+				local thinner = one.size * (1 - 0.3 * hard - (if u > -0.14 then 0.3 * (1 + u / 0.14) else 0)) * (if calm then 1 else 1 + 0.05 * math.sin(t * 5 + i * 2) * (1 - hard))
+				-- The puddle is pulled up under it
+				local level = (holds - base) * FLAT
+				local stand = CFrame.lookAlong(base, if level.Magnitude > 0.1 then level.Unit else away)
+				local tall = one.size * (0.75 + 0.45 * hard) * climbs
+				local peak = stand * CFrame.new(0, tall * 0.84, -tall * 0.23)
+				Fx.set(one.mound, stand, V(one.size * (0.95 - 0.12 * hard), math.max(0.05, tall), one.size * (0.95 - 0.12 * hard)), 0.06)
+				local tip = peak.Position:Lerp(holds, math.max(0.1, climbs))
+				Fx.set(one.model, CFrame.lookAt(peak.Position, tip), V(thinner, thinner, (tip - peak.Position).Magnitude / 4), 0.06)
+			else
+				Fx.hide(one.model)
+				if not one.torn then -- it snaps in the middle: one end whips into the puddle, the other hangs from the body
 					one.torn = true
-					one.beam.Texture = Art.of("FxGlueTorn.png")
-					local from = one.from
-					one.from, one.to = one.to, from
-					one.beam.Attachment0, one.beam.Attachment1 = one.from, one.to
-					drops(CFrame.new(holds), cast, 3, 0.34 * thick, N(7, 16), 90, N(0.3, 0.5))
+					for k, where in { base, holds } do
+						nextTail = nextTail % #tails + 1
+						local tail = tails[nextTail]
+						tail.from, tail.at, tail.to, tail.size, tail.hangs = one.snaps, where, if k == 1 then holds else base, one.size, k == 2
+					end
+					drops(CFrame.new(base:Lerp(holds, 0.55)), cast, 6, 0.42 * thick, N(8, 19), 110, N(0.35, 0.6))
+					if u < 0.25 and one.snaps < seconds - 0.05 then
+						heard("GlSnap", holds, 0.35, 40)
+					end
 				end
-				local back = out(u / 0.18, 1.7)
-				local tip = base + (holds - base) * (0.82 * (1 - back)) + axis * math.sin(u * 42 + i) * 0.5 * thick * (1 - back)
-				one.from.WorldCFrame = CFrame.fromMatrix(base - UP * 0.1, (UP + (holds - base).Unit).Unit, axis)
-				one.to.WorldCFrame = CFrame.fromMatrix(tip + UP * 0.05, (tip - base + UP * 0.1).Unit, axis)
-				one.beam.CurveSize0, one.beam.CurveSize1 = (tip - base).Magnitude * 0.3, (tip - base).Magnitude * 0.3
-				one.beam.Width0, one.beam.Width1 = one.size * 1.1, one.size * 0.9
-				one.beam.Enabled = true
+				local sinks = soft(u / 0.5)
+				if sinks >= 1 then
+					Fx.hide(one.mound)
+				else -- it falls back into the puddle
+					Fx.set(one.mound, CFrame.lookAlong(base, away), V(one.size * (1 + 0.5 * sinks), one.size * 0.9 * (1 - sinks), one.size * (1 + 0.5 * sinks)), 0.06)
+				end
 				Fx.beat(cast, t, one.snaps + 0.15, `ring{i}`, function()
-					ripple(base, 2.4 * thick, 0.6)
+					ripple(base, 2.8 * thick, 0.6)
 				end)
+			end
+		end
+		for i, tail in tails do
+			local u = t - tail.from
+			if tail.from < 0 or u > 0.62 or not seen or calm then
+				Fx.hide(tail.model)
+			else
+				local long = (tail.to - tail.at).Magnitude * (if tail.hangs then keys(u, { 0, 0.42, 0.1, 0.2, 0.2, 0.27, 0.62, 0.16 }) else keys(u, { 0, 0.55, 0.1, 0.24, 0.17, 0.32, 0.3, 0.2, 0.62, 0.03 }))
+				local toward = (tail.to - tail.at).Unit:Lerp(if tail.hangs then -UP else UP, soft(u / 0.25) * 0.8) + axis * 0.5 * math.sin(u * 30 + i) * (1 - math.min(1, u / 0.5))
+				local fat = tail.size * (1 - 0.7 * soft(span(u, 0.4, 0.62)))
+				Fx.set(tail.model, CFrame.lookAt(tail.at, tail.at + toward), V(fat, fat, math.max(0.05, long / 2)), 0.06)
 			end
 		end
 		Fx.beat(cast, t, 0, "step", function()

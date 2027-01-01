@@ -52,6 +52,7 @@ class Shot:
         top, low = ([.05, .05, .07], [.10, .09, .10]) if dark else ([.47, .68, .92], [.85, .90, .94])
         self.image = np.broadcast_to(np.array(top) * (1 - sky) + np.array(low) * sky, (self.h, self.w, 3)).astype(np.float32).copy()
         self.later = []
+        self.marks, self.under, self.mark = np.zeros((self.h, self.w), np.int16), [None], 0
 
     def eye(self, p):
         return (np.asarray(p, float) - self.at) @ self.turn
@@ -117,11 +118,15 @@ class Shot:
             s = (level[iy % hh, ix % ww] * (1 - tx) + level[iy % hh, (ix + 1) % ww] * tx) * (1 - ty) + (level[(iy + 1) % hh, ix % ww] * (1 - tx) + level[(iy + 1) % hh, (ix + 1) % ww] * tx) * ty
             base, alpha = s[:, :3] * np.array(tint), alpha * s[:, 3]
         shade = self.light(spots, normal, glow, two)
-        out = base * (shade * lit + 1 - lit)
+        out = np.clip(base * (shade * lit + 1 - lit), 0, 1)
+        if self.mark and self.under[self.mark]:
+            row = self.under[self.mark]
+            out = out * row["clear"] + np.array(row["fill"]) * (1 - row["clear"])
         part = self.image[y0:y1, x0:x1]
         part[inside] = part[inside] * (1 - alpha[:, None]) + np.clip(out, 0, 1) * alpha[:, None]
         if write:
             near[inside] = deep
+            self.marks[y0:y1, x0:x1][inside] = self.mark
 
     def clip(self, p, uv, *rest):
         """A triangle that reaches behind the eyes is cut off in front of them."""
@@ -281,8 +286,23 @@ class Shot:
         self.image[inside] = self.image[inside] * (1 - alpha) + px[:, :3] * np.array(color) * alpha
 
     def draw(self):
+        known = {}
         for one in self.data["parts"]:
+            row = one.get("marked")
+            if row and row["id"] not in known:
+                known[row["id"]] = len(self.under)
+                self.under.append(row)
+            self.mark = known[row["id"]] if row else 0
             self.part(one)
+        self.mark = 0
+        for k, row in enumerate(self.under):                           # a line of two pixels round everything under one Highlight
+            if row and row["lineClear"] < .99:
+                inside = self.marks == k
+                wide = inside.copy()
+                for shift in ((2, 0), (-2, 0), (0, 2), (0, -2), (1, 1), (-1, -1), (1, -1), (-1, 1)):
+                    wide |= np.roll(inside, shift, (0, 1))
+                edge = wide & ~inside
+                self.image[edge] = self.image[edge] * row["lineClear"] + np.array(row["line"]) * (1 - row["lineClear"])
         for one in self.data["beams"]:
             self.beam(one)
         for one in self.data["particles"]:

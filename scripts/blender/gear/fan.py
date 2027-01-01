@@ -91,7 +91,7 @@ def stand(fine=True):
     lid(.92, .36, 2.5, IV, n=4, y=.92)
     with at((0, -1.71, 1.56), (-27, 0, 0)):
         box((0, 0, 0), (1.25, .14, 1.0), BRASS, .05, seg=1)
-        for sx in SIDES:
+        for sx in SIDES if fine else ():
             for sz in SIDES:
                 screw((sx * .48, -.08, sz * .36), .09, 0, STLD, 6, False)
         with at((0, -.06, 0), (90, 0, 0)):

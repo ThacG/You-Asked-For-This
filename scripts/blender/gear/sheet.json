@@ -16,6 +16,10 @@
   "Concept_Effect_GearFan_A.png": [
    1280,
    720
+  ],
+  "Concept_Effect_GearGlue_A.png": [
+   1280,
+   720
   ]
  },
  "models": {
@@ -192,6 +196,131 @@
    "turn": 12,
    "picture": "Concept_Gear_Models3.png"
   },
+  "GearGlueCore": {
+   "class": "small",
+   "most": 3000,
+   "px": [
+    20,
+    370,
+    1260,
+    700
+   ],
+   "turn": 25,
+   "hangs": true,
+   "picture": "Concept_Effect_GearGlue_A.png"
+  },
+  "GearGlueGleam": {
+   "class": "small",
+   "most": 1000,
+   "px": [
+    20,
+    370,
+    1260,
+    700
+   ],
+   "turn": 25,
+   "hangs": true,
+   "picture": "Concept_Effect_GearGlue_A.png"
+  },
+  "GearGlueGleamB": {
+   "class": "small",
+   "most": 1000,
+   "px": [
+    20,
+    370,
+    1260,
+    700
+   ],
+   "turn": 25,
+   "hangs": true,
+   "picture": "Concept_Effect_GearGlue_A.png"
+  },
+  "GearGlueBubble": {
+   "class": "small",
+   "most": 400,
+   "px": [
+    650,
+    485,
+    820,
+    570
+   ],
+   "turn": 0,
+   "picture": "Concept_Effect_GearGlue_A.png"
+  },
+  "GearGlueBubbleGleam": {
+   "class": "small",
+   "most": 600,
+   "px": [
+    650,
+    485,
+    820,
+    570
+   ],
+   "turn": 0,
+   "picture": "Concept_Effect_GearGlue_A.png"
+  },
+  "GearGlueNote": {
+   "class": "small",
+   "most": 300,
+   "px": [
+    805,
+    515,
+    960,
+    585
+   ],
+   "turn": 40,
+   "picture": "Concept_Effect_GearGlue_A.png"
+  },
+  "GearGlueString": {
+   "class": "small",
+   "most": 600,
+   "px": [
+    420,
+    225,
+    690,
+    425
+   ],
+   "turn": 118,
+   "hangs": true,
+   "picture": "Concept_Effect_GearGlue_A.png"
+  },
+  "GearGlueBlot": {
+   "class": "small",
+   "most": 200,
+   "px": [
+    275,
+    150,
+    575,
+    325
+   ],
+   "turn": 25,
+   "picture": "Concept_Effect_GearGlue_A.png"
+  },
+  "GearGlueMound": {
+   "class": "small",
+   "most": 400,
+   "px": [
+    430,
+    350,
+    560,
+    430
+   ],
+   "turn": 30,
+   "picture": "Concept_Effect_GearGlue_A.png"
+  },
+  "GearGlueTorn": {
+   "class": "small",
+   "most": 400,
+   "px": [
+    505,
+    350,
+    615,
+    470
+   ],
+   "turn": 118,
+   "hangs": true,
+   "picture": "Concept_Effect_GearGlue_A.png"
+  },
   "GearPaperStack": {
    "class": "small",
    "most": 3000,
@@ -269,17 +398,16 @@
    "hangs": true,
    "picture": "Concept_Effect_GearPaper_A.png"
   },
-  "GearPaperBack": {
+  "GearPaperDust": {
    "class": "small",
    "most": 3000,
    "px": [
-    275,
-    110,
-    970,
-    430
+    300,
+    470,
+    890,
+    605
    ],
-   "turn": -40,
-   "hangs": true,
+   "turn": 0,
    "picture": "Concept_Effect_GearPaper_A.png"
   },
   "GearPaperLitter": {

@@ -290,17 +290,24 @@ return function(theatre: any, Shop: any): string
 	film(0.5)
 	check("a puddle that lies there already is seen, without a splash", #folders() == 1 and count("Beam") == 0)
 	local puddled = count("Part") + count("WedgePart")
-	check(`and has no more parts than planned, {puddled}`, puddled <= 18)
+	check(`and has no more parts than planned, {puddled}`, puddled <= 20) -- a plain puddle counts twice, with the models there are 17
 	local mob = here.make("Model", "Mob", here.workspace)
 	local trunk = here.make("Part", "Root", mob)
 	trunk.Size, trunk.CFrame, mob.PrimaryPart = V.new(4, 9, 5), CF.new(0, 4.5, 75), trunk
 	remote.OnClientEvent:Fire({ kind = "GlueBottle", what = "Hold", by = 2, body = mob, at = V.new(0, 0, 75), when = now(), stops = now() + 2, level = 1, radius = 4.5 })
-	local tugged = false
-	for _ = 1, 60 do
+	local tugged, snaps, last, heard = false, 0, -9, #sounds
+	for i = 1, 60 do
 		film(1 / 30)
 		tugged = tugged or GearFx.Tugs[mob] ~= nil
+		for k = heard + 1, #sounds do
+			if sounds[k] == "GlSnap" and i - last > 2 then
+				snaps, last = snaps + 1, i
+			end
+		end
+		heard = #sounds
 	end
 	check("a monster in it pulls", tugged and #folders() == 2)
+	check(`and its strings tear one after the other, {snaps}`, snaps >= 3)
 	mob:Destroy()
 	film(0.2)
 	check("and its strings go when it is gone", #folders() == 1 and GearFx.Tugs[mob] == nil)
@@ -359,6 +366,7 @@ return function(theatre: any, Shop: any): string
 	check("they are seen until the flock has closed", #folders() == 1 and (torso.LocalTransparencyModifier or 0) == 0)
 	film(0.5)
 	check("then they are not", torso.LocalTransparencyModifier == 1 and #folders() == 1)
+	check("paper and birds bring light of their own", count("Highlight") == 2 and count("PointLight") == 1)
 	film(2.3)
 	ends()
 	check("they stand there again when it has dropped", torso.LocalTransparencyModifier == 0)

@@ -1,12 +1,13 @@
 -- Plays the real scripts of the item and ability effects in a small pretend world and writes down what can be seen at chosen moments, for
 -- look.py to draw. It shows place, size, timing and overlap, not the light and the finish of Studio.
---   lune run vfx/GearStamp/film <scene> <out.json> [calm] [dark] [models=<folder with the baked models>]
+--   lune run vfx/GearStamp/film <scene> <out.json> [calm] [dark] [shop] [models=<folder with the baked models>]
 local fs, serde, luau, process, rbx = require("@lune/fs"), require("@lune/serde"), require("@lune/luau"), require("@lune/process"), require("@lune/roblox")
 local V, CF, C3 = rbx.Vector3.new, rbx.CFrame, rbx.Color3
 local UP = rbx.Vector3.yAxis
-local calm, dark = false, false
+local calm, dark, shop = false, false, false -- shop: dark, with the greenish lamps of the supermarket
 for i, word in process.args do
-	calm, dark = calm or word == "calm", dark or word == "dark"
+	shop = shop or word == "shop"
+	calm, dark = calm or word == "calm", dark or word == "dark" or shop
 end
 local clock, START = 1000, 1000
 local seed = 7
@@ -515,6 +516,16 @@ local function corridor()
 	if dark then
 		solid(V(30, 1, 120), V(0, 16.5, 0), "B9B2A4")
 	end
+	for z = -14, if shop then 22 else -99, 18 do
+		local lamp = make("Part", "Lamp", world)
+		lamp.Size, lamp.CFrame, lamp.Color, lamp.Material = V(3, 0.3, 1), CF.new(0, 14, z), C3.fromHex("E8FFD8"), rbx.Enum.Material.Neon
+		local light = make("PointLight", "Light", lamp)
+		light.Color, light.Range, light.Brightness, light.Enabled = C3.fromHex("DCFFB8"), 30, 3.2, true
+	end
+	for i = 0, if shop then 14 else -1 do -- the joints of its tiles
+		solid(V(30, 0.02, 0.08), V(0, 0, -18 + i * 3), "8E887A")
+		solid(V(0.08, 0.02, 60), V(-14 + i * 3, 0, 4), "8E887A")
+	end
 end
 local function open()
 	solid(V(400, 1, 400), V(0, -0.5, 0), "E2C48C", rbx.Enum.Material.Sand)
@@ -685,8 +696,8 @@ function scenes.glue(eyes: string)
 	end
 	play({ kind = "GlueBottle", what = "Cast", by = 1, at = at, when = lands, from = START, radius = big, normal = normal })
 	local creature, pose
-	if eyes == "side" or eyes == "beast" then
-		creature, pose = beast(CF.lookAlong(at + V(1.5, 0, 1), V(1, 0, 0.5)))
+	if eyes == "side" or eyes == "beast" or eyes == "picture" then
+		creature, pose = beast(if eyes == "picture" then CF.lookAlong(at + V(-2, 0, 1), V(-1, 0, 0.1)) else CF.lookAlong(at + V(1.5, 0, 1), V(1, 0, 0.5)))
 		creature.Parent = nil
 		later(1.6, function()
 			creature.Parent = world
@@ -711,8 +722,8 @@ function scenes.glue(eyes: string)
 		end)
 	end
 	local shoe = if giant then make("Part", "Shoe", world) else nil
-	local times = if eyes == "dry" then { 1.5, 1.8, 1.95, 2.3, 2.9, 3.2, 3.5, 3.8 } elseif eyes == "giant" then { 1.55, 1.65, 1.8, 1.95, 2.1, 2.25, 2.35, 2.5, 2.7, 2.9, 3.2, 3.6 }
-		elseif eyes == "own" or eyes == "mate" then { 1.63, 1.7, 1.8, 1.95, 2.1, 2.3, 2.5, 2.62, 2.72, 2.79, 2.82, 2.86, 2.95, 3.1, 3.6, 4.4 } elseif eyes == "beast" then { 1.62, 1.68, 1.76, 1.92, 2.05, 2.5, 3.0, 3.6, 3.95, 4.05, 4.12, 4.18, 4.22, 4.27, 4.35, 4.6 }
+	local times = if eyes == "lies" then { 1.2, 2.4, 3.4, 5, 6.5, 8 } elseif eyes == "dry" then { 1.5, 1.8, 1.95, 2.3, 2.9, 3.2, 3.5, 3.8 } elseif eyes == "giant" then { 1.55, 1.65, 1.8, 1.95, 2.1, 2.25, 2.35, 2.5, 2.7, 2.9, 3.2, 3.6 }
+		elseif eyes == "own" or eyes == "mate" then { 1.63, 1.7, 1.8, 1.95, 2.1, 2.3, 2.5, 2.62, 2.72, 2.79, 2.82, 2.86, 2.95, 3.1, 3.6, 4.4 } elseif eyes == "beast" or eyes == "picture" then { 1.62, 1.68, 1.76, 1.92, 2.05, 2.5, 3.0, 3.6, 3.95, 4.05, 4.12, 4.18, 4.22, 4.27, 4.35, 4.6 }
 		else { 0.06, 0.2, 0.32, 0.41, 0.455, 0.475, 0.5, 0.54, 0.6, 0.68, 0.8, 0.95, 1.1, 1.5, 3, 6 }
 	return { times = times, each = function(t)
 		stand(thrower, CF.lookAlong(V(1, 3, -12), V(0, 0, 1)))
@@ -727,7 +738,7 @@ function scenes.glue(eyes: string)
 			shoe.Size, shoe.CFrame, shoe.Color = V(13, 7, 18), CF.new(giant:GetAttribute("FootL") + V(0, 3.5, 0)), C3.fromHex("4A5A48")
 		end
 		camera.FieldOfView = 70
-		camera.CFrame = if eyes == "own" then CF.lookAlong(other.Character.HumanoidRootPart.Position + V(0, 1.6, 0.3), V(1, -0.25, -0.2)) elseif eyes == "giant" then CF.lookAt(V(18, 5, 20), V(0, 5, 2)) elseif eyes == "beast" then CF.lookAt(V(-3, 4.5, -7.5), V(1.5, 3, 5)) elseif eyes == "mate" then CF.lookAt(V(-4, 4, -4), V(0.7, 1.6, 3)) elseif eyes == "slope" then CF.lookAt(at + V(-9, 7, -9), at) elseif eyes == "thrower" then CF.lookAt(V(0, 4.6, -11.5), V(0, 2, 4)) else CF.lookAt(V(-7, 4.5, -4.5), V(0.5, 1.4, 4))
+		camera.CFrame = if eyes == "own" then CF.lookAlong(other.Character.HumanoidRootPart.Position + V(0, 1.6, 0.3), V(1, -0.25, -0.2)) elseif eyes == "picture" then CF.lookAt(V(1, 4.4, -5.6), V(1.2, 1.5, 4)) elseif eyes == "lies" then CF.lookAt(V(-3.5, 3.6, -3), V(0.2, 0, 3.6)) elseif eyes == "giant" then CF.lookAt(V(18, 5, 20), V(0, 5, 2)) elseif eyes == "beast" then CF.lookAt(V(-3, 4.5, -7.5), V(1.5, 3, 5)) elseif eyes == "mate" then CF.lookAt(V(-4, 4, -4), V(0.7, 1.6, 3)) elseif eyes == "slope" then CF.lookAt(at + V(-9, 7, -9), at) elseif eyes == "thrower" then CF.lookAt(V(0, 4.6, -11.5), V(0, 2, 4)) else CF.lookAt(V(-7, 4.5, -4.5), V(0.5, 1.4, 4))
 	end }
 end
 
@@ -755,7 +766,7 @@ function scenes.paper(eyes: string)
 		inside.Character.HumanoidRootPart.AssemblyLinearVelocity = V(0, 0, if z > 0 then 16 else 0)
 		stand(other, CF.lookAlong(V(-6, 3, -2), V(1, 0, 0.3)))
 		camera.FieldOfView = 70
-		camera.CFrame = if eyes == "own" then CF.lookAlong(V(0, 4.6, 0.3), V(0, -0.05, 1)) elseif eyes == "throw" then CF.lookAt(V(5, 4, 9), V(0, 6, 0)) elseif eyes == "walk" then CF.lookAt(V(13, 7, z - 9), V(0, 5.5, z)) else CF.lookAt(V(12, 6, -13), V(0, 5.8, 0))
+		camera.CFrame = if eyes == "own" then CF.lookAlong(V(0, 4.6, 0.3), V(0, -0.05, 1)) elseif eyes == "picture" then CF.lookAt(V(-1, 3.6, -13.5), V(-0.6, 5.2, 0)) elseif eyes == "throw" then CF.lookAt(V(5, 4, 9), V(0, 6, 0)) elseif eyes == "walk" then CF.lookAt(V(13, 7, z - 9), V(0, 5.5, z)) else CF.lookAt(V(12, 6, -13), V(0, 5.8, 0))
 	end }
 end
 
@@ -770,6 +781,14 @@ local function frame(at: any): { number }
 	return { at:GetComponents() }
 end
 local function seen(): any
+	local marked = {} -- what stands under a Highlight takes some of its colour, whatever the lamps do, and gets a line round it
+	for _, item in world:GetDescendants() do
+		if item.ClassName == "Highlight" and item.Enabled ~= false then
+			for _, part in (item.Adornee or item.Parent):GetDescendants() do
+				marked[part] = { fill = rgb(item.FillColor or C3.new(1, 0, 0)), clear = item.FillTransparency or 0.5, line = rgb(item.OutlineColor or C3.new(1, 1, 1)), lineClear = item.OutlineTransparency or 0, id = tostring(item):sub(-6) }
+			end
+		end
+	end
 	local out = { parts = {}, beams = {}, particles = {}, lights = {}, gui = {}, boards = {}, ink = false, t = clock - START, camera = frame(camera.CFrame), view = camera.FieldOfView }
 	for _, item in world:GetDescendants() do
 		local class = item.ClassName
@@ -786,7 +805,7 @@ local function seen(): any
 			end)
 			local own = me and me.Character and item:IsDescendantOf(me.Character) and (me.Character.Head.Position - camera.CFrame.Position).Magnitude < 1.6
 			if not own and (item.LocalTransparencyModifier or 0) < 0.5 and (item.Transparency < 0.99 or #pictures > 0) then
-				table.insert(out.parts, { shape = if class == "WedgePart" then "Wedge" elseif item.Shape then item.Shape.Name else "Block", mesh = item.Model, size = list3(item.Size), at = frame(item.CFrame), color = rgb(item.Color), clear = item.Transparency, glows = item.Material.Name == "Neon", pictures = pictures })
+				table.insert(out.parts, { shape = if class == "WedgePart" then "Wedge" elseif item.Shape then item.Shape.Name else "Block", mesh = item.Model, size = list3(item.Size), at = frame(item.CFrame), color = rgb(item.Color), clear = item.Transparency, glows = item.Material.Name == "Neon", pictures = pictures, marked = marked[item] })
 			end
 		elseif class == "Beam" and item.Enabled ~= false then
 			local a, b = place(item.Attachment0), place(item.Attachment1)

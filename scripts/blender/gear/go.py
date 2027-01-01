@@ -26,7 +26,8 @@ BOOK = json.loads((HERE / 'sheet.json').read_text())
 FIT = {'GearStampGiant': (1, (0, 0, 0), None), 'GearStampHand': (5, (0, 0, 4.4), None), 'GearWrapRoll': (5, (0, 0, 2.1), None), 'GearWrapWorn': (2, (0, 0, 4.9), None),
        'GearStapler': (5, (0, .6, 9.0), 'nose'), 'GearHook': (5, (0, 0, 5.72), 'down'), 'GearClip': (5, (0, 0, 2.405), 'down'), 'GearCard': (5, (0, .07, .5), None), 'GearClock': (5, (0, .05, 1.4), None),
        'GearGlueBottle': (5, (0, 0, 2.9), None), 'GearGluePuddle': (1, (0, 0, 0), None), 'GearGlueDry': (1, (0, 0, 0), None), 'GearGlueCrown': (1, (0, 0, 0), None), 'GearGlueBlob': (1, (0, 0, 0), 'nose'), 'GearGlueLump': (1, (0, 0, 0), None),
-       'GearPaperStack': (5, (0, -1.2, .8), None), **{'GearPaper' + n: (1, (0, 0, 0), 'nose' if n in ('Bird', 'Sheet') else None) for n in ('Bird', 'Sheet', 'Core', 'Coat', 'Flock', 'Back', 'Litter')},
+       **{'GearGlue' + n: (1, (0, 0, 0), 'nose' if n in ('String', 'Torn', 'Mound') else None) for n in ('Mound', 'Blot', 'Core', 'Gleam', 'GleamB', 'Bubble', 'BubbleGleam', 'Note', 'String', 'Torn')},
+       'GearPaperStack': (5, (0, -1.2, .8), None), **{'GearPaper' + n: (1, (0, 0, 0), 'nose' if n in ('Bird', 'Sheet') else None) for n in ('Bird', 'Sheet', 'Core', 'Coat', 'Flock', 'Dust', 'Litter')},
        'GearFan': (2, (0, 0, 0), 'nose'), 'GearFanBlades': (2, (0, 0, 0), 'nose'), 'GearFanHand': (6, (0, .2, 3.6), 'nose'), 'GearFanBurst': (1, (0, 0, 0), 'nose'), 'GearFanCurl': (1, (0, 0, 0), 'nose')}
 TURN = {None: np.eye(3), 'nose': np.diag([-1., 1, -1]), 'down': np.array([[1., 0, 0], [0, 0, -1], [0, 1, 0]])}      # rows give x, y, z of Roblox
 bake.LOCAL = gate.LOCAL
@@ -93,7 +94,13 @@ def paint(model, baked, out):
             elif kind == 'hide':
                 P.hide(c, k)
             elif kind == 'glue':
-                P.glue(c, 1, model.name == 'GearGluePuddle')
+                P.glue(c, 1, model.name in ('GearGluePuddle', 'GearGlueCore'))
+            elif kind == 'shine':
+                c['c'][:] = P.rgb('FFF6E2')
+            elif kind == 'air':
+                P.air(c)
+            elif kind == 'dust':
+                P.dust(c)
             elif kind == 'dried':
                 P.dried(c, 1)
             elif kind in ('form', 'carbon'):
@@ -112,6 +119,8 @@ def paint(model, baked, out):
                     c['q'][here] = ((place[here] @ model.frames[one][:, :2] - mid) / half)[:, ::-1]
                     c['half'][here] = half[::-1]
                 size = FIT[model.name][0]
+                if model.name in ('GearPaperCore', 'GearPaperCoat'):       # one of many sheets: each has its own tone and a line of ink round it
+                    c['tone'] = (piece * 7919 % 97 / 97.).astype('f')
                 c['half'] = c['half'] / size
                 if kind == 'form':
                     c['half'] = c['half'] * (2.4 if size > 1 else 1)        # the small sheets of the hand have as many lines

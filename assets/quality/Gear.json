@@ -317,6 +317,21 @@
       "It is not see-through as in the picture, and a low step runs along the rim"
      ],
      "stamp": "4f871a3c18c4"
+    },
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 9.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "fewer fingers than the sheet"
+     ],
+     "stamp": "fdc785e8e3c7"
     }
    ]
   },
@@ -347,6 +362,21 @@
       "Not on the sheet of models, built after the last line of the brief"
      ],
      "stamp": "16421091849c"
+    },
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "plain"
+     ],
+     "stamp": "396288091e85"
     }
    ]
   },
@@ -434,6 +464,21 @@
       "Its folds are a little regular"
      ],
      "stamp": "55d95fde116b"
+    },
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "the rim is torn in few large teeth"
+     ],
+     "stamp": "fa3f1d4dc131"
     }
    ]
   },
@@ -553,6 +598,21 @@
       "alone it is a pine cone, only the whole column reads as a flock"
      ],
      "stamp": "06924897c15e"
+    },
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 9.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "sheets curl less than in the picture"
+     ],
+     "stamp": "aa37ed6a5119"
     }
    ]
   },
@@ -583,6 +643,21 @@
       "few sheets, they only work in front of the core"
      ],
      "stamp": "88fe3942d310"
+    },
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 9.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "alone it looks loose"
+     ],
+     "stamp": "afc738753516"
     }
    ]
   },
@@ -613,22 +688,7 @@
       "only three sizes of birds"
      ],
      "stamp": "c9d44051cbaf"
-    }
-   ]
-  },
-  "GearPaperBack": {
-   "picture": "Concept_Effect_GearPaper_A.png",
-   "class": "small",
-   "most": 3000,
-   "turn": -40,
-   "hangs": true,
-   "box": [
-    0.21484,
-    0.15278,
-    0.75781,
-    0.59722
-   ],
-   "rounds": [
+    },
     {
      "on": "2027-01-02",
      "by": "Claude Code",
@@ -640,9 +700,9 @@
       "clean": 9.0
      },
      "faults": [
-      "the smallest birds are only specks from afar"
+      "wings a little large"
      ],
-     "stamp": "64f1aed9ed7d"
+     "stamp": "1a697430bf37"
     }
    ]
   },
@@ -685,6 +745,23 @@
     0.47917,
     0.48281,
     0.96528
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 9.0,
+      "detail": 9.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "less chipped than the picture"
+     ],
+     "stamp": "0ff9d8d6be22"
+    }
    ]
   },
   "GearFanBlades": {
@@ -698,6 +775,23 @@
     0.47917,
     0.42812,
     0.81667
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 9.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "chips are small"
+     ],
+     "stamp": "125f95dcf54c"
+    }
    ]
   },
   "GearFanHand": {
@@ -710,6 +804,23 @@
     0.47917,
     0.48281,
     0.96528
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 9.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "less chipped than the picture"
+     ],
+     "stamp": "588f38268582"
+    }
    ]
   },
   "GearFanBurst": {
@@ -723,6 +834,23 @@
     0.01389,
     1.0,
     0.69444
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.0,
+      "match": 9.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      ""
+     ],
+     "stamp": "1b5699c795da"
+    }
    ]
   },
   "GearFanCurl": {
@@ -736,6 +864,347 @@
     0.02083,
     0.99609,
     0.13889
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 9.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      ""
+     ],
+     "stamp": "cd9a3154d786"
+    }
+   ]
+  },
+  "GearGlueCore": {
+   "picture": "Concept_Effect_GearGlue_A.png",
+   "class": "small",
+   "most": 3000,
+   "turn": 25,
+   "hangs": true,
+   "box": [
+    0.01562,
+    0.51389,
+    0.98438,
+    0.97222
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.0,
+      "match": 8.0,
+      "detail": 7.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "alone it is only a pale disc"
+     ],
+     "stamp": "d7090146b7cf"
+    }
+   ]
+  },
+  "GearGlueGleam": {
+   "picture": "Concept_Effect_GearGlue_A.png",
+   "class": "small",
+   "most": 1000,
+   "turn": 25,
+   "hangs": true,
+   "box": [
+    0.01562,
+    0.51389,
+    0.98438,
+    0.97222
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 9.0,
+      "clean": 9.0
+     },
+     "faults": [
+      ""
+     ],
+     "stamp": "0499755a4ec0"
+    }
+   ]
+  },
+  "GearGlueGleamB": {
+   "picture": "Concept_Effect_GearGlue_A.png",
+   "class": "small",
+   "most": 1000,
+   "turn": 25,
+   "hangs": true,
+   "box": [
+    0.01562,
+    0.51389,
+    0.98438,
+    0.97222
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 9.0,
+      "clean": 9.0
+     },
+     "faults": [
+      ""
+     ],
+     "stamp": "059efe2ae2bd"
+    }
+   ]
+  },
+  "GearGlueBubble": {
+   "picture": "Concept_Effect_GearGlue_A.png",
+   "class": "small",
+   "most": 400,
+   "turn": 0,
+   "box": [
+    0.50781,
+    0.67361,
+    0.64062,
+    0.79167
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.0,
+      "match": 8.0,
+      "detail": 7.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "needs its gleam to read as a bubble"
+     ],
+     "stamp": "2df295e44032"
+    }
+   ]
+  },
+  "GearGlueBubbleGleam": {
+   "picture": "Concept_Effect_GearGlue_A.png",
+   "class": "small",
+   "most": 600,
+   "turn": 0,
+   "box": [
+    0.50781,
+    0.67361,
+    0.64062,
+    0.79167
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "small bubbles have few sides"
+     ],
+     "stamp": "6fefb321ad70"
+    }
+   ]
+  },
+  "GearGlueNote": {
+   "picture": "Concept_Effect_GearGlue_A.png",
+   "class": "small",
+   "most": 300,
+   "turn": 40,
+   "box": [
+    0.62891,
+    0.71528,
+    0.75,
+    0.8125
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "no writing, only lines"
+     ],
+     "stamp": "2554297bb12c"
+    }
+   ]
+  },
+  "GearGlueString": {
+   "picture": "Concept_Effect_GearGlue_A.png",
+   "class": "small",
+   "most": 600,
+   "turn": 118,
+   "hangs": true,
+   "box": [
+    0.32812,
+    0.3125,
+    0.53906,
+    0.59028
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.0,
+      "match": 8.0,
+      "detail": 7.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "straight"
+     ],
+     "stamp": "eae004b7353b"
+    }
+   ]
+  },
+  "GearGlueTorn": {
+   "picture": "Concept_Effect_GearGlue_A.png",
+   "class": "small",
+   "most": 400,
+   "turn": 118,
+   "hangs": true,
+   "box": [
+    0.39453,
+    0.48611,
+    0.48047,
+    0.65278
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "end is blunt"
+     ],
+     "stamp": "dc5423155f13"
+    }
+   ]
+  },
+  "GearPaperDust": {
+   "picture": "Concept_Effect_GearPaper_A.png",
+   "class": "small",
+   "most": 3000,
+   "turn": 0,
+   "box": [
+    0.23438,
+    0.65278,
+    0.69531,
+    0.84028
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "puffs are larger than in the picture"
+     ],
+     "stamp": "25636025da82"
+    }
+   ]
+  },
+  "GearGlueMound": {
+   "picture": "Concept_Effect_GearGlue_A.png",
+   "class": "small",
+   "most": 400,
+   "turn": 30,
+   "box": [
+    0.33594,
+    0.48611,
+    0.4375,
+    0.59722
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      ""
+     ],
+     "stamp": "008cf0502c12"
+    }
+   ]
+  },
+  "GearGlueBlot": {
+   "picture": "Concept_Effect_GearGlue_A.png",
+   "class": "small",
+   "most": 200,
+   "turn": 25,
+   "box": [
+    0.21484,
+    0.20833,
+    0.44922,
+    0.45139
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.0,
+      "match": 8.0,
+      "detail": 7.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "few sides"
+     ],
+     "stamp": "ee7fba7f2354"
+    }
    ]
   }
  }
