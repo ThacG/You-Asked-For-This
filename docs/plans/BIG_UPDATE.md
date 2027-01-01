@@ -11,8 +11,8 @@ It is worked through around the clock, with at most 5 helpers at once, until Tha
 | **Release 1** | **Repairs and quick wins** | | |
 | 1 | [Being teleported away from the capsule](#1-being-teleported-away) | Point 2 | Built, tested in Studio with one player |
 | 2 | [See your own title](#2-your-own-title) | Point 4 | Built, with the level below it. Tried with one player |
-| 3 | [A real tornado](#3-a-real-tornado) | Point 1 | Built, tried in Studio outdoors. Sounds missing |
-| 4 | [Tools that belong to the objective](#4-tools-for-every-objective) | Point 3 | Built, tried in Studio with one player. Models missing |
+| 3 | [A real tornado](#3-a-real-tornado) | Point 1 | Built, tried in Studio outdoors. Sounds wait in pack 9 |
+| 4 | [Tools that belong to the objective](#4-tools-for-every-objective) | Point 3 | Built with models, tried in Studio with one player |
 | 5 | [Best finds: the item, and only for who picked it up first](#5-best-finds) | Point 6 | Built, the board shows the item. Tried with one player |
 | 6 | [See where players quit](#6-see-where-players-quit) | Idea 3 | Built, not seen in the published game |
 | **Release 2** | **Owning and growing** | | |
@@ -21,27 +21,27 @@ It is worked through around the clock, with at most 5 helpers at once, until Tha
 | 9 | [Levels, ranks and rewards](#9-levels-and-ranks) | Idea 6 | Built, tried |
 | 10 | [Player profile](#10-player-profile) | Point 7 | Built, tried |
 | 11 | [Funny crew awards](#11-crew-awards) | Idea 7 | Built, shown after a run, tried with one player |
-| 17 | [A sound for every button and screen](#17-sounds-for-every-screen) | Added by Thac | Built. The sounds themselves are being made |
+| 17 | [A sound for every button and screen](#17-sounds-for-every-screen) | Added by Thac | Built. 277 of 368 sounds pass, pack 9 waits for the upload, 91 to go |
 | 18 | [Daily rewards and playtime rewards](#18-daily-and-playtime-rewards) | Added by Thac | Built, tried |
 | 19 | [Buttons where other games have them](#19-where-the-buttons-are) | Added by Thac | Built, tried |
 | **Release 3** | **The lobby comes alive** | | |
-| 12 | [Tutorial with the boss](#12-tutorial-with-the-boss) | Idea 2 | Played through with one player. Real models being made |
-| 20 | [The boss corrects himself](#20-to-26-extras) while he types, together with task 12 | Added by Thac | In work |
+| 12 | [Tutorial with the boss](#12-tutorial-with-the-boss) | Idea 2 | Played through with one player. Models made, to be looked at in Studio |
+| 20 | [The boss corrects himself](#20-to-26-extras) while he types, together with task 12 | Added by Thac | Built, in the tutorial |
 | 13 | [16 offices to show your items](#13-sixteen-offices) | Idea 8 | Merged, seen in Studio with one player |
 | 14 | [Contract of the day](#14-contract-of-the-day) | Idea 4 | Built with button and boards, tried with one player |
 | **Release 4** | **More to do in a contract** | | |
-| 15 | [Side jobs, locks, tools and trophies](#15-side-jobs-and-locks) | Idea 1 | Planned |
+| 15 | [Side jobs, locks, tools and trophies](#15-side-jobs-and-locks) | Idea 1 | Merged, tried in Studio with one player: placing, lock, shutter, lamps, papers. 51,000 checks |
 | **Release 5** | **[Extras](#20-to-26-extras)** | | |
-| 21 | Extra finds with a page of their own | Added by Thac | Planned |
-| 22 | The base for small surprises | Added by Thac | Planned |
-| 23 | The small surprises | Added by Thac | Planned |
-| 24 | An extra kind of contract | Added by Thac | Planned |
-| 25 | Details in the world. One of them together with task 13 | Added by Thac | Planned |
-| 26 | The last extra | Added by Thac | Planned |
+| 21 | Extra finds with a page of their own | Added by Thac | Built, tried with one player. Models made, to be looked at |
+| 22 | The base for small surprises | Added by Thac | Built, tried with one player. Models made, to be looked at |
+| 23 | The small surprises | Added by Thac | Built, tried with one player. Models made, to be looked at |
+| 24 | An extra kind of contract | Added by Thac | Built, tried with one player. Models made, to be looked at |
+| 25 | Details in the world. One of them together with task 13 | Added by Thac | Built. Models made, the part in the lobby still to be tried |
+| 26 | The last extra | Added by Thac | Built, tried with one player. Models made, to be looked at |
 | 27 | [Effects with Flare 2.0](#27-effects-with-flare-20) | Added by Thac | Tornado, storm, ash, fire, capsule steam and haze made with Flare 2.0 and seen offline. Waiting for seven pictures to be uploaded and for a look in Studio |
 | **Then** | **Without an end, until Thac says stop** | | |
 | 0 | [Sounds below 8](#0-sounds-below-8), beside everything else | Thac | In work |
-| 16 | [More places, monsters, objectives and problems](#16-more-of-everything) | Thac | In work, the held back words first |
+| 16 | [More places, monsters, objectives and problems](#16-more-of-everything) | Thac | In work. The Moon and the underwater place are built, files still to be uploaded |
 
 Left out, as Thac said: something to do while down (idea 9) and the weekly event (idea 10).
 
@@ -340,3 +340,6 @@ New effects for the other tasks use 2.0 from the start. Phones come first: every
 | 1 January 2027 | Thac added tasks 20 to 26 |
 | 1 January 2027 | The tutorial can be played from hello to diploma, the 16 offices are merged and seen in Studio |
 | 1 January 2027 | Thac asked for Flare 2.0. Installed and checked, task 27 added |
+| 1 January 2027 | Side jobs, trouble, locks and trophies merged. Cabinets and machines stand against walls, the small print hangs on the screen and stands on the contract board, the receipt is a paper too |
+| 1 January 2027 | 52 more sounds pass. Sound packs 9 and 10 are ready for the upload by hand |
+| 1 January 2027 | Drive C: of the computer ran full twice. Work in Studio stops below 4 GB |
