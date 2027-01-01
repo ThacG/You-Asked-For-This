@@ -166,7 +166,7 @@ local function crouch(_: number, dt: number)
 		local now = low[who] or 0
 		now += (aim - now) * (1 - math.exp(-14 * dt))
 		low[who] = if math.abs(aim - now) < 0.01 then aim else now
-		local holds = humanoid ~= nil and humanoid.Health > 0 and (who:GetAttribute("Carrying") ~= nil or (who:GetAttribute("TaskBag") ~= nil and who:GetAttribute("Holding") == nil))
+		local holds = humanoid ~= nil and humanoid.Health > 0 and (who:GetAttribute("Carrying") ~= nil or who:GetAttribute("Bucket") ~= nil or (who:GetAttribute("TaskBag") ~= nil and who:GetAttribute("Holding") == nil))
 		local grips = not holds and humanoid ~= nil and humanoid.Health > 0 and who:GetAttribute("Holding") ~= nil
 		if character and (now > 0.01 or holds or grips) then
 			for _, joint in jointsOf(who, character) do

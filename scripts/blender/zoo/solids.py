@@ -101,7 +101,7 @@ BOX = {
     "HabitatSign": [st(0, 3, 0, 5.6, 6, 1)],
     "ZooWall": [st(0, 4, 0, 16, 8, 2)],
     "ZooWallHalf": [st(0, 4, 0, 8, 8, 2)],
-    "ZooStaffDoor": [st(a * 3.25, 4.5, 0, 1.5, 9, 2) for a in S] + [st(0, 9.4, 0, 8, 1.2, 2)],
+    "ZooStaffDoor": [st(a * 3.5, 4.5, 0, 1, 9, 2) for a in S] + [st(0, 9.4, 0, 8, 1.2, 2)],
 }
 # One box for the planner, where people can walk into the model.
 BLOCK = {"LookoutTower": st(0, 15, 0, 14, 30, 14), "Hippo": st(0, 6.5, 0, 15, 13, 24), "LionCave": st(0, 8, 0, 30, 16, 20), "MeerkatMound": st(0, 3.5, 0, 20, 7, 16), "IceRock": st(0, 6, 0, 24, 12, 16)}

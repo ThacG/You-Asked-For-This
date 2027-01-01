@@ -363,6 +363,17 @@ function gadgets.Fire(part)
 	burn()
 end
 
+-- The levers of the zoo: the same lamp and jolt, and the big ones of the treasure say whether something holds them.
+gadgets.ZooLever = gadgets.Lever
+function gadgets.ZooTwin(part)
+	local light = lamp(part, Color3.fromHex("FFCA38"), 11, 0.9)
+	changed(part, "Down", function()
+		local down = part:GetAttribute("Down") == true
+		light.Color = if down then MINT else Color3.fromHex("FFCA38")
+		Sfx.at(part.Position, "LeverPull", 0.8, 80, if down then 0.85 else 1.15)
+	end)
+end
+
 local function gadget(part: Instance)
 	local kind = part:GetAttribute("Gadget")
 	if part:IsA("BasePart") and part:IsDescendantOf(workspace) and type(kind) == "string" and gadgets[kind] then

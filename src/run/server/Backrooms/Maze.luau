@@ -4,6 +4,7 @@
 local Furniture = require(game:GetService("ReplicatedStorage").Run.Furniture)
 local Conveyors = require(script.Parent.Conveyors)
 local Layout = require(script.Parent.Parent.Shop.Layout)
+local Zoo = require(game:GetService("ReplicatedStorage").Run.Zoo)
 local Themes = require(script.Parent.Themes)
 
 export type Rect = Layout.Rect
@@ -1074,6 +1075,7 @@ local function populate(plan: Plan, random: Random, foot: { [number]: number }, 
 			return "a pocket has no way out"
 		end
 	end
+	local zoo = (plan :: any).zoo :: Zoo.Park?
 	local spots: { Spot } = {}
 	local farthest = 0
 	for _, room in plan.rooms do
@@ -1096,7 +1098,7 @@ local function populate(plan: Plan, random: Random, foot: { [number]: number }, 
 				for _ = 1, if firm then 120 else 24 do -- belts leave less free floor
 					local x, z = left + random:NextInteger(2, 18) * STEP, top + random:NextInteger(2, 18) * STEP
 					local walk = foot[point(x, z)]
-					if not walk or (plan.corn and plan.corn.at(x, z)) then -- nobody would find it in there
+					if not walk or (plan.corn and plan.corn.at(x, z)) or (zoo and Zoo.off(zoo, x, z, 1)) then -- nobody would find it in there, or a train would
 						continue
 					end
 					local spot = { x = x, z = z, room = room.id, walk = walk }
@@ -1129,7 +1131,7 @@ local function populate(plan: Plan, random: Random, foot: { [number]: number }, 
 		if plan.rooms[spot.room].wide and away >= 160 then
 			table.insert(homes, spot)
 		end
-		if hunter[point(spot.x, spot.z)] and away >= Maze.Safe then
+		if hunter[point(spot.x, spot.z)] and away >= Maze.Safe and not (zoo and Zoo.pen(zoo, spot.x, spot.z)) then
 			table.insert(dens, spot)
 		end
 	end

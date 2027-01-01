@@ -1052,12 +1052,6 @@ function Field.attempt(seed: number, try: number, land: Lands.Land): (Plan?, str
 			return nil, why_
 		end
 	end
-	if board.zoo then
-		local why_ = Park.settle(plan)
-		if why_ then
-			return nil, why_
-		end
-	end
 	if plan.river then -- nothing anybody needs starts in the chocolate, and every bank is reached over a bridge
 		local why_ = Sweets.settle(random, plan, Field.walk)
 		if why_ then

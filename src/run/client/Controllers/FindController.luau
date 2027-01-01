@@ -124,6 +124,8 @@ local function mark(kind: string, at: Vector3): Mark
 	return { part = part, gui = gui, kind = kind, goal = at }
 end
 
+FindController.Mark = mark -- for whoever else has something to show, see ZooController
+
 local function clear()
 	for _, one in marks do
 		one.part:Destroy()

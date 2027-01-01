@@ -6,7 +6,7 @@ local Zoo = {}
 export type Point = { x: number, z: number }
 export type Rect = { x: number, z: number, w: number, d: number }
 -- x, z: the middle. outX, outZ: the way its gate looks. off: how far the gate is from the middle of the front. side: 1 or -1, which way round
--- it is furnished. door: where the staff door in its back is, along the front. shift: the number of its gate in plan.shifts
+-- it is furnished. door: which of its side walls has the staff door, 1 or -1 along the front. shift: the number of its gate in plan.shifts
 export type Yard = { kind: string, x: number, z: number, outX: number, outZ: number, off: number, side: number, door: number?, shift: number? }
 export type Ring = { x: number, half: number, near: number, far: number, round: number, way: number } -- a rectangle with round corners. way: 1 or -1, which way things go
 export type Crossing = { x: number, z: number, s: number } -- s: how far along the track
@@ -27,7 +27,7 @@ Zoo.Stands = {
 	Penguins = { { "IceRock", -8, 32 } },
 	Flamingos = {},
 	Meerkats = { { "MeerkatMound", 0, 28 } },
-	Lion = { { "LionCave", 0, 31 }, { "SleepingLion", -14, 13 } },
+	Lion = { { "LionCave", -6, 31 }, { "SleepingLion", -14, 13 } },
 	Reptiles = { { "ReptileHouse", 0, 34 } },
 	Monkeys = { { "MonkeyHut", 0, 31 } },
 	Kitchen = { { "ArtCrates", -18, 38 }, { "SupplyCrate", -11, 38 }, { "StrapCrate", 11, 38 }, { "ArtCrates", 18, 38 }, { "WaterTrough", 0, 38 } },
@@ -75,6 +75,16 @@ function Zoo.at(park: Park, kind: string, x: number, z: number, more: number?): 
 	return false
 end
 
+function Zoo.pen(park: Park, x: number, z: number): Yard? -- whose enclosure is this, walls included?
+	for _, yard in park.yards do
+		local box = Zoo.box(yard)
+		if math.abs(x - box.x) < box.w / 2 and math.abs(z - box.z) < box.d / 2 then
+			return yard
+		end
+	end
+	return nil
+end
+
 function Zoo.gate(yard: Yard): Rect -- the wall that closes it
 	local x, z = Zoo.spot(yard, yard.off * yard.side, Zoo.Wall / 2)
 	return { x = x, z = z, w = if yard.outX ~= 0 then Zoo.Wall else Zoo.Gate, d = if yard.outX ~= 0 then Zoo.Gate else Zoo.Wall }
@@ -93,15 +103,9 @@ function Zoo.walls(yard: Yard): { { any } }
 	end
 	run(-Zoo.Wide / 2, off - Zoo.Gate / 2, 1)
 	run(off + Zoo.Gate / 2, Zoo.Wide / 2, 1)
-	if yard.door then
-		run(-Zoo.Wide / 2, yard.door - 4, Zoo.Deep - 1)
-		table.insert(list, { "ZooStaffDoor", yard.door, Zoo.Deep - 1, false })
-		run(yard.door + 4, Zoo.Wide / 2, Zoo.Deep - 1)
-	else
-		run(-Zoo.Wide / 2, Zoo.Wide / 2, Zoo.Deep - 1)
-	end
-	for _, side in { -1, 1 } do
-		for _, one in { { "ZooWall", 10 }, { "ZooWall", 26 }, { "ZooWallHalf", 38 } } do
+	run(-Zoo.Wide / 2, Zoo.Wide / 2, Zoo.Deep - 1)
+	for _, side in { -1, 1 } do -- the staff door is near the front, where nothing large stands in the way
+		for _, one in if yard.door == side then { { "ZooStaffDoor", 6 }, { "ZooWall", 18 }, { "ZooWall", 34 } } else { { "ZooWall", 10 }, { "ZooWall", 26 }, { "ZooWallHalf", 38 } } do
 			table.insert(list, { one[1], side * (Zoo.Wide / 2 - 1), one[2], true })
 		end
 	end
@@ -354,7 +358,7 @@ end
 function Zoo.off(park: Park, x: number, z: number, more: number?): boolean
 	local edge = more or 0
 	local vault = Zoo.box(park.yards[park.vault])
-	if math.abs(x - vault.x) < vault.w / 2 + edge and math.abs(z - vault.z) < vault.d / 2 + edge then
+	if math.abs(x - vault.x) < vault.w / 2 + edge + 2 and math.abs(z - vault.z) < vault.d / 2 + edge + 2 then -- a shut gate needs room for whoever stands in front of it
 		return true
 	end
 	local track, clear = park.track, Zoo.Clear + edge

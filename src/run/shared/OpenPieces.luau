@@ -470,7 +470,7 @@ return {
 	ZooGate = { w = 26, d = 3, h = 16, class = "Fixed", made = "Metal", color = "3E6B52", solids = { { -11.5, 8, 0, 3, 16, 3 }, { 11.5, 8, 0, 3, 16, 3 }, { 0, 14, 0, 20, 3, 1 } } },
 	ZooGiraffe = { w = 8, d = 16, h = 14, class = "Fixed", made = "Plastic", color = "D9A24A", solids = { { 0, 7, 0, 7, 14, 13 } } },
 	ZooMeerkat = { w = 2, d = 2, h = 5, class = "Light", made = "Plastic", color = "C99A62", solids = {  } },
-	ZooStaffDoor = { w = 8, d = 2, h = 10, class = "Fixed", made = "Stone", color = "9A968C", solids = { { -3.25, 4.5, 0, 1.5, 9, 2 }, { 3.25, 4.5, 0, 1.5, 9, 2 }, { 0, 9.4, 0, 8, 1.2, 2 } } },
+	ZooStaffDoor = { w = 8, d = 2, h = 10, class = "Fixed", made = "Stone", color = "9A968C", solids = { { -3.5, 4.5, 0, 1, 9, 2 }, { 3.5, 4.5, 0, 1, 9, 2 }, { 0, 9.4, 0, 8, 1.2, 2 } } },
 	ZooTrack = { w = 9, d = 10, h = 0.6, class = "Fixed", made = "Metal", color = "6A6058", solids = {  } },
 	ZooWagon = { w = 6, d = 11, h = 5, class = "Fixed", made = "Metal", color = "2F7F5C", solids = {  } },
 	ZooWall = { w = 16, d = 2, h = 8, class = "Fixed", made = "Stone", color = "9A968C", solids = { { 0, 4, 0, 16, 8, 2 } } },

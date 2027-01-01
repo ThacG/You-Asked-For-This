@@ -177,7 +177,8 @@ return function(run: any, server: any, shop: any, maze: any, part: { string }?):
 					return math.round(z / layout.Step) * layout.Side + math.round((x + layout.Half) / layout.Step) + 1
 				end
 				for id, solid in layout.blocked(worst, 2) do
-					if not solid and not foot[id] then
+					local vault = plan.zoo and plan.zoo.yards[plan.zoo.vault] -- the one place that is meant to be shut: it takes two levers
+					if not solid and not foot[id] and not (vault and math.abs((id - 1) % layout.Side * layout.Step - layout.Half - vault.x) < 24 and math.abs((id - 1) // layout.Side * layout.Step - vault.z) < 24) then
 						check(false, `{what}: a pocket without a way out`)
 						break
 					end

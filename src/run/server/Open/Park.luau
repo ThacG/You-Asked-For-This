@@ -69,11 +69,16 @@ function Park.lay(random: any, land: any, board: any, put: (...any) -> (), key: 
 		end
 		if yard.kind == "Giraffes" then -- the open side of the lookout looks at them
 			yard.side = 1
-		elseif yard.kind == "Lion" and yard.off * yard.side < 0 then -- he never sleeps in his own gate
-			yard.side = -yard.side
+		end
+		-- The staff door is in a side wall and leads into a gap between two yards, never out to the track.
+		local toward = if yard.outX ~= 0 then (if i % 4 == 1 then 1 elseif i % 4 == 0 then -1 else random:NextInteger(0, 1) * 2 - 1) else (if yard.x < middle then 1 else -1)
+		local along = if yard.outX ~= 0 then yard.outX else -yard.outZ -- which way the front runs, see Zoo.spot
+		if yard.kind == "Lion" then -- he sleeps on the other side, and never in his own gate
+			yard.side = toward * along
+			yard.off = math.abs(yard.off) * yard.side
 		end
 		if i ~= vault then
-			yard.door = (random:NextInteger(0, 1) * 2 - 1) * 4
+			yard.door = toward * along * yard.side
 		end
 	end
 	local shifts = {}
@@ -147,12 +152,18 @@ function Park.fixed(random: any, board: any, add: (string, number, number, numbe
 
 	-- The track, the way of the penguins and the gaps between the yards.
 	local track, march = park.track, park.march
-	for ring, wide in { [track] = 20, [march] = 10 } :: { [Zoo.Ring]: number } do
+	for _, one in { { track, 20 }, { march, 16 } } :: { { any } } do -- always in this order, the same seed is the same map
+		local ring: Zoo.Ring, wide: number = one[1], one[2]
 		for _, z in { ring.near, ring.far } do
 			free(ring.x, z, ring.half * 2 + wide, wide)
 		end
 		for _, side in { -1, 1 } do
 			free(ring.x + side * ring.half, (ring.near + ring.far) / 2, wide, ring.far - ring.near + wide)
+		end
+	end
+	for _, side in { -1, 1 } do -- and the corners of the march, which it cuts short
+		for _, z in { march.near + 5, march.far - 5 } do
+			free(march.x + side * (march.half - 5), z, 26, 26)
 		end
 	end
 	for i = 2, #Park.Rows do
@@ -186,31 +197,6 @@ function Park.clear(park: Zoo.Park, box: any): boolean
 		end
 	end
 	return true
-end
-
--- Takes away what would lie where nobody gets at it. Says what is wrong, if anything is.
-function Park.settle(plan: any): string?
-	local park: Zoo.Park = plan.zoo
-	local function bad(x: number, z: number): boolean
-		return Zoo.off(park, x, z, 1)
-	end
-	if bad(plan.chicken.x, plan.chicken.z) then
-		return "a start behind the treasure gate or on the track"
-	end
-	for _, yard in park.yards do
-		local box = Zoo.box(yard)
-		if math.abs(plan.hunter.x - box.x) < box.w / 2 and math.abs(plan.hunter.z - box.z) < box.d / 2 then
-			return "a hunter that begins in an enclosure"
-		end
-	end
-	for _, spots in { plan.loot, plan.hides, plan.food } do
-		for i = #spots, 1, -1 do
-			if bad(spots[i].x, spots[i].z) then
-				table.remove(spots, i)
-			end
-		end
-	end
-	return if #plan.hides < 6 or #plan.food < 4 then "too few hiding places or meals" else nil
 end
 
 -- The same plan with the gate of the treasure shut, for whoever works out ways before the contract begins.

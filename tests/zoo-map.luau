@@ -1,11 +1,11 @@
 --!strict
 -- The map of the zoo, over many seeds: what every one of them has to promise, whatever the dice say. from, to: the seeds of this run.
-return function(run: any, server: any, Field: any, from: number, to: number)
+return function(run: any, server: any, Field: any, from: number, to: number): string
 	local passed, failed = 0, {}
 	local function check(rule: string, pass: any)
 		if pass then
 			passed += 1
-		elseif #failed < 20 then
+		elseif #failed < 20 and not table.find(failed, rule) then
 			table.insert(failed, rule)
 		end
 	end
@@ -215,5 +215,5 @@ return function(run: any, server: any, Field: any, from: number, to: number)
 		end
 	end
 	print(`{to - from + 1} zoos, {tries} tries, at most {worst} for one`)
-	return passed, failed
+	return if #failed == 0 then `PASS zoo-map ({passed} checks)` else `{#failed} failed. FAILED {table.concat(failed, "; ")}`
 end

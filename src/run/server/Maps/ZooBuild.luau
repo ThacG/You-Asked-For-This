@@ -111,7 +111,7 @@ function ZooBuild.build(parent: Folder, threshold: CFrame, feet: number, plan: a
 	for i, yard in park.yards do
 		local note = Instance.new("Configuration")
 		note.Name = "Yard"
-		for key, value in { Kind = yard.kind, X = yard.x, Z = yard.z, OutX = yard.outX, OutZ = yard.outZ, Off = yard.off, Side = yard.side, Closed = false } :: { [string]: any } do
+		for key, value in { Number = i, Kind = yard.kind, X = yard.x, Z = yard.z, OutX = yard.outX, OutZ = yard.outZ, Off = yard.off, Side = yard.side, Closed = false } :: { [string]: any } do
 			note:SetAttribute(key, value)
 		end
 		if yard.shift then
