@@ -5,8 +5,9 @@ local Profile = require(script.Parent.Profile)
 local Watcher = require(script.Parent.Watcher)
 
 local Lesson = {}
+Lesson.Reward = Profile.Lesson
 
-export type State = { offered: boolean?, begun: boolean?, done: boolean?, paid: boolean? }
+export type State = { offered: boolean?, begun: boolean?, done: boolean?, paid: boolean?, room: number? } -- room: how many are finished
 
 function Lesson.read(userId: number): State
 	return Profile.read(userId).tutorial :: any
@@ -21,6 +22,11 @@ function Lesson.begin(userId: number): boolean
 	local new = Profile.lesson(userId, "begun")
 	Watcher.join(userId, "TutorialBegun")
 	return new
+end
+
+-- They have finished this room and go on behind it, also another day.
+function Lesson.reach(userId: number, room: number)
+	Profile.lessonRoom(userId, room)
 end
 
 -- Returns whether the reward came with it, which it does once.

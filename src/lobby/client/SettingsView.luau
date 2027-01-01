@@ -7,6 +7,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local UserInputService = game:GetService("UserInputService")
 
 local Settings = require(ReplicatedStorage:WaitForChild("Common"):WaitForChild("Settings"))
+local TutorialText = require(ReplicatedStorage.Common:WaitForChild("TutorialText"))
 local Kit = require(script.Parent:WaitForChild("Kit"))
 local Ui = require(script.Parent:WaitForChild("Ui"))
 
@@ -207,6 +208,22 @@ function SettingsView.new(gui: ScreenGui, data: Data): View
 			row.base:Destroy()
 		end
 		table.clear(rows)
+		if id == "Comfort" and data.place == "Lobby" and Players.LocalPlayer:GetAttribute("TutorialOpen") then -- see TutorialController
+			local words = TutorialText.Setting
+			local base = make("Frame", { Name = "Tour", Position = UDim2.fromOffset(4, 0), Size = UDim2.fromOffset(608, ROW), BackgroundTransparency = 1 }, roll)
+			Kit.text(base, words.name:upper(), 2, 2, LEFT - 16, ROW - 4, Kit.size(words.name, LEFT - 16, 20), CUT.Ink, nil, Kit.COMIC)
+			Kit.box(base, 0, ROW - 2, 604, 2, Color3.fromHex("9DB8C0")).BackgroundTransparency = 0.35
+			local press = Kit.press(base, words.go, LEFT, 7, 172, ROW - 16, CUT.Sun, CUT.Ink, 18, function()
+				data.close()
+				Players.LocalPlayer:SetAttribute("TutorialAsk", os.clock())
+			end)
+			for _, signal in { press.key.MouseEnter, press.key.SelectionGained } :: { any } do
+				signal:Connect(function()
+					hint.Text = words.text
+				end)
+			end
+			table.insert(rows, { base = base, draw = function() end })
+		end
 		for _, setting in Settings.List do
 			if setting.section ~= id then
 				continue

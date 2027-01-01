@@ -355,8 +355,12 @@ function Profile.lesson(userId: number, step: string): (boolean, Shop.Profile)
 	local new = false
 	local profile = change(userId, function(now)
 		new = now.tutorial[step] ~= true
+		local room = now.tutorial.room
+		if step == "done" then
+			now.tutorial.room = nil -- the next tour starts at the door again
+		end
 		if not new then
-			return false
+			return step == "done" and room ~= nil
 		end
 		now.tutorial[step] = true
 		if step == "done" and not now.tutorial.paid then
@@ -368,6 +372,17 @@ function Profile.lesson(userId: number, step: string): (boolean, Shop.Profile)
 		return true
 	end)
 	return new, profile
+end
+
+-- How many rooms of the tutorial they have finished, so that they can go on there.
+function Profile.lessonRoom(userId: number, room: number)
+	change(userId, function(now)
+		if now.tutorial.room == room then
+			return false
+		end
+		now.tutorial.room = room
+		return true
+	end)
 end
 
 -- Returns why not, or nil when it is theirs now. ticket: new for every press of the button. When Roblox saved the purchase but the answer

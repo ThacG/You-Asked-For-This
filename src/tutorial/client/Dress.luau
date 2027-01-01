@@ -1,0 +1,89 @@
+--!strict
+-- What the course looks like. It only exists on the client of the player it belongs to. A model called like the piece in
+-- ReplicatedStorage.CoursePieces is used as soon as there is one, until then the plain shapes of Pieces. Two ways are understood: a Model
+-- whose pivot is the middle of its underside, or MeshParts named after the piece with the attribute Centre, as in LootPieces.
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+
+local Shared = ReplicatedStorage:WaitForChild("Tutorial")
+local Course = require(Shared:WaitForChild("Course"))
+local Pieces = require(Shared:WaitForChild("Pieces"))
+
+local Dress = {}
+
+local function still(part: BasePart, shadow: boolean)
+	part.Anchored, part.CanCollide, part.CanTouch, part.CanQuery, part.CastShadow = true, false, false, false, shadow
+end
+
+-- Parts that move by themselves keep their name: Key, Wheel, Jaw, Dome, Light.
+function Dress.make(piece: string, parent: Instance, lamps: boolean?): Model
+	local folder = ReplicatedStorage:FindFirstChild("CoursePieces")
+	local ready = folder and folder:FindFirstChild(piece)
+	if ready and ready:IsA("Model") then
+		local model = ready:Clone()
+		for _, part in model:GetDescendants() do
+			if part:IsA("BasePart") then
+				still(part, part.CastShadow)
+			end
+		end
+		model.Parent = parent
+		return model
+	end
+	local model = Instance.new("Model")
+	model.Name = piece
+	model.WorldPivot = CFrame.identity
+	if folder and ready then
+		for _, source in folder:GetChildren() do
+			if source.Name == piece and source:IsA("BasePart") then
+				local part = source:Clone()
+				still(part, source.CastShadow)
+				part.Name = (source:GetAttribute("Joint") or "Body") :: string
+				part.CFrame = CFrame.new((source:GetAttribute("Centre") or Vector3.zero) :: Vector3) * source.CFrame.Rotation
+				part.Parent = model
+			end
+		end
+	else
+		for _, bit in Pieces[piece] or {} do
+			local part = Instance.new(if bit.shape == "Wedge" then "WedgePart" else "Part") :: BasePart
+			if part:IsA("Part") and bit.shape and bit.shape ~= "Wedge" then
+				part.Shape = (Enum.PartType :: any)[bit.shape]
+			end
+			part.Name, part.Size, part.Color = bit.name or "Body", bit.size, Color3.fromHex(bit.color)
+			part.Material = (Enum.Material :: any)[bit.material or "SmoothPlastic"]
+			part.TopSurface, part.BottomSurface = Enum.SurfaceType.Smooth, Enum.SurfaceType.Smooth
+			local turn = bit.turn or Vector3.zero
+			part.CFrame = CFrame.new(bit.at) * CFrame.Angles(math.rad(turn.X), math.rad(turn.Y), math.rad(turn.Z))
+			still(part, bit.size.Y > 0.3 and not bit.light)
+			part.Parent = model
+			if bit.light and lamps ~= false then
+				local light = Instance.new("PointLight")
+				light.Range, light.Brightness, light.Color, light.Shadows, light.Parent = math.min(60, bit.light), 0.8, part.Color, false, part
+			end
+		end
+	end
+	model.Parent = parent
+	return model
+end
+
+-- Everything that stands still, from the painted floor to the lamp on the desk.
+function Dress.course(origin: Vector3, parent: Instance, lamps: boolean): Folder
+	local all = Instance.new("Folder")
+	all.Name = "CourseLooks"
+	for _, thing in Course.Things do
+		local model = Dress.make(thing.piece, all, lamps)
+		if thing.piece == "PaintedRing" then
+			model:ScaleTo(thing.size.X / 20)
+		end
+		model:PivotTo(CFrame.new(origin + Course.place(thing.room, thing.at)) * CFrame.Angles(0, math.rad(thing.turn or 0), 0))
+	end
+	for _, item in Course.Scenery do
+		Dress.make(item.piece, all, lamps):PivotTo(CFrame.new(origin + item.at))
+	end
+	local desk = Instance.new("Part")
+	desk.Name, desk.Size, desk.CFrame, desk.Color, desk.Material = "Desk", Course.Desk.size, CFrame.new(origin + Course.Desk.at), Color3.fromHex("5A3B2A"), Enum.Material.Wood
+	still(desk, false)
+	desk.Parent = all
+	all.Parent = parent
+	return all
+end
+
+return Dress

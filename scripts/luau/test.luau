@@ -89,7 +89,7 @@ local function node(path: string): any
 	end
 	return nodes[path]
 end
-local SHARED = { Run = "src/run/shared", Contracts = "src/shared", Common = "src/common/shared" }
+local SHARED = { Run = "src/run/shared", Contracts = "src/shared", Common = "src/common/shared", Tutorial = "src/tutorial/shared" }
 local game = {
 	GetService = function(_, name: string)
 		return if name == "ReplicatedStorage" then setmetatable({}, {
@@ -774,11 +774,14 @@ local function theatre(studio: boolean): any
 		assert(not here.down.Names, "HTTP 429 (Too Many Requests)")
 		return here.accounts[string.lower(name)] or error("Players:GetUserIdFromNameAsync() failed: Unknown user")
 	end
+	here.scripts = { Common = node("src/common/server"), FindFirstChild = function(all: any, name: string)
+		return rawget(all, name)
+	end }
 	here.shut, here.accounts, here.nobody = {}, {}, {}
 	here.bus = {} -- who listens to which topic. Servers that share it hear each other. here.down.Mail: messages get lost
 	here.down, here.friends, here.played, here.passes = {}, {}, {}, {}
 	local tagged: { any }, tickets = {}, 0
-	for name, path in { Common = "src/common/shared", Lobby = "src/lobby/shared", Run = "src/run/shared" } do
+	for name, path in { Common = "src/common/shared", Lobby = "src/lobby/shared", Run = "src/run/shared", Tutorial = "src/tutorial/shared" } do
 		raw(replicated).values[name] = node(path)
 	end
 	here.events = {} -- what the analytics were told: the method and its arguments
@@ -791,7 +794,7 @@ local function theatre(studio: boolean): any
 				end
 			end,
 		}),
-		Players = players, ReplicatedStorage = replicated, ServerScriptService = { Common = node("src/common/server") }, MarketplaceService = make("MarketplaceService"), TeleportService = make("TeleportService"), AssetService = make("AssetService"), GuiService = make("GuiService"), UserInputService = make("UserInputService"),
+		Players = players, ReplicatedStorage = replicated, ServerScriptService = here.scripts, MarketplaceService = make("MarketplaceService"), TeleportService = make("TeleportService"), AssetService = make("AssetService"), GuiService = make("GuiService"), UserInputService = make("UserInputService"),
 		RunService = {
 			Heartbeat = signal(),
 			IsStudio = function()
@@ -976,6 +979,9 @@ later("items", function(test)
 end)
 later("career", function(test) -- the same on the pretend server: saving, counting, outages and old servers
 	return test(theatre, node(RUN), node(SERVER), node("src/common"), load("src/lobby/server/Party.luau"), load("src/lobby/shared/RoomConfig.luau"))
+end)
+later("tutorial", function(test) -- the lesson with the boss: its rules, its words, and the service on the pretend server
+	return test(theatre, node("src/common"), node("src/tutorial"))
 end)
 later("timecard", function(test) -- the time clock: its rules, then on the pretend server
 	return test(theatre, node(RUN), node(SERVER), node("src/common"))

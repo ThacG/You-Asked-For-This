@@ -184,6 +184,11 @@ local function roomOf(player: Player): Room?
 	return nil
 end
 
+-- Is somebody in a party right now? Then nothing else may send them away.
+function RoomService.Busy(player: Player): boolean
+	return roomOf(player) ~= nil
+end
+
 -- Invitations. The rules are in Invites, this part knows the rooms and moves people. To the guest go "Ask" with a card and "Close", to
 -- the host goes "State" with what became of it.
 local function say(host: Player, guest: Player, state: string, more: any?)

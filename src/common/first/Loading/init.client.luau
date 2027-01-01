@@ -88,7 +88,11 @@ local common = ReplicatedStorage:FindFirstChild("Common")
 local published = common and common:FindFirstChild("Published")
 local numbers: any = if published then (require :: any)(published) else { Pictures = {}, Sounds = {} }
 local lobby = ReplicatedFirst:FindFirstChild("Run") == nil
-local function mine(name: string): boolean -- the numbers of both places are in one list, those of the lobby with their folder
+local lesson = ReplicatedStorage:FindFirstChild("Tutorial") ~= nil
+local function mine(name: string): boolean -- the numbers of all places are in one list, those of the lobby with their folder
+	if lesson then -- the tutorial only needs the office papers, the boss and the city
+		return string.find(name, "^Office") ~= nil or string.find(name, "^Boss") ~= nil or string.find(name, "^Phone") ~= nil or string.find(name, "/City") ~= nil or string.find(name, "/Sky") ~= nil
+	end
 	return (string.find(name, "/", 1, true) ~= nil) == lobby
 end
 for name, id in numbers.Pictures do
