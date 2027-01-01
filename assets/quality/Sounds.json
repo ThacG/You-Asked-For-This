@@ -7479,7 +7479,7 @@
  },
  "MirrorTurn": {
   "kind": "sound",
-  "brief": "a heavy stone mirror grinding one notch round on its stone base",
+  "brief": "a heavy stone turntable turning a quarter: one short scrape of stone that stops dead",
   "words": "heavy stone grinding on stone",
   "like": "StatueScrape",
   "kin": []
@@ -8613,8 +8613,8 @@
  },
  "PassageWhoosh": {
   "kind": "sound",
-  "brief": "a secret stone passage opening with old air rushing",
-  "words": "a stone door opening with a gust of air",
+  "brief": "a short rush of air as you slip through a secret passage to somewhere else",
+  "words": "a rush of air through a passage",
   "kin": [
    "a whoosh"
   ],
@@ -10116,7 +10116,7 @@
  },
  "Room": {
   "kind": "room",
-  "brief": "a cosy office at night, quiet, a loop",
+  "brief": "the quiet room tone of a cosy office at night, soft air and a gentle computer hum, a loop that lies under music",
   "words": "a quiet office at night",
   "kin": [
    "a machine humming",
@@ -10273,8 +10273,8 @@
  },
  "RoomCircus": {
   "kind": "room",
-  "brief": "an empty circus tent at night, canvas flapping and a faint broken organ, a loop",
-  "words": "canvas flapping in the wind",
+  "brief": "a closed fairground at night, a crooked old fairground organ playing far away, a loop",
+  "words": "an old fairground organ far away",
   "kin": [
    "wind blowing"
   ],
@@ -11910,7 +11910,7 @@
  },
  "SnowRoll": {
   "kind": "sound",
-  "brief": "a huge snowball rolling and growing",
+  "brief": "a huge snowball rolling fast over snow and growing, two seconds",
   "words": "a big snowball rolling",
   "kin": [],
   "older": "45720b3ffdb0",
@@ -12355,7 +12355,7 @@
  },
  "StatueScrape": {
   "kind": "loop",
-  "brief": "a heavy stone statue scraping over the floor by itself, frightening",
+  "brief": "a heavy block of stone scraping steadily over a stone floor, a loop",
   "words": "a heavy stone scraping over the floor",
   "kin": [],
   "scary": true,
