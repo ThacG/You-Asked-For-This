@@ -18,7 +18,7 @@ Everything in the game with its rating, worst first. Written by `scripts/quality
 | | How many | Average | Good (8 and up) | Make again (below 6) | Not judged |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | [Places](#places) | 29 | 8.5 | 29 | 0 | 0 |
-| [Characters](#characters) | 118 | 8.3 | 118 | 0 | 0 |
+| [Characters](#characters) | 121 | 8.3 | 121 | 0 | 0 |
 | [Models](#models) | 1444 | 8.2 | 1200 | 0 | 0 |
 | [Screens](#screens) | 38 | 8.7 | 38 | 0 | 0 |
 | [Effects](#effects) | 17 | 8.5 | 17 | 0 | 0 |
@@ -80,6 +80,9 @@ Animals, monsters and things to catch. Pictures: [1](../assets/previews/sheets/C
 | **8** | Chest | Walks on boots with a face, the picture shows a chest in the earth | gate |
 | **8** | Chicken | the first character, a face you remember | first look |
 | **8** | Clown | colourful and creepy | first look |
+| **8** | Cyclops Rock Bit A | No picture of its own, judged by the stone of the sheet; the fresh side is a few large facets | gate |
+| **8** | Cyclops Rock Bit B | No picture of its own, judged by the stone of the sheet; the fresh side is a few large facets | gate |
+| **8** | Cyclops Rock Bit C | No picture of its own, judged by the stone of the sheet; the fresh side is a few large facets | gate |
 | **8** | Dinosaur | scary now, helmet and armour. Thac liked it. | first look |
 | **8** | Dragon | wings, tie and glasses | first look |
 | **8** | Gingerbread | Back and sides lack the mottled crust, limb slabs overlap at the shoulder | gate |
@@ -106,7 +109,6 @@ Animals, monsters and things to catch. Pictures: [1](../assets/previews/sheets/C
 | **8.1** | Troll | Less moss and fewer toadstools than in the picture, and the skin is smoother | gate |
 | **8.1** | Unicorn | Mane is stiff locks without the curls of the picture, colours are stronger, coat is bare of fur | gate |
 | **8.2** | Alien | The suit is slimmer and shows less quilting than in the picture | gate |
-| **8.2** | Cyclops Rock | the moss is a flat green skin, in the sheet it is a thick cushion | gate |
 | **8.2** | Giant Crab | Paint peels less than in the picture, the claws are smoother and close like hooks | gate |
 | **8.2** | Phone Handset | No worn edges and no cord | gate |
 | **8.2** | Rabbit | The body has no single hairs and the ears have straight edges | gate |
@@ -169,6 +171,7 @@ Animals, monsters and things to catch. Pictures: [1](../assets/previews/sheets/C
 | **8.4** | Umbrella | face sits in the shadow of the canopy and is hidden from above, canopy a little flatter, cheeks missing | gate |
 | **8.5** | Baby | Smaller body under the head than in the picture, no dirt on the romper | gate |
 | **8.5** | Cheese | The bite at the thin end is seen from the side more than from the front, and the rind is straighter than in the picture | gate |
+| **8.5** | Cyclops Rock | Rounder and a little taller than the boulder of the sheet, and the locks of moss are few and broad | gate |
 | **8.5** | Kaiju | Thac's pick, strong outline and crystals | first look |
 | **8.5** | Nutcracker | Less worn paint and a narrower mouth than in the picture | gate |
 | **8.5** | Octopus | Skin is one even violet without the brushed darker patches of the picture, and suckers of the curled arms bunch together | gate |
