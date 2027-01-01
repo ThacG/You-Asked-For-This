@@ -236,7 +236,7 @@ local function stride(mind: Mind, world: Common.World)
 			mind.yaw += math.clamp(Common.wrap(way - mind.yaw), -0.8, 0.8)
 			local which = if mind.foot > 0 then 1 else 2
 			mind.legs[which] = foot
-			table.insert(mind.strikes, { kind = "Stomp", x = foot.x, z = foot.z, radius = stone.foot, lands = now + stone.tread, hurts = Colossus.Hurts.Stomp, why = "Stomped", foot = which })
+			table.insert(mind.strikes, { kind = "Stomp", x = foot.x, z = foot.z, radius = stone.foot, lands = now + stone.tread, hurts = Colossus.Hurts.Stomp, why = "HillStep", foot = which })
 			mind.foot, mind.stuck = -mind.foot, 0
 			mind.steps += 1
 			mind.nextAt = now + stone.beat / Common.pace(world)
