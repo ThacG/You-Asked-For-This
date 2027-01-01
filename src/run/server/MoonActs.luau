@@ -194,6 +194,14 @@ return function(tools: any): { [string]: any }
 			state.steer, state.gas = 0, 0 -- nothing came for a while
 		end
 		local rover = state.rover
+		if rover.speed ~= 0 or state.gas ~= 0 then -- lamps, crates and tanks fly aside, rocks and houses stop it
+			local way = math.sign(if rover.speed ~= 0 then rover.speed else state.gas)
+			local dx, dz = math.sin(rover.yaw) * way, math.cos(rover.yaw) * way
+			for _, side in { -0.6, 0.6 } do
+				local out = side * Moon.Rover.half
+				SmashService.Bump(rover.x + dx * Moon.Rover.long + math.cos(rover.yaw) * out, rover.z + dz * Moon.Rover.long - math.sin(rover.yaw) * out, 3, dx, dz)
+			end
+		end
 		local done = Moon.drive(rover, dt, state.steer, state.gas, function(x: number, z: number): boolean
 			return x * x + z * z < Moon.Rover.yard ^ 2 or not Grid.open(state.floor, x, z)
 		end)

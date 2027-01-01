@@ -204,6 +204,7 @@ return function(run: any, server: any, Field: any, theatre: any): string
 	local V, CF = here.Vector3, here.CFrame
 	local told, hurt, trips, airless, spawned = {}, {}, {}, nil :: any, {}
 	local beasts = {} :: { any }
+	local bumps = {} :: { any }
 	local ledger = Ledger.load({ HandSlots = 4, Loot = { MoonHeavy = { heavy = true }, MoonCrystal = {} } }, {})
 	local floor = {} :: { [number]: any }
 	here.load(base .. "Body.luau")
@@ -225,7 +226,12 @@ return function(run: any, server: any, Field: any, theatre: any): string
 			airless = moon
 		end,
 	})
-	here.stand(base .. "Services/SmashService.luau", { Watch = function() end })
+	here.stand(base .. "Services/SmashService.luau", {
+		Watch = function() end,
+		Bump = function(x, z, _, dx, dz)
+			table.insert(bumps, { x = x, z = z, dx = dx, dz = dz })
+		end,
+	})
 	local steer = here.make("RemoteEvent", "Steer")
 	here.stand(base .. "Services/StateService.luau", {
 		Steer = steer,
@@ -398,6 +404,17 @@ return function(run: any, server: any, Field: any, theatre: any): string
 			pass(0.1)
 		end
 		check("the driver does", forth > 1 or (rover_.Position - start).Magnitude > 1)
+		-- Whatever is light in front of the bumper gets knocked away, and nothing beside or behind it.
+		local shoved = #bumps > 0
+		for _, one_ in bumps do
+			local dx, dz = one_.x + rover_.Position.X, one_.z - rover_.Position.Z
+			shoved = shoved and near(one_.dx ^ 2 + one_.dz ^ 2, 1) and math.sqrt(dx * dx + dz * dz) < 60
+		end
+		check("it knocks light things aside", shoved)
+		pass(1) -- it rolls out
+		bumps = {}
+		pass(1)
+		check("but not when it stands", #bumps == 0)
 		-- Something big stands between its wheels: it still gets away.
 		beasts = { { hunter = "x", x = -rover_.Position.X, z = rover_.Position.Z, body = 6 } }
 		start = rover_.Position

@@ -44,6 +44,7 @@ local ROUND = 0.8 -- and this far from its corners, which are never sharp
 local FILMS = { "MONDAY, PART 2", "THE LONG MEETING", "INBOX OF DOOM", "LUNCH: THE MOVIE", "STAPLER: ORIGINS" } -- what the cinema shows
 local LOOSE = { CanCollide = false, CanQuery = false, CastShadow = false }
 local HOLLOW = { BigIgloo = true, BaseDome = true, SeaDome = true } -- round, so their square boxes would show
+local DECKS = { BaseDome = 17, SeaDome = 19 } :: { [string]: number } -- round floors of metal, this far from the middle
 local PORCHES = { GingerHouse = 19, BigIgloo = 15, CaravanRed = 8.1, CaravanGreen = 8.1, ResearchHut = 11.9, SeaDome = 19.2 } :: { [string]: number } -- safe buildings whose door is further out
 local ICE, DARK = Color3.fromHex("8FC4DE"), Color3.fromHex("123450")
 local SHELF = Color3.fromHex("E8F0F6")
@@ -285,6 +286,9 @@ function Outdoors.Build(threshold: CFrame, seed: number, options: Options?, id: 
 			first = first or part
 		end
 		ShopDress.Put(home, kind, at)
+		if ready and DECKS[kind] then
+			block(home, "Deck", Vector3.new(0.3, DECKS[kind] * 2, DECKS[kind] * 2), at * CFrame.new(0, -0.05, 0) * CFrame.Angles(0, 0, math.pi / 2), Color3.fromHex("5C6270"), { Shape = Enum.PartType.Cylinder, Material = Enum.Material.DiamondPlate, CanCollide = false, CanQuery = false, CastShadow = false })
+		end
 		local upstairs = Decks.Rows[kind]
 		for _, lamp in if upstairs then upstairs.lamps else {} do
 			local bulb = block(home, "Bulb", Vector3.one, at * CFrame.new(lamp[1], lamp[2], lamp[3]), INK, { Transparency = 1, CanCollide = false, CanQuery = false, CastShadow = false })
