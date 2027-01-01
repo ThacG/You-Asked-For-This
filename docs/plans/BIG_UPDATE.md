@@ -32,12 +32,12 @@ It is worked through around the clock, with at most 5 helpers at once, until Tha
 | **Release 4** | **More to do in a contract** | | |
 | 15 | [Side jobs, locks, tools and trophies](#15-side-jobs-and-locks) | Idea 1 | Merged, tried in Studio with one player: placing, lock, shutter, lamps, papers. 51,000 checks |
 | **Release 5** | **[Extras](#20-to-26-extras)** | | |
-| 21 | Extra finds with a page of their own | Added by Thac | Built, tried with one player. Models made, to be looked at |
-| 22 | The base for small surprises | Added by Thac | Built, tried with one player. Models made, to be looked at |
-| 23 | The small surprises | Added by Thac | Built, tried with one player. Models made, to be looked at |
-| 24 | An extra kind of contract | Added by Thac | Built, tried with one player. Models made, to be looked at |
-| 25 | Details in the world. One of them together with task 13 | Added by Thac | Built. Models made, the part in the lobby still to be tried |
-| 26 | The last extra | Added by Thac | Built, tried with one player. Models made, to be looked at |
+| 21 | Extra finds with a page of their own | Added by Thac | Built and seen in Studio with its models, one player. Phone size fits |
+| 22 | The base for small surprises | Added by Thac | Built and seen in Studio with its models, one player. Phone size fits |
+| 23 | The small surprises | Added by Thac | Built and seen in Studio with its models, one player. Phone size fits |
+| 24 | An extra kind of contract | Added by Thac | Built and seen in Studio with its models, one player. Phone size fits |
+| 25 | Details in the world. One of them together with task 13 | Added by Thac | Built and seen in Studio with its models, lobby included, one player |
+| 26 | The last extra | Added by Thac | Built and seen in Studio with its models, one player. Phone size fits |
 | 27 | [Effects with Flare 2.0](#27-effects-with-flare-20) | Added by Thac | Tornado, storm, ash, fire, capsule steam and haze made with Flare 2.0 and seen offline. Waiting for seven pictures to be uploaded and for a look in Studio |
 | **Then** | **Without an end, until Thac says stop** | | |
 | 0 | [Sounds below 8](#0-sounds-below-8), beside everything else | Thac | In work |
