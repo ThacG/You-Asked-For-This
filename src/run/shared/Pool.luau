@@ -41,7 +41,7 @@ Pool.Plug = { two = 3, one = 8, reach = 9, sink = 5, dry = 50, fill = 20, leave 
 Pool.Whistle = { lasts = 4, again = 40, loud = 130, reach = 8 }
 Pool.Sauna = { sits = 20, lasts = 60, pace = 1.2, reach = 9, steam = 15, sight = 15, again = 30 }
 Pool.Duck = { pace = 5, seats = 3, reach = 11, high = 6.2, long = 16, again = 0.6, loud = 45 }
-Pool.Slide = { speed = 45, top = 19, lip = 1.5, half = 3.5, fly = 20, glide = 4, land = 24, run = 12, up = 3, mouth = 5, again = 1.5, high = 7.5 } -- top: the floor upstairs. run: who is faster than this flies. up: seconds a hunter sits there. high: under more than this one walks through
+Pool.Slide = { speed = 45, top = 19, lip = 1.5, half = 3.5, fly = 20, glide = 4, land = 24, run = 12, up = 3, mouth = 5, hole = 13, again = 1.5, high = 7.5 } -- top: the floor upstairs. hole: how long the hole in it is. run: who is faster than this flies. up: seconds a hunter sits there. high: under more than this one walks through
 Pool.Radius, Pool.Drop = 12.5, 3 -- the middle line of a curve, and how far it goes down
 Pool.Piece = 16 -- a straight piece
 Pool.Diver = { chance = 0.10, holds = 10, near = 9 }
@@ -282,11 +282,12 @@ end
 
 -- Slides ----------------------------------------------------------------------------------------------------------
 
--- Two straight pieces or three go down steeply, a curve only a little. Every shape ends level, 1.5 over the floor.
+-- Two straight pieces or three go down steeply, a curve only a little. Every shape ends level, 1.5 over the floor. The first piece is a
+-- steep one, so that the slide is soon under the floor it starts on.
 local function shape(...: string): { string }
 	return { ... }
 end
-Pool.Shapes = { shape("Curve", "Straight", "Straight"), shape("Straight", "Curve", "Straight"), shape("Straight", "Straight", "Straight"), shape("Straight", "Straight", "Curve") }
+Pool.Shapes = { shape("Straight", "Curve", "Straight"), shape("Straight", "Straight", "Straight"), shape("Straight", "Straight", "Curve") }
 Pool.Level = 8 -- the level piece at the end
 
 -- The pieces of a slide whose mouth is there and looks along dx, dz.

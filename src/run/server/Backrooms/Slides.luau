@@ -102,7 +102,7 @@ local function wishes(random: Random, plan: any): { Try }
 					local gx, gz = x, z - Slides.Shift
 					for _, way in WAYS do
 						local dx, dz = way[1], way[2]
-						local over = strip(x, z, dx, dz, -9, 10, 8) -- where one walks up to it, and what stands there
+						local over = strip(x, z, dx, dz, -7, s.hole + 0.6, 8) -- where one walks up to it, and what stands there
 						if not inside(upper.box, over, 0.6) then
 							continue
 						end
@@ -196,7 +196,7 @@ local function with(plan: any, want: Try): any?
 	end
 	local slide, m = want.slide, want.slide.mouth
 	local blocks: { any } = table.clone(slide.solids)
-	table.insert(blocks, strip(m.x, m.z, m.dx, m.dz, 2, 10, 7)) -- the tube, before it is through the floor
+	table.insert(blocks, strip(m.x, m.z, m.dx, m.dz, 2, Pool.Slide.hole + 0.6, 8)) -- the tube, before it is through the floor
 	for i = #new.things, 1, -1 do
 		local thing = new.things[i]
 		local hit = meets(thing, want.over, 0.3) or meets(thing, slide.free, 0.3)

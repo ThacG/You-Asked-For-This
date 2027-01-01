@@ -521,6 +521,14 @@ local function theatre(studio: boolean): any
 			table.insert(links, { act = act, link = link })
 			return link
 		end
+		function item:Once(act: any)
+			local link: any
+			link = item:Connect(function(...)
+				link:Disconnect()
+				act(...)
+			end)
+			return link
+		end
 		function item:Fire(...: any)
 			for _, entry in table.clone(links) do
 				if entry.link.on then
@@ -531,7 +539,7 @@ local function theatre(studio: boolean): any
 		return item
 	end
 	local KINDS = { Part = { "BasePart", "PVInstance" }, Seat = { "BasePart", "PVInstance" }, TrussPart = { "BasePart", "PVInstance" }, Model = { "PVInstance" }, PointLight = { "Light" }, SurfaceLight = { "Light" } } :: { [string]: { string } }
-	local EVENTS = { "Changed$", "^On", "Added$", "Removing$", "Finished$", "Failed$", "^Triggered$", "HoldBegan$", "HoldEnded$" }
+	local EVENTS = { "Changed$", "^On", "Added$", "Removing$", "Finished$", "Failed$", "^Triggered$", "HoldBegan$", "HoldEnded$", "^Destroying$" }
 	local methods, meta = {}, {}
 	local function raw(item: any): any
 		return rawget(item, "_")
@@ -627,6 +635,9 @@ local function theatre(studio: boolean): any
 		return self.ClassName == class or table.find(KINDS[self.ClassName] or {}, class) ~= nil
 	end
 	function methods:Destroy()
+		if raw(self).signals.Destroying then
+			raw(self).signals.Destroying:Fire()
+		end
 		self.Parent = nil
 		if raw(self).sitter then -- the weld of a seat
 			raw(self).sitter.SeatPart = nil
@@ -1134,6 +1145,9 @@ for part = 1, 5 do -- 250 pools in all
 		}, part * 50 - 49, part * 50)
 	end
 end
+later("pool-build", function(test)
+	return test(load(maze).of("Pool"), theatre)
+end)
 later("volcano", function(test)
 	return test(node(RUN), node(SERVER), load(field), theatre)
 end)
