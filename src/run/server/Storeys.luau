@@ -6,6 +6,7 @@
 -- Pure rules: no parts, no players.
 local Layout = require(script.Parent.Shop.Layout)
 local Maze = require(script.Parent.Backrooms.Maze)
+local Ship = require(script.Parent.Backrooms.Ship)
 local Slides = require(script.Parent.Backrooms.Slides)
 
 export type Stair = { room: number, x: number, z: number, dx: number, dz: number, from: number, to: number, solid: boolean } -- the middle of the stairwell on its lower number of storey, the way it leads, and the two storeys. solid: no other wall closes its far end
@@ -28,7 +29,7 @@ local WAYS = { { 1, 0 }, { -1, 0 }, { 0, 1 }, { 0, -1 } }
 Storeys.Levels = {
 	School = { 1 }, Mansion = { 1 }, Museum = { 1 },
 	Hospital = { 1, 2 }, Prison = { 1, 2 }, Hotel = { 1, 2 }, Airport = { 1 }, Pool = { 1 },
-	Station = { -1 }, Cavern = { -1 },
+	Station = { -1 }, Cavern = { -1 }, Cruise = { -1, 1 },
 } :: { [string]: { number } }
 
 -- What lies on the other storeys: long rooms and small ones. Every theme knows them.
@@ -99,7 +100,7 @@ local function spots(plan: any, host: Host, banned: { [number]: boolean }): { Sp
 end
 
 -- One more storey on top of (or under) the plan. Nil when it did not work out. easy: 0 for two stairwells far apart, 1 for two, 2 for one.
-local function storey(plan: any, theme: any, random: Random, hostIndex: number, index: number, up: boolean, easy: number, wells: { [number]: { [number]: boolean } }): any?
+local function storey(plan: any, theme: any, random: Random, hostIndex: number, index: number, up: boolean, easy: number, wells: { [number]: { [number]: boolean } }, deck: any?): any?
 	local host: Host = { at = {}, taken = wells[hostIndex] or {}, offset = hostIndex * ROWS, index = hostIndex }
 	for _, room in plan.rooms do
 		if room.r // ROWS == hostIndex and room.kind ~= "Stairs" then
@@ -117,7 +118,7 @@ local function storey(plan: any, theme: any, random: Random, hostIndex: number, 
 		for _, thing in if not up then plan.things else {} do
 			lake = lake or (thing.room == room.id and thing.kind == "LakeWater")
 		end
-		if room.r < ROWS and ((up and room.great) or lake) then
+		if room.r < ROWS and (((up or deck) and room.great) or lake) then
 			for c = room.c, room.c + room.w - 1 do
 				for r = room.r, room.r + room.h - 1 do
 					banned[key(c, r)] = true
@@ -183,7 +184,81 @@ local function storey(plan: any, theme: any, random: Random, hostIndex: number, 
 	if (#cells < 3 and #picked > 1) or #cells > 13 then
 		return nil
 	end
-	local want = math.max(#cells + 5, random:NextInteger(13, 17)) + (if theme.basin then 6 else 0) -- the slides need something over every large room
+	-- The large rooms of a deck: one that lies over or under the hall, with a passage to it, and the others beside what is there.
+	local large: { { any } } = {}
+	if deck then
+		local over = nil :: any
+		for _, room in plan.rooms do
+			over = if room.r < ROWS and room.great then room else over
+		end
+		local function claim(kind: string, c: number, r: number, w: number, h: number)
+			table.insert(large, { kind, c, r, w, h })
+			for x = c, c + w - 1 do
+				for z = r, r + h - 1 do
+					take(key(x, z), "Large")
+				end
+			end
+		end
+		local reach: { [number]: number }, line, at = {}, {}, 1
+		for c = over.c, over.c + over.w - 1 do
+			for r = over.r, over.r + over.h - 1 do
+				table.insert(line, { c, r })
+				reach[key(c, r)] = -1
+			end
+		end
+		local met = nil :: number?
+		while at <= #line and not met do
+			local c, r = line[at][1], line[at][2]
+			at += 1
+			for _, way in shuffle(random, table.clone(WAYS)) do
+				local nc, nr = c + way[1], r + way[2]
+				if free(nc, nr) and not reach[key(nc, nr)] and not met then
+					reach[key(nc, nr)] = key(c, r)
+					if used[key(nc, nr)] then
+						met = key(nc, nr)
+					end
+					table.insert(line, { nc, nr })
+				end
+			end
+		end
+		if not met then
+			return nil
+		end
+		local back = reach[met :: number]
+		while not (back % (GRID + 1) >= over.c and back % (GRID + 1) < over.c + over.w and back // (GRID + 1) >= over.r and back // (GRID + 1) < over.r + over.h) do
+			take(back, "Path")
+			back = reach[back]
+		end
+		claim(deck.over, over.c, over.r, over.w, over.h)
+		for _, pin in deck.pins do
+			local fits = {}
+			for _, turned in if pin[2] == pin[3] then { false } else { false, true } do
+				local w, h = if turned then pin[3] else pin[2], if turned then pin[2] else pin[3]
+				for c = 1, GRID - w + 1 do
+					for r = 2, GRID - h + 1 do
+						local clear, near = true, 0
+						for x = c, c + w - 1 do
+							for z = r, r + h - 1 do
+								clear = clear and free(x, z) and not used[key(x, z)]
+								for _, way in WAYS do
+									near += if used[key(x + way[1], z + way[2])] and key(x + way[1], z + way[2]) ~= 0 then 1 else 0
+								end
+							end
+						end
+						if clear and near >= 2 then
+							table.insert(fits, { c, r, w, h })
+						end
+					end
+				end
+			end
+			if #fits == 0 then
+				return nil
+			end
+			local one = fits[random:NextInteger(1, #fits)]
+			claim(pin[1], one[1], one[2], one[3], one[4])
+		end
+	end
+	local want = if deck then #cells + random:NextInteger(5, 8) else math.max(#cells + 5, random:NextInteger(13, 17)) + (if theme.basin then 6 else 0) -- the slides need something over every large room
 	while #cells < want do
 		local edge, best = {}, 0
 		for _, cell in cells do
@@ -227,12 +302,16 @@ local function storey(plan: any, theme: any, random: Random, hostIndex: number, 
 			end
 		end
 	end
+	for _, one in large do
+		put(one[1], one[2], one[3], one[4], one[5])
+	end
+	local long, small = if deck then deck.long else PAIRS, if deck then deck.small else SINGLES
 	local pairs, singles = {}, {}
 	local first = table.clone(theme.upstairs or {}) :: { string } -- small rooms this storey has to have
 	local function deal(bag: { string }, all: { string }): string
-		if all == SINGLES and #first > 0 then
+		if all == small and #first > 0 then
 			return table.remove(first) :: string
-		elseif all == SINGLES and theme.upstairs then
+		elseif all == small and theme.upstairs then
 			all = { "Copy", "Annex" } -- one of each is enough
 		end
 		if #bag == 0 then
@@ -272,9 +351,9 @@ local function storey(plan: any, theme: any, random: Random, hostIndex: number, 
 			end
 		end
 		if two and #first == 0 and random:NextInteger(1, 4) > 1 then
-			put(deal(pairs, PAIRS), c, r, 1 + two[1], 1 + two[2])
+			put(deal(pairs, long), c, r, 1 + two[1], 1 + two[2])
 		else
-			put(deal(singles, SINGLES), c, r, 1, 1)
+			put(deal(singles, small), c, r, 1, 1)
 		end
 	end
 
@@ -340,7 +419,7 @@ local function storey(plan: any, theme: any, random: Random, hostIndex: number, 
 	shuffle(random, links)
 	for i = #links, 1, -1 do
 		local link = links[i]
-		if random:NextInteger(1, 3) > 1 then
+		if random:NextInteger(1, 3) > 1 and not (deck and (board.rooms[link.a - base].kind == deck.over or board.rooms[link.b - base].kind == deck.over)) then
 			table.remove(links, i)
 			if not whole(links, true) then
 				table.insert(links, i, link)
@@ -417,6 +496,20 @@ local function storey(plan: any, theme: any, random: Random, hostIndex: number, 
 	local walls = Maze.shell(board, flat, index * Storeys.Shift)
 	local quiet = table.clone(theme)
 	quiet.lifts, quiet.levers = nil, nil
+	if deck then
+		quiet.rooms = table.clone(theme.rooms)
+		for kind, role in deck.rooms do
+			quiet.rooms[kind] = role
+		end
+		for _, room in board.rooms do
+			(room :: any).name = quiet.rooms[room.kind].name
+			if room.kind == deck.over then -- its stairs run the same way as those of the hall
+				for _, other in plan.rooms do
+					(room :: any).great = if other.r < ROWS and other.great then other.great else (room :: any).great
+				end
+			end
+		end
+	end
 	local things = Maze.dress(random, board.rooms, flat, walls, 0, quiet)
 	if not things then
 		return nil
@@ -513,17 +606,18 @@ end
 function Storeys.add(plan: any, layout: any, id: string, seed: number, flat: boolean?, spare: number?): any
 	local levels, theme = Storeys.Levels[id], layout.Theme
 	if flat or not levels or not theme then
-		return plan
+		return if theme and theme.decks then Ship.lay(plan, seed) or Storeys.add(layout.plan(seed + ((spare or 0) + 1) * 15485863), layout, id, seed, flat, (spare or 0) + 1) else plan
 	end
+	local whole = theme.basin or theme.decks -- a pool without its slides is none, and neither is a ship without its decks
 	local wells: { [number]: { [number]: boolean } } = {}
 	local top = plan
 	for index, level in levels do
 		local up = level > 0
 		local made, found = nil :: any, nil :: any
-		for try = 1, (if theme.basin then 16 else Storeys.Tries) do
+		for try = 1, (if whole then 16 else Storeys.Tries) do
 			local random = Random.new(seed * 97 + index * 1009 + try * 7)
 			local before = if theme.basin then { [0] = table.clone(wells[index - 1] or {}), table.clone(wells[index] or {}) } else nil
-			made, found = storey(top, theme, random, index - 1, index, up, if try <= 10 then 0 elseif try <= 24 then 1 else 2, wells) -- far apart if possible, and one stairwell is better than no storey
+			made, found = storey(top, theme, random, if theme.decks then 0 else index - 1, index, up, if try <= 10 then 0 elseif try <= 24 then 1 else 2, wells, if theme.decks then theme.decks[level] else nil) -- far apart if possible, and one stairwell is better than no storey
 			if made and before then -- a storey the slides do not fit into is none
 				made = Slides.lay(made, random)
 				if not made then
@@ -534,7 +628,7 @@ function Storeys.add(plan: any, layout: any, id: string, seed: number, flat: boo
 				break
 			end
 		end
-		if not made and theme.basin and (spare or 0) < Storeys.Spares then -- a pool without its slides is none, so another ground
+		if not made and whole and (spare or 0) < Storeys.Spares then -- so another ground
 			local again = (spare or 0) + 1
 			return Storeys.add(layout.plan(seed + again * 15485863), layout, id, seed, flat, again)
 		elseif not made then
@@ -555,6 +649,9 @@ function Storeys.add(plan: any, layout: any, id: string, seed: number, flat: boo
 			end
 		end
 		top = made
+	end
+	if theme.decks then
+		return Ship.lay(top, seed) or Storeys.add(layout.plan(seed + ((spare or 0) + 1) * 15485863), layout, id, seed, flat, (spare or 0) + 1)
 	end
 	return top
 end

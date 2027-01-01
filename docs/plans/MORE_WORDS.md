@@ -788,7 +788,7 @@ Typed as cruise ship, cruise, ship, boat, ocean liner, ferry, yacht or titanic. 
 
 **Difficulty:** 6. **Floors:** 3. **Traps:** the loose carpet, the swinging door.
 
-**Items:** Paper napkin swan (Roll, common), Dinner gong (Loud, uncommon), Port lantern (Glow, rare), Anchor, hand luggage size (Heavy, epic), Ship in a bottle (Fragile, legendary), The captain's golden compass (Treasure, mythic).
+**Items:** Paper napkin swan (Roll, common), Ship's dinner gong (Loud, uncommon), Port lantern (Glow, rare), Anchor, hand luggage size (Heavy, epic), Ship in a bottle (Fragile, legendary), The captain's golden compass (Treasure, mythic).
 
 ### How it is to be built
 

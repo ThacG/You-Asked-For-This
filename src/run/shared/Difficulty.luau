@@ -18,6 +18,7 @@ Difficulty.List = {
 		Underwater = 8, Volcano = 9,
 		Jungle = 6,
 		Zoo = 4,
+		Cruise = 6,
 	},
 	-- How hard it is to get away from, and what being caught costs. In its usual size.
 	Monster = {

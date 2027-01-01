@@ -12,11 +12,15 @@ local Halls = require(game:GetService("ReplicatedStorage").Run.Halls)
 local Themes = {}
 
 export type Piece = { any }
-export type Room = { name: string, inner: string?, sets: { { Piece } }?, sides: { { Piece } }?, great: { Piece }?, corners: { string }?, chance: number?, clear: boolean?, fixed: boolean? }
+export type Room = { name: string, inner: string?, sets: { { Piece } }?, sides: { { Piece } }?, great: { Piece }?, corners: { string }?, chance: number?, clear: boolean?, fixed: boolean?, low: boolean?, track: boolean? }
+-- low: a great room under an ordinary ceiling. track: a strip across the middle stays free.
 -- clear: a hall wide against its back wall. lifts: doors on corridor walls. single: rooms with one door. extra: rooms on top. locked: that
 -- kind starts shut. standIn: its solids are shown while there is no model. belts: see Conveyors. basin: see Canals, with slides from upstairs. tries: at most 64. upstairs: small rooms the storey above
 -- has to have, and that are somewhere else only under another name.
-export type Theme = { id: string, rooms: { [string]: Room }, levers: boolean?, lifts: number?, single: { [string]: boolean }?, extra: { string }?, locked: string?, standIn: boolean?, belts: boolean?, basin: boolean?, tries: number?, upstairs: { string }? }
+-- decks: another storey that is no second helping of the ground, by its level. rooms: what they are there instead. over: the room that lies
+-- over or under the hall. pins: large rooms it has to have. small, long: what else there may be, see Storeys.
+export type Deck = { rooms: { [string]: Room }, over: string, pins: { { any } }, long: { string }, small: { string } }
+export type Theme = { id: string, rooms: { [string]: Room }, levers: boolean?, lifts: number?, single: { [string]: boolean }?, extra: { string }?, locked: string?, standIn: boolean?, belts: boolean?, basin: boolean?, tries: number?, upstairs: { string }?, decks: { [number]: Deck }? }
 
 -- The same piece several times along u.
 local function rows(kind: string, turn: number, v: number, ...: number): { Piece }
@@ -309,6 +313,51 @@ Themes.List = {
 		Storage = { name = "RING STORE", sides = { { { "SwimRing", -8 }, { "SwimRing", 0 }, { "SwimRing", 8 } }, { { "PoolLockers", 0 } } }, corners = { "SwimRing" }, chance = 1 },
 		Server = { name = "FILTER ROOM", sides = { { { "PoolLockers", -6 }, { "TowelRail", 6 } } }, corners = { "SwimRing", "TowelRail" }, chance = 1 },
 		Access = { name = "STAFF WAY", inner = "Blank", corners = { "SwimRing" }, chance = 0.5 },
+	} },
+	-- Three decks. The ballroom goes through all of them: the gallery lies over it and the hold under it, see Backrooms/Ship.
+	Cruise = { id = "Cruise", tries = 128, standIn = true, rooms = {
+		Entrance = { name = "GANGWAY HALL", sets = { { { "SuitcasePair", -44, 14, 0 }, { "SuitcasePair", 46, 12, 1 }, { "LuggageTrolley", 42, -14, 0 }, { "BrassPalm", -54, -14, 0 } } }, sides = { { { "BrassRail", -6 }, { "VelvetChair", 7 } }, { { "LuggageTrolley", -7 }, { "BrassRail", 6 } } }, corners = { "BrassPalm", "SuitcaseStack" }, chance = 0.7 },
+		Corridor = { name = "CABIN DECK", sides = { { { "BrassRail", 0 } }, { { "BrassRail", -7 }, { "NightTable", 7 } }, { { "SuitcasePair", -12 }, { "BrassRail", 2 } }, { { "BrassRail", 5 }, { "CleaningCart", -10 } } } },
+		Hall = { name = "BALLROOM", clear = true, fixed = true, great = { { "GrandStairs", 0, 25 }, { "ShipColumn", -31, 8 }, { "ShipColumn", 31, 8 }, { "ShipColumn", -32, 73 }, { "ShipColumn", 32, 73 }, { "HotelPiano", 0, 74, 2 }, { "VelvetChair", -37, 42, 1, true }, { "VelvetChair", 37, 42, 3, true }, { "BrassPalm", -37, 35, 1, true }, { "BrassPalm", 37, 35, 3, true }, { "SilverTrolley", -36.5, 27, 1, true }, { "VelvetChair", 37, 28, 3, true } } },
+		Waiting = { name = "SHOW STAGE", low = true, great = { { "ShowStage", 0, 8.8 }, { "ShipColumn", -30, 30, 0, true }, { "ShipColumn", 30, 30, 0, true }, { "VelvetChair", -10, 34, 2, true }, { "VelvetChair", 0, 34, 2, true }, { "VelvetChair", 10, 34, 2, true }, { "VelvetChair", -10, 43, 2, true }, { "VelvetChair", 0, 43, 2, true }, { "VelvetChair", 10, 43, 2, true } }, sides = { { { "BrassRail", 0 } }, { { "VelvetChair", -6 }, { "NightTable", 0 }, { "VelvetChair", 6 } } }, corners = { "BrassPalm" }, chance = 0.7 },
+		Office = { name = "BUFFET", sets = { { { "BuffetTable", 0, -13, 0, true }, { "BuffetTable", 0, 13, 2, true }, { "DumbWaiter", 0, -37.6, 0, true }, { "ShipColumn", -30, 0, 0 }, { "ShipColumn", 30, 0, 0 }, { "SilverTrolley", 0, 0, 1 } } }, sides = { { { "BrassRail", 0 } }, { { "SideTable", -6 }, { "VelvetChair", 3 } }, { { "SilverTrolley", -7 }, { "MiniBar", 6 } } }, corners = { "BrassPalm", "SilverTrolley" }, chance = 0.7 },
+		Cubicles = { name = "CABINS", sets = { { { "QuiltBed", -15, 0, 0, true }, { "QuiltBed", 15, 0, 0, true }, { "NightTable", -6, -3, 0 }, { "NightTable", 6, -3, 0 } } }, sides = { { { "TallWardrobe", -5 }, { "SuitcasePair", 5 } }, { { "BrassRail", 0 } }, { { "VelvetChair", -6 }, { "MiniBar", 5 } } }, corners = { "SuitcaseStack", "TowelSwans" }, chance = 0.8 },
+		Archive = { name = "FIRST CLASS", sets = { { { "QuiltBed", 0, 0, 0, true }, { "NightTable", -8, -3, 0 }, { "NightTable", 8, -3, 0 }, { "VelvetChair", -17, 0, 1 }, { "VelvetChair", 17, 0, 3 } } }, sides = { { { "TallWardrobe", -7 }, { "MiniBar", 6 } }, { { "BrassRail", 0 } } }, corners = { "BrassPalm", "TowelSwans", "SuitcaseStack" }, chance = 0.9 },
+		Meeting = { name = "PURSER", track = true, sides = { { { "BrassRail", 0 } }, { { "TallWardrobe", -7 }, { "NightTable", 2 } }, { { "VelvetChair", 0 } } }, corners = { "SuitcasePair", "NightTable" }, chance = 0.5 },
+		Kitchen = { name = "GALLEY", sets = { { { "CanteenCounter", 0, 0, 0, true } } }, sides = { { { "SilverTrolley", -7 }, { "MiniBar", 5 } }, { { "ShipWasher", -5 }, { "SilverTrolley", 6 } } }, corners = { "ShipCrate", "SilverTrolley" }, chance = 0.7 },
+		Copy = { name = "LAUNDRY", sets = { { { "TowelSwans", -11, 0, 0, true }, { "TowelSwans", 11, 0, 0, true } } }, sides = { { { "ShipWasher", -7 }, { "ShipWasher", 0 }, { "ShipWasher", 7 } }, { { "CleaningCart", -6 }, { "ShipWasher", 6 } } }, corners = { "CleaningCart", "TowelSwans" }, chance = 0.6 },
+		Payroll = { name = "SICK BAY", sets = { { { "QuiltBed", 0, 0, 0, true }, { "NightTable", 8, -3, 0 } } }, sides = { { { "BrassRail", 0 } }, { { "TallWardrobe", -5 }, { "VelvetChair", 5 } } }, corners = { "NightTable", "BrassPalm" }, chance = 0.8 },
+		Annex = { name = "CABIN", inner = "Stub", sides = { { { "QuiltBed", -4 }, { "NightTable", 5 } }, { { "TallWardrobe", -5 }, { "SuitcasePair", 5 } }, { { "BrassRail", 0 } } }, corners = { "TowelSwans", "SuitcaseStack" }, chance = 0.7 },
+		Partition = { name = "SECOND CLASS", inner = "Split", sides = { { { "QuiltBed", -5 }, { "NightTable", 4 } }, { { "TallWardrobe", -4 }, { "SuitcaseStack", 6 } }, { { "BrassRail", 0 } } }, corners = { "SuitcasePair", "TowelSwans" }, chance = 0.8 },
+		Storage = { name = "LINEN", sides = { { { "ShipWasher", -8 }, { "TowelSwans", 2 } }, { { "CleaningCart", -5 }, { "TallWardrobe", 6 } } }, corners = { "TowelSwans", "CleaningCart" }, chance = 1 },
+		Server = { name = "SHIP'S LOCKER", sides = { { { "ShipCrate", -7 }, { "SuitcasePair", 4 } }, { { "ShipCrate", 0 } } }, corners = { "ShipCrate", "SuitcaseStack" }, chance = 1 },
+		Access = { name = "CREW ONLY", inner = "Blank", corners = { "CleaningCart" }, chance = 0.5 },
+	}, decks = {
+		[-1] = { over = "Hold", pins = { { "Engine", 2, 2 } }, long = { "Cubicles", "Partition", "Archive" }, small = { "Kitchen", "Copy", "Annex" }, rooms = {
+			Corridor = { name = "PIPE PASSAGE", sides = { { { "ShipGauges", 0 } }, { { "BrassRail", 0 } }, { { "ShipCrate", -9 }, { "BrassRail", 5 } } } },
+			Hold = { name = "HOLD", low = true, fixed = true, great = { { "ShipHatch", 0, 25 }, { "ShipPump", 0, 77, 2 }, { "DumbWaiter", -37.6, 40, 1 }, { "ShipCrate", -30, 8, 0 }, { "ShipCrate", 30, 8, 1 }, { "ShipCrate", 30, 72, 0, true }, { "SuitcaseStack", -33, 73, 2, true }, { "ShipColumn", -14, 46, 0 }, { "ShipColumn", 14, 46, 0 }, { "SuitcasePair", 36, 40, 3, true } } },
+			Engine = { name = "ENGINE ROOM", sets = { { { "ShipEngine", 0, -11, 2, true }, { "ShipEngine", 0, 11, 0, true }, { "ShipPump", 0, -37.2, 0, true }, { "ShipGauges", 0, 37.6, 2, true }, { "ShipGauges", -37.6, 0, 1, true }, { "ShipGauges", 37.6, 0, 3, true } } }, corners = { "ShipCrate" }, chance = 0.4 },
+			Cubicles = { name = "CREW BUNKS", sets = { { { "QuiltBed", -15, 0, 0, true }, { "QuiltBed", 15, 0, 0, true } } }, sides = { { { "TallWardrobe", -5 }, { "SuitcasePair", 5 } }, { { "BrassRail", 0 } } }, corners = { "ShipCrate", "SuitcaseStack" }, chance = 0.7 },
+			Archive = { name = "FREIGHT", sets = { { { "ShipCrate", -12, 0, 0, true }, { "ShipCrate", 12, 0, 1, true } } }, sides = { { { "ShipCrate", -7 }, { "SuitcaseStack", 4 } }, { { "BrassRail", 0 } } }, corners = { "ShipCrate", "SuitcaseStack" }, chance = 0.7 },
+			Partition = { name = "COAL STORE", inner = "Split", sides = { { { "ShipCrate", -8 }, { "ShipCrate", 6 } }, { { "ShipGauges", 0 } } }, corners = { "ShipCrate" }, chance = 0.6 },
+			Kitchen = { name = "POTATO ROOM", sides = { { { "ShipCrate", -6 }, { "ShipCrate", 6 } }, { { "BrassRail", 0 } } }, corners = { "ShipCrate", "SilverTrolley" }, chance = 0.7 },
+			Copy = { name = "BOILER ROOM", sides = { { { "ShipGauges", 0 } }, { { "ShipWasher", -5 }, { "BrassRail", 6 } } }, corners = { "ShipCrate" }, chance = 0.6 },
+			Annex = { name = "MAIL ROOM", inner = "Stub", sides = { { { "SuitcaseStack", -7 }, { "SuitcasePair", 0 }, { "SuitcaseStack", 7 } }, { { "BrassRail", 0 } } }, corners = { "SuitcaseStack", "ShipCrate" }, chance = 0.8 },
+			Storage = { name = "LIFE JACKETS", sides = { { { "ShipCrate", -6 }, { "TallWardrobe", 5 } } }, corners = { "ShipCrate", "SuitcaseStack" }, chance = 1 },
+		} },
+		[1] = { over = "Gallery", pins = { { "Sundeck", 2, 2 }, { "Bridge", 2, 1 }, { "Funnels", 2, 1 }, { "Boats", 2, 1 } }, long = { "Cubicles", "Archive" }, small = { "Copy", "Annex" }, rooms = {
+			Corridor = { name = "PROMENADE", sides = { { { "ShipDeckChair", -5 }, { "ShipDeckChair", 1 } }, { { "BrassRail", 0 } }, {} } },
+			Gallery = { name = "GALLERY", low = true, fixed = true, great = { { "ShipVoid", 0, 40 } } },
+			Sundeck = { name = "SUN DECK", sets = { { { "SunPool", 0, 0, 0, true }, { "ShipDeckChair", -9, -21, 0 }, { "ShipDeckChair", -3, -21, 0 }, { "ShipDeckChair", 3, -21, 0 }, { "ShipDeckChair", 9, -21, 0 }, { "ShipDeckChair", -9, 21, 2 }, { "ShipDeckChair", -3, 21, 2 }, { "ShipDeckChair", 3, 21, 2 }, { "ShipDeckChair", 9, 21, 2 } } }, corners = { "BrassPalm" }, chance = 0.9 },
+			Bridge = { name = "BRIDGE", sets = { { { "ShipBridge", 0, 0, 0, true } } } },
+			Boats = { name = "LIFEBOATS", sets = { { { "Lifeboat", 0, 0, 0, true } } }, corners = { "ShipCrate" }, chance = 0.4 },
+			Funnels = { name = "FUNNEL DECK", sets = { { { "ShipFunnel", 0, -10, 0, true } } } },
+			Cubicles = { name = "GAMES DECK", sides = { { { "ShipDeckChair", -5 }, { "ShipDeckChair", 1 } }, { { "BrassRail", 0 } } }, corners = { "ShipCrate", "BrassPalm" }, chance = 0.6 },
+			Archive = { name = "TERRACE", sets = { { { "SideTable", -12, 0, 0 }, { "SideTable", 12, 0, 0 } } }, sides = { { { "ShipDeckChair", -4 }, { "ShipDeckChair", 4 } }, { { "BrassRail", 0 } } }, corners = { "BrassPalm" }, chance = 0.8 },
+			Copy = { name = "TOWEL DECK", sides = { { { "ShipDeckChair", -6 }, { "TowelSwans", 3 } }, { { "BrassRail", 0 } } }, corners = { "TowelSwans", "ShipCrate" }, chance = 0.7 },
+			Annex = { name = "LOOKOUT", sides = { { { "ShipDeckChair", 0 } }, { { "BrassRail", 0 } } }, corners = { "BrassPalm" }, chance = 0.6 },
+			Storage = { name = "DECK STORE", sides = { { { "ShipCrate", -5 }, { "ShipCrate", 5 } } }, corners = { "ShipCrate", "TowelSwans" }, chance = 1 },
+		} },
 	} },
 } :: { [string]: Theme }
 

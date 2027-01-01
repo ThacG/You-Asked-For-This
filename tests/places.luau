@@ -67,7 +67,7 @@ return function(ids: { string }, of: (string) -> any, Gadgets: any, Places: any,
 					end
 					check("one chest, some loot, some nests", count.Chest == 1 and count.Loot == row.loot and count.Nest == row.nests)
 				end
-			elseif row.only == "Lift" or row.only == "Belts" or row.only == "Slides" then
+			elseif row.only == "Lift" or row.only == "Belts" or row.only == "Slides" or row.only == "Swell" then
 				check(`{id} has no gadgets of its own`, #list == 0)
 			elseif row.only == "Lasers" then
 				check(`{#list} of {row.count} in {id}`, #list >= row.count - 1)

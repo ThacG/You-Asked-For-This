@@ -5,6 +5,7 @@ local Belts = require(game:GetService("ReplicatedStorage").Run.Belts)
 local Candy = require(game:GetService("ReplicatedStorage").Run.Candy)
 local Cold = require(game:GetService("ReplicatedStorage").Run.Cold)
 local Jungle = require(game:GetService("ReplicatedStorage").Run.Jungle)
+local Cruise = require(game:GetService("ReplicatedStorage").Run.Cruise)
 local Pool = require(game:GetService("ReplicatedStorage").Run.Pool)
 local Zoo = require(game:GetService("ReplicatedStorage").Run.Zoo)
 local Vale = require(script.Parent.Open.Vale)
@@ -31,7 +32,7 @@ function DepthMap.new(layout: any, plan: any, loot: { Vector3 }, seed: number)
 			return
 		end
 		local p = if floor then Grid.at(floor, id) else { x = x, z = z }
-		if p.x ^ 2 + p.z ^ 2 < (safe + 4) ^ 2 or plan and plan.lake and Cold.cell(plan.lake, p.x, p.z) or plan and plan.river and (Candy.near(plan.river, p.x, p.z) < Candy.Half + 3 or Candy.caught(plan.caramel, p.x, p.z) or Candy.caught(plan.jellies, p.x, p.z)) or plan and plan.volcano and p.z > 74 or plan and plan.belts and Belts.near(plan.belts, p.x, p.z, 3) or plan and plan.vale and Jungle.off(plan.vale, p.x, p.z) or plan and plan.pool and Pool.near(plan.pool, p.x, p.z, 3) or plan and plan.zoo and Zoo.off(plan.zoo, p.x, p.z, 1) then -- nothing to do in a pool or in front of a slide, on a belt, on thin ice, in the chocolate, in caramel or in jelly, nor where the lava comes
+		if p.x ^ 2 + p.z ^ 2 < (safe + 4) ^ 2 or plan and plan.lake and Cold.cell(plan.lake, p.x, p.z) or plan and plan.river and (Candy.near(plan.river, p.x, p.z) < Candy.Half + 3 or Candy.caught(plan.caramel, p.x, p.z) or Candy.caught(plan.jellies, p.x, p.z)) or plan and plan.volcano and p.z > 74 or plan and plan.belts and Belts.near(plan.belts, p.x, p.z, 3) or plan and plan.vale and Jungle.off(plan.vale, p.x, p.z) or plan and plan.pool and Pool.near(plan.pool, p.x, p.z, 3) or plan and plan.zoo and Zoo.off(plan.zoo, p.x, p.z, 1) or plan and plan.ship and not Cruise.free(plan.ship, p.x, p.z) then -- nothing to do in a pool or in front of a slide, on a belt, on thin ice, in the chocolate, in caramel or in jelly, nor where the lava comes
 			return
 		end
 		if dry then
