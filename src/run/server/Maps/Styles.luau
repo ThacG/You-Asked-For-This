@@ -91,6 +91,14 @@ Styles.List = {
 		edge = "857F76", trim = "3A3F45", glow = "FFC98A", lamp = Vector3.new(1.7, 0.6, 1.7), full = 0.8, exit = "ARRIVALS", map = "ALL FLIGHTS LATE",
 		hang = { "WallClock", "WallNotice", "WallClock", "WallNotice" }, at = { WallClock = 9, WallNotice = 6 },
 	},
+	-- Cream and turquoise tiles of 1974, warm lamps. Upstairs is as high as the slides begin, see Pool.Slide.top.
+	Pool = {
+		mood = "Pool", high = 17, open = { Wide = 13, Door = 9 }, names = true, puddles = 0.5,
+		stone = "D9D2BE", matt = true,
+		wall = { art = "PlaceSurfacePoolWall", wide = 17, color = "8FBDB4", older = { art = "PlaceSurfaceHospitalWall", wide = 15, color = "B9D2C6" } }, floor = { art = "PlaceSurfacePoolFloor", wide = 16, high = 16, color = "CFC9B4", older = { art = "PlaceSurfaceHospitalFloor", wide = 16, high = 16, color = "CFC9B4" } }, ceiling = { art = "PlaceSurfacePoolCeiling", wide = 20, high = 20, color = "8C9A94", older = { art = "PlaceSurfaceMansionCeiling", wide = 20, high = 20, color = "8C9A94" } },
+		edge = "D9D2BE", trim = "2F8F8B", glow = "FFD9A0", lamp = Vector3.new(1.7, 1, 1.7), full = 0.85, exit = "DRY LAND", map = "NO RUNNING",
+		hang = { "LifeRing", "WallClock", "LifeRing", "WallNotice" }, at = { LifeRing = 6, WallClock = 9, WallNotice = 6 },
+	},
 	Circus = {
 		mood = "Circus", high = 15, open = { Wide = 12, Door = 8.5 }, names = true, puddles = 0.2, tops = { "BigTop", "FlagTop", "WheelTop" },
 		wall = { art = "PlaceSurfaceCircusWall", wide = 15, color = "B8403A" }, floor = { art = "PlaceSurfaceCircusFloor", wide = 24, high = 24, color = "B08A5C" }, ceiling = { art = "", wide = 16, color = "1A1430" },

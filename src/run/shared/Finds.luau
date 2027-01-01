@@ -42,6 +42,8 @@ Finds.Acts = {
 	Shy = { near = 16 }, -- it runs from whoever looks, and gives to whoever turns their back, see FindService
 	Listen = { action = "Listen", hold = 0.4, uses = 2, rest = 40, lasts = 20, near = 14 }, -- a joke, and then where the most valuable thing lies, see FindService
 	Linger = { near = 16, wait = 20, reach = 7 }, -- stand still beside it for so many seconds, see FindService
+	Breath = { near = 18, lasts = 20 }, -- hold your breath beside him as long as he says, see PoolActs
+	Keyring = { action = "Reach for the key", hold = 0.6, uses = 1, near = 14 }, -- it floats, and one locker fits, see PoolActs
 	Golf = { action = "Hit it", hold = 0.3, near = 12 }, -- it flies, and pays when it comes down by the flag
 } :: { [string]: { [string]: any } }
 
@@ -99,6 +101,8 @@ Finds.List = {
 	find("GoldenBall", "Moon", 5, "Golf", "GOLDEN BALL", "Somebody left a ball. The hole has a flag.", { rank = 5, gifts = 1 }),
 	find("TieParrot", "Jungle", 12, "Listen", "PARROT WITH A TIE", "It repeats everything. Also secrets."),
 	find("BreakSloth", "Jungle", 6, "Linger", "SLOTH ON A BREAK", "Keep it company. It is worth the wait.", { rank = 5, gifts = 1 }),
+	find("PoolDiver", "Pool", 10, "Breath", "RECORD ATTEMPT", "Down there since opening day. Join him.", { built = true }),
+	find("LostKey", "Pool", 8, "Keyring", "LOST LOCKER KEY", "Number 74. It has been floating for a while.", { built = true, rank = 4, gifts = 2 }),
 	find("WarmNest", "Volcano", 6, "Nest", "WARM NEST", "Somebody left an egg on the heating."),
 	find("BigPearl", "Underwater", 12, "Clam", "THE BIG PEARL", "It opens for a moment. Do not dawdle.", { main = "GiantClam", rank = 4, gifts = 1 }),
 	find("PassingWhale", "Underwater", 6, "Whale", "PASSING WHALE", "It sings, and everybody breathes again."),
