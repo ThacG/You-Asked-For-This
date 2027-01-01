@@ -142,14 +142,7 @@ function TrickService.Load(map: any, target: string, model: Model, seed: number,
 	CreatureService.Greedy = row.trick == "Eats"
 	CreatureService.Peace = if row.trick == "Calm" then row.near else 0
 	if row.trick == "Brolly" then
-		spread(model, false)
-		local prompt = Instance.new("ProximityPrompt")
-		prompt.Name, prompt.ActionText, prompt.ObjectText, prompt.KeyboardKeyCode = "Brolly", "Open or close", "Umbrella", Enum.KeyCode.F
-		prompt.GamepadKeyCode, prompt.RequiresLineOfSight, prompt.Enabled = Enum.KeyCode.ButtonY, false, false
-		prompt.Parent = model.PrimaryPart
-		prompt.Triggered:Connect(function(player: Player)
-			TrickService.Toggle(player)
-		end)
+		spread(model, false) -- its button is on the HUD, because a prompt only works while you look at it
 	end
 end
 
@@ -175,6 +168,15 @@ function TrickService.Shades(player: Player, why: string): boolean
 end
 
 -- Nil-safe: may this head or these hands take it now?
+local function others(player: Player): number -- a teammate who is down cannot take a turn
+	local count = 0
+	for _, other in Players:GetPlayers() do
+		local humanoid = if other ~= player then Body.humanoid(other) else nil
+		count += if humanoid and humanoid.Health > 0 then 1 else 0
+	end
+	return count
+end
+
 function TrickService.Allowed(player: Player): boolean
 	local now = job
 	if not now then
@@ -182,17 +184,12 @@ function TrickService.Allowed(player: Player): boolean
 	elseif now.star and now.star.out then
 		return false
 	end
-	local others = 0
-	for _, other in Players:GetPlayers() do -- a teammate who is down cannot take a turn
-		local humanoid = if other ~= player then Body.humanoid(other) else nil
-		others += if humanoid and humanoid.Health > 0 then 1 else 0
-	end
-	return not now.crown or Toys.crowns(now.crown, player, others, workspace:GetServerTimeNow())
+	return not now.crown or Toys.crowns(now.crown, player, others(player), workspace:GetServerTimeNow())
 end
 
 -- What to say to whoever may not lift it again yet.
 function TrickService.Why(player: Player): string
-	return if job and job.crown and not TrickService.Allowed(player) then "CrownTurn" else "StillHot"
+	return if job and job.crown and not TrickService.Allowed(player) then (if others(player) == 0 then "CrownRest" else "CrownTurn") else "StillHot"
 end
 
 -- What it does while it is free. at: where it is. began: this is the first moment of a new mood.
@@ -937,10 +934,6 @@ function always.Brolly(now, clock)
 	for _, player in Players:GetPlayers() do
 		player:SetAttribute("Glide", if open_ and player == holder then true else nil)
 	end
-	local prompt = (now.model.PrimaryPart :: BasePart):FindFirstChild("Brolly") :: ProximityPrompt?
-	if prompt then
-		prompt.Enabled = holder ~= nil
-	end
 	local was = now.stuck
 	now.stuck = false
 	local root = holder and Body.root(holder)
@@ -1043,7 +1036,7 @@ function always.Reign(now, clock)
 		if TrickService.Drop then
 			TrickService.Drop(holder)
 		end
-		StateService.Tell(holder, "CrownFell")
+		StateService.Tell(holder, if others(holder) == 0 then "CrownSlip" else "CrownFell")
 		return
 	end
 	local root = holder and Body.root(holder)

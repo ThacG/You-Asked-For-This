@@ -1,0 +1,130 @@
+{
+ "models": {
+  "BeltStraight": {
+   "picture": "Concept_Airport_Models1.png",
+   "class": "normal",
+   "most": 800,
+   "turn": -52,
+   "box": [
+    0.23438,
+    0.07639,
+    0.41016,
+    0.25278
+   ]
+  },
+  "BeltStraightRubber": {
+   "picture": "Concept_Airport_Models1.png",
+   "class": "normal",
+   "most": 200,
+   "turn": -52,
+   "hangs": true,
+   "box": [
+    0.23438,
+    0.07639,
+    0.41016,
+    0.25278
+   ]
+  },
+  "BeltCorner": {
+   "picture": "Concept_Airport_Models1.png",
+   "class": "normal",
+   "most": 1500,
+   "turn": -135,
+   "box": [
+    0.44375,
+    0.06667,
+    0.57656,
+    0.26389
+   ]
+  },
+  "BeltCornerRubber": {
+   "picture": "Concept_Airport_Models1.png",
+   "class": "normal",
+   "most": 200,
+   "turn": -135,
+   "hangs": true,
+   "box": [
+    0.44375,
+    0.06667,
+    0.57656,
+    0.26389
+   ]
+  },
+  "CarouselRing": {
+   "picture": "Concept_Airport_Models1.png",
+   "class": "normal",
+   "most": 3000,
+   "turn": 0,
+   "box": [
+    0.61328,
+    0.07222,
+    0.79688,
+    0.23889
+   ]
+  },
+  "CarouselRubber": {
+   "picture": "Concept_Airport_Models1.png",
+   "class": "normal",
+   "most": 500,
+   "turn": 0,
+   "hangs": true,
+   "box": [
+    0.61328,
+    0.07222,
+    0.79688,
+    0.23889
+   ]
+  },
+  "BeltHatch": {
+   "picture": "Concept_Airport_Models1.png",
+   "class": "normal",
+   "most": 1500,
+   "turn": 24,
+   "over": 0.9,
+   "box": [
+    0.82422,
+    0.00694,
+    0.98594,
+    0.27083
+   ]
+  },
+  "HatchStrips": {
+   "picture": "Concept_Airport_Models1.png",
+   "class": "normal",
+   "most": 500,
+   "turn": 24,
+   "hangs": true,
+   "box": [
+    0.86328,
+    0.08611,
+    0.96094,
+    0.26111
+   ]
+  },
+  "HatchLamp": {
+   "picture": "Concept_Airport_Models1.png",
+   "class": "normal",
+   "most": 300,
+   "turn": 24,
+   "hangs": true,
+   "box": [
+    0.89453,
+    0.00694,
+    0.92188,
+    0.07222
+   ]
+  },
+  "BaggageTower": {
+   "picture": "Concept_Airport_Models1.png",
+   "class": "hero",
+   "most": 20000,
+   "turn": -18,
+   "box": [
+    0.01172,
+    0.0,
+    0.19922,
+    0.275
+   ]
+  }
+ }
+}

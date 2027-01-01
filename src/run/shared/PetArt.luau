@@ -129,6 +129,7 @@ beast("ToyCar", "E03A30", { eye = { 1.45, 1.98 }, head = { 1.5, 1 }, tail = { 1.
 
 thing("LuckyBlock", "FFC933", { 2.84, 1.08 }, { 1.5, 2 }, { own = true, pitch = 1.3 })
 thing("Umbrella", "3E9C96", { 2.5, 0.44 }, { 0.22, 1.75 }, { own = true, pitch = 1 })
+Art.Umbrella.grip = 0.5 -- carried by its handle, not by its skirt
 Art.Umbrella.order = { "Body", "Eyes", "Lids", "WingL", "WingR" } -- its hook is all it stands on
 thing("Star", "FFC933", { 2.5, 0.88 }, { 1.18, 1.85 }, { own = true, pitch = 1.5, trail = "FFF4D3", glow = "FFE9A0" })
 thing("Crown", "F2B630", { 2.16, 1.3 }, { 1.4, 1.85 }, { own = true, pitch = 0.9 })
