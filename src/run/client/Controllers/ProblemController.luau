@@ -249,17 +249,17 @@ end
 
 -- The old music boxes that blow the bubbles. The server says where they stand.
 local horns: { Props.Prop } = {}
-local hornsOf: Instance?
+local hornsOf: Instance?, hornsAt: string?
 local function boxes(folder: Instance?)
 	local places = folder and folder:GetAttribute("BubbleHorns") :: string?
-	if hornsOf == folder or (folder and not places) then
+	if hornsOf == folder and hornsAt == places then
 		return
 	end
 	for _, horn in horns do
 		Props.drop(horn)
 	end
 	table.clear(horns)
-	hornsOf = folder
+	hornsOf, hornsAt = folder, places
 	for _, words in if places then string.split(places, ";") else {} do
 		local at = string.split(words, ",")
 		local x, y, z = tonumber(at[1]), tonumber(at[2]), tonumber(at[3])

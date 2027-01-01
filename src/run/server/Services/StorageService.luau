@@ -15,6 +15,7 @@ local Items = require(ReplicatedStorage.Common.Items)
 local LootArt = require(ReplicatedStorage.Run.LootArt)
 local Mutations = require(ReplicatedStorage.Common.Mutations)
 local Rows = require(ReplicatedStorage.Common.Rows)
+local Pen = require(ReplicatedStorage.Run.Pen)
 local RunConfig = require(ReplicatedStorage.Run.RunConfig)
 local RunText = require(ReplicatedStorage.Run.RunText)
 local StateService = require(script.Parent.StateService)
@@ -52,6 +53,22 @@ local function noise(at: Vector3, loud: number)
 	end
 end
 
+local function words(sheet: any): { string }
+	local spec, list = sheet and sheet.spec, {}
+	for _, word in { spec and spec.location, spec and spec.target, sheet and sheet.monster and sheet.monster.id } do
+		table.insert(list, word)
+	end
+	for _, twist in sheet and sheet.twists or {} do
+		table.insert(list, twist)
+	end
+	return list
+end
+
+-- The red pen wrote another word, so what is found from now on is made for that one.
+function StorageService.Retag(sheet: any)
+	finds.tags = Mutations.tags(words(sheet))
+end
+
 -- Before anything lies on the floor of a new contract. The sheet says where it is and what else is there.
 local function newFinds()
 	table.clear(born)
@@ -61,14 +78,7 @@ local function newFinds()
 	local text = state and state:GetAttribute("Sheet")
 	local sheet: any = if type(text) == "string" then HttpService:JSONDecode(text) else nil
 	local spec = sheet and sheet.spec
-	local words = {}
-	for _, word in { spec and spec.location, spec and spec.target, sheet and sheet.monster and sheet.monster.id } do
-		table.insert(words, word)
-	end
-	for _, twist in sheet and sheet.twists or {} do
-		table.insert(words, twist)
-	end
-	finds = { place = spec and spec.location, depth = sheet and sheet.depth or 1, tags = Mutations.tags(words), count = 0, random = if sheet and sheet.daily then Random.new(sheet.seed) else Random.new() } -- the contract of the day has the same things for everybody
+	finds = { place = spec and spec.location, depth = sheet and sheet.depth or 1, tags = Mutations.tags(words(sheet)), count = 0, random = if sheet and sheet.daily then Random.new(sheet.seed) else Random.new() } -- the contract of the day has the same things for everybody
 end
 
 -- Something this contract brought, so what is awkward about it still counts.
@@ -245,7 +255,7 @@ local function show(item: Ledger.Item)
 		body:PivotTo(spot)
 		local prompt = Instance.new("ProximityPrompt")
 		prompt.ObjectText, prompt.ActionText =
-			`{title(item)} · {RunText.money(item.value)}`, if RunConfig.Loot[item.kind].heavy then "Lift" else "Pick up"
+			if item.kind == Pen.Kind then title(item) else `{title(item)} · {RunText.money(item.value)}`, if RunConfig.Loot[item.kind].heavy then "Lift" else "Pick up"
 		prompt.HoldDuration, prompt.MaxActivationDistance, prompt.RequiresLineOfSight = if RunConfig.Loot[item.kind].heavy then 0.5 else 0, 8, false
 		local data = Treasures.Rows[item.kind]
 		if data then
@@ -267,6 +277,9 @@ local function show(item: Ledger.Item)
 		end
 		local glow, rarity = Instance.new("Highlight"), Items.rarity(item.kind)
 		glow.FillTransparency, glow.OutlineColor, glow.DepthMode = 1, if rarity then rarity.color else Color3.fromHex("FFC93A"), Enum.HighlightDepthMode.Occluded
+		if item.kind == Pen.Kind then
+			CollectionService:AddTag(body, "RedPen") -- it glints from far away, see PenController
+		end
 		CollectionService:AddTag(glow, "LootGlow") -- every client shows only the near ones, see PromptController
 		glow.Parent = body
 		body.Parent = workspace:FindFirstChild("ContractMap") or workspace
@@ -769,7 +782,7 @@ end
 function StorageService.Kinds(): { string }
 	local count: { [string]: number }, list = {}, {}
 	for _, item in ledger.items do
-		if item.place == "World" and not dropped[item.id] and not Treasures.special(item.kind) and not RunConfig.Loot[item.kind].heavy then
+		if item.place == "World" and item.kind ~= Pen.Kind and not dropped[item.id] and not Treasures.special(item.kind) and not RunConfig.Loot[item.kind].heavy then
 			if not count[item.kind] then
 				table.insert(list, item.kind)
 			end

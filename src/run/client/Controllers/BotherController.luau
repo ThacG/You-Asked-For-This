@@ -415,26 +415,49 @@ function BotherController.Start()
 	build()
 	local horns: { [Instance]: boolean } = {}
 	local heard: { [string]: any } = {}
+	local kind = "" -- which of them go on
+	local function wipe()
+		if stage then
+			clear()
+			flakes = nil
+			SnowCover.clear()
+			table.clear(pads)
+			table.clear(rang)
+			table.clear(horns)
+			table.clear(heard)
+			lastQuestion, kind = nil, ""
+			banner.Visible, board.Visible, phone.Visible = false, false, false
+			hush()
+			if boss then
+				boss:Destroy()
+				boss = nil
+			end
+			for _, who in Players:GetPlayers() do
+				local body = root(who)
+				local sign = body and body:FindFirstChild("PhoneSign")
+				if sign then
+					sign:Destroy()
+				end
+			end
+		end
+	end
 	RunService.Heartbeat:Connect(function()
 		local folder = workspace:FindFirstChild("ContractMap")
 		local clock = workspace:GetServerTimeNow()
 		buttons()
 		if not folder or State.get("Phase") ~= "Contract" or me:GetAttribute("Sheltered") then
-			if stage then
-				clear()
-				flakes = nil
-				SnowCover.clear()
-				table.clear(pads)
-				table.clear(rang)
-				table.clear(horns)
-				table.clear(heard)
-				lastQuestion = nil
-				banner.Visible, board.Visible, phone.Visible = false, false, false
-			end
+			wipe()
 			return
 		end
-		local has = folder:GetAttribute("Snow") or folder:GetAttribute("Loudspeaker") or folder:GetAttribute("Quiz") or folder:GetAttribute("Meeting")
-		if not has then
+		local has = ""
+		for _, name in { "Snow", "Loudspeaker", "Quiz", "Meeting" } do
+			has ..= if folder:GetAttribute(name) then name else ""
+		end
+		if kind ~= has then -- the red pen wrote another problem
+			wipe()
+			kind = has
+		end
+		if has == "" then
 			return
 		end
 		local on = stage

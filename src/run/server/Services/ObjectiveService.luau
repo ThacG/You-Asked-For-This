@@ -459,6 +459,48 @@ function ObjectiveService.Load(bird: Model)
 	ObjectiveService.Sync()
 end
 
+-- The red pen: the thing is another one from now on. Its copies and everything that was to be pressed on it are made again, and what has
+-- been done stays done.
+function ObjectiveService.Become(bird: Model)
+	local now = scene
+	if not now or not now.bird then
+		return
+	end
+	local old = now.bird.Name
+	now.bird = bird
+	local scale = bird:GetAttribute("Scale") or 1
+	for _, copy in now.map.folder:GetChildren() do -- the one that stayed in the place of the real one
+		if copy:IsA("Model") and copy:GetAttribute("Fake") and copy.Name == old then
+			local mine = false
+			for _, item in now.items do
+				mine = mine or item.thing == copy
+			end
+			if not mine and copy.PrimaryPart then
+				local new, body = figure(bird.Name, scale :: number, copy:GetAttribute("Mode") :: any)
+				body:PivotTo(copy:GetPivot())
+				new.Parent = copy.Parent
+				copy:Destroy()
+			end
+		end
+	end
+	for i, item in now.items do
+		if item.own and (not item.thing:IsA("Model") or not item.thing.Parent) then
+			continue
+		elseif item.own then
+			item.thing:Destroy()
+		end
+		build(now, item.post, bird.Name, scale :: number)
+		now.items[i] = table.remove(now.items) :: Item
+	end
+	if now.state.id == "Photo" then
+		camera(now, bird)
+	end
+	if not now.state.row.live and now.state.stage == "Work" then
+		bird:SetAttribute("Mode", MODES[now.state.id] or "Watch")
+	end
+	ObjectiveService.Sync()
+end
+
 -- More time on the clock.
 function ObjectiveService.Extend(seconds: number)
 	if scene and scene.ctx.open then

@@ -241,6 +241,41 @@ function Service.Load(context: any)
 	publish()
 end
 
+-- The red pen: another monster hunts here, or none for now. A job that was all about the old one is off, without any loss.
+function Service.Renew(monster: string?)
+	if not ctx then
+		return
+	end
+	ctx.monster = if ctx.map.calm and workspace:GetAttribute("DevDinosaur") ~= "Off" then monster else nil
+	local list = ctx.jobs.list
+	for i = #list, 1, -1 do
+		local r = list[i]
+		if (r.id ~= "Evidence" and r.id ~= "Feeding") or r.failed or r.have >= r.need then
+			continue
+		end
+		local fits = ctx.monster ~= nil and Print.fits(r.id, { monster = ctx.monster, camera = true })
+		if not fits then
+			table.remove(list, i)
+			ctx.jobs.byId[r.id] = nil
+		end
+		for _, part in if r.id == "Feeding" then ctx.parts else {} do
+			if part.Name ~= "Snack" or not part.Parent then
+				continue
+			elseif fits then
+				local prompt = part:FindFirstChildOfClass("ProximityPrompt")
+				if prompt then
+					prompt.ObjectText = Jobs.Snacks[ctx.monster]
+					part:SetAttribute("DepthLabel", Jobs.Snacks[ctx.monster])
+				end
+			else
+				part:Destroy()
+				ctx.feeder, ctx.meal = nil, nil
+			end
+		end
+	end
+	publish()
+end
+
 local function escort(now: number, a: any)
 	local root = Body.root(a.who)
 	if not root then

@@ -154,7 +154,9 @@ function Controller.Draw()
 	end
 	if tool and row then
 		local key = if pad then "RT " elseif mouse then "CLICK: " else ""
-		if tool.name == "Cover" then
+		if tool.name == "Pen" then
+			use.Text = key .. "WRITE"
+		elseif tool.name == "Cover" then
 			use.Text = key .. (if me:GetAttribute("ToolOn") then `OFF {uses}s` elseif uses > 0 then `COVER {uses}s` else "WORN OUT")
 		elseif left > 0 and (tool.name ~= "Camera" or raised or not tool.borrowed) then
 			use.Text = `Wait {left}s`

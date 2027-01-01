@@ -178,6 +178,11 @@ local function enter(map: Instance)
 	map:GetAttributeChangedSignal("Air"):Connect(function() -- a map may change its own light on the way
 		refresh(map)
 	end)
+	for _, name in { "Blackout", "Dark" } do -- the red pen may end the blackout, or start one
+		map:GetAttributeChangedSignal(name):Connect(function()
+			refresh(map)
+		end)
+	end
 	map:GetAttributeChangedSignal("PowerCut"):Connect(function()
 		if map:GetAttribute("PowerCut") then
 			Sfx.play("ShopPowerCut", 0.8)

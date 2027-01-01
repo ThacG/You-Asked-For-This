@@ -34,6 +34,16 @@ local function state(animal: any): Nerve.State
 	return s
 end
 
+-- It is gone, and so is whatever it had thrown.
+function Service.Forget(a: any)
+	states[a.model] = nil
+	for i = #shots, 1, -1 do
+		if shots[i].owner == a then
+			table.remove(shots, i)
+		end
+	end
+end
+
 function Service.Hit(a: any, now: number, source: string?, player: Player?): boolean
 	a.struck = true -- something hit it, whatever it was, see Santa's sack
 	if not ctx or not ctx.live or not ctx.open then

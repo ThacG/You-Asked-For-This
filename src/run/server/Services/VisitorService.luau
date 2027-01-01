@@ -402,6 +402,17 @@ function VisitorService.Point(now: Scene?, player: Player, lookX: number, lookZ:
 	return false
 end
 
+-- One of them is gone for good, with everything it had and everybody it knew.
+function VisitorService.Part(now: Scene, animal: Animal)
+	VisitorService.Empty(now, animal)
+	for player, one in pointers do
+		if one.friend == animal.name then
+			pointers[player] = nil
+			player:SetAttribute("CanPoint", nil)
+		end
+	end
+end
+
 function VisitorService.Forget(player: Player)
 	pointers[player] = nil
 end

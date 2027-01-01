@@ -127,6 +127,20 @@ function TaleService.Unload()
 	end
 end
 
+-- The red pen: this thing is something else from now on, so its podium, its flags and its cross go too.
+function TaleService.Clear()
+	local folder = if job then job.map.folder else nil
+	TaleService.Unload()
+	for _, part in if folder then folder:GetChildren() else {} do
+		if part.Name == "Tale" then
+			part:Destroy()
+		end
+	end
+	if folder then
+		folder:SetAttribute("Plan", nil)
+	end
+end
+
 -- task: what the contract wants. The race and the cross are only for a contract that says to catch it.
 function TaleService.Load(map: any, target: string, model: Model, seed: number, floor: Grid.Floor, task: string?)
 	TaleService.Unload()

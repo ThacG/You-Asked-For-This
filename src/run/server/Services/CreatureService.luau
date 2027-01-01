@@ -34,6 +34,7 @@ local Toughness = require(game:GetService("ReplicatedStorage").Run.Toughness)
 local SmashService = require(script.Parent.SmashService)
 local StateService = require(script.Parent.StateService)
 local StorageService = require(script.Parent.StorageService)
+local Pen = require(game:GetService("ReplicatedStorage").Run.Pen)
 local Trades = require(game:GetService("ReplicatedStorage").Run.Trades)
 
 local NerveService = require(script.Parent.NerveService)
@@ -48,7 +49,7 @@ CreatureService.Alert = nil :: ((number) -> ())?
 local STEP, THINK = 1 / 20, 0.2
 local HEIGHT = 1.5 -- from the floor to the middle of the body
 local CLATTER = 70 -- how far a dropped item is heard
-type Animal = { name: string, tall: number, scale: number, brain: any, mind: Brain.Mind, world: Brain.World, model: Model, bubble: any, thinkAt: number, stolen: number?, arms: { number }?, sack: { { id: number, at: number } }?, struck: boolean? } -- sack: Santa's. arms: what an octopus holds. stolen: what a goose has in its beak
+type Animal = { name: string, tall: number, scale: number, brain: any, mind: Brain.Mind, world: Brain.World, model: Model, bubble: any, thinkAt: number, stolen: number?, arms: { number }?, sack: { { id: number, at: number } }?, struck: boolean?, extra: boolean?, twin: boolean?, grip: { any }?, might: number? } -- extra: head office sent it, nobody wrote it. twin: only here because of Double. grip, might: how it turns and what it breaks without any problem. sack: Santa's. arms: what an octopus holds. stolen: what a goose has in its beak
 type Twists = { slick: boolean?, dark: boolean?, echo: boolean?, rage: boolean?, double: boolean?, pace: number?, sight: number?, loud: number? } -- the last three are factors, see Problems
 type Size = Sizes.Size -- from Fit and Sizes
 -- What a place without air does to whatever lives there, see MoonActs. hush: no noise from here carries. track: where somebody's trail leads
@@ -155,10 +156,15 @@ local function voice(animal: Animal, kind: string)
 	end
 end
 
+-- May this be taken out of a pocket and be given back later? Nothing bought, and nothing of a lock. The red pen was not bought.
+local function takable(item: any): boolean
+	return (item.kind == Pen.Kind or Trades.refuses(item.kind) ~= "TradeNo") and not StorageService.Weight(item.id)
+end
+
 -- A goose takes what somebody holds, unless it was paid for or belongs to a lock. It is out of reach until the goose lets go of it.
 local function snatch(now: Scene, animal: Animal, player: Player)
 	local held = StorageService.Held(player)
-	if not held or Trades.refuses(held.kind) == "TradeNo" or StorageService.Weight(held.id) then
+	if not held or not takable(held) then
 		return
 	end
 	local id, kind = StorageService.Steal(player)
@@ -169,11 +175,6 @@ local function snatch(now: Scene, animal: Animal, player: Player)
 		animal.model:SetAttribute("Haul", kind)
 		StateService.Tell(player, "Snatched", RunConfig.Loot[kind].name)
 	end
-end
-
--- May this be taken out of a pocket and be given back later? Nothing bought, and nothing of a lock.
-local function takable(item: any): boolean
-	return Trades.refuses(item.kind) ~= "TradeNo" and not StorageService.Weight(item.id)
 end
 
 local function around(now: Scene, animal: Animal, i: number): Vector3
@@ -424,6 +425,7 @@ function CreatureService.Load(map: any, seed: number, depth: number, twists: Twi
 	local prey = quarry.brain.new(plan.chicken.x, plan.chicken.z, seed, if quarry.brain.Natures[nature] then nature else nil)
 	local odd: Twists = twists or {}
 	noises.echo = (if odd.echo then RunConfig.Echo else 1) * (odd.loud or 1) * (Layout.Hunt and Layout.Hunt.echo or 1) -- under water it carries further
+	local grip = { prey.push, prey.twist } :: { any }
 	if odd.slick then -- nobody has grip, so they start, stop and turn badly too
 		prey.push, prey.twist = 45, 6
 	end
@@ -434,6 +436,7 @@ function CreatureService.Load(map: any, seed: number, depth: number, twists: Twi
 		map = map, now = 0, noises = noises, open = false, caught = false, held = false, cryAt = 8, twists = table.clone(odd),
 		prey = hatch(target, quarry.brain, prey, home, quarry.tall, map, size or 1), hunters = {}, fakes = {}, hunt = Layout.Hunt or { sight = 1, pace = 1 },
 	}
+	new.prey.grip = grip
 	scene = new
 	CreatureService.Bring(monster or { id = "Dinosaur", form = "Whole", scale = 1 }, seed)
 	return new.prey.model
@@ -487,10 +490,62 @@ local function lamps(now: Scene, rooms: { Grid.Point }, seed: number): { any }
 	return list
 end
 
--- Lets whatever hunts into the loaded map, instead of what was there.
-function CreatureService.Bring(want: Size, seed: number, extra: boolean?)
+-- How far the nearest person is from this spot of the map, also from one floor to the next.
+local function lonely(now: Scene, x: number, z: number): number
+	local at, near = now.map.place(Vector3.new(x, 2, z)).Position, math.huge
+	for _, player in Players:GetPlayers() do
+		local root = Body.root(player)
+		if root then
+			near = math.min(near, (root.Position - at).Magnitude)
+		end
+	end
+	return near
+end
+
+-- Is there any place that is so far from everybody? Otherwise whoever comes waits a little.
+function CreatureService.Lonely(far: number): boolean
+	local now = scene
+	for _, spot in if now then now.prey.world.spots else {} do
+		if lonely(now :: Scene, spot.x, spot.z) >= far then
+			return true
+		end
+	end
+	return false
+end
+
+-- Where somebody who comes late comes in: far from everybody, from the capsule and from whatever hunts already.
+local function entry(now: Scene, floor: Grid.Floor, rooms: { Grid.Point }, safe: number, far: number): Grid.Point
+	local list, best, most = table.clone(rooms), now.map.plan.hunter, -math.huge
+	for _, spot in now.prey.world.spots do
+		local id = Grid.nearest(floor, spot.x, spot.z)
+		local at = if id then Grid.at(floor, id) else nil
+		if at and Brain.away(at, spot) < 8 then
+			table.insert(list, at)
+		end
+	end
+	for _, at in list do
+		local alone = lonely(now, at.x, at.z)
+		local score = if alone >= far then 1000 else alone
+		if Brain.away(at, { x = 0, z = 0 }) < safe then
+			score -= 2000
+		end
+		local near = 60
+		for _, other in now.hunters do
+			near = math.min(near, Brain.away(at, { x = other.mind.x, z = other.mind.z }))
+		end
+		score += near * 0.5
+		if score > most then
+			best, most = at, score
+		end
+	end
+	return best
+end
+
+-- Lets whatever hunts into the loaded map, instead of what was there. late: the red pen wrote it, so it comes in this far from everybody
+-- and nothing else has to go. twins: only those that Double adds.
+function CreatureService.Bring(want: Size, seed: number, extra: boolean?, late: { far: number, twins: boolean? }?)
 	local new = scene :: Scene
-	if not extra then
+	if not extra and not late then
 		for _, old in new.hunters do
 			old.model:Destroy()
 		end
@@ -502,7 +557,7 @@ function CreatureService.Bring(want: Size, seed: number, extra: boolean?)
 	end
 	local map, odd, crew, depth = new.map, new.twists, new.prey.world.crew :: number, new.prey.world.depth :: number
 	local plan, Layout, rooms = map.plan, map.layout, new.prey.world.rooms :: { Grid.Point }
-	if extra then
+	if extra or late then
 		rooms = {}
 	end
 	local usual, kind = Extras.call("Run", "Kind", want.id) or Kinds.List[want.id], HUNTERS[want.id]
@@ -538,14 +593,16 @@ function CreatureService.Bring(want: Size, seed: number, extra: boolean?)
 	end
 	local wanted = workspace:GetAttribute("DevDinosaur") :: any
 	local count = if wanted == "Off" or want.form == "Outside" then 0 elseif row and row.count then Sizes.count(row.count(crew, depth), want.size) else 1
+	local single = count
 	if odd.double and count > 0 then
 		count = if row and row.horde then math.ceil(count * 1.6) else count * 2
 	end
 	if row and row.own == "Rat" then
 		count = if count > 0 then row.count(crew, depth) else 0 -- a crowd is always twelve
+		single = count
 	end
 	if extra then
-		count = 1
+		count, single = 1, 1
 	end
 	local shared = { claims = {}, nest = nest(rooms, plan.hunter) } -- what the rats have between them
 	local heat: { any } = if count > 0 and row and row.rolls then lamps(new, rooms, seed) else {}
@@ -559,9 +616,11 @@ function CreatureService.Bring(want: Size, seed: number, extra: boolean?)
 		SmashService.Watch(rough, Dinosaur.Body, small, true)
 		SmashService.Watch(hard, Dinosaur.Body, BREAKS, true)
 	end
-	for i = 1, count do
+	for i = if late and late.twins then single + 1 else 1, count do
 		local at = plan.hunter
-		if i > 1 or extra then -- the second one starts as far from the first as it can, and just as far from the capsule
+		if late then
+			at = entry(new, wide, rooms, Layout.Safe, late.far)
+		elseif i > 1 or extra then -- the second one starts as far from the first as it can, and just as far from the capsule
 			local best = -math.huge
 			for _, room in rooms do
 				local score = -4 * math.max(0, Layout.Safe - Brain.away(room, { x = 0, z = 0 }))
@@ -589,10 +648,12 @@ function CreatureService.Bring(want: Size, seed: number, extra: boolean?)
 		mind.size, mind.power = scale, math.min(4, Sizes.power(Fit.Rows.Monsters[want.id].power or 2, want.size) + (if odd.rage then 1 else 0)) -- an angry one goes through walls
 		mind.share = Sizes.hurt(want.scale)
 		mind.big = want.size == "Big" and row ~= nil and not row.walls and not row.under and row.own ~= "Whirl"
+		local grip = { mind.push, mind.twist } :: { any }
 		if odd.slick then
 			mind.push, mind.twist, mind.slick = math.min(24, mind.push), math.min(2.8, mind.twist), true
 		end
 		local animal = hatch(want.id, if row then Hunter else kind.brain, mind, world(), if row then Fit.Rows.Monsters[want.id].high + 1.5 else kind.tall, map, scale)
+		animal.extra, animal.twin, animal.grip, animal.might = extra, i > single or nil, grip, Sizes.power(Fit.Rows.Monsters[want.id].power or 2, want.size)
 		animal.world.rage, animal.world.rough, animal.world.hard = odd.rage == true, rough, hard
 		;(animal.world :: any).heat = heat
 		animal.world.smash = function(who: Brain.Mind, x: number, z: number): boolean
@@ -622,11 +683,120 @@ function CreatureService.Bring(want: Size, seed: number, extra: boolean?)
 			local own = animal.world :: any
 			own.claims, own.nest = shared.claims, shared.nest
 		end
-		VisitorService.Bring(new, animal, i == 1 and not extra)
+		VisitorService.Bring(new, animal, i == 1 and not extra and not late)
 		animal.thinkAt = THINK * i / (count + 1) -- they take turns thinking
 		animal.model.Parent = map.folder
 		table.insert(new.hunters, animal)
 	end
+end
+
+-- The red pen. Whatever was written hunts no more: it gives back everything and is gone. Head office's own stay. twins: only what Double added.
+function CreatureService.Dismiss(twins: boolean?)
+	local now = scene
+	if not now then
+		return
+	end
+	for i = #now.hunters, 1, -1 do
+		local animal = now.hunters[i]
+		if not animal.extra and (not twins or animal.twin) then
+			letGo(now, animal)
+			if animal.sack then
+				for n, one in animal.sack :: any do
+					StorageService.Return(one.id, around(now, animal, n))
+				end
+				animal.sack = nil
+			end
+			for n, id in animal.arms or {} do
+				StorageService.Return(id, around(now, animal, n))
+			end
+			animal.arms = nil
+			;(animal :: any).gone = true -- the card on its back stays, see LockService
+			VisitorService.Part(now, animal)
+			NerveService.Forget(animal)
+			animal.model:Destroy()
+			table.remove(now.hunters, i)
+		end
+	end
+	if now.lamps and not twins then
+		now.lamps:Destroy()
+		now.lamps = nil
+	end
+end
+
+-- The red pen: another problem, for everybody who is here already.
+function CreatureService.Retwist(twists: Twists)
+	local now = scene
+	if not now then
+		return
+	end
+	local layout = now.map.layout
+	now.twists = table.clone(twists)
+	now.noises.echo = (if twists.echo then RunConfig.Echo else 1) * (twists.loud or 1) * (layout.Hunt and layout.Hunt.echo or 1)
+	local prey = now.prey
+	prey.world.sight = (twists.sight or 1) * ((prey.mind :: any).tough or 1)
+	local grip = prey.grip or {}
+	prey.mind.push, prey.mind.twist = if twists.slick then 45 else grip[1], if twists.slick then 6 else grip[2]
+	prey.mind.pinned = nil
+	for _, animal in now.hunters do
+		local mind, own = animal.mind, animal.grip or { animal.mind.push, animal.mind.twist }
+		mind.push, mind.twist, mind.slick = own[1], own[2], nil
+		if twists.slick then
+			mind.push, mind.twist, mind.slick = math.min(24, own[1] or 110), math.min(2.8, own[2] or 6), true
+		end
+		mind.pinned = nil -- by a song or a red light
+		if mind.floats then
+			mind.floats = now.now -- in a bubble that is gone, so down it comes
+		end
+		mind.power = math.min(4, (animal.might or 2) + (if twists.rage then 1 else 0))
+		animal.world.rage = twists.rage == true
+		animal.model:SetAttribute("Rage", twists.rage == true)
+	end
+end
+
+-- The red pen: what has to be caught is something else from now on, right where it is. Gives its new model.
+function CreatureService.Become(target: string, size: number, seed: number): Model?
+	local now = scene
+	local quarry = TARGETS[target]
+	if not now or not quarry then
+		return nil
+	end
+	CreatureService.Crumble(function()
+		return true
+	end)
+	local old, plan, layout = now.prey, now.map.plan, now.map.layout
+	local floor = Grid.new(layout, plan, quarry.brain.Body)
+	SmashService.Watch(floor, quarry.brain.Body)
+	local hop = if quarry.brain.hops then Grid.new(layout, Smash.without(plan, BREAKS), quarry.brain.Body) else nil
+	if hop then
+		SmashService.Watch(hop, quarry.brain.Body, BREAKS)
+	end
+	local x, z = toMap(old.model:GetPivot().Position)
+	local id = if Grid.open(floor, x, z) then nil else Grid.nearest(floor, x, z)
+	if id and z > 0 then -- it needs more room than the one before
+		local at = Grid.at(floor, id)
+		x, z = at.x, at.z
+	end
+	local mind = quarry.brain.new(x, z, seed, nil)
+	local grip = { mind.push, mind.twist } :: { any }
+	if now.twists.slick then
+		mind.push, mind.twist = 45, 6
+	end
+	mind.tough, mind.yaw, mind.lockedAway = Toughness.of(target).live, old.mind.yaw, old.mind.lockedAway
+	local home = table.clone(old.world)
+	home.floor, home.hop, home.sight = floor, hop, (now.twists.sight or 1) * (mind.tough :: any)
+	local animal = hatch(target, quarry.brain, mind, home, quarry.tall, now.map, size)
+	local turn = old.model:GetPivot()
+	if now.caught then -- it lies where somebody put it down, which may be the capsule
+		animal.model:PivotTo(turn)
+		animal.model:SetAttribute("Mode", if now.held then "Carried" else "Tired")
+	end
+	animal.grip, animal.thinkAt = grip, now.now
+	local folder = old.model.Parent
+	NerveService.Forget(old)
+	old.model:Destroy()
+	now.prey = animal
+	animal.model.Parent = folder
+	return animal.model
 end
 
 function CreatureService.Open()
@@ -1179,6 +1349,7 @@ local function split(now: Scene, animal: Animal)
 		other.model:SetAttribute(name, animal.model:GetAttribute(name))
 	end
 	other.model:SetAttribute("Rage", animal.model:GetAttribute("Rage"))
+	other.extra, other.twin, other.grip, other.might = animal.extra, animal.twin, animal.grip, animal.might
 	other.thinkAt = now.now + THINK * 0.5
 	other.model.Parent = now.map.folder
 	table.insert(now.hunters, other)

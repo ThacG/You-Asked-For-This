@@ -35,6 +35,19 @@ function StrikeService.Load(new: any)
 	map = new
 end
 
+-- The red pen: whatever belongs to this line goes at once, also what is about to land. Rubble and parcels are nobody's.
+local OWNER = { Rubble = "Nobody", Parcel = "Nobody", Meteor = "Twist" } :: { [string]: string }
+function StrikeService.Clear(blank: string)
+	for i = #live, 1, -1 do
+		local strike = live[i].strike
+		local owner = if strike.kind == "Lava" then (if strike.why == "Lava" then "Twist" else "Target") else OWNER[strike.kind] or "Monster"
+		if owner == blank then
+			live[i].part:Destroy()
+			table.remove(live, i)
+		end
+	end
+end
+
 -- giant: which of them does it, for the clients that draw it.
 function StrikeService.Add(strike: any, giant: number?): BasePart?
 	if not map or (strike.kind ~= "Peek" and not Giant.safe(strike.x, strike.z, if strike.kind == "Sweep" then 0 else strike.radius)) then

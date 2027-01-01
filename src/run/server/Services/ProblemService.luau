@@ -926,6 +926,35 @@ function steady.Sneeze(now, clock)
 	end
 end
 
+-- What a problem writes on the map for the screens besides its own name.
+local WRITTEN = { "Gust", "BubbleHorns", "SnowDeep", "Trod", "Ball", "Announced", "Question", "QuizRight", "QuizOver" }
+
+-- The red pen: everything that goes on stops at once, and nothing of it stays behind. Load and Open start what is left again.
+function ProblemService.Clear()
+	local now = job
+	if not now then
+		return
+	end
+	local folder = now.map.folder
+	for i = #now.bubbles, 1, -1 do
+		burst(now, i, workspace:GetServerTimeNow())
+	end
+	ProblemService.Unload()
+	for _, id in now.twists do
+		if Problems.Kinds[id] then
+			folder:SetAttribute(id, nil)
+		end
+	end
+	for _, name in WRITTEN do
+		folder:SetAttribute(name, nil)
+	end
+	for _, part in folder:GetChildren() do
+		if part.Name == "Horn" then
+			part:Destroy()
+		end
+	end
+end
+
 function ProblemService.Step(clock: number)
 	local now = job
 	if not now or not now.openAt then

@@ -165,6 +165,19 @@ RunText.Photos = {
 RunText.Gear = { Yourself = "YOURSELF", Here = "HERE", Hold = "HOLD ON HERE", GearFar = "TOO FAR", GearHome = "TOO CLOSE TO THE DOOR", GearClose = "TOO CLOSE", Cancel = "LET GO TO USE IT" }
 
 RunText.Notices = {
+	PenRent = { "WE ALREADY PAID THE RENT.", "The place stays. Pick another line.", "info" },
+	PenDaily = { "EVERYBODY HAS THIS ONE", "The contract of the day cannot be changed.", "info" },
+	PenNot = { "THIS ONE IS SIGNED", "Head office will not change that.", "info" },
+	PenLate = { "TOO LATE", "Nothing is rewritten in the last minute.", "warn" },
+	PenCarried = { "SOMEBODY CARRIES IT", "Put it down first, then rewrite it.", "info" },
+	PenAboard = { "ALREADY DELIVERED", "That line is done. Pick another one.", "info" },
+	PenLocked = { "IT IS LOCKED AWAY", "Open the lock first, then rewrite it.", "info" },
+	PenTooBig = { "IT WOULD NOT FIT IN", "There are people upstairs. Write something smaller.", "warn" },
+	PenSame = { "THAT IS WHAT IT SAYS", "Write another word.", "info" },
+	PenEmpty = { "WRITE A WORD", "One word is enough.", "info" },
+	PenCensored = { "NOT THAT WORD", "The pen refuses. Try another one.", "warn" },
+	PenTime = { "TIME IS UP", "The pen is still full.", "info" },
+	PenArrived = { "NEW ON THE JOB", "%s has arrived. It read the contract.", "danger" },
 	GearEmpty = { "ALL USED UP", "It is full again in the next contract.", "info" },
 	GearNot = { "NOT NOW", "Get free first.", "info" },
 	GearInside = { "NOT IN HERE", "The boss has just cleaned the capsule.", "info" },

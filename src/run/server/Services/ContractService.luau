@@ -40,6 +40,7 @@ local ProblemService = require(script.Parent.ProblemService)
 local Places = require(ReplicatedStorage.Run.Places)
 local Problems = require(ReplicatedStorage.Run.Problems)
 local RackService = require(script.Parent.RackService)
+local RewriteService = require(script.Parent.RewriteService)
 local RunConfig = require(ReplicatedStorage.Run.RunConfig)
 local RunText = require(ReplicatedStorage.Run.RunText)
 local ShiftService = require(script.Parent.ShiftService)
@@ -83,8 +84,9 @@ local calls = 0
 local health = 0 -- what whoever holds the balloon had left a moment ago
 local HOLD = CFrame.new(0, -0.45, -2) * CFrame.Angles(0, math.rad(65), 0) -- in both arms, half turned so everyone sees its face
 
+local going: { string }? -- the problems that go on right now, once the red pen has changed them
 local function has(twist: string): boolean
-	return sheet ~= nil and table.find(sheet.twists, twist) ~= nil
+	return sheet ~= nil and table.find(going or sheet.twists, twist) ~= nil
 end
 
 -- What this target does that changes how it is carried: "Lifts" is the balloon, "Ball" the football. See Tricks.
@@ -359,6 +361,7 @@ end
 -- Every part ends by itself. One that fails must not keep the next map from being built.
 function ContractService.Unload()
 	Extras.call("Run", "Unload")
+	RewriteService.Unload()
 	RunText.Other = nil
 	Guard.run("End CompassService.Unload", CompassService.Unload)
 	Guard.run("End Depth.Reset", Depth.Reset)
@@ -393,6 +396,7 @@ function ContractService.Unload()
 	table.clear(threats)
 	table.clear(kicked)
 	table.clear(whistled)
+	going = nil
 	ball, ground, train = nil, nil, nil
 	car, pace, led, leader, leaderBody = nil, nil, nil, nil, nil
 	map, bird, round, sheet, delivered = nil, nil, nil, nil, false
@@ -771,6 +775,14 @@ function ContractService.Target(): string
 	return if delivered then "Aboard" elseif carrier then "Carried" elseif round and round.phase == "returning" then "Floor" else "Loose"
 end
 
+-- What the problems do to whoever lives there.
+local function twists(list: { string }): any
+	local function on(id: string): boolean
+		return table.find(list, id) ~= nil
+	end
+	return { slick = on("Slippery"), dark = on("Blackout"), echo = on("Echoes"), rage = on("Rage"), double = on("Double"), pace = Problems.factor(list, "beasts"), sight = Problems.factor(list, "sight"), loud = Problems.factor(list, "loud") }
+end
+
 -- Builds everything while the doors are still shut.
 -- Spots of this map that something has already, so that no side job comes there.
 local function busy(): { { x: number, z: number } }
@@ -783,6 +795,73 @@ local function busy(): { { x: number, z: number } }
 		table.insert(list, { x = trap.x, z = trap.z })
 	end
 	return list
+end
+
+-- How long a ball rolls on.
+local function drag(): number
+	return (if has("Slippery") then 0.4 else 1) * (if has("LowGravity") then 0.6 else 1)
+end
+
+-- What moves the thing when it is a ball, a train, a car or something with a story of its own. task: see TaleService.Load.
+local function habits(task: string?)
+	if (habit() == "Ball" or habit() == "Follow") and map.calm then
+		local floor = Grid.new(map.layout, map.plan, RollingRow.Body)
+		SmashService.Watch(floor, RollingRow.Body)
+		ground = {
+			drag = drag(),
+			height = map.plan.height,
+			open = function(x: number, z: number): boolean
+				if z < 0 then -- between the map and the room there is only the doorway
+					return z > -Capsules.Room.Wall - 2 and math.abs(x) <= Capsules.Room.Door.X / 2 - 1.5
+				end
+				return Grid.open(floor, x, z) or Grid.through(floor, x, z) ~= nil
+			end,
+			through = function(x: number, z: number): number?
+				return Grid.through(floor, x, z)
+			end,
+			exit = function(from: Grid.Point, to: Grid.Point): Grid.Point?
+				return Grid.exit(floor, from, to)
+			end,
+			inside = function(x: number, z: number): boolean
+				return CapsuleService.Contains(map.place(Vector3.new(x, 1.5, z)).Position)
+			end,
+			way = function(x: number, z: number): boolean
+				return Grid.path(floor, { x = x, z = z }, { x = 0, z = 2 }) ~= nil
+			end,
+		}
+		if habit() == "Follow" then
+			train = Train.new(0, -1000) -- nowhere yet, like the ball
+		else
+			ball = Rolling.new(0, -1000) -- nowhere yet, so that the first kick takes it from where it lies
+		end
+	end
+	if (habit() == "Race" or habit() == "Trust" or habit() == "Shell") and map.calm then
+		local floor = Grid.new(map.layout, map.plan, RollingRow.Body)
+		SmashService.Watch(floor, RollingRow.Body)
+		pace = floor
+		if habit() == "Race" then
+			local x, z = toMap((bird :: Model):GetPivot().Position)
+			car = Toys.car(Toys.route(floor, { x = x, z = z }, map.plan.loot))
+			Toys.place(car :: Toys.Car, x, z)
+		end
+	end
+	if (habit() == "Podium" or habit() == "Slow" or habit() == "Cross" or habit() == "Key") and map.calm then
+		local floor = Grid.new(map.layout, map.plan, RollingRow.Body)
+		SmashService.Watch(floor, RollingRow.Body)
+		TaleService.Load(map, sheet.spec.target, bird :: Model, sheet.seed, floor, task)
+	end
+end
+
+-- The button on the thing.
+local function button(): (ProximityPrompt, BasePart?)
+	local body = (bird :: Model).PrimaryPart
+	local prompt = Instance.new("ProximityPrompt")
+	prompt.Name = "Catch"
+	prompt.ObjectText, prompt.ActionText = RunText.name(sheet.spec.target), sheet.spec.objective
+	prompt.MaxActivationDistance, prompt.HoldDuration, prompt.RequiresLineOfSight = 8, 0.35, false
+	prompt.Parent = body
+	prompt.Triggered:Connect(ContractService.Catch)
+	return prompt, body
 end
 
 function ContractService.Load(newSheet: any)
@@ -826,6 +905,7 @@ function ContractService.Load(newSheet: any)
 	for _, twist in { "Slippery", "Blackout" } do -- clients do the sliding and the darkness, see SlipController and MoodController
 		map.folder:SetAttribute(twist, has(twist))
 	end
+	map.dusk = map.folder:GetAttribute("Dark") -- as it is without the problem
 	if has("Blackout") then
 		map.folder:SetAttribute("Dark", true)
 	end
@@ -890,7 +970,7 @@ function ContractService.Load(newSheet: any)
 
 	if map.calm then
 		SmashService.Load(map, sheet.seed)
-		bird = CreatureService.Load(map, sheet.seed, sheet.depth, { slick = has("Slippery"), dark = has("Blackout"), echo = has("Echoes"), rage = has("Rage"), double = has("Double"), pace = Problems.factor(sheet.twists, "beasts"), sight = Problems.factor(sheet.twists, "sight"), loud = Problems.factor(sheet.twists, "loud") }, sheet.monster, sheet.spec.target, sheet.size)
+		bird = CreatureService.Load(map, sheet.seed, sheet.depth, twists(sheet.twists), sheet.monster, sheet.spec.target, sheet.size)
 		for i, id in if workspace:GetAttribute("DevDinosaur") == "Off" then {} else sheet.company or {} do -- whoever else came along
 			CreatureService.Bring({ id = id, form = "Whole", scale = 1 }, sheet.seed + 97 * i, true)
 		end
@@ -909,59 +989,8 @@ function ContractService.Load(newSheet: any)
 	else
 		bird = makeBird(map.place(map.objective[random:NextInteger(1, #map.objective)]))
 	end
-	if (habit() == "Ball" or habit() == "Follow") and map.calm then
-		local floor = Grid.new(map.layout, map.plan, RollingRow.Body)
-		SmashService.Watch(floor, RollingRow.Body)
-		ground = {
-			drag = (if has("Slippery") then 0.4 else 1) * (if has("LowGravity") then 0.6 else 1),
-			height = map.plan.height,
-			open = function(x: number, z: number): boolean
-				if z < 0 then -- between the map and the room there is only the doorway
-					return z > -Capsules.Room.Wall - 2 and math.abs(x) <= Capsules.Room.Door.X / 2 - 1.5
-				end
-				return Grid.open(floor, x, z) or Grid.through(floor, x, z) ~= nil
-			end,
-			through = function(x: number, z: number): number?
-				return Grid.through(floor, x, z)
-			end,
-			exit = function(from: Grid.Point, to: Grid.Point): Grid.Point?
-				return Grid.exit(floor, from, to)
-			end,
-			inside = function(x: number, z: number): boolean
-				return CapsuleService.Contains(map.place(Vector3.new(x, 1.5, z)).Position)
-			end,
-			way = function(x: number, z: number): boolean
-				return Grid.path(floor, { x = x, z = z }, { x = 0, z = 2 }) ~= nil
-			end,
-		}
-		if habit() == "Follow" then
-			train = Train.new(0, -1000) -- nowhere yet, like the ball
-		else
-			ball = Rolling.new(0, -1000) -- nowhere yet, so that the first kick takes it from where it lies
-		end
-	end
-	if (habit() == "Race" or habit() == "Trust" or habit() == "Shell") and map.calm then
-		local floor = Grid.new(map.layout, map.plan, RollingRow.Body)
-		SmashService.Watch(floor, RollingRow.Body)
-		pace = floor
-		if habit() == "Race" then
-			local x, z = toMap((bird :: Model):GetPivot().Position)
-			car = Toys.car(Toys.route(floor, { x = x, z = z }, map.plan.loot))
-			Toys.place(car :: Toys.Car, x, z)
-		end
-	end
-	if (habit() == "Podium" or habit() == "Slow" or habit() == "Cross" or habit() == "Key") and map.calm then
-		local floor = Grid.new(map.layout, map.plan, RollingRow.Body)
-		SmashService.Watch(floor, RollingRow.Body)
-		TaleService.Load(map, sheet.spec.target, bird :: Model, sheet.seed, floor, sheet.task)
-	end
-	local body = (bird :: Model).PrimaryPart
-	local prompt = Instance.new("ProximityPrompt")
-	prompt.Name = "Catch"
-	prompt.ObjectText, prompt.ActionText = RunText.name(sheet.spec.target), sheet.spec.objective
-	prompt.MaxActivationDistance, prompt.HoldDuration, prompt.RequiresLineOfSight = 8, 0.35, false
-	prompt.Parent = body
-	prompt.Triggered:Connect(ContractService.Catch);
+	habits(sheet.task)
+	local prompt, body = button();
 	(bird :: Model).Parent = map.folder
 	CareService.Load(sheet)
 	if sheet.task ~= "Catch" then
@@ -995,6 +1024,7 @@ function ContractService.Load(newSheet: any)
 		end
 	end, if map.plan then busy() else {})
 	Extras.call("Run", "Load", map, sheet, bird)
+	RewriteService.Load(map, sheet)
 
 	if map.calm then
 		return
@@ -1016,6 +1046,58 @@ function ContractService.Prepare(player: Player)
 		Body.jump(humanoid, if round then jump() else 7.2)
 	end
 	ProblemService.Prepare(player)
+end
+
+-- The red pen wrote another problem. list: those that go on right now. Gravity, legs and the ball follow.
+function ContractService.Weigh(list: { string })
+	going = list
+	workspace.Gravity = if has("LowGravity") then RunConfig.LowGravity else normalGravity
+	if ground then
+		ground.drag = drag()
+	end
+	for _, player in Players:GetPlayers() do
+		local humanoid = Body.humanoid(player)
+		local lifted = player:GetAttribute("Balloon") == true
+		Guard.run("Prepare", ContractService.Prepare, player)
+		if lifted and humanoid then
+			Body.jump(humanoid, Lifting.jump(jump(), map and map.float))
+		end
+	end
+end
+
+-- The red pen wrote another thing, and the sheet says already what it is. It is right where the old one was, in nobody's arms.
+function ContractService.Become(seed: number)
+	local open_ = ObjectiveService.Catchable()
+	TaleService.Clear()
+	TrickService.Clear()
+	StrikeService.Clear("Target")
+	ball, ground, train, car, pace, led, leader, leaderBody = nil, nil, nil, nil, nil, nil, nil, nil
+	arms = Toughness.arms()
+	table.clear(kicked)
+	table.clear(whistled)
+	for _, player in Players:GetPlayers() do -- the lucky block made them lighter
+		if player:GetAttribute("Balloon") then
+			lift(player, false)
+		end
+	end
+	if not ObjectiveService.Owns() then
+		CreatureService.Unconfine()
+	end
+	bird = CreatureService.Become(sheet.spec.target, sheet.size or 1, seed) or bird
+	local task = if round.phase == "returning" then "Done" else sheet.task -- its race or its cross is over before it began
+	habits(task)
+	local prompt = button()
+	if sheet.task ~= "Catch" or round.phase == "returning" then
+		prompt.Enabled, prompt.ActionText = open_, "Pick up"
+	end
+	ObjectiveService.Become(bird :: Model)
+	if ball or train then
+		CreatureService.Confine()
+	end
+	CareService.Load(sheet)
+	if (sheet.task or "Catch") == "Catch" or TrickService.Anytime(sheet.spec.target) then
+		TrickService.Load(map, sheet.spec.target, bird :: Model, seed, sheet.depth)
+	end
 end
 
 function ContractService.Open(now: number)
@@ -1324,6 +1406,7 @@ function ContractService.Step(crew: { Player }, now: number): string?
 	Guard.run("Trap", TrapService.Step, now)
 	Guard.run("Wriggle", wriggle, now)
 	Guard.run("Problem", ProblemService.Step, now)
+	Guard.run("Rewrite", RewriteService.Step, now)
 	if not Depth.Locked() then
 		Guard.run("Trick", TrickService.Step, now, ContractService.Target(), carrier, ObjectiveService.Owns())
 	end
@@ -1424,6 +1507,7 @@ function ContractService.Start()
 			hurts = Kinds.Hurts[one.why][1] * (one.share or 1), why = one.why, power = power, lasts = one.lasts, fromX = one.fromX, fromZ = one.fromZ, thing = one.thing, gap = one.gap, half = one.half,
 		})
 	end
+	RewriteService.Host = { Twists = twists, Weigh = ContractService.Weigh, Extend = ContractService.Extend, Left = ContractService.Left, Become = ContractService.Become }
 	StateService.Look.OnServerEvent:Connect(CreatureService.Looks)
 	CurseService.Drop = function(player)
 		if not CarryService.PutDown(player) then

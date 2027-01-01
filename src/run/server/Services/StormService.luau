@@ -401,6 +401,16 @@ function StormService.Unload()
 	map, floor, looked = nil, nil, 0
 end
 
+-- The tornado was crossed out: whatever is in the air is down again where it was going.
+function StormService.Calm()
+	for key, flight in table.clone(flights) do
+		if flight.what ~= "Player" then
+			finish(key, flight, workspace:GetServerTimeNow())
+		end
+	end
+	StormService.Unload()
+end
+
 -- After the creatures, because whoever else came along may be one.
 function StormService.Load(new: any)
 	StormService.Unload()
