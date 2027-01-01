@@ -23,7 +23,7 @@ Everything in the game with its rating, worst first. Written by `scripts/quality
 | [Screens](#screens) | 38 | 8.7 | 38 | 0 | 0 |
 | [Effects](#effects) | 20 | 8.5 | 20 | 0 | 0 |
 | [Film](#film) | 1 | 8.0 | 1 | 0 | 0 |
-| [Sounds](#sounds) | 507 | 8.2 | 447 | 0 | 19 |
+| [Sounds](#sounds) | 507 | 8.2 | 447 | 0 | 0 |
 | [Music](#music) | 26 | 8.1 | 26 | 0 | 0 |
 | [Concept art](#concept-art) | 209 | 8.9 | 209 | 0 | 0 |
 
@@ -935,61 +935,61 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **6.6** | St Grind | Astra: separate two rotational scrapes with a clear stop | Astra |
 | **6.8** | House Step | Astra: reduce metallic clang, layer grounded wooden knocks | Astra |
 | **6.9** | Ps Drop | Astra: precede broad flat slap with suspended flutter | Astra |
+| **6.9** | Whale Spit | Astra: separate lip pop from a longer projectile whoosh | Astra |
 | **7** | Bw Wrap | Astra: reduce squelch and establish circular rhythm | Astra |
 | **7** | Rover Motor | Astra: soften sharp ticks and warm the whine | Astra |
 | **7.1** | Colossus Wake | Astra: sustain grinding strain before a relaxed release | Astra |
 | **7.1** | Jelly Hoist | Astra: emphasize tightening fibers, reduce hollow mechanical knocks | Astra |
 | **7.2** | Gl Creep | Astra: thicken liquid, add a slow sticky spreading tail | Astra |
 | **7.2** | Jelly Hum | Astra: tame eerie pitch bends and grainy background | Astra |
+| **7.2** | Long Lace | Astra: introduce braided fabric friction and a tension squeak | Astra |
 | **7.2** | Ot Go | Astra: distinguish two paper cracks and remove impact thud | Astra |
 | **7.2** | Ps Flock | Astra: stagger wingbeats and suggest circular movement | Astra |
+| **7.2** | Whale Mill | Astra: add wooden creaking and irregular brittle pepper fractures | Astra |
 | **7.3** | Colossus Hum | Astra: deepen resonance, add subtle stone vibration | Astra |
 | **7.3** | Hydra Shuffle | Astra: emphasize flat slaps and finer feather rustles | Astra |
+| **7.3** | Peak Step | Astra: emphasize foot contact, reduce explosive wash for repetition | Astra |
 | **7.3** | Plant Grow | Astra: distinguish stem growth from leaves unfolding | Astra |
 | **7.3** | Ps Fold | Astra: add distinct crease snaps after each sweep | Astra |
 | **7.3** | Worm Dive | Astra: replace repeated impacts with continuous descending friction | Astra |
+| **7.4** | Df Blow | Astra: expose a strained motor note beneath the broadband roar | Astra |
 | **7.4** | Jelly Down | Astra: soften impact, extend the deflating breath | Astra |
 | **7.4** | Ps Throw | Astra: extend airborne flutter beyond the initial thrust | Astra |
+| **7.4** | Whale Spout | Astra: sustain a forceful upward water jet | Astra |
 | **7.4** | Worm Dig | Astra: break mechanical regularity, layer cascading sand | Astra |
 | **7.5** | Cheer Pop | Astra: scatter individual confetti sounds across the tail | Astra |
+| **7.5** | Long Tap | Astra: sharpen the toe strike, add a leather creak | Astra |
+| **7.5** | Peak Burp | Astra: add molten spit, vary more than pitch across repetitions | Astra |
 | **7.5** | Plant Spit | Astra: sharpen the spit consonant and add airborne saliva | Astra |
 | **7.5** | Robot Roll | Astra: remove conspicuous clunk, smooth rotational fluctuations | Astra |
+| **7.5** | Whale Ahh | Astra: deepen and broaden the voice for whale scale | Astra |
+| **7.5** | Whale Hic | Astra: add a deeper involuntary throat catch for whale scale | Astra |
 | **7.6** | Bw Tug | Astra: emphasize elastic stretching before release | Astra |
 | **7.6** | Colossus Step | Astra: introduce foot contact before the boom | Astra |
 | **7.6** | Gl Snap | Astra: extend recoil slightly, reduce impact weight | Astra |
 | **7.6** | Jelly Charge | Astra: sustain irregular electrical crackles throughout | Astra |
+| **7.7** | Df Stop | Astra: blend hiss into decaying motor | Astra |
+| **7.7** | Df Thud | Astra: add a brief metallic housing rattle | Astra |
 | **7.7** | Gl Dry | Astra: add a granular crumb tick | Astra |
+| **7.7** | Long Run | Astra: separate individual shoe textures and reduce crunchy congestion | Astra |
 | **7.7** | Pen Cross | Astra: reduce fuzzy hiss and reveal paper grain | Astra |
 | **7.7** | Statue Scrape | Astra: reduce mechanical resonance and add crumbling grit | Astra |
+| **7.7** | Whale Suck | Astra: add swirling suction and soften the menacing vocal edge | Astra |
+| **7.8** | Peak Spew | Astra: add explosive onset, thicker viscosity and heat | Astra |
 | **7.8** | Pen Open | Astra: reduce exaggerated final swish | Astra |
 | **7.8** | Pen Word | Astra: lighten the chunky taps and sharpen nib texture | Astra |
 | **7.8** | Snow Roll | Astra: retain more crystalline snow crunch beneath the bass | Astra |
+| **7.8** | Whale Achoo | Astra: deepen the blast and broaden the spray | Astra |
 | **7.9** | Ba Print | Astra: vary each feed, add paper flicks | Astra |
 | **7.9** | Gs Hook | Astra: sharpen steel bite, make debris drier | Astra |
 | **7.9** | House Snore | Astra: add playful chimney rattles and wobblier whistle | Astra |
 | **7.9** | Hydra Tear | Astra: establish a distinct beak grip before tearing | Astra |
+| **7.9** | Long Giggle | Astra: sustain that weight through the higher giggles | Astra |
+| **7.9** | Long Puff | Astra: vary the second puff and deepen the giant's chest | Astra |
 | **7.9** | Ms Pick | Astra: bend growl upward into a grin | Astra |
+| **7.9** | Peak Dizzy | Astra: add subtle rocky throat resonance | Astra |
 | **7.9** | Plant Squeeze | Astra: layer twisting vine friction | Astra |
 | **7.9** | St Peel | Astra: sustain elastic tension before a stronger suction release | Astra |
-| **–** | Df Blow | nobody has judged it yet | computer |
-| **–** | Df Stop | nobody has judged it yet | computer |
-| **–** | Df Thud | nobody has judged it yet | computer |
-| **–** | Long Giggle | nobody has judged it yet | computer |
-| **–** | Long Lace | nobody has judged it yet | computer |
-| **–** | Long Puff | nobody has judged it yet | computer |
-| **–** | Long Run | nobody has judged it yet | computer |
-| **–** | Long Tap | nobody has judged it yet | computer |
-| **–** | Peak Burp | nobody has judged it yet | computer |
-| **–** | Peak Dizzy | nobody has judged it yet | computer |
-| **–** | Peak Spew | nobody has judged it yet | computer |
-| **–** | Peak Step | nobody has judged it yet | computer |
-| **–** | Whale Achoo | nobody has judged it yet | computer |
-| **–** | Whale Ahh | nobody has judged it yet | computer |
-| **–** | Whale Hic | nobody has judged it yet | computer |
-| **–** | Whale Mill | nobody has judged it yet | computer |
-| **–** | Whale Spit | nobody has judged it yet | computer |
-| **–** | Whale Spout | nobody has judged it yet | computer |
-| **–** | Whale Suck | nobody has judged it yet | computer |
 
 <details><summary>447 sounds that are good enough</summary>
 

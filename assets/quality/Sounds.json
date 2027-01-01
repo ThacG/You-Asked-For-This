@@ -4959,7 +4959,44 @@
    "a machine humming",
    "a helicopter"
   ],
-  "like": "ProblemGust"
+  "like": "ProblemGust",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "bfd35c0309be",
+   "mark": 7.4,
+   "marks": {
+    "recognise": 7.6,
+    "mood": 6.8,
+    "body": 7.5,
+    "shape": 8.0,
+    "clean": 7.3
+   },
+   "heard": "industrial blower",
+   "good": "convincing air pressure",
+   "improve": "expose a strained motor note beneath the broadband roar"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "bfd35c0309be",
+   "marks": {
+    "recognise": 3,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like an electric zap 92%, not like a strong fan blowing"
+   ]
+  },
+  "limit": {
+   "stamp": "bfd35c0309be",
+   "tries": 6,
+   "stopped": true,
+   "on": "2027-01-02"
+  }
  },
  "DfClick": {
   "kind": "sound",
@@ -5091,7 +5128,42 @@
    "a siren",
    "a synthesizer chord"
   ],
-  "like": "SwitchOff"
+  "like": "SwitchOff",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "fd5788181270",
+   "mark": 7.7,
+   "marks": {
+    "recognise": 8.1,
+    "mood": 7.8,
+    "body": 7.7,
+    "shape": 7.9,
+    "clean": 7.0
+   },
+   "heard": "engine dying with a sputter",
+   "good": "distinct exhausted hiccup",
+   "improve": "blend hiss into decaying motor"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "fd5788181270",
+   "marks": {
+    "recognise": 9.5,
+    "loud": 8.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  },
+  "limit": {
+   "stamp": "fd5788181270",
+   "tries": 4,
+   "stopped": true,
+   "on": "2027-01-02"
+  }
  },
  "DfThud": {
   "kind": "sound",
@@ -5102,7 +5174,42 @@
    "metal crashing",
    "a bass drum"
   ],
-  "like": "LootThud"
+  "like": "LootThud",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "a0eed4708141",
+   "mark": 7.7,
+   "marks": {
+    "recognise": 6.8,
+    "mood": 7.0,
+    "body": 8.1,
+    "shape": 8.3,
+    "clean": 8.5
+   },
+   "heard": "a heavy suitcase being dropped",
+   "good": "substantial cushioned impact",
+   "improve": "add a brief metallic housing rattle"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "a0eed4708141",
+   "marks": {
+    "recognise": 9.5,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  },
+  "limit": {
+   "stamp": "a0eed4708141",
+   "tries": 6,
+   "stopped": true,
+   "on": "2027-01-02"
+  }
  },
  "DinosaurBreath": {
   "kind": "sound",
@@ -9809,7 +9916,44 @@
    "a monkey screaming",
    "an evil laugh"
   ],
-  "like": "TrollAsk"
+  "like": "TrollAsk",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "1d5158ec1433",
+   "mark": 7.9,
+   "marks": {
+    "recognise": 7.8,
+    "mood": 8.4,
+    "body": 7.1,
+    "shape": 8.1,
+    "clean": 8.0
+   },
+   "heard": "a jovial man chuckling mischievously",
+   "good": "warmer opening chuckles",
+   "improve": "sustain that weight through the higher giggles"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "1d5158ec1433",
+   "marks": {
+    "recognise": 7,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like a witch cackling 82%, not like a goofy creature giggling"
+   ]
+  },
+  "limit": {
+   "stamp": "1d5158ec1433",
+   "tries": 7,
+   "stopped": true,
+   "on": "2027-01-02"
+  }
  },
  "LongLace": {
   "kind": "sound",
@@ -9819,7 +9963,42 @@
    "rustling paper",
    "a whoosh"
   ],
-  "like": "PageFlip1"
+  "like": "PageFlip1",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "289233a6b7a4",
+   "mark": 7.2,
+   "marks": {
+    "recognise": 6.2,
+    "mood": 7.2,
+    "body": 6.3,
+    "shape": 8.0,
+    "clean": 8.3
+   },
+   "heard": "zipper pulled shut",
+   "good": "satisfying tight finish",
+   "improve": "introduce braided fabric friction and a tension squeak"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "289233a6b7a4",
+   "marks": {
+    "recognise": 9.5,
+    "loud": 9.5,
+    "real": 8.5,
+    "clean": 9.5
+   },
+   "faults": []
+  },
+  "limit": {
+   "stamp": "289233a6b7a4",
+   "tries": 8,
+   "stopped": true,
+   "on": "2027-01-02"
+  }
  },
  "LongPuff": {
   "kind": "sound",
@@ -9831,7 +10010,44 @@
    "a dog barking",
    "a whoosh"
   ],
-  "like": "BabySnore"
+  "like": "BabySnore",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "46af11a09819",
+   "mark": 7.9,
+   "marks": {
+    "recognise": 8.7,
+    "mood": 7.4,
+    "body": 7.2,
+    "shape": 8.2,
+    "clean": 8.0
+   },
+   "heard": "exhausted person panting twice",
+   "good": "unmistakable breath effort",
+   "improve": "vary the second puff and deepen the giant's chest"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "46af11a09819",
+   "marks": {
+    "recognise": 3,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like a zombie groaning 99%, not like a big creature panting"
+   ]
+  },
+  "limit": {
+   "stamp": "46af11a09819",
+   "tries": 6,
+   "stopped": true,
+   "on": "2027-01-02"
+  }
  },
  "LongRun": {
   "kind": "sound",
@@ -9842,7 +10058,44 @@
    "heavy footsteps",
    "a horse neighing"
   ],
-  "like": "CrabScuttle"
+  "like": "CrabScuttle",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "17210ee61510",
+   "mark": 7.7,
+   "marks": {
+    "recognise": 8.0,
+    "mood": 7.7,
+    "body": 7.8,
+    "shape": 7.8,
+    "clean": 7.1
+   },
+   "heard": "frantic stampede of boots",
+   "good": "dense overlapping footfalls",
+   "improve": "separate individual shoe textures and reduce crunchy congestion"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "17210ee61510",
+   "marks": {
+    "recognise": 6,
+    "loud": 8.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like bubbles 53%, not like many shoes running"
+   ]
+  },
+  "limit": {
+   "stamp": "17210ee61510",
+   "tries": 6,
+   "stopped": true,
+   "on": "2027-01-02"
+  }
  },
  "LongTap": {
   "kind": "sound",
@@ -9853,7 +10106,42 @@
    "heavy footsteps",
    "a drum hit"
   ],
-  "like": "PadStep"
+  "like": "PadStep",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "94bd3cafc48b",
+   "mark": 7.5,
+   "marks": {
+    "recognise": 6.7,
+    "mood": 7.3,
+    "body": 7.6,
+    "shape": 7.9,
+    "clean": 8.0
+   },
+   "heard": "a chunky foot stamping down",
+   "good": "grounded secondary contact",
+   "improve": "sharpen the toe strike, add a leather creak"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "94bd3cafc48b",
+   "marks": {
+    "recognise": 8,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  },
+  "limit": {
+   "stamp": "94bd3cafc48b",
+   "tries": 8,
+   "stopped": true,
+   "on": "2027-01-02"
+  }
  },
  "LongTrip": {
   "kind": "sound",
@@ -11730,7 +12018,42 @@
    "a person coughing",
    "a cow mooing"
   ],
-  "like": "SnakeGulp"
+  "like": "SnakeGulp",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "837f8241a4c3",
+   "mark": 7.5,
+   "marks": {
+    "recognise": 7.3,
+    "mood": 8.2,
+    "body": 6.7,
+    "shape": 7.6,
+    "clean": 7.8
+   },
+   "heard": "little human belch",
+   "good": "unmistakably comic",
+   "improve": "add molten spit, vary more than pitch across repetitions"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "837f8241a4c3",
+   "marks": {
+    "recognise": 9,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  },
+  "limit": {
+   "stamp": "837f8241a4c3",
+   "tries": 4,
+   "stopped": true,
+   "on": "2027-01-02"
+  }
  },
  "PeakDizzy": {
   "kind": "sound",
@@ -11743,7 +12066,42 @@
    "a trombone",
    "a person talking"
   ],
-  "like": "TrollAsk"
+  "like": "TrollAsk",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "e307c2c84697",
+   "mark": 7.9,
+   "marks": {
+    "recognise": 8.1,
+    "mood": 8.4,
+    "body": 7.0,
+    "shape": 8.1,
+    "clean": 8.0
+   },
+   "heard": "woozy cartoon ghost moaning",
+   "good": "expressive swaying pitch and weary finish",
+   "improve": "add subtle rocky throat resonance"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "e307c2c84697",
+   "marks": {
+    "recognise": 9,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  },
+  "limit": {
+   "stamp": "e307c2c84697",
+   "tries": 6,
+   "stopped": true,
+   "on": "2027-01-02"
+  }
  },
  "PeakHeave": {
   "kind": "sound",
@@ -11881,7 +12239,42 @@
    "slime squishing",
    "a flamethrower"
   ],
-  "like": "ProblemMeteor"
+  "like": "ProblemMeteor",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "17a672978846",
+   "mark": 7.8,
+   "marks": {
+    "recognise": 7.4,
+    "mood": 8.3,
+    "body": 7.1,
+    "shape": 7.8,
+    "clean": 8.4
+   },
+   "heard": "water bubbling through a large pipe",
+   "good": "satisfying rounded glugs",
+   "improve": "add explosive onset, thicker viscosity and heat"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "17a672978846",
+   "marks": {
+    "recognise": 9.5,
+    "loud": 9.5,
+    "real": 9.5,
+    "clean": 9.5
+   },
+   "faults": []
+  },
+  "limit": {
+   "stamp": "17a672978846",
+   "tries": 5,
+   "stopped": true,
+   "on": "2027-01-02"
+  }
  },
  "PeakSplat": {
   "kind": "sound",
@@ -11933,7 +12326,42 @@
    "an explosion",
    "a drum hit"
   ],
-  "like": "KaijuStep"
+  "like": "KaijuStep",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "c4d621da1222",
+   "mark": 7.3,
+   "marks": {
+    "recognise": 7.0,
+    "mood": 6.8,
+    "body": 8.1,
+    "shape": 7.2,
+    "clean": 7.5
+   },
+   "heard": "small explosion scattering rubble",
+   "good": "convincing rocky weight",
+   "improve": "emphasize foot contact, reduce explosive wash for repetition"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "c4d621da1222",
+   "marks": {
+    "recognise": 9,
+    "loud": 9.5,
+    "real": 9.5,
+    "clean": 9.5
+   },
+   "faults": []
+  },
+  "limit": {
+   "stamp": "c4d621da1222",
+   "tries": 4,
+   "stopped": true,
+   "on": "2027-01-02"
+  }
  },
  "PenCross": {
   "kind": "sound",
@@ -19220,7 +19648,44 @@
    "a whoosh",
    "an elephant trumpeting"
   ],
-  "like": "CannonFire"
+  "like": "CannonFire",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "7dc0b13eeef4",
+   "mark": 7.8,
+   "marks": {
+    "recognise": 8.3,
+    "mood": 8.6,
+    "body": 6.8,
+    "shape": 8.6,
+    "clean": 7.8
+   },
+   "heard": "a cartoon animal inhaling and sneezing",
+   "good": "excellent anticipation and splutter",
+   "improve": "deepen the blast and broaden the spray"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "7dc0b13eeef4",
+   "marks": {
+    "recognise": 3,
+    "loud": 9.5,
+    "real": 8.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like a bear growling 84%, not like a huge comic sneeze"
+   ]
+  },
+  "limit": {
+   "stamp": "7dc0b13eeef4",
+   "tries": 7,
+   "stopped": true,
+   "on": "2027-01-02"
+  }
  },
  "WhaleAhh": {
   "kind": "sound",
@@ -19233,7 +19698,44 @@
    "an elephant trumpeting",
    "a man shouting"
   ],
-  "like": "YetiRoar"
+  "like": "YetiRoar",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "0c176859f2e1",
+   "mark": 7.5,
+   "marks": {
+    "recognise": 8.3,
+    "mood": 7.8,
+    "body": 6.5,
+    "shape": 8.4,
+    "clean": 8.0
+   },
+   "heard": "man gasping dramatically before sneezing",
+   "good": "convincing anticipation",
+   "improve": "deepen and broaden the voice for whale scale"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "0c176859f2e1",
+   "marks": {
+    "recognise": 3,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like a crocodile hissing 74%, not like a big voice about to sneeze"
+   ]
+  },
+  "limit": {
+   "stamp": "0c176859f2e1",
+   "tries": 9,
+   "stopped": true,
+   "on": "2027-01-02"
+  }
  },
  "WhaleCrumb": {
   "kind": "sound",
@@ -19283,7 +19785,42 @@
    "a frog croaking",
    "a person coughing"
   ],
-  "like": "SlimeBlorp"
+  "like": "SlimeBlorp",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "4eaf6af5c3e7",
+   "mark": 7.5,
+   "marks": {
+    "recognise": 7.6,
+    "mood": 8.8,
+    "body": 6.5,
+    "shape": 8.1,
+    "clean": 8.7
+   },
+   "heard": "cartoon underwater gulp",
+   "good": "charming bubbly pitch jump",
+   "improve": "add a deeper involuntary throat catch for whale scale"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "4eaf6af5c3e7",
+   "marks": {
+    "recognise": 9.5,
+    "loud": 9.5,
+    "real": 8.5,
+    "clean": 9.5
+   },
+   "faults": []
+  },
+  "limit": {
+   "stamp": "4eaf6af5c3e7",
+   "tries": 4,
+   "stopped": true,
+   "on": "2027-01-02"
+  }
  },
  "WhaleMill": {
   "kind": "sound",
@@ -19294,7 +19831,44 @@
    "biting and chewing",
    "rocks falling"
   ],
-  "like": "PencilTick1"
+  "like": "PencilTick1",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "87239c66bb6c",
+   "mark": 7.2,
+   "marks": {
+    "recognise": 6.8,
+    "mood": 7.4,
+    "body": 6.5,
+    "shape": 7.8,
+    "clean": 7.6
+   },
+   "heard": "ratchet rapidly clicking",
+   "good": "crunchy rotational rhythm",
+   "improve": "add wooden creaking and irregular brittle pepper fractures"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "87239c66bb6c",
+   "marks": {
+    "recognise": 3,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like a bear growling 100%, not like a pepper mill being turned"
+   ]
+  },
+  "limit": {
+   "stamp": "87239c66bb6c",
+   "tries": 7,
+   "stopped": true,
+   "on": "2027-01-02"
+  }
  },
  "WhaleSlurp": {
   "kind": "sound",
@@ -19387,7 +19961,44 @@
    "a person coughing",
    "water splashing"
   ],
-  "like": "TornadoFling"
+  "like": "TornadoFling",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "53a4c172ae69",
+   "mark": 6.9,
+   "marks": {
+    "recognise": 6.7,
+    "mood": 8.0,
+    "body": 6.1,
+    "shape": 6.8,
+    "clean": 7.0
+   },
+   "heard": "short sputtering raspberry",
+   "good": "comic wet attack",
+   "improve": "separate lip pop from a longer projectile whoosh"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "53a4c172ae69",
+   "marks": {
+    "recognise": 3,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like an electric zap 77%, not like something big spitting"
+   ]
+  },
+  "limit": {
+   "stamp": "53a4c172ae69",
+   "tries": 7,
+   "stopped": true,
+   "on": "2027-01-02"
+  }
  },
  "WhaleSpout": {
   "kind": "sound",
@@ -19398,7 +20009,44 @@
    "a whoosh",
    "steam hissing"
   ],
-  "like": "ProblemSplash"
+  "like": "ProblemSplash",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "b9a1f392ff50",
+   "mark": 7.4,
+   "marks": {
+    "recognise": 6.8,
+    "mood": 8.0,
+    "body": 7.2,
+    "shape": 7.1,
+    "clean": 7.8
+   },
+   "heard": "a splash, a clunk and cartoon bubbles",
+   "good": "playful descending droplets",
+   "improve": "sustain a forceful upward water jet"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "b9a1f392ff50",
+   "marks": {
+    "recognise": 3,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like a cannon 95%, not like a whale blowing water"
+   ]
+  },
+  "limit": {
+   "stamp": "b9a1f392ff50",
+   "tries": 6,
+   "stopped": true,
+   "on": "2027-01-02"
+  }
  },
  "WhaleSuck": {
   "kind": "sound",
@@ -19410,7 +20058,44 @@
    "a machine humming",
    "a fan"
   ],
-  "like": "TornadoLift"
+  "like": "TornadoLift",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "25f856fd3928",
+   "mark": 7.7,
+   "marks": {
+    "recognise": 8.1,
+    "mood": 6.7,
+    "body": 8.4,
+    "shape": 8.7,
+    "clean": 7.7
+   },
+   "heard": "a huge creature drawing breath",
+   "good": "excellent rising anticipation",
+   "improve": "add swirling suction and soften the menacing vocal edge"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "25f856fd3928",
+   "marks": {
+    "recognise": 6,
+    "loud": 9.5,
+    "real": 9.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like a bear growling 81%, not like a huge rising suction of air"
+   ]
+  },
+  "limit": {
+   "stamp": "25f856fd3928",
+   "tries": 7,
+   "stopped": true,
+   "on": "2027-01-02"
+  }
  },
  "Whistle": {
   "kind": "sound",
