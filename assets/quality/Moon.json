@@ -670,6 +670,36 @@
      "stamp": "8c95ed9e4de4"
     }
    ]
+  },
+  "RoverWheel": {
+   "picture": "Concept_Moon_Models1.png",
+   "class": "normal",
+   "most": 1400,
+   "turn": -38,
+   "hangs": true,
+   "box": [
+    0.80566,
+    0.03906,
+    0.97656,
+    0.30208
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.5,
+      "detail": 8.2,
+      "surface": 8.3,
+      "clean": 8.2
+     },
+     "faults": [
+      "The pale wire stands a little off the tyre, seen from very close only"
+     ],
+     "stamp": "1dfb14004514"
+    }
+   ]
   }
  }
 }

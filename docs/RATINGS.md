@@ -18,12 +18,12 @@ Everything in the game with its rating, worst first. Written by `scripts/quality
 | | How many | Average | Good (8 and up) | Make again (below 6) | Not judged |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | [Places](#places) | 29 | 8.5 | 29 | 0 | 0 |
-| [Characters](#characters) | 108 | 8.3 | 108 | 0 | 0 |
-| [Models](#models) | 1404 | 8.2 | 1160 | 0 | 0 |
+| [Characters](#characters) | 109 | 8.3 | 109 | 0 | 0 |
+| [Models](#models) | 1405 | 8.2 | 1161 | 0 | 0 |
 | [Screens](#screens) | 35 | 8.7 | 35 | 0 | 0 |
 | [Effects](#effects) | 13 | 8.3 | 13 | 0 | 0 |
 | [Film](#film) | 1 | 8.0 | 1 | 0 | 0 |
-| [Sounds](#sounds) | 376 | 8.3 | 373 | 0 | 0 |
+| [Sounds](#sounds) | 378 | 8.3 | 373 | 0 | 2 |
 | [Music](#music) | 26 | 8.1 | 26 | 0 | 0 |
 | [Concept art](#concept-art) | 172 | 9.0 | 172 | 0 | 0 |
 
@@ -113,7 +113,7 @@ Animals, monsters and things to catch. Pictures: [1](../assets/previews/sheets/C
 | **8.2** | Rat | no fur, only a soft surface, hard edge around the belly, whiskers short, sterner look than the picture | gate |
 | **8.2** | Scarecrow | no crossbar, and only little straw at the hat | gate |
 | **8.2** | Star | burnt tips in three clear bands instead of a soft fade, no halo of its own, the light has to come from the game | gate |
-| **8.2** | Tornado | Ends of loose strands are cut sharply, and the top is a flat lid from above | gate |
+| **8.2** | Tornado Suck | the cheeks are one wide form and less round than the two in the picture; strands look like layered clay; raised brows stand a little off the head at their outer ends | gate |
 | **8.2** | Winner Podium | Lower than in the picture so that it can be climbed, wear is mostly on top | gate |
 | **8.2** | Yeti | Slimmer with a smaller head than the squat figure in the picture, because the joints are fixed. Fur locks are coarse and the scarf has no knitted stitches. | gate |
 | **8.2** | Zombie | Slimmer with a smaller head than the squat figure in the picture, because the joints are fixed. Hair is spiky and the shirt is cleaner than in the picture. | gate |
@@ -159,6 +159,7 @@ Animals, monsters and things to catch. Pictures: [1](../assets/previews/sheets/C
 | **8.4** | Potato | Skin is smoother than the crusty peel of the picture, steam is two solid white ribbons | gate |
 | **8.4** | Santa | beard in strips instead of one wavy mass, trim faceted and flat, sack ends as a strap over the shoulder | gate |
 | **8.4** | Snake | The coils are wider and less even than the neat ring in the picture | gate |
+| **8.4** | Tornado | the strands look like layered clay, the picture has soft hairy cloud; the dust has to soften the outline in the game | gate |
 | **8.4** | Train | Smoke is one lump and the face is dark wood | gate |
 | **8.4** | Trophy | Gold is darker than in the picture, short legs | gate |
 | **8.4** | Umbrella | face sits in the shadow of the canopy and is hidden from above, canopy a little flatter, cheeks missing | gate |
@@ -743,7 +744,7 @@ Average 8.6
 | Mark | Models |
 | ---: | --- |
 | **8.3** | Crater Rim, Moon Rock A, Moon Rock B |
-| **8.4** | Glass Tunnel |
+| **8.4** | Glass Tunnel, Rover Wheel |
 | **8.5** | Base Dome, Air Lock, Oxygen Tank, Strap Crate, Walk Plate, Shy Alien |
 | **8.6** | Wheels, Dish, Moon Drill, Landing Lamp |
 | **8.7** | Moon Rover, Solar Panel, Radar Dish, Crystal Cluster |
@@ -863,6 +864,8 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **7.5** | Robot Roll | Astra: remove conspicuous clunk, smooth rotational fluctuations | Astra |
 | **7.7** | Statue Scrape | Astra: reduce mechanical resonance and add crumbling grit | Astra |
 | **7.8** | Snow Roll | Astra: retain more crystalline snow crunch beneath the bass | Astra |
+| **–** | Rover Motor | nobody has judged it yet | computer |
+| **–** | Tractor Motor | nobody has judged it yet | computer |
 
 <details><summary>373 sounds that are good enough</summary>
 

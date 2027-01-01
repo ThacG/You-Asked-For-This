@@ -10746,6 +10746,17 @@
    "improve": "soften crackly transients, vary motor cycles // introduce independent ventilation fluctuations // smooth fluttering texture, vary mechanical cycles"
   }
  },
+ "RoverMotor": {
+  "kind": "loop",
+  "words": "a small electric buggy motor humming while it drives",
+  "like": "FireLoop",
+  "brief": "The motor of a toy-like moon buggy, steady hum with a little gravel",
+  "kin": [
+   "a machine humming",
+   "a car engine revving",
+   "a truck driving"
+  ]
+ },
  "SandDig": {
   "kind": "sound",
   "brief": "digging in dry sand with the hands",
@@ -13726,6 +13737,36 @@
     "clean": 9.5
    },
    "faults": []
+  }
+ },
+ "TractorMotor": {
+  "kind": "loop",
+  "words": "an old tractor engine chugging",
+  "like": "FireLoop",
+  "brief": "An old farm tractor chugging steadily, friendly and a bit rattly",
+  "kin": [
+   "a truck driving",
+   "a car engine revving",
+   "a motorcycle",
+   "a machine humming"
+  ],
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "2b9a1ab80a72",
+   "mark": 8.2,
+   "marks": {
+    "recognise": 9.0,
+    "mood": 7.5,
+    "body": 8.4,
+    "shape": 8.3,
+    "clean": 8.0
+   },
+   "heard": "old tractor rattling at idle",
+   "good": "unmistakable rhythmic piston chatter",
+   "improve": "round sharp knocks for friendlier character"
   }
  },
  "TrollAsk": {

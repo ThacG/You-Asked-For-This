@@ -392,12 +392,18 @@ def wheel(side):
         for i in range(5):
             a = 2 * pi * i / 5
             bulb((cos(a) * .85, sin(a) * .85, .6), .13, IRONS)
+    with at((0, 0, 0), (0, -90 * side, 0)):                  # the back, seen when it steers
+        lathe([(1.14, 0), (1.14, .46), (.95, .38), (.45, .38), (.4, .62), (0, .62)], [INK, INK, IRONS, INK, IRONS], n=12, angle=35)
 
 
 def wheels():
     for x, y in HUBS:
         with at((x, y, WHEEL)):
             wheel(1 if x > 0 else -1)
+
+
+def roverwheel():
+    wheel(1)                                                 # one alone around its axle, so that VehicleController can turn and steer each of the four
 
 
 def moonrover():
@@ -477,4 +483,4 @@ def moonrover():
         rbox((s * 2.62, 4.5, 4.15), (.6, 1.7, .85), DARKL if s < 0 else ORANGED, .12, .1, seg=2, bseg=1)
 
 
-MODELS = {"FreightRocket": freightrocket, "LunarLander": lunarlander, "MoonRover": moonrover, "Wheels": wheels}
+MODELS = {"FreightRocket": freightrocket, "LunarLander": lunarlander, "MoonRover": moonrover, "Wheels": wheels, "RoverWheel": roverwheel}

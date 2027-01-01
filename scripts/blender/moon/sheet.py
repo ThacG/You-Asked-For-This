@@ -12,6 +12,7 @@ GlassTunnel normal 858 118 1225 322 40
 AirLock normal 1290 65 1570 330 28
 MoonRover normal 1650 45 2000 348 -38
 Wheels normal 1650 45 2000 348 -38
+RoverWheel normal 1650 45 2000 348 -38
 SolarPanel small 90 390 385 625 -25
 RadarDish normal 510 340 750 632 30
 Dish normal 510 340 750 632 30
@@ -29,8 +30,8 @@ Telescope small 905 895 1160 1145 -40
 WalkPlate small 1278 968 1600 1135 35
 ShyAlien normal 1760 920 1905 1135 -15
 """
-LIMIT = {'Wheels': 5000, 'Dish': 4000}      # parts of their own
-HANGS = ('Wheels', 'Dish', 'MoonRover')     # parts of their own, and the body of the rover that stands on its wheels
+LIMIT = {'Wheels': 5000, 'RoverWheel': 1400, 'Dish': 4000}      # parts of their own
+HANGS = ('Wheels', 'RoverWheel', 'Dish', 'MoonRover')     # parts of their own, and the body of the rover that stands on its wheels
 MORE = {'FreightRocket': {'over': 4.6}, 'BaseDome': {'over': 1.1}, 'BlankFlag': {'over': .65}, 'CraterRim': {'over': .8}}     # porch, foot, pebbles; the ramp lies flat on the ground in front of the hold
 models = {}
 for line in rows.strip().splitlines():

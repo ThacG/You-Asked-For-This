@@ -77,6 +77,18 @@
    "turn": -38,
    "hangs": true
   },
+  "RoverWheel": {
+   "class": "normal",
+   "most": 1400,
+   "px": [
+    1650,
+    45,
+    2000,
+    348
+   ],
+   "turn": -38,
+   "hangs": true
+  },
   "SolarPanel": {
    "class": "small",
    "most": 1500,
