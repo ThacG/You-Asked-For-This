@@ -222,7 +222,7 @@ end
 
 -- What says that time is running out, in every place something of its own: a sound, how often, and how many seconds lie between.
 local CUES = {
-	School = { "ClosingSchool", 1, 0 }, Hospital = { "OfferChime", 2, 1.6 }, Prison = { "ClosingPrison", 1, 0 }, Mansion = { "ClosingMansion", 1, 0 },
+	School = { "ClosingSchool", 1, 0 }, Hospital = { "ClosingHospital", 1, 0 }, Prison = { "ClosingPrison", 1, 0 }, Mansion = { "ClosingMansion", 1, 0 },
 	Station = { "ClosingStation", 1, 0 }, Hotel = { "ClosingHotel", 1, 0 }, Museum = { "ClosingMuseum", 1, 0 }, Backrooms = { "ClosingBackrooms", 1, 0 },
 	Beach = { "ClosingBeach", 1, 0 }, Circus = { "ClosingCircus", 1, 0 }, Castle = { "ClosingCastle", 1, 0 }, Cavern = { "ClosingCavern", 1, 0 },
 	Forest = { "ClosingForest", 1, 0 }, Desert = { "ClosingDesert", 1, 0 }, Graveyard = { "ClosingGraveyard", 1, 0 }, Farm = { "ClosingFarm", 1, 0 },
