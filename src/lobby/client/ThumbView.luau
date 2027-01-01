@@ -21,7 +21,9 @@ function ThumbView.open(gui: ScreenGui, data: Data): () -> ()
 	local me = Players.LocalPlayer
 	local links: { RBXScriptConnection } = {}
 	-- The world stays visible and quiet: this field takes every touch beside the buttons.
-	local field = make("TextButton", { Name = "ThumbField", Size = UDim2.fromScale(1, 1), BackgroundColor3 = CUT.Ink, BackgroundTransparency = 0.45, Text = "", AutoButtonColor = false, Selectable = false, Modal = true }, gui)
+	local field = make("TextButton", { Name = "ThumbField", Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1, Text = "", AutoButtonColor = false, Selectable = false, Modal = true }, gui)
+	gui.ClipToDeviceSafeArea = false -- the shade also lies beside the notch
+	make("Frame", { Name = "Shade", Position = UDim2.fromOffset(-300, -300), Size = UDim2.new(1, 600, 1, 600), BackgroundColor3 = CUT.Ink, BackgroundTransparency = 0.45 }, field)
 	field:SetAttribute("Sfx", "")
 	local jump = make("Frame", { Name = "Jump", AnchorPoint = Vector2.new(0.5, 0.5), BackgroundColor3 = CUT.White, BackgroundTransparency = 0.75 }, field)
 	make("UICorner", { CornerRadius = UDim.new(0.5, 0) }, jump)
@@ -137,10 +139,10 @@ function ThumbView.open(gui: ScreenGui, data: Data): () -> ()
 		jump.Position, jump.Size = UDim2.new(1, -x, 1, -y), UDim2.fromOffset(round * 2, round * 2)
 	end
 
-	Kit.press(sheet, "-", 18, 52, 62, 44, CUT.Sky, CUT.Ink, 30, function()
+	Kit.press(sheet, "-", 18, 52, 62, 44, CUT.Sky, CUT.Ink, 46, function()
 		grow(-10)
 	end).key.Name = "Smaller"
-	Kit.press(sheet, "+", 90, 52, 62, 44, CUT.Sky, CUT.Ink, 30, function()
+	Kit.press(sheet, "+", 90, 52, 62, 44, CUT.Sky, CUT.Ink, 38, function()
 		grow(10)
 	end).key.Name = "Larger"
 	Kit.press(sheet, "AS BEFORE", 164, 52, 118, 44, CUT.Grey, CUT.Ink, 17, function()

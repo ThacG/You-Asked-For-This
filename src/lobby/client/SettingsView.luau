@@ -319,7 +319,7 @@ function SettingsView.new(gui: ScreenGui, data: Data): View
 					table.insert(options, { value = option.id, name = option.name, color = CUT.Sun })
 				end
 				paint = chips(base, setting, options)
-			elseif setting.kind == "Key" then
+			elseif setting.kind == "Key" or setting.kind == "Pad" then
 				paint = keycap(base, setting)
 			else
 				paint = slider(base, setting)

@@ -549,7 +549,11 @@ return function(theatre: any, run: any, server: any, common: any, Party: any, Ro
 		here.stores.Profiles = { User_1 = { xp = 5, stats = { places = { Beach = 1 } }, index = { [Index.page("Castle").entries[1]] = { 1, 5, 9 } } } }
 		local ann = here.join(1, "Ann"); here.run(3)
 		local index = here.ask(ann, "Mine").career.index
-		eq(index.more, true)
+		local places = 0
+		for _, one in Index.Pages do
+			places += if one.place then 1 else 0
+		end
+		eq(index.more, places - 2); eq(index.pages.Beach.times, 1); eq(index.pages.Beach.face, nil); eq(index.pages.Castle.times, 0); eq(index.pages.Castle.face, Index.page("Castle").entries[1]); eq(index.pages.General.times, nil)
 		for _, one in Index.Pages do
 			eq(index.pages[one.id] ~= nil, one.place == nil or one.id == "Beach" or one.id == "Castle", one.id)
 		end

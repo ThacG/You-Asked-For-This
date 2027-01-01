@@ -20,13 +20,20 @@ end
 function Career.view(profile: Shop.Profile): { [string]: any }
 	local view: any = Career.state(profile)
 	local have, of = Index.count(profile.index)
-	local pages, more = {}, false -- more: there are places they have not been to. Which ones and how many is a secret
+	local pages, more = {}, 0 -- more: how many places they have not been to. Which ones is a secret
 	for _, page in Index.Pages do
 		if Index.known(profile.index, profile.stats.places, page.id) then
 			local mine, all = Index.count(profile.index, page.id)
-			pages[page.id] = { have = mine, of = all }
+			local one: any = { have = mine, of = all }
+			if page.place then -- for its card on the page of the maps: how often they worked there and the rarest thing they have from it
+				one.times = math.floor(tonumber((profile.stats.places or {})[page.place]) or 0)
+				for _, entry in page.entries do -- they are sorted by rarity
+					one.face = if profile.index[entry] then entry else one.face
+				end
+			end
+			pages[page.id] = one
 		else
-			more = true
+			more += 1
 		end
 	end
 	view.rank = Levels.Ranks[view.rank].id

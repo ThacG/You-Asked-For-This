@@ -119,7 +119,7 @@ local function startIndex()
 	local pages: { [string]: any } = {}
 	local rev = -1
 	local function turn(id: string)
-		if pages[id] or id == IndexView.Dark then
+		if pages[id] or id == IndexView.Maps then
 			task.defer(function()
 				view.draw(pages[id])
 			end)
