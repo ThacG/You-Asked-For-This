@@ -610,8 +610,10 @@ local function walk(now: number)
 	end
 	if car then
 		if carrier or not ObjectiveService.Catchable() then
-			CreatureService.Unconfine()
-			mine:SetAttribute("Racing", nil)
+			if mine:GetAttribute("Racing") ~= nil then -- only what it confined itself: until it can be caught it belongs to the task, which moves it
+				CreatureService.Unconfine()
+				mine:SetAttribute("Racing", nil)
+			end
 			return
 		end
 		CreatureService.Confine()
@@ -1299,7 +1301,7 @@ function ContractService.Step(crew: { Player }, now: number): string?
 	Guard.run("Wriggle", wriggle, now)
 	Guard.run("Problem", ProblemService.Step, now)
 	if not Depth.Locked() then
-		Guard.run("Trick", TrickService.Step, now, ContractService.Target(), carrier)
+		Guard.run("Trick", TrickService.Step, now, ContractService.Target(), carrier, ObjectiveService.Owns())
 	end
 	Guard.run("Strike", StrikeService.Step, now)
 	Guard.run("Curse", CurseService.Step, now)

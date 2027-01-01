@@ -39,7 +39,7 @@ TrickService.Fall = nil :: ((Grid.Point) -> ())? -- the star comes down somewher
 
 type Mess = { part: BasePart, kind: string, x: number, z: number, radius: number, over: number }
 type Job = {
-	row: Tricks.Trick, name: string, map: any, model: Model, worth: number, messes: { Mess }, random: Random, mode: string,
+	owned: boolean?, row: Tricks.Trick, name: string, map: any, model: Model, worth: number, messes: { Mess }, random: Random, mode: string,
 	at: { x: number, z: number }, readyAt: number, busy: { [Player]: number }, -- readyAt: when it can do it again. busy: who cannot grab it yet
 	count: number, ran: number, held: { [Player]: number }, warned: boolean, loot: number?, last: number,
 	floor: Grid.Floor?, pulled: { [number]: { part: BasePart } }, creeping: { [Instance]: boolean }, -- the magnet
@@ -1003,6 +1003,9 @@ function always.Falls(now, clock)
 		lamp.Name, lamp.Range, lamp.Brightness, lamp.Color = "Shine", now.row.light, 1.6, Color3.fromHex("FFE9A0")
 		lamp.Parent = now.model.PrimaryPart
 	end
+	if now.owned then -- it stays where the task needs it, and it goes on glowing
+		return
+	end
 	local state = now.star :: Toys.Star
 	local held = now.carrier ~= nil
 	if held then
@@ -1163,11 +1166,12 @@ function TrickService.Lift(player: Player): boolean
 end
 
 -- Ten times a second. state is ContractService.Target().
-function TrickService.Step(clock: number, state: string, carrier: Player?)
+function TrickService.Step(clock: number, state: string, carrier: Player?, owned: boolean?) -- owned: the task moves it, see ObjectiveService.Owns
 	local now = job
 	if not now then
 		return
 	end
+	now.owned = owned == true
 	local trick = now.row.trick
 	local look = CreatureService.Look()
 	for i = #now.messes, 1, -1 do

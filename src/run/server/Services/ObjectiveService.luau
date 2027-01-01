@@ -478,6 +478,11 @@ function ObjectiveService.Catchable(): boolean
 	return scene == nil or scene.state.stage == "Carry"
 end
 
+-- Does the task decide where the thing is? Then nothing else may move it.
+function ObjectiveService.Owns(): boolean
+	return scene ~= nil and scene.state.stage ~= "Carry" and not scene.state.row.live
+end
+
 -- What the tools of the rack do for the task, see RackService. Nobody has to have one.
 -- name: what this player has, or nothing. quiet: the cover lies over their parcel.
 function ObjectiveService.Gear(userId: number, name: string?, quiet: boolean)

@@ -162,6 +162,14 @@ return function(theatre: any): string
 	check("a star that goes out is dark on every screen", said("Ann StarOut") >= 1 and said("Ann StarFell") >= 1)
 	check("and its body on the server never shows", model.PrimaryPart.Transparency ~= 0 or model.PrimaryPart.Transparency == nil)
 	Tricks.Unload()
+	carry("Star")
+	table.clear(told)
+	for _ = 1, 4000 do
+		here.run(0.1)
+		Tricks.Step(here.workspace:GetServerTimeNow(), "Loose", nil, true)
+	end
+	check("while a task moves it, a star neither falls nor goes out", said("Ann StarOut") == 0 and said("Ann StarFell") == 0)
+	Tricks.Unload()
 	map.plan = plain
 
 	-- The three problems.
