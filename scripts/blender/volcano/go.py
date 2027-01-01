@@ -4,9 +4,10 @@ from pathlib import Path
 sys.dont_write_bytecode = True
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
-OUT = ROOT / 'assets/.local/CapsuleRun/Volcano'
 sys.path[:0] = [str(HERE.parent / 'city'), str(ROOT / 'scripts/materials'), str(ROOT / 'scripts/quality')]
 import bake, gate, tones  # noqa: E401,E402
+bake.LOCAL = gate.LOCAL                                                # the main folder, also from a worktree
+OUT = gate.LOCAL / 'CapsuleRun/Volcano'
 sys.path.insert(0, str(HERE))
 import paints  # noqa: E402,F401
 sys.path.insert(1, str(HERE.parent / 'farm'))

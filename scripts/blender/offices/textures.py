@@ -1,5 +1,5 @@
 """Tiled pictures of the office hall: wallpapers and floors to choose from, felt, planks and the wood of the drawer. 512 pixels each, made from the
-photos in assets/.local/Materials. Usage: python textures.py <folder>"""
+photos in assets/.local/Materials. Usage: python textures.py <folder> [names]"""
 import pathlib
 import sys
 
@@ -7,7 +7,10 @@ import cv2
 import numpy as np
 
 ROOT = pathlib.Path(__file__).resolve().parents[3]
-PHOTOS, N = ROOT/"assets/.local/Materials", 512
+sys.path.append(str(ROOT/"scripts/quality"))
+import gate                                                     # knows where the files outside Git are, also from a worktree
+
+PHOTOS, N = gate.LOCAL/"Materials", 512
 
 
 def colour(h):
@@ -219,7 +222,175 @@ def panels():
     return im
 
 
+def lit(high, strength=1.):
+    """Light from the top left over a surface of this height in pixels, around 1. Goes around the seams."""
+    gx, gy = (np.roll(high, -1, 1)-np.roll(high, 1, 1))/2, (np.roll(high, -1, 0)-np.roll(high, 1, 0))/2
+    return 1+strength*(gx*.5+gy*.8)/np.sqrt(gx**2+gy**2+1)
+
+
+def blurred(a, by):
+    return cv2.GaussianBlur(np.tile(a, (3, 3)), (0, 0), by)[N:2*N, N:2*N]
+
+
+def around(x, y, cx, cy):
+    """How far every pixel is from this place, across the seams too."""
+    return (x-cx+N/2) % N-N/2, (y-cy+N/2) % N-N/2
+
+
+def padded():
+    """Quilted leather: diamonds with a button at every corner, and folds that run into the buttons."""
+    y, x = np.mgrid[0:N, 0:N].astype("f")
+    w, h = 128, N/3                                                             # one diamond: 2 studs wide, 2.67 high
+    u, v = x/w+y/h, x/w-y/h
+    a, b = np.abs(np.sin(np.pi*u)), np.abs(np.sin(np.pi*v))                     # 0 along the folds
+    high, fold = 30*(a*b)**.42, np.minimum(a, b)
+    i, j = np.round(u), np.round(v)
+    bx, by = (i+j)*w/2, (i-j)*h/2                                              # the nearest corner
+    r = np.hypot(x-bx, y-by)
+    im = colour("A8584A")*(lit(blurred(high, 1.6), .38)*(.76+.2*np.clip(high/24, 0, 1)))[..., None]
+    im *= ((1-.34*np.exp(-(fold/.07)**2))*(1-.45*np.exp(-(r/15)**2))*(1+.035*waves(91, 70)))[..., None]*(1+.05*grain("brown_leather"))
+    knob = np.clip(8.5-r, 0, 1)[..., None]
+    dome = (.98+.3*(-(x-bx)*.5-(y-by)*.8)/8.5)*(1-.2*np.clip((r-5.5)/3, 0, 1))
+    return im*(1-knob)+colour("8C4438")*dome[..., None]*knob
+
+
+def logs():
+    """Six round logs on top of each other, with clay in the joints, knots, and places where two logs meet."""
+    rng, im, k = np.random.default_rng(17), np.zeros((N, N, 3), "f"), 6
+    photo = [grain("oak_veneer_01", turn=True), grain("dark_wood")]
+    clay = colour("7C5F4B")*(1+.1*grain("concrete_floor_worn_001"))
+    for n in range(k):
+        y0, y1 = round(n*N/k), round((n+1)*N/k)
+        h = y1-y0
+        t = ((np.arange(h)+.5)/h*2-1)[:, None]                                 # -1 at the top of a log, 1 at its bottom
+        wave = [waves(200+2*n+s, 90)[0][None]*2.2/h for s in (0, 1)]
+        t = t*1.07+np.where(t > 0, wave[0], wave[1])
+        body = np.clip((1-np.abs(t))*h/5, 0, 1)[..., None]
+        shade = .34+.74*np.sqrt(np.clip(1-t**2, 0, 1))-.30*np.clip(t, -1, 1)     # round, light from above
+        log = colour(("9A6238", "A56C40", "8F5932")[n % 3])*shade[..., None]*(1+.16*np.roll(photo[n % 2], int(rng.integers(N)), 1)[y0:y1])
+        for _ in range(2):
+            cx, cy, r = int(rng.integers(N)), h*rng.uniform(.34, .62), rng.uniform(5, 9)
+            d = np.hypot(((np.arange(N)-cx+N/2) % N-N/2)[None]/1.5, np.arange(h)[:, None]-cy)/r
+            log *= (1-.42*np.exp(-d**4)-.16*np.exp(-((d-1.5)/.3)**2))[..., None]
+        end = np.abs((np.arange(N)-(n*197+60) % N+N/2) % N-N/2)[None, :, None]
+        log *= 1-.6*np.exp(-(end/2.2)**2)+.1*np.exp(-((end-6)/2.5)**2)
+        im[y0:y1] = log*body+clay[y0:y1]*(.62+.25*np.abs(t)[..., None])*(1-body)
+    return im
+
+
+def cells(seed, count, warp=0.):
+    """A plane cut into pieces, without a seam: which piece, how far to the nearest border in pixels, and a number from 0 to 1 for each piece."""
+    rng = np.random.default_rng(seed)
+    p = rng.uniform(0, N, (count, 2))
+    for _ in range(12):                                                        # pushed apart, so that they are about equally large
+        d = (p[:, None]-p[None]+N/2) % N-N/2
+        r = np.linalg.norm(d, axis=2)+np.eye(count)*1e9
+        p = (p+(d/r[..., None]*np.clip(N/count**.5-r, 0, None)[..., None]*.25).sum(1)) % N
+    y, x = np.mgrid[0:N, 0:N].astype("f")
+    if warp:
+        x, y = x+warp*waves(seed+1, 22), y+warp*waves(seed+2, 22)
+    d = np.stack([np.hypot(*around(x, y, *q)) for q in p])
+    two = np.sort(np.partition(d, 1, 0)[:2], 0)
+    who = d.argmin(0)
+    return who, (two[1]-two[0])/2, rng.uniform(0, 1, count)[who]
+
+
+def glacier():
+    """Ice in large, soft pieces, with white lines inside and a few bubbles that have waited for a long time."""
+    who, edge, _ = cells(5, 11)
+    rng = np.random.default_rng(6)
+    y, x = np.mgrid[0:N, 0:N].astype("f")
+    way = rng.uniform(0, 2*np.pi, 11)[who]                                      # every piece is cut another way, and a little lighter to one side
+    px, py = (np.sin(2*np.pi*x/N+way), np.cos(2*np.pi*y/N+way))
+    im = colour("CDE6F0")*(1+.055*px*np.cos(way)+.055*py*np.sin(way)+.10*(rng.uniform(0, 1, 11)[who]-.5))[..., None]
+    layer = np.clip(.5+.5*np.sin(2*np.pi*2*y/N+1.6*waves(7, 70)), 0, 1)*np.clip(.5+.5*waves(8, 85), 0, 1)     # years of snow, pressed blue
+    im = im*(1-.5*layer[..., None])+colour("8DBFDC")*.5*layer[..., None]
+    _, fine, _ = cells(15, 38)
+    line = np.exp(-(edge/1.3)**2)*(.3+.45*np.clip(.5+waves(9, 40), 0, 1))+.16*np.exp(-(edge/9)**2)
+    for a in (np.clip(line, 0, .8), .34*np.exp(-(fine/.9)**2)*np.clip(waves(10, 45), 0, 1), .22*veins(51, 70, .03)):
+        im = im*(1-a[..., None])+colour("F3FBFF")*a[..., None]
+    for _ in range(26):
+        cx, cy, r = rng.uniform(0, N), rng.uniform(0, N), rng.uniform(1.6, 4.6)
+        d, spark = np.hypot(*around(x, y, cx, cy)), np.hypot(*around(x, y, cx-r*.35, cy-r*.35))
+        ring = (.5*np.exp(-((d-r)/.9)**2)+.5*np.exp(-(spark/(r*.3))**2))[..., None]
+        im = im*(1-ring)+colour("FBFFFF")*ring
+    return im*(1+.02*grain("white_plaster_02"))
+
+
+def sand():
+    """A beach after the tide: low ripples, grains, three shells and a starfish."""
+    y, x = np.mgrid[0:N, 0:N].astype("f")
+    phase = (y*14/N+x*2/N)*2*np.pi+3.6*waves(61, 75)+.9*waves(62, 24)
+    ripple = (np.sin(phase)+.28*np.sin(2*phase+.9))*np.clip(.55+.6*waves(63, 80), .08, 1)
+    dust = blurred(np.random.default_rng(66).normal(size=(N, N)).astype("f"), .6)
+    im = colour("E6C88C")*(lit(ripple*3.1, .17)*(1+.03*waves(64, 90))*(1+.045*dust/dust.std()))[..., None]*(1+.055*grain("coast_sand_01"))
+    big = 4                                                                    # drawn four times as large, for soft edges
+
+    def lay(cx, cy, r, turn, tone, dark, star=False):
+        s = int(r*2.8)
+        m, R = s*big/2, r*big
+        put_ = lambda a, q: (m+R*q*np.sin(a+turn), m-R*q*np.cos(a+turn))
+        top, mask = np.ones((s*big, s*big, 3), "f")*colour(tone), np.zeros((s*big, s*big), "f")
+        if star:
+            pts = [put_(i*np.pi/5, .42 if i % 2 else 1) for i in range(10)]
+        else:
+            pts = [put_(a, .96+.05*np.cos(a*9)) for a in np.linspace(-1.15, 1.15, 40)]+[put_(np.pi+a, .42) for a in (-.4, .4)]
+        cv2.fillPoly(mask, [np.array(pts).round().astype("i4")], 1, cv2.LINE_AA)
+        if star:
+            mask = np.clip((cv2.GaussianBlur(mask, (0, 0), R*.09)-.42)*5, 0, 1)
+            for i in range(5):
+                for q in (.2, .38, .56, .74):
+                    cv2.circle(top, tuple(int(v) for v in put_(i*2*np.pi/5, q)), int(R*.045), colour(dark).tolist(), -1, cv2.LINE_AA)
+        else:
+            for a in np.linspace(-.95, .95, 6):
+                cv2.line(top, tuple(int(v) for v in put_(np.pi, .3)), tuple(int(v) for v in put_(a, .9)), colour(dark).tolist(), 5, cv2.LINE_AA)
+        top, mask = (cv2.resize(a, (s, s), interpolation=cv2.INTER_AREA) for a in (top, mask))
+        at_ = np.ix_(np.arange(cy, cy+s) % N, np.arange(cx, cx+s) % N)
+        shadow = np.roll(cv2.GaussianBlur(mask, (0, 0), 2.2), (2, 2), (0, 1))
+        im[at_] = im[at_]*(1-.34*shadow[..., None])*(1-mask[..., None])+top*mask[..., None]
+    lay(74, 92, 13, .5, "F6E4D2", "D9B49C"), lay(330, 200, 11, -1.9, "EFC9B4", "CF9A84"), lay(200, 402, 12, 2.6, "F8EEDF", "D8BFA0")
+    lay(404, 380, 19, .3, "DE8A5C", "F4B98A", True)
+    return im
+
+
+def steel():
+    """Chequer plate: raised bars that lie across each other, rubbed bright on top, in plates of four studs with a screw in every corner."""
+    y, x = np.mgrid[0:N, 0:N].astype("f")
+    high = np.zeros((N, N), "f")
+    for i in range(16):
+        for j in range(16):
+            dx, dy = around(x, y, j*32+16, i*32+16)
+            s = 1 if (i+j) % 2 else -1
+            high = np.maximum(high, np.clip(1-((dx*s+dy)/20.5)**2-np.abs(dx-dy*s)/5.8, 0, 1)**.6)
+    edge = np.minimum(np.minimum(x % 256, 256-x % 256), np.minimum(y % 256, 256-y % 256))
+    high *= np.clip((edge-9)/3, 0, 1)
+    im = colour("98A1AA")*((lit(high*3.4, .34)+.13*np.clip(high*1.5, 0, 1))*(1+.05*waves(81, 46))*(1+.09*np.clip(waves(82, 30)-.35, 0, 1)))[..., None]
+    im *= 1+.07*grain("metal_plate_02")
+    for cx in (22, 234, 278, 490):
+        for cy in (22, 234, 278, 490):
+            dx, dy = x-cx, y-cy
+            r = np.hypot(dx, dy)
+            a = np.clip(8.5-r, 0, 1)[..., None]
+            head = colour("B4BCC3")*(1-.22*(dx*.5+dy*.8)/8.5-.5*(np.abs(dx*.8+dy*.6) < 1.1)*(r < 6)-.25*np.clip((r-6.5)/2, 0, 1))[..., None]
+            im = im*(1-.3*np.exp(-((r-9.5)/2)**2))[..., None]*(1-a)+head*a
+    return im*(1-.5*np.exp(-(edge/1.6)**2)+.1*np.exp(-((edge-4)/1.4)**2))[..., None]
+
+
+def crust():
+    """Lava that has cooled: dark plates with a little warmth left in the cracks, so that whatever stands on it can still be seen."""
+    _, edge, tone = cells(23, 24, 15)
+    wide = 1.6+2.0*np.clip(.5+waves(25, 60), 0, 1)
+    high = np.clip(edge/20, 0, 1)**.5*13+1.5*waves(24, 7)+2.2*waves(26, 18)
+    im = colour("51444A")*(lit(blurred(high, .9), .30)*(.90+.24*tone))[..., None]*(1+.16*grain("burned_ground_01"))
+    heat = np.clip(.45+.75*waves(27, 75), .1, 1)
+    crack = np.clip((wide-edge)/1.6, 0, 1)
+    for much, tone_ in ((.38*heat*np.exp(-(edge/(wide*3.2))**2), "B4472A"), (crack, "4A2420"), (crack*(.35+.65*heat), "E8632F"), (.8*heat*np.clip((wide*.5-edge)/1.4, 0, 1), "FFB25C")):
+        im = im*(1-np.clip(much, 0, 1)[..., None])+colour(tone_)*np.clip(much, 0, 1)[..., None]
+    return im
+
+
 MADE = {
+    "OfficeWallPadded": padded, "OfficeWallLogs": logs, "OfficeWallIce": glacier, "OfficeFloorSand": sand, "OfficeFloorSteel": steel, "OfficeFloorLava": crust,
     "OfficeWallBoxes": boxes, "OfficeWallBrick": brick, "OfficeWallMarble": panels, "OfficeFloorLawn": lawn, "OfficeFloorPool": pool, "OfficeFloorMarble": slabs,
     "OfficeWallPlum": lambda: paper("83487A", "935488", "clip"), "OfficeWallStripe": lambda: paper("7A4D9A", "885BA8", "stripe"), "OfficeWallTeal": lambda: paper("3F7F86", "4C8F95", "dot"),
     "OfficeFloorOak": lambda: wood("B9773F", "5F3620"), "OfficeFloorPlum": lambda: cloth("7E4E8C"), "OfficeFloorCheck": lambda: check("E9D7C2", "8E5E86"),
@@ -228,13 +399,13 @@ MADE = {
 }
 
 
-def main(out):
+def main(out, names=()):
     out = pathlib.Path(out)
     out.mkdir(parents=True, exist_ok=True)
-    for name, f in MADE.items():
-        cv2.imwrite(str(out/f"{name}.png"), np.clip(f(), 0, 255).astype("uint8"))
-    print(len(MADE), "tiled pictures")
+    for name in names or MADE:
+        cv2.imwrite(str(out/f"{name}.png"), np.clip(MADE[name](), 0, 255).astype("uint8"))
+    print(len(names or MADE), "tiled pictures")
 
 
 if __name__ == "__main__":
-    main(sys.argv[1])
+    main(sys.argv[1], sys.argv[2:])

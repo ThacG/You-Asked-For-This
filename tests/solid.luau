@@ -39,9 +39,10 @@ return function(Decks: any, Furniture: any, Field: any, Lands: any, Walker: any)
 
 	-- Stairs: where somebody begins on foot, and where they have to get to. The height comes last where it is not the ground.
 	local UP = {
-		RangerTower = { { -12, -1.8 }, { 5.2, 11, 0 }, { -5.2, 19, 0 } },
+		RangerTower = { { -12, -1.8 }, { 5.2, 11, 0 }, { -5.2, 19, 0 }, { -8.2, 28.4, 8 }, { 8, 28.4, 8 }, { 8, 28.4, -8 }, { -8.2, 28.4, -5 } }, -- all the way round the cabin
 		PolarStation = { { 30, 21.8 }, { 3.2, 23.1, 21.6 }, { -20, 23.1, 17.5 }, { 20, 23.1, 16 } },
-		LifeguardStation = { { 8.6, 14.3, 19.3 }, { 8.6, 21.9, 10 }, { -5.2, 21.9, 10 } },
+		LifeguardStation = { { 18, -20.6 }, { -3, 13.7, -20.4 }, { 8.6, 13.7, 15.5 }, { 8.6, 21.9, 4.2 }, { -5.2, 21.9, 4.2 }, { -5.6, 21.9, -11 } }, -- from the sand onto its roof, then onto the deck
+		ResearchHut = { { 21.5, 20.1 }, { 6.4, 13.6, 20.1 }, { 6.4, 13.6, 16 }, { -16.4, 13.6, 0 }, { 16.4, 13.6, 0 }, { 0, 13.6, -15 } },
 		StiltHut = { { 3.2, 14 }, { 3.2, 3.9, 5.5 }, { -4, 3.9, 4.5 } },
 		StiltHutB = { { 3.2, 14 }, { 3.2, 3.9, 5.5 }, { -4, 3.9, 4.5 } },
 		StiltHutC = { { 3.2, 14 }, { 3.2, 3.9, 5.5 }, { -4, 3.9, 4.5 } },

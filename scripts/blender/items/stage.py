@@ -4,7 +4,7 @@ Local preview only, nothing is uploaded. Usage: python scripts/blender/items/sta
 Run it after scripts/blender/capsule/stage.py, because that one makes LootPieces anew. Older pieces with the same name are replaced, all others stay.
 --trial takes along what has not passed the quality gate, to look at it in the private test place.
 --pack NAME gives the file a name of its own, so that it can lie beside the Items pack: --pack Tools takes the tools of the tasks alone.
-Without it the tools are left out. The pieces in DEPTH go into DepthPieces, where the game puts them by their middle."""
+Without it the tools are left out. Models that are named are always taken: --pack Pen ToolPen adds the red pen alone. The pieces in DEPTH go into DepthPieces, where the game puts them by their middle."""
 import json
 import pathlib
 import shutil
@@ -58,7 +58,7 @@ def main():
     dst, rows, sheets = textures(FOLDER), {"LootPieces": [], "DepthPieces": []}, {}
     refused = gate.refused("Items")
     for f in sorted((LOCAL/"models").glob("*.json")):
-        if (only and f.stem not in only) or (f.stem in tools) != (pack == "Tools"):
+        if f.stem not in only if only else (f.stem in tools) != (pack == "Tools"):
             continue
         if f.stem in refused:
             print("ON TRIAL" if trial else "LEFT OUT", f.stem, "- "+". ".join(refused[f.stem]))

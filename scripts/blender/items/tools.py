@@ -580,6 +580,32 @@ def frame():
                     lathe([(.035, 0), (.03, .02), (0, .03)], "vbrassD:gilt", n=8)
 
 
+def pen():
+    """The red pen of the contracts: a marker as thick as a thumb. It lies on its cap and its grip, and its tip points away from the hand.
+    The chips, the seal and the light on it are painted by red_pen in ../decor/brush.py."""
+    r, st, ink = "vredP:chipped", "vgunm:bare", "vblood:gloss"
+    with at((0, 0, .215)):
+        with at(rot=(-90, 0, 0)):                                                    # Z points to the tip, -Y up
+            lathe([(0, -.8), (.13, -.8), (.182, -.782), (.206, -.745), (.212, -.7), (.212, -.4)], r, n=22)
+            lathe([(.2, -.405), (.224, -.402), (.228, -.39), (.228, -.36), (.224, -.348), (.18, -.345)], BRASS, n=22)
+            lathe([(.185, -.35), (.185, .2)], r, n=22)
+            lathe([(.184, -.2), (.19, -.199), (.19, .076), (.184, .077)], "vcream:paper", n=22)
+            grip = [(.18, .185)]
+            for i in range(3):
+                grip += [(.208-.012*i, .2+.085*i), (.208-.012*i, .255+.085*i), (.178-.012*i, .27+.085*i)]
+            lathe(grip+[(.17, .45), (.118, .6), (.098, .6), (.09, .57)], "viron:rubber", n=20)
+        # the felt is cut at a slant and soaked with ink
+        plate([(.5, -.07), (.5, .07), (.655, .074), (.755, -.03), (.75, -.072)], .135, "vcrimson:cloth", (-.0675, 0, 0), SIDE, b=.012, seg=1)
+        wet = [(.625, -.05), (.64, .05), (.65, .084), (.668, .082), (.79, -.045), (.786, -.09), (.74, -.1), (.69, -.07)]
+        plate(wet, .156, ink, (-.078, 0, 0), SIDE, b=.03, seg=1)
+        with at((.01, .768, -.205)):
+            lathe([(0, 0), (.026, .008), (.036, .032), (.028, .062), (.016, .095), (.026, .14)], ink, n=10, angle=80)
+        with at(rot=(0, -14, 0)):                                                    # the clip is riveted to the cap at one end and springs at the other
+            clip = [(-.79, .15), (-.79, .27), (-.75, .315), (-.4, .285), (-.33, .262), (-.33, .205), (-.4, .205), (-.43, .235), (-.72, .262), (-.738, .25), (-.738, .15)]
+            plate(clip, .11, st, (-.055, 0, 0), SIDE, b=.022, seg=1)
+            lathe([(.042, 0), (.04, .018), (.024, .034), (0, .038)], st, (0, -.385, .28), n=10)
+
+
 if __name__ == "__main__":
     models({"ToolCamera": camera, "ToolNet": net, "ToolNetCast": cast, "ToolWhistle": whistle, "ToolLunchbox": lunchbox, "ToolBasket": basket, "ToolWrench": wrench, "ToolCover": cover, "ToolCoverOn": cover_on,
-            "ToolHorn": horn, "ToolKey": key, "ToolDetector": detector, "ToolStick": stick_, "ToolPrism": prism, "ToolRack": rack, "PhotoFrame": frame})
+            "ToolHorn": horn, "ToolKey": key, "ToolDetector": detector, "ToolStick": stick_, "ToolPrism": prism, "ToolRack": rack, "PhotoFrame": frame, "ToolPen": pen})

@@ -5919,6 +5919,35 @@
      "stamp": "405b0f9fdf03"
     }
    ]
+  },
+  "ToolPen": {
+   "class": "small",
+   "picture": "Concept_Tools_Pen.png",
+   "box": [
+    0.05,
+    0,
+    0.98,
+    1
+   ],
+   "turn": 125,
+   "height": 35,
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 8.7,
+      "detail": 8.5,
+      "surface": 8.2,
+      "clean": 8.5
+     },
+     "faults": [
+      "The clip is a plain bent bar without the narrowing of the picture, and the ink is a little blocky from close by"
+     ],
+     "stamp": "c342951511a9"
+    }
+   ]
   }
  }
 }

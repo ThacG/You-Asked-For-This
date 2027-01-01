@@ -6,7 +6,11 @@ from pathlib import Path
 
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "materials"))
+sys.path.insert(1, str(Path(__file__).resolve().parents[2] / "quality"))
 import bake  # noqa: E402
+import gate  # noqa: E402
+
+bake.LOCAL = gate.LOCAL  # the main folder, also from a worktree
 
 _popen = subprocess.Popen
 

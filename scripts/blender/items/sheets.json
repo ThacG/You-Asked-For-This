@@ -1152,9 +1152,18 @@
     0.47,
     200,
     12
+   ],
+   "ToolPen": [
+    0.05,
+    0,
+    0.98,
+    1,
+    125,
+    35
    ]
   },
   "pictures": {
+   "ToolPen": "Concept_Tools_Pen.png",
    "PhotoFrame": "Concept_Items_Extra.png",
    "ToolNetCast": "Concept_Items_Extra.png",
    "ToolCoverOn": "Concept_Items_Extra.png",

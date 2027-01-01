@@ -111,7 +111,8 @@ def researchhut():
     for side in range(4):
         with at((0, 0, 0), (0, 0, 90 * side)):
             box((0, -18.5, 12.9), (37.8, .9, 1.9), "vrustD:coat", .2, seg=1)
-            rail([(-18.4, -18.4, 13.6), (18.4, -18.4, 13.6)], 2.8, 5.3, w=.46)
+            for x0, x1 in ((-18.4, 4.3), (8.7, 18.4)) if side == 0 else ((-18.4, 18.4),):     # open where the stair arrives
+                rail([(x0, -18.4, 13.6), (x1, -18.4, 13.6)], 2.8, 5.3, w=.46)
     for sx in S:
         lantern((sx * 18.4, -18.9, 17.0), 1.2)
     # the cabin with its great barrel roof
@@ -156,17 +157,22 @@ def researchhut():
             a = i * 2.094 + .5
             beam((cos(a) * 4.0, sin(a) * 4.0, 1.4), (0, 0, 3.0), .22, IRON)
         ico((0, 0, 3.05), .55, BRASS, 1)
-    # the stair up the front, on the right
-    a, b = Vector((17.6, -18.6, .2)), Vector((8.6, -18.6, 13.4))
-    for dy in (-.75, .55):
+    # the stair up the front, on the right, outside the edge of the deck, with a landing one steps over from
+    a, b = Vector((18.6, -20.15, .2)), Vector((8.5, -20.15, 13.5))
+    box((6.5, -20.05, 13.25), (4.4, 2.5, .7), "vwoodD:planks", .1, seg=1)
+    rail([(4.4, -19.1, 13.6), (4.4, -21.15, 13.6), (8.5, -21.15, 13.6)], 2.8, 4.1, w=.36)
+    for x, to in ((4.9, 6.0), (8.1, 6.6)):
+        beam((x, -20.9, 13), (to, -17.8, 8.6), .5, WOOD)
+    beam((13.4, -20.15, -.1), (13.4, -20.15, 6.9), .6, WOOD)
+    for dy in (-1, 1):
         chunk(a + Vector((0, dy, 0)), b + Vector((0, dy, 0)), .55, YELD, .1)
     for i in range(1, 10):
         p = a.lerp(b, i / 10)
-        box((p.x, p.y - .1, p.z), (1.0, 1.6, .28), IRON, 0)
+        box((p.x, p.y, p.z + .3), (1.15, 2.1, .28), IRON, 0)
     for i in range(5):
         p = a.lerp(b, i / 4)
-        beam((p.x, -19.3, p.z), (p.x, -19.3, p.z + 2.6), .28, YEL)
-    beam((a.x, -19.3, a.z + 2.6), (b.x, -19.3, b.z + 2.6), .36, YEL)
+        beam((p.x, -21.15, p.z), (p.x, -21.15, p.z + 2.6), .28, YEL)
+    beam((a.x, -21.15, a.z + 2.6), (b.x, -21.15, b.z + 2.8), .36, YEL)
 
 
 def ropebridge():

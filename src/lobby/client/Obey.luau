@@ -9,6 +9,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local UserInputService = game:GetService("UserInputService")
 
 local Common = ReplicatedStorage:WaitForChild("Common")
+local DecorShow = require(Common:WaitForChild("Client"):WaitForChild("DecorShow"))
 local FlairShow = require(Common:WaitForChild("Client"):WaitForChild("FlairShow"))
 local Settings = require(Common:WaitForChild("Settings"))
 local Levels = require(Common:WaitForChild("Levels"))
@@ -203,6 +204,7 @@ function Obey.start(place: "Lobby" | "Run")
 	FlairShow.start(place, { share = function()
 		return Obey.look().particles
 	end, calm = Ui.calm })
+	DecorShow.start(place, { calm = Ui.calm })
 	Obey.follow({ "Mouse" }, function()
 		UserInputService.MouseDeltaSensitivity = Settings.of(me, "Mouse") / 100
 	end)

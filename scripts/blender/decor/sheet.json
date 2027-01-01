@@ -1,0 +1,16 @@
+{"picture": "Concept_Decor_Models1.png", "pixels": {"Concept_Decor_Models1.png": [2048, 1152]}, "models": {
+"DecorMugBoss": {"class": "small", "most": 3000, "px": [70, 150, 430, 495], "turn": 12},
+"DecorMugDuck": {"class": "small", "most": 3000, "px": [495, 150, 845, 495], "turn": 16},
+"DecorBobbleBoss": {"class": "small", "most": 3000, "px": [900, 35, 1250, 505], "turn": 8, "with": ["DecorBobbleBossHead"]},
+"DecorBobbleBossHead": {"class": "small", "most": 3000, "px": [900, 35, 1250, 285], "turn": 8, "hangs": true},
+"DecorBobbleDuck": {"class": "small", "most": 3000, "px": [1330, 60, 1610, 505], "turn": 38, "with": ["DecorBobbleDuckHead"]},
+"DecorBobbleDuckHead": {"class": "small", "most": 3000, "px": [1330, 60, 1610, 275], "turn": 38, "hangs": true},
+"DecorLavaLamp": {"class": "small", "most": 3000, "px": [1730, 25, 1955, 505], "turn": 0, "with": ["DecorLavaBlob"]},
+"DecorLavaBlob": {"class": "small", "most": 200, "px": [1810, 115, 1905, 205], "turn": 0},
+"DecorDeskPlant": {"class": "small", "most": 3000, "px": [20, 580, 425, 1078], "turn": 0},
+"DecorPosterDuck": {"class": "small", "most": 3000, "px": [460, 635, 812, 1048], "turn": 12, "hangs": true},
+"DecorPosterCalm": {"class": "small", "most": 3000, "px": [858, 635, 1215, 1048], "turn": 12, "hangs": true},
+"DecorCuckooClock": {"class": "small", "most": 3000, "px": [1255, 570, 1635, 1090], "turn": 14, "with": ["DecorCuckooBird", "DecorCuckooPendulum"], "hangs": true},
+"DecorCuckooBird": {"class": "small", "most": 600, "px": [1380, 680, 1475, 760], "turn": 60, "hangs": true},
+"DecorCuckooPendulum": {"class": "small", "most": 600, "px": [1400, 930, 1470, 1045], "turn": 14, "hangs": true},
+"DecorFilingCabinet": {"class": "small", "most": 3000, "px": [1655, 590, 2012, 1100], "turn": 28}}}

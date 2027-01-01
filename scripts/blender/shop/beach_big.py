@@ -651,8 +651,25 @@ def guard():
             plank(s*19.1, y, H/2, 1, 1, H, REDP, .08)
     plank(-11.4, f-.4, .45, 15.4, .5, 1, REDP, .06), plank(11.4, f-.4, .45, 15.4, .5, 1, REDP, .06)
     # The flat roof reaches out on brackets
-    box((0, 2.2, H+.9), (42.6, 38.4, 1.1), REDP, .22, seg=1)
-    box((0, 2.2, H+1.55), (40.6, 36.4, .4), "shell:paintwood", .1, seg=1)
+    # A piece is missing at the back, where the stairs come up from the sand
+    box((0, 1.1, H+.9), (42.6, 36.2, 1.1), REDP, .22, seg=1)
+    box((0, 1.6, H+1.55), (40.6, 35.2, .4), "shell:paintwood", .1, seg=1)
+    for a, b in ((-21.3, 2), (10.5, 21.3)):
+        box(((a+b)/2, 20.2, H+.9), (b-a, 2.4, 1.1), REDP, .15, seg=1)
+        a, b = max(a, -20.3), min(b, 20.3)
+        box(((a+b)/2, 19.8, H+1.55), (b-a, 1.3, .4), "shell:paintwood", .08, seg=1)
+    Y, n = 20.6, 14
+    for j in range(n):
+        t = (j+.5)/n
+        plank(15.5-13.5*t, Y, .1+13.5*t+.42, 1.15, 2.3, .24, "woodL:planks", .03)
+    for y in (Y-1.15, Y+1.15):
+        sweep([(15.9, y, .1), (2, y, 13.4)], .3, "woodM:beam", section=[(-.7, -1), (.7, -1), (.7, 1), (-.7, 1)], angle=30)
+    sweep([(15.5, Y+1.15, 3), (2, Y+1.15, 16.6)], .24, REDP, section=[(-.8, -1), (.8, -1), (.8, 1), (-.8, 1)], angle=30)
+    for x in (15.3, 11, 6.5, 2.2):
+        plank(x, Y+1.15, (15.5-x)*1.01+1.5, .44, .44, 3, REDP, .04)
+    for x in (11, 6.5):                                                              # posts down to the sand
+        plank(x, Y+1.05, (15.5-x)*.5-.2, .6, .6, (15.5-x)*1.01, "woodM:beam", .05)
+    fence([(2.4, 19.25, H+1.7), (10.7, 19.25, H+1.7), (10.7, 21.2, H+1.7)], 2.9, REDP, REDP, 4.2, .26)
     for x in (-17, -10.4, -5, 5, 10.4, 17):
         sweep([(x, f-.3, 9.6), (x, -16.6, H+.3)], .3, REDP, section=[(-1, -1), (1, -1), (1, 1), (-1, 1)], angle=30)
     # The cross
@@ -683,7 +700,7 @@ def guard():
     buoy_ring(-15.6, -19.75, 2.4, 1.4, .4)
     # On the roof: the look-out on four legs with stairs, a horn and the flag
     z = H+1.7
-    with at((3.6, -1.6, z), scale=1.5):
+    with at((3.6, 4, z), scale=1.5):                                                 # far enough back for its stairs to end on the roof
         for sx in sides2:
             for sy in sides2:
                 sweep([(sx*7, sy*6, -.2), (sx*6.2, sy*5.4, 5)], .56, "woodM:beam", section=[(-1, -1), (1, -1), (1, 1), (-1, 1)], angle=30)

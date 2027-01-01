@@ -23,7 +23,7 @@ local NEAR = 0.36
 local THICK = 0.56 -- how thick a wrist looks, whatever body somebody wears
 
 -- One hand: how each thing is held. Palm: it lies in the open hand. Side: the hand is around its right edge.
-local GRIPS = { Mug = "Side", Beans = "Side", Briefcase = "Side", ToolNet = "Side", ToolStick = "Side", ToolWrench = "Side", ToolHorn = "Side", ToolLunchbox = "Side", ToolBasket = "Side" } :: { [string]: string }
+local GRIPS = { Mug = "Side", Beans = "Side", Briefcase = "Side", ToolNet = "Side", ToolStick = "Side", ToolWrench = "Side", ToolHorn = "Side", ToolLunchbox = "Side", ToolBasket = "Side", ToolPen = "Side" } :: { [string]: string }
 local TURN = { Mug = -8, Beans = 12, Briefcase = 10, Fish = 24, Pizza = 20, Cheese = 40, Cash = 30 } :: { [string]: number }
 
 type Bone = { part: BasePart, size: Vector3, top: CFrame, bottom: CFrame }
