@@ -97,12 +97,17 @@ local function bindRoom(part: BasePart)
 		table.insert(seats, { head, body })
 	end
 	scan(gui, 5 + id * 0.4)
+	local Modes = require(game:GetService("ReplicatedStorage").Common.Modes)
 	local function draw()
 		local n, state = value:GetAttribute("Count") or 0, value:GetAttribute("State") or "Open"
 		local color = (RoomConfig.StateColors :: any)[state]
 		local max, hostName, ends = value:GetAttribute("Max") or RoomConfig.MaxPlayers, value:GetAttribute("HostName"), value:GetAttribute("EndsAt")
 		count.Text, word.Text = `{n}/{max}`, `{(ICONS :: any)[state]}  {(WORDS :: any)[state]}`
 		host.Text = if hostName then `{PartyText.Host}: {hostName}` else ""
+		if hostName and state ~= "Setup" then
+			local mode = Modes.find(value:GetAttribute("Mode")) or Modes.Endless
+			host.Text = `{if value:GetAttribute("Daily") then PartyText.DailyChip else mode.name:upper()}  /  {hostName}`
+		end
 		if state == "Filling" then
 			local access = (PartyText.Access :: any)[value:GetAttribute("Access")].title
 			word.Text = `{access}  •  {PartyText.clock(math.max(0, math.ceil((ends or 0) - workspace:GetServerTimeNow())))}`

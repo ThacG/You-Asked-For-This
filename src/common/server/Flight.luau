@@ -1,6 +1,6 @@
 --!strict
 -- Sends a group to another place in one teleport, then tries again for whoever is still here.
--- Nothing about the run travels with them: the other server finds the saved run by its own server ID.
+-- The reserved server ID leads to the saved ticket, including the mode, even on a return flight.
 local Players = game:GetService("Players")
 local TeleportService = game:GetService("TeleportService")
 

@@ -36,8 +36,8 @@ end
 -- A ticket: which capsule, who sits where, and the number all its contracts are dealt from. The run server makes the run out of it.
 -- daily: the day, for a contract of the day. The run server checks it and works the contract out itself.
 -- server: for a run on a server that is there already.
-function Records.open(runId: string, capsule: string, crew: { number }, seed: number, now: number, daily: number?, server: string?)
-	local ticket: Record = { run = { fresh = true, capsule = capsule, crew = crew, seed = seed, daily = daily }, items = {}, status = "Running", at = now, server = server }
+function Records.open(runId: string, capsule: string, crew: { number }, seed: number, now: number, daily: number?, server: string?, mode: string?)
+	local ticket: Record = { run = { fresh = true, capsule = capsule, crew = crew, seed = seed, daily = daily, mode = mode or "Endless" }, items = {}, status = "Running", at = now, server = server }
 	Records.Store.change(runId, function(old)
 		return if old then nil else ticket
 	end, crew)

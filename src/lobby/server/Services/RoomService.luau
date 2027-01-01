@@ -113,6 +113,7 @@ local function publish(room: Room)
 	local host = party.host :: Player?
 	value:SetAttribute("Max", party.max)
 	value:SetAttribute("Access", party.access)
+	value:SetAttribute("Mode", party.mode)
 	value:SetAttribute("Daily", party.daily or nil)
 	value:SetAttribute("HostId", if host then host.UserId else nil)
 	value:SetAttribute("HostName", if host then host.DisplayName else nil)
@@ -160,7 +161,7 @@ local function launch(room: Room)
 	room.flying = true
 	Extras.call("Lobby", "Launch", room.capsule, table.clone(room.party.members))
 	task.spawn(function()
-		TravelService.Send(table.clone(room.party.members), room.id, room.party.daily)
+		TravelService.Send(table.clone(room.party.members), room.id, room.party.daily, room.party.mode)
 		room.flying = false
 	end)
 end
@@ -444,7 +445,7 @@ local function allowed(player: Player): boolean
 	return true
 end
 
-local function onRequest(player: Player, action: any, max: any, access: any, daily: any)
+local function onRequest(player: Player, action: any, max: any, access: any, daily: any, mode: any)
 	if not allowed(player) then
 		return
 	end
@@ -463,7 +464,7 @@ local function onRequest(player: Player, action: any, max: any, access: any, dai
 	end
 	local party, now = room.party, workspace:GetServerTimeNow()
 	if action == "Create" then
-		Party.create(party, player, max, access, now, daily)
+		Party.create(party, player, max, access, now, daily, mode)
 	elseif action == "Invite" and type(max) == "number" then
 		local guest = Players:GetPlayerByUserId(max)
 		if not guest or guest == player then

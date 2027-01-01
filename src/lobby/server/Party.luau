@@ -1,19 +1,21 @@
 --!strict
 -- Pure party rules for one capsule. The caller supplies the clock, the players and the friend answer.
 -- Phases: Open -> Setup -> Filling -> Sealing -> Launching -> Open
+local Modes = require(game:GetService("ReplicatedStorage").Common.Modes)
 local Party = {}
 
 export type Phase = "Open" | "Setup" | "Filling" | "Sealing" | "Launching"
 export type Access = "Public" | "Friends" | "Private"
 export type Rules = { MaxPlayers: number, SetupTime: number, BoardTime: number, FullTime: number, SealTime: number }
-export type Party = { rules: Rules, phase: Phase, host: any, members: { any }, max: number, access: Access, endsAt: number?, invited: { [any]: boolean }, serial: number, daily: boolean } -- serial: goes up when a party ends, so that nothing meant for it reaches the next one
+export type Party = { rules: Rules, phase: Phase, host: any, members: { any }, max: number, access: Access, endsAt: number?, invited: { [any]: boolean }, serial: number, daily: boolean, mode: string } -- serial: goes up when a party ends, so that nothing meant for it reaches the next one
 
 function Party.new(rules: Rules): Party
-	return { rules = rules, phase = "Open", host = nil, members = {}, max = rules.MaxPlayers, access = "Public", endsAt = nil, invited = {}, serial = 1, daily = false }
+	return { rules = rules, phase = "Open", host = nil, members = {}, max = rules.MaxPlayers, access = "Public", endsAt = nil, invited = {}, serial = 1, daily = false, mode = "Endless" }
 end
 
 function Party.reset(party: Party)
 	party.phase, party.host, party.members = "Open", nil, {}
+	party.mode = "Endless"
 	party.max, party.access, party.endsAt, party.daily = party.rules.MaxPlayers, "Public", nil, false
 	party.invited = {}
 	party.serial += 1
@@ -64,7 +66,7 @@ function Party.leave(party: Party, player: any): boolean
 	return true
 end
 
-function Party.create(party: Party, player: any, max: any, access: any, now: number, daily: any?): boolean -- daily: the contract of the day instead of their own words
+function Party.create(party: Party, player: any, max: any, access: any, now: number, daily: any?, modeId: any?): boolean -- daily: the contract of the day instead of their own words
 	if party.phase ~= "Setup" or party.host ~= player then
 		return false
 	elseif type(max) ~= "number" or max % 1 ~= 0 or max < 1 or max > party.rules.MaxPlayers then
@@ -72,6 +74,11 @@ function Party.create(party: Party, player: any, max: any, access: any, now: num
 	elseif access ~= "Public" and access ~= "Friends" and access ~= "Private" then
 		return false
 	end
+	local mode = Modes.find(modeId)
+	if not mode or max < mode.from or max > mode.to or (daily == true and not mode.form) then
+		return false
+	end
+	party.mode = mode.id
 	party.phase, party.max, party.access, party.daily = "Filling", max, access, daily == true
 	party.endsAt = now + (if max == 1 then party.rules.FullTime else party.rules.BoardTime)
 	return true

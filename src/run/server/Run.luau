@@ -1,18 +1,21 @@
 --!strict
 -- Pure rules for one run: who is aboard, votes, depth and how it ends. The caller supplies the clock.
--- Boarding -> Write -> Reveal -> Travel -> Contract -> Vote -> Write ... -> Ended
+-- Boarding -> Write or Ballot -> Reveal -> Travel -> Contract -> Vote -> Write ... -> Ended
 -- Items live in Ledger and the job itself in Contract. Nothing here knows about Roblox.
+local Modes = require(game:GetService("ReplicatedStorage").Common.Modes)
 local Run = {}
 
-export type Phase = "Boarding" | "Write" | "Reveal" | "Travel" | "Contract" | "Vote" | "Ended"
+export type Phase = "Boarding" | "Ballot" | "Write" | "Reveal" | "Travel" | "Contract" | "Vote" | "Ended"
 export type Outcome = "Returned" | "Failed" | "Closed"
 export type Mate = { id: any, seat: number, here: boolean }
 export type Sheet = { depth: number, pay: number, [string]: any }
 -- Who fills which blank, and the job that comes out of the words. Both come from the caller.
-export type Desk = { share: (crew: { any }, turn: number) -> { [string]: any }, compose: (seed: number, depth: number, crew: number, words: { [string]: any }) -> Sheet, daily: ((day: number, crew: number) -> Sheet)? }
-export type Saved = { id: string, capsule: string, crew: { any }, depth: number, damage: number, done: number, pot: number, seed: number, resume: Phase, sheet: Sheet?, status: string, missed: boolean?, daily: number? } -- daily: the day of a contract of the day, see Daily
+export type Desk = { quick: ((number, number) -> { any })?, share: (crew: { any }, turn: number) -> { [string]: any }, compose: (seed: number, depth: number, crew: number, words: { [string]: any }) -> Sheet, daily: ((day: number, crew: number) -> Sheet)? }
+export type Saved = { mode: string?, id: string, capsule: string, crew: { any }, depth: number, damage: number, done: number, pot: number, seed: number, resume: Phase, sheet: Sheet?, status: string, missed: boolean?, daily: number? } -- daily: the day of a contract of the day, see Daily
 export type Run = {
 	rules: any,
+	mode: Modes.Mode,
+	offers: { any }?,
 	desk: Desk,
 	id: string,
 	capsule: string,
@@ -40,20 +43,23 @@ export type Run = {
 }
 
 local function build(rules: any, desk: Desk, saved: Saved, now: number, wait: number): Run
+	local mode = Modes.find(saved.mode) or Modes.Endless
+	-- Plan the maps before seating anybody, so the crew gets the full ten seconds.
+	local offers = if mode.ballot and not saved.sheet and desk.quick then desk.quick(saved.seed, #saved.crew) else nil
 	local crew = {}
 	for seat, id in saved.crew do
 		crew[seat] = { id = id, seat = seat, here = false }
 	end
 	return {
-		rules = rules, desk = desk, id = saved.id, capsule = saved.capsule, crew = crew,
+		mode = mode, offers = offers, rules = rules, desk = desk, id = saved.id, capsule = saved.capsule, crew = crew,
 		depth = saved.depth, damage = saved.damage, done = saved.done, pot = saved.pot, seed = saved.seed,
 		phase = "Boarding", resume = saved.resume, endsAt = now + wait, settleAt = nil, votes = {},
-		asks = {}, words = {}, sent = {}, sheet = saved.sheet, loaded = false, shown = false, outcome = nil, missed = false, daily = saved.daily, notes = (saved :: any).notes or {},
+		asks = {}, words = {}, sent = {}, sheet = saved.sheet, loaded = false, shown = false, outcome = nil, missed = false, daily = if mode.form then saved.daily else nil, notes = (saved :: any).notes or {},
 	}
 end
 
-function Run.new(rules: any, desk: Desk, id: string, capsule: string, crew: { any }, seed: number, now: number, daily: number?): Run
-	local saved: Saved = { id = id, capsule = capsule, crew = crew, depth = 1, damage = 0, done = 0, pot = 0, seed = seed, resume = "Write", sheet = nil, status = "Running", daily = daily }
+function Run.new(rules: any, desk: Desk, id: string, capsule: string, crew: { any }, seed: number, now: number, daily: number?, mode: string?): Run
+	local saved: Saved = { mode = mode, id = id, capsule = capsule, crew = crew, depth = 1, damage = 0, done = 0, pot = 0, seed = seed, resume = "Write", sheet = nil, status = "Running", daily = daily }
 	return build(rules, desk, saved, now, rules.BoardWait)
 end
 
@@ -84,7 +90,7 @@ function Run.save(run: Run): Saved
 		resume = "Travel"
 	end
 	return {
-		id = run.id, capsule = run.capsule, crew = crew, depth = run.depth, damage = run.damage, done = run.done, pot = run.pot,
+		mode = run.mode.id, id = run.id, capsule = run.capsule, crew = crew, depth = run.depth, damage = run.damage, done = run.done, pot = run.pot,
 		seed = run.seed, resume = resume, sheet = plain(run.sheet), status = run.outcome or "Running", missed = run.missed or nil, daily = run.daily,
 		notes = if next(run.notes) then table.clone(run.notes) else nil,
 	} :: any
@@ -153,8 +159,8 @@ function Run.arrive(run: Run, id: any, now: number): number?
 	end
 	mate.here = true
 	if run.phase == "Boarding" then
-		run.endsAt = math.min(run.endsAt :: number, now + run.rules.BoardWait)
-		if #Run.here(run) == #run.crew then
+		run.endsAt = math.min(run.endsAt :: number, now + (run.mode.board or run.rules.BoardWait))
+		if #Run.here(run) == #run.crew and (not run.mode.ballot or run.sheet ~= nil) then
 			run.endsAt = now
 		end
 	elseif run.phase == "Vote" then
@@ -219,6 +225,10 @@ function Run.vote(run: Run, id: any, choice: any, now: number): boolean
 	local mate = Run.mate(run, id)
 	if not mate or not mate.here then
 		return false
+	elseif run.phase == "Ballot" then
+		if now >= (run.endsAt :: number) or (choice ~= 1 and choice ~= 2 and choice ~= 3) then return false end
+		run.votes[id] = choice
+		return true
 	elseif run.phase == "Vote" then
 		if choice ~= "Return" and choice ~= "Deeper" then
 			return false
@@ -270,7 +280,7 @@ function Run.settleContract(run: Run, result: string, forced: boolean, now: numb
 	if result == "won" then
 		run.done += 1
 		run.pot += math.floor((run.sheet :: Sheet).pay * (share or 1) + 0.5)
-		if run.daily then
+		if run.daily or not run.mode.deeper then
 			finish(run, "Returned")
 		else
 			enter(run, "Vote", run.rules.VoteTime, now)
@@ -297,7 +307,7 @@ function Run.paper(run: Run, now: number)
 	enter(run, "Write", nil, now)
 end
 
--- Call often. Returns what just happened: "write", "reveal", "travel", "open", "vote", "returned" or "failed".
+-- Call often. Returns what just happened: "ballot", "write", "reveal", "travel", "open", "vote", "returned" or "failed".
 function Run.tick(run: Run, now: number): string?
 	local due = math.min(run.endsAt or math.huge, run.settleAt or math.huge)
 	if run.phase == "Write" and not written(run) then
@@ -309,6 +319,10 @@ function Run.tick(run: Run, now: number): string?
 		if #Run.here(run) == 0 then
 			finish(run, "Failed")
 			return "failed"
+		elseif run.mode.ballot and not run.sheet then
+			assert(run.offers, "Missing Quick shift offers")
+			enter(run, "Ballot", run.mode.ballot, now)
+			return "ballot"
 		elseif run.resume == "Vote" then
 			enter(run, "Vote", run.rules.VoteTime, now)
 			return "vote"
@@ -321,8 +335,18 @@ function Run.tick(run: Run, now: number): string?
 			Run.paper(run, now)
 			return "write"
 		end
-		enter(run, "Travel", if run.depth == 1 then run.rules.FirstTravel else run.rules.TravelTime, now)
+		enter(run, "Travel", run.mode.travel or (if run.depth == 1 then run.rules.FirstTravel else run.rules.TravelTime), now)
 		return "travel"
+	elseif run.phase == "Ballot" then
+		local best = 1
+		for i = 2, 3 do
+			if Run.count(run, i) > Run.count(run, best) then best = i end
+		end
+		local sheet = (run.offers :: { any })[best]
+		run.sheet, run.offers, run.depth, run.seed = sheet, nil, sheet.depth, sheet.seed
+		enter(run, "Reveal", run.mode.reveal, now)
+		run.shown = true
+		return "reveal"
 	elseif run.phase == "Travel" then
 		if not run.loaded then
 			return nil
@@ -344,7 +368,7 @@ function Run.tick(run: Run, now: number): string?
 		enter(run, "Reveal", run.rules.RevealStep * lines + run.rules.RevealRest, now)
 		return "reveal"
 	elseif run.phase == "Reveal" then
-		enter(run, "Travel", if run.depth == 1 then run.rules.FirstTravel else run.rules.TravelTime, now)
+		enter(run, "Travel", run.mode.travel or (if run.depth == 1 then run.rules.FirstTravel else run.rules.TravelTime), now)
 		return "travel"
 	end
 	return nil

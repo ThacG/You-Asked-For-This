@@ -776,7 +776,7 @@ function ContractService.Load(newSheet: any)
 	ContractService.Unload()
 	sheet = newSheet
 	local random = Random.new(sheet.seed)
-	local big = workspace:GetAttribute("BigShop") ~= false -- false brings back the first shop, which stays playable
+	local big = sheet.quickTime ~= nil or workspace:GetAttribute("BigShop") ~= false -- false brings back the first shop, which stays playable
 	if not big then -- the first shop is the only place without a generator
 		sheet.spec.location = "Supermarket"
 	end
@@ -798,7 +798,7 @@ function ContractService.Load(newSheet: any)
 		sheet.spec.target = "Chicken"
 	end
 	if map.seconds then -- a bigger map needs a longer clock, with the same cuts
-		sheet.share = sheet.share or sheet.seconds / RunConfig.ContractTime
+		sheet.share = sheet.share or (if sheet.quickTime then 1 else sheet.seconds / RunConfig.ContractTime)
 		sheet.seconds, sheet.big, sheet.threats = math.floor(Places.time(sheet.spec.location, map.seconds, if tall then 1 else nil) * sheet.share + 0.5), true, 1
 		sheet.spec = table.clone(sheet.spec)
 		sheet.spec.target = if CreatureService.Knows(sheet.spec.target) then sheet.spec.target else "Chicken"
@@ -853,6 +853,7 @@ function ContractService.Load(newSheet: any)
 	if not extra then
 		Guard.run("Plan Depth", Depth.Plan, map, sheet)
 	end
+	if sheet.quickTime then sheet.seconds = sheet.quickTime end
 	for _ = 1, most do
 		local pool = if #high > 0 and (#spots == 0 or random:NextNumber() < 0.4) then high else spots
 		local at = table.remove(pool, random:NextInteger(1, #pool)) :: Vector3
@@ -1004,6 +1005,7 @@ end
 
 function ContractService.Open(now: number)
 	round = Contract.begin(sheet.spec, now, sheet.seconds)
+	if sheet.limit then round.limit = now + sheet.limit end
 	if map then
 		map.folder:SetAttribute("Lasts", sheet.seconds) -- the tower clock of the city goes once around in this time
 	end
@@ -1037,6 +1039,7 @@ function ContractService.Extend(seconds: number)
 	if not ContractService.IsOpen() or round.leaveAt then
 		return
 	end
+	if round.limit then seconds = math.min(seconds, round.limit - round.deadline) end
 	round.deadline += seconds
 	Depth.Extend(seconds)
 	ObjectiveService.Extend(seconds)

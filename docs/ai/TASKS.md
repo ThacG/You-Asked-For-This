@@ -1,5 +1,9 @@
 # Tasks
 
+## Quick shift, 2 January 2027
+
+Quick shift is implemented. Check the paper ballot in Studio on phone, tablet and desktop, with gamepad and first-person mouse. Measure opening within 30 seconds with four clients, verify teleport return and repeated shifts, and review the finished screen before release.
+
 Statuses: Planned, In progress, Implemented, Tested, Blocked. Use Tested only with recorded evidence.
 
 ## Roadmap
