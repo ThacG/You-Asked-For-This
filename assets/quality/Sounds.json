@@ -10872,7 +10872,39 @@
   "words": "paper sliding on a desk",
   "like": "ContractStamp",
   "brief": "a list is scrolled a little, paper slides a short way over a desk",
-  "kin": []
+  "kin": [],
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-01",
+   "listened": true,
+   "redo": "",
+   "hearings": 1,
+   "stamp": "3cd4cd3c090e",
+   "mark": 8.1,
+   "marks": {
+    "recognise": 8.2,
+    "mood": 8.0,
+    "body": 7.9,
+    "shape": 8.1,
+    "clean": 8.4
+   },
+   "heard": "card sliding across a tabletop",
+   "good": "believable surface friction",
+   "improve": "soften the final catch"
+  },
+  "heard": {
+   "on": "2027-01-01",
+   "stamp": "3cd4cd3c090e",
+   "marks": {
+    "recognise": 3,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like digging in sand 55%, not like paper sliding on a desk"
+   ]
+  }
  },
  "ScrollPaper2": {
   "kind": "sound",
@@ -10918,7 +10950,39 @@
   "words": "paper sliding on a desk",
   "like": "ContractStamp",
   "brief": "a list is scrolled a little, paper slides a short way over a desk",
-  "kin": []
+  "kin": [],
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-01",
+   "listened": true,
+   "redo": "",
+   "hearings": 1,
+   "stamp": "b1580cb91556",
+   "mark": 8.2,
+   "marks": {
+    "recognise": 8.3,
+    "mood": 8.0,
+    "body": 8.0,
+    "shape": 8.2,
+    "clean": 8.4
+   },
+   "heard": "paper dragged briefly across wood",
+   "good": "natural friction contour",
+   "improve": "slightly round the ending"
+  },
+  "heard": {
+   "on": "2027-01-01",
+   "stamp": "b1580cb91556",
+   "marks": {
+    "recognise": 3,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like digging in sand 93%, not like paper sliding on a desk"
+   ]
+  }
  },
  "SelectAll": {
   "kind": "sound",

@@ -23,7 +23,7 @@ Everything in the game with its rating, worst first. Written by `scripts/quality
 | [Screens](#screens) | 32 | 8.8 | 32 | 0 | 0 |
 | [Effects](#effects) | 13 | 8.3 | 13 | 0 | 0 |
 | [Film](#film) | 1 | 8.0 | 1 | 0 | 0 |
-| [Sounds](#sounds) | 376 | 8.2 | 356 | 5 | 7 |
+| [Sounds](#sounds) | 376 | 8.2 | 358 | 5 | 5 |
 | [Music](#music) | 26 | 8.1 | 26 | 0 | 0 |
 | [Concept art](#concept-art) | 167 | 9.0 | 167 | 0 | 0 |
 
@@ -876,14 +876,12 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **7.4** | Shark Swim | Astra: sustain slicing wake instead of splash | Astra |
 | **7.4** | Wolf Claws | Astra: add parallel claw scrapes and tearing texture | Astra |
 | **–** | Elephant Lean | nobody has judged it yet | computer |
-| **–** | Scroll Paper 1 | nobody has judged it yet | computer |
-| **–** | Scroll Paper 3 | nobody has judged it yet | computer |
 | **–** | Troll Ask | nobody has judged it yet | computer |
 | **–** | Turtle Step | nobody has judged it yet | computer |
 | **–** | Ui Hover 1 | nobody has judged it yet | computer |
 | **–** | Ui Hover 2 | nobody has judged it yet | computer |
 
-<details><summary>356 sounds that are good enough</summary>
+<details><summary>358 sounds that are good enough</summary>
 
 | Mark | What | What is weak | Judged by |
 | ---: | --- | --- | --- |
@@ -1004,6 +1002,7 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **8.1** | Room Circus | Astra: wonderfully crooked organ | Astra |
 | **8.1** | Room Prison | Astra: spacious echoes and heavy slam | Astra |
 | **8.1** | Room Station | Astra: layered rotating machinery and convincing airflow | Astra |
+| **8.1** | Scroll Paper 1 | Astra: believable surface friction | Astra |
 | **8.1** | Shark Rumble | Astra: convincing underground movement | Astra |
 | **8.1** | Shop Heartbeat | Astra: unmistakable paired pulses | Astra |
 | **8.1** | Smash Cans | Astra: distinctive hollow rattling decay | Astra |
@@ -1072,6 +1071,7 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **8.2** | Problem Meteor | Astra: excellent anticipation and debris | Astra |
 | **8.2** | Quiz Right | Astra: energetic swell and convincing finish | Astra |
 | **8.2** | Room Beach | Astra: convincing swells and receding foam | Astra |
+| **8.2** | Scroll Paper 3 | Astra: natural friction contour | Astra |
 | **8.2** | Select All | Astra: lively cascading texture | Astra |
 | **8.2** | Smash Wall | Astra: convincing debris progression | Astra |
 | **8.2** | Smash Wood | Astra: convincing splintery cascade | Astra |
