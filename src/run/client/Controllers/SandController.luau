@@ -64,7 +64,7 @@ local function invisible(name: string, size: Vector3): Part
 end
 
 local function rise(): Storm
-	local box, low, wall = invisible("Sand", V(96, 20, 4)), invisible("SandLow", V(80, 3, 4)), invisible("SandWall", V(WIDE, 16, 12))
+	local box, low, wall = invisible("Sand", V(96, 20, 4)), invisible("SandLow", V(80, 3, 4)), invisible("SandWall", V(WIDE, 22, 12))
 	-- Lit billows that turn over themselves, filmed in 3D. They are hardly turned, so the light always comes from the same side.
 	local film = { FlipbookLayout = Enum.ParticleFlipbookLayout.Grid8x8, FlipbookMode = Enum.ParticleFlipbookMode.Loop, FlipbookStartRandom = true, FlipbookBlendFrames = true, FlipbookFramerate = N(9, 14), Rotation = N(-14, 14) }
 	local function billow(parent: Instance, props: { [string]: any }): ParticleEmitter
@@ -179,11 +179,11 @@ local function blow(dt: number)
 	if since >= -COMES and since < PASSES then
 		if not now.filled then
 			now.filled = true
-			now.heaps:Emit(math.ceil(26 * much))
+			now.heaps:Emit(math.max(14, math.ceil(26 * much)))
 		end
 		local away = UPWIND * 2.6 * math.clamp(-since / COMES, -PASSES / COMES, 1)
 		local foot = eye - wind * away
-		now.wall.CFrame = CFrame.lookAlong(V(foot.X, (if low then low.Y else eye.Y - 6) + 22, foot.Z), wind);
+		now.wall.CFrame = CFrame.lookAlong(V(foot.X, (if low then low.Y else eye.Y - 6) + 19, foot.Z), wind);
 		(now.heaps :: any).LocalTransparencyModifier = 1 - open * math.clamp(0.4 + math.abs(away) / 34, 0, 1) -- thinner around your own eyes
 	elseif since >= PASSES and now.filled then
 		now.filled = false

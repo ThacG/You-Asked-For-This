@@ -19,8 +19,8 @@ def storm(shot, since, much=1.0):
         away = 46*2.6*min(1, max(-.4, -since/4))
         foot = eye-wind*away
         clear = 1-min(1, .4+abs(away)/34)
-        e = lens.Emitter(BILLOW, rate=1, bursts=[(-4, int(26*much))], life=(6, 6), size=44, vary=.2, clear=[(0, 1), (.16, .06), (.8, .12), (1, 1)], color=OCHRE,
-                         at=lambda r: (r.uniform(-6, 6), r.uniform(-8, 8), r.uniform(-85, 85)), locked=lambda p, now: p+np.array((foot[0], 22, foot[2])), fps=12, turn=(-14, 14), influence=.35, squash=-.15, seed=4)
+        e = lens.Emitter(BILLOW, rate=1, bursts=[(-4, max(14, int(26*much)))], life=(6, 6), size=44, vary=.2, clear=[(0, 1), (.16, .06), (.8, .12), (1, 1)], color=OCHRE,
+                         at=lambda r: (r.uniform(-6, 6), r.uniform(-11, 11), r.uniform(-85, 85)), locked=lambda p, now: p+np.array((foot[0], 19, foot[2])), fps=12, turn=(-14, 14), influence=.35, squash=-.15, seed=4)
         for p in e.alive(since):
             p["clear"] = 1-(1-p["clear"])*(1-clear)
             shot.sprite(**p)

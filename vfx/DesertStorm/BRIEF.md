@@ -24,7 +24,7 @@ Pictures: assets/previews/Concept_DesertStorm_A.png, and for the wall that comes
 
 **Dust with depth.** Since 1 January 2027 the wall and the banks are the billow that vfx/Tornado films with Flare 2.0, in ochre. The single picture of a bank stays for the gusts.
 
-**Parts.** One part for the wall, 26 heaps and half of that on a phone, which is emptied after it has passed. One emitter box around the camera on the side of the wind: creep on the ground, streaks, banks. One gust at a time. Nothing indoors: whoever has a roof overhead sees none of it.
+**Parts.** One part for the wall, 26 heaps and 14 on a phone, which is emptied after it has passed. One emitter box around the camera on the side of the wind: creep on the ground, streaks, banks. One gust at a time. Nothing indoors: whoever has a roof overhead sees none of it.
 
 ## Spade
 
