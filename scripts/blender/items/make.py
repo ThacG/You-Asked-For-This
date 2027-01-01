@@ -21,13 +21,35 @@ import bake
 import colours
 import gate
 import palette
+import surface
+sys.path.append(str(HERE.parent/"decor"))
+import brush
 
 OUT, K = gate.LOCAL/"Items", 4
 BIG = OUT/"big"
 SET = BIG/"CapsuleRun/Items"
 
 colours.add()
-bake.atlas.batches = lambda models: [models] if models else []      # one picture for each concept sheet, about 100 pixels for a stud
+BRUSH = {"ToolPen": brush.red_pen}                                 # painted over by hand after the bake
+_paint = surface.paint
+
+
+def sheets(models):
+    """One picture for each concept sheet, about 100 pixels for a stud. What is painted by hand gets more of it."""
+    for m in models:
+        m.density = 96 if m.name in BRUSH else m.density
+    return [models] if models else []
+
+
+bake.atlas.batches = sheets
+
+
+def paint(model, baked, out):
+    y, x = _paint(model, baked, out)
+    return brush.over(model, out, y, x, BRUSH[model.name], surface, .12) if model.name in BRUSH else (y, x)
+
+
+surface.paint = paint
 SHEETS = json.loads((HERE/"sheets.json").read_text())
 
 
@@ -122,6 +144,8 @@ if __name__ == "__main__":
             sys.exit(1)
         loose(names)
         bake.LOCAL = BIG
+        for n in set(names) & set(BRUSH):                          # the brush is not part of what bake.py remembers
+            (SET/f"baked/models/{n}.npz").unlink(missing_ok=True)
         bake.run("Items", names)
         group = {m for info in json.loads((SET/"baked/sheets.json").read_text()).values() if set(names) & set(info["names"]) for m in info["names"]}
         shrink(sorted(group))

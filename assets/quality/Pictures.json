@@ -3525,5 +3525,39 @@
    "clean": 8.5
   },
   "stamp": "d7e0af5f79a5"
+ },
+ "Concept_Decor_Models1.png": {
+  "kind": "models",
+  "by": "Claude Code",
+  "faults": [
+   "every edge is chipped about equally much, and the shaped leaves and the roof shingles need care to stay within 3,000 triangles"
+  ],
+  "on": "2027-01-02",
+  "marks": {
+   "recognise": 9.0,
+   "brief": 9.0,
+   "style": 9.0,
+   "design": 9.0,
+   "build": 8.0,
+   "clean": 9.0
+  },
+  "stamp": "650e477b7f3d"
+ },
+ "Concept_Tools_Pen.png": {
+  "kind": "models",
+  "by": "Claude Code",
+  "faults": [
+   "the capsule on the seal reads as a pill, which has no place in a game for children, so the model gets a paper clip there"
+  ],
+  "on": "2027-01-02",
+  "marks": {
+   "recognise": 9.0,
+   "brief": 9.0,
+   "style": 9.0,
+   "design": 8.0,
+   "build": 9.0,
+   "clean": 9.0
+  },
+  "stamp": "88ff06f12f0c"
  }
 }

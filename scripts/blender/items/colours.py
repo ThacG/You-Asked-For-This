@@ -6,6 +6,7 @@ import looks
 import palette
 
 WANTED = {  # name: what it should look like, and the field of the plain palette it borrows
+    "vredP": ("B41E18", "red"), "vblood": ("C41410", "red"), "vgunm": ("6E675F", "gunmetal"),
     "vpetrol": ("3C7A70", "teal"), "vlinen": ("EFE9DE", "ceramic"), "veggP": ("E8CDAE", "ceramic"), "vmarbleG": ("2E5E48", "darkgreen"), "vpeaG": ("5E7A2A", "leafA"), "vpeaB": ("9A6A2E", "brass"), "vpeaS": ("1F8FC8", "blue"), "vgranite": ("8E8B86", "stone"), "vmossL": ("7C8F34", "moss"),
     "vred": ("DC2A1E", "red"), "vcrimson": ("8C1524", "darkred"), "vorange": ("F47A1E", "orange"), "vyellow": ("FBC21C", "yellow"), "vgold": ("F4A81C", "gold"), "vgoldD": ("BC7418", "brass"),
     "vgreen": ("2C9E46", "green"), "vlime": ("8CC63E", "lettuce"), "volive": ("8C8130", "moss"), "vmoss": ("6B7430", "leafA"), "vteal": ("14A79C", "teal"), "vaqua": ("2CC4C0", "teal"), "vsea": ("0E7F8E", "teal"),
