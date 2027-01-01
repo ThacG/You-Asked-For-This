@@ -412,7 +412,7 @@ end
 SUITES.ages = function()
 	local texts = {}
 	for path in known do
-		if string.find(path, "^src/.*%.luau?$") and not string.find(path, "/Ages.luau", 1, true) then
+		if (string.find(path, "^src/") or string.find(path, "/src/", 1, true)) and string.find(path, "%.luau?$") and not string.find(path, "/Ages.luau", 1, true) then
 			texts[path] = fs.readFile(path)
 		end
 	end

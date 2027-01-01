@@ -14,6 +14,7 @@
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local ServerScriptService = game:GetService("ServerScriptService")
+local TweenService = game:GetService("TweenService")
 
 local Body = require(script.Parent.Parent.Body)
 local CapsuleService = require(script.Parent.CapsuleService)
@@ -344,6 +345,17 @@ local function stage(now: Live): any
 		end
 		part.Parent = if gone() then nil else now.folder
 		return part
+	end
+	function self.move(part: BasePart, x: number, z: number, high: number, turn: number?, seconds: number?) -- at once, or slowly
+		if gone() or not part.Parent then
+			return
+		end
+		local at = now.map.place(Vector3.new(x, high + part.Size.Y / 2, z)) * CFrame.Angles(0, math.rad(turn or 0), 0)
+		if seconds then
+			TweenService:Create(part, TweenInfo.new(seconds, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut), { CFrame = at }):Play()
+		else
+			part.CFrame = at
+		end
 	end
 	function self.model(name: string, x: number, z: number, high: number, turn: number?, scale: number?): boolean -- one of the models of our maps. False when it is missing
 		if gone() or not ShopDress.Has(name) then

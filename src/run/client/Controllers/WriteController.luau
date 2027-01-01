@@ -261,7 +261,8 @@ local function writeRow(row: Row, line: any, index: number, seed: number, short:
 		row.lead.Text, row.word.Text, row.note.Text, row.by.Text, row.hard.Text = line.lead, line.word or "", line.note or "", "", ""
 		row.lead.Size = UDim2.fromOffset(146, 24)
 		row.note.TextColor3 = Kit.SLATE
-		row.strike.Visible, row.stamp.Visible = false, false
+		row.strike.Visible, row.stamp.Visible = line.swap == true, false -- crossed out by hand, and the note says what it is now
+		row.strike.Size = UDim2.fromOffset(row.word.TextBounds.X / math.max(0.1, (paper:FindFirstChildOfClass("UIScale") :: UIScale).Scale) + 4, 3)
 		return
 	end
 	local twist = RunText.Twists[line.id]
