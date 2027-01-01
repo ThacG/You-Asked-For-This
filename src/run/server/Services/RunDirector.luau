@@ -10,6 +10,7 @@ local ServerScriptService = game:GetService("ServerScriptService")
 local Bank = require(ServerScriptService.Common.Bank)
 local Ending = require(ServerScriptService.Common.Ending)
 local Extras = require(ServerScriptService.Common.Extras)
+local PairService = require(script.Parent.PairService)
 local PaperService = require(script.Parent.PaperService)
 local PenService = require(script.Parent.PenService)
 local Perks = require(ServerScriptService.Common.Perks)
@@ -84,7 +85,12 @@ function desk.quick(seed: number, count: number)
 	return Quick.roll(compose, seed, count)
 end
 function desk.compose(...: any): any
-	return Extras.swap(compose(...), run)
+	local seed, depth, count, words, fixed = ...
+	local daily = run and run.daily
+	local sheet = PairService.Task(compose(seed, depth, count, words, fixed), daily, function(task)
+		return compose(seed, depth, count, words, task)
+	end)
+	return PairService.Meet(Extras.swap(sheet, run), daily)
 end
 
 local function crew(): { Player }
@@ -509,6 +515,10 @@ local function close(result: string)
 		Tally.shut()
 		if not (free() and (current.sheet :: any).extra.idle) then -- idle: it is no work, so it counts for nobody
 			Tally.contract(here, Tally.plain(current.sheet), result == "won")
+			local pair = PairService.Found()
+			for _, id in if pair then here else {} do
+				Tally.open(id, Index.strange(pair))
+			end
 		end
 		report(current, result)
 		if current.daily and Daily.open(current.daily, clock()) then -- played to its end. A win keeps at least a second on the clock.

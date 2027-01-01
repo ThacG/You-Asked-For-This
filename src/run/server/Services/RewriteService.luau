@@ -141,6 +141,11 @@ function RewriteService.Apply(blank: string, clock: number)
 	end
 end
 
+-- Is everything there that was written?
+function RewriteService.Ready(): boolean
+	return scene ~= nil and scene.monsterAt == nil and scene.twistAt == nil
+end
+
 function RewriteService.Step(clock: number)
 	local now = scene
 	if not now then

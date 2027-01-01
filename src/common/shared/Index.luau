@@ -3,6 +3,7 @@
 -- from Items, Mutations, Difficulty, Finds and Nerve, so whatever is added there is in here too. What nobody can meet in the live game yet
 -- (see Unfinished) is left out and not counted. Pure rules, shared by runs and the lobby. docs/plans/PROGRESSION.md has the numbers.
 -- A book is what one player has: entry id -> { how many, best value, the day of the first one }. It is saved exactly like that.
+--   S strange pair, see Index.Strange
 --   I item  M mutation  B monster  O objective  P problem  F special find  T trophy
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
@@ -140,6 +141,17 @@ if RunConfig.DepthOn then -- without the tools nothing leaves a trophy
 			add("T", id, row.trophy.name, 4, row.trophy.line)
 		end
 	end
+end
+
+-- Strange pairs: a page of its own that only the lobby's server can fill, see Strange there. An entry is a number and says nothing about what it
+-- is. It gives what every new entry gives, but it is not part of the whole, so that a full index never depends on it.
+Index.Strange = { id = "Strange", name = "STRANGE PAIRS", count = 12, rank = 5, line = "Two words that should never stand on the same contract." }
+function Index.strange(number: number): string
+	return "S" .. number
+end
+for number = 1, Index.Strange.count do
+	local id = Index.strange(number)
+	Index.Rows[id] = { id = id, page = Index.Strange.id, kind = "S", of = tostring(number), name = "Strange pair", rank = Index.Strange.rank, rarity = Items.Rarities[Index.Strange.rank].id, line = Index.Strange.line }
 end
 
 for _, id in { "General", "Special", "Trophies", "@", "Mutations", "Monsters", "Catches", "Objectives", "Problems", "Finds" } do

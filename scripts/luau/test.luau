@@ -659,8 +659,8 @@ local function theatre(studio: boolean): any
 	function methods:FindFirstChildOfClass(class: string): any
 		return child(self, "ClassName", class)
 	end
-	function methods:FindFirstChildWhichIsA(class: string): any
-		for _, one in raw(self).children do
+	function methods:FindFirstChildWhichIsA(class: string, deep: boolean?): any
+		for _, one in if deep then self:GetDescendants() else raw(self).children do
 			if one:IsA(class) then
 				return one
 			end
@@ -1149,6 +1149,12 @@ for _, part in { "rules", "monsters", "problems", "targets" } do -- the red pen 
 	end
 end
 later("pen", function(test) -- the red pen: which words fit, what they pay, and when it may write
+	return test(theatre)
+end)
+later("pairs", function(test) -- two words that change each other, with a made-up module in the place of the real one
+	return test(theatre, node("src/shared"))
+end)
+later("pairs-client", function(test)
 	return test(theatre)
 end)
 later("pen-client", function(test)

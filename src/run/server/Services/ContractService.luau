@@ -34,6 +34,7 @@ local GiantService = require(script.Parent.GiantService)
 local Kinds = require(script.Parent.Parent.Creatures.Kinds)
 local LootArt = require(ReplicatedStorage.Run.LootArt)
 local ObjectiveService = require(script.Parent.ObjectiveService)
+local PairService = require(script.Parent.PairService)
 local PlaceService = require(script.Parent.PlaceService)
 local PyramidService = require(script.Parent.PyramidService)
 local ProblemService = require(script.Parent.ProblemService)
@@ -361,6 +362,7 @@ end
 -- Every part ends by itself. One that fails must not keep the next map from being built.
 function ContractService.Unload()
 	Extras.call("Run", "Unload")
+	Guard.run("Pair", PairService.Unload)
 	RewriteService.Unload()
 	RunText.Other = nil
 	Guard.run("End CompassService.Unload", CompassService.Unload)
@@ -749,6 +751,9 @@ function ContractService.Catch(player: Player): boolean
 		StateService.Tell(player, "ArmsFull")
 		return false
 	end
+	if PairService.Refuses(player) then
+		return false
+	end
 	local own = TaleService.Catch(player)
 	if own ~= nil then
 		return own
@@ -1025,6 +1030,9 @@ function ContractService.Load(newSheet: any)
 	end, if map.plan then busy() else {})
 	Extras.call("Run", "Load", map, sheet, bird)
 	RewriteService.Load(map, sheet)
+	if map.calm then
+		Guard.run("Pair", PairService.Load, map, sheet, bird)
+	end
 
 	if map.calm then
 		return
@@ -1098,6 +1106,11 @@ function ContractService.Become(seed: number)
 	if (sheet.task or "Catch") == "Catch" or TrickService.Anytime(sheet.spec.target) then
 		TrickService.Load(map, sheet.spec.target, bird :: Model, seed, sheet.depth)
 	end
+end
+
+-- The red pen is done with the sheet.
+function ContractService.Rewritten(now: number)
+	PairService.Rewritten(sheet, map, bird, now, RewriteService.Ready)
 end
 
 function ContractService.Open(now: number)
@@ -1223,7 +1236,7 @@ end
 local function strike(player: Player, how: string, away: Vector3, share: number?) -- share: how much of the damage, from the monster's size
 	local now = workspace:GetServerTimeNow()
 	local root, humanoid = Body.root(player), Body.humanoid(player)
-	if not ContractService.IsOpen() or not root or not humanoid or now - (hitAt[player] or 0) < RunConfig.HitRest or CapsuleService.Contains(root.Position) or CurseService.Safe(player) then
+	if not ContractService.IsOpen() or not root or not humanoid or now - (hitAt[player] or 0) < RunConfig.HitRest or CapsuleService.Contains(root.Position) or CurseService.Safe(player) or PairService.Spares(player, how) then
 		return
 	end
 	local hurts = Kinds.Hurts[how]
@@ -1407,6 +1420,7 @@ function ContractService.Step(crew: { Player }, now: number): string?
 	Guard.run("Wriggle", wriggle, now)
 	Guard.run("Problem", ProblemService.Step, now)
 	Guard.run("Rewrite", RewriteService.Step, now)
+	Guard.run("Pair", PairService.Step, now, crew)
 	if not Depth.Locked() then
 		Guard.run("Trick", TrickService.Step, now, ContractService.Target(), carrier, ObjectiveService.Owns())
 	end
@@ -1429,7 +1443,7 @@ end
 local function crush(player: Player, damage: number, why: string, away: Vector3?)
 	local now = workspace:GetServerTimeNow()
 	local humanoid = Body.humanoid(player)
-	if ContractService.IsOpen() and humanoid and not CurseService.Safe(player) and now - (hitAt[player] or 0) >= RunConfig.HitRest then
+	if ContractService.IsOpen() and humanoid and not CurseService.Safe(player) and now - (hitAt[player] or 0) >= RunConfig.HitRest and not PairService.Spares(player, why) then
 		hitAt[player] = now
 		if TrickService.Shades(player, why) then
 			StateService.Tell(player, "Shaded")
@@ -1552,7 +1566,7 @@ function ContractService.Start()
 	PlaceService.Hit = trick
 	PlaceService.Burn = function(player, damage) -- bite after bite without the short mercy, until they get out or go down
 		local humanoid = Body.humanoid(player)
-		if ContractService.IsOpen() and humanoid and humanoid.Health > 0 and not CurseService.Safe(player) then
+		if ContractService.IsOpen() and humanoid and humanoid.Health > 0 and not CurseService.Safe(player) and not PairService.Spares(player, "Burnt") then
 			Depth.Hurt(player)
 			humanoid:TakeDamage(pain(damage))
 		end
@@ -1593,7 +1607,7 @@ end
 
 -- What the crew earned on top of the pay, as a share of it. Ask before the map is gone.
 function ContractService.Bonus(): number
-	return SurpriseService.Bonus() + TrickService.Bonus()
+	return SurpriseService.Bonus() + TrickService.Bonus() + PairService.Bonus()
 end
 
 -- What the crew owes, taken out of the pay: the hotel's minibar. Ask before the map is gone.

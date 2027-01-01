@@ -68,6 +68,7 @@ local BREAKS = { Light = true, Firm = true, Tall = true }
 local last: { [Player]: { x: number, z: number, at: number, speed: number } } = {}
 
 CreatureService.Hit = nil :: ((Player, string, Vector3, number?) -> ())? -- set by ContractService: who, the row in Kinds.Hurts, which way it pushes, and how much of the usual damage, see Sizes.hurt
+CreatureService.Drive = nil :: ((any, number, number) -> boolean)? -- set by PairService: somebody else moves this animal now. Gives whether it did. mind.led: it does not think for itself meanwhile
 CreatureService.Golden = nil :: ((Player) -> boolean)? -- set by ContractService: does this monster turn to gold at their touch?
 CreatureService.Apart = nil :: ((BasePart, number, number, number) -> boolean)? -- set by JungleActs: is somebody too far above or below a monster that stands at x, z and is this big?
 CreatureService.Drop = nil :: ((Player) -> ())? -- set by ContractService: lets go of what the contract has them carry
@@ -1514,6 +1515,9 @@ local function lie(now: Scene, hunter: Animal)
 end
 
 local function think(now: Scene, animal: Animal)
+	if animal.mind.led then
+		return
+	end
 	local world, mind = animal.world, animal.mind
 	world.crew = math.max(1, #Players:GetPlayers())
 	local eats = mind.kind ~= nil and mind.kind.eats == true
@@ -1637,6 +1641,18 @@ local function barge(now: Scene, hunter: Animal)
 	end
 end
 
+local function driven(now: Scene, animal: Animal): boolean
+	local drive = CreatureService.Drive
+	if not drive then
+		animal.mind.led = nil
+		return false
+	elseif not drive(animal, now.now, STEP) then
+		return false
+	end
+	show(now, animal)
+	return true
+end
+
 local function step(now: Scene)
 	now.now += STEP
 	NerveService.Check(now.now, now.hunters)
@@ -1691,11 +1707,14 @@ local function step(now: Scene)
 			fake.thinkAt = now.now + THINK
 			think(now, fake)
 		end
+		if driven(now, fake) then
+			continue
+		end
 		fake.brain.move(fake.mind, fake.world, STEP * (now.twists.pace or 1))
 		show(now, fake)
 		events(fake)
 	end
-	if not now.caught and not prey.mind.lockedAway and now.now >= (prey.mind.pinned or 0) then
+	if not now.caught and not prey.mind.lockedAway and now.now >= (prey.mind.pinned or 0) and not driven(now, prey) then
 		prey.brain.move(prey.mind, prey.world, STEP * (now.twists.pace or 1) * wade(prey.mind.x, prey.mind.z) * (if now.now < ((prey.mind :: any).netted or 0) then Tools.Slow else 1))
 		if prey.world.hop then
 			local over = if prey.mind.mode == "Run" then SmashService.Top(prey.mind.x, prey.mind.z) else 0
@@ -1761,6 +1780,8 @@ local function step(now: Scene)
 		VisitorService.Step(now, hunter, helpless)
 		if helpless then
 			hunter.mind.paw = nil
+			continue
+		elseif driven(now, hunter) then
 			continue
 		end
 		local before = hunter.mind.mode

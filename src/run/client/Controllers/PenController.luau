@@ -8,6 +8,7 @@ local TweenService = game:GetService("TweenService")
 local UserInputService = game:GetService("UserInputService")
 
 local Client = script.Parent.Parent
+local Advice = require(Client:WaitForChild("Advice"))
 local Blanks = require(ReplicatedStorage:WaitForChild("Run"):WaitForChild("Blanks"))
 local Difficulty = require(ReplicatedStorage.Run:WaitForChild("Difficulty"))
 local Hardware = require(Client:WaitForChild("Hardware"))
@@ -231,7 +232,8 @@ end
 -- The corrected contract, for everybody ------------------------------------------------------------------------
 type Printed = Row & { new: TextLabel, size: UIScale, by: TextLabel }
 local printed: { Printed } = {}
-local pay: TextLabel, hard: TextLabel
+local pay: TextLabel, hard: TextLabel, stamp: TextLabel
+local rings: { Frame } = {}
 local seen: string? -- the last correction that was shown
 local paid: number? -- what the contract paid before it
 local showing = 0 -- counts the corrections, so that an older one does not put away a newer one
@@ -250,10 +252,25 @@ local function buildSlip()
 	pay = text(back, "", 16, 208, 400, 34, 24, Hardware.INK)
 	hard = text(back, "", 420, 208, 212, 34, 19, Hardware.INK, RIGHT)
 	pay.ZIndex, hard.ZIndex = 4, 4
+	stamp = text(back, "", 300, 120, 330, 64, 26, INK_RED, CENTER)
+	stamp.Rotation, stamp.ZIndex, stamp.TextWrapped, stamp.TextTruncate = -7, 9, true, Enum.TextTruncate.None
+end
+
+-- Does this word go badly with another one of the contract? Then it is this correction that brought them together.
+local function advised(sheet: any): boolean
+	return sheet.pair ~= nil and sheet.pair.at ~= nil and sheet.pair.at >= sheet.pen.at
+end
+local function shows(sheet: any): number
+	return Pen.Shown + (if advised(sheet) then Pen.Longer else 0)
 end
 
 local function correct(sheet: any)
 	showing += 1
+	for _, ring in rings do
+		ring:Destroy()
+	end
+	table.clear(rings)
+	stamp.Text = ""
 	local mine = showing
 	local changed: Printed?
 	for i, row in printed do
@@ -295,6 +312,25 @@ local function correct(sheet: any)
 			TweenService:Create(row.size, TweenInfo.new(0.14, Enum.EasingStyle.Quad, Enum.EasingDirection.In), { Scale = 1 }):Play()
 		end
 		Sfx.play(SOUNDS.Word, 0.8)
+		if not advised(sheet) then
+			return
+		end
+		task.wait(1)
+		if showing ~= mine or not slip.Visible then
+			return
+		end
+		for i, one in printed do
+			if table.find(sheet.pair.blanks, Pen.Lines[i]) then
+				local label = if one.new.Visible then one.new else one.word
+				table.insert(rings, Advice.ring(one.base, label.Position.X.Offset, 6, wide(label, slip), LINE - 12))
+			end
+		end
+		Sfx.play(CLICK, 0.8, 0.7)
+		task.wait(0.8)
+		if showing == mine and slip.Visible then
+			stamp.Text = RunText.Advice
+			Sfx.play(SOUNDS.Word, 1, 0.8)
+		end
 	end)
 end
 
@@ -303,7 +339,7 @@ local function drawSlip()
 	local pen = sheet and sheet.pen
 	local key = if pen then `{State.get("RunId")}/{State.get("Depth")}/{pen.n}` else nil
 	local now = workspace:GetServerTimeNow()
-	if key and key ~= seen and now < pen.at + Pen.Shown then
+	if key and key ~= seen and now < pen.at + shows(sheet) then
 		if form.Visible then -- somebody else was faster. The paper in this hand says it, and a second one would cover it
 			printForm()
 			pick(nil)
@@ -315,7 +351,7 @@ local function drawSlip()
 	end
 	seen = key
 	paid = if sheet then sheet.pay else nil
-	if slip.Visible and (not pen or form.Visible or now >= pen.at + Pen.Shown) then
+	if slip.Visible and (not pen or form.Visible or now >= pen.at + shows(sheet)) then
 		Ui.show(slip, home(), false, Vector2.zero)
 	end
 end

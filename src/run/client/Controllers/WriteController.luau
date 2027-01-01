@@ -7,6 +7,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local UserInputService = game:GetService("UserInputService")
 
 local Client = script.Parent.Parent
+local Advice = require(Client:WaitForChild("Advice"))
 local Blanks = require(ReplicatedStorage:WaitForChild("Run"):WaitForChild("Blanks"))
 local Hardware = require(Client:WaitForChild("Hardware"))
 local Kit = require(Client:WaitForChild("Kit"))
@@ -188,6 +189,7 @@ local MOST = #Blanks.Order + RunConfig.MostTwists + RunConfig.MostCompany
 local extraNote: TextLabel
 local rows: { Row } = {}
 local printed = 0
+local rings: { Frame } = {} -- around two words that do not belong together
 
 local function buildPaper()
 	paper = make("Frame", { Name = "Paper", AnchorPoint = Vector2.new(0.5, 0), Size = UDim2.fromOffset(680, 340), BackgroundTransparency = 1, Visible = false }, gui)
@@ -309,6 +311,10 @@ local function drawPaper()
 	local on = State.get("Phase") == "Reveal" and sheet ~= nil and sheet.lines ~= nil
 	if on ~= paper.Visible then
 		printed = 0
+		for _, ring in rings do
+			ring:Destroy()
+		end
+		table.clear(rings)
 		if on then
 			slip.Size = UDim2.fromOffset(588, 10)
 			foot.Position = UDim2.fromOffset(14, (select(4, spot(sheet.lines, #sheet.lines))))
@@ -346,6 +352,15 @@ local function drawPaper()
 		end
 		writeRow(rows[printed], sheet.lines[printed], printed, sheet.seed, short) -- again, now that its width is known
 		Sfx.play(CLICK, if printed == upTo then 1 else 0.4, if sheet.lines[printed].blank == "Office" then 0.5 else 0.9)
+	end
+	if sheet.pair and printed == #sheet.lines and #rings == 0 and left <= RunConfig.RevealRest - (if State.get("Shown") then 0 else 0.45) then -- first the two words, then what head office thinks of it
+		for i, line in sheet.lines do
+			if i <= #Blanks.Order and table.find(sheet.pair.blanks, line.blank) then
+				local wide = math.min(220, rows[i].word.TextBounds.X / math.max(0.1, (paper:FindFirstChildOfClass("UIScale") :: UIScale).Scale))
+				table.insert(rings, Advice.ring(rows[i].base, rows[i].word.Position.X.Offset, 0, wide, 26))
+			end
+		end
+		Sfx.play(CLICK, 0.8, 0.7)
 	end
 	if sheet.stamp and printed == #sheet.lines and extraNote.Text == "" and left <= RunConfig.RevealRest - (if State.get("Shown") then 0 else 0.9) then -- a word of its own, after a moment of silence
 		extraNote.Text = sheet.stamp

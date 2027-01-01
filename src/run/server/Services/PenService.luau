@@ -10,6 +10,7 @@ local ContractService = require(script.Parent.ContractService)
 local Depth = require(script.Parent.DepthService)
 local DepthMap = require(script.Parent.Parent.DepthMap)
 local LootArt = require(ReplicatedStorage.Run.LootArt)
+local PairService = require(script.Parent.PairService)
 local PaperService = require(script.Parent.PaperService)
 local Pen = require(ReplicatedStorage.Run.Pen)
 local Rewrite = require(script.Parent.Parent.Rewrite)
@@ -22,7 +23,6 @@ local WordService = require(script.Parent.WordService)
 local World = require(script.Parent.DepthWorld)
 
 local PenService = {}
-PenService.Written = nil :: ((any, string) -> ())? -- the sheet and the line, after a word was rewritten
 
 -- Who has the contract unfolded: which pen it is, until when, and whether their word is being read right now.
 type Session = { item: number, endsAt: number, busy: boolean }
@@ -160,12 +160,11 @@ function PenService.Write(player: Player, blank: any, raw: any, run: any)
 	stop(player)
 	StorageService.Discard(item :: any)
 	now = clock()
+	PairService.Crossed(blank)
 	Rewrite.print(sheet, new, times + 1, now)
 	RewriteService.Apply(blank, now)
+	ContractService.Rewritten(now)
 	WordService.Count(others)
-	if PenService.Written then
-		PenService.Written(sheet, blank)
-	end
 end
 
 function PenService.Step(now: number)

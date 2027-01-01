@@ -38,7 +38,7 @@ local PARTS = {
 	{ page = "General", icon = "Box", color = CUT.Orange }, { page = "@", icon = "Map", color = CUT.Leaf }, { page = "Mutations", icon = "Sparkles", color = CUT.Lilac }, { page = "Monsters", icon = "Monster", color = CUT.Sky },
 	{ page = "Catches", icon = "Paw", color = CUT.Orange }, { page = "Objectives", icon = "Contract", color = CUT.Mustard }, { page = "Problems", icon = "Flame", color = CUT.Coral }, { page = "Finds", icon = "Ghost", color = CUT.Teal },
 }
-local ICONS = { B = "Monster", C = "Paw", O = "Contract", P = "Flame", F = "Ghost", T = "Cup", M = "Sparkles", I = "Box" }
+local ICONS = { S = "Contract", B = "Monster", C = "Paw", O = "Contract", P = "Flame", F = "Ghost", T = "Cup", M = "Sparkles", I = "Box" }
 
 local OBJECTIVES = {
 	Photo = "Camera", Feed = "Burger", Pinata = "Broken", Catch = "Paw", Deliver = "Box", Wake = "Clock", Collect = "Bag", Guard = "Lifebuoy", Find = "Map", Rainbow = "Sparkles", Escort = "Steps", Swap = "Run", Assemble = "Wrench",
@@ -63,6 +63,15 @@ function IndexView.picture(parent: Instance, entry: Index.Entry, at: UDim2, size
 	elseif not ((entry.kind == "B" or entry.kind == "C") and Icons.being(parent, entry.of, at, size)) then
 		Icons.paper(parent, icon(entry), at, size)
 	end
+end
+
+-- The picture of a card on a loose leaf, if the server sent one.
+local function pictured(parent: Instance, own: any, at: UDim2, size: number): boolean
+	if type(own.picture) ~= "string" or string.sub(own.picture, 1, 13) ~= "rbxassetid://" then
+		return false
+	end
+	make("ImageLabel", { Name = "Picture", AnchorPoint = Vector2.new(0.5, 0.5), Position = at, Size = UDim2.fromOffset(size, size), BackgroundTransparency = 1, Image = own.picture, ScaleType = Enum.ScaleType.Fit }, parent)
+	return true
 end
 
 local function part(page: any): number
@@ -104,7 +113,7 @@ function IndexView.new(gui: ScreenGui, act: Act): View
 			end
 		end
 		for _, one in loose do
-			table.insert(pages, { id = one.id, name = one.name, group = "Leaves", entries = {}, leaf = true, have = one.have, of = one.of })
+			table.insert(pages, { id = one.id, name = one.name, group = "Leaves", entries = {}, leaf = true, have = one.have, of = one.of, line = one.line })
 		end
 	end
 	gather()
@@ -207,7 +216,9 @@ function IndexView.new(gui: ScreenGui, act: Act): View
 					Kit.text(cover, `x{times}`, W - 46, 1, 36, 16, 13, CUT.Ink, Enum.TextXAlignment.Right, Kit.COMIC)
 				end
 			elseif spot.own then
-				Icons.paper(cover, spot.own.icon or "Contract", UDim2.new(0.5, 0, 0, 28), 44)
+				if not pictured(cover, spot.own, UDim2.new(0.5, 0, 0, 24), 46) then
+					Icons.paper(cover, spot.own.icon or "Contract", UDim2.new(0.5, 0, 0, 28), 44)
+				end
 				local label = Kit.text(cover, tostring(spot.own.name):upper(), 3, 47, W - 12, 26, Kit.size(tostring(spot.own.name), W - 14, 14, 2), CUT.Ink, CENTER, Kit.COMIC)
 				label.TextWrapped, label.TextTruncate = true, Enum.TextTruncate.None
 			elseif not entry then
@@ -358,12 +369,15 @@ function IndexView.new(gui: ScreenGui, act: Act): View
 			local own = spot.own
 			title.Text = if own then tostring(own.name):upper() else WORDS.Unknown
 			title.TextSize = Kit.size(title.Text, 268, 24)
-			line.Text = ""
+			line.Text = if own then "" else page.line or ""
+			line.TextSize = Kit.size(line.Text, 292, 18, 2)
 			for _, row in rows do
 				row.all.Visible = false
 			end
 			if own then
-				Icons.paper(large, own.icon or "Contract", UDim2.fromScale(0.5, 0.5), 96)
+				if not pictured(large, own, UDim2.fromScale(0.5, 0.5), 104) then
+					Icons.paper(large, own.icon or "Contract", UDim2.fromScale(0.5, 0.5), 96)
+				end
 				local words = Kit.text(large, tostring(own.line or ""), -58, 150, 296, 190, Kit.size(tostring(own.line or ""), 290, 21, 6), CUT.Ink, CENTER, Kit.HAND)
 				words.TextWrapped, words.TextTruncate, words.TextYAlignment, words.RichText = true, Enum.TextTruncate.None, Enum.TextYAlignment.Top, true
 			else

@@ -12,6 +12,7 @@ Pen.Waits = 8 -- and so much longer when nowhere is far enough from everybody
 Pen.Far = 60 -- studs from everybody
 Pen.Starts = 5 -- seconds until the new problem starts
 Pen.Last = 60 -- nothing is rewritten in the last seconds of a contract
+Pen.Longer = 4 -- and so much longer when it is stamped
 Pen.Shown = 7 -- how long everybody sees the corrected contract
 Pen.Lines = { "Target", "Place", "Monster", "Twist" }
 Pen.Titles = { Target = "THING", Place = "PLACE", Monster = "MONSTER", Twist = "PROBLEM" } :: { [string]: string }
