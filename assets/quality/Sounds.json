@@ -11185,8 +11185,8 @@
  },
  "SharkSwim": {
   "kind": "sound",
-  "brief": "a shark fin cutting through water or ground",
-  "words": "something swimming fast through water",
+  "brief": "a shark fin cutting fast through the ground, pushing it up",
+  "words": "something cutting fast through the ground",
   "kin": [
    "water splashing"
   ],
@@ -13737,7 +13737,7 @@
  },
  "TrollAsk": {
   "kind": "sound",
-  "words": "a big troll saying a deep questioning hm and rubbing two fingers together",
+  "words": "a big troll asking with one deep questioning hm",
   "like": "ThingMumble",
   "kin": []
  },
@@ -14747,8 +14747,8 @@
  },
  "WolfClaws": {
   "kind": "sound",
-  "brief": "claws of a werewolf slashing",
-  "words": "claws slashing",
+  "brief": "a werewolf slashing with its claws three times in a row",
+  "words": "claws slashing three times",
   "kin": [
    "a sword",
    "a whoosh"
@@ -14943,7 +14943,7 @@
  },
  "ZombieGrab": {
   "kind": "sound",
-  "brief": "a zombie grabbing somebody with a snarl",
+  "brief": "a zombie snarling as it lunges to grab",
   "words": "a zombie snarling",
   "kin": [
    "a zombie groaning"
