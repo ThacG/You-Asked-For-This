@@ -226,6 +226,7 @@ function Vines.build(parent: Instance, threshold: CFrame, feet: number, plan: an
 		stone.Transparency = 1
 		ShopDress.Put(stone, "TempleBoulder", stone.CFrame, nil, true)
 	end
+	stone:SetAttribute("Z", v.temple.z) -- clients work out its way from here
 	CollectionService:AddTag(stone, "JungleStone")
 	local up, bx, bz = Jungle.Ramp.up, v.temple.x + Jungle.Stand.x, v.temple.z + Jungle.Stand.z
 	block(hall, "IdolStand", Vector3.new(3.6, 4, 3.6), at(bx, up + 2, bz), STONE, if ShopDress.Has("IdolStand") then HIDDEN else { Material = Enum.Material.Sandstone })

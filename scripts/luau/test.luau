@@ -83,6 +83,9 @@ local function node(path: string): any
 						return node(full)
 					end
 				end
+				if path == "src/run/client" then -- both places share their screens' building blocks
+					return node(`src/lobby/client/{name}.luau`)
+				end
 				error(`{path} has no {name}`)
 			end,
 		})
@@ -760,8 +763,8 @@ local function theatre(studio: boolean): any
 	function methods:GetServerTimeNow(): number
 		return 1000 + here.now
 	end
-	function methods:Raycast(): any
-		return nil
+	function methods:Raycast(from: any, way: any): any -- here.ray: what a test wants to be hit
+		return if here.ray then here.ray(from, way) else nil
 	end
 	function methods:GetPartBoundsInBox(): { any }
 		return {}
@@ -821,7 +824,7 @@ local function theatre(studio: boolean): any
 		}),
 		Players = players, ServerStorage = make("ServerStorage"), ReplicatedStorage = replicated, ServerScriptService = here.scripts, MarketplaceService = make("MarketplaceService"), TeleportService = make("TeleportService"), AssetService = make("AssetService"), GuiService = make("GuiService"), UserInputService = make("UserInputService"),
 		RunService = {
-			Heartbeat = signal(),
+			Heartbeat = signal(), PreSimulation = signal(), Stepped = signal(), PreRender = signal(), -- the last three for scripts of a client
 			IsStudio = function()
 				return studio
 			end,
@@ -860,6 +863,9 @@ local function theatre(studio: boolean): any
 				return list
 			end,
 			GetInstanceAddedSignal = function()
+				return signal()
+			end,
+			GetInstanceRemovedSignal = function()
 				return signal()
 			end,
 			HasTag = function(_, item, tag)
@@ -939,7 +945,7 @@ local function theatre(studio: boolean): any
 	here.size = function(value: any): number -- letters it takes in a store
 		return #serde.encode("json", value)
 	end
-	here.heartbeat = services.RunService.Heartbeat
+	here.heartbeat, here.services, here.signal = services.RunService.Heartbeat, services, signal
 	here.Vector3, here.CFrame = roblox.Vector3, roblox.CFrame
 
 	local env = {
@@ -1081,6 +1087,9 @@ later("moon", function(test)
 end)
 later("jungle", function(test)
 	return test(node(RUN), node(SERVER), load(field), theatre)
+end)
+later("jungle-client", function(test)
+	return test(node(RUN), theatre)
 end)
 for part = 1, 4 do -- 240 seeds in all
 	SUITES[`jungle-map{part}`] = function()
