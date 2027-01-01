@@ -5,10 +5,10 @@
 local Client = script.Parent.Parent
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
-local Fx = require(Client:WaitForChild("Fx"))
 local GearFx = require(Client:WaitForChild("GearFx"))
 local Huge = require(ReplicatedStorage:WaitForChild("Run"):WaitForChild("Huge"))
 local HugeArt = require(Client:WaitForChild("HugeArt"))
+local HugeFxFlytrap = require(Client:WaitForChild("HugeFxFlytrap"))
 local Poses = require(Client:WaitForChild("Poses"))
 local Sfx = require(Client:WaitForChild("Sfx"))
 
@@ -16,6 +16,7 @@ local V = Vector3.new
 local GREEN, STEM, GUM, TOOTH, POT, PETAL, FACE, LEAF = "8BC34A", "5B7F34", "B8306A", "B9D66A", "B5683E", "9A5BC0", "F2B53A", "6FA83C"
 local CHANNEL = "Creatures"
 local STEMS = 5
+local GROWS, SINKS = 1.5, 0.8 -- seconds until a piece is up, and until one that withers is down again
 
 local Flytrap = { pose = Poses.Hang, busy = {}, out = "PlantSpit" }
 local head: any = {
@@ -61,41 +62,63 @@ local function along(at: Vector3, way: Vector3): CFrame
 	return CFrame.lookAlong(at, way, up) * CFrame.Angles(0, math.pi, 0)
 end
 
--- One piece. It grows out of the ground, lies there, and only what moves is drawn again.
+-- Where the tip of a piece is while it grabs: it rises, whips over to the ring, lies there for a moment and is drawn back.
+local function reach(rest: Vector3, strike: any, time: number): Vector3
+	local whip = math.clamp((time - strike.from) / math.max(0.1, strike.lands - strike.from), 0, 1)
+	local there = GearFx.span(whip, 0.66, 1) ^ 2.6
+	local back = GearFx.soft(GearFx.span(time, strike.lands + 0.12, strike.lands + 0.75))
+	return rest:Lerp(strike.at + Vector3.yAxis * 1.4, there * (1 - back)) + Vector3.yAxis * (14 * math.sin(math.min(1, whip / 0.6) * math.pi / 2) * (1 - there) + 4 * math.sin(back * math.pi))
+end
+
+-- One piece. It comes up out of the ground, lies there, and only what moves is drawn again.
 local function vine(now: any, one: any, time: number, dt: number)
 	local part, rig = one.part, one.rig
 	local from, to = part:GetAttribute("From") :: Vector3, part.Position
-	local grown = math.clamp((time - (part:GetAttribute("Grown") or 0)) / 1.5, 0, 1)
+	local grown = math.clamp((time - (part:GetAttribute("Grown") or 0)) / GROWS + 1, 0, 1) -- the server says when it is up. The ground breaks when its strike lands, and that is earlier
+	local sinks = if one.gone then GearFx.soft((time - one.gone) / SINKS) else 0
 	local awake, holds = part:GetAttribute("Awake") == true, part:GetAttribute("Holds") == true
 	one.lift = ease(one.lift, if holds then 1 else 0, 5, dt)
 	local strike = one.strike -- it whips towards a ring on the ground
-	local whip = if strike then math.clamp((time - strike.from) / math.max(0.1, strike.lands - strike.from), 0, 1) else 0
-	if strike and time > strike.lands + 0.4 then
+	if strike and time > strike.lands + 0.75 then
 		one.strike, strike = nil, nil
 	end
-	local moves = grown < 1 or one.lift > 0.01 or strike ~= nil or one.awake ~= awake or not one.drawn
+	local moves = grown < 1 or sinks > 0 or one.lift > 0.01 or strike ~= nil or one.awake ~= awake or not one.drawn
 	one.sway += dt
 	if not moves and one.sway < 0.1 then -- a flower turns its head ten times a second
 		return false
 	end
 	one.sway, one.drawn, one.awake = 0, grown >= 1, awake
+	if grown <= 0 then -- it is still under there, and only the floor shows it
+		one.tip = to
+		for _, name in rig.order do
+			HugeArt.hide(rig, name)
+		end
+		HugeArt.draw(rig)
+		return true
+	end
 	local way = (to - from) * Vector3.new(1, 0, 1)
 	local long = math.max(4, way.Magnitude)
 	local mid = from:Lerp(to, 0.5) + Vector3.yAxis * (1.6 + one.lift * 2)
 	local tip = to + Vector3.yAxis * 1
 	if strike then
-		tip = tip:Lerp(strike.at + Vector3.yAxis * 2, math.clamp(whip * 1.6 - 0.6, 0, 1)) + Vector3.yAxis * math.sin(whip * math.pi) * 14
+		tip = reach(tip, strike, time)
 	end
 	tip += Vector3.yAxis * one.lift * (Huge.Plant.hang - 1)
 	if grown < 1 then
-		mid, tip = from:Lerp(mid, math.min(1, grown * 2)), from:Lerp(tip, grown)
+		-- its tip shoots up first, then its back comes up behind it, like that of a whale, and lies down
+		local rise = GearFx.over(GearFx.span(grown, 0, 0.3), 1.4)
+		tip += Vector3.yAxis * (9 * (rise - 1) + 7 * rise * math.cos(GearFx.span(grown, 0.25, 1) * math.pi / 2))
+		mid += way * 0.36 * (1 - GearFx.soft(GearFx.span(grown, 0.15, 0.6))) + Vector3.yAxis * (6 * (GearFx.soft(GearFx.span(grown, 0.12, 0.6)) - 1) + 4 * math.sin(GearFx.span(grown, 0.3, 1) * math.pi))
+	end
+	if sinks > 0 then
+		mid, tip, from = mid - Vector3.yAxis * 5 * sinks, tip - Vector3.yAxis * 7 * sinks, from - Vector3.yAxis * 4 * sinks
 	end
 	one.tip = tip
 	local a, b = mid - from, tip - mid
 	HugeArt.set(rig, "VineA", along(from + Vector3.yAxis * 0.6, if a.Magnitude > 0.1 then a else Vector3.zAxis))
 	-- The far half hangs at its end, so that the tip is always where it should be.
-	local reach = if b.Magnitude > 0.1 then b.Unit else way / long
-	HugeArt.set(rig, "VineB", along(tip - reach * 12.5, reach))
+	local ahead = if b.Magnitude > 0.1 then b.Unit else way / long
+	HugeArt.set(rig, "VineB", along(tip - ahead * 12.5, ahead))
 	if part:GetAttribute("Flower") then
 		local camera = workspace.CurrentCamera.CFrame.Position
 		local look = (camera - to) * Vector3.new(1, 0, 1)
@@ -111,6 +134,9 @@ local function vine(now: any, one: any, time: number, dt: number)
 		if one.was ~= awake then
 			if one.was ~= nil then
 				Sfx.at(to, "PlantShut", 0.6, 50, if awake then 1.15 else 1, CHANNEL)
+				if now.mode ~= "Droop" then -- then all of them close at once, see HugeFxFlytrap.sleep
+					HugeFxFlytrap.flower(now, one.id, stand.Position, awake)
+				end
 			end
 			one.was = awake
 		end
@@ -123,9 +149,12 @@ local function vine(now: any, one: any, time: number, dt: number)
 end
 
 function Flytrap.part(now: any)
+	local ids = {}
 	for _, one in now.own.vines or {} do
 		HugeArt.destroy(one.rig)
+		table.insert(ids, one.id)
 	end
+	HugeFxFlytrap.gone(now, ids)
 	now.own.vines = {}
 end
 
@@ -142,35 +171,57 @@ function Flytrap.draw(now: any, time: number, dt: number)
 	local index, map = part:GetAttribute("Index"), part.Parent
 	own.vines = own.vines or {}
 	local seen = {}
-	local bite: BasePart? = nil
 	for _, item in if map then map:GetChildren() else {} do
 		if item.Name == "HugeVine" and item:GetAttribute("Index") == index then
 			local one = own.vines[item]
 			if not one then
 				one = { part = item, rig = HugeArt.build("FlytrapVine", 1), id = item:GetAttribute("Vine") or 0, lift = 0, sway = 0, tip = item.Position }
 				own.vines[item] = one
-				Fx.Step(item.Position, 0.6)
+				HugeFxFlytrap.sprout(now, one.id, item:GetAttribute("From") or item.Position, item.Position, (item:GetAttribute("Grown") or 0) - GROWS)
 			end
 			seen[item] = true
 			vine(now, one, time, dt)
 		elseif item.Name == "Zone" and item:GetAttribute("Giant") == index then
 			local kind, lands = item:GetAttribute("Kind"), item:GetAttribute("Lands") or 0
-			if kind == "Snap" and time < lands + 0.5 then
-				bite = item
+			if kind == "Snap" then -- the server takes the mark away as soon as it has landed, the head is not done yet
+				if not own.bite or own.bite.lands ~= lands then
+					own.bite = { at = item.Position, lands = lands }
+					HugeFxFlytrap.snap(now, item.Position, lands)
+				end
+			elseif kind == "Squeeze" then
+				if own.squeezed ~= lands then
+					own.squeezed = lands
+					HugeFxFlytrap.squeeze(now, item.Position, lands, item:GetAttribute("Radius") or 15)
+				end
+			elseif kind == "Lean" then
+				if own.leant ~= lands then
+					own.leant = lands
+					local into = (item.Position - part.Position) * Vector3.new(1, 0, 1)
+					HugeFxFlytrap.wall(now, item.Position, if into.Magnitude > 0.5 then into.Unit else Vector3.zAxis, lands)
+				end
 			elseif kind == "Snatch" and time < lands then
 				for _, one in own.vines do
 					if one.id == item:GetAttribute("Foot") and not one.strike then
-						one.strike = { at = item.Position, from = time, lands = lands }
+						local strike, rest = { at = item.Position, from = time, lands = lands }, one.part.Position + Vector3.yAxis
+						one.strike = strike
+						HugeFxFlytrap.whip(now, one.id, item.Position, lands, function(when: number): Vector3
+							return reach(rest, strike, when)
+						end)
 					end
 				end
 			end
 		end
 	end
 	for item, one in own.vines do
-		if not seen[item] then
-			Fx.Step(one.tip, 0.6)
-			HugeArt.destroy(one.rig)
-			own.vines[item] = nil
+		if not seen[item] and not one.gone then
+			one.gone = time
+			HugeFxFlytrap.wilt(now, one.id, one.tip)
+		elseif not seen[item] then
+			vine(now, one, time, dt)
+			if time > one.gone + SINKS then
+				HugeArt.destroy(one.rig)
+				own.vines[item] = nil
+			end
 		end
 	end
 	-- The head on its stem
@@ -185,17 +236,19 @@ function Flytrap.draw(now: any, time: number, dt: number)
 	local foot = CFrame.new(now.at) * CFrame.Angles(0, now.yaw, 0) * (GearFx.stagger(part))
 	local top = foot * CFrame.new(math.sin(now.clock * 0.7) * 2.4, (Huge.Plant.head * (1 - 0.6 * now.lean) + math.sin(now.clock * 1.3)) * scale * now.look, (4 + 9 * now.lean) * scale)
 	local aim, open = top, 0.25 + math.sin(now.clock * 1.9) * 0.08 * (1 - now.lean) - now.lean * 0.2
-	if bite then
-		local zone = bite :: BasePart
-		local lands = zone:GetAttribute("Lands") :: number
+	local bite = own.bite
+	if bite and time < bite.lands + 1.6 then
+		local lands = bite.lands
 		local t = math.clamp(1 - (lands - time) / 1.1, 0, 1)
 		if t > 0 then -- up and back, then down with its mouth open
 			local down = math.clamp((t - 0.45) / 0.55, 0, 1) ^ 2
-			local away = math.clamp((time - lands) / 0.5, 0, 1)
-			down *= 1 - away
-			local at = top.Position:Lerp(zone.Position + Vector3.yAxis * 4, down) + Vector3.yAxis * math.sin(math.min(1, t / 0.45) * math.pi) * 5
-			aim = CFrame.new(at) * foot.Rotation * CFrame.Angles(down * 0.9, 0, 0)
-			open = if time < lands then 0.3 + t * 0.6 else 0
+			local since = time - lands
+			down *= 1 - GearFx.soft(GearFx.span(since, 0.95, 1.6)) -- it stays down, chews on nothing, burps and goes up again
+			local toward = (bite.at - now.at) * Vector3.new(1, 0, 1)
+			local middle = bite.at - (if toward.Magnitude > 1 then toward.Unit else foot.LookVector * -1) * 7.5 * scale -- its mouth is in front of its joint, and it is the mouth that belongs on the mark
+			local at = top.Position:Lerp(middle + Vector3.yAxis * (2.6 + 0.5 * math.sin(math.max(0, since) * 14) * (1 - GearFx.span(since, 0.2, 0.6)) + (if since > 0 and since < 0.2 then -0.8 * math.sin(since / 0.2 * math.pi) else 0)), down) + Vector3.yAxis * math.sin(math.min(1, t / 0.45) * math.pi) * 5
+			aim = CFrame.new(at) * foot.Rotation * CFrame.Angles(down * (if since < 0 then 0.9 * (1 - t ^ 8) else 0), 0, 0)
+			open = if since < 0 then 0.3 + t * 0.6 - 0.9 * GearFx.span(t, 0.93, 1) else 0.42 * math.sin(GearFx.span(since, HugeFxFlytrap.Burp - 0.08, HugeFxFlytrap.Burp + 0.35) * math.pi) + 0.2 * GearFx.span(since, 1.1, 1.6)
 		end
 	end
 	HugeArt.set(rig, "Pot", CFrame.new(now.at) * CFrame.identity)
@@ -214,9 +267,23 @@ function Flytrap.draw(now: any, time: number, dt: number)
 	for i = 1, 3 do
 		HugeArt.hang(rig, "Leaf" .. i, CFrame.Angles(0, (i - 1) * 2.1, 0) * CFrame.Angles(0.35 + math.sin(now.clock * 1.1 + i) * 0.06, 0, 0))
 	end
-	if sleeps and now.clock >= now.nextAt then
-		now.nextAt = now.clock + 5
-		Sfx.at(now.at + Vector3.yAxis * 8, "PlantYawn", 0.6, 90, 1, CHANNEL)
+	if sleeps then
+		local breath = now.clock >= now.nextAt
+		if breath then
+			now.nextAt = now.clock + 5
+			Sfx.at(now.at + Vector3.yAxis * 8, "PlantYawn", 0.6, 90, 1, CHANNEL)
+		end
+		if breath or not own.sleep or now.clock >= own.sleep.at then
+			local flowers = {}
+			for _, one in own.vines do
+				if not one.gone and one.part:GetAttribute("Flower") then
+					table.insert(flowers, one.tip)
+				end
+			end
+			HugeFxFlytrap.sleep(now, flowers, breath)
+		end
+	else
+		HugeFxFlytrap.awake(now)
 	end
 end
 

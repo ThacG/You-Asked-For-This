@@ -512,7 +512,7 @@ local function stand(player: any, at: any, runs: number?) -- runs: how far the s
 end
 
 -- The pieces of a huge monster, as big as the stage script makes them
-local GROWN, DOWN = { Sandworm = 4.4, Cyclops = 4.45, HauntedHouse = 3.6, Sandworm_Mound = 2.6, CyclopsRock = 1, CyclopsThing = 1, CyclopsShed = 1, Colossus = 4 } :: { [string]: number }, { HauntedHouse = 4.51, Colossus = 5.25 } :: { [string]: number }
+local GROWN, DOWN = { Sandworm = 4.4, Cyclops = 4.45, HauntedHouse = 3.6, Sandworm_Mound = 2.6, CyclopsRock = 1, CyclopsThing = 1, CyclopsShed = 1, Colossus = 4, Flytrap = 4, FlytrapVine = 4 } :: { [string]: number }, { HauntedHouse = 4.51, Colossus = 5.25 } :: { [string]: number }
 local function herd(kind: string)
 	for _, word in process.args do
 		if string.sub(word, 1, 10) == "creatures=" then
@@ -1084,6 +1084,79 @@ function scenes.stone(eyes: string)
 		part:SetAttribute("Mode", mode)
 		camera.FieldOfView = 70
 		camera.CFrame = if bench then CF.lookAlong(V(-1.6, 29.6, -2.2), V(0, -0.35, -1)) elseif eyes == "roll" then CF.lookAt(V(-38, 7, 74), V(-4, 5, 44)) elseif rolls then CF.lookAt(V(-32, 7, 44), V(0, 13, 10)) elseif eyes == "sleep" then CF.lookAt(V(-24, 42, 30), V(-1, 22, 0)) else CF.lookAt(V(-34, 9, 46), V(0, 17, 0))
+	end }
+end
+
+-- sprout, whip, snap, droop, close: the hungry plant, with a few pieces of its vines already lying there
+function scenes.plant(eyes: string)
+	field("grass")
+	local who = person(1, CF.lookAlong(V(14, 3, 30), V(0, 0, -1)))
+	me = who
+	local part = huge("Flytrap", { Scale = 1, Mode = "Awake", Look = V(0.2, 0, 1) })
+	part.CFrame = CF.new(0, 0, 0)
+	local lie = {}
+	local function piece(id: number, from: any, to: any, grown: number, flower: boolean): any
+		local item = lie[id] or make("Part", "HugeVine", part.Parent)
+		lie[id] = item
+		item.Transparency, item.CFrame = 1, CF.new(to)
+		for key, value in { Index = 1, Vine = id, From = from, Grown = START + grown, Flower = flower, Awake = flower and START + grown < clock } do
+			item:SetAttribute(key, value)
+		end
+		return item
+	end
+	piece(1, V(0, 0, 0), V(-14, 0, 14), -5, true)
+	piece(2, V(-14, 0, 14), V(-30, 0, 24), -5, false)
+	piece(3, V(0, 0, 0), V(18, 0, 10), -5, true)
+	piece(4, V(18, 0, 10), V(36, 0, 18), -5, true)
+	piece(5, V(-14, 0, 14), V(-22, 0, 34), -5, true)
+	local given = {} :: { [string]: any }
+	local function zone(id: string, kind: string, at: any, lands: number, radius: number, more: { [string]: any }?)
+		if not given[id] then
+			local item = make("Part", "Zone", part.Parent)
+			given[id] = item
+			item.Position, item.Transparency = at, 1
+			for key, value in { Kind = kind, Giant = 1, Lands = START + lands, Radius = radius } do
+				item:SetAttribute(key, value)
+			end
+			for key, value in more or {} do
+				item:SetAttribute(key, value)
+			end
+		end
+	end
+	local times = { sprout = { 0.7, 1.2, 1.7, 1.95, 2.05, 2.12, 2.2, 2.35, 2.6, 2.9, 3.3, 3.55, 3.8, 4.4, 5.2, 6 }, whip = { 0.7, 1.1, 1.6, 1.82, 1.9, 1.95, 1.99, 2.03, 2.1, 2.3, 2.6, 3 }, snap = { 1.2, 1.5, 1.7, 1.85, 1.95, 2.02, 2.08, 2.16, 2.3, 2.55, 2.7, 2.85, 3.1, 3.5, 4, 4.6 }, droop = { 0.9, 1.3, 2, 3, 4.5, 6, 6.8, 8 }, close = { 0.9, 1.05, 1.2, 1.5, 2.05, 2.2, 2.5, 3, 3.1, 3.3, 3.6, 4 }, squeeze = { 0.6, 1.4, 2.3, 2.95, 3.05, 3.3, 3.8, 4.6 } } :: { [string]: { number } }
+	return { times = times[eyes], each = function(t)
+		stand(who, CF.lookAlong(V(14, 3, 30), V(0, 0, -1)))
+		if eyes == "sprout" and t > 0.5 then
+			piece(6, V(-22, 0, 34), V(0, 0, 40), 3.5, true)
+			zone("sprout", "Sprout", V(0, 0, 40), 2, 4.5)
+		elseif eyes == "whip" and t > 0.55 then
+			zone("whip", "Snatch", V(-2, 0, 30), 2, 5.5, { Foot = 1 })
+		elseif eyes == "snap" and t > 0.3 then
+			zone("snap", "Snap", V(4, 0, 22), 2, 7)
+		elseif eyes == "squeeze" then
+			if not given.house then
+				given.house = solid(V(16, 14, 16), V(-4, 7, 46), "B98A5E")
+				given.house.CanQuery = false
+			end
+			zone("squeeze", "Squeeze", V(-4, 0, 46), 3, 15)
+		elseif eyes == "droop" and t > 1 then
+			part:SetAttribute("Mode", "Droop")
+			for _, item in lie do
+				item:SetAttribute("Awake", false)
+			end
+		elseif eyes == "close" then
+			lie[1]:SetAttribute("Awake", t < 1 or t > 2)
+			if t > 3 and lie[2].Parent then
+				lie[2]:Destroy()
+			end
+		end
+		for id, kind in { snap = "snap", whip = "whip", sprout = "sprout" } do -- the server takes its mark away soon after
+			if given[id] and given[id].Parent and t > 2.1 then
+				given[id]:Destroy()
+			end
+		end
+		camera.FieldOfView = 70
+		camera.CFrame = if eyes == "sprout" then CF.lookAt(V(-8, 6, 62), V(-9, 5, 34)) elseif eyes == "whip" then CF.lookAt(V(6, 8, 52), V(-9, 6, 20)) elseif eyes == "snap" then CF.lookAt(V(-15, 7, 46), V(3, 11, 14)) elseif eyes == "close" then CF.lookAt(V(-8, 6, 32), V(-16, 2, 16)) elseif eyes == "squeeze" then CF.lookAt(V(26, 14, 84), V(-4, 5, 46)) else CF.lookAt(V(6, 9, 50), V(0, 10, 8))
 	end }
 end
 

@@ -123,8 +123,9 @@ end
 -- Cracks ----------------------------------------------------------------------------------------------------------------------------------------------
 
 -- They run out from a spot in bends, each piece lying on the ground where it is. Dark, and wide enough to be seen from far.
+-- They may also run inwards, when near is farther out than reach. bend: how crooked they are.
 export type Crack = { parts: { { part: BasePart, from: Vector3, to: Vector3, wide: number, begins: number } }, late: number }
-function HugeFx.cracks(cast: Cast, soil: Soil, at: Vector3, count: number, near: number, reach: number, wide: number): { Crack }
+function HugeFx.cracks(cast: Cast, soil: Soil, at: Vector3, count: number, near: number, reach: number, wide: number, bend: number?): { Crack }
 	local list = {}
 	local color = soil.dark:Lerp(Color3.fromHex("1E120E"), 0.72)
 	for i = 1, HugeFx.some(count) do
@@ -134,7 +135,7 @@ function HugeFx.cracks(cast: Cast, soil: Soil, at: Vector3, count: number, near:
 		local crack: Crack = { parts = {}, late = 0.25 * b }
 		local from = HugeFx.level(at + V(math.sin(turn), 0, math.cos(turn)) * near)
 		for k = 1, 3 do
-			turn += (if (k + i) % 2 == 0 then 1 else -1) * (0.16 + 0.2 * roll(cast.seed, i * 5 + k + 560))
+			turn += (if (k + i) % 2 == 0 then 1 else -1) * (0.16 + 0.2 * roll(cast.seed, i * 5 + k + 560)) * (bend or 1)
 			local far = near + (long - near) * k / 3
 			local to = HugeFx.level(at + V(math.sin(turn), 0, math.cos(turn)) * far)
 			table.insert(crack.parts, { part = GearFx.part(cast, "Crack", Vector3.one * 0.1, color), from = from, to = to, wide = wide * ({ 1, 0.66, 0.36 })[k], begins = (k - 1) / 3 })
