@@ -25,6 +25,8 @@ local HIGH = { Rubble = 21, Parcel = 60, Meteor = 75 } :: { [string]: number }
 local FALL = { Rubble = 0.45, Parcel = 1.6, Meteor = 0.8 } :: { [string]: number } -- the last part of the wait, in which it can be seen coming down
 local HEAVY = { Step = true, Bite = true } :: { [string]: boolean }
 
+local VOICE = { Erupt = "WormBurst", Dive = "WormDive", Boulder = "BoulderLand", Tread = "HouseStep", Sit = "HouseSit", Lean = "HouseSit" } :: { [string]: string } -- the three of HugeController
+
 local LANES = { Beam = true, Zap = true, Bone = true, Bats = true, Star = true, Wrap = true, Breath = true, Snowball = true, Gulp = true } :: { [string]: boolean } -- marked as a strip
 local QUIET = { Abduct = true, Brew = true, Ball = true, Ambush = true, Hurl = true, Ring = true } :: { [string]: boolean } -- what happens there is drawn by CurseController
 local OWN = { Burn = true, Cage = true, Blaze = true } :: { [string]: boolean } -- no circle, they look dangerous enough
@@ -245,7 +247,7 @@ local function crash(fall: Fall)
 		MoodController.Thump(math.clamp(0.8 - near(fall.at) / 45, 0, 1))
 		return
 	end
-	local heavy = HEAVY[fall.kind] == true or fall.kind == "Meteor"
+	local heavy = HEAVY[fall.kind] == true or fall.kind == "Meteor" or (VOICE[fall.kind] ~= nil and fall.kind ~= "Tread")
 	Fx.Step(fall.at, 1, true)
 	if fall.kind ~= "Parcel" then
 		Fx.Chips(fall.at + Vector3.yAxis, Vector3.yAxis)
@@ -258,6 +260,9 @@ local function crash(fall: Fall)
 	Sfx.at(fall.at, "SurpriseCrash", if heavy then 1 else 0.7, if heavy then 260 else 110, if heavy then 0.6 else 0.9 + math.random() * 0.25)
 	if HEAVY[fall.kind] then
 		Sfx.at(fall.at, if fall.kind == "Bite" then "KaijuBite" else "KaijuStep", 1, 420)
+	end
+	if VOICE[fall.kind] then
+		Sfx.at(fall.at, VOICE[fall.kind], 1, if fall.kind == "Tread" then 140 else 320, if fall.kind == "Erupt" then 0.7 else 0.85, "Creatures")
 	end
 	MoodController.Thump(math.clamp(1.2 - near(fall.at) / (if heavy then 170 else 45), 0, 1))
 	if fall.kind == "Parcel" then -- from here on it is loot like any other

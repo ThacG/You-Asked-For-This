@@ -9,6 +9,7 @@ local CapsuleService = require(script.Parent.CapsuleService)
 local Floor = require(script.Parent.Parent.Floor)
 local Smash = require(script.Parent.Parent.Smash)
 local Fit = require(ReplicatedStorage.Run.Fit)
+local HugeService = require(script.Parent.HugeService)
 local Giant = require(script.Parent.Parent.Creatures.Giant)
 local RunConfig = require(ReplicatedStorage.Run.RunConfig)
 local SmashService = require(script.Parent.SmashService)
@@ -31,11 +32,15 @@ type Scene = { map: any, sheet: any, beasts: { Beast }, at: number, before: { [P
 local scene: Scene?
 
 function GiantService.Unload()
+	HugeService.Unload()
 	scene = nil
 end
 
 function GiantService.Load(map: any, sheet: any)
 	GiantService.Unload()
+	if HugeService.Load(map, sheet) then -- the sandworm, the cyclops and the haunted house have rules of their own
+		return
+	end
 	if not (sheet.monster and sheet.monster.form == "Outside") or not map.plan then
 		return
 	end
@@ -58,6 +63,7 @@ function GiantService.Load(map: any, sheet: any)
 end
 
 function GiantService.Open(clock: number)
+	HugeService.Open(clock)
 	local now = scene
 	if now then
 		now.at = clock
@@ -138,6 +144,7 @@ local function show(now: Scene, beast: Beast, index: number)
 end
 
 function GiantService.Step(clock: number)
+	HugeService.Step(clock)
 	local now = scene
 	if not now or clock < now.at then
 		return
@@ -185,7 +192,7 @@ end
 
 -- Something landed here. Gives whether one of them felt it.
 function GiantService.Flinch(x: number, z: number, radius: number, seconds: number): boolean
-	local felt, clock = false, workspace:GetServerTimeNow()
+	local felt, clock = HugeService.Flinch(x, z, radius, seconds), workspace:GetServerTimeNow()
 	for _, beast in if scene then scene.beasts else {} do
 		if Giant.flinch(beast.mind, clock, x, z, radius, seconds) then
 			felt = true
@@ -198,7 +205,7 @@ function GiantService.Flinch(x: number, z: number, radius: number, seconds: numb
 end
 
 function GiantService.Look(): any -- for tests
-	return scene and scene.beasts[1].mind
+	return if scene then scene.beasts[1].mind else HugeService.Look()
 end
 
 return GiantService

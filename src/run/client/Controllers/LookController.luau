@@ -1,5 +1,6 @@
 --!strict
--- Tells the server where this camera points, but only while something hunts that stops when it is looked at. All it can do is stop it.
+-- Tells the server where this camera points, but only while something hunts that stops when it is looked at, or
+-- that can be dazzled with a torch. All it can do is stop it.
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 
@@ -18,7 +19,7 @@ function LookController.Start()
 		local sheet = State.list("Sheet")
 		local monster = if State.get("Phase") == "Contract" and sheet then sheet.monster else nil
 		local art = if monster then CreatureArt.Kinds[monster.id] else nil
-		if not art or not art.shy then
+		if not (art and art.shy) and not (monster and monster.id == "Cyclops") then
 			return
 		end
 		local look = workspace.CurrentCamera.CFrame.LookVector

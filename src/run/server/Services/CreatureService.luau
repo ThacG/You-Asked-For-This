@@ -1011,6 +1011,20 @@ function CreatureService.Noise(kind: string, position: Vector3, loud: number, by
 	end
 end
 
+-- Adds every noise since the last time to a list, for whoever is not one of the creatures. Nobody runs after what an animal says.
+-- after: what it answered the last time, or math.huge to skip what there was. clock: stands in the list as the time of the noise.
+function CreatureService.Noises(after: number, clock: number, list: { { x: number, z: number, loud: number, at: number } }): number
+	if not scene then
+		return 0
+	end
+	for _, noise in scene.noises.noises do
+		if noise.id > after and noise.kind ~= "Squawk" then
+			table.insert(list, { x = noise.x, z = noise.z, loud = noise.loud, at = clock })
+		end
+	end
+	return scene.noises.count
+end
+
 -- Was there something this loud within so many studs of this spot? after: the last noise that counted, from the last time.
 function CreatureService.Heard(x: number, z: number, near: number, loud: number, after: number): (boolean, number)
 	if not scene then

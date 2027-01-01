@@ -28,7 +28,11 @@ function Art.either(new: string, old: string): string
 end
 
 -- What is heard for as long as the sound itself has not been uploaded, so that nothing ever happens in silence.
-local UNTIL = { TrollAsk = "ThingMumble", TurtleStep = "doubleg_bossdesk/PadStep", MirrorTurn = "LeverPull" } :: { [string]: string }
+local UNTIL = { TrollAsk = "ThingMumble", TurtleStep = "doubleg_bossdesk/PadStep", MirrorTurn = "LeverPull",
+	WormDig = "SurpriseRumble", WormBurst = "KaijuRoar", WormDive = "SurpriseCrash", WormSpit = "SnakeGulp",
+	CyclopsGrunt = "YetiRoar", CyclopsPick = "ElephantLean", CyclopsThrow = "KaijuTail", CyclopsBlind = "TrollAsk", BoulderLand = "SurpriseCrash",
+	HouseShutter = "doubleg_bossdesk/PadStep", HouseRise = "CeilingCreak", HouseStep = "ElephantLean", HouseSit = "SmashWood", HouseKnock = "DoorKnock", HouseSnore = "BabySnore", HouseThrow = "KaijuTail",
+} :: { [string]: string }
 
 -- Gives a player its sound, by name without an ending. Sounds that come with Roblox are named by their whole address.
 function Art.hear(player: AudioPlayer, name: string, folder: string?)

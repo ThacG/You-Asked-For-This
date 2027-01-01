@@ -44,6 +44,7 @@ local SMALL = 0.45 -- of its real size
 local FOLDED = 0.5 -- the cardboard copy, until it stands where it belongs
 -- One good picture, for the frame in the capsule. eye: where the camera was and what it looked at.
 export type Shot = { n: number, by: Player, kind: string, scale: number, mode: string, eye: CFrame, at: Vector3, field: number, score: number }
+ObjectiveService.Snap = nil :: ((Vector3, Vector3) -> boolean)? -- set by ContractService: a flash goes off here and points there
 ObjectiveService.Pictured = nil :: ((Shot) -> ())? -- set by RackService
 local SNACKS = { "Beans", "Fish", "Pizza", "Cheese", "Pineapple" }
 -- Stand-ins from DepthPieces until each has a model of its own: size and colour.
@@ -308,6 +309,9 @@ local function shoot(now: Scene, player: Player, aim: Vector3?, field: number)
 	local bird, clock = now.bird, workspace:GetServerTimeNow()
 	if not from or not look or not root or not bird or now.state.stage ~= "Work" then
 		return
+	end
+	if ObjectiveService.Snap and clock >= now.state.nextAt then
+		ObjectiveService.Snap(root.Position, aim or root.CFrame.LookVector)
 	end
 	local at = bird:GetPivot().Position
 	local way = (at - root.Position) * Vector3.new(1, 0, 1)

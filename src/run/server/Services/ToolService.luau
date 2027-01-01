@@ -24,6 +24,7 @@ local stock: { [number]: any } = {}
 local used = 0
 Service.Buy = nil :: ((Player, number, () -> boolean) -> boolean)?
 Service.Photo = nil :: ((Player, any) -> ())?
+Service.Snap = nil :: ((Vector3, Vector3) -> boolean)? -- set by ContractService: a flash goes off here and points there
 
 local function give(p: Player, name: string): boolean
 	local id = Storage.Give(p, "Tool" .. name)
@@ -152,6 +153,9 @@ end
 local function affect(p: Player, name: string, at: Vector3, aim: Vector3): (boolean, number)
 	local row = Tools.List[name]
 	local best, near = nil, math.huge
+	if name == "Flash" and Service.Snap then
+		Service.Snap(at, aim)
+	end
 	for _, target in Creatures.Subjects() do
 		local pos = target.model:GetPivot().Position
 		local delta = (pos - at) * Vector3.new(1, 0, 1)

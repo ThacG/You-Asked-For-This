@@ -769,7 +769,7 @@ return function(M: { Run: any, Ledger: any, Contract: any, RunConfig: any, Capsu
 				eq(sheet.twists[1], first); eq(#sheet.twists, 3)
 				eq(table.find(sheet.twists, "Rage") ~= nil and table.find(sheet.twists, "Double") ~= nil, false)
 				local size, base = sheet.monster.size, Fit.monster(sheet.spec.location, sheet.monster.id)
-				eq(base.form, if sheet.monster.id == "Kaiju" then "Outside" elseif sheet.monster.id == "Dinosaur" and sheet.spec.location == "Backrooms" then "Smaller" else "Whole")
+				eq(base.form, if Fit.Rows.Monsters[sheet.monster.id].high >= 40 then "Outside" elseif sheet.monster.id == "Dinosaur" and sheet.spec.location == "Backrooms" then "Smaller" else "Whole")
 				eq(sheet.monster.form, if size == "Huge" or size == "Giant" then "Outside" else base.form) -- a huge one never walks in, see Sizes
 				eq(size ~= "Usual" or sheet.monster.scale == base.scale, true); eq(sheet.size <= 1, true)
 				if size == "Small" or size == "Usual" then eq(sheet.monster.scale <= 1, true) elseif size == "Big" then eq(sheet.monster.scale > 1, true) end

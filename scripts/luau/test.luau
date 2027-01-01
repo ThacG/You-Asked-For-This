@@ -317,6 +317,11 @@ end
 SUITES["giant-sizes"] = function()
 	return load("tests/giant.luau")(load(layout), load(maze), load(creatures.Giant), "sizes")
 end
+for suite, part in { ["huge-sandworm"] = "Sandworm", ["huge-cyclops"] = "Cyclops", ["huge-house"] = "HauntedHouse" } :: { [string]: string } do -- the three that are huge by nature
+	SUITES[suite] = function()
+		return load("tests/huge.luau")(part, load, { layout = layout, maze = maze, field = field, server = SERVER, run = RUN })
+	end
+end
 SUITES["giant-roams"] = function() -- its walk over every open map
 	return load("tests/giant.luau")(load(layout), load(maze), load(creatures.Giant), "roams")
 end
@@ -1107,6 +1112,9 @@ later("gear", function(test) -- active items and abilities: catalogue, buying, w
 end)
 later("gear-client", function(test) -- keys, aim, slots and every named moment on the pretend client, and the pages of inventory and shop
 	return test(theatre, load("src/common/shared/Shop.luau"))
+end)
+later("huge-service", function(test) -- the sandworm, the cyclops and the haunted house on the pretend server
+	return test(theatre)
 end)
 later("gearservice", function(test) -- the same on the pretend server: requests, monsters, colleagues, giants, loot and the next contract
 	return test(theatre, load("src/common/shared/Gear.luau"))
