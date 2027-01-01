@@ -19,6 +19,8 @@ local NEAR = 140 -- studs. nothing further away is moved
 local HINGE = CFrame.new(0, 3, 4) -- where the shell of the clam turns, from its foot. Its mouth looks along -Z
 local BUBBLE = Color3.fromHex("9ADCFF") -- blue is information
 local PER_VENT, PER_LANE = 6, 24
+local SHOULDER = 2.2 -- studs from the middle of the turtle to where a flipper begins
+local PARTS = { SeaTurtle = { "FlipperL", "FlipperR" } } :: { [string]: { string } } -- models that belong to another one and move
 
 local DeepController = {}
 
@@ -142,16 +144,23 @@ end
 -- The model, or a stand-in of a few parts.
 local function creature(name: string, stand: (list: { { part: BasePart, at: CFrame } }) -> ()): { { part: BasePart, at: CFrame } }
 	if Props.has(name) then
-		return Props.make(name, 1, BUBBLE).pieces
+		local pieces = Props.make(name, 1, BUBBLE).pieces
+		for _, more in PARTS[name] or {} do
+			table.move(Props.make(more, 1, BUBBLE).pieces, 1, 1, #pieces + 1, pieces)
+		end
+		return pieces
 	end
 	local list = {}
 	stand(list)
 	return list
 end
 
-local function put(list: { { part: BasePart, at: CFrame } }, at: CFrame)
+-- flap: how far its flippers are up. They turn at the shoulder, where they meet the shell.
+local function put(list: { { part: BasePart, at: CFrame } }, at: CFrame, flap: number?)
 	for _, one in list do
-		one.part.CFrame = at * one.at
+		local side = if flap and string.match(one.part.Name, "^Flipper") then math.sign(one.at.X) else 0
+		local shoulder = CFrame.new(side * SHOULDER, one.at.Y, one.at.Z)
+		one.part.CFrame = if side == 0 then at * one.at else at * shoulder * CFrame.Angles(0, 0, side * (flap :: number)) * shoulder:Inverse() * one.at
 	end
 end
 
@@ -187,7 +196,7 @@ local function creatures(time: number)
 		local rides = map ~= nil and root ~= nil and who:GetAttribute("Turtle") ~= nil
 		if rides and root then
 			turtles[who] = turtles[who] or creature("SeaTurtle", turtle)
-			put(turtles[who], root.CFrame * CFrame.new(0, -3.6, 0))
+			put(turtles[who], root.CFrame * CFrame.new(0, -3.6, 0), math.sin(time * 3) * 0.35)
 		elseif turtles[who] then
 			destroy(turtles[who])
 			turtles[who] = nil

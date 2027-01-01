@@ -76,18 +76,23 @@ function Dress.make(piece: string, parent: Instance, lamps: boolean?): Model
 	return model
 end
 
+-- So that the camera can turn it to glass, see Stage.
+local function clear(model: Model)
+	for _, part in model:GetDescendants() do
+		if part:IsA("BasePart") then
+			part.CanQuery = true
+		end
+	end
+end
+
 -- Everything that stands still, from the painted floor to the lamp on the desk.
 function Dress.course(origin: Vector3, parent: Instance, lamps: boolean): Folder
 	local all = Instance.new("Folder")
 	all.Name = "CourseLooks"
 	for _, thing in Course.Things do
 		local model = Dress.make(thing.piece, all, lamps)
-		if thing.solid then -- so that the camera can turn it to glass, see Stage
-			for _, part in model:GetDescendants() do
-				if part:IsA("BasePart") then
-					part.CanQuery = true
-				end
-			end
+		if thing.solid or (thing :: any).glass then
+			clear(model)
 		end
 		if thing.piece == "PaintedRing" then
 			model:ScaleTo(thing.size.X / 20)
@@ -95,7 +100,11 @@ function Dress.course(origin: Vector3, parent: Instance, lamps: boolean): Folder
 		model:PivotTo(CFrame.new(origin + Course.place(thing.room, thing.at)) * CFrame.Angles(0, math.rad(thing.turn or 0), 0))
 	end
 	for _, item in Course.Scenery do
-		Dress.make(item.piece, all, lamps):PivotTo(CFrame.new(origin + item.at))
+		local model = Dress.make(item.piece, all, lamps)
+		if (item :: any).glass then
+			clear(model)
+		end
+		model:PivotTo(CFrame.new(origin + item.at))
 	end
 	local desk = Instance.new("Part")
 	desk.Name, desk.Size, desk.CFrame, desk.Color, desk.Material = "Desk", Course.Desk.size, CFrame.new(origin + Course.Desk.at), Color3.fromHex("5A3B2A"), Enum.Material.Wood

@@ -1,6 +1,7 @@
 --!strict
 -- The rides of the circus never stop: the big wheel turns with its gondolas upright, and the carousel goes round at the speed of the floor
--- people stand on, see server/Carousel. In the volcano the bit of the drill and the wheels of the pumps turn. Only looks, the server never asks for any of it.
+-- people stand on, see server/Carousel. In the volcano the bit of the drill and the wheels of the pumps turn, on the
+-- moon the dish of the radar. Only looks, the server never asks for any of it.
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 local Workspace = game:GetService("Workspace")
@@ -11,8 +12,9 @@ local FairController = {}
 
 type Moved = { part: BasePart, at: CFrame, centre: CFrame, kind: string, hub: CFrame? }
 
-local TURNS = { BigWheelRim = true, WheelGondola = true, CarouselRide = true, DrillBit = true, PumpWheel = true } :: { [string]: boolean }
-local OWN = { DrillBit = Vector3.new(0, 1.4, 0), PumpWheel = Vector3.new(0, 0, 0.7) } :: { [string]: Vector3 } -- around their own middle, radians a second
+local TURNS = { BigWheelRim = true, WheelGondola = true, CarouselRide = true, DrillBit = true, PumpWheel = true, Dish = true } :: { [string]: boolean }
+local OWN = { DrillBit = Vector3.new(0, 1.4, 0), PumpWheel = Vector3.new(0, 0, 0.7), Dish = Vector3.new(0, 0.25, 0) } :: { [string]: Vector3 } -- around their own middle, radians a second
+local HOMES = { Circus = true, Volcano = true, Moon = true } :: { [string]: boolean }
 local WHEEL = 0.09 -- turns of the big wheel, in radians a second
 
 local map: Instance? = nil
@@ -71,7 +73,7 @@ local function leave()
 end
 
 local function enter(new: Instance)
-	if new.Name ~= "ContractMap" or new == map or (new:GetAttribute("Place") ~= "Circus" and new:GetAttribute("Place") ~= "Volcano") or not new:GetAttribute("Open") then
+	if new.Name ~= "ContractMap" or new == map or not HOMES[tostring(new:GetAttribute("Place"))] or not new:GetAttribute("Open") then
 		return
 	end
 	leave()

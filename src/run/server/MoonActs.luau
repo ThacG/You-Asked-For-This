@@ -220,7 +220,9 @@ return function(tools: any): { [string]: any }
 		model.PrimaryPart = body
 		if ShopDress.Has("MoonRover") then
 			body.Transparency = 1
-			ShopDress.Put(model, "MoonRover", CFrame.new() * CFrame.Angles(0, math.pi, 0), nil, true)
+			for _, name in { "MoonRover", "Wheels" } do
+				ShopDress.Put(model, name, CFrame.new() * CFrame.Angles(0, math.pi, 0), nil, true)
+			end
 		else
 			for _, x in { -4, 4 } do
 				for _, z in { -4.5, 4.5 } do

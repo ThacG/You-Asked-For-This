@@ -194,7 +194,7 @@ end
 
 Moon.Rover = { speed = 34, reverse = 12, gain = 26, brake = 60, turn = 1.1, half = 4.5, long = 6.5, wipe = 5, stun = 3, again = 4, rate = 30, grip = 0.6, yard = 30, small = 5, push = 7, reach = 16 }
 -- Seats, from its middle: to its left, up and to its front. Driver first.
-Moon.Seats = { { 1.6, 4, 0.5 }, { -1.6, 4, 0.5 } }
+Moon.Seats = { { 1.28, 4, 0.5 }, { -1.28, 4, 0.5 } }
 
 export type Rover = { x: number, z: number, yaw: number, speed: number }
 export type Solid = (x: number, z: number) -> boolean
