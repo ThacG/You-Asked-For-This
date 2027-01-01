@@ -3309,6 +3309,21 @@
       "Petals are thinner than in the picture and stand apart at their roots, and the lower two cut a little into the mound in this pose"
      ],
      "stamp": "204fc68fb7be"
+    },
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 9.0,
+      "detail": 9.0,
+      "surface": 9.0,
+      "clean": 8.5
+     },
+     "faults": [
+      "Petals are thinner than in the picture and stand apart at their roots, the lower two cut a little into the mound"
+     ],
+     "stamp": "be1350214a08"
     }
    ]
   },
@@ -3338,6 +3353,21 @@
       "The pale belly ends in a hard line where the picture fades, and the skin is plainer than the freckled skin in the picture"
      ],
      "stamp": "f2040875b1b7"
+    },
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 9.0,
+      "detail": 9.0,
+      "surface": 8.5,
+      "clean": 9.0
+     },
+     "faults": [
+      "The pale belly ends in a hard line, and the skin is plainer than in the picture"
+     ],
+     "stamp": "66f729d88454"
     }
    ]
   },
@@ -3352,7 +3382,23 @@
    "turn": 30,
    "height": 8,
    "class": "hero",
-   "rounds": []
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 9.0,
+      "detail": 9.0,
+      "surface": 8.5,
+      "clean": 9.0
+     },
+     "faults": [
+      "The legs have no wood grain, flowers and moss are coarse, and there are far fewer roots than in the picture"
+     ],
+     "stamp": "7d6537bb27ee"
+    }
+   ]
   }
  }
 }
