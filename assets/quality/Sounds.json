@@ -10018,7 +10018,7 @@
  },
  "RobotRoll": {
   "kind": "sound",
-  "brief": "a robot rolling on rubber wheels with an electric motor",
+  "brief": "a robot rolling along on rubber wheels, even electric motor whir, no start and no stop",
   "words": "a small electric motor driving",
   "kin": [
    "a machine humming"
@@ -12267,7 +12267,7 @@
  },
  "SpiderStep": {
   "kind": "sound",
-  "brief": "quick tapping legs of a giant spider",
+  "brief": "many hard legs of a giant spider tapping quickly over a hard floor, even, for several seconds",
   "words": "quick tapping legs",
   "kin": [
    "a small metal click",
@@ -14136,7 +14136,39 @@
   "words": "a tiny tap on paper",
   "like": "ContractStamp",
   "brief": "the pointer moves over a paper button, one faint soft paper tick, heard all the time",
-  "kin": []
+  "kin": [],
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-01",
+   "listened": true,
+   "redo": "",
+   "hearings": 1,
+   "stamp": "d105b1b44dab",
+   "mark": 8.1,
+   "marks": {
+    "recognise": 8.0,
+    "mood": 8.1,
+    "body": 7.8,
+    "shape": 8.2,
+    "clean": 8.4
+   },
+   "heard": "small cardboard tap",
+   "good": "understated dry contact",
+   "improve": "add a trace of fibrous movement"
+  },
+  "heard": {
+   "on": "2027-01-01",
+   "stamp": "d105b1b44dab",
+   "marks": {
+    "recognise": 3,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like a small metal click 93%, not like a tiny tap on paper"
+   ]
+  }
  },
  "UiHover2": {
   "kind": "sound",
