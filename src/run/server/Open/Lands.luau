@@ -326,7 +326,7 @@ Lands.List = {
 		},
 		cover = { SeaRock = 5, ReefShelf = 3, CoralFan = 4, CoralTubes = 4 },
 		clutter = { TreasureCrate = 2, CoralFan = 2, DiverLamp = 1, Anchor = 1 },
-		litter = {}, thick = 0, dense = { 1.6, 1 },
+		litter = { CoralFan = 3, CoralTubes = 2 }, thick = 2, dense = { 1.6, 1 },
 		edge = { "ReefShelf" }, foot = { "SeaRock", "CoralTubes", "KelpBlock" }, rocks = 0.5, reach = 22,
 		ground = { swell = 1.6, long = 110, ripple = 0.1, wave = 8 }, hunt = { sight = 1.5, pace = 1.15, echo = 2 },
 	},

@@ -17,7 +17,7 @@ Everything in the game with its rating, worst first. Written by `scripts/quality
 
 | | How many | Average | Good (8 and up) | Make again (below 6) | Not judged |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| [Places](#places) | 24 | 8.5 | 24 | 0 | 0 |
+| [Places](#places) | 25 | 8.5 | 25 | 0 | 0 |
 | [Characters](#characters) | 88 | 8.3 | 88 | 0 | 0 |
 | [Models](#models) | 1272 | 8.2 | 1028 | 0 | 0 |
 | [Screens](#screens) | 20 | 8.8 | 20 | 0 | 0 |
@@ -59,6 +59,7 @@ The lowest marks of everything players see or hear. Small models are listed furt
 | **8.4** | Keep | walls inside the keep are a little blurred close up | gate |
 | **8.4** | School Hall | no lockers up on the galleries as in the picture, ceiling without beams | gate |
 | **8.5** | [Moon](../assets/previews/Moon_Play1.jpg) | few round craters on the open ground compared with the picture, and the mine is a rocky rim instead of a deep pit | gate |
+| **8.5** | [Underwater](../assets/previews/Underwater_Play1.jpg) | corals are fewer and less varied in colour than drawn; no moving light ripples on the sand; the mail box and the fish gate of the picture are missing | gate |
 | **8.6** | [Beach](../assets/previews/Place_Beach.jpg) | wet strip of sand looks like gravel, sandcastle is greyer than in the picture | gate |
 | **8.6** | Fair | the picture is fuller and warmer: lamp strings run along every fence and the stalls stand closer together | gate |
 | **8.6** | [Farm](../assets/previews/Farm_Play1.jpg) | No pond, the pig pen has no pigs, and the air to the west is a flat red. | gate |

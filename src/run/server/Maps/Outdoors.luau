@@ -568,7 +568,16 @@ function Outdoors.Build(threshold: CFrame, seed: number, options: Options?, id: 
 		end
 	end
 	local clutter = group("Litter")
-	for _, one in plan.litter do
+	for i, one in plan.litter do
+		if land.kelp then -- young corals, two together and no two groups the same
+			for n = 0, 1 do
+				local around = one.turn + n * 2.4
+				local off = if n == 0 then 0 else (1.9 + i % 3 * 0.4) * one.scale
+				local kind = if (i + n) % 3 == 0 then "CoralTubes" else one.kind
+				ShopDress.Put(clutter, kind, place(Vector3.new(one.x + math.cos(around) * off, FEET - 0.1, one.z + math.sin(around) * off)) * CFrame.Angles(0, around * 1.7, 0), Vector3.one * one.scale * (0.44 - n * 0.12), true)
+			end
+			continue
+		end
 		local chip = land.moon and one.kind == "Pebbles" -- nothing is brown up there: crumbs of its own rocks
 		ShopDress.Put(clutter, if chip then "MoonRockB" else one.kind, place(Vector3.new(one.x, FEET - 0.05, one.z)) * CFrame.Angles(0, one.turn, 0), Vector3.one * one.scale * (if chip then 0.16 else 1), true)
 	end

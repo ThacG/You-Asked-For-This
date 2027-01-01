@@ -1,7 +1,31 @@
 {
  "map": {
   "picture": "Concept_Underwater_A.png",
-  "rounds": []
+  "rounds": [
+   {
+    "on": "2027-01-01",
+    "by": "Claude Code",
+    "marks": {
+     "recognise": 9.2,
+     "match": 8.1,
+     "landmarks": 8.7,
+     "life": 8.3,
+     "light": 8.6,
+     "ground": 8.2,
+     "play": 8.2
+    },
+    "faults": [
+     "corals are fewer and less varied in colour than drawn",
+     "no moving light ripples on the sand",
+     "the mail box and the fish gate of the picture are missing"
+    ],
+    "shots": [
+     "Underwater_Play1.jpg",
+     "Underwater_Play2.jpg",
+     "Underwater_Play3.jpg"
+    ]
+   }
+  ]
  },
  "models": {
   "SunkenShip": {
