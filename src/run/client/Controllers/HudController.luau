@@ -785,7 +785,7 @@ local function bindHands()
 		end
 	end)
 	bind("Point", { Enum.KeyCode.R, Enum.KeyCode.DPadRight }, function()
-		if State.get("Phase") == "Contract" and not HudController.ShelfOpen and Players.LocalPlayer:GetAttribute("CanPoint") then
+		if State.get("Phase") == "Contract" and not HudController.ShelfOpen and Players.LocalPlayer:GetAttribute("CanPoint") and not (UserInputService.PreferredInput == Enum.PreferredInput.Gamepad and (Players.LocalPlayer:GetAttribute("Snowball") or Players.LocalPlayer:GetAttribute("Call"))) then -- the same button says Mm-hm
 			point()
 		end
 	end)

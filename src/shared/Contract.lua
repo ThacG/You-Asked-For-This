@@ -56,7 +56,8 @@ Contract.twists = {"LowGravity","Slippery","Blackout","Overtime","Echoes","Rage"
     "Fog","Flood","Lava","Meteors","Tiny","Speed","Sleepy","Backwards","Wind","Invisible","Freeze","Swap",
     "GiantHeads","Hiccups","Sticky","Friendship","Tag","Bubbles","Birthday",
     "Earthquake","Gold","Dance",
-    "Lag","TrafficLight","Sneeze"}
+    "Lag","TrafficLight","Sneeze",
+    "Snow","Loudspeaker","Quiz","Meeting"}
 
 -- One job as shown on the contract board. Everything in it can be saved and sent.
 -- written: what the crew asked for, {target=, location=, twist=}. Deeper down head office adds twists of its own.

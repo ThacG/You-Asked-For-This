@@ -661,6 +661,10 @@ end
 
 -- How well feet grip at this spot: 1 is normal. Set while some rooms have no gravity, see PlaceService.
 CreatureService.Drag = nil :: ((number, number) -> number)?
+CreatureService.Snow = nil :: ((number, number) -> number)? -- and how deep the snow lies there, see BotherService
+local function wade(x: number, z: number): number
+	return (if CreatureService.Drag then CreatureService.Drag(x, z) else 1) * (if CreatureService.Snow then CreatureService.Snow(x, z) else 1)
+end
 CreatureService.Wards = {} :: { { x: number, z: number, wide: number } } -- fires that keep hunters away
 CreatureService.Glow = nil :: { x: number, z: number, wide: number }? -- the candle of the pumpkin, which moves
 
@@ -1475,7 +1479,7 @@ local function step(now: Scene)
 		events(fake)
 	end
 	if not now.caught and not prey.mind.lockedAway and now.now >= (prey.mind.pinned or 0) then
-		prey.brain.move(prey.mind, prey.world, STEP * (now.twists.pace or 1) * (if CreatureService.Drag then CreatureService.Drag(prey.mind.x, prey.mind.z) else 1) * (if now.now < ((prey.mind :: any).netted or 0) then Tools.Slow else 1))
+		prey.brain.move(prey.mind, prey.world, STEP * (now.twists.pace or 1) * wade(prey.mind.x, prey.mind.z) * (if now.now < ((prey.mind :: any).netted or 0) then Tools.Slow else 1))
 		if prey.world.hop then
 			local over = if prey.mind.mode == "Run" then SmashService.Top(prey.mind.x, prey.mind.z) else 0
 			prey.mind.over = (prey.mind.over or 0) + (over - (prey.mind.over or 0)) * 0.4
@@ -1551,7 +1555,7 @@ local function step(now: Scene)
 			think(now, hunter)
 		end
 		local mind = hunter.mind
-		NerveService.Move(hunter, now, STEP, before, CreatureService.Trouble, CreatureService.Drag, CreatureService.Warm(mind.x, mind.z))
+		NerveService.Move(hunter, now, STEP, before, CreatureService.Trouble, if CreatureService.Snow then wade else CreatureService.Drag, CreatureService.Warm(mind.x, mind.z))
 		local circles = wards()
 		if #circles > 0 and not (mind.kind and mind.kind.rolls) then -- a snowman walks right up to a fire, and regrets it
 			Shy.step(mind, circles, hunter.world.floor, STEP, now.now)

@@ -1026,6 +1026,17 @@ function ContractService.Open(now: number)
 	end
 end
 
+-- More time, for everything that looks at the clock. Not once somebody has pulled the lever to leave.
+function ContractService.Extend(seconds: number)
+	if not ContractService.IsOpen() or round.leaveAt then
+		return
+	end
+	round.deadline += seconds
+	Depth.Extend(seconds)
+	ObjectiveService.Extend(seconds)
+	FindService.Extend(seconds)
+end
+
 function ContractService.IsOpen(): boolean
 	return round ~= nil and (round.phase == "search" or round.phase == "returning")
 end
@@ -1389,6 +1400,7 @@ function ContractService.Start()
 	end
 	SmashService.Hit = crush
 	ProblemService.Hit = crush
+	ProblemService.Extend = ContractService.Extend
 	TrickService.Hit = trick
 	TrapService.Hit = function(player, damage, why, away)
 		if TrickService.Shades(player, why) then

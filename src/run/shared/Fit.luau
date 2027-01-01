@@ -175,6 +175,10 @@ Fit.Rows = {
 		Lag = { clash = { "Swap" } },
 		TrafficLight = { clash = { "Freeze", "Dance", "Slippery", "Wind", "Lava", "Meteors", "Backwards" } }, -- one of them says stop at a time, and standing still has to be possible
 		Sneeze = {},
+		Snow = { needs = "Ground", clash = { "Flood", "Lava", "Slippery", "Sleepy" } },
+		Loudspeaker = {},
+		Quiz = { clash = { "Freeze", "TrafficLight", "Dance", "Backwards", "Meeting" } }, -- one of them wants a step to the side, the others something else
+		Meeting = { clash = { "Dance", "Wind", "Lava", "Meteors", "Quiz" } }, -- standing still has to be possible
 	},
 } :: Rows
 

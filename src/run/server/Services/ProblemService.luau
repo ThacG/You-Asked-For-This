@@ -5,6 +5,7 @@ local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local AilmentService = require(script.Parent.AilmentService)
+local BotherService = require(script.Parent.BotherService)
 local Bonds = require(game:GetService("ReplicatedStorage").Run.Bonds)
 local Candles = require(game:GetService("ReplicatedStorage").Run.Candles)
 local Grid = require(script.Parent.Parent.Creatures.Grid)
@@ -22,6 +23,13 @@ local StrikeService = require(script.Parent.StrikeService)
 
 local ProblemService = {}
 
+ProblemService.Extend = nil :: ((number) -> ())? -- set by ContractService: so many seconds more on the clock
+BotherService.Extend = function(seconds)
+	if ProblemService.Extend then
+		ProblemService.Extend(seconds)
+	end
+end
+ProblemService.Press = BotherService.Press -- the button for a snowball or a call
 ProblemService.Hit = nil :: ((Player, number, string) -> ())? -- set by ContractService: who, how much health, and the notice
 
 -- A bubble, in map space. Somebody or something may be in it.
@@ -100,6 +108,7 @@ end
 
 function ProblemService.Unload()
 	AilmentService.Unload()
+	BotherService.Unload()
 	if job then
 		for _, player in Players:GetPlayers() do
 			resize(player, 1)
@@ -135,6 +144,7 @@ function ProblemService.Load(map: any, sheet: any, spots: { Vector3 })
 	end
 	map.folder:SetAttribute("Seed", sheet.seed)
 	AilmentService.Load(map, sheet.twists, sheet.seed, spots)
+	BotherService.Load(map, sheet.twists, sheet.seed, spots)
 end
 
 function ProblemService.Open(now: number)
@@ -163,6 +173,7 @@ function ProblemService.Legs(player: Player?): number
 	end
 	local share = Problems.factor(job.twists, "legs") * AilmentService.Legs(player)
 	if player then
+		share *= (player:GetAttribute("SnowPace") or 1) :: number
 		if (fallen[player] or 0) > workspace:GetServerTimeNow() then
 			share *= Problems.Shake.slow
 		end
@@ -921,6 +932,7 @@ function ProblemService.Step(clock: number)
 		return
 	end
 	AilmentService.Step(clock, now.openAt, outside)
+	BotherService.Step(clock, now.openAt, outside)
 	for _, id in now.twists do
 		if steady[id] then
 			steady[id](now, clock)

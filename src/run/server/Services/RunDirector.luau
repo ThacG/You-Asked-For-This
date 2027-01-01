@@ -783,6 +783,8 @@ local function onRequest(player: Player, action: any, first: any, second: any, t
 		CurseService.Wriggle(player)
 	elseif action == "Pop" then
 		ProblemService.Pop(player)
+	elseif action == "Bother" and (run :: Run.Run).phase == "Contract" and ContractService.IsOpen() then -- a snowball, or a word on the phone
+		ProblemService.Press(player, first == true)
 	elseif action == "Vote" then
 		vote(player, first)
 	elseif action == "Write" then

@@ -110,6 +110,13 @@ function Depth.Build(bird: Model, prompt: ProximityPrompt, release: () -> (), ta
 	Trouble.Load(ctx)
 end
 
+-- More time on the clock.
+function Depth.Extend(seconds: number)
+	if ctx and ctx.open then
+		ctx.deadline += seconds
+	end
+end
+
 function Depth.Open(now: number, deadline: number)
 	if ctx then
 		ctx.open, ctx.deadline, ctx.opened = true, deadline, now

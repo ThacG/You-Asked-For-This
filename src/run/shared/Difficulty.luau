@@ -32,9 +32,9 @@ Difficulty.List = {
 	Twist = {
 		GiantHeads = 1, Birthday = 1,
 		Gold = 2, Bubbles = 2, LowGravity = 2,
-		Speed = 3, Hiccups = 3, Sneeze = 3, Sticky = 3,
-		Slippery = 4, Overtime = 4, Wind = 4, Swap = 4, Dance = 4, Friendship = 4, Tiny = 4,
-		Echoes = 5, Fog = 5, Sleepy = 5, Tag = 5, Flood = 5, TrafficLight = 5,
+		Speed = 3, Hiccups = 3, Sneeze = 3, Sticky = 3, Quiz = 3,
+		Slippery = 4, Overtime = 4, Wind = 4, Swap = 4, Dance = 4, Friendship = 4, Tiny = 4, Snow = 4, Meeting = 4,
+		Echoes = 5, Fog = 5, Sleepy = 5, Tag = 5, Flood = 5, TrafficLight = 5, Loudspeaker = 5,
 		Freeze = 6, Earthquake = 6, Lag = 6, Backwards = 6,
 		Blackout = 7, Rage = 7, Meteors = 7,
 		Double = 8, Invisible = 8,

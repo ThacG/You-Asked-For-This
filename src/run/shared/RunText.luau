@@ -63,6 +63,10 @@ RunText.Twists = { -- short is for the line under the clock, which holds about 3
 	Lag = { name = "LAG", tip = "A stutter puts you 4 seconds back.", short = "Not with your arms full." },
 	TrafficLight = { name = "TRAFFIC LIGHT", tip = "Red means stand still. Yellow warns.", short = "Red means stop." },
 	Sneeze = { name = "SNEEZE", tip = "Feel a tickle? Turn away from the crew.", short = "Turn away to sneeze." },
+	Snow = { name = "SNOW", tip = "It gets deeper. Walk where others walked.", short = "Stay on the trodden paths." },
+	Loudspeaker = { name = "LOUDSPEAKER", tip = "It tells on you. Stand still, hands empty.", short = "Turn the horn the other way." },
+	Quiz = { name = "QUIZ", tip = "Step to the side of the right answer.", short = "Step to the right answer." },
+	Meeting = { name = "MEETING", tip = "Phone rings? Stand still and say Mm-hm.", short = "Stand still. Say Mm-hm." },
 }
 
 -- The sign while something happens to your own body.
@@ -78,6 +82,8 @@ RunText.Signals = {
 	Dance = { Warn = "A SONG IS COMING", On = "KEEP MOVING" },
 	Lag = { Warn = "IT STUTTERS", On = "LAG" },
 	TrafficLight = { Warn = "YELLOW. SLOW DOWN.", On = "RED. STAND STILL." },
+	Loudspeaker = { Warn = "ATTENTION. LOOK IDLE.", On = "THEY HEARD THAT" },
+	Quiz = { Warn = "QUIZ TIME", On = "STEP TO THE ANSWER" },
 } :: { [string]: { [string]: string } }
 
 -- When something had to be made to fit the place. Outside keeps its full size.
@@ -102,6 +108,16 @@ RunText.Substitutes = { "Out of stock. You get a %s.", "Never heard of it. A %s 
 RunText.Near = { "Close enough. You get a %s.", "Filed under: %s.", "Our nearest match is a %s." }
 RunText.NoSuchProblem = "Not a listed problem, so:"
 RunText.NoSuchPlace = "Cannot happen there, so:"
+
+-- What the loudspeaker says. # is the thing, %s the corner of the map.
+RunText.Loud = {
+	Carry = "Somebody is carrying # in the %s.", Hold = "Somebody is holding # in the %s.", Run = "Somebody is running in the %s.",
+	Walk = "Somebody is taking a walk in the %s.", Sneak = "Somebody is sneaking in the %s. Nicely done.",
+	Praise = "Excellent work in the %s. Keep it up.", Nobody = "Nobody is doing anything. Thank you.",
+	Where = { North = "north", South = "south", East = "east", West = "west", Middle = "middle" },
+} :: any
+-- The boss on the phone, one line after the other.
+RunText.Call = { "So, about the numbers.", "Can you hear me?", "Let us circle back.", "I will be quick.", "As I said last time.", "One more small thing.", "This could be a letter." }
 
 RunText.Phases = {
 	Boarding = "WAITING FOR THE CREW",
@@ -135,6 +151,18 @@ RunText.Photos = {
 RunText.Notices = {
 	Clipped = { "CLIPPED", "An attention test. A friend can open it.", "warn" },
 	Unclipped = { "FREE", "A colleague opened it.", "good" },
+	HornTurned = { "HORN TURNED", "Next time it praises the wrong corner.", "good" },
+	SnowHit = { "SNOWBALL", "Somebody got you. Get them back.", "info" },
+	SnowThrown = { "GOT THEM", "%s has snow down the neck.", "info" },
+	SnowStopped = { "RIGHT ON THE NOSE", "It shakes its head. Two seconds.", "good" },
+	SnowUsed = { "NOT AGAIN", "It saw that one coming.", "info" },
+	QuizRight = { "CORRECT", "%s more seconds on the clock.", "good" },
+	QuizWrong = { "WRONG", "Everything nearby heard the buzzer.", "danger" },
+	QuizNobody = { "NO ANSWER", "Step to one side, all of you.", "warn" },
+	CallRings = { "YOUR PHONE", "Stand still to answer it.", "warn" },
+	CallHello = { "HELLO? ANYBODY?", "Stand still. Mm-hm when he pauses.", "warn" },
+	CallDone = { "GOOD TALK", "He feels heard. Carry on.", "good" },
+	BossAngry = { "HE CALLS EVERYBODY", "All phones ring. Move.", "danger" },
 	BellRung = { "DING", "That was loud. Sneak over bells.", "warn" },
 	HandDried = { "WHOOSH", "Listen for the hum, or jump over it.", "warn" },
 	Delivery = { "DELIVERY", "Signed for with your head. Watch shadows.", "warn" },

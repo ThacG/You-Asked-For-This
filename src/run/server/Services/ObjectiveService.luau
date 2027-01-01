@@ -459,6 +459,13 @@ function ObjectiveService.Load(bird: Model)
 	ObjectiveService.Sync()
 end
 
+-- More time on the clock.
+function ObjectiveService.Extend(seconds: number)
+	if scene and scene.ctx.open then
+		scene.ctx.deadline += seconds
+	end
+end
+
 function ObjectiveService.Open(deadline: number)
 	if scene then
 		scene.ctx.open, scene.ctx.deadline, scene.before = true, deadline, workspace:GetServerTimeNow()
