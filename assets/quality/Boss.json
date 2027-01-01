@@ -1,0 +1,34 @@
+{
+ "models": {
+  "Boss": {
+   "class": "normal",
+   "picture": "Concept_Boss_A.png",
+   "box": [
+    0.33,
+    0.1,
+    0.59,
+    0.53
+   ],
+   "turn": 0,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 8.0,
+      "detail": 8.5,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "upper lip drawn as two soft lobes instead of one seam",
+      "fewer and larger locks than in the picture, within 8,000 triangles",
+      "a tip of the beard covers part of the knot of the tie when the mouth is wide open"
+     ],
+     "stamp": "2e4056d230f5"
+    }
+   ]
+  }
+ }
+}
