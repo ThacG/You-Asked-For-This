@@ -1744,19 +1744,20 @@
    "by": "Astra",
    "on": "2027-01-01",
    "listened": true,
-   "redo": "",
-   "hearings": 1,
+   "redo": "the same file got 7.2 and 8.0, made again",
+   "hearings": 2,
    "others": [
-    7.2
+    7.2,
+    8.0
    ],
    "stamp": "117fc9a1262f",
-   "mark": 8.0,
+   "mark": 7.6,
    "marks": {
-    "recognise": 8.0,
-    "mood": 7.5,
-    "body": 8.2,
-    "shape": 8.3,
-    "clean": 8.0
+    "recognise": 7.4,
+    "mood": 6.9,
+    "body": 8.0,
+    "shape": 7.8,
+    "clean": 7.9
    },
    "heard": "aircraft swooping past",
    "good": "strong rushing trajectory",
@@ -1871,19 +1872,20 @@
    "by": "Astra",
    "on": "2027-01-01",
    "listened": true,
-   "redo": "",
-   "hearings": 1,
+   "redo": "the same file got 7.2 and 8.3, made again",
+   "hearings": 2,
    "others": [
-    7.2
+    7.2,
+    8.3
    ],
    "stamp": "cde1a38df526",
-   "mark": 8.3,
+   "mark": 7.8,
    "marks": {
-    "recognise": 8.3,
-    "mood": 8.1,
-    "body": 8.4,
-    "shape": 8.2,
-    "clean": 8.5
+    "recognise": 7.3,
+    "mood": 7.7,
+    "body": 7.8,
+    "shape": 7.8,
+    "clean": 8.2
    },
    "heard": "stiff paper yanked through a mechanism",
    "good": "convincing friction and release",
@@ -4071,18 +4073,19 @@
    "by": "Astra",
    "on": "2027-01-01",
    "listened": true,
-   "redo": "",
-   "hearings": 1,
+   "redo": "the same file got 6.7 and 8.2, made again",
+   "hearings": 2,
    "others": [
-    6.7
+    6.7,
+    8.2
    ],
    "stamp": "9a640129021b",
-   "mark": 8.2,
+   "mark": 7.4,
    "marks": {
-    "recognise": 8.5,
-    "mood": 8.4,
-    "body": 7.6,
-    "shape": 8.1,
+    "recognise": 7.8,
+    "mood": 7.8,
+    "body": 6.7,
+    "shape": 7.4,
     "clean": 8.3
    },
    "heard": "electronic confirmation chirp",
@@ -4592,20 +4595,21 @@
    "by": "Astra",
    "on": "2027-01-01",
    "listened": true,
-   "redo": "",
-   "hearings": 1,
+   "redo": "the same file got 7.5 and 7.6 and 8.1, made again",
+   "hearings": 3,
    "others": [
     7.5,
-    7.6
+    7.6,
+    8.1
    ],
    "stamp": "313f1aa2800f",
-   "mark": 8.1,
+   "mark": 7.7,
    "marks": {
-    "recognise": 8.2,
-    "mood": 8.5,
-    "body": 7.6,
-    "shape": 8.3,
-    "clean": 8.1
+    "recognise": 7.3,
+    "mood": 8.1,
+    "body": 7.5,
+    "shape": 7.9,
+    "clean": 7.9
    },
    "heard": "monster lunging and chomping",
    "good": "vicious breath and impact",
@@ -8515,19 +8519,20 @@
    "by": "Astra",
    "on": "2027-01-01",
    "listened": true,
-   "redo": "",
-   "hearings": 1,
+   "redo": "the same file got 7.5 and 8.3, made again",
+   "hearings": 2,
    "others": [
-    7.5
+    7.5,
+    8.3
    ],
    "stamp": "e3d04522377e",
-   "mark": 8.3,
+   "mark": 7.9,
    "marks": {
-    "recognise": 8.5,
-    "mood": 8.0,
-    "body": 8.5,
-    "shape": 8.3,
-    "clean": 8.2
+    "recognise": 7.9,
+    "mood": 7.6,
+    "body": 8.0,
+    "shape": 7.9,
+    "clean": 8.1
    },
    "heard": "substantial paper page turning",
    "good": "detailed travel and convincing landing",
@@ -8646,19 +8651,20 @@
    "by": "Astra",
    "on": "2027-01-01",
    "listened": true,
-   "redo": "",
-   "hearings": 1,
+   "redo": "the same file got 6.9 and 8.2, made again",
+   "hearings": 2,
    "others": [
-    6.9
+    6.9,
+    8.2
    ],
    "stamp": "0debcebb30c7",
-   "mark": 8.2,
+   "mark": 7.5,
    "marks": {
-    "recognise": 8.3,
-    "mood": 8.0,
-    "body": 8.6,
-    "shape": 8.2,
-    "clean": 8.0
+    "recognise": 7.1,
+    "mood": 7.3,
+    "body": 8.4,
+    "shape": 7.7,
+    "clean": 7.8
    },
    "heard": "giant grinding mechanism followed by cavernous wind",
    "good": "impressive scale and reveal",
@@ -8751,19 +8757,20 @@
    "by": "Astra",
    "on": "2027-01-01",
    "listened": true,
-   "redo": "",
-   "hearings": 1,
+   "redo": "the same file got 5.6 and 8.0, made again",
+   "hearings": 2,
    "others": [
-    5.6
+    5.6,
+    8.0
    ],
    "stamp": "b2b481dfc713",
-   "mark": 8.0,
+   "mark": 6.8,
    "marks": {
-    "recognise": 8.0,
-    "mood": 8.1,
-    "body": 7.3,
-    "shape": 8.4,
-    "clean": 8.3
+    "recognise": 6.3,
+    "mood": 7.1,
+    "body": 6.4,
+    "shape": 7.3,
+    "clean": 8.0
    },
    "heard": "quick pen checkmark",
    "good": "compact connected gesture",
@@ -9212,20 +9219,21 @@
    "by": "Astra",
    "on": "2027-01-01",
    "listened": true,
-   "redo": "",
-   "hearings": 1,
+   "redo": "the same file got 6.8 and 7.4 and 8.1, made again",
+   "hearings": 3,
    "others": [
     6.8,
-    7.4
+    7.4,
+    8.1
    ],
    "stamp": "309cf9566634",
-   "mark": 8.1,
+   "mark": 7.4,
    "marks": {
-    "recognise": 8.1,
-    "mood": 8.2,
-    "body": 8.5,
-    "shape": 8.0,
-    "clean": 7.8
+    "recognise": 6.8,
+    "mood": 7.4,
+    "body": 7.8,
+    "shape": 7.6,
+    "clean": 7.6
    },
    "heard": "thick liquid boiling over a low rumble",
    "good": "substantial bubbling",
@@ -9548,19 +9556,20 @@
    "by": "Astra",
    "on": "2027-01-01",
    "listened": true,
-   "redo": "",
-   "hearings": 1,
+   "redo": "the same file got 7.5 and 8.4, made again",
+   "hearings": 2,
    "others": [
-    7.5
+    7.5,
+    8.4
    ],
    "stamp": "2101db8f628c",
-   "mark": 8.4,
+   "mark": 8.0,
    "marks": {
-    "recognise": 9.2,
-    "mood": 8.5,
-    "body": 7.5,
-    "shape": 8.6,
-    "clean": 8.4
+    "recognise": 9.1,
+    "mood": 8.1,
+    "body": 7.0,
+    "shape": 8.3,
+    "clean": 8.5
    },
    "heard": "trumpet fanfare followed by clock ticks",
    "good": "immediately readable sequence",
@@ -10313,19 +10322,20 @@
    "by": "Astra",
    "on": "2027-01-01",
    "listened": true,
-   "redo": "",
-   "hearings": 1,
+   "redo": "the same file got 7.5 and 8.1, made again",
+   "hearings": 2,
    "others": [
-    7.5
+    7.5,
+    8.1
    ],
    "stamp": "b3bbfdc710b4",
-   "mark": 8.1,
+   "mark": 7.8,
    "marks": {
-    "recognise": 8.7,
-    "mood": 8.5,
-    "body": 8.0,
-    "shape": 7.8,
-    "clean": 7.5
+    "recognise": 8.3,
+    "mood": 8.4,
+    "body": 7.7,
+    "shape": 7.5,
+    "clean": 7.2
    },
    "heard": "haunted fairground in gusty weather",
    "good": "wonderfully crooked organ",
@@ -12393,19 +12403,20 @@
    "by": "Astra",
    "on": "2027-01-01",
    "listened": true,
-   "redo": "",
-   "hearings": 1,
+   "redo": "the same file got 7.3 and 8.0, made again",
+   "hearings": 2,
    "others": [
-    7.3
+    7.3,
+    8.0
    ],
    "stamp": "1629ad037149",
-   "mark": 8.0,
+   "mark": 7.7,
    "marks": {
-    "recognise": 7.8,
+    "recognise": 7.0,
     "mood": 8.2,
-    "body": 8.3,
-    "shape": 8.1,
-    "clean": 7.6
+    "body": 8.2,
+    "shape": 7.9,
+    "clean": 7.5
    },
    "heard": "massive rough object dragging then stopping",
    "good": "decisive heavy stopping impact",
@@ -12512,19 +12523,20 @@
    "by": "Astra",
    "on": "2027-01-01",
    "listened": true,
-   "redo": "",
-   "hearings": 1,
+   "redo": "the same file got 7.0 and 8.1, made again",
+   "hearings": 2,
    "others": [
-    7.0
+    7.0,
+    8.1
    ],
    "stamp": "6238e75e388f",
-   "mark": 8.1,
+   "mark": 7.5,
    "marks": {
-    "recognise": 8.1,
-    "mood": 8.5,
-    "body": 8.3,
-    "shape": 8.2,
-    "clean": 7.4
+    "recognise": 7.1,
+    "mood": 8.2,
+    "body": 8.2,
+    "shape": 7.9,
+    "clean": 7.5
    },
    "heard": "violent wind driving debris past me",
    "good": "powerful surging pressure",
@@ -12917,19 +12929,20 @@
    "by": "Astra",
    "on": "2027-01-01",
    "listened": true,
-   "redo": "",
-   "hearings": 1,
+   "redo": "the same file got 6.7 and 8.2, made again",
+   "hearings": 2,
    "others": [
-    6.7
+    6.7,
+    8.2
    ],
    "stamp": "346b83d19017",
-   "mark": 8.2,
+   "mark": 7.4,
    "marks": {
-    "recognise": 8.2,
-    "mood": 8.0,
-    "body": 8.2,
-    "shape": 8.1,
-    "clean": 8.4
+    "recognise": 6.9,
+    "mood": 7.5,
+    "body": 7.5,
+    "shape": 7.7,
+    "clean": 8.2
    },
    "heard": "card pulled from a tight holder",
    "good": "satisfying resistance",
@@ -12957,19 +12970,20 @@
    "by": "Astra",
    "on": "2027-01-01",
    "listened": true,
-   "redo": "",
-   "hearings": 1,
+   "redo": "the same file got 6.6 and 8.2, made again",
+   "hearings": 2,
    "others": [
-    6.6
+    6.6,
+    8.2
    ],
    "stamp": "ee88ab22af15",
-   "mark": 8.2,
+   "mark": 7.4,
    "marks": {
-    "recognise": 8.1,
-    "mood": 8.1,
-    "body": 8.0,
-    "shape": 8.2,
-    "clean": 8.5
+    "recognise": 6.8,
+    "mood": 7.4,
+    "body": 7.3,
+    "shape": 7.7,
+    "clean": 8.2
    },
    "heard": "stiff card sliding free",
    "good": "crisp scrape and release",
@@ -13643,19 +13657,20 @@
    "by": "Astra",
    "on": "2027-01-01",
    "listened": true,
-   "redo": "",
-   "hearings": 1,
+   "redo": "the same file got 7.0 and 8.0, made again",
+   "hearings": 2,
    "others": [
-    7.0
+    7.0,
+    8.0
    ],
    "stamp": "20fc2dda5f82",
-   "mark": 8.0,
+   "mark": 7.5,
    "marks": {
-    "recognise": 8.0,
-    "mood": 8.2,
-    "body": 8.0,
-    "shape": 7.8,
-    "clean": 7.8
+    "recognise": 7.0,
+    "mood": 7.7,
+    "body": 7.8,
+    "shape": 7.3,
+    "clean": 7.9
    },
    "heard": "violent wind shaking loose metal",
    "good": "convincing debris movement and scale",
@@ -13943,19 +13958,20 @@
    "by": "Astra",
    "on": "2027-01-01",
    "listened": true,
-   "redo": "",
-   "hearings": 1,
+   "redo": "the same file got 7.5 and 8.1, made again",
+   "hearings": 2,
    "others": [
-    7.5
+    7.5,
+    8.1
    ],
    "stamp": "45bf1a2dc609",
-   "mark": 8.1,
+   "mark": 7.8,
    "marks": {
-    "recognise": 8.4,
-    "mood": 7.8,
-    "body": 8.0,
-    "shape": 8.2,
-    "clean": 8.3
+    "recognise": 7.8,
+    "mood": 7.6,
+    "body": 7.5,
+    "shape": 7.9,
+    "clean": 8.2
    },
    "heard": "typewriter key strike",
    "good": "satisfying mechanical bite",
@@ -14099,19 +14115,20 @@
    "by": "Astra",
    "on": "2027-01-01",
    "listened": true,
-   "redo": "",
-   "hearings": 1,
+   "redo": "the same file got 7.4 and 8.2, made again",
+   "hearings": 2,
    "others": [
-    7.4
+    7.4,
+    8.2
    ],
    "stamp": "f29a346394f9",
-   "mark": 8.2,
+   "mark": 7.8,
    "marks": {
-    "recognise": 8.4,
-    "mood": 8.3,
-    "body": 8.2,
-    "shape": 8.1,
-    "clean": 7.8
+    "recognise": 7.8,
+    "mood": 7.9,
+    "body": 7.8,
+    "shape": 7.8,
+    "clean": 7.6
    },
    "heard": "paper shuffled and whisked away",
    "good": "lively layered handling",
@@ -14219,19 +14236,20 @@
    "by": "Astra",
    "on": "2027-01-01",
    "listened": true,
-   "redo": "",
-   "hearings": 1,
+   "redo": "the same file got 6.3 and 8.0, made again",
+   "hearings": 2,
    "others": [
-    6.3
+    6.3,
+    8.0
    ],
    "stamp": "6ad792f2fe20",
-   "mark": 8.0,
+   "mark": 7.2,
    "marks": {
-    "recognise": 8.1,
-    "mood": 7.8,
-    "body": 7.7,
-    "shape": 8.3,
-    "clean": 7.9
+    "recognise": 6.8,
+    "mood": 6.9,
+    "body": 6.8,
+    "shape": 7.5,
+    "clean": 7.7
    },
    "heard": "tiny card edge flick",
    "good": "concise, dry, repeatable",
@@ -14413,18 +14431,19 @@
    "by": "Astra",
    "on": "2027-01-01",
    "listened": true,
-   "redo": "",
-   "hearings": 1,
+   "redo": "the same file got 7.6 and 8.0, made again",
+   "hearings": 2,
    "others": [
-    7.6
+    7.6,
+    8.0
    ],
    "stamp": "f35efbaaa4eb",
-   "mark": 8.0,
+   "mark": 7.8,
    "marks": {
-    "recognise": 7.2,
-    "mood": 8.1,
-    "body": 8.0,
-    "shape": 8.2,
+    "recognise": 6.9,
+    "mood": 7.8,
+    "body": 7.9,
+    "shape": 8.1,
     "clean": 8.6
    },
    "heard": "padded knuckle tapping wood",
