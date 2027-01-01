@@ -10755,7 +10755,44 @@
    "a machine humming",
    "a car engine revving",
    "a truck driving"
-  ]
+  ],
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "a26a3b3b7aa2",
+   "mark": 7.0,
+   "marks": {
+    "recognise": 7.3,
+    "mood": 6.8,
+    "body": 6.8,
+    "shape": 7.4,
+    "clean": 6.6
+   },
+   "heard": "sci-fi hovercraft with a rattling panel",
+   "good": "sustained futuristic motor tone",
+   "improve": "soften sharp ticks and warm the whine"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "a26a3b3b7aa2",
+   "marks": {
+    "recognise": 3,
+    "loud": 3,
+    "real": 9.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like an electric guitar 94%, not like a small electric buggy motor humming while it drives",
+    "too quiet, 0.04 of 1 at its loudest"
+   ]
+  },
+  "limit": {
+   "stamp": "a26a3b3b7aa2",
+   "tries": 10,
+   "on": "2027-01-02"
+  }
  },
  "SandDig": {
   "kind": "sound",
@@ -13767,6 +13804,19 @@
    "heard": "old tractor rattling at idle",
    "good": "unmistakable rhythmic piston chatter",
    "improve": "round sharp knocks for friendlier character"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "2b9a1ab80a72",
+   "marks": {
+    "recognise": 9,
+    "loud": 5,
+    "real": 9.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "too quiet, 0.08 of 1 at its loudest"
+   ]
   }
  },
  "TrollAsk": {

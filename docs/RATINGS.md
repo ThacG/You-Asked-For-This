@@ -23,7 +23,7 @@ Everything in the game with its rating, worst first. Written by `scripts/quality
 | [Screens](#screens) | 35 | 8.7 | 35 | 0 | 0 |
 | [Effects](#effects) | 13 | 8.3 | 13 | 0 | 0 |
 | [Film](#film) | 1 | 8.0 | 1 | 0 | 0 |
-| [Sounds](#sounds) | 378 | 8.3 | 373 | 0 | 2 |
+| [Sounds](#sounds) | 378 | 8.2 | 373 | 2 | 0 |
 | [Music](#music) | 26 | 8.1 | 26 | 0 | 0 |
 | [Concept art](#concept-art) | 172 | 9.0 | 172 | 0 | 0 |
 
@@ -33,6 +33,8 @@ The lowest marks of everything players see or hear. Small models are listed furt
 
 | Mark | What | What is weak |
 | ---: | --- | --- |
+| **3** | Rover Motor (sounds) | Astra: soften sharp ticks and warm the whine |
+| **5** | Tractor Motor (sounds) | Astra: round sharp knocks for friendlier character |
 
 ## Places
 
@@ -861,11 +863,11 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 
 | Mark | What | What is weak | Judged by |
 | ---: | --- | --- | --- |
+| **3** | Rover Motor | Astra: soften sharp ticks and warm the whine | Astra |
+| **5** | Tractor Motor | Astra: round sharp knocks for friendlier character | Astra |
 | **7.5** | Robot Roll | Astra: remove conspicuous clunk, smooth rotational fluctuations | Astra |
 | **7.7** | Statue Scrape | Astra: reduce mechanical resonance and add crumbling grit | Astra |
 | **7.8** | Snow Roll | Astra: retain more crystalline snow crunch beneath the bass | Astra |
-| **–** | Rover Motor | nobody has judged it yet | computer |
-| **–** | Tractor Motor | nobody has judged it yet | computer |
 
 <details><summary>373 sounds that are good enough</summary>
 
