@@ -519,7 +519,7 @@ local function herd(kind: string)
 			for _, file in fs.readDir(folder) do
 				local bare = string.match(file, "^(.+)%.json$")
 				if bare and string.sub(bare, 1, #kind) == kind and bare ~= kind then
-					local k, down = GROWN[bare] or GROWN[kind] or 1, DOWN[kind] or 0
+					local k, down = GROWN[string.match(bare, "^%a+") :: string] or GROWN[bare] or GROWN[kind] or 1, DOWN[kind] or 0
 					for slot, row in serde.decode("json", fs.readFile(`{folder}/{file}`)).parts do
 						local part = make("MeshPart", (string.gsub(bare, "_", "")), set)
 						part.Size, part.Color, part.Model = V(row.size[1], row.size[2], row.size[3]) * k, C3.new(1, 1, 1), `{bare}#{slot}`

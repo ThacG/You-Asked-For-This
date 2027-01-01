@@ -110,10 +110,10 @@ local function duck(cast: GearFx.Cast, k: number): { Piece }
 		piece(cast, V(0.35, 0.35, 0.35) * k, NEW(-0.55 * k, 3.25 * k, -1.5 * k), GearFx.INK, SMOOTH, "Ball"), piece(cast, V(0.35, 0.35, 0.35) * k, NEW(0.55 * k, 3.25 * k, -1.5 * k), GearFx.INK, SMOOTH, "Ball"),
 	}
 end
--- A piece of the real rock, if its model is here. share: how much of it, each way. k: how big the whole one was in the air.
-local function chip(cast: GearFx.Cast, share: Vector3, k: number): BasePart?
+-- A piece of the real rock, if its model is here. share: how much of it, each way. k: how big the whole one was in the air. bit: which of its broken pieces.
+local function chip(cast: GearFx.Cast, share: Vector3, k: number, bit: string?): BasePart?
 	local set = game:GetService("ReplicatedStorage"):FindFirstChild("CreaturePieces")
-	local ready = set and set:FindFirstChild("CyclopsRock")
+	local ready = set and set:FindFirstChild(if bit then "CyclopsRock" .. bit else "CyclopsRock")
 	if not ready or not ready:IsA("BasePart") then
 		return nil
 	end
@@ -138,9 +138,9 @@ local function half(cast: GearFx.Cast, k: number, hand: number): { Piece }
 end
 
 local SHARDS = { -- what flies apart: how big, its colour, what it is made of
-	Rock = { -- a share of the model when it is there, and a wedge, a corner or a splinter of this size
-		{ V(3.4, 3, 2.8), STONE, Enum.Material.Slate, V(0.4, 0.36, 0.42) }, { V(3, 2.4, 3.2), STONE4, SMOOTH, nil, "CornerWedgePart" }, { V(1.1, 4.2, 1.5), STONE3, SMOOTH, nil, "WedgePart" }, { V(2, 1.7, 2), STONE2, Enum.Material.Slate, V(0.26, 0.24, 0.22) },
-		{ V(2.6, 2, 3.4), STONE4, SMOOTH, nil, "WedgePart" }, { V(2.5, 2.1, 2.2), STONE, Enum.Material.Slate, V(0.32, 0.26, 0.3) }, { V(2, 1.6, 1.4), STONE3, SMOOTH, nil, "CornerWedgePart" }, { V(2.8, 0.7, 2.4), MOSS, Enum.Material.Grass, nil, "WedgePart" }, { V(0.8, 2.8, 1.1), STONE4, SMOOTH, nil, "WedgePart" },
+	Rock = { -- one of its three broken models and how big, and what stands in for it while that is not loaded. Between them two splinters
+		{ V(3.4, 3, 2.8), STONE, SMOOTH, V(1.15, 1.15, 1.15), "WedgePart", "BitA" }, { V(3, 2.4, 3.2), STONE4, SMOOTH, V(1, 1, 1), "CornerWedgePart", "BitC" }, { V(1.1, 4.2, 1.5), STONE3, SMOOTH, nil, "WedgePart" }, { V(2, 1.7, 2), STONE2, SMOOTH, V(0.75, 0.75, 0.75), "WedgePart", "BitB" },
+		{ V(2.6, 2, 3.4), STONE4, SMOOTH, V(1.1, 1.1, 1.1), "WedgePart", "BitB" }, { V(2.5, 2.1, 2.2), STONE, SMOOTH, V(0.75, 0.75, 0.75), "CornerWedgePart", "BitA" }, { V(2, 1.6, 1.4), STONE3, SMOOTH, V(0.7, 0.7, 0.7), "CornerWedgePart", "BitC" }, { V(0.8, 2.8, 1.1), STONE4, SMOOTH, nil, "WedgePart" },
 	},
 	Thing = { { V(4.4, 0.55, 3.2), TUB, SMOOTH }, { V(0.7, 5.2, 0.7), BRASS, METAL }, { V(3.2, 0.55, 2.6), TUB, SMOOTH }, { V(1.5, 1.9, 1.5), BRASS, METAL }, { V(3.8, 0.55, 2), TUB, SMOOTH }, { V(2, 0.55, 2.2), TUB, SMOOTH }, { V(0.6, 2.8, 0.6), BRASS, METAL }, { V(1.5, 1.9, 1.5), BRASS, METAL }, { V(2.8, 0.55, 1.6), TUB, SMOOTH } },
 	House = { { V(1, 7.5, 0.9), TIMBER, WOOD }, { V(4.6, 0.4, 3.4), RUST, METAL }, { V(1.7, 5.8, 0.5), RED, WOOD }, { V(3.4, 0.4, 2.8), RUST2, METAL }, { V(1.6, 4.4, 0.5), RED2, WOOD }, { V(0.9, 5.4, 0.9), TIMBER, WOOD }, { V(1.7, 3.2, 0.5), RED, WOOD }, { V(3.9, 0.4, 2.2), RUST, METAL }, { V(1.5, 1.5, 1.5), RUST, SMOOTH }, { V(1.6, 5, 0.5), RED, WOOD }, { V(0.8, 3, 0.8), TIMBER, WOOD } },
@@ -213,7 +213,7 @@ function HugeFxCyclops.throw(now: any, one: any, what: string, radius: number, w
 			for i = 1, HugeFx.some(#list) do
 				local row = list[i]
 				local a, b, c = roll(cast.seed, i + 400), roll(cast.seed, i + 420), roll(cast.seed, i + 440)
-				local part = (if row[4] then chip(cast, row[4], 1.25 * k) else nil) or GearFx.part(cast, "Shard", row[1] * k * (if what == "Rock" then 1.2 else 1), row[2], row[3], row[5] or "Part")
+				local part = (if row[4] then chip(cast, row[4], 1.25 * k, row[6]) else nil) or GearFx.part(cast, "Shard", row[1] * k * (if what == "Rock" then 1.2 else 1), row[2], row[3], row[5] or "Part")
 				part.CastShadow = true
 				local turn = (i + a * 0.7) / #list * math.pi * 2
 				local side = V(math.sin(turn), 0, math.cos(turn))

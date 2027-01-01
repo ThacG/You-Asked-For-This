@@ -15,7 +15,7 @@ Huge monster 2. Picture: assets/previews/Concept_Effect_HugeCyclops_A.png. The m
 | Pick -0.5 | Trigger | The hand is down. The floor bulges. |
 | Pick -0.45 | It tears | His arm comes up slowly, because it is heavy. Seven slabs fold up round the hand, a hole stays. Under the thing hang crumbs, which pour for 1.2 s while the arm goes up. |
 | Throw 0 to 0.15 | The swing | A torn cream streak starts in the hand and stays behind the thing, for the whole flight. It is as long as the last second of its way, so it always shows where the thing came from. Crumbs fall off it. |
-| LANDS | The break | The thing is gone in one frame, its pieces fly: rock splits into two halves of the real model with a light break, and into chunks, wedges, corners and splinters, the bathtub into shards, pipes and foam, a shed into boards and roof sheets. Five short waves of the ground, low slabs, cracks, little dust, so that the break is seen. |
+| LANDS | The break | The thing is gone in one frame, its pieces fly: rock splits into two halves of the real model with a light break, and the three broken pieces that were modelled for it (CyclopsRock_BitA to C) fly off, with two splinters, the bathtub into shards, pipes and foam, a shed into boards and roof sheets. Five short waves of the ground, low slabs, cracks, little dust, so that the break is seen. |
 | 0.1 to 0.9 | Pieces | They bounce once and lie. |
 | 0.6 to 1.9 | The joke | Shed: its door is still standing. It tips over at 1.1 and falls flat with a puff. Bathtub: its rubber duck comes down last, sits where the tub was, looks left and right and hops once. Rock: the two halves rock to rest. |
 | 2.0 to 2.6 | It ages | The pieces sink into their own dust. |
