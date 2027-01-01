@@ -1,173 +1,389 @@
 {
  "picture": "Concept_Zoo_Models1.png",
+ "pixels": {
+  "Concept_Zoo_Models1.png": [
+   1280,
+   720
+  ],
+  "Concept_Zoo_A.png": [
+   1280,
+   720
+  ]
+ },
  "models": {
   "ZooAviary": {
    "class": "hero",
-   "most": 20000
+   "most": 20000,
+   "px": [
+    28,
+    2,
+    292,
+    206
+   ],
+   "turn": 8
   },
   "ZooGate": {
    "class": "normal",
-   "most": 3000
+   "most": 3000,
+   "px": [
+    312,
+    24,
+    556,
+    206
+   ],
+   "turn": 0
   },
   "StoneElephant": {
    "class": "normal",
-   "most": 3000
+   "most": 3000,
+   "px": [
+    596,
+    6,
+    768,
+    210
+   ],
+   "turn": -55
   },
-  "TicketBooth": {
+  "ZooBooth": {
    "class": "normal",
-   "most": 3000
+   "most": 3000,
+   "px": [
+    840,
+    8,
+    1020,
+    212
+   ],
+   "turn": 0
   },
   "LookoutTower": {
    "class": "normal",
-   "most": 8000
+   "most": 8000,
+   "px": [
+    1062,
+    6,
+    1256,
+    212
+   ],
+   "turn": 24
   },
   "Hippo": {
    "class": "normal",
-   "most": 8000
+   "most": 8000,
+   "px": [
+    48,
+    228,
+    250,
+    390
+   ],
+   "turn": -52
   },
   "HippoJaw": {
    "class": "normal",
    "most": 3000,
-   "hinge": {
-    "on": "Hippo",
-    "at": [
-     0,
-     -4,
-     5
-    ]
-   }
+   "px": [
+    156,
+    228,
+    250,
+    320
+   ],
+   "turn": -52,
+   "hangs": true,
+   "swims": true,
+   "over": 2.2
   },
   "ZooGiraffe": {
    "class": "normal",
-   "most": 5000
+   "most": 8000,
+   "px": [
+    328,
+    200,
+    436,
+    392
+   ],
+   "turn": -40,
+   "over": 0.8
   },
   "GiraffeNeck": {
    "class": "normal",
-   "most": 3000,
-   "hinge": {
-    "on": "ZooGiraffe",
-    "at": [
-     0,
-     -5,
-     13
-    ]
-   }
+   "most": 5000,
+   "px": [
+    372,
+    200,
+    436,
+    310
+   ],
+   "turn": -40,
+   "hangs": true,
+   "swims": true,
+   "over": 1.2
   },
   "ZooFlamingo": {
    "class": "normal",
-   "most": 1500
+   "most": 3000,
+   "px": [
+    600,
+    216,
+    704,
+    392
+   ],
+   "turn": 68,
+   "hangs": true,
+   "swims": true
   },
   "ZooMeerkat": {
    "class": "normal",
-   "most": 1500
+   "most": 3000,
+   "px": [
+    798,
+    226,
+    896,
+    390
+   ],
+   "turn": -25
   },
   "SleepingLion": {
    "class": "normal",
-   "most": 3500
+   "most": 6000,
+   "px": [
+    990,
+    262,
+    1266,
+    384
+   ],
+   "turn": 0,
+   "over": 0.8
   },
   "LionHead": {
    "class": "normal",
-   "most": 1500,
-   "hinge": {
-    "on": "SleepingLion",
-    "at": [
-     4,
-     -3,
-     3
-    ]
-   }
+   "most": 3000,
+   "px": [
+    990,
+    262,
+    1110,
+    380
+   ],
+   "turn": -10,
+   "hangs": true,
+   "swims": true,
+   "over": 0.8
   },
   "LionCave": {
    "class": "normal",
-   "most": 8000
+   "most": 8000,
+   "px": [
+    0,
+    410,
+    244,
+    544
+   ],
+   "turn": 0
   },
   "MeerkatMound": {
    "class": "normal",
-   "most": 3000
+   "most": 3000,
+   "px": [
+    1042,
+    426,
+    1276,
+    544
+   ],
+   "turn": 0
   },
   "ReptileHouse": {
    "class": "normal",
-   "most": 8000
+   "most": 8000,
+   "px": [
+    246,
+    404,
+    530,
+    544
+   ],
+   "turn": 0
   },
   "MonkeyHut": {
    "class": "normal",
-   "most": 7500
+   "most": 7500,
+   "px": [
+    532,
+    394,
+    806,
+    544
+   ],
+   "turn": 14
   },
   "MonkeyTyre": {
    "class": "normal",
    "most": 500,
-   "hinge": {
-    "on": "MonkeyHut",
-    "at": [
-     0,
-     -14,
-     5
-    ]
-   }
+   "px": [
+    728,
+    444,
+    772,
+    524
+   ],
+   "turn": 20,
+   "hangs": true,
+   "swims": true
   },
   "IceRock": {
    "class": "normal",
-   "most": 5000
+   "most": 5000,
+   "px": [
+    806,
+    394,
+    1040,
+    544
+   ],
+   "turn": 0
   },
   "ZooEngine": {
    "class": "normal",
-   "most": 8000
+   "most": 8000,
+   "px": [
+    28,
+    548,
+    242,
+    712
+   ],
+   "turn": 58
   },
   "ZooWagon": {
    "class": "normal",
-   "most": 3000
+   "most": 3000,
+   "px": [
+    284,
+    584,
+    520,
+    706
+   ],
+   "turn": 62
   },
   "CageGateLeaf": {
    "class": "normal",
-   "most": 1500
+   "most": 1500,
+   "px": [
+    548,
+    576,
+    806,
+    698
+   ],
+   "turn": 12
   },
   "GateLever": {
    "class": "normal",
-   "most": 1200
+   "most": 1200,
+   "px": [
+    856,
+    560,
+    1008,
+    710
+   ],
+   "turn": 52
   },
   "GateLeverArm": {
    "class": "normal",
    "most": 300,
-   "hinge": {
-    "on": "GateLever",
-    "at": [
-     0,
-     0,
-     2
-    ]
-   }
+   "px": [
+    926,
+    556,
+    996,
+    640
+   ],
+   "turn": 52,
+   "hangs": true,
+   "swims": true
   },
   "FeedBucketFruit": {
    "class": "normal",
-   "most": 1500
+   "most": 1500,
+   "px": [
+    1096,
+    556,
+    1232,
+    710
+   ],
+   "turn": 0
   },
   "FeedBucketFish": {
    "class": "normal",
-   "most": 1500
+   "most": 1500,
+   "px": [
+    1096,
+    556,
+    1232,
+    710
+   ],
+   "turn": 0
   },
   "FeedBucketLeaves": {
    "class": "normal",
-   "most": 1500
+   "most": 1500,
+   "px": [
+    1096,
+    556,
+    1232,
+    710
+   ],
+   "turn": 0
   },
   "ZooWall": {
    "class": "normal",
-   "most": 1500
+   "most": 1500,
+   "px": [
+    60,
+    170,
+    360,
+    330
+   ],
+   "turn": 20,
+   "picture": "Concept_Zoo_A.png"
   },
   "ZooWallHalf": {
    "class": "normal",
-   "most": 900
+   "most": 900,
+   "px": [
+    60,
+    170,
+    360,
+    330
+   ],
+   "turn": 20,
+   "picture": "Concept_Zoo_A.png"
   },
   "ZooStaffDoor": {
    "class": "normal",
-   "most": 1200
+   "most": 1200,
+   "px": [
+    1040,
+    0,
+    1260,
+    160
+   ],
+   "turn": 25,
+   "picture": "Concept_Zoo_A.png"
   },
   "ZooTrack": {
    "class": "normal",
-   "most": 600
+   "most": 600,
+   "px": [
+    430,
+    560,
+    960,
+    660
+   ],
+   "turn": 30,
+   "picture": "Concept_Zoo_A.png"
   },
   "HabitatSign": {
    "class": "normal",
-   "most": 1500
+   "most": 1500,
+   "px": [
+    300,
+    510,
+    415,
+    670
+   ],
+   "turn": 20,
+   "picture": "Concept_Zoo_A.png"
   }
  }
 }
