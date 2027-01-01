@@ -167,7 +167,7 @@ local function earth(threshold: CFrame, plan: Field.Plan, id: string, tomb: CFra
 			if plan.shore and plan.shore.line - x * plan.shore.side < 23 + wobble then
 				name = "WetSand"
 			elseif plan.stream and Field.distance(plan.stream, x, z) <= Field.Bank + 1 then
-				name = "Stream"
+				name = soil.water or "Stream"
 			elseif plan.river and Candy.near(plan.river, x, z) <= Candy.Half + 1 then
 				name = soil.water
 			end

@@ -543,6 +543,13 @@ local function build(sheet: any)
 		end
 		if try > 3 then
 			sheet.twists, sheet.company, sheet.task = {}, {}, "Catch"
+			sheet.spec = table.clone(sheet.spec)
+			if sheet.extra then -- whatever the Extras wanted does not work here, so it becomes an ordinary contract
+				sheet.extra, sheet.monster, sheet.seconds, sheet.spec.target = nil, nil, RunConfig.ContractTime, "Chicken"
+			end
+			if try > 6 then
+				sheet.spec.location = "Supermarket" -- the plainest place there is
+			end
 		end
 		local built = Guard.wait(`Map {sheet.spec.location}`, function()
 			ContractService.Load(sheet)

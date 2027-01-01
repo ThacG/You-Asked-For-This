@@ -163,6 +163,9 @@ local function enter(map: Instance)
 	end
 	closedAt = nil
 	refresh(map)
+	map:GetAttributeChangedSignal("Air"):Connect(function() -- a map may change its own light on the way
+		refresh(map)
+	end)
 	map:GetAttributeChangedSignal("PowerCut"):Connect(function()
 		if map:GetAttribute("PowerCut") then
 			Sfx.play("ShopPowerCut", 0.8)

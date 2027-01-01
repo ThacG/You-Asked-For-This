@@ -182,11 +182,16 @@ function Weather.clear()
 	Weather.Dim, indoors = 0, 0
 end
 
--- A map that brings its own air: the same numbers as above, as text. Returns whether they could be used.
+-- A map that brings its own air: the same numbers as above, as text. sky "Plain" is one plain colour. bounce: how much of the sky falls back on things. Returns whether they could be used.
 function Weather.learn(id: string, text: any): boolean
 	local ok, place = pcall(function(): any
 		local raw = game:GetService("HttpService"):JSONDecode(text)
-		return { day = look(table.unpack(raw.day)), dusk = look(table.unpack(raw.dusk)), dark = look(table.unpack(raw.dark)), drone = raw.drone, loud = raw.loud }
+		local new: any = { day = look(table.unpack(raw.day)), dusk = look(table.unpack(raw.dusk)), dark = look(table.unpack(raw.dark)), drone = raw.drone, loud = raw.loud, sky = raw.sky }
+		for _, one in { new.day, new.dusk, new.dark } do
+			one.light.EnvironmentDiffuseScale = raw.bounce or one.light.EnvironmentDiffuseScale
+			one.light.EnvironmentSpecularScale = raw.bounce or one.light.EnvironmentSpecularScale
+		end
+		return new
 	end)
 	if ok then
 		Weather.Places[id] = place
@@ -235,7 +240,7 @@ function Weather.draw(id: string, evening: number, dark: boolean, fog: number, s
 		newSky.Name, newSky.SunAngularSize, newSky.MoonAngularSize, newSky.StarCount, newSky.Parent = "OpenSky", 14, place.moon or 11, 3000, Lighting
 		if place.sky then
 			for _, face in { "Ft", "Bk", "Lf", "Rt", "Up", "Dn" } do
-				(newSky :: any)[`Skybox{face}`] = Art.of(`Sky{place.sky}{face}.png`)
+				(newSky :: any)[`Skybox{face}`] = if place.sky == "Plain" then "rbxasset://textures/SelfView/whiteRect.png" else Art.of(`Sky{place.sky}{face}.png`)
 			end
 			newSky.CelestialBodiesShown = false
 		end
