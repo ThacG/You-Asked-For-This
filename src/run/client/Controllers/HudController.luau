@@ -309,9 +309,11 @@ local function crewState(mate: any, phase: string): (string, Color3, string?)
 	local after = if phase == "Ended" then State.list("After") else nil
 	if after and mate.here then -- the run is over, and everybody sees who goes on
 		local choice = after.picks[tostring(mate.id)]
-		return if choice == "Again" then (if State.get("Mode") == "Quick" then "ANOTHER SHIFT" else "ANOTHER RUN") elseif choice == "Lobby" then "TO THE LOBBY" else "THINKING", if choice == "Again" then Kit.MINT elseif choice == "Lobby" then GREY else Kit.YELLOW, if choice == "Again" then "Tick" elseif choice == "Lobby" then "House" else nil
+		return if choice == "Again" then (if (State.get("Mode") == "Quick" or State.get("Mode") == "Monster") then "ANOTHER SHIFT" else "ANOTHER RUN") elseif choice == "Lobby" then "TO THE LOBBY" else "THINKING", if choice == "Again" then Kit.MINT elseif choice == "Lobby" then GREY else Kit.YELLOW, if choice == "Again" then "Tick" elseif choice == "Lobby" then "House" else nil
 	elseif not mate.here then
 		return "AWAY", GREY, nil
+	elseif phase == "Contract" and (State.list("MonsterShift") or {}).owner == mate.id then
+		return "MONSTER", Kit.RED, "Bang"
 	elseif mate.down and mate.saved then
 		return "SAVED", Kit.MINT, "Tick"
 	elseif mate.down then
@@ -329,7 +331,7 @@ end
 
 local function drawCrew(phase: string)
 	local crew = State.list("Crew") or {}
-	crewList.Visible = #crew > 0 and (phase ~= "Ended" or State.list("After") ~= nil) and phase ~= "Reveal" and phase ~= "Ballot" and not HudController.ShelfOpen
+	crewList.Visible = #crew > 0 and (phase ~= "Ended" or State.list("After") ~= nil) and phase ~= "Reveal" and phase ~= "Ballot" and phase ~= "Pick" and phase ~= "Break" and not HudController.ShelfOpen
 	for i, row in rows do
 		local mate = crew[i]
 		row.base.Visible = mate ~= nil
@@ -743,6 +745,7 @@ local function buildEnding()
 end
 
 local GREEN = Color3.fromHex("17694A")
+local MonsterView = require(script.Parent.Parent:WaitForChild("MonsterView"))
 local function drawEnding(phase: string)
 	local result = State.list("Ending")
 	ending.Visible = phase == "Ended" and result ~= nil and not Players.LocalPlayer:GetAttribute("AwardsOpen")
@@ -756,6 +759,13 @@ local function drawEnding(phase: string)
 	endTitle.Text, endTitle.TextColor3, stampLine.Color = if short then (words[1]:gsub(" ", "\n")) else words[1], color, color
 	local review = if result.kind == "Returned" then State.list("Review") else nil -- only of a last contract that was won
 	endLine.Text = if review then `{review.stars} of 5 stars from {string.lower(review.by)}: "{review.own}"` else words[2]
+	local shift = State.list("MonsterShift")
+	if shift and shift.winner then
+		endTitle.Text, endTitle.TextScaled = "MONSTER OF\nTHE MONTH", true
+		local winner = Players:GetPlayerByUserId(shift.winner)
+		endLine.Text = (if winner then winner.DisplayName else "Away") .. " wins!\n" .. MonsterView.result(shift)
+		endLine.TextScaled = true
+	end
 	endPay[1].Text, endPay[2].Text, endPay[3].Text = RunText.money(pay.own), RunText.money(pay.share), RunText.money(pay.total)
 	local choice = State.list("After")
 	local mine = choice and choice.picks[tostring(Players.LocalPlayer.UserId)]
@@ -764,8 +774,8 @@ local function drawEnding(phase: string)
 	local open = choice ~= nil and mine ~= "Lobby"
 	;(toLobby.Parent :: Frame).Visible, (another.Parent :: Frame).Visible = open, open
 	local lamps = if choice and choice.here > 1 then choice.here * 22 + 10 else 0
-	again.TextSize = if lamps > 0 and State.get("Mode") == "Quick" then 22 else 27
-	again.Text = if State.get("Mode") == "Quick" then "ANOTHER SHIFT" else RunText.After.Again
+	again.TextSize = if lamps > 0 and (State.get("Mode") == "Quick" or State.get("Mode") == "Monster") then 22 else 27
+	again.Text = if (State.get("Mode") == "Quick" or State.get("Mode") == "Monster") then "ANOTHER SHIFT" else RunText.After.Again
 	again.Size = UDim2.new(1, -36 - lamps, 1, 0)
 	local going = 0
 	for _, one in if choice then choice.picks else {} do
@@ -896,7 +906,12 @@ local function draw()
 	if phase == "Ended" then
 		toast.Visible = false
 	end
-	strip.Visible = phase ~= "Ended" and phase ~= "Reveal" and phase ~= "Ballot" -- the printed contract needs the room
+	local shift = State.list("MonsterShift")
+	if shift then
+		gui.Enabled = not (phase == "Contract" and shift.owner == Players.LocalPlayer.UserId)
+			and not Players.LocalPlayer:GetAttribute("InCinematic")
+	end
+	strip.Visible = phase ~= "Pick" and phase ~= "Break" and phase ~= "Ended" and phase ~= "Reveal" and phase ~= "Ballot" -- the printed contract needs the room
 	goal.Text, detail.Text = goalText(phase, State.list("Sheet"))
 	drawCrew(phase)
 	drawCarry(phase)
@@ -974,11 +989,12 @@ function HudController.Start()
 	buildCarry()
 	buildVote()
 	Ballot.start()
+	if game:GetService("RunService"):IsStudio() then MonsterView.start() end
 	buildEnding()
 	buildToast()
 	bindHands()
 	StarterGui:SetCoreGuiEnabled(Enum.CoreGuiType.Backpack, false) -- it listens to the same keys
-	State.on({ "Phase", "EndsAt", "Job", "Target", "Soon", "Crew", "Items", "Risk", "Pot", "Depth", "Sheet", "Writing", "Excuse", "Ending", "After", "Surprise", "Bonus", "Lock", "Task" }, draw)
+	State.on({ "MonsterShift", "Phase", "EndsAt", "Job", "Target", "Soon", "Crew", "Items", "Risk", "Pot", "Depth", "Sheet", "Writing", "Excuse", "Ending", "After", "Surprise", "Bonus", "Lock", "Task" }, draw)
 	Players.LocalPlayer:GetAttributeChangedSignal("AwardsOpen"):Connect(draw)
 	UserInputService:GetPropertyChangedSignal("PreferredInput"):Connect(draw)
 	for _, name in { "Carrying", "Slot", "Holding", "TaskBag", "PerkHands", "Watching", "Kit", "KitSlot", "Glide", "MapOpen", "CanPoint", "Light", "Item1", "Item2", "ItemLeft1", "ItemLeft2", "Skill1", "Skill2" } do

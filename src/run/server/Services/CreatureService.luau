@@ -544,7 +544,7 @@ function CreatureService.Bring(want: Size, seed: number, extra: boolean?)
 	if row and row.own == "Rat" then
 		count = if count > 0 then row.count(crew, depth) else 0 -- a crowd is always twelve
 	end
-	if extra then
+	if extra or CreatureService.Driver then
 		count = 1
 	end
 	local shared = { claims = {}, nest = nest(rooms, plan.hunter) } -- what the rats have between them
@@ -1466,6 +1466,7 @@ local function barge(now: Scene, hunter: Animal)
 	end
 end
 
+CreatureService.Driver = nil :: any
 local function step(now: Scene)
 	now.now += STEP
 	NerveService.Check(now.now, now.hunters)
@@ -1587,6 +1588,11 @@ local function step(now: Scene)
 			end
 		end
 		hunter.struck = nil
+		if CreatureService.Driver and i == 1 then
+			CreatureService.Driver(now, hunter, helpless, STEP, if CreatureService.Snow then wade else CreatureService.Drag)
+			show(now, hunter)
+			continue
+		end
 		VisitorService.Step(now, hunter, helpless)
 		if helpless then
 			hunter.mind.paw = nil

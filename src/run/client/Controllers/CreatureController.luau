@@ -813,12 +813,24 @@ local function ringOf(animal: Animal, feet: CFrame)
 	one.CFrame = CFrame.new(feet.Position + Vector3.yAxis * 0.6) * CFrame.Angles(math.pi / 2, 0, 0)
 end
 
+local MonsterView = require(script.Parent.Parent:WaitForChild("MonsterView"))
+local specials: { [Model]: number } = setmetatable({}, { __mode = "k" }) :: any
 local function draw(animal: Animal, dt: number)
 	local last = animal.mode
 	local mode = animal.model:GetAttribute("Mode") :: string
 	local rig = animal.rig
 	animal.clock += dt
 	local goal, before = animal.body.CFrame, animal.at
+	local special = animal.model:GetAttribute("SpecialAt") :: number?
+	if special and specials[animal.model] ~= special then
+		specials[animal.model] = special
+		speak(animal, if animal.kind == "Dinosaur" then "Roar" else "Spot")
+	end
+	local driven
+	goal, mode, driven = MonsterView.pose(animal.model, goal, mode)
+	if animal.model:GetAttribute("Driver") and mode ~= last and (mode == "Snap" or mode == "Windup") then
+		speak(animal, if mode == "Snap" then "Snap" else "Attack")
+	end
 	local riding = animal.body:FindFirstChild("Ride") ~= nil -- one of several small ones in somebody's arms
 	local still = false
 	if animal.art.shy then
@@ -842,7 +854,7 @@ local function draw(animal: Animal, dt: number)
 		animal.mode, animal.since = mode, animal.clock
 	end
 	-- The body arrives about 20 times a second, so glide after it. In somebody's arms it moves with them.
-	if mode == "Carried" or riding or (goal.Position - before.Position).Magnitude > 15 then
+	if driven or mode == "Carried" or riding or (goal.Position - before.Position).Magnitude > 15 then
 		animal.at = goal
 	else
 		animal.at = before:Lerp(goal, 1 - math.exp(-14 * dt))
@@ -955,7 +967,7 @@ local function draw(animal: Animal, dt: number)
 			animal.trace = nil
 		end
 	end
-	local dim = animal.model:GetAttribute("Dim") == true or (bare and not trace) -- or a star that went out
+	local dim = (not driven and animal.model:GetAttribute("Vanished") == true) or animal.model:GetAttribute("Dim") == true or (bare and not trace) -- or a star that went out
 	if dim then
 		fade = 1
 	end

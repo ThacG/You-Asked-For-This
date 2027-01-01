@@ -464,7 +464,7 @@ local function onRequest(player: Player, action: any, max: any, access: any, dai
 	end
 	local party, now = room.party, workspace:GetServerTimeNow()
 	if action == "Create" then
-		Party.create(party, player, max, access, now, daily, mode)
+		Party.create(party, player, max, access, now, daily, mode, game:GetService("RunService"):IsStudio())
 	elseif action == "Invite" and type(max) == "number" then
 		local guest = Players:GetPlayerByUserId(max)
 		if not guest or guest == player then

@@ -966,6 +966,17 @@ for way, play in Moves({ steer = steer, creep = creep, safe = safe, muzzle = muz
 	attacks[way] = play
 end
 
+-- One contact of a player-directed swipe or flurry. Use the same jaw and facing
+-- tests, without letting the brain steer, pick a victim or take over the clock.
+function Hunter.contact(mind: Mind, floor: Grid.Floor, point: Grid.Point, reach: number): boolean
+	local swing: any = table.clone(mind)
+	swing.events, swing.kind, swing.since, swing.claws, swing.hit = {}, table.clone(mind.kind), -1, 0, false
+	local attack = table.clone(mind.kind.attack)
+	attack.jaw, swing.kind.attack = reach, attack
+	attacks[attack.way](swing, { floor = floor, people = { point }, depth = 1, now = 0 } :: any, nil, 0)
+	return swing.hit == true
+end
+
 -- Is anybody looking at it? Then a statue is only a statue.
 function Hunter.watched(mind: Mind, world: World): boolean
 	for _, person in world.people do

@@ -105,7 +105,7 @@ local function bindRoom(part: BasePart)
 		count.Text, word.Text = `{n}/{max}`, `{(ICONS :: any)[state]}  {(WORDS :: any)[state]}`
 		host.Text = if hostName then `{PartyText.Host}: {hostName}` else ""
 		if hostName and state ~= "Setup" then
-			local mode = Modes.find(value:GetAttribute("Mode")) or Modes.Endless
+			local mode = Modes.find(value:GetAttribute("Mode"), game:GetService("RunService"):IsStudio()) or Modes.Endless
 			host.Text = `{if value:GetAttribute("Daily") then PartyText.DailyChip else mode.name:upper()}  /  {hostName}`
 		end
 		if state == "Filling" then

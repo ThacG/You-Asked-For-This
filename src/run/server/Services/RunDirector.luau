@@ -80,6 +80,12 @@ end
 local desk = Desk.new(Contract, RunConfig, Blanks, Fit)
 local Quick = require(script.Parent.Parent.Quick)
 local compose = desk.compose
+local Driver = require(script.Parent.Parent.MonsterDriver)
+local Shift = require(ReplicatedStorage.Run.MonsterShift)
+if game:GetService("RunService"):IsStudio() then
+	local Levels = require(ReplicatedStorage.Common.Levels)
+	desk.monster = { compose = compose, xp = function(sheet: any) return Levels.contract(sheet.hard, 1, true) end }
+end
 function desk.quick(seed: number, count: number)
 	return Quick.roll(compose, seed, count)
 end
@@ -89,9 +95,10 @@ end
 local reading: { [Player]: boolean } = {} -- their form is at the filter
 local filteredAt: { [number]: number } = ExcuseService.FilteredAt -- when each player last sent a word of their own
 
-local function crew(): { Player }
+local function crew(onJob: boolean?): { Player }
 	local list = {}
 	for _, id in if run then Run.here(run) else {} do
+		if onJob and run and run.shift and id == run.shift.owner then continue end
 		local player = Players:GetPlayerByUserId(id)
 		if player then
 			table.insert(list, player)
@@ -200,7 +207,10 @@ local function wake(player: Player)
 	humanoid.BreakJointsOnDeath = false -- teammates may have to carry the body
 	humanoid.Died:Once(function()
 		Guard.run("Down", down, player)
-		if downUntil[player] and ContractService.IsOpen() then -- the alarm clock and the wake-up call from the shop
+		if run and run.shift and ContractService.IsOpen() then
+			downUntil[player] = clock() + Shift.Down
+			run.shift.down[tostring(player.UserId)] = downUntil[player]
+		elseif downUntil[player] and ContractService.IsOpen() then -- the alarm clock and the wake-up call from the shop
 			local others = false -- with nobody left standing the contract is over at once, so the call would be wasted
 			for _, other in crew() do
 				others = others or (other ~= player and Body.root(other) ~= nil)
@@ -224,7 +234,7 @@ function RunDirector.Arrive(player: Player)
 	end
 	greeted[player] = current
 	local mate = Run.mate(current, player.UserId)
-	if not mate and Vault.IsStandIn and #current.crew < RunConfig.MaxCrew then -- practice in Studio: anyone may join
+	if not mate and Vault.IsStandIn and (not current.shift or current.phase ~= "Ended") and #current.crew < RunConfig.MaxCrew then -- practice in Studio: anyone may join
 		mate = { id = player.UserId, seat = #current.crew + 1, here = false }
 		table.insert(current.crew, mate)
 	end
@@ -247,6 +257,14 @@ function RunDirector.Arrive(player: Player)
 	end
 	local late = current.phase ~= "Boarding"
 	Run.arrive(current, player.UserId, clock())
+	if current.shift and current.phase == "Contract" then
+		Driver.park(player)
+		local at = current.shift.down[tostring(player.UserId)]
+		if at and at > clock() then
+			if player.Character then player.Character:Destroy() end
+			player.Character, downUntil[player] = nil, at
+		end
+	end
 	if late then
 		StateService.Tell(player, "Late")
 	end
@@ -322,10 +340,11 @@ local function publish()
 		local root = player and Body.root(player)
 		table.insert(mates, {
 			id = mate.id, seat = mate.seat, here = mate.here, name = if player then player.DisplayName else "Away",
-			vote = current.votes[mate.id], wrote = current.phase == "Write" and wrote(current, mate.id), down = mate.here and root == nil, saved = player ~= nil and CarryService.Saved(player), aboard = root ~= nil and CapsuleService.Contains(root.Position),
+			vote = current.votes[mate.id], wrote = current.phase == "Write" and wrote(current, mate.id), down = mate.here and root == nil and not (current.shift and current.shift.owner == mate.id), saved = player ~= nil and CarryService.Saved(player), aboard = root ~= nil and CapsuleService.Contains(root.Position),
 		})
 	end
 	StateService.SetTable("Crew", mates)
+	Driver.publish(current.shift)
 	StateService.Set("Depth", current.depth)
 	StateService.Set("Damage", current.damage)
 	StateService.Set("Done", current.done)
@@ -400,9 +419,18 @@ function finish()
 			entry.share = entry.total
 		end
 	else
-		pay = Ledger.bank(ledger, if #present > 0 then present else everyone, current.pot)
+		pay = Ledger.bank(ledger, if current.shift or #present == 0 then everyone else present, current.pot)
 	end
 
+	if current.shift then
+		for id, entry in pay do
+			local key = tostring(id)
+			local wages = math.round(current.shift.pay[key] or 0)
+			entry.share += wages
+			entry.total += wages
+			if career[key] then career[key].xp += math.round(current.shift.xp[key] or 0) end
+		end
+	end
 	local totals, goods, shown = {}, {}, {}
 	for id, entry in pay do
 		totals[tostring(id)], goods[tostring(id)] = entry.total, entry.goods
@@ -497,10 +525,10 @@ local function close(result: string)
 	why = reason
 	Guard.run("Doors", CapsuleService.SetDoors, false)
 	local left = Guard.run("Left", CarryService.Left) or 0
-	Guard.run("DepthEnds", Depth.Finish, result == "won", crew(), clock())
+	Guard.run("DepthEnds", Depth.Finish, result == "won", crew(true), clock())
 	Guard.run("GearRest", GearService.Rest)
 	for _, player in crew() do
-		Guard.run("Gather", gather, player, result == "wiped")
+		Guard.run("Gather", gather, player, result == "wiped" and not current.shift)
 	end
 	Guard.run("Sweep", StorageService.Sweep)
 	local bonus = Guard.run("Bonus", ContractService.Bonus) or 0
@@ -519,6 +547,13 @@ local function close(result: string)
 		end
 	end)
 	Run.settleContract(current, result, forced, clock(), CarryService.Share(left) + bonus, #crew() > 0 and not (current.sheet :: any).extra)
+	if current.shift then
+		Driver.bind(nil)
+		ContractService.Unload()
+		CarryService.Reset()
+		if current.phase == "Ended" then finish() else saveHere() end
+		return
+	end
 	local tip = if result == "won" then Guard.run("Review", CareService.Close, current.sheet, current.pot - before, crew()) or 0 else 0
 	if result ~= "wiped" then
 		current.pot = math.max(before, current.pot - (Guard.run("Bill", ContractService.Bill) or 0)) -- the minibar is paid out of this pay, never out of older savings
@@ -621,14 +656,17 @@ end
 local function step()
 	local current, now = run :: Run.Run, clock()
 	local event = Run.tick(current, now)
-	if event == "travel" then
+	if event == "pick" then
+		saveHere()
+	elseif event == "travel" then
 		if Extras.call("Run", "Phase", "leaving", current) == true then -- they show something on the way, and may move current.endsAt. The contract's clock starts later
 			publish()
 			task.wait(0.1) -- it has to be out before the map takes all of the server's time
 		end
 		Guard.wait("Save", saveHere)
+		Driver.bind(current.shift)
 		build(current.sheet)
-		if current.depth == 1 and not current.mode.ballot then
+		if current.depth == 1 and not current.mode.ballot and not current.shift then
 			holdUntil = now + RunConfig.LoadWait
 		else
 			Run.ready(current)
@@ -640,6 +678,9 @@ local function step()
 		holdUntil = now + (if current.depth == 1 then RunConfig.LoadWait else 10) -- deeper down only somebody who just came back is still loading
 	elseif event == "open" then
 		Guard.wait("Save", saveHere)
+		if current.shift then
+			for _, player in crew() do Driver.park(player) end
+		end
 		Guard.wait("Open", ContractService.Open, now)
 		CapsuleService.SetDoors(true)
 		Tally.doors()
@@ -673,8 +714,9 @@ local function step()
 	Guard.run("Watch", look, now)
 	if current.phase == "Contract" then
 		Guard.run("Carry", CarryService.Step)
+		if current.shift then Guard.run("Monster", Driver.step, current.shift, Run.here(current), now, downUntil) end
 		Extras.call("Run", "Step", now, crew())
-		local result = Guard.run("Contract", ContractService.Step, crew(), now)
+		local result = Guard.run("Contract", ContractService.Step, crew(true), now)
 		if result then
 			close(result)
 		end
@@ -799,13 +841,14 @@ end
 local function leave(player: Player)
 	if run and run.phase == "Contract" then
 		local was = select(2, ContractService.EndsAt())
-		if ContractService.Leave(player, crew(), clock()) and not was then
+		if ContractService.Leave(player, crew(true), clock()) and not was then
 			StateService.Set("LeftBy", player.DisplayName) -- the plate that counts down says who it was
 		end
 	end
 end
 
 local function onRequest(player: Player, action: any, first: any, second: any, third: any)
+	if run and run.shift and run.phase == "Contract" and run.shift.owner == player.UserId then return end
 	Perks.press(player)
 	if action == "Gait" then -- many small presses, with its own limit
 		GaitService.Ask(player, first)
@@ -880,6 +923,8 @@ end
 local function board(new: Run.Run, items: { Ledger.Item }, tally: any)
 	why, holdUntil, met, score = nil, nil, {}, {}
 	if new.offers then new.notes.ballotSeed = new.seed end
+	Driver.bind(nil)
+	StateService.Set("MonsterShift", nil)
 	Tally.start(tally)
 	CarryService.Reset()
 	ContractService.Unload()
@@ -950,7 +995,8 @@ end
 -- Studio has no lobby in front of this place, so whoever is here gets a ticket.
 -- Workspace attributes for testing: DevCrew (players to wait for), DevCapsule, DevSeed, DevMode.
 local function practice()
-	while #Players:GetPlayers() < (workspace:GetAttribute("DevCrew") or 1) do
+	local minimum = if workspace:GetAttribute("DevMode") == "Monster" then 2 else 1
+	while #Players:GetPlayers() < math.max(minimum, workspace:GetAttribute("DevCrew") or 1) do
 		task.wait(0.2)
 	end
 	local ids = {}
@@ -1014,7 +1060,7 @@ local function onward(last: Run.Run)
 			RunDirector.Home(player)
 		end
 	end
-	if #crew_ == 0 then
+	if #crew_ < last.mode.from then
 		if Vault.IsStandIn then
 			practice()
 		else
@@ -1090,6 +1136,7 @@ function RunDirector.Start()
 	Perks.start("Run")
 	Underfoot.Start()
 	StateService.Request.OnServerEvent:Connect(onRequest)
+	StateService.Hunt.OnServerEvent:Connect(Driver.request)
 	Players.PlayerAdded:Connect(RunDirector.Arrive)
 	Players.PlayerRemoving:Connect(function(player)
 		recent[player], watched[player], reading[player], homeward[player] = nil, nil, nil, nil

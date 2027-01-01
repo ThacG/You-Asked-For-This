@@ -220,7 +220,7 @@ function Service.Load(context: any)
 	local options = {
 		crew = ctx.crew,
 		sites = #ctx.sites.free,
-		grid = ctx.sites.floor ~= nil,
+		grid = ctx.sites.floor ~= nil and not sheet.shift,
 		monster = ctx.monster,
 		camera = ctx.cameras and ctx.camera ~= nil,
 		place = sheet.spec.location,
@@ -241,7 +241,8 @@ function Service.Load(context: any)
 	publish()
 end
 
-local function escort(now: number, a: any)
+local function escort(now: number, a: any, context: any?)
+	local ctx = context or ctx
 	local root = Body.root(a.who)
 	if not root then
 		return
@@ -255,7 +256,7 @@ local function escort(now: number, a: any)
 		a.planAt = now + 0.75
 		local goal = Grid.nearest(floor, u, math.max(0, v))
 		a.path = if goal then Grid.path(floor, { x = x, z = z }, Grid.at(floor, goal)) else nil
-		if now > a.cry then
+		if not context and now > a.cry then
 			for _, hunter in Creatures.Hunters() do
 				if (hunter.x - x) ^ 2 + (hunter.z - z) ^ 2 < Jobs.Panic ^ 2 then
 					a.cry, a.panic = now + 9, now + 1.4
@@ -271,7 +272,7 @@ local function escort(now: number, a: any)
 		return
 	end
 	a.part:SetAttribute("DepthLabel", "Intern")
-	if x * x + z * z < 10 ^ 2 and Capsule.Contains(root.Position) then
+	if not context and x * x + z * z < 10 ^ 2 and Capsule.Contains(root.Position) then
 		a.part:Destroy()
 		ctx.intern = nil
 		add("Intern")
@@ -290,6 +291,21 @@ local function escort(now: number, a: any)
 	local before, to = a.part.Position, ctx.map.place(Vector3.new(at.x, 2, at.z)).Position
 	local way = (to - before) * Vector3.new(1, 0, 1)
 	a.part:PivotTo(if way.Magnitude > 0.05 and way.Magnitude < 5 then CFrame.lookAt(to, to - way) else CFrame.new(to) * a.part.CFrame.Rotation) -- the model looks along +Z
+end
+
+-- A duel borrows the escort's walk without starting or paying a side job.
+function Service.Assist(a: any, player: Player, hunter: any, now: number): any
+	if not a then
+		local map = { folder = hunter.model.Parent, place = function(at: Vector3)
+			return CFrame.new(Creatures.World(at.X, at.Z) :: Vector3) + Vector3.yAxis * at.Y
+		end }
+		local context = { map = map, sites = { floor = hunter.world.floor }, parts = {} }
+		local part = World.part(context, "Intern", { x = 0, z = 6 }, Vector3.new(2, 4, 1.5), "First aid intern")
+		a = { part = part, planAt = 0, stepAt = now, panic = 0, context = context }
+	end
+	a.who = player
+	escort(now, a, a.context)
+	return a
 end
 
 function Service.Step(now: number)
