@@ -115,11 +115,11 @@ Every word has a difficulty from 1 to 10, and together they set what the contrac
 | | Place | Monster | Problem | Objective | Thing |
 | --- | --- | --- | --- | --- | --- |
 | **1** | – | loafer | giant heads, birthday | – | cake, coffee |
-| **2** | beach | goose, gnome, santa | gold, bubbles, low gravity | – | capybara, dog, pig, umbrella, teddy |
-| **3** | supermarket, school, candyland | zombie, slime, teacher, gingerbread, rat, grandma | speed, hiccups, sneeze, sticky | photo, feed, pinata | chicken, cow, banana, pumpkin, fish, donut, star, magnet |
-| **4** | forest, museum, circus, farm, hospital | skeleton, mummy, pirate, scarecrow, frog | slippery, overtime, wind, swap, dance, friendship, tiny | catch, deliver, wake | cat, duck, balloon, penguin, burger, ice cream, taco, unicorn, crown |
-| **5** | hotel, desert, city, castle, prison, station | dinosaur, ghost, clown, spider, robot, bear, bees, brainrot, snowman, tiger | echoes, fog, sleepy, tag, flood, traffic light | collect, guard, find, rainbow | rabbit, monkey, pizza, phone, toilet, train, potato, toy car, lucky block, money, homework |
-| **6** | mansion, graveyard, backrooms | shark, vampire, alien, witch, gorilla, snake, doppelganger, octopus, crocodile | freeze, earthquake, lag, backwards | escort, swap | cheese, diamond, football |
+| **2** | beach | goose, gnome, santa, new colleague | gold, bubbles, low gravity | – | capybara, dog, pig, umbrella, teddy |
+| **3** | supermarket, school, candyland | zombie, slime, teacher, gingerbread, rat, grandma | speed, hiccups, sneeze, sticky, quiz | photo, feed, pinata | chicken, cow, banana, pumpkin, fish, donut, star, magnet |
+| **4** | forest, museum, circus, farm, hospital | skeleton, mummy, pirate, scarecrow, frog, baby | slippery, overtime, wind, swap, dance, friendship, tiny, snow, meeting | catch, deliver, wake | cat, duck, balloon, penguin, burger, ice cream, taco, unicorn, crown, turtle, robot dog |
+| **5** | hotel, desert, city, castle, prison, station | dinosaur, ghost, clown, spider, robot, bear, bees, brainrot, snowman, tiger, troll, giant crab, bat | echoes, fog, sleepy, tag, flood, traffic light, loudspeaker | collect, guard, find, rainbow | rabbit, monkey, pizza, phone, toilet, train, potato, toy car, lucky block, money, homework, trophy, treasure map |
+| **6** | mansion, graveyard, backrooms | shark, vampire, alien, witch, gorilla, snake, doppelganger, octopus, crocodile, elephant, nutcracker | freeze, earthquake, lag, backwards | escort, swap | cheese, diamond, football |
 | **7** | cavern, arctic, moon | statue, werewolf, wizard, yeti, tornado | blackout, rage, meteors | assemble | sock, piano, nest egg |
 | **8** | underwater | ninja, dragon, devil | double, invisible | – | – |
 | **9** | volcano | – | lava | – | – |
@@ -254,6 +254,27 @@ The prison, the school, the space station, the hospital and the mansion each hav
 - **Lag** (problem): every 35 seconds, after a stutter of 1 second, everybody who may be moved and every monster stands where they were 4 seconds before. Nothing on the floor moves. Nobody in the capsule, sitting, held or hidden is moved, and nobody is moved into a wall or the capsule.
 - **Traffic light** (problem): green for 12 to 20 seconds, yellow for 2, red for 4. Monsters stop in red. Whoever moves in red on their own legs is honked at, heard 130 studs, and slips. It never comes together with wind, slippery floors, lava, meteors or swapped controls.
 - **Sneeze** (problem): everybody in turn, every 28 to 40 seconds, sooner beside a plant, after a tickle of 2 seconds. Loose loot in front flies 6 studs (never into a wall or towards the capsule), small monsters in front tumble, colleagues in front are blown back, and the sneezer slides backwards.
+
+## Wave seven
+
+Held back outside Studio until the models are there. Until then the words mean what they meant before.
+
+- **Baby** (monster): sleeps in the biggest room and only hears. Three noises of more than 90 studs wake it. It warns for 1.5 seconds, cries (heard 120 studs), crawls to whoever was loudest and hugs them for 5 seconds. Crouching beside it three times in a calm rhythm sings it to sleep, two people are twice as fast. With nobody around, it falls asleep by itself after 40 seconds.
+- **Elephant** (monster): follows the first person it sees carrying something, at a walk, all contract long, straight through walls after leaning on them for 1.2 seconds. Food on the floor makes the nearest person its friend. The friend may load one heavy thing, and it takes it to the capsule.
+- **Troll** (monster): sits where most ways lead through. One thing that anybody gives lets everybody pass for 60 seconds. Whoever squeezes past is thrown back, and then it costs two. Somebody with nothing stands still before him for 6 seconds and passes free. Other monsters have to pay as well. What he took lies on the floor when he is gone.
+- **Giant crab** (monster): only quick sideways. It needs 3 seconds to turn before it runs, and everybody sees it. Right in front of its nose is safe. Beside it, it snips one pocket open. The thing falls down and can be picked up.
+- **Bat** (monster): a ring of light runs 60 studs over the floor every 4 seconds. Whoever moves when it passes is found, whoever stands still is furniture. Crouching does not count, standing still does.
+- **Nutcracker** (monster): marches on a beat and turns only on the beat. Crouch twice in front of him, and he serves you for 40 seconds and cracks one lock, or one piece of furniture with a little money in it. Whoever runs where he can see them sets off his alarm, heard 150 studs, and he runs after them for 9 seconds.
+- **New colleague** (monster, words such as noob and beginner): hurts nobody. Say hello or crouch to him, and he follows. He carries small loot, one time in two to the capsule, and knocks things over. Point at a thing and he brings it, or the one beside it.
+- **Trophy**: ring the bell and run through five flags in time, each by anybody. Late means ring again after 4 seconds. Then it is carried like anything else, and the winner stands in a light for 60 seconds.
+- **Turtle**: walks to the capsule by itself and cannot be lifted. It hides for 6 seconds from hunters and from noises of 60 studs or more within 30 studs, and is brave for 7 seconds afterwards. Food beside it makes it almost twice as fast for 20 seconds.
+- **Treasure map**: whoever opens it (F, Y or the button) sees the plan, the cross and everybody on it, and nothing else. Alone, the cross shows only while standing still. On the cross anybody digs for 3 seconds, and the chest is what has to go home. Folding it moves the cross a little, 10 studs at most.
+- **Robot dog**: runs until its battery is empty. Turn its key for 2 seconds, and it follows you for 75. Point at loose loot and it brings it, one thing every 12 seconds. It barks at hunters. It has to be in the capsule in the end.
+- **Snow** (problem): everybody gets 5% slower every 20 seconds, monsters too, 35% at most. Where feet have gone twice is a path with full speed. Crouch and stand still for a snowball. It stops a monster for 2 seconds, each one at most every 7.
+- **Loudspeaker** (problem): every 30 seconds it says what somebody is doing and where, also in writing, and hunters go there. Turn one of the horns around, and the next one is about the opposite corner.
+- **Quiz** (problem): every 50 seconds a picture question for 8 seconds. Stand left or right, and most people decide. Right gives 15 seconds more, for everything in the contract. Wrong, or nobody, is a buzzer heard 150 studs.
+- **Meeting** (problem): every 45 seconds a phone rings, four times, louder each time. Standing still takes the call. Press "Mm-hm" three times when it lights up. Hunters nearby wait politely meanwhile. Three slips or hanging up, and every phone rings.
+- **Keys:** R points (right on the cross of a controller). Q throws the snowball and says "Mm-hm" (right on the cross), X hangs up (left on the cross). All of them are buttons on the screen too.
 
 ## Items
 
