@@ -1,6 +1,6 @@
 --!strict
 -- Obeys the settings that belong to no screen, in the lobby and in runs: brightness, mouse speed, bloom, trails of others. It also writes the
--- titles from the shop over the heads. Works when an attribute, a head or an effect is missing. Start it once: Obey.start("Run").
+-- titles from the shop over the heads and starts the footprints and confetti. Works when an attribute, a head or an effect is missing. Start it once: Obey.start("Run").
 -- For everything else: Obey.look().particles, and Obey.follow({ "Graphics" }, update).
 local CollectionService = game:GetService("CollectionService")
 local Lighting = game:GetService("Lighting")
@@ -9,6 +9,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local UserInputService = game:GetService("UserInputService")
 
 local Common = ReplicatedStorage:WaitForChild("Common")
+local FlairShow = require(Common:WaitForChild("Client"):WaitForChild("FlairShow"))
 local Settings = require(Common:WaitForChild("Settings"))
 local Levels = require(Common:WaitForChild("Levels"))
 local Shop = require(Common:WaitForChild("Shop"))
@@ -199,6 +200,9 @@ function Obey.start(place: "Lobby" | "Run")
 	effects()
 	trails()
 	titles(place == "Lobby")
+	FlairShow.start(place, { share = function()
+		return Obey.look().particles
+	end, calm = Ui.calm })
 	Obey.follow({ "Mouse" }, function()
 		UserInputService.MouseDeltaSensitivity = Settings.of(me, "Mouse") / 100
 	end)

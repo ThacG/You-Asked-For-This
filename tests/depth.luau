@@ -514,11 +514,14 @@ return function(of: any): string
 		job(id)
 		local all = find(world, thing)
 		check(`{id}: as many as it says`, #all == row(world, id).need)
+		local nose = here.load(SERVICES .. "JobService.luau").Nearest
+		check(`{id}: the nosy compass finds it`, nose(all[1].Position) == all[1].Position and nose(all[1].Position + here.Vector3.new(0, 5000, 0)) == nil)
 		button(all[1]).Triggered:Fire(ben) -- from the other end of the map
 		check(`{id}: not from far away`, row(world, id).have == 0)
 		for _, part in all do
 			press(world, ann, button(part))
 		end
+		check(`{id}: done, and the nosy compass is quiet`, nose(here.Vector3.new(0, 0, 60)) == nil)
 		check(`{id} done`, row(world, id).have == row(world, id).need and (id ~= "Delivery" or #find(world, "Flag") == 1))
 		check(`{id} is paid`, finish(world, true) >= 4)
 	end

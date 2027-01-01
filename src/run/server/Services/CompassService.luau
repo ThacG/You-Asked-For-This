@@ -11,6 +11,7 @@ local CapsuleService = require(script.Parent.CapsuleService)
 local CarryService = require(script.Parent.CarryService)
 local CreatureService = require(script.Parent.CreatureService)
 local Floor = require(script.Parent.Parent.Floor)
+local JobService = require(script.Parent.JobService)
 local Pings = require(script.Parent.Parent.Pings)
 local Seeking = require(script.Parent.Parent.Seeking)
 local StateService = require(script.Parent.StateService)
@@ -32,6 +33,7 @@ function CompassService.Unload()
 	StateService.Set("Compass", nil)
 	for _, player in Players:GetPlayers() do
 		player:SetAttribute("CompassZone", nil)
+		player:SetAttribute("CompassJob", nil)
 	end
 end
 
@@ -83,6 +85,11 @@ function CompassService.Step(crew: { Player }, now: number, target: Vector3?, op
 		local text = if zone then `{zone.way},{zone.half},{zone.level}` else nil
 		if player:GetAttribute("CompassZone") ~= text then
 			player:SetAttribute("CompassZone", text)
+		end
+		local job = if root and player:GetAttribute("PerkCompass") == 1 then JobService.Nearest(root.Position) else nil -- only for who bought it
+		local way = if job then `{math.round(job.X)},{math.round(job.Y)},{math.round(job.Z)}` else nil
+		if player:GetAttribute("CompassJob") ~= way then
+			player:SetAttribute("CompassJob", way)
 		end
 	end
 	local known = mine.known

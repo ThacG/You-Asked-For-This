@@ -26,6 +26,9 @@ local function glow()
 		return
 	end
 	local color = if item.color == "Rainbow" then Color3.fromHSV(os.clock() / 12 % 1, 0.45, 1) else Color3.fromHex(item.color)
+	if item.color2 then -- two that take turns, slowly
+		color = color:Lerp(Color3.fromHex(item.color2), if Ui.calm() then 0 else 0.5 - math.cos(os.clock() / 2) / 2)
+	end
 	for _, lamp in room:GetChildren() do
 		local light = lamp.Name == "Lamp" and lamp:FindFirstChildOfClass("SurfaceLight")
 		if light then

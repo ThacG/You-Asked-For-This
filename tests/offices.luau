@@ -121,7 +121,7 @@ return function(theatre: any, Offices: any, Likes: any, Shop: any, Levels: any):
 			eq(state.n, 0); eq(state.day, 0); eq(next(state.from), nil)
 		end
 	end)
-	test("the shelf for the office: four to six of each, every one with a look", function()
+	test("the shelf for the office: four to nine of each, every one with a look", function()
 		for _, slot in Shop.Room do
 			local many = 0
 			for _, item in Shop.List do
@@ -134,7 +134,7 @@ return function(theatre: any, Offices: any, Likes: any, Shop: any, Levels: any):
 					eq(Offices.look(slot, item.id), item)
 				end
 			end
-			assert(many >= 4 and many <= 6, slot)
+			assert(many >= 4 and many <= 9, slot)
 		end
 		eq(Offices.look("OfficeWall", "FloorOak"), nil); eq(Offices.look("OfficeWall", nil), nil); eq(Offices.look("OfficeWall", "TrailMint"), nil)
 	end)

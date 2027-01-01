@@ -31,6 +31,10 @@ return function(theatre: any): string
 	here.stand(base .. "Services/StateService.luau", { Set = function(name, value)
 		state[name] = value
 	end })
+	local job: any = nil
+	here.stand(base .. "Services/JobService.luau", { Nearest = function()
+		return job
+	end })
 	local Service = here.load(base .. "Services/CompassService.luau")
 	local Pings = here.load(base .. "Pings.luau")
 	local folder = here.make("Folder", "ContractMap", here.workspace)
@@ -71,8 +75,15 @@ return function(theatre: any): string
 		check("three numbers, and a wide one", #string.split(zone, ",") == 3 and tonumber(string.split(zone, ",")[2]) :: number >= 35)
 		check("still no word of the target", not string.find(state.Compass, "task"))
 		check("none inside the capsule is fine too", cid:GetAttribute("CompassZone") ~= nil)
+		ann:SetAttribute("PerkCompass", 1)
+		ben:SetAttribute("PerkCompass", 0)
+		job = V.new(12.4, 3, 60)
+		step(start + 61.5, target)
+		check("a side job only for who bought the nosy compass", ann:GetAttribute("CompassJob") == "12,3,60" and ben:GetAttribute("CompassJob") == nil)
+		job = nil
 		doubles, sees = 2, true
 		step(start + 62, target)
+		check("no side job left, no mark", ann:GetAttribute("CompassJob") == nil)
 		check("doubles give nothing away", not string.find(state.Compass, "task"))
 		doubles = 0
 		folder:SetAttribute("Dark", true)

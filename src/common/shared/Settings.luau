@@ -138,7 +138,7 @@ Settings.List = {
 
 	choice("Invites", "Players", "Who can invite me", "To a capsule in the lobby.", "Lobby", { { "Everybody", "Everybody" }, { "Friends", "Friends" }, { "Nobody", "Nobody" } }),
 	choice("Profile", "Players", "Who can see my profile", "Your numbers and awards. Your office is always open.", "Both", { { "Everybody", "Everybody" }, { "Friends", "Friends" }, { "Nobody", "Nobody" } }),
-	switch("Trails", "Players", "Trails of others", "Shows the trails other players wear.", true, "Both"),
+	switch("Trails", "Players", "Trails of others", "Shows the trails, footprints and confetti of other players.", true, "Both"),
 } :: { Setting }
 
 -- What each graphics level switches. lamps: which lamps nearby throw shadows, "All", "Mine" (only your own headlamp) or "None".

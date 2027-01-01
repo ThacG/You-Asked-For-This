@@ -49,7 +49,7 @@ return function(theatre: any, Shop: any, Settings: any, Passes: any, OfficeText:
 			end
 			assert(not item.needs or profile().stats[item.needs.stat], item.id .. " needs a record that does not exist")
 			assert(item.perk or item.slot or table.find(Shop.Moments, item.id) or item.section == "Items" or item.section == "Abilities", item.id .. " does nothing")
-			assert(not item.level or item.level >= 2 and item.level <= 50 and item.level % 1 == 0, item.id .. " has an odd level")
+			assert(not item.level or item.level >= 2 and item.level <= 100 and item.level % 1 == 0, item.id .. " has an odd level")
 		end
 		for id in Shop.Waiting do
 			assert(seen[id], id .. " waits but is not in the list")

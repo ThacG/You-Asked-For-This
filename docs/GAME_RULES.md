@@ -385,7 +385,10 @@ While copies of the thing run about, nobody can tell which one it is, so none of
 
 - Money from runs buys things in the office shop.
 - Robux only buys gamepasses, which help or look good and never win a run. Nothing that is bought is random.
-- Gear has levels and always helps. Supplies are used up. Two things, supplies or active items, come along on a run and lie in two slots of their own that take no room from loot. Another slot is for an ability, a second one opens at level 20. All of it is chosen in the inventory. Something new goes into a free slot by itself. Looks for the capsule and the torch only look good.
+- Gear has levels and always helps. Supplies are used up. Two things, supplies or active items, come along on a run and lie in two slots of their own that take no room from loot. Another slot is for an ability, a second one opens at level 20. All of it is chosen in the inventory. Something new goes into a free slot by itself. Looks only look good, for the capsule, the office and oneself.
+- **Looks open by level.** All but the first few ask for a level, from 2 to 99, and so do items, abilities and their improvements. The shop shows them from the beginning with LEVEL n. The server checks the level when somebody buys. What somebody owns stays theirs and can be worn, whatever their level.
+- **Footprints** stay on the floor for 4 seconds, too short to find the way by them. **Confetti** flies when its owner arrives in the lobby and, in a run, after every finished contract. "Trails of others" in the settings hides both on other players.
+- **Nosy compass** ($600, gear): a yellow mark on the strip shows the nearest side job that is still open, up to 150 studs away, to its owner only. Everybody has the way home, colleagues and who is down for free.
 - The five passes say SOON until they exist on Roblox.
 
 ## Active items and abilities
@@ -429,6 +432,7 @@ The game is for all ages. No blood, no gore, no gambling, no alcohol, no scares 
 | Trouble and its shutter, locks | [Trouble.luau](../src/run/server/Trouble.luau), [Lock.luau](../src/run/server/Lock.luau) |
 | Nerve and trophies | [Nerve.luau](../src/run/shared/Nerve.luau) |
 | Items and all mutations | [Items.luau](../src/common/shared/Items.luau), [Mutations.luau](../src/common/shared/Mutations.luau) |
+| Looks and their levels, footprints, confetti | [Shop.luau](../src/common/shared/Shop.luau) (`Shop.From`), [Flair.luau](../src/common/shared/Flair.luau) |
 | Shop, passes, leaderboards, settings | [Lobby system](plans/LOBBY_SYSTEM.md) |
 | Active items and abilities | [Gear.luau](../src/common/shared/Gear.luau), [GearRules.luau](../src/run/shared/GearRules.luau), [Gears](../src/run/server/Gears) |
 | What fits into which place | [Fit.luau](../src/run/shared/Fit.luau) |

@@ -363,7 +363,7 @@ local function drawHeadlamps()
 		end
 		if known then
 			local torch = Shop.get(player:GetAttribute("EquipTorch"))
-			known.light.Range, known.light.Color = 58 * (player:GetAttribute("PerkTorch") or 1), Color3.fromHex(if torch and torch.color and torch.color ~= "Rainbow" then torch.color else "FFF0D2")
+			known.light.Range, known.light.Color = 58 * (player:GetAttribute("PerkTorch") or 1), if torch and torch.color == "Rainbow" then Color3.fromHSV(os.clock() / 15 % 1, 0.35, 1) else Color3.fromHex(torch and torch.color or "FFF0D2")
 			known.light.Shadows = player == Players.LocalPlayer and Obey.look().lamps ~= "None" -- one shadow is enough, and it is the one you notice
 			local off = player:GetAttribute("TorchOff") -- nothing: by itself, where it is dark. Otherwise as they switched it
 			known.light.Enabled, known.light.Brightness = if off == nil then auto and not aboard(known.head.Position) else not off, if closedAt or dark then 2.6 else 1.9

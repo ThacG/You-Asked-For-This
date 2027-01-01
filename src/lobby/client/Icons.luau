@@ -4,6 +4,7 @@
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Common = ReplicatedStorage:WaitForChild("Common")
 local Art = require(Common:WaitForChild("Art"))
+local Flair = require(Common:WaitForChild("Flair"))
 local Shop = require(Common:WaitForChild("Shop"))
 local Faces = require(script.Parent:WaitForChild("Faces")) :: { string }
 local Kit = require(script.Parent:WaitForChild("Kit"))
@@ -170,6 +171,26 @@ function Icons.goods(parent: Instance, item: Shop.Item, at: UDim2, size: number)
 		end
 	elseif table.find(GEAR, item.id) and Art.known("OfficeGear.png") then
 		cell(all, "Gear", GEAR, item.id, 6, 170, middle, size)
+	elseif item.slot == "Steps" and Flair.Steps[item.id] then -- two prints on the way up the card, the same shapes as on the floor
+		for i, foot in { { 0.3, 0.68 }, { 0.68, 0.32 } } do
+			local print_ = make("Frame", { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(foot[1], foot[2]), Size = UDim2.fromScale(0.44, 0.44), Rotation = if i == 1 then 8 else 16, BackgroundTransparency = 1 }, all)
+			for _, bit in Flair.Steps[item.id] do -- 1.1 studs fill the frame
+				local mark = make("Frame", { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5 + bit[1] / 1.1, 0.5 - bit[2] / 1.1), Size = UDim2.fromScale(bit[3] / 1.1, bit[4] / 1.1), Rotation = bit[5] or 0, BackgroundColor3 = Color3.fromHex(item.color or "FFFFFF") }, print_)
+				make("UICorner", { CornerRadius = UDim.new(if bit[6] then 0.5 else 0.2, 0) }, mark)
+				if #Flair.Steps[item.id] == 1 then -- a yellow note on pale paper needs an edge
+					make("UIStroke", { Color = Kit.CUT.Ink, Thickness = 1.5 }, mark)
+				end
+			end
+		end
+	elseif item.slot == "Cheer" and Flair.Cheers[item.id] then -- a fountain of its own bits, the moment after it went off
+		local cheer, colors = Flair.Cheers[item.id], Flair.colors(item.id, item)
+		for i = 1, 13 do
+			local turn, far = math.rad(-78 + (i - 1) * 13), if i % 2 == 0 then 0.68 else 0.44
+			local wide = if cheer.shape == "Block" then 0.1 else 0.15
+			local bit = make("Frame", { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5 + math.sin(turn) * far * 0.62, 0.86 - math.cos(turn) * far), Size = UDim2.fromScale(wide, if cheer.shape == "Block" then 0.15 else wide), Rotation = i * 37, BackgroundColor3 = Color3.fromHex(colors[(i - 1) % #colors + 1]), BackgroundTransparency = (cheer.clear or 0) * 0.5 }, all)
+			make("UICorner", { CornerRadius = UDim.new(if cheer.shape == "Block" then 0.15 else 0.5, 0) }, bit)
+			make("UIStroke", { Color = Kit.CUT.Ink, Thickness = 1.5 }, bit) -- white snow on white paper
+		end
 	elseif item.section == "Items" or item.section == "Abilities" then -- a stand-in with its initials, until each has a picture of its own
 		local plate = Kit.box(all, 0, 0, 1, 1, Color3.fromHex(item.color or "FFFFFF"), 6)
 		plate.AnchorPoint, plate.Position, plate.Size = Vector2.new(0.5, 0.5), middle, UDim2.fromScale(0.86, 0.86)

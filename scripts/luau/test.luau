@@ -1105,6 +1105,9 @@ end)
 later("gear", function(test) -- active items and abilities: catalogue, buying, what comes along, old profiles, and the rules of using them
 	return test(theatre, load("src/common/shared/Shop.luau"), load("src/common/shared/Gear.luau"), load("src/common/shared/Ladder.luau"), load(`{RUN}/GearRules.luau`), load(`{SERVER}/Creatures/Giant.luau`))
 end)
+later("looks", function(test) -- what the shop sells to look good, by level, and footprints and confetti on the pretend client
+	return test(theatre, load("src/common/shared/Shop.luau"), load("src/common/shared/Ladder.luau"), load("src/common/shared/Levels.luau"), load("src/common/shared/Flair.luau"))
+end)
 later("gear-client", function(test) -- keys, aim, slots and every named moment on the pretend client, and the pages of inventory and shop
 	return test(theatre, load("src/common/shared/Shop.luau"))
 end)
