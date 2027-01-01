@@ -272,7 +272,7 @@ Themes.List = {
 		Access = { name = "STAFF STAIRS", inner = "Blank", corners = { "CleaningCart" }, chance = 0.4 },
 		Guest = { name = "GUEST ROOM", sets = { { { "QuiltBed", 0, 0, 0, true }, { "NightTable", 8, -4, 0 }, { "MiniBar", -8, -4, 0 } } }, sides = { { { "VelvetChair", -6 }, { "TallWardrobe", 5 } }, { { "TallWardrobe", -5 }, { "SuitcaseStack", 6 } } }, corners = { "BrassPalm", "SuitcaseStack" }, chance = 1 },
 	} },
-	Airport = { id = "Airport", belts = true, tries = 64, upstairs = { "Payroll", "Kitchen" }, single = { Gate = true, Storage = true, Server = true }, extra = { "Gate", "Gate", "Gate", "Gate" }, locked = "Gate", standIn = true, rooms = {
+	Airport = { id = "Airport", belts = true, tries = 128, upstairs = { "Payroll", "Kitchen" }, single = { Gate = true, Storage = true, Server = true }, extra = { "Gate", "Gate", "Gate", "Gate" }, locked = "Gate", standIn = true, rooms = {
 		Entrance = { name = "CHECK-IN", sides = { { { "CheckInDesk", 0 } }, { { "RopePosts", -6, 0, 3 }, { "LuggageCart", 5 } } }, corners = { "LuggageCart", "TerminalBags" }, chance = 0.5 },
 		Corridor = { name = "WALKWAY", sides = { { { "GateSeats", 0 } }, { { "LuggageCart", -10, 1 }, { "GateSeats", 4 } }, { { "TerminalBags", -8 }, { "RopePosts", 6 } } } },
 		Hall = { name = "BAGGAGE HALL", great = { { "BaggageTower", 0, 40 }, { "BaggageTug", -33, 30, 0, true }, { "BaggageCart", -33, 43, 0, true }, { "TerminalBags", 33, 74, 2, true }, { "TerminalBags", -33, 74, 2, true }, { "LuggageCart", 34, 7, 0, true }, { "BaggageCart", -34, 7, 0, true }, { "TerminalBags", 34, 50, 1, true } } },

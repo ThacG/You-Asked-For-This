@@ -59,8 +59,8 @@ function Smash.new(plan: any, layout: any, seed: number): State
 	return { plan = plan, layout = layout, broken = {}, watched = {}, random = Random.new(seed), walls = table.clone(plan.walls), fixed = #plan.walls, breached = false, pits = {} }
 end
 
--- Never breaks, whatever hits it: the hotel's lift.
-Smash.Never = { LiftDoor = true } :: { [string]: boolean }
+-- Never breaks, whatever hits it: the hotel's lift, and the desk with the lever of the airport.
+Smash.Never = { LiftDoor = true, ControlDesk = true } :: { [string]: boolean }
 
 function Smash.class(state: State, index: number): Class
 	return Smash.Class[state.plan.things[index].kind] or "Firm"

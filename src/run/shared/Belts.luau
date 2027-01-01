@@ -21,10 +21,10 @@ export type Net = {
 
 Belts.Speed = 14
 Belts.Wide = 8
-Belts.High = 3
-Belts.Turn = 6 -- radius of the middle line in a corner, which is 12 by 12
+Belts.High = 2.7 -- the top of the rubber, as the models have it
+Belts.Turn = 8 -- radius of the middle line in a corner. The piece is 12 by 12 and turns round one of its own corners
 Belts.Ring = { out = 20, inner = 13, mid = 16.5 } -- the carousel
-Belts.Hole = { wide = 8, high = 10 } -- over the floor. The rubber lies at 3, which leaves 7 for a head
+Belts.Hole = { wide = 8, high = 10 } -- over the floor. The rubber lies at 2.7, which leaves 7.3 for a head, so everybody rides through standing
 Belts.Small = 3.9 -- the widest body, to each side, that gets through a curtain
 Belts.Leave = 1 / 3 -- of what passes the sixth belt goes along with it
 Belts.Jam = 6 -- seconds a belt stands still with something heavy in its curtain
@@ -55,7 +55,7 @@ function Belts.pieces(id: number, path: { Point }, room: (number, number) -> num
 			local c = path[i + 2]
 			local ex, ez = math.sign(c.x - b.x), math.sign(c.z - b.z)
 			-- The turn goes round a point beside the corner, on the inside.
-			table.insert(list, { belt = id, room = room(b.x, b.z), kind = "Corner", x = b.x, z = b.z, w = TURN * 2, d = TURN * 2, dx = dx, dz = dz, px = b.x + (ex - dx) * TURN, pz = b.z + (ez - dz) * TURN, spin = dx * ez - dz * ex })
+			table.insert(list, { belt = id, room = room(b.x, b.z), kind = "Corner", x = b.x + (ex - dx) * (TURN - 6), z = b.z + (ez - dz) * (TURN - 6), w = 12, d = 12, dx = dx, dz = dz, px = b.x + (ex - dx) * TURN, pz = b.z + (ez - dz) * TURN, spin = dx * ez - dz * ex })
 		end
 	end
 	return list

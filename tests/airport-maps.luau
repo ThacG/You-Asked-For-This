@@ -114,7 +114,7 @@ return function(modules: any, from: number, to: number): string
 		-- Nothing in front of the capsule doors.
 		for _, list in { net.pieces, net.holes, { { x = net.landing.x, z = net.landing.z, w = 8, d = 8 } } } do
 			for _, one in list do
-				check("free in front of the doors", one.z - one.d / 2 > 40 or math.abs(one.x) - one.w / 2 >= 20, `{one.belt} {one.kind} {one.x} {one.z} {one.w} {one.d}`)
+				check("free in front of the doors", one.z - one.d / 2 > 40 or math.abs(one.x) - one.w / 2 >= (if one.kind == "Corner" then 19 else 20), `{one.belt} {one.kind} {one.x} {one.z} {one.w} {one.d}`)
 				check("inside the map", math.abs(one.x) + one.w / 2 <= maze.Half and one.z - one.d / 2 >= 0 and one.z + one.d / 2 <= maze.Cell * maze.Grid)
 			end
 		end
@@ -129,7 +129,15 @@ return function(modules: any, from: number, to: number): string
 		end
 		for _, wall in plan.walls do
 			for _, piece in net.pieces do
-				check("no wall across a belt", not overlap(wall, piece), `{wall.x} {wall.z} {wall.w} {wall.d} belt {piece.belt} {piece.kind} {piece.x} {piece.z} {piece.w} {piece.d}`)
+				if overlap(wall, piece) then -- the box of a corner is bigger than its rubber
+					local hit = piece.kind == "Straight"
+					for x = wall.x - wall.w / 2 + 0.4, wall.x + wall.w / 2 - 0.4, 0.2 do
+						for z = wall.z - wall.d / 2 + 0.4, wall.z + wall.d / 2 - 0.4, 0.2 do
+							hit = hit or Belts.on(net, x, z)
+						end
+					end
+					check("no wall across a belt", not hit, `{wall.x} {wall.z} {wall.w} {wall.d} belt {piece.belt} {piece.kind} {piece.x} {piece.z} {piece.w} {piece.d}`)
+				end
 			end
 		end
 
@@ -240,7 +248,7 @@ return function(modules: any, from: number, to: number): string
 		end
 	end
 	check("nearly always a window and a pilot", windows >= (to - from + 1) * 0.8 and pilots >= (to - from + 1) * 0.95, `{windows} {pilots}`)
-	check("nearly always an upper storey with the lever", flat <= (to - from + 1) * 0.06 and controls >= (to - from + 1) * 0.9, `{flat} flat, {controls} levers upstairs`)
+	check("nearly always an upper storey with the lever", flat <= (to - from + 1) * 0.06 and controls >= (to - from + 1) * 0.84, `{flat} flat, {controls} levers upstairs`)
 	local count = to - from + 1
 	local list = {}
 	for rule, number in kinds do

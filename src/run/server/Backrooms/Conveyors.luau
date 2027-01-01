@@ -179,6 +179,21 @@ function Conveyors.lay(random: Random, rooms: { any }): (Belts.Net?, { [number]:
 		end
 		return true
 	end
+	-- Is there room for all the corners of this way? points: from end to end.
+	local function smooth(points: { Belts.Point }): boolean
+		local long, bends = 0, 0
+		for i = 2, #points do
+			local a, b, c = points[i - 1], points[i], points[i + 1]
+			long += math.abs(b.x - a.x) + math.abs(b.z - a.z)
+			if not c or not ((a.x == b.x and b.x == c.x) or (a.z == b.z and b.z == c.z)) then
+				if long < Belts.Turn * ((if bends > 0 then 1 else 0) + (if c then 1 else 0)) then
+					return false
+				end
+				long, bends = 0, bends + 1
+			end
+		end
+		return true
+	end
 	-- Takes the walls of a whole way, if all of them can be spared at once.
 	local function whole(from: Node, before: { [Node]: Node }): boolean
 		local got: { number } = {}
@@ -245,10 +260,18 @@ function Conveyors.lay(random: Random, rooms: { any }): (Belts.Net?, { [number]:
 		end
 	end
 
+	local function spoke(port: { number }): Belts.Point -- where a belt goes under the edge of the carousel
+		return { x = hx + port[1] * 17 + math.abs(port[2]) * port[3], z = hz + port[2] * 17 + math.abs(port[1]) * port[3] }
+	end
+
 	-- Every point that is reached from these, and where it is reached from.
 	local function spread(from: { { any } }): ({ [Node]: number }, { [Node]: Node }, { Node })
 		local cost: { [Node]: number }, before: { [Node]: Node }, done, order = {}, {}, {}, {}
 		local open: { Node } = {}
+		local function entering(node: Node): number? -- the step that led here. In front of the carousel it is the one away from it
+			local port = ports[node]
+			return if before[node] then node - before[node] elseif port then port[1] + port[2] * 100 else nil
+		end
 		for _, one in from do
 			cost[one[1]] = one[2]
 			table.insert(open, one[1])
@@ -266,9 +289,12 @@ function Conveyors.lay(random: Random, rooms: { any }): (Belts.Net?, { [number]:
 			end
 			done[here] = true
 			table.insert(order, here)
+			-- Two corners need 16 studs from one to the next, and a step through a wall is only 14 long.
+			local way, last = entering(here), before[here]
+			local early = way ~= nil and last ~= nil and entering(last) ~= nil and entering(last) ~= way and (math.min(here, last) // (if math.abs(way) == 1 then 1 else 100)) % 2 == 1
 			for _, step in steps[here] do
 				local to, wall = step.to, step.wall
-				if not done[to] and not taken[to] and (not wall or spare(wall)) then
+				if not done[to] and not taken[to] and not (early and step.by ~= way) and (not wall or spare(wall)) then
 					local new = cost[here] + step.long + (if wall and shut[wall] ~= 0 then Conveyors.Wall else 0) + (if before[here] and here - before[here] ~= step.by then 6 else 0)
 					if not cost[to] or new < cost[to] then
 						cost[to], before[to] = new, here
@@ -281,7 +307,7 @@ function Conveyors.lay(random: Random, rooms: { any }): (Belts.Net?, { [number]:
 	end
 
 	local net: Belts.Net = { hall = hall.id, x = hx, z = hz, belts = {}, pieces = {}, holes = {}, out = { dx = 0, dz = 0, side = 0 }, landing = { x = 0, z = 0 } }
-	local corner: { [Node]: boolean } = {}
+	local corner: { [Node]: boolean } = {} -- where a belt turns or begins. Another one cannot join it there, its rubber would not meet the other
 	-- Notes a belt down. nodes: in the direction it runs. first, last: what comes before and after them.
 	local function add(nodes: { Node }, to: string, first: Belts.Point?, last: Belts.Point?)
 		local number = #net.belts + 1
@@ -312,6 +338,7 @@ function Conveyors.lay(random: Random, rooms: { any }): (Belts.Net?, { [number]:
 				corner[node] = corner[node] or (x == path[i].x and z == path[i].z)
 			end
 		end
+		corner[nodes[1]] = true
 		for i = 1, #nodes do
 			taken[nodes[i]] = number
 			local next = nodes[i + 1]
@@ -333,9 +360,6 @@ function Conveyors.lay(random: Random, rooms: { any }): (Belts.Net?, { [number]:
 		for _, piece in Belts.pieces(number, path, room) do
 			table.insert(net.pieces, piece)
 		end
-	end
-	local function spoke(port: { number }): Belts.Point -- where a belt goes under the edge of the carousel
-		return { x = hx + port[1] * 17 + math.abs(port[2]) * port[3], z = hz + port[2] * 17 + math.abs(port[1]) * port[3] }
 	end
 
 	-- The sixth belt, to one side of the check-in.
@@ -361,8 +385,29 @@ function Conveyors.lay(random: Random, rooms: { any }): (Belts.Net?, { [number]:
 		return cost[a] < cost[b]
 	end)
 	local goal = nil :: Node?
+	local function trail(from: Node, before: { [Node]: Node }): { Belts.Point } -- the points of a way, to where the rubber ends
+		local list: { Belts.Point }, node = {}, from
+		while true do
+			local x, z = at(node)
+			table.insert(list, { x = x, z = z })
+			if not before[node] then
+				break
+			end
+			node = before[node]
+		end
+		if taken[node] then -- the edge of the belt it joins
+			local last, prior = list[#list], list[#list - 1]
+			last.x += math.sign(prior.x - last.x) * Belts.Wide / 2
+			last.z += math.sign(prior.z - last.z) * Belts.Wide / 2
+		else
+			table.insert(list, spoke(ports[node]))
+		end
+		return list
+	end
 	for _, node in ends do
-		if whole(node, before) then
+		local points = trail(node, before)
+		table.insert(points, 1, { x = points[1].x, z = 24 })
+		if smooth(points) and whole(node, before) then
 			goal = node
 			break
 		end
@@ -396,7 +441,7 @@ function Conveyors.lay(random: Random, rooms: { any }): (Belts.Net?, { [number]:
 			end
 		end
 		for node, belt in taken do
-			if belt > 1 then
+			if belt > 1 and not corner[node] then
 				table.insert(sources, { node, 30 })
 			end
 		end
@@ -420,7 +465,7 @@ function Conveyors.lay(random: Random, rooms: { any }): (Belts.Net?, { [number]:
 		for k, one in wishes do
 			if k > Conveyors.Wishes then
 				break
-			elseif whole(one[1], before) then
+			elseif smooth(trail(one[1], before)) and whole(one[1], before) then
 				wish = one[1]
 				break
 			end
@@ -442,7 +487,7 @@ function Conveyors.lay(random: Random, rooms: { any }): (Belts.Net?, { [number]:
 			if wall then
 				take(wall)
 			end
-			local gap = if corner[last] then Belts.Turn else Belts.Wide / 2
+			local gap = Belts.Wide / 2
 			add(nodes, "Belt", nil, { x = x + math.sign(px - x) * gap, z = z + math.sign(pz - z) * gap })
 			if roomOf(nodes[#nodes]) ~= roomOf(last) then
 				table.insert(net.holes, { belt = #net.belts, x = (x + px) / 2, z = (z + pz) / 2, w = if x == px then Belts.Wide else 1, d = if x == px then 1 else Belts.Wide, along = if x == px then "X" else "Z" })
