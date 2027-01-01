@@ -180,7 +180,36 @@
   "kind": "sound",
   "words": "one clear soft sonar ping with a tail",
   "like": "RobotScan",
-  "kin": []
+  "kin": [],
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-01",
+   "listened": true,
+   "redo": "",
+   "stamp": "56fd77b210c0",
+   "mark": 8.6,
+   "marks": {
+    "recognise": 9.27,
+    "mood": 8.5,
+    "body": 7.63,
+    "shape": 8.87,
+    "clean": 9.27
+   },
+   "heard": "submarine sonar beep",
+   "good": "clear pitch and graceful decay",
+   "improve": "add subtle underwater reflections"
+  },
+  "heard": {
+   "on": "2027-01-01",
+   "stamp": "56fd77b210c0",
+   "marks": {
+    "recognise": 9,
+    "loud": 8.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
  },
  "BatsSwarm": {
   "kind": "sound",
@@ -8418,7 +8447,36 @@
   "kind": "sound",
   "words": "a rude quiz show buzzer for a wrong answer",
   "like": "PurchaseDenied",
-  "kin": []
+  "kin": [],
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-01",
+   "listened": true,
+   "redo": "",
+   "stamp": "2be2d93a5911",
+   "mark": 8.6,
+   "marks": {
+    "recognise": 9.5,
+    "mood": 8.73,
+    "body": 7.57,
+    "shape": 8.67,
+    "clean": 8.7
+   },
+   "heard": "double wrong-answer buzzer",
+   "good": "comically dismissive rhythm",
+   "improve": "add gritty electromechanical vibration"
+  },
+  "heard": {
+   "on": "2027-01-01",
+   "stamp": "2be2d93a5911",
+   "marks": {
+    "recognise": 9,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
  },
  "RabbitSqueak": {
   "kind": "sound",
@@ -10616,7 +10674,36 @@
   "kind": "sound",
   "words": "a three-note loudspeaker chime before an announcement",
   "like": "LiftBell",
-  "kin": []
+  "kin": [],
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-01",
+   "listened": true,
+   "redo": "",
+   "stamp": "27f388668407",
+   "mark": 8.8,
+   "marks": {
+    "recognise": 9.43,
+    "mood": 8.57,
+    "body": 8.07,
+    "shape": 8.93,
+    "clean": 9.07
+   },
+   "heard": "three-note public announcement chime",
+   "good": "distinct melodic spacing and overlapping decay",
+   "improve": "introduce subtle loudspeaker coloration"
+  },
+  "heard": {
+   "on": "2027-01-01",
+   "stamp": "27f388668407",
+   "marks": {
+    "recognise": 8,
+    "loud": 8.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
  },
  "SpiderHiss": {
   "kind": "sound",

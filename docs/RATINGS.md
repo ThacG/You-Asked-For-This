@@ -23,9 +23,9 @@ Everything in the game with its rating, worst first. Written by `scripts/quality
 | [Screens](#screens) | 30 | 8.8 | 30 | 0 | 0 |
 | [Effects](#effects) | 13 | 8.3 | 13 | 0 | 0 |
 | [Film](#film) | 1 | 8.0 | 1 | 0 | 0 |
-| [Sounds](#sounds) | 376 | 8.1 | 281 | 8 | 69 |
+| [Sounds](#sounds) | 376 | 8.1 | 284 | 8 | 66 |
 | [Music](#music) | 26 | 8.1 | 26 | 0 | 0 |
-| [Concept art](#concept-art) | 158 | 8.9 | 158 | 0 | 0 |
+| [Concept art](#concept-art) | 160 | 8.9 | 160 | 0 | 0 |
 
 ## Make these again first
 
@@ -839,7 +839,6 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **–** | Baby Lullaby | nobody has judged it yet | computer |
 | **–** | Baby Snore | nobody has judged it yet | computer |
 | **–** | Basket Drop | nobody has judged it yet | computer |
-| **–** | Bat Ping | nobody has judged it yet | computer |
 | **–** | Boss Phone | nobody has judged it yet | computer |
 | **–** | Card Out | nobody has judged it yet | computer |
 | **–** | Chest Up | nobody has judged it yet | computer |
@@ -873,7 +872,6 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **–** | Pin Out | nobody has judged it yet | computer |
 | **–** | Quiz Question | nobody has judged it yet | computer |
 | **–** | Quiz Right | nobody has judged it yet | computer |
-| **–** | Quiz Wrong | nobody has judged it yet | computer |
 | **–** | Race Bell | nobody has judged it yet | computer |
 | **–** | Scroll Paper 1 | nobody has judged it yet | computer |
 | **–** | Scroll Paper 2 | nobody has judged it yet | computer |
@@ -883,7 +881,6 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **–** | Snow Step 3 | nobody has judged it yet | computer |
 | **–** | Snow Step 4 | nobody has judged it yet | computer |
 | **–** | Snowball Hit | nobody has judged it yet | computer |
-| **–** | Speaker Chime | nobody has judged it yet | computer |
 | **–** | Tab Pull 1 | nobody has judged it yet | computer |
 | **–** | Tab Pull 2 | nobody has judged it yet | computer |
 | **–** | Tab Pull 3 | nobody has judged it yet | computer |
@@ -905,7 +902,7 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **–** | Ui Tap 4 | nobody has judged it yet | computer |
 | **–** | Winner Fanfare | nobody has judged it yet | computer |
 
-<details><summary>281 sounds that are good enough</summary>
+<details><summary>284 sounds that are good enough</summary>
 
 | Mark | What | What is weak | Judged by |
 | ---: | --- | --- | --- |
@@ -1144,6 +1141,7 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **8.5** | Toilet Flush | Astra: unmistakable swirling suction | Astra |
 | **8.5** | Tornado Fling | Astra: excellent buildup and release | Astra |
 | **8.5** | Zombie Groan | Astra: ominous descending growl | Astra |
+| **8.6** | Bat Ping | Astra: clear pitch and graceful decay | Astra |
 | **8.6** | Boss Surprised 1 | Astra: clear questioning pitch leap | Astra |
 | **8.6** | Car Pass | Astra: convincing engine pitch transition | Astra |
 | **8.6** | Closing Beach | Astra: unmistakable sequence | Astra |
@@ -1156,6 +1154,7 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **8.6** | Monkey Chatter | Astra: instantly cheeky performance | Astra |
 | **8.6** | Ninja Hiya | Astra: spirited, decisive delivery | Astra |
 | **8.6** | Offer Chime | Astra: familiar and friendly | Astra |
+| **8.6** | Quiz Wrong | Astra: comically dismissive rhythm | Astra |
 | **8.6** | Rank Up | Astra: funny office punctuation | Astra |
 | **8.6** | Surprise Beep | Astra: delightful questioning pitch jump | Astra |
 | **8.6** | Surprise Crash | Astra: substantial layered destruction | Astra |
@@ -1182,6 +1181,7 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **8.8** | Clock | Astra: convincing vintage mechanism | Astra |
 | **8.8** | Phone Ring | Astra: unmistakable vibrating bells | Astra |
 | **8.8** | Smash Glass | Astra: excellent cascading shard detail | Astra |
+| **8.8** | Speaker Chime | Astra: distinct melodic spacing and overlapping decay | Astra |
 | **8.8** | Surprise Chime | Astra: friendly melodic progression and ringing decay | Astra |
 | **8.8** | Surprise Rumble | Astra: sustained scale and varied structural rattles | Astra |
 | **8.9** | Fire Loop | Astra: wonderfully irregular sparks over continuous combustion | Astra |
@@ -1352,6 +1352,7 @@ Pictures from before the gate are not listed. Every new one is rated before anyt
 | **9.2** | [Cavern Models 2](../assets/previews/Concept_Cavern_Models2.png) | The front rail of the lift is missing on one side only | gate |
 | **9.2** | [City A](../assets/previews/Concept_City_A.png) | Many different fronts: build six house fronts and mix them. The reflections are the wet floor we have already | gate |
 | **9.2** | [City Models 1](../assets/previews/Concept_City_Models1.png) | House windows are many small panes, so they must be drawn on a texture and not modelled one by one | gate |
+| **9.2** | [Cruise A](../assets/previews/Concept_Cruise_A.png) | decks bend, in the game they stay level and only the things move; the cabin corridor is a ramp, in the game it is a floor of its own | gate |
 | **9.2** | [Farm A](../assets/previews/Concept_Farm_A.png) | the corn stands too thick to build stalk by stalk, so it becomes clumps of 6 studs | gate |
 | **9.2** | [Farm Models 1](../assets/previews/Concept_Farm_Models1.png) | The silo is cut close to the top edge | gate |
 | **9.2** | [Items Airport](../assets/previews/Concept_Items_Airport.png) | Snow and the vapour ring in the globe are too fine for the triangle limit, a few big flakes have to do | gate |
@@ -1388,3 +1389,4 @@ Pictures from before the gate are not listed. Every new one is rated before anyt
 | **9.4** | [Loading Desert](../assets/previews/Concept_Loading_Desert.jpg) |  | gate |
 | **9.4** | [Monsters 4 A](../assets/previews/Concept_Monsters4_A.png) | long fur of capybara and tiger has to become painted colour and a few clumps, and the snowman's brows look a little fierce | gate |
 | **9.4** | [Targets 3 A](../assets/previews/Concept_Targets3_A.png) | The piano has both wheels and feet. It keeps the wheels and loses its shoes | gate |
+| **9.4** | [Zoo A](../assets/previews/Concept_Zoo_A.png) | the train has open wagons without seats; gates are low for hunters | gate |

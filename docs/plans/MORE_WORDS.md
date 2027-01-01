@@ -726,6 +726,31 @@ Typed as zoo, animal park, petting zoo, wildlife park, reptile house or aviary. 
 
 **Items:** Feeding schedule (Roll, common), Recording of a peacock (Loud, uncommon), Firefly jar (Glow, rare), Stone elephant, small (Heavy, epic), Ostrich egg (Fragile, legendary), The golden giraffe (Treasure, mythic).
 
+### Models
+
+Width, depth and height in studs, four rows on the sheet.
+
+| Model | Size | Limit | Remarks |
+| --- | --- | ---: | --- |
+| ZooAviary | 64 x 64 x 48 | 20,000 | The landmark. Hollow, four openings of 12 x 12, tree inside with perches |
+| ZooGate, StoneElephant | 26 x 3 x 16, 9 x 8 x 13 | 3,000 | The entrance at the capsule |
+| TicketBooth | 10 x 10 x 14 | 3,000 | |
+| LookoutTower | 14 x 14 x 30 | 8,000 | Platform at 24, stairs to walk on |
+| Hippo | 16 x 24 x 13 | 8,000 | Jaw is a piece of its own. Open far enough for a person to stand in |
+| ZooGiraffe | 8 x 16 x 30 | 8,000 | Neck with head is a piece of its own, hinge at the shoulder |
+| ZooFlamingo, ZooMeerkat | 3 x 4 x 8, 2 x 2 x 5 | 1,500 | Many of them. The meerkat turns as a whole |
+| SleepingLion | 12 x 9 x 6 | 5,000 | Head is a piece of its own, for the roar |
+| LionCave, MeerkatMound | 30 x 20 x 16, 20 x 16 x 7 | 8,000, 3,000 | |
+| ReptileHouse | 34 x 14 x 13 | 8,000 | Three glowing windows, a dark corner at the back for hiding |
+| MonkeyHut | 24 x 18 x 18 | 8,000 | Tyre is a piece of its own and swings |
+| IceRock | 24 x 16 x 12 | 5,000 | Slide on its right |
+| ZooEngine, ZooWagon | 6 x 14 x 9, 6 x 11 x 5 | 8,000, 3,000 | Wheels may stand still. Two seats in a wagon |
+| CageGate | 14 x 2 x 11 | 3,000 | Two leaves, pieces of their own |
+| GateLever | 3 x 3 x 5 | 1,500 | Arm is a piece of its own |
+| FeedBucket | 2.6 x 2.6 x 2.6 | 1,500 | Three fillings: fruit, fish, leaves |
+
+The penguins are the ones that exist. Trees, lamps, benches and hedges come from city, beach and mansion.
+
 ## Cruise ship in detail
 
 **The feeling:** the music still plays, the buffet is set, the ship leans. Nobody has been on board for years, and it has never missed a stop.
@@ -760,6 +785,31 @@ Typed as cruise ship, cruise, ship, boat, ocean liner, ferry, yacht or titanic. 
 **Difficulty:** 6. **Floors:** 3. **Traps:** the loose carpet, the swinging door.
 
 **Items:** Paper napkin swan (Roll, common), Dinner gong (Loud, uncommon), Port lantern (Glow, rare), Anchor, hand luggage size (Heavy, epic), Ship in a bottle (Fragile, legendary), The captain's golden compass (Treasure, mythic).
+
+### Models
+
+Width, depth and height in studs, four rows on the sheet.
+
+| Model | Size | Limit | Remarks |
+| --- | --- | ---: | --- |
+| GrandStairs | 50 x 30 x 19 | 20,000 | The landmark with the chandelier. Two arms that meet, steps to walk on |
+| ShipChandelier | 20 x 20 x 18 | 8,000 | Hangs from its top, swings, a ring to stand on |
+| BuffetTable | 26 x 6 x 8 | 8,000 | Jelly is a piece of its own and wobbles. Domes are SilverDome |
+| ShowStage | 34 x 16 x 16 | 8,000 | Drum kit, saxophone and bass are pieces of their own |
+| ShipFunnel | 18 x 18 x 34 | 3,000 | |
+| Lifeboat | 26 x 9 x 14 | 5,000 | With its two davits |
+| ShipBridge | 20 x 6 x 9 | 8,000 | Wheel is a piece of its own, lever arms too |
+| DeckChair | 4 x 7 x 5 | 1,500 | |
+| ShipCabinDoor | 8 x 1.2 x 10 | 1,500 | Leaf is a piece of its own |
+| PortholePanel | 8 x 0.8 x 8 | 800 | Glass is a piece of its own |
+| ShipEngine | 30 x 14 x 20 | 8,000 | Pistons and cranks are pieces of their own |
+| ShipGauges | 12 x 3 x 11 | 3,000 | |
+| ShipPump | 8 x 4 x 8 | 3,000 | Handle is a piece of its own |
+| BrassRail | 12 x 1 x 4 | 500 | Ends fit together |
+| ShipSafe | 7 x 6 x 8 | 3,000 | Door is a piece of its own, small wheels |
+| CargoCrate, SuitcasePair | 8 x 8 x 8, 5 x 3 x 5 | 1,500 | |
+| ShipWasher, TowelSwans | 6 x 5 x 7, 6 x 4 x 6 | 1,500 | |
+| SilverDome | 3 x 3 x 2.4 | 800 | Lid is a piece of its own |
 
 ## Candyland in detail
 

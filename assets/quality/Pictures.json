@@ -2905,5 +2905,39 @@
    "clean": 9.5
   },
   "stamp": "8d5202d34ca7"
+ },
+ "Concept_Zoo_A.png": {
+  "kind": "map",
+  "by": "Claude Code",
+  "faults": [
+   "the train has open wagons without seats; gates are low for hunters"
+  ],
+  "on": "2027-01-01",
+  "marks": {
+   "recognise": 10.0,
+   "brief": 9.5,
+   "style": 9.0,
+   "design": 9.5,
+   "build": 9.0,
+   "clean": 9.5
+  },
+  "stamp": "a37cc83cb0ae"
+ },
+ "Concept_Cruise_A.png": {
+  "kind": "map",
+  "by": "Claude Code",
+  "faults": [
+   "decks bend, in the game they stay level and only the things move; the cabin corridor is a ramp, in the game it is a floor of its own"
+  ],
+  "on": "2027-01-01",
+  "marks": {
+   "recognise": 10.0,
+   "brief": 9.5,
+   "style": 9.0,
+   "design": 9.5,
+   "build": 8.5,
+   "clean": 9.0
+  },
+  "stamp": "e14913857724"
  }
 }
