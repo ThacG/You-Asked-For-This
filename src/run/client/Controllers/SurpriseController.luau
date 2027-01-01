@@ -25,13 +25,15 @@ local HIGH = { Rubble = 21, Parcel = 60, Meteor = 75 } :: { [string]: number }
 local FALL = { Rubble = 0.45, Parcel = 1.6, Meteor = 0.8 } :: { [string]: number } -- the last part of the wait, in which it can be seen coming down
 local HEAVY = { Step = true, Bite = true } :: { [string]: boolean }
 
-local VOICE = { Erupt = "WormBurst", Dive = "WormDive", Boulder = "BoulderLand", Tread = "HouseStep", Sit = "HouseSit", Lean = "HouseSit", Stomp = "ColossusStep", Shock = "JellyShock", Hoist = "JellyHoist", Cargo = "BoulderLand", Peck = "HydraPeck", Belly = "HydraShuffle", Tear = "HydraTear", Scrap = "BoulderLand", Sprout = "PlantGrow", Snatch = "PlantWhip", Snap = "PlantSnap", Squeeze = "PlantSqueeze" } :: { [string]: string } -- those of HugeController
+local VOICE = { Tap = "LongTap", Flop = "LongTrip", Crash = "HouseTear", Erupt = "WormBurst", Dive = "WormDive", Boulder = "BoulderLand", Tread = "HouseStep", Sit = "HouseSit", Lean = "HouseSit", Stomp = "ColossusStep", Shock = "JellyShock", Hoist = "JellyHoist", Cargo = "BoulderLand", Peck = "HydraPeck", Belly = "HydraShuffle", Tear = "HydraTear", Scrap = "BoulderLand", Sprout = "PlantGrow", Snatch = "PlantWhip", Snap = "PlantSnap", Squeeze = "PlantSqueeze" } :: { [string]: string } -- those of HugeController
 
 local DRAWN = { Erupt = true, Dive = true, Boulder = true, Tread = true, Sit = true, Lean = true } :: { [string]: boolean } -- HugeFxWorm, HugeFxCyclops and HugeFxHouse show what happens there
 
 local LANES = { Roll = true, Beam = true, Zap = true, Bone = true, Bats = true, Star = true, Wrap = true, Breath = true, Snowball = true, Gulp = true } :: { [string]: boolean } -- marked as a strip
 local QUIET = { Abduct = true, Brew = true, Ball = true, Ambush = true, Hurl = true, Ring = true } :: { [string]: boolean } -- what happens there is drawn by CurseController
 local OWN = { Burn = true, Cage = true, Blaze = true } :: { [string]: boolean } -- no circle, they look dangerous enough
+
+local SOFT = { Tread = true, Sprout = true, Snatch = true, Peck = true, Belly = true, Shock = true, Hoist = true, Tap = true } :: { [string]: boolean } -- a huge one does it, and still the whole map does not shake
 
 local BLUE = Color3.fromHex("38B0FF")
 local HOT = Color3.fromHex("FF7A1F")
@@ -244,12 +246,15 @@ local function crash(fall: Fall)
 	for _, mark in fall.marks do
 		mark:Destroy()
 	end
-	if fall.kind == "Pounce" then
+	if fall.kind == "March" then -- its body shows that it is there
+		Fx.Step(fall.at, 0.8)
+		return
+	elseif fall.kind == "Pounce" then
 		Fx.Step(fall.at, 0.9)
 		MoodController.Thump(math.clamp(0.8 - near(fall.at) / 45, 0, 1))
 		return
 	end
-	local heavy = HEAVY[fall.kind] == true or fall.kind == "Meteor" or (VOICE[fall.kind] ~= nil and fall.kind ~= "Tread" and fall.kind ~= "Sprout" and fall.kind ~= "Snatch" and fall.kind ~= "Peck" and fall.kind ~= "Belly" and fall.kind ~= "Shock" and fall.kind ~= "Hoist")
+	local heavy = HEAVY[fall.kind] == true or fall.kind == "Meteor" or (VOICE[fall.kind] ~= nil and not SOFT[fall.kind])
 	if not DRAWN[fall.kind] then
 		Fx.Step(fall.at, 1, true)
 		if fall.kind ~= "Parcel" then
@@ -266,7 +271,7 @@ local function crash(fall: Fall)
 		Sfx.at(fall.at, if fall.kind == "Bite" then "KaijuBite" else "KaijuStep", 1, 420)
 	end
 	if VOICE[fall.kind] then
-		Sfx.at(fall.at, VOICE[fall.kind], 1, if fall.kind == "Tread" then 140 elseif fall.kind == "Sprout" or fall.kind == "Snatch" then 90 elseif fall.kind == "Peck" or fall.kind == "Belly" or fall.kind == "Shock" or fall.kind == "Hoist" then 130 else 320, if fall.kind == "Erupt" then 0.7 else 0.85, "Creatures")
+		Sfx.at(fall.at, VOICE[fall.kind], 1, if fall.kind == "Tread" then 140 elseif fall.kind == "Sprout" or fall.kind == "Snatch" then 90 elseif fall.kind == "Tap" or fall.kind == "Peck" or fall.kind == "Belly" or fall.kind == "Shock" or fall.kind == "Hoist" then 130 else 320, if fall.kind == "Erupt" then 0.7 else 0.85, "Creatures")
 	end
 	MoodController.Thump(math.clamp(1.2 - near(fall.at) / (if heavy then 170 else 45), 0, 1))
 	if fall.kind == "Parcel" then -- from here on it is loot like any other

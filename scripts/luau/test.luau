@@ -121,6 +121,8 @@ local function load(which: any): any
 			source = result.stdout
 		else
 			source = fs.readFile(path)
+			local change = stage and stage.changes and stage.changes[path]
+			source = if change then change(source) else source
 		end
 		local home, scene = loaded, stage
 		local function need(other: any): any -- also later, in the middle of a play, it finds what belongs to this theatre
@@ -325,7 +327,7 @@ end
 SUITES["giant-sizes"] = function()
 	return load("tests/giant.luau")(load(layout), load(maze), load(creatures.Giant), "sizes")
 end
-for suite, part in { ["huge-sandworm"] = "Sandworm", ["huge-cyclops"] = "Cyclops", ["huge-house"] = "HauntedHouse", ["huge-colossus"] = "Colossus", ["huge-plant"] = "Flytrap", ["huge-hydra"] = "Hydra", ["huge-jellyfish"] = "Jellyfish" } :: { [string]: string } do -- those that are huge by nature
+for suite, part in { ["huge-sandworm"] = "Sandworm", ["huge-cyclops"] = "Cyclops", ["huge-house"] = "HauntedHouse", ["huge-colossus"] = "Colossus", ["huge-plant"] = "Flytrap", ["huge-hydra"] = "Hydra", ["huge-jellyfish"] = "Jellyfish", ["huge-centipede"] = "Centipede" } :: { [string]: string } do -- those that are huge by nature
 	SUITES[suite] = function()
 		return load("tests/huge.luau")(part, load, { layout = layout, maze = maze, field = field, server = SERVER, run = RUN, more = if fs.isFile(`tests/{suite}.luau`) then load(`tests/{suite}.luau`) else nil })
 	end
@@ -1099,6 +1101,10 @@ local function theatre(studio: boolean): any
 	local own: { [string]: any } = {}
 	function here.stand(path: string, value: any) -- a stand-in for a module, for everything that is loaded after this
 		own[path] = value
+	end
+	function here.change(path: string, how: (string) -> string) -- a file that is a bit different in this theatre only
+		env.changes = env.changes or {}
+		env.changes[path] = how
 	end
 	function here.load(path: string, old: string?): any -- a module that lives in this theatre only. Not inside play, because reading a file waits in its own way. old: as it was in this commit, one theatre for each.
 		local before, beforeStage = loaded, stage

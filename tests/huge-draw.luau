@@ -79,6 +79,16 @@ local ALL = {
 			end
 		end
 	end },
+	Centipede = { open = "Away Knot Rest Run Trip", halls = "Away Knot Rest Run Trip", lure = function(it, one, tick)
+		for i, lace in if it.mind.mode == "Rest" and tick % 30 == 0 then it.mind.laces else {} do
+			if not lace.tied then
+				local at = it.load("Creatures/Huge/Centipede.luau").shoe(it.mind, lace.seg, lace.side)
+				it.at(one, at.x, at.z)
+				press(it, "Tie together", one)
+				return
+			end
+		end
+	end },
 } :: { [string]: { open: string, halls: string, lure: (any, any, number) -> () } }
 return function(T: any)
 	for id, row in ALL do
@@ -113,6 +123,9 @@ return function(T: any)
 			end
 			here.services.MaterialService, here.services.Debris, here.services.Lighting = here.make("MaterialService"), here.make("Debris"), here.make("Lighting", "Lighting")
 			local Art = here.load(client .. "HugeArt.luau")
+			here.change(client .. "Controllers/HugeController.luau", function(source) -- it has to know everybody in the folder HugeBodies
+				return (string.gsub(source, 'for _, name in { "Colossus"[^}]*}', 'for _, name in { "Colossus", "Flytrap", "Hydra", "Jellyfish", "Centipede" }'))
+			end)
 			local Controller = here.load(client .. "Controllers/HugeController.luau")
 			Controller.Start()
 			it.begin()

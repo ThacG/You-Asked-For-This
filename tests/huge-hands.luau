@@ -1,7 +1,7 @@
 --!strict
 -- Whoever came after the first three huge ones, on the pretend server: what is done with a prompt or a jump, who may do it, whoever is
 -- held comes back, somebody leaves in the middle, the red pen takes it away, and the next contract starts clean.
-local ALL = { "Sandworm", "Cyclops", "HauntedHouse", "Colossus", "Flytrap", "Hydra", "Jellyfish" }
+local ALL = { "Sandworm", "Cyclops", "HauntedHouse", "Colossus", "Flytrap", "Hydra", "Jellyfish", "Centipede" }
 return function(T: any)
 	local check, clean, stage = T.check, T.clean, T.stage
 	local function prompt(it: any, name: string): any
@@ -343,6 +343,78 @@ return function(T: any)
 		it.here.quit(two)
 		it.step(0.5)
 		check(name .. ": and it holds nobody", next(it.mind.riders) == nil)
+		it.Giant.Unload()
+		gone(it, name)
+		finish(it, name)
+	end
+
+	for _, place in { "Desert", "Backrooms" } do -- the giant centipede
+		local it = stage("Centipede", place)
+		local name = "centipede " .. place
+		local one, two = it.join(1, "One", it.V.new(0, 3, 24)), it.join(2, "Two", it.V.new(4, 3, 24))
+		it.begin()
+		it.state:SetAttribute("EndsAt", 9000)
+		local rules = it.load("Creatures/Huge/Centipede.luau")
+		local function solids(): number
+			local count = 0
+			for _, item in it.folder:GetChildren() do
+				count += if item.Name == "HugeLong" then 1 else 0
+			end
+			return count
+		end
+		local function to(mode: string, seconds: number): boolean
+			return until_(it, seconds, function()
+				return it.mind.mode == mode
+			end)
+		end
+		local function laces(): { any }
+			local list = {}
+			for _, item in T.part(it):GetDescendants() do
+				if item.ClassName == "ProximityPrompt" and item.Name == "Tie together" then
+					table.insert(list, item)
+				end
+			end
+			return list
+		end
+		it.step(1)
+		check(name .. ": nothing to tie yet", not laces()[1].Enabled)
+		check(name .. ": it comes to a rest", to("Rest", 90))
+		it.step(0.3)
+		check(`{name}: a wall, {solids()}`, solids() >= 4)
+		check(name .. ": every screen knows its way", type(T.part(it):GetAttribute("Trail")) == "string" and T.part(it):GetAttribute("Pace") == 0)
+		laces()[1].Triggered:Fire(two)
+		check(name .. ": not from the other end of the map", it.mind.ties == 0)
+		for i = 1, #it.mind.laces do
+			local lace = it.mind.laces[i]
+			local at = rules.shoe(it.mind, lace.seg, lace.side)
+			it.at(one, at.x, at.z)
+			local x, z = it.spot(one)
+			check(`{name}: the button is at the shoe, {i}`, laces()[i].Enabled and (laces()[i].Parent.WorldPosition - it.V.new(-x, 2, z)).Magnitude < 2)
+			laces()[i].Triggered:Fire(one)
+			laces()[i].Triggered:Fire(one)
+			it.step(0.5)
+		end
+		check(`{name}: it trips, {it.mind.ties}`, it.mind.mode == "Trip" and it.told[one].LongTied == 2)
+		check(name .. ": it lies there", to("Knot", 5))
+		it.step(0.3)
+		check(`{name}: loot and a trophy, {#it.spawned}`, #it.spawned == 4)
+		it.at(one, 0, 24)
+		check(name .. ": and up again", to("Run", 45))
+		it.step(0.2)
+		check(name .. ": nothing to bump into", solids() == 0)
+		-- Somebody who stands in it is not shut in and not moved
+		local seg = 6
+		check(name .. ": once more", to("Rest", 90))
+		it.Strike.Clear("Monster")
+		it.at(two, 0, 24)
+		check(name .. ": loot only once", #it.spawned == 4)
+		it.here.quit(two)
+		it.step(1)
+		local x, z = rules.piece(it.mind, seg)
+		it.at(one, x, z)
+		it.step(0.5)
+		local ox, oz = it.spot(one)
+		check(name .. ": nobody is moved", (ox - x) ^ 2 + (oz - z) ^ 2 < 1)
 		it.Giant.Unload()
 		gone(it, name)
 		finish(it, name)
