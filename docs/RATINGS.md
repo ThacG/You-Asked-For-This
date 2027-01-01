@@ -17,13 +17,13 @@ Everything in the game with its rating, worst first. Written by `scripts/quality
 
 | | How many | Average | Good (8 and up) | Make again (below 6) | Not judged |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| [Places](#places) | 26 | 8.5 | 26 | 0 | 0 |
+| [Places](#places) | 27 | 8.5 | 27 | 0 | 0 |
 | [Characters](#characters) | 88 | 8.3 | 88 | 0 | 0 |
 | [Models](#models) | 1325 | 8.2 | 1081 | 0 | 0 |
 | [Screens](#screens) | 30 | 8.8 | 30 | 0 | 0 |
 | [Effects](#effects) | 13 | 8.3 | 13 | 0 | 0 |
 | [Film](#film) | 1 | 8.0 | 1 | 0 | 0 |
-| [Sounds](#sounds) | 342 | 8.1 | 281 | 8 | 35 |
+| [Sounds](#sounds) | 376 | 8.1 | 281 | 8 | 69 |
 | [Music](#music) | 26 | 8.1 | 26 | 0 | 0 |
 | [Concept art](#concept-art) | 158 | 8.9 | 158 | 0 | 0 |
 
@@ -58,6 +58,7 @@ The lowest marks of everything players see or hear. Small models are listed furt
 | **8.4** | Candy | river narrow next to the pool in the picture, only jelly cubes; bitten corner of the gingerbread house looks bare from the side | gate |
 | **8.4** | Keep | walls inside the keep are a little blurred close up | gate |
 | **8.4** | School Hall | no lockers up on the galleries as in the picture, ceiling without beams | gate |
+| **8.5** | [Airport](../assets/previews/Airport_Play1.jpg) | no glass front with the rain and the plane seen from the halls; walkways away from the hall are plain; lamp shades of the side tables glow lemon yellow | gate |
 | **8.5** | [Moon](../assets/previews/Moon_Play1.jpg) | few round craters on the open ground compared with the picture, and the mine is a rocky rim instead of a deep pit | gate |
 | **8.5** | [Underwater](../assets/previews/Underwater_Play1.jpg) | corals are fewer and less varied in colour than drawn; no moving light ripples on the sand; the mail box and the fish gate of the picture are missing | gate |
 | **8.6** | [Beach](../assets/previews/Place_Beach.jpg) | wet strip of sand looks like gravel, sandcastle is greyer than in the picture | gate |
@@ -834,15 +835,34 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **7.4** | Shark Swim | Astra: sustain slicing wake instead of splash | Astra |
 | **7.4** | Wolf Claws | Astra: add parallel claw scrapes and tearing texture | Astra |
 | **7.6** | Dinosaur Snap | Astra: heavier jaw collision, more displaced air | Astra |
+| **–** | Baby Cry | nobody has judged it yet | computer |
+| **–** | Baby Lullaby | nobody has judged it yet | computer |
+| **–** | Baby Snore | nobody has judged it yet | computer |
 | **–** | Basket Drop | nobody has judged it yet | computer |
+| **–** | Bat Ping | nobody has judged it yet | computer |
+| **–** | Boss Phone | nobody has judged it yet | computer |
 | **–** | Card Out | nobody has judged it yet | computer |
+| **–** | Chest Up | nobody has judged it yet | computer |
 | **–** | Clipboard Open | nobody has judged it yet | computer |
 | **–** | Closing Backrooms | nobody has judged it yet | computer |
 | **–** | Closing Hospital | nobody has judged it yet | computer |
+| **–** | Crab Clicks | nobody has judged it yet | computer |
+| **–** | Crab Scuttle | nobody has judged it yet | computer |
 | **–** | Detector Beep | nobody has judged it yet | computer |
+| **–** | Dog Bark Tin | nobody has judged it yet | computer |
+| **–** | Dog Wind | nobody has judged it yet | computer |
+| **–** | Elephant Lean | nobody has judged it yet | computer |
+| **–** | Elephant Trumpet | nobody has judged it yet | computer |
 | **–** | File Open | nobody has judged it yet | computer |
+| **–** | Flag Snap | nobody has judged it yet | computer |
 | **–** | Index New | nobody has judged it yet | computer |
+| **–** | Map Unfold | nobody has judged it yet | computer |
 | **–** | Net Throw | nobody has judged it yet | computer |
+| **–** | Noob Hello 1 | nobody has judged it yet | computer |
+| **–** | Noob Hello 2 | nobody has judged it yet | computer |
+| **–** | Noob Hello 3 | nobody has judged it yet | computer |
+| **–** | Nut Crack | nobody has judged it yet | computer |
+| **–** | Nut Drum | nobody has judged it yet | computer |
 | **–** | Page Flip 2 | nobody has judged it yet | computer |
 | **–** | Page Flip 3 | nobody has judged it yet | computer |
 | **–** | Page Flip 4 | nobody has judged it yet | computer |
@@ -851,13 +871,27 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **–** | Pencil Tick 3 | nobody has judged it yet | computer |
 | **–** | Pin In | nobody has judged it yet | computer |
 | **–** | Pin Out | nobody has judged it yet | computer |
+| **–** | Quiz Question | nobody has judged it yet | computer |
+| **–** | Quiz Right | nobody has judged it yet | computer |
+| **–** | Quiz Wrong | nobody has judged it yet | computer |
+| **–** | Race Bell | nobody has judged it yet | computer |
 | **–** | Scroll Paper 1 | nobody has judged it yet | computer |
 | **–** | Scroll Paper 2 | nobody has judged it yet | computer |
 | **–** | Scroll Paper 3 | nobody has judged it yet | computer |
+| **–** | Snow Step 1 | nobody has judged it yet | computer |
+| **–** | Snow Step 2 | nobody has judged it yet | computer |
+| **–** | Snow Step 3 | nobody has judged it yet | computer |
+| **–** | Snow Step 4 | nobody has judged it yet | computer |
+| **–** | Snowball Hit | nobody has judged it yet | computer |
+| **–** | Speaker Chime | nobody has judged it yet | computer |
 | **–** | Tab Pull 1 | nobody has judged it yet | computer |
 | **–** | Tab Pull 2 | nobody has judged it yet | computer |
 | **–** | Tab Pull 3 | nobody has judged it yet | computer |
 | **–** | Tornado Loop | nobody has judged it yet | computer |
+| **–** | Troll Ask | nobody has judged it yet | computer |
+| **–** | Troll Paid | nobody has judged it yet | computer |
+| **–** | Turtle Pop | nobody has judged it yet | computer |
+| **–** | Turtle Step | nobody has judged it yet | computer |
 | **–** | Type Key 2 | nobody has judged it yet | computer |
 | **–** | Type Key 4 | nobody has judged it yet | computer |
 | **–** | Type Key 5 | nobody has judged it yet | computer |
@@ -869,6 +903,7 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **–** | Ui Tap 2 | nobody has judged it yet | computer |
 | **–** | Ui Tap 3 | nobody has judged it yet | computer |
 | **–** | Ui Tap 4 | nobody has judged it yet | computer |
+| **–** | Winner Fanfare | nobody has judged it yet | computer |
 
 <details><summary>281 sounds that are good enough</summary>
 

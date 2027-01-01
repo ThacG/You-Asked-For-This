@@ -15,11 +15,15 @@ export type Style = {
 	panels: number?, off: string?, -- panels: how many of the lamps beside the one that counts still glow, as light on the ceiling only. off: the colour of a dead one
 	brass: boolean?, full: number?, -- brass: one small lamp in a brass ring instead of four panels. full: the share of long walls with something on them
 	hung: number?, -- one lamp with a dark shade for every 40 studs, this far under the ceiling. It lights a pool on the floor and leaves the corners dark
+	rugs: { [string]: Surface }?, -- a carpet with a brass edge in the rooms of these kinds
 	stone: string?, matt: boolean?, -- stone: posts and a cornice round wide openings, in this colour. matt: walls that lamps leave no white spots on
 	rock: boolean?, -- a cave: terrain grows over the walls, see Rock
 	tops: { string }?, -- outdoors: no ceiling, the lamps hang on wires, and these models stand on the walls
 	hang: { string }, at: { [string]: number }, -- what hangs on long walls, and how high
 }
+
+local LOUNGE: Surface = { art = "PlaceSurfaceAirportCarpet", wide = 10, high = 10, color = "2C3E63" }
+local CAFE: Surface = { art = "PlaceSurfaceAirportCarpetRed", wide = 10, high = 10, color = "6E2A2C" }
 
 Styles.List = {
 	Backrooms = {
@@ -87,6 +91,7 @@ Styles.List = {
 	Airport = {
 		mood = "Airport", high = 17, open = { Wide = 13, Door = 9 }, names = true,
 		stone = "8E887E", matt = true, hung = 4.5,
+		rugs = { Gate = LOUNGE, Waiting = LOUNGE, Meeting = LOUNGE, Kitchen = CAFE, Cubicles = CAFE, Copy = CAFE },
 		wall = { art = "PlaceSurfaceAirportWall", wide = 17, color = "8F887C", older = { art = "PlaceSurfacePrisonWall", wide = 15, color = "8F887C" } }, floor = { art = "PlaceSurfaceAirportFloor", wide = 16, high = 16, color = "A39A8C", older = { art = "PlaceSurfaceMuseumFloor", wide = 16, high = 16, color = "A39A8C" } }, ceiling = { art = "PlaceSurfaceAirportCeiling", wide = 20, high = 20, color = "55545A", older = { art = "ShopSurfaceConcrete", wide = 24, high = 24, color = "55545A" } },
 		edge = "857F76", trim = "3A3F45", glow = "FFC98A", lamp = Vector3.new(1.7, 0.6, 1.7), full = 0.8, exit = "ARRIVALS", map = "ALL FLIGHTS LATE",
 		hang = { "WallClock", "WallNotice", "WallClock", "WallNotice" }, at = { WallClock = 9, WallNotice = 6 },

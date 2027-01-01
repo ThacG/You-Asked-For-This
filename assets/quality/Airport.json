@@ -1022,5 +1022,33 @@
     }
    ]
   }
+ },
+ "map": {
+  "picture": "Concept_Airport_A.png",
+  "rounds": [
+   {
+    "on": "2027-01-01",
+    "by": "Claude Code",
+    "marks": {
+     "recognise": 9.0,
+     "match": 8.0,
+     "landmarks": 9.0,
+     "life": 8.0,
+     "light": 8.5,
+     "ground": 9.0,
+     "play": 8.0
+    },
+    "faults": [
+     "no glass front with the rain and the plane seen from the halls; walkways away from the hall are plain; lamp shades of the side tables glow lemon yellow"
+    ],
+    "shots": [
+     "assets/previews/Airport_Play1.jpg",
+     "assets/previews/Airport_Play2.jpg",
+     "assets/previews/Airport_Play3.jpg",
+     "assets/previews/Airport_Play4.jpg",
+     "assets/previews/Airport_Play5.jpg"
+    ]
+   }
+  ]
  }
 }

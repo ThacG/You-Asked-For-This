@@ -320,6 +320,10 @@ return function(of: any): string
 		check(`{name} is in no rack`, not table.find({ "Camera", "Net" }, name))
 	end
 	for name in of.Nerve.List do
+		if of.Unfinished and table.find(of.Unfinished.Monster, name) and not sizes[`Trophy{name}`] then
+			check(`{name} at least has a stand-in trophy`, Loot[`Trophy{name}`]) -- its model comes with the monster's
+			continue
+		end
 		check(`trophy of {name}`, sizes[`Trophy{name}`] and same(Loot[`Trophy{name}`].size, sizes[`Trophy{name}`]))
 	end
 

@@ -1,6 +1,6 @@
-"""The three surfaces of the airport: poured concrete with a chipped blue base, worn terrazzo, and a dark ceiling of steel sheets.
+"""The surfaces of the airport: poured concrete with a chipped blue base, worn terrazzo, a dark ceiling of steel sheets, and a blue and a red carpet.
 
-python scripts/materials/airport.py assets/.local/CapsuleRun/Foam [Wall|Floor|Ceiling]
+python scripts/materials/airport.py assets/.local/CapsuleRun/Foam [Wall|Floor|Ceiling|Carpet|CarpetRed]
 """
 import sys
 
@@ -118,7 +118,7 @@ def floor():
 
 def ceiling():
     """20 studs: sheets of dark steel between beams, with rivets and rust at the joints."""
-    pic = rgb("3A3B3D").astype(np.float32) * (.8 + .28 * noise(5, 81) + .14 * noise(160, 82))[..., None]
+    pic = rgb("5E5C59").astype(np.float32) * (.8 + .28 * noise(5, 81) + .14 * noise(160, 82))[..., None]
     y, x = np.mgrid[0:SIZE, 0:SIZE].astype(np.float32)
     ribs = np.sin(x * 2 * np.pi * 16 / SIZE)                   # corrugated sheets
     pic *= (1 + .2 * ribs)[..., None]
@@ -127,7 +127,7 @@ def ceiling():
         for k in range(-62, 63):
             t = k / 62
             face = .0 if abs(k) > 50 else 1.
-            tone = rgb("565452").astype(np.float32) * (.82 + .3 * noise(90, 83)[at, :, None]) * (1.14 - .22 * t)
+            tone = rgb("7A756D").astype(np.float32) * (.82 + .3 * noise(90, 83)[at, :, None]) * (1.14 - .22 * t)
             pic[(at + k) % SIZE, :] = tone if face else pic[(at + k) % SIZE, :] * .42
         for k in range(16):
             r = np.hypot(x - (k + .5) * SIZE / 16, (y - at + SIZE / 2) % SIZE - SIZE / 2)
@@ -138,8 +138,31 @@ def ceiling():
     return pic * (1 - .45 * rust) + rgb("6E4327").astype(np.float32) * .45 * rust
 
 
+def carpet(ground="2C3E63", light="5C7BA6", spark="D9A24A", seed=91):
+    """10 studs: a woven lounge carpet with small paper planes flying in rows, worn where everybody walks."""
+    pic = rgb(ground).astype(np.float32) * (.9 + .16 * noise(5, seed) + .1 * noise(90, seed + 1))[..., None]
+    plane = np.array([(0, -58), (46, 44), (8, 24), (0, 50), (-8, 24), (-46, 44)], np.float32)
+    step = SIZE // 4
+    for i in range(4):
+        for j in range(4):
+            cx, cy = (i + .5) * step, (j + .5) * step
+            if (i + j) % 2:                                    # a small diamond between two planes
+                pts = np.array([(0, -22), (22, 0), (0, 22), (-22, 0)], np.float32)
+                tone = rgb(spark)
+            else:
+                a = (np.pi / 4, -np.pi / 4)[j % 2]
+                pts = plane @ np.array([(np.cos(a), np.sin(a)), (-np.sin(a), np.cos(a))], np.float32)
+                tone = rgb(light)
+            cv2.fillPoly(pic, [np.round((pts + (cx, cy)) * 16).astype(np.int32)], tuple(float(c) for c in tone), cv2.LINE_AA, 4)
+    y, x = np.mgrid[0:SIZE, 0:SIZE].astype(np.float32)
+    weave = np.sin(x * 2 * np.pi * 128 / SIZE) * np.sin(y * 2 * np.pi * 128 / SIZE)
+    pic *= (1 + .1 * weave + .1 * (noise(400, seed + 2) - .5))[..., None]
+    worn = np.clip((noise(4, seed + 3) * .7 + noise(40, seed + 4) * .3 - .55) * 3, 0, 1)[..., None]
+    return pic * (1 - .28 * worn) + rgb("7A7468").astype(np.float32) * .28 * worn
+
+
 if __name__ == "__main__":
-    for name, draw in {"Wall": wall, "Floor": floor, "Ceiling": ceiling}.items():
+    for name, draw in {"Wall": wall, "Floor": floor, "Ceiling": ceiling, "Carpet": carpet, "CarpetRed": lambda: carpet("6E2A2C", "A85A48", "D9A24A", 97)}.items():
         if len(sys.argv) < 3 or name in sys.argv[2:]:
             pic = np.clip(draw(), 0, 255).astype("u1")
             cv2.imwrite(f"{sys.argv[1]}/PlaceSurfaceAirport{name}.png", cv2.resize(pic, (1024, 1024), interpolation=cv2.INTER_AREA))

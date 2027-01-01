@@ -316,12 +316,21 @@ function Rooms.Build(threshold: CFrame, seed: number, options: Options?, id: str
 				roofAt[ceiling] = { x = box.x, z = box.z, w = box.w, d = box.d }
 			end
 		end
+		local rug = if style.rugs then style.rugs[room.kind] else nil
+		if rug then
+			local wide, deep = box.w - 7, box.d - 7
+			block(home, "RugEdge", Vector3.new(wide + 0.7, 0.06, deep + 0.7), Vector3.new(box.x, -0.08, box.z), Color3.fromHex("A9803F"), { Material = Enum.Material.Metal, CanCollide = false, CanQuery = false, CastShadow = false })
+			local mat = block(home, "Rug", Vector3.new(wide, 0.1, deep), Vector3.new(box.x, -0.07, box.z), Color3.fromHex(rug.color), { Material = Enum.Material.Fabric, CanCollide = false, CanQuery = false, CastShadow = false })
+			if Art.known(`{rug.art}.png`) then
+				cover(mat, rug, rug.high or rug.wide, { Enum.NormalId.Top })
+			end
+		end
 		-- Every 40 studs have four lamps in the ceiling, and at most one of them still works. A chair always gets it.
 		for column = 0, room.w - 1 do
 			for row = 0, room.h - 1 do
 				local left, top = box.x - box.w / 2 + column * Maze.Cell, box.z - box.d / 2 + row * Maze.Cell
 				local roll, pick, best = lit:NextNumber(), lit:NextInteger(1, #SPOTS), math.huge
-				local state = if room.kind == "Entrance" then "Exit" elseif roll < 0.66 * working then "On" elseif roll < 0.8 * working then "Flicker" else "Dead"
+				local state = if room.kind == "Entrance" then "Exit" elseif roll < (if style.rugs and style.rugs[room.kind] then 1 elseif style.hung then 0.86 else 0.66) * working then "On" elseif roll < (if style.hung then 0.95 else 0.8) * working then "Flicker" else "Dead"
 				for _, thing in plan.things do
 					if thing.kind == "Chair" and room.kind == "Waiting" and thing.room == room.id and thing.x // Maze.Cell == left // Maze.Cell and thing.z // Maze.Cell == top // Maze.Cell and working > 0 then
 						for i, spot in SPOTS do
@@ -373,7 +382,7 @@ function Rooms.Build(threshold: CFrame, seed: number, options: Options?, id: str
 					local light = Instance.new("SurfaceLight")
 					light.Face, light.Range, light.Angle, light.Brightness, light.Color, light.Shadows, light.Parent = Enum.NormalId.Bottom, REACH, 140, if under then 2.2 else 1.5, GLOW, false, lamp
 					if style.hung then
-						light.Range, light.Angle, light.Brightness = math.min(REACH, 30), 120, 2
+						light.Range, light.Angle, light.Brightness = math.min(REACH, 37), 125, 2.8
 					end
 				end
 				lamp:SetAttribute("State", state)
@@ -542,7 +551,7 @@ function Rooms.Build(threshold: CFrame, seed: number, options: Options?, id: str
 		end
 		local alongX, from, HIGH = link.along == "X", (OPEN :: any)[link.kind], high(link.z)
 		local toRoom = if alongX then Vector3.new(0, 0, math.sign(room.box.z - link.z)) else Vector3.new(math.sign(room.box.x - link.x), 0, 0)
-		local plate = block(places[id], "Exit", flat(alongX, 5, 1.3, 0.3), Vector3.new(link.x, from + math.min(HIGH - from, 2) / 2 - 0.1, link.z) + toRoom * 0.75, INK, LOOSE)
+		local plate = block(places[id], "Exit", flat(alongX, 5, 1.3, 0.3), Vector3.new(link.x, from + math.min(HIGH - from, 2) / 2 - 0.1, link.z) + toRoom * (if style.stone and link.kind == "Wide" then 1.3 else 0.75), INK, LOOSE) -- in front of the keystone
 		keep(Vector3.new(link.x, from + 1, link.z) + toRoom * 3, 4.5)
 		for _, face in if alongX then { Enum.NormalId.Front, Enum.NormalId.Back } else { Enum.NormalId.Left, Enum.NormalId.Right } do
 			sign(plate, face, style.exit, MINT)

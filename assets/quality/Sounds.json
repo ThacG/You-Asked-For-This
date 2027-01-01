@@ -111,6 +111,24 @@
    "faults": []
   }
  },
+ "BabyCry": {
+  "kind": "sound",
+  "words": "a big baby crying loudly and comically",
+  "like": "ThingScream",
+  "kin": []
+ },
+ "BabyLullaby": {
+  "kind": "sound",
+  "words": "somebody humming a lullaby, a little out of tune",
+  "like": "ThingMumble",
+  "kin": []
+ },
+ "BabySnore": {
+  "kind": "loop",
+  "words": "a big baby snoring slowly and softly, whistling through a dummy",
+  "like": "DinosaurBreath",
+  "kin": []
+ },
  "Backrooms": {
   "kind": "music",
   "brief": "lonely and unsettling endless empty yellow office, a worn-out piano tape through a wall, a loop",
@@ -156,6 +174,12 @@
   "words": "something dropped in a basket",
   "like": "LootThud",
   "brief": "an item is dropped into a wire shopping basket, a soft thud and a wire rattle",
+  "kin": []
+ },
+ "BatPing": {
+  "kind": "sound",
+  "words": "one clear soft sonar ping with a tail",
+  "like": "RobotScan",
   "kin": []
  },
  "BatsSwarm": {
@@ -1172,6 +1196,12 @@
    "faults": []
   }
  },
+ "BossPhone": {
+  "kind": "sound",
+  "words": "a grumpy boss mumbling on the phone without real words, with three pauses",
+  "like": "ThingMumble",
+  "kin": []
+ },
  "BossSurprised1": {
   "kind": "sound",
   "words": "a surprised man saying huh",
@@ -2113,6 +2143,12 @@
    "good": "satisfying material contrast",
    "improve": "distinguish individual coin rings // add hinge squeak and richer coin cascade // add a longer strained hinge movement"
   }
+ },
+ "ChestUp": {
+  "kind": "sound",
+  "words": "a treasure chest pushing up out of the earth with a thump and a rattling lid",
+  "like": "StoneFall",
+  "kin": []
  },
  "ChickenCaught": {
   "kind": "sound",
@@ -3496,6 +3532,18 @@
    "redo": ""
   }
  },
+ "CrabClicks": {
+  "kind": "sound",
+  "words": "crab claws clicking faster and faster as a warning",
+  "like": "SkeletonRattle",
+  "kin": []
+ },
+ "CrabScuttle": {
+  "kind": "loop",
+  "words": "many hard little crab feet scuttling sideways over a floor",
+  "like": "SkeletonRattle",
+  "kin": []
+ },
  "DailyStamp": {
   "kind": "sound",
   "words": "a rubber stamp",
@@ -4267,6 +4315,12 @@
    "redo": ""
   }
  },
+ "DogBarkTin": {
+  "kind": "sound",
+  "words": "a toy robot dog barking through a small tin speaker",
+  "like": "DogBark",
+  "kin": []
+ },
  "DogWhine": {
   "kind": "sound",
   "brief": "a dog whining sadly",
@@ -4302,6 +4356,12 @@
    "good": "expressive pitch breaks",
    "improve": "reduce odd clicks between whines"
   }
+ },
+ "DogWind": {
+  "kind": "sound",
+  "words": "a big wind-up key of a toy being turned, ratchet clicks",
+  "like": "WrenchTurn",
+  "kin": []
  },
  "DoorKnock": {
   "kind": "sound",
@@ -4530,6 +4590,18 @@
    "improve": "retain a touch more natural release",
    "redo": ""
   }
+ },
+ "ElephantLean": {
+  "kind": "sound",
+  "words": "a wall creaking and groaning under something heavy that leans on it",
+  "like": "CeilingCreak",
+  "kin": []
+ },
+ "ElephantTrumpet": {
+  "kind": "sound",
+  "words": "an elephant trumpeting, short and friendly",
+  "like": "CowMoo",
+  "kin": []
  },
  "ErrorRip": {
   "kind": "sound",
@@ -5118,6 +5190,12 @@
    "improve": "soften the most gunshot-like pops",
    "redo": ""
   }
+ },
+ "FlagSnap": {
+  "kind": "sound",
+  "words": "a cloth flag snapping open in the wind",
+  "like": "PageFlip1",
+  "kin": []
  },
  "FlaskSmash": {
   "kind": "sound",
@@ -6688,6 +6766,12 @@
    "stamp": "476f3fed4ac5"
   }
  },
+ "MapUnfold": {
+  "kind": "sound",
+  "words": "a stiff paper map being unfolded and folded again",
+  "like": "PageFlip1",
+  "kin": []
+ },
  "MirrorTurnLoop": {
   "kind": "loop",
   "brief": "a stone mirror turning on its base while a player pushes it, a loop",
@@ -7097,6 +7181,36 @@
    "good": "decisive embedded impact",
    "improve": "add a brief spinning flutter and blade vibration"
   }
+ },
+ "NoobHello1": {
+  "kind": "sound",
+  "words": "a cheerful mumbled hello of a funny little character, no real words",
+  "like": "ThingMumble",
+  "kin": []
+ },
+ "NoobHello2": {
+  "kind": "sound",
+  "words": "a cheerful mumbled greeting of a funny little character, no real words",
+  "like": "ThingMumble",
+  "kin": []
+ },
+ "NoobHello3": {
+  "kind": "sound",
+  "words": "an eager happy mumble of a funny little character, no real words",
+  "like": "ThingMumble",
+  "kin": []
+ },
+ "NutCrack": {
+  "kind": "sound",
+  "words": "a wooden nutcracker jaw cracking a big nut",
+  "like": "SnackCrunch",
+  "kin": []
+ },
+ "NutDrum": {
+  "kind": "sound",
+  "words": "one dry beat on a tin toy drum",
+  "like": "ContractStamp",
+  "kin": []
  },
  "OfferChime": {
   "kind": "sound",
@@ -8288,6 +8402,24 @@
    "redo": ""
   }
  },
+ "QuizQuestion": {
+  "kind": "sound",
+  "words": "a short quiz show jingle and then a ticking clock for the time to answer",
+  "like": "OfferChime",
+  "kin": []
+ },
+ "QuizRight": {
+  "kind": "sound",
+  "words": "a small audience applauding a right answer in a quiz show",
+  "like": "RewardPop1",
+  "kin": []
+ },
+ "QuizWrong": {
+  "kind": "sound",
+  "words": "a rude quiz show buzzer for a wrong answer",
+  "like": "PurchaseDenied",
+  "kin": []
+ },
  "RabbitSqueak": {
   "kind": "sound",
   "brief": "a rabbit squeaking",
@@ -8323,6 +8455,12 @@
    "improve": "replace rubbery chirps with breathier, softer animal vocalisation",
    "redo": ""
   }
+ },
+ "RaceBell": {
+  "kind": "sound",
+  "words": "one ring of a boxing ring bell",
+  "like": "CallBell",
+  "kin": []
  },
  "RankUp": {
   "kind": "sound",
@@ -10444,6 +10582,42 @@
    "redo": ""
   }
  },
+ "SnowStep1": {
+  "kind": "sound",
+  "words": "one boot step in deep snow",
+  "like": "PadStep",
+  "kin": []
+ },
+ "SnowStep2": {
+  "kind": "sound",
+  "words": "one boot step in deep snow",
+  "like": "PadStep",
+  "kin": []
+ },
+ "SnowStep3": {
+  "kind": "sound",
+  "words": "one boot step in deep snow",
+  "like": "PadStep",
+  "kin": []
+ },
+ "SnowStep4": {
+  "kind": "sound",
+  "words": "one boot step in deep snow",
+  "like": "PadStep",
+  "kin": []
+ },
+ "SnowballHit": {
+  "kind": "sound",
+  "words": "a soft wet snowball hitting somebody",
+  "like": "SlimeSplat",
+  "kin": []
+ },
+ "SpeakerChime": {
+  "kind": "sound",
+  "words": "a three-note loudspeaker chime before an announcement",
+  "like": "LiftBell",
+  "kin": []
+ },
  "SpiderHiss": {
   "kind": "sound",
   "brief": "a giant spider hissing, frightening",
@@ -11836,6 +12010,30 @@
    "faults": []
   }
  },
+ "TrollAsk": {
+  "kind": "sound",
+  "words": "a big troll saying a deep questioning hm and rubbing two fingers together",
+  "like": "ThingMumble",
+  "kin": []
+ },
+ "TrollPaid": {
+  "kind": "sound",
+  "words": "coins dropping into a big hand and a satisfied deep grunt",
+  "like": "CoinJingle",
+  "kin": []
+ },
+ "TurtlePop": {
+  "kind": "sound",
+  "words": "a turtle pulling its head into the shell and popping out again, comical",
+  "like": "ClownPop",
+  "kin": []
+ },
+ "TurtleStep": {
+  "kind": "sound",
+  "words": "one slow heavy step of a giant turtle",
+  "like": "PadStep",
+  "kin": []
+ },
  "TypeBack": {
   "kind": "sound",
   "words": "a typewriter key",
@@ -12273,6 +12471,12 @@
    "why": "Thac on 30 December: 'they're all good'. No number was given, so this is the lowest mark that passes",
    "stamp": "77f4c12e5d53"
   }
+ },
+ "WinnerFanfare": {
+  "kind": "sound",
+  "words": "a short winner fanfare by a small brass band",
+  "like": "RankUp",
+  "kin": []
  },
  "WitchCackle": {
   "kind": "sound",

@@ -196,7 +196,7 @@ end
 local function light(lamp: BasePart)
 	local open = mark and mark:GetAttribute("Shown") == Belts.Marks[lamp:GetAttribute("Gate") :: number]
 	lamp.Color, lamp.Material = if open then OPEN else SHUT, if open then Enum.Material.Neon else Enum.Material.SmoothPlastic
-	local glow = lamp:FindFirstChildOfClass("PointLight")
+	local glow = lamp:FindFirstChildOfClass("SpotLight")
 	if glow then
 		glow.Enabled = open == true
 	end
@@ -204,8 +204,8 @@ end
 
 local function addLamp(part: Instance)
 	if part:IsA("BasePart") and map and part:IsDescendantOf(map) then
-		local glow = keep(Instance.new("PointLight"))
-		glow.Color, glow.Range, glow.Brightness, glow.Shadows, glow.Parent = Color3.fromHex("77E6B6"), 18, 1.3, false, part
+		local glow = keep(Instance.new("SpotLight"))  -- downwards, or the ceiling gets a green glare
+		glow.Face, glow.Angle, glow.Color, glow.Range, glow.Brightness, glow.Shadows, glow.Parent = Enum.NormalId.Bottom, 130, Color3.fromHex("77E6B6"), 18, 2, false, part
 		lamps[part] = part
 		light(part)
 	end
@@ -249,8 +249,8 @@ local function gate(part: Instance)
 	local line = Instance.new("UIStroke")
 	line.Thickness, line.Color, line.Parent = 4, MINT, edge
 	edge.Parent = (field.Parent :: Instance).Parent
-	local shine = Instance.new("PointLight")
-	shine.Color, shine.Range, shine.Brightness, shine.Shadows, shine.Parent = MINT, 14, 1.2, false, sign
+	local shine = Instance.new("SurfaceLight") -- forwards only, so the ceiling shows no spot
+	shine.Face, shine.Angle, shine.Color, shine.Range, shine.Brightness, shine.Shadows, shine.Parent = Enum.NormalId.Front, 95, MINT, 18, 1.8, false, sign
 	local function glow()
 		local open = part:GetAttribute("Open") == true
 		picture(field, name, if open then MINT else nil)
@@ -470,7 +470,7 @@ end
 local function luggage()
 	checked = os.clock()
 	local look = Obey.look()
-	local want = if traffic and look.extras then math.min(#traffic.rides, if look.mirror then 12 else 8) else 0
+	local want = if traffic and look.extras then math.min(#traffic.rides, if look.mirror then 24 else 12) else 0
 	while #cases > want do
 		Props.drop((table.remove(cases) :: any).look)
 	end

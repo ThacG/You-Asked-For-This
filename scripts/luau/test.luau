@@ -1162,7 +1162,7 @@ end)
 later("depth", function(test) -- side jobs, tools against trouble, locks and trouble on the real maps of every place, with four pretend players
 	local Lands = load(`{SERVER}/Open/Lands.luau`)
 	return test({
-		theatre = theatre, node = node, rows = fs.readFile("scripts/blender/depth/table.py"), Places = load(`{RUN}/Places.luau`), Workload = load(`{RUN}/Workload.luau`), Nerve = load(`{RUN}/Nerve.luau`),
+		theatre = theatre, Unfinished = load(`{RUN}/Unfinished.luau`), node = node, rows = fs.readFile("scripts/blender/depth/table.py"), Places = load(`{RUN}/Places.luau`), Workload = load(`{RUN}/Workload.luau`), Nerve = load(`{RUN}/Nerve.luau`),
 		Tools = load(`{RUN}/Tools.luau`), RunConfig = load(`{RUN}/RunConfig.luau`), Fit = load(`{RUN}/Fit.luau`), Grid = load(`{SERVER}/Creatures/Grid.luau`), Desk = load(`{SERVER}/Desk.luau`),
 		layout = function(place: string): any
 			return if place == "Supermarket" then load(layout) elseif Lands.List[place] then load(`{SERVER}/Open/Field.luau`).of(place) else load(maze).of(place)
