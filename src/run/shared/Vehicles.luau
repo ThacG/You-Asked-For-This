@@ -93,6 +93,24 @@ function Vehicles.turn(row: Row, speed: number, wheel: number): number
 	return wheel * speed * row.bend * (1 - row.calm * math.min(1, math.abs(speed) / row.top))
 end
 
+-- Something is in front of one corner only, or the driver steers away from it: it scrapes along and turns off, and does not stand there as if
+-- glued on. side: where it goes, 1 is the side it steers to with 1. Slower the longer it scrapes. try: which share of its way still goes
+-- ahead, the number in Scrape.ahead. Nearly head-on it has to turn first.
+Vehicles.Scrape = { turn = 1.9, slow = 1.6, ahead = { 0.6, 0.2, -0.15 } }
+function Vehicles.graze(one: { x: number, z: number, yaw: number, speed: number }, side: number, dt: number, try: number)
+	local way, far = math.sign(one.speed), one.speed * dt
+	one.yaw += side * way * Vehicles.Scrape.turn * dt
+	local sin, cos, out = math.sin(one.yaw), math.cos(one.yaw), side * math.abs(far) * 0.6
+	one.x += sin * far * Vehicles.Scrape.ahead[try] + cos * out
+	one.z += cos * far * Vehicles.Scrape.ahead[try] - sin * out
+	one.speed *= math.exp(-Vehicles.Scrape.slow * dt)
+end
+
+-- Which way it gets off, if at all. left and right: is something in front of that corner?
+function Vehicles.dodge(left: boolean, right: boolean, steer: number): number
+	return if left ~= right then (if left then 1 else -1) elseif left and math.abs(steer) > 0.3 then math.sign(steer) else 0
+end
+
 -- How far the front wheels are turned for the eye.
 function Vehicles.lock(row: Row, speed: number, wheel: number): number
 	return wheel * 0.55 * (1 - 0.5 * math.min(1, math.abs(speed) / row.top))
@@ -136,7 +154,7 @@ end
 -- What the server says --------------------------------------------------------------------------------------------
 
 -- t: when, on the clock of the server. ack: the last message of the driver it had heard, and held: for how long it had acted on that. stop: 1 or
--- -1 while something holds it that way. bend: where its trailer points, if it has one. high: how high the ground is there, in the world.
+-- -1 while something holds it that way. While it scrapes along something it is side * (1 + try), so 2 to 4 or -2 to -4. bend: where its trailer points, if it has one. high: how high the ground is there, in the world.
 export type Motion = { t: number, x: number, z: number, yaw: number, speed: number, wheel: number, ack: number, held: number, stop: number, bend: number, high: number }
 
 function Vehicles.pack(one: Motion): string
@@ -269,7 +287,7 @@ function Vehicles.look(film: Film, t: number): Motion?
 		return nil
 	elseif t >= last.t then
 		local on = table.clone(last)
-		local more = if last.stop ~= 0 then 0 else math.min(t - last.t, 0.15)
+		local more = if math.abs(last.stop) == 1 then 0 else math.min(t - last.t, 0.15)
 		on.x += math.sin(last.yaw) * last.speed * more
 		on.z += math.cos(last.yaw) * last.speed * more
 		return on

@@ -20,7 +20,7 @@ DriveView.Horn = nil :: (() -> ())?
 DriveView.Exit = nil :: (() -> ())?
 
 local WIDE, HIGH = 452, 72
-local OVER = 92 -- design pixels from the lower edge, which is where the pockets are
+local OVER = 108 -- design pixels from the lower edge, which is where the pockets are
 local BARS, GAP = 12, 13
 local CENTER = Enum.TextXAlignment.Center
 local DARK = Color3.fromHex("2A3138")

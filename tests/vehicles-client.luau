@@ -138,7 +138,7 @@ return function(theatre: any): string
 					done = Moon.drive(rig, 0.05, want, gas, solid)
 				end
 				drove += 0.05
-				local text = Vehicles.pack({ t = 1000 + here.now, x = rig.x, z = rig.z, yaw = rig.yaw, speed = rig.speed, wheel = rig.wheel, ack = ack, held = drove - ackAt, stop = if done == "Bump" then 1 else 0, bend = rig.tyaw or 0, high = ground(rig.z) })
+				local text = Vehicles.pack({ t = 1000 + here.now, x = rig.x, z = rig.z, yaw = rig.yaw, speed = rig.speed, wheel = rig.wheel, ack = ack, held = drove - ackAt, stop = if id == "Rover" then rig.stop elseif done == "Bump" then 1 else 0, bend = rig.tyaw or 0, high = ground(rig.z) })
 				later(function()
 					model:SetAttribute("Motion", text)
 				end)
@@ -237,12 +237,13 @@ return function(theatre: any): string
 					back = math.max(back, top - at().Z)
 					deep = math.max(deep, at().Z + row.long * face - wallAt)
 				end)
-				check(`it stops in front of a wall, {string.format("%.2f", deep)} deep`, deep < 1.5 and deep > -4 and view.speed == 0)
-				check(`and does not bounce, {string.format("%.2f", back)}`, back < 1)
-				check("it is heard", id == "Tractor" or sounds.CarBump == 1)
+				check(`it stops in front of a wall, {string.format("%.2f", deep)} deep`, deep < 1.5 and deep > -4 and (view.speed == 0 or id == "Rover")) -- the rover scrapes along it unless it hit it head-on
+				check(`and does not bounce, {string.format("%.2f", back)}`, back < (if id == "Rover" then 4 else 1)) -- the tail swings round while the rover turns off
+				check(`it is heard, {sounds.CarBump} times`, id == "Tractor" or (sounds.CarBump or 0) >= 1 and sounds.CarBump <= 4)
+				local there = at()
 				view.Pressed.Gas, view.Pressed.Brake = nil, true
-				pass(1)
-				check("and gets away again", at().Z < top - 2)
+				pass(if id == "Rover" then 4 else 1)
+				check("and gets away again", if id == "Rover" then (at() - there).Magnitude > 5 else at().Z < top - 2)
 				view.Pressed.Brake, wallAt = nil, 1e9
 				pass(4)
 				walls += 1

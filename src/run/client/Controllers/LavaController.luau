@@ -231,7 +231,11 @@ local function frame(dt: number)
 		for _, player in Players:GetPlayers() do
 			local root = player.Character and (player.Character :: Model):FindFirstChild("HumanoidRootPart") :: BasePart?
 			if root and (player:GetAttribute("Smoke") or 0) > now and near(root.Position) then
-				Props.puffs(root.Position - Vector3.yAxis, if calm then 1 else 2, 1)
+				if player == Players.LocalPlayer then -- their own smoke stays at the feet, or they cannot see the way out
+					Props.puffs(root.Position - Vector3.yAxis * 2.8, 1, 0.35)
+				else
+					Props.puffs(root.Position - Vector3.yAxis, if calm then 1 else 2, 1)
+				end
 			end
 		end
 	end

@@ -146,7 +146,7 @@ local function hear(one: One)
 	if said then
 		local last = one.film[#one.film]
 		if last and last.stop == 0 and said.stop ~= 0 and math.abs(last.speed) > 6 then
-			bump(one, said.stop)
+			bump(one, math.sign(last.speed))
 		end
 		one.high = said.high
 		Vehicles.film(one.film, said)
@@ -245,24 +245,25 @@ local function hard(one: One, part: BasePart): boolean
 	return kind ~= nil and (if one.id == "Tractor" then kind.class == "Fixed" else kind.class ~= "Light")
 end
 
-local function wall(one: One, way: number, dt: number): boolean
+local function wall(one: One, way: number, dt: number): (boolean, boolean) -- on its left, on its right
 	local pilot, row = one.pilot, one.row
 	if not pilot or not one.shown or (way < 0 and one.bed) then
-		return false
+		return false, false
 	end
 	local rig = pilot.rig
 	local at = one.origin * CFrame.new(-rig.x, 0, rig.z) * CFrame.Angles(0, -rig.yaw, 0)
 	local high = (one.ground.high or one.high) + 2.6
 	local far = row.long + 0.5 + math.abs(rig.speed) * dt
 	local ahead = at.LookVector * -way * far -- it looks along +Z
+	local left, right = false, false
 	for _, side in { -0.85, 0, 0.85 } do
 		local from = (at * CFrame.new(side * row.half, 0, 0)).Position
 		local hit = workspace:Raycast(Vector3.new(from.X, high, from.Z), ahead, touch)
 		if hit and hit.Instance:IsA("BasePart") and hard(one, hit.Instance) then
-			return true
+			left, right = left or side >= 0, right or side <= 0
 		end
 	end
-	return false
+	return left, right
 end
 
 local function off()

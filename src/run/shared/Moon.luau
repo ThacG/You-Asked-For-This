@@ -198,7 +198,7 @@ Moon.Rover = { half = 4.5, long = 6.5, wipe = 5, stun = 3, again = 4, rate = 30,
 -- Seats, from its middle: to its left, up and to its front. Driver first.
 Moon.Seats = { { 1.28, 4, 0.5 }, { -1.28, 4, 0.5 } }
 
-export type Rover = { x: number, z: number, yaw: number, speed: number, wheel: number, stop: number } -- stop: which way something holds it, 1, -1 or 0
+export type Rover = { x: number, z: number, yaw: number, speed: number, wheel: number, stop: number } -- stop: what it has hit, see Vehicles.Motion
 export type Solid = (x: number, z: number) -> boolean
 
 function Moon.rover(x: number, z: number, yaw: number): Rover
@@ -238,6 +238,34 @@ local function try(rover: Rover, far: number, turn: number, solid: Solid): boole
 	return true
 end
 
+-- Gets it off what it has hit, if it was only a graze.
+local function graze(rover: Rover, dt: number, steer: number, solid: Solid): boolean
+	local way, sin, cos = math.sign(rover.speed), math.sin(rover.yaw), math.cos(rover.yaw)
+	local left, right = false, false
+	for reach = 0, 2, 0.25 do -- the corner that is nearer to it counts
+		for _, point in OUTLINE do
+			local u, v = point[1], point[2] + way * (math.abs(rover.speed) * dt + reach)
+			if point[2] * way > 0 and math.abs(u) > Moon.Rover.half * 0.4 and solid(rover.x + u * cos + v * sin, rover.z - u * sin + v * cos) then
+				left, right = left or u < 0, right or u > 0
+			end
+		end
+		if left or right then
+			break
+		end
+	end
+	local side = Vehicles.dodge(left, right, steer)
+	local now = Moon.stuck(rover.x, rover.z, rover.yaw, solid)
+	for try = 1, if side == 0 then 0 else #Vehicles.Scrape.ahead do
+		local new = { x = rover.x, z = rover.z, yaw = rover.yaw, speed = rover.speed }
+		Vehicles.graze(new, side, dt, try)
+		if Moon.stuck(new.x, new.z, new.yaw, solid) <= now then
+			rover.x, rover.z, rover.yaw, rover.speed, rover.stop = new.x, new.z, new.yaw, new.speed, side * (1 + try)
+			return true
+		end
+	end
+	return false
+end
+
 -- One moment of driving. steer: -1 left to 1 right. gas: -1 back to 1 ahead. Says what it did: "Still", "Drive" or "Bump".
 function Moon.drive(rover: Rover, dt: number, steer: number, gas: number, solid: Solid): string
 	local row = Vehicles.List.Rover
@@ -252,13 +280,16 @@ function Moon.drive(rover: Rover, dt: number, steer: number, gas: number, solid:
 	local far = rover.speed * dt
 	-- In short pieces, so that nothing thin is jumped over.
 	local pieces = math.max(1, math.ceil(math.abs(far) / 1.5))
+	rover.stop = 0
 	for _ = 1, pieces do
 		if not try(rover, far / pieces, turn / pieces, solid) and not (turn ~= 0 and try(rover, far / pieces, 0, solid)) then
+			if graze(rover, dt / pieces, steer, solid) then
+				continue
+			end
 			rover.stop, rover.speed = math.sign(rover.speed), 0
 			return "Bump"
 		end
 	end
-	rover.stop = 0
 	return "Drive"
 end
 

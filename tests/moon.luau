@@ -168,6 +168,26 @@ return function(run: any, server: any, Field: any, theatre: any): string
 		done = if result == "Bump" then "Bump" else done
 	end
 	check("it stops at stones", done == "Bump" and walled.z + Moon.Rover.long <= 30.01)
+	-- A wall along z = 60, met at every angle, from both sides, ahead and in reverse
+	for _, way in { 1, -1 } do
+		for degrees = -70, 70, 10 do
+			local function run(steer: number): (number, number, number)
+				local one = Moon.rover(0, if way == 1 then 30 else 90, math.rad(degrees))
+				local worst = 0
+				for _ = 1, 150 do
+					Moon.drive(one, 1 / 30, steer, way, function(_, z) return if way == 1 then z > 60 else z < 60 end)
+					worst = math.max(worst, Moon.stuck(one.x, one.z, one.yaw, function(_, z) return if way == 1 then z > 60 else z < 60 end))
+				end
+				return math.abs(one.x), math.abs(one.speed), worst
+			end
+			local far, speed, worst = run(0)
+			check(`a wall at {degrees} degrees, way {way}: {far} studs along it, {speed} fast, {worst} in it`, worst == 0 and (if degrees == 0 then speed < 1 else far > 30 and speed > 5))
+			if degrees == 0 then
+				local off, quick, deep = run(1)
+				check(`steering gets it off a wall: {off}, {quick}`, off > 5 and quick > 5 and deep == 0)
+			end
+		end
+	end
 	check("driver input is checked", Vehicles.input(5) == 1 and Vehicles.input(-0.5) == -0.5 and Vehicles.input("1") == nil and Vehicles.input(0 / 0) == nil)
 	local ax, az = Moon.aside(Moon.rover(0, 0, 0), 1, 2)
 	check("people are pushed aside, not under", not Moon.under(Moon.rover(0, 0, 0), ax, az, 0.5))

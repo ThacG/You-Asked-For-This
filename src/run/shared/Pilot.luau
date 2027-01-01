@@ -40,12 +40,24 @@ local function spot(pilot: Pilot): Vehicles.Spot
 	return { x = rig.x, z = rig.z, yaw = rig.yaw, speed = rig.speed, bend = rig.tyaw or 0 }
 end
 
--- One frame. blocked: is there a wall right in front of it, 1 ahead or -1 behind? Returns the number of the message that has to be sent now.
-function Pilot.step(pilot: Pilot, now: number, dt: number, steer: number, gas: number, blocked: (way: number) -> boolean): number?
+-- One frame. blocked: is there a wall right in front of its left and its right corner, 1 ahead or -1 behind? Returns the number of the message that has to be sent now.
+function Pilot.step(pilot: Pilot, now: number, dt: number, steer: number, gas: number, blocked: (way: number) -> (boolean, boolean)): number?
 	local rig, stop = pilot.rig, pilot.stop
 	local way = math.sign(if rig.speed ~= 0 then rig.speed else gas)
-	local held = stop ~= 0 and (rig.speed * stop > 0 or (rig.speed == 0 and gas * stop > 0))
-	if held or (way ~= 0 and blocked(way)) then
+	local held = math.abs(stop) == 1 and (rig.speed * stop > 0 or (rig.speed == 0 and gas * stop > 0))
+	local left, right = false, false
+	if way ~= 0 and not held then
+		local one, other = blocked(way)
+		left, right = one == true, other == true
+	end
+	local side, try = if pilot.id == "Rover" then Vehicles.dodge(left, right, steer) else 0, 2
+	if math.abs(stop) > 1 and way ~= 0 then -- the server sees it scrape along something
+		side, try = math.sign(stop), math.abs(stop) - 1
+	end
+	if side ~= 0 then
+		rig.wheel, rig.speed = Vehicles.wheel(rig.wheel, steer, dt), Vehicles.pace(Vehicles.List.Rover, rig.speed, gas, dt)
+		Vehicles.graze(rig, side, dt, try)
+	elseif held or left or right then
 		rig.speed, rig.wheel = 0, Vehicles.wheel(rig.wheel, steer, dt)
 	elseif pilot.id == "Tractor" then
 		if #rig.trail == 0 and (gas < 0 or rig.speed < 0) then -- it does not know where it came from, so it takes a guess: straight
