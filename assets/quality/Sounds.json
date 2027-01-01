@@ -14991,34 +14991,37 @@
   "scary": true,
   "older": "9a693085cf91",
   "heard": {
-   "on": "2026-12-30",
-   "stamp": "9a693085cf91",
+   "on": "2027-01-01",
+   "stamp": "aa4acf3fd59a",
    "marks": {
-    "recognise": 9.5,
+    "recognise": 3,
     "loud": 9.5,
     "real": 7.5,
     "clean": 9.5,
     "scary": 8.5
    },
-   "faults": []
+   "faults": [
+    "sounds like a bear growling 92%, not like a zombie snarling"
+   ]
   },
   "judge": {
    "by": "Astra",
    "on": "2027-01-01",
-   "stamp": "9a693085cf91",
    "listened": true,
-   "mark": 6.7,
+   "redo": "",
+   "hearings": 1,
+   "stamp": "aa4acf3fd59a",
+   "mark": 8.1,
    "marks": {
-    "recognise": 5.8,
-    "mood": 7.3,
-    "body": 6.5,
-    "shape": 6.6,
-    "clean": 7.5
+    "recognise": 8.3,
+    "mood": 8.0,
+    "body": 7.7,
+    "shape": 8.1,
+    "clean": 8.2
    },
-   "heard": "animal snapping with a grunt",
-   "good": "sudden aggression",
-   "improve": "add grabbing contact and a wetter undead snarl",
-   "redo": ""
+   "heard": "angry creature barking a guttural roar",
+   "good": "sharp aggressive surge",
+   "improve": "add breath and human vocal strain"
   }
  },
  "ZombieGroan": {
