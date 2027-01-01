@@ -3559,5 +3559,65 @@
    "clean": 9.0
   },
   "stamp": "88ff06f12f0c"
+ },
+ "Concept_Huge_Throws_Sheet.png": {
+  "kind": "models",
+  "by": "Claude Code",
+  "faults": [
+   "The lion heads on the tub, the ivy and the crackle of the enamel are finer than 3,000 triangles can carry, and the feet look a little different from behind"
+  ],
+  "change": [
+   "Keep the big shapes: paws, duck, shower, door, clod with roots"
+  ],
+  "on": "2027-01-02",
+  "marks": {
+   "recognise": 10.0,
+   "brief": 9.0,
+   "style": 9.5,
+   "design": 9.5,
+   "build": 8.5,
+   "clean": 8.5
+  },
+  "stamp": "0e2a75589aa8"
+ },
+ "Concept_Huge_Colossus_Sheet.png": {
+  "kind": "creature",
+  "by": "Claude Code",
+  "faults": [
+   "The head sits at one side although the camp is in the middle, a hand has five fingers and the fist four, and the hanging moss is finer than the budget"
+  ],
+  "change": [
+   "Use the fist with four fingers, hang the moss in broad clumps"
+  ],
+  "on": "2027-01-02",
+  "marks": {
+   "recognise": 9.5,
+   "brief": 9.0,
+   "style": 9.5,
+   "design": 9.0,
+   "build": 8.5,
+   "clean": 8.5
+  },
+  "stamp": "3fea306694aa"
+ },
+ "Concept_Huge_Plant_Sheet.png": {
+  "kind": "creature",
+  "by": "Claude Code",
+  "faults": [
+   "The flowers on the plant have closed eyes and the single one open ones, the face runs on a curved stem that cannot be put together from straight pieces, and the fringe still hangs like a row"
+  ],
+  "change": [
+   "Give every leaf of the fringe its own way, and open eyes for the flower that is awake"
+  ],
+  "on": "2027-01-02",
+  "marks": {
+   "recognise": 9.5,
+   "brief": 8.5,
+   "style": 9.0,
+   "design": 9.0,
+   "build": 8.5,
+   "clean": 8.5
+  },
+  "stamp": "5bd9663008cd"
  }
 }
