@@ -13,6 +13,7 @@ local Icons = require(Client:WaitForChild("Icons"))
 local Kit = require(Client:WaitForChild("Kit"))
 local Ui = require(Client:WaitForChild("Ui"))
 
+local Modes = require(game:GetService("ReplicatedStorage"):WaitForChild("Common"):WaitForChild("Modes"))
 local PartyView = {}
 local make, CUT = Ui.make, Kit.CUT
 local CENTER = Enum.TextXAlignment.Center
@@ -115,7 +116,12 @@ function PartyView.new(gui: ScreenGui, act: Ui.Actions): Ui.View
 	local create = Kit.press(form, "CREATE PARTY", 334, 378, 250, 60, CUT.Coral, CUT.White, 32, act.create, nil, -1.5)
 	create.key.Name = "Create"
 	Kit.art(form, "CrewClaw", -8, 206, 132, 105)
-	Kit.art(form, "CrewPencil", 700, 344, 106, 102)
+	local modeKey = Kit.press(form, "", 660, 292, 158, 98, CUT.Sun, CUT.Ink, 18, act.pickMode, nil, -2)
+	modeKey.key.Name = "Mode"
+	Kit.text(modeKey.face, PartyText.Mode .. "  >", 5, 4, 148, 20, 15, CUT.Teal, CENTER, Kit.BOLD)
+	local modeName = Kit.text(modeKey.face, "", 4, 24, 150, 26, 19, CUT.Ink, CENTER, Kit.COMIC)
+	local line = Kit.text(modeKey.face, "", 8, 51, 142, 42, 15, CUT.Ink, CENTER, Kit.PLAIN)
+	line.TextWrapped, line.TextTruncate = true, Enum.TextTruncate.None
 	-- A note stuck on the side: the contract of the day instead of an own one
 	local today = Kit.press(form, "", 706, 150, 106, 118, CUT.Lilac, CUT.Ink, 15, act.pickDaily, nil, 3)
 	today.key.Name = "Daily"
@@ -242,6 +248,9 @@ function PartyView.new(gui: ScreenGui, act: Ui.Actions): Ui.View
 			key.tick.base.Visible = on
 		end
 		rule.Text = (PartyText.Access :: any)[model.access].line
+		local mode = Modes.find(model.mode, game:GetService("RunService"):IsStudio()) or Modes.Endless
+		modeName.Text, line.Text = mode.name:upper(), mode.line
+		create.set(not mode.unfinished, if mode.unfinished then PartyText.Preview else "CREATE PARTY")
 		today.set(true, nil, if model.daily then CUT.Lilac else PALE)
 		todayTick.base.Visible = model.daily
 	end
@@ -254,7 +263,7 @@ function PartyView.new(gui: ScreenGui, act: Ui.Actions): Ui.View
 		capsule.Text = model.roomName
 		stubTitle.Text, stubClock.Text = words.title, if moving then words.line else PartyText.clock(model.seconds)
 		stubClock.TextSize = if moving then 27 else 40
-		chip.Text = if model.daily then PartyText.DailyChip else (PartyText.Access :: any)[model.access].title
+		chip.Text = if model.daily then PartyText.DailyChip elseif model.mode == "Quick" then "QUICK" else (PartyText.Access :: any)[model.access].title
 		count.Text = `{#model.members} OF {model.max}`
 		for k, place in seats do
 			local member = model.members[k]
@@ -310,7 +319,7 @@ end
 -- To look at it without a server: PartyView.example(gui, "form"), "daily", "party", "guest", "moving", "invite" or "notice". people are real user IDs.
 function PartyView.example(gui: ScreenGui, which: string?, people: { number }?): Ui.View
 	local none = function() end
-	local view = PartyView.new(gui, { pickMax = none, pickAccess = none, pickDaily = none, create = none, start = none, leave = none, invite = none } :: any)
+	local view = PartyView.new(gui, { pickMax = none, pickAccess = none, pickDaily = none, pickMode = none, create = none, start = none, leave = none, invite = none } :: any)
 	local ids, names = people or { 1, 2, 3 }, { "Mint", "Pickle", "AVeryLongDisplayName", "Waffle" }
 	local kind = which or "form"
 	local members = {}

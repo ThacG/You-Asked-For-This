@@ -4,6 +4,7 @@ Add new entries at the top. To reverse one, add an entry that explains why.
 
 | Date | Decision | Reason |
 | --- | --- | --- |
+| 2027-01-02 | Quick shift uses the existing reserved-server ticket for mode and the existing desk, run phases and Encore. Small means a single floor on an outdoor grid of at most eight by eight cells. | The ticket is authoritative on returns. The smaller grid and measured route give a clock the crew can see before voting. |
 | 2027-01-02 | After a failed contract the crew writes one excuse together, once per run. A good one lets the run go on and only costs the pay of that contract. Hiring monsters is put aside. | Thac |
 | 2027-01-02 | Items and abilities are bought with game money from a certain level on and work in a run. Places stay open for everybody. | Thac wants levels to unlock something that matters |
 | 2027-01-02 | `/start` runs around the clock until `/stop`, with at most 5 helpers. When the list is empty it goes on with new words. | Thac |

@@ -13,6 +13,8 @@ local Client = script.Parent.Parent
 local Kit = require(Client:WaitForChild("Kit"))
 local Ui = require(Client:WaitForChild("Ui"))
 
+local Modes = require(ReplicatedStorage:WaitForChild("Common"):WaitForChild("Modes"))
+local studio = game:GetService("RunService"):IsStudio()
 local PartyController = {}
 local me = Players.LocalPlayer
 
@@ -20,7 +22,7 @@ local states: Instance
 local view: Ui.View?
 local screen: ScreenGui?
 local invited: { [number]: { state: string, again: number? } } = {} -- what the server said about those we asked, again: server time
-local form = { room = 0, max = RoomConfig.MaxPlayers, access = "Public", daily = false }
+local form = { room = 0, max = RoomConfig.MaxPlayers, access = "Public", mode = "Endless", daily = false }
 local shown, wait = "", 0
 
 local function myRoom(): (number?, Instance?)
@@ -36,7 +38,7 @@ end
 local function read(): Ui.Model
 	local id, value = myRoom()
 	if not id or not value then
-		return { kind = "none", roomName = "", phase = "Open", isHost = false, max = 0, access = "Public", daily = false, members = {}, guests = {}, seconds = 0 }
+		return { kind = "none", roomName = "", phase = "Open", isHost = false, max = 0, access = "Public", mode = "Endless", daily = false, members = {}, guests = {}, seconds = 0 }
 	end
 	local phase, hostId = value:GetAttribute("State"), value:GetAttribute("HostId")
 	local members: { Ui.Member } = {}
@@ -46,7 +48,7 @@ local function read(): Ui.Model
 		table.insert(members, { id = userId, name = if player then player.DisplayName else "…", host = userId == hostId, you = userId == me.UserId, level = if player then player:GetAttribute("Level") else nil })
 	end
 	if form.room ~= id then
-		form = { room = id, max = RoomConfig.MaxPlayers, access = "Public", daily = me:GetAttribute("WantDaily") == true } -- they came from the screen of the day
+		form = { room = id, max = RoomConfig.MaxPlayers, access = "Public", mode = "Endless", daily = me:GetAttribute("WantDaily") == true } -- they came from the screen of the day
 		me:SetAttribute("WantDaily", nil)
 		invited = {}
 	end
@@ -79,6 +81,7 @@ local function read(): Ui.Model
 		isHost = hostId == me.UserId,
 		max = if isForm then form.max else value:GetAttribute("Max"),
 		access = if isForm then form.access else value:GetAttribute("Access"),
+		mode = if isForm then form.mode else value:GetAttribute("Mode"),
 		daily = if isForm then form.daily else value:GetAttribute("Daily") == true,
 		members = members,
 		guests = guests,
@@ -128,12 +131,21 @@ local actions: Ui.Actions = {
 		form.access = access
 		refresh()
 	end,
+	pickMode = function()
+		local current = Modes.find(form.mode, studio) or Modes.Endless
+		local index = table.find(Modes.List, current) or 1
+		local nextMode = Modes.List[index % #Modes.List + 1]
+		form.mode = if nextMode.unfinished and not studio then "Endless" else nextMode.id
+		form.daily = false
+		refresh()
+	end,
 	pickDaily = function()
+		form.mode = "Endless"
 		form.daily = not form.daily
 		refresh()
 	end,
 	create = function()
-		send("Create", form.max, form.access, form.daily)
+		if Modes.find(form.mode) then send("Create", form.max, form.access, form.daily, form.mode) end
 	end,
 	start = function()
 		send("Start")

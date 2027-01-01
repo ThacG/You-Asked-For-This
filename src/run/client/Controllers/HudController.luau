@@ -15,6 +15,7 @@ local Hardware = require(Client:WaitForChild("Hardware"))
 local Icons = require(Client:WaitForChild("Icons"))
 local Shop = require(ReplicatedStorage:WaitForChild("Common"):WaitForChild("Shop"))
 local Kit = require(Client:WaitForChild("Kit"))
+local Ballot = require(Client:WaitForChild("Ballot"))
 local Mutations = require(ReplicatedStorage:WaitForChild("Common"):WaitForChild("Mutations"))
 local MoodController = require(script.Parent:WaitForChild("MoodController"))
 local RunConfig = require(ReplicatedStorage:WaitForChild("Run"):WaitForChild("RunConfig"))
@@ -304,7 +305,7 @@ local function crewState(mate: any, phase: string): (string, Color3, string?)
 	local after = if phase == "Ended" then State.list("After") else nil
 	if after and mate.here then -- the run is over, and everybody sees who goes on
 		local choice = after.picks[tostring(mate.id)]
-		return if choice == "Again" then "ANOTHER RUN" elseif choice == "Lobby" then "TO THE LOBBY" else "THINKING", if choice == "Again" then Kit.MINT elseif choice == "Lobby" then GREY else Kit.YELLOW, if choice == "Again" then "Tick" elseif choice == "Lobby" then "House" else nil
+		return if choice == "Again" then (if State.get("Mode") == "Quick" then "ANOTHER SHIFT" else "ANOTHER RUN") elseif choice == "Lobby" then "TO THE LOBBY" else "THINKING", if choice == "Again" then Kit.MINT elseif choice == "Lobby" then GREY else Kit.YELLOW, if choice == "Again" then "Tick" elseif choice == "Lobby" then "House" else nil
 	elseif not mate.here then
 		return "AWAY", GREY, nil
 	elseif mate.down and mate.saved then
@@ -324,7 +325,7 @@ end
 
 local function drawCrew(phase: string)
 	local crew = State.list("Crew") or {}
-	crewList.Visible = #crew > 0 and (phase ~= "Ended" or State.list("After") ~= nil) and phase ~= "Reveal" and not HudController.ShelfOpen
+	crewList.Visible = #crew > 0 and (phase ~= "Ended" or State.list("After") ~= nil) and phase ~= "Reveal" and phase ~= "Ballot" and not HudController.ShelfOpen
 	for i, row in rows do
 		local mate = crew[i]
 		row.base.Visible = mate ~= nil
@@ -744,6 +745,8 @@ local function drawEnding(phase: string)
 	local open = choice ~= nil and mine ~= "Lobby"
 	;(toLobby.Parent :: Frame).Visible, (another.Parent :: Frame).Visible = open, open
 	local lamps = if choice and choice.here > 1 then choice.here * 22 + 10 else 0
+	again.TextSize = if lamps > 0 and State.get("Mode") == "Quick" then 22 else 27
+	again.Text = if State.get("Mode") == "Quick" then "ANOTHER SHIFT" else RunText.After.Again
 	again.Size = UDim2.new(1, -36 - lamps, 1, 0)
 	local going = 0
 	for _, one in if choice then choice.picks else {} do
@@ -855,7 +858,7 @@ local function draw()
 	if phase == "Ended" then
 		toast.Visible = false
 	end
-	strip.Visible = phase ~= "Ended" and phase ~= "Reveal" -- the printed contract needs the room
+	strip.Visible = phase ~= "Ended" and phase ~= "Reveal" and phase ~= "Ballot" -- the printed contract needs the room
 	goal.Text, detail.Text = goalText(phase, State.list("Sheet"))
 	drawCrew(phase)
 	drawCarry(phase)
@@ -931,6 +934,7 @@ function HudController.Start()
 	buildCrew()
 	buildCarry()
 	buildVote()
+	Ballot.start()
 	buildEnding()
 	buildToast()
 	bindHands()

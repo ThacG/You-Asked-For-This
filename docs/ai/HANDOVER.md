@@ -1,5 +1,9 @@
 # Agent handover
 
+## Quick shift, 2 January 2027
+
+Quick shift lives on feature/quick-shift. In a private run place set Workspace.DevMode to Quick for practice. Check pad signs, reconnect, phone and controller voting, actual seat-to-door times and the second shift. Compare the slips with assets/previews/Concept_Paper_A.jpg. The existing click and reveal sounds are reused.
+
 Codex and Claude Code alternate on this repository. When one reaches its usage limit, the other continues. [AGENTS.md](../../AGENTS.md) governs both. Keep only the latest session here and move lasting evidence to [current state](CURRENT_STATE.md).
 
 ## Taking over

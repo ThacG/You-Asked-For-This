@@ -1,5 +1,9 @@
 # Current state · 1 January 2027
 
+## Quick shift, 2 January 2027
+
+Implemented the mode catalogue, host choice, saved ticket, Quick ballot, one-contract settlement and another shift. See GAME_RULES for map selection and timings. Lune measured 200 trios for each crew size. All 2,400 offers across eight places printed 300 seconds. The quick suite reuses route measurements for identical place and seed pairs across crew sizes. The modes, run, party, ages and objectives suites passed, including 1,620 objective rounds. The compiler accepted 445 scripts. No Studio, upload or production verification in this worktree.
+
 ## Current playable
 
 One server-built supermarket, one capture mechanic and 16 deterministic combinations of objective label, bird, hazard and timer. Extraction by one player can complete the contract for the group. The design backlog is future work. The Boss's Desk lobby is built in a private local place and is not part of the game yet. The Scrapyard Launchpad lobby was dropped by Thac.

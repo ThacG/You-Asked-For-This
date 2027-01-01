@@ -1058,6 +1058,15 @@ end
 later("trapservice", function(test) -- the server side of the company traps on the pretend server
 	return test(theatre, load(`{RUN}/Traps.luau`))
 end)
+later("quick", function(test)
+	return test(load(`{SERVER}/Quick.luau`), load(`{SERVER}/Desk.luau`), load("src/shared/Contract.lua"),
+		load(`{RUN}/RunConfig.luau`), load(`{RUN}/Blanks.luau`), load(`{RUN}/Fit.luau`), load(`{RUN}/Unfinished.luau`),
+		load(`{SERVER}/Open/Lands.luau`), load(`{RUN}/Places.luau`), load(field))
+end)
+later("modes", function(test)
+	return test(load("src/common/shared/Modes.luau"), load("src/lobby/server/Party.luau"),
+		load(`{SERVER}/Run.luau`), load(`{RUN}/RunConfig.luau`), load(`{SERVER}/Encore.luau`))
+end)
 later("party", function(test)
 	return test(load("src/lobby/server/Party.luau"))
 end)

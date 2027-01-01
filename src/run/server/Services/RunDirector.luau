@@ -75,7 +75,11 @@ local function clock(): number
 end
 
 local desk = Desk.new(Contract, RunConfig, Blanks, Fit)
+local Quick = require(script.Parent.Parent.Quick)
 local compose = desk.compose
+function desk.quick(seed: number, count: number)
+	return Quick.roll(compose, seed, count)
+end
 function desk.compose(...: any): any
 	return Extras.swap(compose(...), run)
 end
@@ -559,7 +563,7 @@ local function build(sheet: any)
 			if sheet.extra then -- whatever the Extras wanted does not work here, so it becomes an ordinary contract
 				sheet.extra, sheet.monster, sheet.seconds, sheet.spec.target = nil, nil, RunConfig.ContractTime, "Chicken"
 			end
-			if try > 6 then
+			if try > 6 and not sheet.quickTime then
 				sheet.spec.location = "Supermarket" -- the plainest place there is
 			end
 		end
@@ -610,7 +614,7 @@ local function step()
 		end
 		Guard.wait("Save", saveHere)
 		build(current.sheet)
-		if current.depth == 1 then
+		if current.depth == 1 and not current.mode.ballot then
 			holdUntil = now + RunConfig.LoadWait
 		else
 			Run.ready(current)
@@ -628,6 +632,7 @@ local function step()
 	elseif event == "vote" or event == "reveal" then
 		saveHere()
 		if event == "reveal" then
+			StateService.Set("Offers", nil)
 			funnel(current, "Dealt")
 		end
 	elseif event == "returned" or event == "failed" then
@@ -836,6 +841,7 @@ end
 
 local function board(new: Run.Run, items: { Ledger.Item }, tally: any)
 	why, holdUntil, met, score = nil, nil, {}, {}
+	if new.offers then new.notes.ballotSeed = new.seed end
 	Tally.start(tally)
 	CarryService.Reset()
 	ContractService.Unload()
@@ -854,6 +860,8 @@ local function board(new: Run.Run, items: { Ledger.Item }, tally: any)
 	choices.Deeper.Triggered:Connect(function(player)
 		vote(player, "Deeper")
 	end)
+	StateService.SetTable("Offers", new.offers)
+	StateService.Set("Mode", new.mode.id)
 	StateService.Set("Capsule", new.capsule)
 	StateService.Set("RunId", new.id)
 	StateService.Set("Ending", nil)
@@ -894,14 +902,14 @@ local function resume(id: string): boolean
 		return false
 	end
 	local saved = record.run
-	local new = if saved.fresh then Run.new(RunConfig, desk, id, saved.capsule, saved.crew, saved.seed, clock(), if Daily.open(saved.daily, clock()) then saved.daily else nil) else Run.load(RunConfig, desk, saved, clock())
+	local new = if saved.fresh then Run.new(RunConfig, desk, id, saved.capsule, saved.crew, saved.seed, clock(), if Daily.open(saved.daily, clock()) then saved.daily else nil, saved.mode) else Run.load(RunConfig, desk, saved, clock())
 	board(new, record.items, record.tally)
 	save("Running")
 	return true
 end
 
 -- Studio has no lobby in front of this place, so whoever is here gets a ticket.
--- Workspace attributes for testing: DevCrew (players to wait for), DevCapsule, DevSeed.
+-- Workspace attributes for testing: DevCrew (players to wait for), DevCapsule, DevSeed, DevMode.
 local function practice()
 	while #Players:GetPlayers() < (workspace:GetAttribute("DevCrew") or 1) do
 		task.wait(0.2)
@@ -912,7 +920,7 @@ local function practice()
 	end
 	local seed = workspace:GetAttribute("DevSeed") or os.time() % 100000
 	local id = `practice-{seed}-{math.floor(clock())}`
-	Records.open(id, workspace:GetAttribute("DevCapsule") or "Stapler", ids, seed, clock(), if workspace:GetAttribute("DevDaily") then Daily.day(clock()) else nil)
+	Records.open(id, workspace:GetAttribute("DevCapsule") or "Stapler", ids, seed, clock(), if workspace:GetAttribute("DevDaily") then Daily.day(clock()) else nil, nil, workspace:GetAttribute("DevMode"))
 	resume(id)
 end
 
@@ -989,7 +997,9 @@ local function onward(last: Run.Run)
 	local id = HttpService:GenerateGUID(false)
 	local daily = if last.daily and Daily.open(last.daily, clock()) then last.daily else nil
 	local ok, problem = pcall(function()
-		Records.open(id, last.capsule, crew_, math.random(1, 99999), clock(), daily, home)
+		local seed = math.random(1, 99999)
+		if last.mode.ballot and seed == last.notes.ballotSeed then seed += 1 end
+		Records.open(id, last.capsule, crew_, seed, clock(), daily, home, last.mode.id)
 		if home ~= "" then
 			Records.follow(home, id)
 		end

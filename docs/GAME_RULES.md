@@ -2,7 +2,19 @@
 
 What is true in the game today, on one page. The numbers come from the code, and the last table names the file behind each one. Something marked **in work** is decided but not in the game yet.
 
+## Modes
+
+The leader picks the mode when creating a party. Everyone can see it above the pad. The crew stays in that mode after a disconnect or another shift. Levels, money, items, abilities and the index carry across modes. Endless is the usual run and the default for older tickets. The contract of the day stays a separate choice on the Endless form. Monster shift and Story are previews in Studio only.
+
+**Quick shift** is one contract for one to four people. Head office offers three finished contracts in different places. Vote for easy, medium or hard within 10 seconds. You may change your vote. Only votes from people still aboard count. A tie goes to the easier choice and no votes means easy. There is no writing and no vote to go deeper.
+
+- The three slips show the job, place, monster, problems, difficulty out of 10, pay, clock and crew votes. They use the ordinary contract rules at depths 1, 2 and 3 respectively, including experience and the extra problem at depth 3.
+- The small maps are one-floor outdoor layouts up to eight by eight squares of 40 studs. The finished places that qualify are Beach, Forest, Desert, Graveyard, Farm, Moon, Underwater and Volcano. The clock uses the generated route to the farthest point and back with one minute for the task and any lock. It runs for five to six minutes. Even an extension stops at six minutes from opening. Overtime is left off these slips.
+- From the first seat allow up to six seconds to board, ten to vote, two to show the winning slip and three to travel. The opening target is within 30 seconds, including map building. The whole shift aims for five to eight minutes. At the end each player chooses ANOTHER SHIFT for a new ballot with those staying, or LOBBY.
+
 ## A run
+
+These steps describe Endless.
 
 1. One to four players board a capsule. The mouse stays locked until everybody is ready.
 2. The crew fills in a contract in 20 seconds: a thing, a place, a monster and a problem. Words the game does not know become the closest thing it has.
