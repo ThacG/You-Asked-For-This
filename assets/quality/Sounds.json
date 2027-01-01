@@ -8342,7 +8342,37 @@
   "words": "turning a page",
   "like": "ContractStamp",
   "brief": "one page of a ring binder is turned",
-  "kin": []
+  "kin": [],
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-01",
+   "listened": true,
+   "redo": "",
+   "hearings": 1,
+   "stamp": "b56a35826ead",
+   "mark": 8.0,
+   "marks": {
+    "recognise": 8.1,
+    "mood": 7.7,
+    "body": 8.0,
+    "shape": 8.1,
+    "clean": 8.3
+   },
+   "heard": "a stiff page flipping over",
+   "good": "distinct rustle and landing",
+   "improve": "add subtle metallic movement around the rings"
+  },
+  "heard": {
+   "on": "2027-01-01",
+   "stamp": "b56a35826ead",
+   "marks": {
+    "recognise": 9,
+    "loud": 9.5,
+    "real": 9.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
  },
  "PageFlip3": {
   "kind": "sound",
@@ -11402,12 +11432,12 @@
    "rocks falling"
   ],
   "heard": {
-   "on": "2026-12-30",
-   "stamp": "be46b96e0931",
+   "on": "2027-01-01",
+   "stamp": "8bce002df751",
    "marks": {
-    "recognise": 9.5,
+    "recognise": 9,
     "loud": 9.5,
-    "real": 9.5,
+    "real": 7.5,
     "clean": 9.5
    },
    "faults": []
@@ -11415,20 +11445,21 @@
   "judge": {
    "by": "Astra",
    "on": "2027-01-01",
-   "stamp": "be46b96e0931",
    "listened": true,
-   "mark": 6.1,
+   "redo": "",
+   "hearings": 1,
+   "stamp": "8bce002df751",
+   "mark": 8.1,
    "marks": {
-    "recognise": 5.3,
-    "mood": 7.2,
-    "body": 5.1,
-    "shape": 6.8,
-    "clean": 8.1
+    "recognise": 8.2,
+    "mood": 8.1,
+    "body": 7.7,
+    "shape": 8.4,
+    "clean": 7.9
    },
-   "heard": "glass bottles clinking and breaking",
-   "good": "distinct fragment detail",
-   "improve": "replace bright ringing with chunky ceramic impacts",
-   "redo": ""
+   "heard": "pottery smashing with pieces tumbling",
+   "good": "excellent staggered settling",
+   "improve": "give the initial fracture more low-mid weight"
   }
  },
  "SmashShelf": {
@@ -11702,13 +11733,73 @@
   "kind": "sound",
   "words": "one boot step in deep snow",
   "like": "PadStep",
-  "kin": []
+  "kin": [],
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-01",
+   "listened": true,
+   "redo": "",
+   "hearings": 1,
+   "stamp": "e204463ecc70",
+   "mark": 8.1,
+   "marks": {
+    "recognise": 8.3,
+    "mood": 7.9,
+    "body": 8.0,
+    "shape": 8.1,
+    "clean": 8.0
+   },
+   "heard": "boot crunching through snow",
+   "good": "distinct compression and scatter",
+   "improve": "add a subtle deeper sinking creak"
+  },
+  "heard": {
+   "on": "2027-01-01",
+   "stamp": "e204463ecc70",
+   "marks": {
+    "recognise": 9,
+    "loud": 9.5,
+    "real": 9.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
  },
  "SnowStep2": {
   "kind": "sound",
   "words": "one boot step in deep snow",
   "like": "PadStep",
-  "kin": []
+  "kin": [],
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-01",
+   "listened": true,
+   "redo": "",
+   "hearings": 1,
+   "stamp": "a55e5be0cec5",
+   "mark": 8.0,
+   "marks": {
+    "recognise": 8.3,
+    "mood": 8.0,
+    "body": 7.6,
+    "shape": 7.8,
+    "clean": 8.3
+   },
+   "heard": "boot crunching through crusted snow",
+   "good": "crisp granular crunch",
+   "improve": "deepen the settling compression"
+  },
+  "heard": {
+   "on": "2027-01-01",
+   "stamp": "a55e5be0cec5",
+   "marks": {
+    "recognise": 8,
+    "loud": 9.5,
+    "real": 9.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
  },
  "SnowStep3": {
   "kind": "sound",
