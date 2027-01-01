@@ -10,6 +10,7 @@ local AirportActs = require(script.Parent.Parent.AirportActs)
 local ArcticActs = require(script.Parent.Parent.ArcticActs)
 local CandyActs = require(script.Parent.Parent.CandyActs)
 local VolcanoActs = require(script.Parent.Parent.VolcanoActs)
+local CruiseActs = require(script.Parent.Parent.CruiseActs)
 local DeepActs = require(script.Parent.Parent.DeepActs)
 local MoonActs = require(script.Parent.Parent.MoonActs)
 local JungleActs = require(script.Parent.Parent.JungleActs)
@@ -650,7 +651,7 @@ local tools = {
 	end,
 	refloat = refloat,
 }
-for _, more in { PlaceActs, OpenActs, FarmActs, CastleActs, ArcticActs, HotelActs, CandyActs, VolcanoActs, DeepActs, MoonActs, AirportActs, JungleActs, PoolActs, ZooActs } do
+for _, more in { PlaceActs, OpenActs, FarmActs, CastleActs, ArcticActs, HotelActs, CandyActs, VolcanoActs, DeepActs, MoonActs, AirportActs, JungleActs, PoolActs, ZooActs, CruiseActs } do
 	for only, act in more(tools) do
 		acts[only] = act
 	end

@@ -94,6 +94,13 @@ return function(run: any, server: any, from: number, to: number): string
 					check(`a {name} is in reach`, near(one.x, one.z, if name == "swan" then 6 elseif name == "stage" then 15 else 7), `{one.x} {one.z}`)
 				end
 			end
+			for name, list in { lift = net.lift, pump = net.pumps, stage = { net.stage }, guest = { net.guest }, wheel = { net.wheel } } :: { [string]: { any } } do
+				for _, one in list do -- its front looks into the room, and not at a wall
+					local thing = one.thing and plan.things[one.thing]
+					local room, x, z = plan.rooms[one.room], one.x - math.sin(one.turn) * 3, one.z + math.cos(one.turn) * 3
+					check(`the front of a {name} looks into its room`, math.abs(x - room.box.x) < room.box.w / 2 - 1 and math.abs(z - room.box.z) < room.box.d / 2 - 1, `{one.x} {one.z} {one.turn} {thing and thing.kind}`)
+				end
+			end
 			for _, room in plan.rooms do
 				if room.wide and room.kind ~= "Stairs" then
 					local found = false

@@ -963,7 +963,7 @@ local function dress(random: Random, rooms: { Room }, links: { Link }, walls: { 
 			local way = DIRS[back]
 			for _, piece in role.great :: { any } do
 				local u, v, face = piece[2], piece[3] - 40, DIRS[(back + (piece[4] or 0)) % 4]
-				if role.clear and way[1] ~= 0 then
+				if (role.clear or role.low) and way[1] ~= 0 then
 					u = -u -- so that a piece turned towards the middle stays turned there, whichever wall is the back
 				end
 				add(piece[1], box.x + way[1] * v + way[2] * u, box.z + way[2] * v + way[1] * u, face[1], face[2], not piece[5])
