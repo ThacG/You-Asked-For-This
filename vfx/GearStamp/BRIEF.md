@@ -6,7 +6,7 @@ Ability 2 of the [effect plan](../../docs/plans/ABILITY_EFFECTS.md). Picture: as
 
 **Feelings.** Who did that, oh no, WHAM, and then the pleased little nod of somebody who has filed something.
 
-**Format.** 3.2 s, and the dry print stays 2 s longer. 14 studs wide and 20 high, four avatars tall, 16 and 19 wide in the higher grades. Everybody near sees it, the caster keeps camera and controls.
+**Format.** 3.2 s, and the print stays 3.7 s longer, readable from the side it came from. 14 studs wide and 20 high, four avatars tall, 16 and 19 wide in the higher grades. Everybody near sees it, the caster keeps camera and controls.
 
 **Colour jobs.** Red is only the dashed frame, and it is gone at the hit. Charcoal is shadow, cracks and outline. Violet (6B3FD4) is stamping ink: a dark hint while it hangs, its full colour for the first time at the hit. Ivory is the rim of light along the floor at the hit. Mint is one small tick at the very end.
 
@@ -18,7 +18,7 @@ Ability 2 of the [effect plan](../../docs/plans/ABILITY_EFFECTS.md). Picture: as
 | 0.90 HIT | The break | Down in 0.06 s, drawn long, then squashed to seven tenths, then it settles. One ink frame for the caster. The floor drops a hand deep, eight slabs of the real floor jump up round it, unevenly and higher away from the caster. Ink shoots out of four gaps of different width. Ivory light runs along the floor and dies in four steps. The nearest wall gets a splash. |
 | 1.15 | It makes sure | Two twists of 6 degrees. The slabs grind along. |
 | 1.55 | Back | It lifts, slowly at first, because the ink holds on: four strings stretch, get thin and snap one after another. It leaves through its blot. APPROVED lies there, wet and shining. |
-| 2.2 to 5.3 | It ages | The print dries dark, the slabs sink back in their own order, flakes come off. At 2.4 a small mint tick pops up, tilts its head and goes out. |
+| 2.2 to 6.9 | It ages | The print dries dark, the slabs sink back in their own order, flakes come off. At 2.4 a small mint tick pops up, tilts its head and goes out. |
 
 **Under a low ceiling** the blot is on the ceiling, and the handle is only as long as the room is high.
 

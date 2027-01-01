@@ -979,5 +979,94 @@
    "clean": 8.5
   },
   "before": []
+ },
+ "effect/GearStamp": {
+  "kind": "effect",
+  "by": "Claude Code",
+  "picture": "assets/previews/Concept_Effect_GearStamp_A.png",
+  "faults": [
+   "On terrain the slabs are plainer than the ground around them"
+  ],
+  "shots": [
+   "assets/previews/Effect_GearStamp_1.jpg",
+   "assets/previews/Effect_GearStamp_2.jpg",
+   "assets/previews/Effect_GearStamp_3.jpg",
+   "assets/previews/Effect_GearStamp_4.jpg"
+  ],
+  "on": "2027-01-02",
+  "marks": {
+   "match": 9.0,
+   "story": 9.2,
+   "timing": 9.2,
+   "readable": 9.0,
+   "clean": 9.0
+  },
+  "before": []
+ },
+ "effect/GearOvertime": {
+  "kind": "effect",
+  "by": "Claude Code",
+  "picture": "assets/previews/Concept_Effect_GearOvertime_A.png",
+  "faults": [
+   "The tape curls less than in the picture"
+  ],
+  "shots": [
+   "assets/previews/Effect_GearOvertime_1.jpg",
+   "assets/previews/Effect_GearOvertime_2.jpg",
+   "assets/previews/Effect_GearOvertime_3.jpg"
+  ],
+  "on": "2027-01-02",
+  "marks": {
+   "match": 8.8,
+   "story": 9.0,
+   "timing": 9.0,
+   "readable": 9.0,
+   "clean": 8.8
+  },
+  "before": []
+ },
+ "effect/GearStapler": {
+  "kind": "effect",
+  "by": "Claude Code",
+  "picture": "assets/previews/Concept_Effect_GearItems_A.png",
+  "faults": [
+   "From afar the chain and its hook are thin"
+  ],
+  "shots": [
+   "assets/previews/Effect_GearStapler_1.jpg",
+   "assets/previews/Effect_GearStapler_2.jpg",
+   "assets/previews/Effect_GearStapler_3.jpg"
+  ],
+  "on": "2027-01-02",
+  "marks": {
+   "match": 8.6,
+   "story": 8.6,
+   "timing": 9.0,
+   "readable": 8.4,
+   "clean": 8.8
+  },
+  "before": []
+ },
+ "effect/GearWrap": {
+  "kind": "effect",
+  "by": "Claude Code",
+  "picture": "assets/previews/Concept_Effect_GearItems_A.png",
+  "faults": [
+   "The bands look a little dull in warm evening light"
+  ],
+  "shots": [
+   "assets/previews/Effect_GearWrap_1.jpg",
+   "assets/previews/Effect_GearWrap_2.jpg",
+   "assets/previews/Effect_GearWrap_3.jpg"
+  ],
+  "on": "2027-01-02",
+  "marks": {
+   "match": 8.5,
+   "story": 8.8,
+   "timing": 9.0,
+   "readable": 8.6,
+   "clean": 8.3
+  },
+  "before": []
  }
 }

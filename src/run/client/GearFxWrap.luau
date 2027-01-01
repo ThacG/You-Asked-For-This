@@ -26,18 +26,34 @@ local function root(player: Player): BasePart?
 	return player.Character and player.Character:FindFirstChild("HumanoidRootPart") :: BasePart?
 end
 
+-- How much there is to wrap: how wide somebody is with both arms against a plain body of 4 studs, how far the soles are below the middle, and
+-- how high the shoulders are above the soles.
+type Fit = { wide: number, sole: number, high: number }
+local PLAIN: Fit = { wide = 1, sole = 3, high = 4 }
+local function measure(player: Player?): Fit
+	local character = player and player.Character
+	local body, chest = player and root(player), character and (character:FindFirstChild("UpperTorso") or character:FindFirstChild("Torso")) :: BasePart?
+	local arm = character and (character:FindFirstChild("RightUpperArm") or character:FindFirstChild("Right Arm")) :: BasePart?
+	local human = character and character:FindFirstChildOfClass("Humanoid")
+	if not body or not chest or not arm or not human then
+		return PLAIN
+	end
+	local sole = body.Size.Y / 2 + (if chest.Name == "Torso" then 2 else human.HipHeight)
+	return { wide = math.clamp((chest.Size.X + arm.Size.X * 2) / 4, 0.4, 2.5), sole = sole, high = math.clamp(sole + body.CFrame:PointToObjectSpace(chest.Position).Y + chest.Size.Y / 2, 1.5, 9) }
+end
+
 -- Where a sheet belongs on a body. round: how much air is in it.
-local function place(one: Sheet, body: CFrame, round: number, slips: number): CFrame
-	local tall = if one.row == 1 then -1.5 else 0.1
+local function place(one: Sheet, body: CFrame, round: number, slips: number, fit: Fit): CFrame
+	local tall = fit.high * (if one.row == 1 then 0.36 else 0.76) - fit.sole
 	local lean = (if one.row == 1 then 0.10 else -0.10) + 0.05 * math.sin(one.turn * 3)
-	return body * CFrame.new(0, tall - slips, 0) * CFrame.Angles(0, one.turn, 0) * CFrame.new(0, 0, -1.72 - round) * CFrame.Angles(lean, 0, if one.row == 1 then 0.16 else -0.11)
+	return body * CFrame.new(0, tall - slips, 0) * CFrame.Angles(0, one.turn, 0) * CFrame.new(0, 0, (-1.72 - round) * fit.wide) * CFrame.Angles(lean, 0, if one.row == 1 then 0.16 else -0.11)
 end
 
 local function put(player: Player, began: number, hits: number, fresh: boolean)
 	local sheets: { Sheet } = {}
 	local edge: { ImageLabel } = {}
 	local model: Fx.Model?
-	local calm = Fx.calm()
+	local calm, fit = Fx.calm(), measure(player)
 	local cast: Fx.Cast
 	cast = Fx.start(`Wrap {player.UserId}`, began, 200, function(t, dt)
 		local body = root(player)
@@ -52,7 +68,7 @@ local function put(player: Player, began: number, hits: number, fresh: boolean)
 				part.Transparency = 1
 				table.insert(sheets, { part = part, foil = { Fx.picture(part, "GearFoil", Enum.NormalId.Front), Fx.picture(part, "GearFoil", Enum.NormalId.Back) }, turn = (i % AROUND + (if row == 2 then 0.5 else 0)) * math.pi * 2 / AROUND, row = row, gone = false, way = Vector3.zero, spin = Vector3.zero, from = CFrame.identity })
 			end
-			model = Fx.model(cast, "GearWrapWorn") -- once it sits, the finished model is worn, and the sheets only carry the glint
+			model = Fx.model(cast, "GearWrapWorn") -- once it sits, the finished model is worn over them, and the glint runs round the sheets
 			local home = player == Players.LocalPlayer and player:FindFirstChild("PlayerGui")
 			if home then -- foil in the two lower corners of the own view
 				local gui = Instance.new("ScreenGui")
@@ -76,8 +92,7 @@ local function put(player: Player, began: number, hits: number, fresh: boolean)
 		local whole = model ~= nil and hits > 0 and (not sits or t > 0.44)
 		if model then
 			local air = if calm then 0 else 0.022 * math.sin(t * 2.1) + (if sits then 0.07 * keys(t, { 0.44, -1, 0.54, 0.6, 0.64, 0 }) else 0)
-			local size = 4.2 / model.size.Y
-			Fx.pose(model, body.CFrame * CFrame.new(0, -3.1, 0), size * (1 + air), size * (1 + air * 0.4), if whole and not own and not far then 0 else 1)
+			Fx.pose(model, body.CFrame * CFrame.new(0, 0.12 * fit.high - fit.sole, 0), (4.5 * fit.wide + 0.2) / model.size.X * (1 + air), 0.86 * fit.high / model.size.Y * (1 + air * 0.4), if whole and not own and not far then 0 else 1)
 		end
 		for i, one in sheets do
 			if not one.gone then
@@ -86,14 +101,14 @@ local function put(player: Player, began: number, hits: number, fresh: boolean)
 				local comes = if sits then over(span(t, starts, starts + 0.16), 2) else 1
 				local tug = if sits then 0.24 * keys(t, { 0.38, 0, 0.43, 1, 0.52, -0.35, 0.6, 0 }) else 0
 				local breath = if calm then 0 else 0.11 * math.sin(t * 2.1 - one.turn * 1.3 + one.row * 1.1)
-				local at = place(one, body.CFrame, (if whole then 1.05 else 0.12) + breath - tug + 1.3 * (1 - comes), 0)
+				local at = place(one, body.CFrame, (if whole then 0.45 else 0.12) + breath - tug + 1.3 * (1 - comes), 0, fit)
 				one.part.CFrame = if comes < 1 and sits then at * CFrame.Angles(0, 1.3 * (1 - comes), 0) else at
-				one.part.Size = V(WIDE * math.max(0.05, comes) * (1 + breath * 0.25), HIGH * (1 + breath * 0.2), 0.06)
+				one.part.Size = V(WIDE * fit.wide * math.max(0.05, comes) * (1 + breath * 0.25), HIGH * fit.high / 4 * (1 + breath * 0.2), 0.06)
 				-- A glint runs round, by making one sheet after the other a little clearer and brighter
 				local round = (t % 3.4) / 0.5 * AROUND
 				local lit = if t > 0.42 then math.max(0, 1 - math.abs(round - one.turn / (math.pi * 2) * AROUND - 0.5)) else 0
 				for _, foil in one.foil do
-					foil.Transparency = if own or far or t < starts then 1 elseif whole then 1 - 0.5 * lit else 0.1 - 0.1 * lit
+					foil.Transparency = if own or far or t < starts then 1 elseif whole then 0.6 - 0.4 * lit else 0.1 - 0.1 * lit
 					foil.Color3 = Color3.new(0.86, 0.92, 0.97):Lerp(Color3.new(1.25, 1.25, 1.2), lit)
 				end
 			end
@@ -135,8 +150,8 @@ function GearFxWrap.Pop(event: any)
 	local scraps: { { part: BasePart, foil: Decal, way: Vector3, turn: number } } = {}
 	local last: BasePart
 	local own = player ~= nil and Fx.own(player)
-	local calm = Fx.calm()
-	local floor = at - UP * 2.95
+	local calm, fit = Fx.calm(), measure(player)
+	local floor = at - UP * (fit.sole - 0.05)
 	local cast: Fx.Cast
 	cast = Fx.start(`Pop {event.who} {left}`, event.when, 1.45, function(t)
 		if not last then
@@ -146,7 +161,7 @@ function GearFxWrap.Pop(event: any)
 					local part = Fx.part(cast, "Foil", V(WIDE, HIGH, 0.06), FOIL)
 					part.Transparency = 1
 					local one = { turn = ((i - 1) % AROUND + (if i > AROUND then 0.5 else 0)) * math.pi * 2 / AROUND, row = (i - 1) // AROUND + 1 } :: any
-					local sits = place(one, stood, 0.12, 0)
+					local sits = place(one, stood, 0.12, 0, fit)
 					local way = (sits.LookVector * V(1, 0, 1)).Unit
 					local side = way:Dot(-blow)
 					table.insert(fling, { part = part, foil = { Fx.picture(part, "GearFoil", Enum.NormalId.Front), Fx.picture(part, "GearFoil", Enum.NormalId.Back) }, from = sits, way = (way * (15 + 7 * Fx.roll(cast.seed, i)) + blow * 8 + UP * (9 + 10 * Fx.roll(cast.seed, i + 9))), spin = V(Fx.roll(cast.seed, i + 3) - 0.5, Fx.roll(cast.seed, i + 5) - 0.5, Fx.roll(cast.seed, i + 7) - 0.5) * 18, late = 0.04 + 0.17 * (1 - side) / 2 })
@@ -275,7 +290,7 @@ function GearFxWrap.Off(event: any)
 		for i, one in sheets do
 			local u = span(t, 0.05 * i, 0.55 + 0.08 * i)
 			local low = if one.row == 1 then 1.5 else 3.5
-			one.part.CFrame = place(one, here.CFrame, -0.15 + 0.5 * u, low * u * u) * CFrame.Angles(-0.9 * u, 0, 0.2 * math.sin(u * 9))
+			one.part.CFrame = place(one, here.CFrame, -0.15 + 0.5 * u, low * u * u, measure(player)) * CFrame.Angles(-0.9 * u, 0, 0.2 * math.sin(u * 9))
 			one.part.Size = V(WIDE, HIGH * (1 - 0.6 * u), 0.06)
 			one.foil.Transparency = 0.1 + 0.9 * soft(span(t, 0.5, 0.88))
 		end

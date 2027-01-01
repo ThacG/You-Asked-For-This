@@ -21,11 +21,11 @@ Everything in the game with its rating, worst first. Written by `scripts/quality
 | [Characters](#characters) | 109 | 8.3 | 109 | 0 | 0 |
 | [Models](#models) | 1414 | 8.2 | 1170 | 0 | 0 |
 | [Screens](#screens) | 36 | 8.7 | 36 | 0 | 0 |
-| [Effects](#effects) | 13 | 8.3 | 13 | 0 | 0 |
+| [Effects](#effects) | 17 | 8.5 | 17 | 0 | 0 |
 | [Film](#film) | 1 | 8.0 | 1 | 0 | 0 |
-| [Sounds](#sounds) | 378 | 8.3 | 374 | 0 | 0 |
+| [Sounds](#sounds) | 411 | 8.3 | 374 | 0 | 33 |
 | [Music](#music) | 26 | 8.1 | 26 | 0 | 0 |
-| [Concept art](#concept-art) | 177 | 9.0 | 177 | 0 | 0 |
+| [Concept art](#concept-art) | 190 | 8.9 | 190 | 0 | 0 |
 
 ## Make these again first
 
@@ -861,9 +861,13 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **8.4** | Desert Sky | the cloud wall stands still until the storm itself comes; far mesas have flat outlines | gate |
 | **8.5** | Capsule Launch | the papers that float in the cabin are plain blocks | gate |
 | **8.6** | Fire | the breath ends in round balls, the picture has tongues with dark smoke | gate |
+| **8.6** | Gear Wrap | The bands look a little dull in warm evening light | gate |
 | **8.6** | Volcano | the steam of the vents is whiter than the rest; the column leans less than in the picture | gate |
 | **8.7** | Desert Storm | the shadows of the wall are greyer than in the picture | gate |
+| **8.7** | Gear Stapler | From afar the chain and its hook are thin | gate |
 | **8.7** | Tornado | the top ends in the open sky, the picture has a cloud there; not seen on a phone | gate |
+| **8.9** | Gear Overtime | The tape curls less than in the picture | gate |
+| **9.1** | Gear Stamp | On terrain the slabs are plainer than the ground around them | gate |
 
 ## Film
 
@@ -879,6 +883,39 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **7.5** | Robot Roll | Astra: remove conspicuous clunk, smooth rotational fluctuations | Astra |
 | **7.7** | Statue Scrape | Astra: reduce mechanical resonance and add crumbling grit | Astra |
 | **7.8** | Snow Roll | Astra: retain more crystalline snow crunch beneath the bass | Astra |
+| **–** | Ba Chosen | nobody has judged it yet | computer |
+| **–** | Ba Print | nobody has judged it yet | computer |
+| **–** | Bw Pip | nobody has judged it yet | computer |
+| **–** | Bw Pop | nobody has judged it yet | computer |
+| **–** | Bw Tug | nobody has judged it yet | computer |
+| **–** | Bw Wrap | nobody has judged it yet | computer |
+| **–** | Ex Miss | nobody has judged it yet | computer |
+| **–** | Ex No | nobody has judged it yet | computer |
+| **–** | Ex Stamp | nobody has judged it yet | computer |
+| **–** | Ex Yes | nobody has judged it yet | computer |
+| **–** | Gs Drop | nobody has judged it yet | computer |
+| **–** | Gs Hook | nobody has judged it yet | computer |
+| **–** | Gs Pull | nobody has judged it yet | computer |
+| **–** | Gs Shoot | nobody has judged it yet | computer |
+| **–** | Gs Twang | nobody has judged it yet | computer |
+| **–** | Ms Pick | nobody has judged it yet | computer |
+| **–** | Ms Saved | nobody has judged it yet | computer |
+| **–** | Ms Swap | nobody has judged it yet | computer |
+| **–** | Ot Go | nobody has judged it yet | computer |
+| **–** | Ot Inhale | nobody has judged it yet | computer |
+| **–** | Ot Pant | nobody has judged it yet | computer |
+| **–** | Ot Punch | nobody has judged it yet | computer |
+| **–** | Ot Rip | nobody has judged it yet | computer |
+| **–** | Ot Tick | nobody has judged it yet | computer |
+| **–** | Rv Print | nobody has judged it yet | computer |
+| **–** | St Bounce | nobody has judged it yet | computer |
+| **–** | St Creak | nobody has judged it yet | computer |
+| **–** | St Grind | nobody has judged it yet | computer |
+| **–** | St Peel | nobody has judged it yet | computer |
+| **–** | St Slam | nobody has judged it yet | computer |
+| **–** | St Snap | nobody has judged it yet | computer |
+| **–** | St Tick | nobody has judged it yet | computer |
+| **–** | St Up | nobody has judged it yet | computer |
 
 <details><summary>374 sounds that are good enough</summary>
 
@@ -1299,7 +1336,9 @@ Pictures from before the gate are not listed. Every new one is rated before anyt
 | Mark | What | What is weak | Judged by |
 | ---: | --- | --- | --- |
 | **8** | [Hospital Hall A](../assets/previews/Concept_HospitalHall_A.png) | Dome ribs obscure parts of rotor and platform support is unclear | gate |
+| **8** | [Huge Jellyfish A](../assets/previews/Concept_Huge_Jellyfish_A.png) | the see-through bell with light inside needs glass and neon in Roblox and will look flatter; the ribbons have to become chains of joints | gate |
 | **8** | [Station Hall A](../assets/previews/Concept_StationHall_A.png) | Extra third stair at right and grip bars blend with railings | gate |
+| **8.3** | [Huge Hydra A](../assets/previews/Concept_Huge_Hydra_A.png) | more cartoon than the rest: star eyes, drawn sparkles and sweat drops; two necks in a real knot cannot move apart as rigid joints | gate |
 | **8.5** | [Effect Gear Items A](../assets/previews/Concept_Effect_GearItems_A.png) | the chain is made of welded links instead of paper clips | gate |
 | **8.5** | [FX Capsule Run A](../assets/previews/Concept_FX_CapsuleRun_A.png) | The dinosaur has much longer forelimbs in the windup than in the charge. | gate |
 | **8.5** | [Mansion Models 1](../assets/previews/Concept_Mansion_Models1.png) | The canopy hides the far bedpost and the secret door and organ have very little vertical separation. | gate |
@@ -1316,6 +1355,7 @@ Pictures from before the gate are not listed. Every new one is rated before anyt
 | **8.7** | [FX Pod Launch A](../assets/previews/Concept_FX_PodLaunch_A.png) | The worker makes the pod look about three workers tall instead of five. | gate |
 | **8.7** | [FX Tornado A](../assets/previews/Concept_FX_Tornado_A.png) | the face of our tornado is missing, and the cloud above it is larger than an effect may be | gate |
 | **8.7** | [Hospital Hall Models 1](../assets/previews/Concept_HospitalHall_Models1.png) | Dome quarter joints are hard to distinguish from regular ribs | gate |
+| **8.7** | [Huge Plant A](../assets/previews/Concept_Huge_Plant_A.png) | the leaf fingers read a little like teeth, keep them round and soft; six vines are hard to follow where they pass behind the barn | gate |
 | **8.7** | [Items Backrooms](../assets/previews/Concept_Items_Backrooms.png) | ballast and ceiling tile are hard to name without knowing the place | gate |
 | **8.7** | [Items General 1](../assets/previews/Concept_Items_General1.png) | poster and lamp need clear glass and painted detail that has to be simplified | gate |
 | **8.7** | [Items Supermarket](../assets/previews/Concept_Items_Supermarket.png) | nine cans with printed labels and torn film are too much for one small model | gate |
@@ -1348,6 +1388,11 @@ Pictures from before the gate are not listed. Every new one is rated before anyt
 | **8.8** | [FX Fire A](../assets/previews/Concept_FX_Fire_A.png) | the breath is so wide and dense at its end that it hides what stands behind it, and the strip on the floor looks like a second danger area | gate |
 | **8.8** | [Game Thumbnail A](../assets/previews/Concept_Game_Thumbnail_A.png) | the oranges have holes like bowling balls and the blond worker does not look back | gate |
 | **8.8** | [Graveyard Cavern Extra](../assets/previews/Concept_Graveyard_Cavern_Extra.png) | the flowers and thin roots have to become fewer, thicker shapes to stay in the triangle limits | gate |
+| **8.8** | [Huge Centipede A](../assets/previews/Concept_Huge_Centipede_A.png) | about twenty segments instead of fourteen, and every shoe is another model, so the shoes have to repeat | gate |
+| **8.8** | [Huge Colossus A](../assets/previews/Concept_Huge_Colossus_A.png) | sits with its legs folded, so how it stands and walks is not visible; moss in loose tufts has to become flat patches | gate |
+| **8.8** | [Huge Cyclops A](../assets/previews/Concept_Huge_Cyclops_A.png) | the fingers of the raised hand touch the upper edge of the picture; the kilt hides the knees, so walking needs a wide kilt | gate |
+| **8.8** | [Huge Sandworm B](../assets/previews/Concept_Huge_Sandworm_B.png) | the petals are as thick as cushions and look stuck in the open position, the closed mouth is not visible here | gate |
+| **8.8** | [Huge Sandworm Sheet](../assets/previews/Concept_Huge_Sandworm_Sheet.png) | the petals of the closed bud are coloured differently from each other, in the model all five are the same leather | gate |
 | **8.8** | [Items Arctic](../assets/previews/Concept_Items_Arctic.png) | clear ice and glass have to be simpler in the game | gate |
 | **8.8** | [Items Beach](../assets/previews/Concept_Items_Beach.png) | clear glass castle will have to be solid in the game | gate |
 | **8.8** | [Items Castle](../assets/previews/Concept_Items_Castle.png) | vine pattern on the cup and dragon are very fine | gate |
@@ -1399,6 +1444,11 @@ Pictures from before the gate are not listed. Every new one is rated before anyt
 | **9** | [Graveyard A](../assets/previews/Concept_Graveyard_A.png) | the workers hold burning torches, the crew has electric ones | gate |
 | **9** | [Graveyard Models 1](../assets/previews/Concept_Graveyard_Models1.png) | grass and leaves grow round every model, keep those as separate small pieces | gate |
 | **9** | [HUD A](../assets/previews/Concept_HUD_A.jpg) | the three round buttons stand higher than a thumb rests, so the game puts them around the jump button; empty fourth bay still has a price tag | gate |
+| **9** | [Huge Cyclops Sheet](../assets/previews/Concept_Huge_Cyclops_Sheet.png) | the side view faces right although it was asked from the left, and the toes show a different number of bumps from view to view | gate |
+| **9** | [Huge Haunted House A](../assets/previews/Concept_Huge_HauntedHouse_A.png) | crosses on graves in the background, leave them out on the map; much fine trim that has to be simplified in the model | gate |
+| **9** | [Huge Haunted House Sheet](../assets/previews/Concept_Huge_HauntedHouse_Sheet.png) | roots, ivy and gingerbread are too fine for 20,000 triangles and have to become fewer, thicker pieces | gate |
+| **9** | [Huge Sky Whale A](../assets/previews/Concept_Huge_SkyWhale_A.png) | the nose almost touches the left edge; the furnished room inside needs its own budget of triangles | gate |
+| **9** | [Huge Volcano A](../assets/previews/Concept_Huge_Volcano_A.png) | the smoke touches the upper edge; feet are blocky and close to the colossus, so build the colossus rounder | gate |
 | **9** | [Items Extra](../assets/previews/Concept_Items_Extra.png) | the tray of the tool stand has a rim that would hide what lies on it | gate |
 | **9** | [Items Moon](../assets/previews/Concept_Items_Moon.png) | the anvil stands on a stone instead of floating above it, held by its strap | gate |
 | **9** | [Jungle A](../assets/previews/Concept_Jungle_A.png) | the vines are drawn without a free path to swing along, in the game they hang alone; the gorge is wider than the 34 studs of the plan | gate |

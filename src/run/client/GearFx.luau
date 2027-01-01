@@ -452,9 +452,9 @@ function GearFx.slabs(cast: Cast, ground: Ground, count: number, half: number, t
 	for i = 1, count do
 		local a, b, c = GearFx.roll(cast.seed, i), GearFx.roll(cast.seed, i + 20), GearFx.roll(cast.seed, i + 40)
 		local turn = (i + a * 0.55) / count * math.pi * 2
-		local ahead = 0.5 + 0.5 * math.cos(turn - toward) -- higher on the far side, where the blow goes
+		local ahead = 0.5 + 0.5 * math.cos(turn - toward) -- higher on the far side, where the blow goes, and low in front of whoever did it, so that they can read the print
 		local size = ({ 1, 0.5, 0.78, 0.36, 0.9, 0.56, 0.7, 0.42 })[(i - 1) % 8 + 1]
-		local high, wide = half * (0.30 + 0.85 * size * (0.45 + 0.75 * ahead)), half * (0.38 + 0.52 * size)
+		local high, wide = half * (0.2 + 0.85 * size * (0.15 + 1.05 * ahead)), half * (0.38 + 0.52 * size)
 		local wedge = i % 8 ~= 2 and i % 8 ~= 5
 		local part = GearFx.part(cast, "Slab", if wedge then V(half * 0.19, high, wide) else V(wide, high, half * 0.19), ground.color, ground.material, if wedge then "WedgePart" else "Part")
 		part.CastShadow = true

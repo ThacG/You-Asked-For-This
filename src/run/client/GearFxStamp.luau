@@ -13,7 +13,7 @@ local UP = Vector3.yAxis
 local WOOD, DARK, BRASS, RUBBER = Color3.fromHex("8C3A22"), Color3.fromHex("5E2A1E"), Color3.fromHex("C8952F"), Color3.fromHex("2A2238")
 local RED = Color3.fromHex("FF4A3D")
 local WAIT = 0.9 -- seconds from the press to the hit, which all times before the hit are made for
-local LIFT, AWAY, ENDS = 0.65, 1.32, 4.4 -- it begins to peel off, it is gone, the last of the print is gone
+local LIFT, AWAY, ENDS = 0.65, 1.32, 6 -- it begins to peel off, it is gone, the last of the print is gone
 local span, soft, out, over, keys = Fx.span, Fx.soft, Fx.out, Fx.over, Fx.keys
 
 GearFxStamp.Sound = function(_: string, _: Vector3, _: number, _: number) end -- set by GearShow
@@ -30,7 +30,7 @@ local function shape(cast: Fx.Cast): Fx.Model -- 14 wide and 20 high, until the 
 end
 
 local function flat(cast: Fx.Cast, name: string, wide: number, middle: CFrame, over_: number): BasePart
-	local plate = Fx.part(cast, name, V(wide, 0.05, wide), Color3.new(1, 1, 1))
+	local plate = Fx.part(cast, name, V(wide, 0.05, wide), Color3.new(1, 1, 1), Enum.Material.Fabric) -- anything smoother mirrors the sky from the side
 	plate.Transparency, plate.CFrame = 1, middle * CFrame.new(0, over_, 0)
 	return plate
 end
@@ -120,7 +120,7 @@ function GearFxStamp.Cast(event: any)
 		ground = Fx.ground(at)
 		hole = flat(cast, "Hole", radius * 2 / 0.49, middle, 0.05)
 		cracks = Fx.picture(hole, "GearCracks", Enum.NormalId.Top)
-		plate = flat(cast, "Print", radius * 2 / 0.9, middle, 0.09)
+		plate = flat(cast, "Print", radius * 2 / 0.9, middle * CFrame.Angles(0, math.pi, 0), 0.09) -- a picture on a top face has its upper edge at the back
 		frame, shade = Fx.picture(plate, "GearFrame", Enum.NormalId.Top, RED), Fx.picture(plate, "GearShade", Enum.NormalId.Top)
 		print_, old = Fx.picture(plate, "GearPrint", Enum.NormalId.Top), Fx.picture(plate, "GearPrintDry", Enum.NormalId.Top)
 		blot = flat(cast, "Blot", radius * 2, CFrame.new(at) * CFrame.Angles(0, 1.1, 0), top)
@@ -245,9 +245,9 @@ function GearFxStamp.Cast(event: any)
 		cracks.Transparency = if u < 0 then 1 else soft(span(u, 2.5, 3.5))
 		local dent = radius * 2 / 0.49 * (if calm then 1 else 0.72 + 0.28 * out(span(u, 0, 0.09)))
 		hole.Size = V(dent, 0.05, dent)
-		local dries = soft(span(u, 1.55, 2.35))
+		local dries = soft(span(u, 2.3, 3.4))
 		print_.Transparency = if u < 0.05 then 1 else dries
-		old.Transparency = if u < 1.5 then 1 else 1 - 0.92 * soft(span(u, 1.5, 1.9)) * (1 - soft(span(u, 3.3, ENDS)))
+		old.Transparency = if u < 1.5 then 1 else 1 - 0.95 * soft(span(u, 1.5, 1.9)) * (1 - soft(span(u, 4.6, ENDS)))
 		Fx.beat(cast, u, 2.3, "flakes", function()
 			Fx.throw(Fx.spot(cast, CFrame.new(at + UP * 0.3)), "GearScrap", 7, { Color = Color3.fromHex("6A5A9A"), EmissionDirection = Enum.NormalId.Top, Shape = Enum.ParticleEmitterShape.Box, Speed = NumberRange.new(1, 3), SpreadAngle = Vector2.new(70, 70), Drag = 1, Lifetime = NumberRange.new(0.8, 1.4), Size = NumberSequence.new(0.45, 0.1) })
 		end)
