@@ -163,7 +163,7 @@ function HugeFxColossus.step(now: any, which: number, at: Vector3)
 	local collar, clods, dent
 	cast = GearFx.start(name(now, "Step" .. which), workspace:GetServerTimeNow(), 4.2, function(t)
 		if not collar then
-			collar = HugeFx.plates(cast, soil, 8, wide * 1.02)
+			collar = HugeFx.plates(cast, soil, 6, wide * 1.02)
 			for _, one in collar do -- low and thick: it swells, it does not burst
 				one.lean *= 0.55
 			end

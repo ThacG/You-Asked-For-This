@@ -30,6 +30,7 @@ end
 -- The ground ------------------------------------------------------------------------------------------------------------------------------------
 
 -- top: what one walks on. light, mid, dark: what is under it, when it flies. dust: what stays in the air.
+-- material: of what one walks on. Sand on a part has wavy lines like wood, so a piece of sand is made of fine concrete.
 export type Soil = { top: Color3, material: Enum.Material, pictures: { Texture }, light: Color3, mid: Color3, dark: Color3, dust: Color3, loose: Enum.Material }
 local EARTH, PLASTER, SNOW, WOOD = Color3.fromHex("A96C38"), Color3.fromHex("D9CCB4"), Color3.fromHex("F2F8FF"), Color3.fromHex("B98A58")
 local CREAM = Color3.fromHex("FFF3DC")
@@ -37,15 +38,22 @@ local KINDS: { [string]: string } = {
 	Grass = "Earth", LeafyGrass = "Earth", Mud = "Earth", Snow = "Snow", Glacier = "Snow", Ice = "Snow", Wood = "Wood", WoodPlanks = "Wood",
 	Fabric = "Built", Carpet = "Built", SmoothPlastic = "Built", Plastic = "Built", Marble = "Built", Concrete = "Built", CeramicTiles = "Built", Metal = "Built", DiamondPlate = "Built", Granite = "Built", Plaster = "Built", Glass = "Built",
 }
+local PAVED: { [string]: boolean } = { Cobblestone = true, Sandstone = true, Pavement = true, Brick = true, Asphalt = true, Limestone = true, Slate = true }
 
 -- The colour of a place that is terrain. Its soils are slots, so the material alone does not say which one it is: Soils writes the colour of
 -- each slot onto the terrain, and the voxel under the spot says its slot.
 local function soilOf(at: Vector3, material: Enum.Material): Color3?
 	local terrain = workspace.Terrain :: any
 	local good, color = pcall(function(): Color3?
-		local corner = V(math.floor(at.X / 4) * 4, math.floor((at.Y - 1) / 4) * 4, math.floor(at.Z / 4) * 4)
-		local read = terrain:ReadVoxelChannels(Region3.new(corner, corner + Vector3.one * 4), 4, { "SolidMaterialIndex" })
-		return terrain:GetAttribute(`Soil{read.SolidMaterialIndex[1][1][1]}`)
+		local corner = V(math.floor(at.X / 4) * 4, math.floor((at.Y - 1) / 4) * 4 - 4, math.floor(at.Z / 4) * 4)
+		local read = terrain:ReadVoxelChannels(Region3.new(corner, corner + V(4, 12, 4)), 4, { "SolidMaterialIndex" })
+		for _, y in { 2, 3, 1 } do -- its surface can be a voxel higher or lower than the spot
+			local found = terrain:GetAttribute(`Soil{read.SolidMaterialIndex[1][y][1]}`)
+			if found then
+				return found
+			end
+		end
+		return nil
 	end)
 	if good and color then
 		return color
@@ -53,8 +61,8 @@ local function soilOf(at: Vector3, material: Enum.Material): Color3?
 	local fine, tint = pcall(function(): Color3
 		return terrain:GetMaterialColor(material)
 	end)
-	-- without a slot the engine only knows its own pale sand
-	return if material == Enum.Material.Sand or material == Enum.Material.Sandstone then Color3.fromHex("DDA56A") elseif fine then tint else nil
+	-- without a slot the engine only knows its own pale sand, and its olive stones
+	return if material == Enum.Material.Sand or material == Enum.Material.Sandstone then Color3.fromHex("DDA56A") else terrain:GetAttribute("SoilRest") or (if fine then tint else nil)
 end
 
 function HugeFx.soil(at: Vector3): Soil
@@ -73,16 +81,21 @@ function HugeFx.soil(at: Vector3): Soil
 	if kind == "Same" and top.G > top.R then -- ground that is green is overgrown
 		kind = "Earth"
 	end
-	local hue, full, bright = top:ToHSV()
+	local under = top -- what is below it. Under the stones of a road it is the ground of the whole place, see Soils
+	local rest: Color3? = if PAVED[material.Name] and part and part.ClassName == "Terrain" then part:GetAttribute("SoilRest") :: any else nil
+	if rest then
+		under, kind = rest, KINDS[part:GetAttribute("SoilRestMaterial") or ""] or (if rest.G > rest.R then "Earth" else "Same")
+	end
+	local hue, full, bright = under:ToHSV()
 	local sand = kind == "Same" and hue > 0.03 and hue < 0.16 and full > 0.15 -- warm sand and clay. In the air it is a deep orange, or it looks grey against the sky
 	local rich = if sand then Color3.fromHSV(math.max(0.055, hue - 0.018), math.clamp(full * 1.5, 0.6, 0.78), math.min(0.95, bright * 1.05)) else Color3.fromHSV(hue, math.min(1, full * 1.2), math.min(1, bright * 1.1))
-	local mid = if kind == "Earth" then EARTH:Lerp(top, 0.12) elseif kind == "Snow" then SNOW:Lerp(top, 0.4) elseif kind == "Wood" then WOOD:Lerp(top, 0.4) elseif kind == "Built" then PLASTER:Lerp(top, 0.3) else rich
+	local mid = if kind == "Earth" then EARTH:Lerp(under, 0.12) elseif kind == "Snow" then SNOW:Lerp(under, 0.4) elseif kind == "Wood" then WOOD:Lerp(under, 0.4) elseif kind == "Built" then PLASTER:Lerp(under, 0.3) else rich
 	local dark = if kind == "Snow" then mid:Lerp(Color3.fromHex("6F97C4"), 0.45) elseif sand then mid:Lerp(Color3.fromHex("9A4A1C"), 0.55) else mid:Lerp(Color3.fromHex("4A2A1E"), if kind == "Built" then 0.3 else 0.34)
-	if sand then
+	if sand and under == top then
 		top = top:Lerp(rich, 0.18)
 	end
 	return {
-		top = top, material = if material == Enum.Material.Glass then Enum.Material.SmoothPlastic else material, pictures = pictures,
+		top = top, material = if material == Enum.Material.Glass then Enum.Material.SmoothPlastic elseif material == Enum.Material.Sand or material == Enum.Material.Sandstone then Enum.Material.Concrete else material, pictures = pictures,
 		light = mid:Lerp(if sand then Color3.fromHex("FFDFA0") else CREAM, if sand then 0.5 else 0.38), mid = mid, dark = dark, dust = mid:Lerp(CREAM, if sand then 0.58 else 0.42), loose = Enum.Material.SmoothPlastic,
 	}
 end
@@ -152,7 +165,9 @@ end
 -- Plates of floor -----------------------------------------------------------------------------------------------------------------------------------
 
 -- One of the pieces a hole folds open into: what was the floor on top, earth below. It turns round its outer edge, so its inner one rises.
-export type Plate = { cap: BasePart, block: BasePart, size: Vector3, turn: number, far: number, lean: number, roll: number, late: number, back: number, high: number? }
+-- Its outline is broken: a slab, a slanted tooth at its inner end and on every other one a splinter at one side, no two alike. The earth under it is smaller, so
+-- that it looks torn out, and the others have a crumb on their edge.
+export type Plate = { pieces: { { part: BasePart, at: CFrame } }, size: Vector3, turn: number, far: number, lean: number, roll: number, late: number, back: number, high: number? }
 function HugeFx.plates(cast: Cast, soil: Soil, count: number, half: number, square: boolean?): { Plate }
 	local list = {}
 	for i = 1, HugeFx.some(count) do
@@ -160,14 +175,36 @@ function HugeFx.plates(cast: Cast, soil: Soil, count: number, half: number, squa
 		local wide = half * ({ 0.82, 0.5, 0.95, 0.42, 0.7, 0.88, 0.55 })[(i - 1) % 7 + 1] * 7 / math.max(7, count)
 		local size = V(wide, half * (0.24 + 0.14 * b), half * (0.5 + 0.3 * c))
 		local turn = (i + a * 0.45) / HugeFx.some(count) * math.pi * 2
-		local cap = GearFx.part(cast, "Plate", V(size.X * 1.03, math.max(0.3, size.Y * 0.24), size.Z * 1.03), soil.top, soil.material)
-		local block = GearFx.part(cast, "Plate", V(size.X, size.Y, size.Z), soil.dark, soil.loose)
-		cap.CastShadow = true
-		for _, picture in soil.pictures do
-			picture:Clone().Parent = cap
+		local pieces = {}
+		local function piece(what: string, big: Vector3, at: CFrame, color: Color3, material: Enum.Material, class: string?, face: Enum.NormalId?)
+			local part = GearFx.part(cast, what, big, color, material, class)
+			if face then
+				part.CastShadow = true
+				for _, picture in soil.pictures do
+					local copy = picture:Clone()
+					copy.Face, copy.Parent = face, part
+				end
+			end
+			table.insert(pieces, { part = part, at = at })
+		end
+		local thick = math.max(0.35, size.Y * 0.36)
+		local hand, other = if i % 2 == 0 then 1 else -1, if b > 0.5 then 1 else -1 -- to which side the tooth is long, and which side has the splinter
+		local across, deep = size.X * (0.7 + 0.14 * c), size.Z * (0.56 + 0.16 * a)
+		local x, y = -other * (size.X - across) / 2, size.Y / 2 - thick / 2 + 0.1
+		local tooth, splinter = size.Z * 1.08 - deep, size.X - across
+		piece("Plate", V(across, thick, deep), CFrame.new(x, y, (size.Z - deep) / 2), soil.top, soil.material, nil, Enum.NormalId.Top)
+		piece("Plate", V(thick, tooth, across), CFrame.fromMatrix(V(x, y, size.Z / 2 - deep - tooth / 2), V(0, -hand, 0), V(0, 0, -1), V(hand, 0, 0)), soil.top, soil.material, "WedgePart", if hand > 0 then Enum.NormalId.Left else Enum.NormalId.Right)
+		if i % 2 == 0 then
+			piece("Plate", V(thick, splinter * 1.2, deep * (0.7 + 0.25 * b)), CFrame.fromMatrix(V(x + other * (across + splinter * 1.2) / 2, y, size.Z / 2 - deep / 2), V(0, -other * hand, 0), V(other, 0, 0), V(0, 0, hand)), soil.top:Lerp(soil.dark, 0.1), soil.material, "WedgePart", if other * hand > 0 then Enum.NormalId.Left else Enum.NormalId.Right)
+		end
+		-- the earth gets thinner towards the inner end, as it does when something is torn out
+		piece("Earth", V(size.X * 0.76, size.Y - thick, size.Z * 0.86), CFrame.new(x * 0.5, -thick / 2 + 0.1, size.Z * 0.05) * CFrame.Angles(0, (a - 0.5) * 0.24, math.pi), soil.dark, soil.loose, "WedgePart")
+		if i % 2 == 1 then
+			local crumb = size.X * (0.16 + 0.1 * c)
+			piece("Crumb", V(crumb, crumb * 0.7, crumb * 1.2), CFrame.new(x + (b - 0.5) * across * 0.7, size.Y / 2 + crumb * 0.3, -size.Z * 0.02) * CFrame.Angles(0.2, a * 6, 0.15), soil.mid, soil.loose)
 		end
 		local reach = if square then half / math.max(math.abs(math.cos(turn)), math.abs(math.sin(turn))) else half * (0.96 + 0.14 * b)
-		table.insert(list, { cap = cap, block = block, size = size, turn = turn, far = reach, lean = math.rad(28 + 32 * c), roll = (a - 0.5) * 0.5, late = a, back = b })
+		table.insert(list, { pieces = pieces, size = size, turn = turn, far = reach, lean = math.rad(28 + 32 * c), roll = (a - 0.5) * 0.5, late = a, back = b })
 	end
 	return list
 end
@@ -182,8 +219,9 @@ function HugeFx.open(list: { Plate }, middle: CFrame, up: (Plate) -> number)
 		local open, size = math.max(out, 0), one.size
 		local frame = middle * CFrame.new(0, one.high :: number, 0) * CFrame.Angles(0, one.turn, 0) * CFrame.new(0, 0, one.far + size.Z * 0.5) * CFrame.Angles(one.lean * open, 0, one.roll * open)
 			* CFrame.new(0, size.Y * (open * 0.95 - 0.5 + math.min(out, 0) * 1.6) - 0.06, -size.Z * 0.5)
-		one.block.CFrame = frame
-		one.cap.CFrame = frame * CFrame.new(0, size.Y * 0.5 + one.cap.Size.Y * 0.3, 0)
+		for _, piece in one.pieces do
+			piece.part.CFrame = frame * piece.at
+		end
 	end
 end
 

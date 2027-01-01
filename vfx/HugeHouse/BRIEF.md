@@ -28,6 +28,6 @@ Huge monster 3. Picture: assets/previews/Concept_Effect_HugeHouse_A.png. The mon
 
 **Sounds it lines up with.** HouseRise at Stir 0, HouseStep at each step, HouseSit at SIT, HouseSnore with the curls.
 
-**Budget.** At once: getting up with the first steps 90 parts, 106 particles, 16 beams. Sitting down 3 parts, 72 particles. Asleep or still 1 part, 4 particles. Less motion 72, 68 and 14 when it gets up. No light.
+**Budget.** At once: getting up with the first steps 114 parts, 106 particles, 16 beams. Sitting down 3 parts, 72 particles. Asleep or still 1 part, 4 particles. Less motion 90, 68 and 14 when it gets up. No light.
 
 **Looking at it without Studio.** `lune run vfx/GearStamp/film house-rise out.json creatures=<folder of the baked creatures> [calm]` and `python vfx/GearStamp/look.py out.json out.png 4 480`. Other views: house-near, house-sit, house-sleep.

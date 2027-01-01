@@ -33,6 +33,6 @@ Huge monster 4. Picture: assets/previews/Concept_Effect_HugeColossus_A.png. The 
 
 **Sounds it lines up with.** ColossusWake at Wake 0, ColossusStep at each foot, ColossusRock when a rock meets the ground, ColossusHum while it sleeps, ColossusScratch with the flowers.
 
-**Budget.** At once: getting up 3 parts, 41 particles, 6 beams. Two steps with a boulder 68 parts, 49 particles, 2 beams. Sitting down 2 parts, 48 particles, 2 beams. Asleep with nine flowers 11 parts, 12 particles, 2 beams. Less motion 3, 22 and 5, then 58, 29 and 2, then asleep 11, 6 and 2. One soft light without shadow, for its eyes. Its eyes, its snore and its fireflies stop when nobody is within 230 studs.
+**Budget.** At once: getting up 3 parts, 41 particles, 6 beams. Two steps with a boulder 84 parts, 49 particles, 2 beams. Sitting down 2 parts, 48 particles, 2 beams. Asleep with nine flowers 11 parts, 12 particles, 2 beams. Less motion 3, 22 and 5, then 74, 29 and 2, then asleep 11, 6 and 2. One soft light without shadow, for its eyes. Its eyes, its snore and its fireflies stop when nobody is within 230 studs.
 
 **Looking at it without Studio.** `lune run vfx/GearStamp/film stone-wake out.json creatures=<folder of the baked creatures> [calm]` and `python vfx/GearStamp/look.py out.json out.png 4 480`. Other views: stone-step, stone-roll, stone-sit, stone-sleep, and stone-bench for what somebody on the bench sees.
