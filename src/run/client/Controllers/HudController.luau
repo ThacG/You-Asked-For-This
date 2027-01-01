@@ -166,6 +166,11 @@ local function taskText(row: Objectives.Row, now: any): string
 	return if row.hint and Players.LocalPlayer:GetAttribute("TaskBag") then row.hint else row.line
 end
 
+-- What somebody brings home. Once it is dug up, the treasure map is a chest.
+local function prize(kind: string): string
+	return if kind == "TreasureMap" and State.get("Job") == "returning" then "Treasure chest" else RunText.name(kind)
+end
+
 local function goalText(phase: string, sheet: any): (string, string)
 	if phase == "Contract" and sheet then
 		local lock = State.list("Lock")
@@ -177,7 +182,7 @@ local function goalText(phase: string, sheet: any): (string, string)
 			return free.goal or "", if free.tips then free.tips[1 + math.floor(workspace:GetServerTimeNow() / 8) % #free.tips] else ""
 		elseif State.get("Job") == "returning" then
 			local me = State.me()
-			local target, where = RunText.name(sheet.spec.target):upper(), State.get("Target")
+			local target, where = prize(sheet.spec.target):upper(), State.get("Target")
 			local news = surpriseText(math.floor(workspace:GetServerTimeNow() / 8))
 			local rolls = Tricks.List[sheet.spec.target] and Tricks.List[sheet.spec.target].trick == "Ball" -- nobody can carry it
 			local follows = Tricks.List[sheet.spec.target] and Tricks.List[sheet.spec.target].trick == "Follow"
@@ -196,7 +201,7 @@ local function goalText(phase: string, sheet: any): (string, string)
 			elseif where == "Floor" and rolls then
 				return `KICK THE {target} HOME`, if news then news else "All the way into the capsule. Kicks are loud."
 			elseif where == "Floor" then
-				return `PICK UP THE {target}`, `It is on the floor. No {RunText.name(sheet.spec.target):lower()}, no pay.`
+				return `PICK UP THE {target}`, `It is on the floor. No {prize(sheet.spec.target):lower()}, no pay.`
 			elseif where == "Carried" then
 				return `{target} TO THE CAPSULE`, if news then news elseif Players.LocalPlayer:GetAttribute("Carrying") == sheet.spec.target then (if sheet.spec.target == "Balloon" then "Jump high, fall slowly. One hit pops it." else "It is heavy, and everything can hear it.") else "Cover whoever carries it."
 			elseif State.get("Soon") then
@@ -205,7 +210,7 @@ local function goalText(phase: string, sheet: any): (string, string)
 			return "BACK TO THE CAPSULE", if news then news elseif me and me.aboard then leaving() else "Grab more loot, or go inside"
 		end
 		if Players.LocalPlayer:GetAttribute("Carrying") == "TreasureMap" then -- not caught yet, but in somebody's hands
-			return "FIND THE CROSS", if Players.LocalPlayer:GetAttribute("MapOpen") then "Let a colleague lead you, or stand still." else "Open the map to read it. Folded, you can run."
+			return "FIND THE CROSS", if Players.LocalPlayer:GetAttribute("MapOpen") then "Let a colleague lead you, or stand still." else "Open it to read it. Fold it to run."
 		end
 		local row, task = Objectives.row(sheet.task), State.list("Task")
 		if task and task.stage == "Carry" and Tricks.List[sheet.spec.target] and Tricks.List[sheet.spec.target].trick == "Follow" then
@@ -409,8 +414,10 @@ local function buildCarry()
 	both = plate(hands, LEFT, TOP + 6, STEP * 4, BAY + 4, Kit.YELLOW)
 	both.Name = "BothArms"
 	bothName = text(both, "", 26, 6, 184, 28, 20, Kit.CHARCOAL)
+	bothName.TextScaled = true
+	make("UITextSizeConstraint", { MaxTextSize = 20 }, bothName)
 	bothNote = text(both, "", 26, 33, 190, 20, 15, Kit.CHARCOAL, nil, Kit.BOLD)
-	spreadButton = button(both, "OPEN", STEP * 4 - 188, 6, 78, 52, Kit.CHARCOAL, Kit.IVORY, 16, spread)
+	spreadButton = button(both, "OPEN", STEP * 4 - 174, 6, 68, 52, Kit.CHARCOAL, Kit.IVORY, 16, spread)
 	dropButton = button(both, "DROP", STEP * 4 - 102, 6, 78, 52, Kit.CHARCOAL, Kit.IVORY, 16, drop)
 	-- A phone has no key for it, so it gets a thumb button beside SPRINT.
 	dropTouch = Hardware.round(gui, "Drop", "Drop", 76, drop)
@@ -457,10 +464,11 @@ local function drawCarry(phase: string)
 	local tool = if out and kit then Tools.List[kit] else nil
 	held.Visible = (now ~= nil or tool ~= nil) and not both.Visible and phase == "Contract"
 	held.Text = if now then Mutations.rich(RunConfig.Loot[now.kind].name, now.kind, now.m) .. (if loose then key else "") elseif tool then tool.name .. ": " .. string.lower(tool.tip or "") .. (if keys == Enum.PreferredInput.KeyboardAndMouse then "   G puts it down" else "") else ""
-	bothName.Text = if burden then RunText.name(burden) else ""
+	bothName.Text = if burden then prize(burden) else ""
 	local brolly = burden == "Umbrella" -- the two things with a key of their own
 	local chart = burden == "TreasureMap" and player:GetAttribute("Light") ~= nil or player:GetAttribute("MapOpen") ~= nil
 	spreadButton.Visible = brolly or chart
+	bothName.Size = UDim2.fromOffset(if spreadButton.Visible then 110 else 184, 28) -- up to the first button
 	bothNote.Text = if chart then (if player:GetAttribute("MapOpen") then "Fold it to run." else "Open it to read.") elseif brolly then "Arms full." else "Arms full. No sprinting."
 	spreadButton.Text = (if player:GetAttribute("MapOpen") then "FOLD" elseif player:GetAttribute("Glide") then "SHUT" else "OPEN") .. (if keys == Enum.PreferredInput.KeyboardAndMouse then " F" elseif keys == Enum.PreferredInput.Gamepad then " Y" else "")
 	dropButton.Text = if keys == Enum.PreferredInput.KeyboardAndMouse then "DROP G" elseif keys == Enum.PreferredInput.Gamepad then "DROP ▼" else "DROP"
