@@ -14,7 +14,7 @@ Step 3 decides what people get when they press Play. An agent never does it with
 
 ## The big update · published by Thac on 1 January 2027 at 20:39
 
-Tutorial (new, place 124443130075415, 8 players per server), Capsule Run version 12 and Lobby version 20. Old servers restarted at 20:42.
+Tutorial (new, place 124443130075415, one player per server, as Thac wants), Capsule Run version 12 and Lobby version 20. Old servers restarted at 20:42.
 
 Three places this time. They share their saved data, so publish all of them one right after the other.
 

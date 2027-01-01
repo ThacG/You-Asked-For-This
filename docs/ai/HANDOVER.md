@@ -17,7 +17,7 @@ Update the section below before stopping and after each milestone, since a limit
 
 **The [big update](../plans/BIG_UPDATE.md) is stopped, on Thac's word.** **Only task 0, the sounds, runs again since 19:35**, on Thac's word, with three helpers. Do not go on with anything else unless Thac says so. The state of every task is in that list.
 
-**The big update is online since 20:39**: Tutorial (place 124443130075415, 8 per server), Capsule Run version 12, Lobby version 20, with the sound packs 9, 10 and 11. It contains the airport, the jungle, the swimming pool and wave 7. The trips between the three places and two real players are untested until Thac has played.
+**The big update is online since 20:39**: Tutorial (place 124443130075415, one player per server), Capsule Run version 12, Lobby version 20, with the sound packs 9, 10 and 11. It contains the airport, the jungle, the swimming pool and wave 7. The trips between the three places and two real players are untested until Thac has played.
 
 **Sounds:** one hearing of 8 or more is enough. A sound whose same file got a much lower mark in another hearing counts as failed and is made again (Thac). What passes from now on goes into pack 12: `sounds.py pack`, copy it to Downloads/DoubleG Upload, Thac uploads it and sends the number, `sounds.py done`, `book.py`, the right to use it through a Studio window that shows one of our published places, code packs and release files again. `python scripts/quality/sounds.py` lists what is open. Forty finished sounds were never played because the code still named their stand-ins. Check that whenever a sound is finished.
 
