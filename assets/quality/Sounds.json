@@ -717,7 +717,36 @@
   "brief": "the next line of the boss, one quick flick of a sheet of paper",
   "kin": [
    "rustling paper"
-  ]
+  ],
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-01",
+   "listened": true,
+   "redo": "",
+   "stamp": "3556ebbe5260",
+   "mark": 8.4,
+   "marks": {
+    "recognise": 8.6,
+    "mood": 8.03,
+    "body": 8.1,
+    "shape": 8.53,
+    "clean": 8.63
+   },
+   "heard": "page flipping against a desk",
+   "good": "crisp papery attack",
+   "improve": "soften the chunky final knock"
+  },
+  "heard": {
+   "on": "2027-01-01",
+   "stamp": "3556ebbe5260",
+   "marks": {
+    "recognise": 9.5,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
  },
  "BossSurprised1": {
   "kind": "sound",
@@ -1926,7 +1955,36 @@
   "brief": "a castle closes: a war horn is blown from the tower and the drawbridge chains start to rattle",
   "kin": [
    "a chain rattling"
-  ]
+  ],
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-01",
+   "listened": true,
+   "redo": "",
+   "stamp": "0302fe18f30f",
+   "mark": 8.0,
+   "marks": {
+    "recognise": 7.8,
+    "mood": 8.27,
+    "body": 8.13,
+    "shape": 7.9,
+    "clean": 8.03
+   },
+   "heard": "medieval horn followed by a dropping mechanical gate",
+   "good": "expressive horn bend and recoil",
+   "improve": "distinguish individual chain links"
+  },
+  "heard": {
+   "on": "2027-01-01",
+   "stamp": "0302fe18f30f",
+   "marks": {
+    "recognise": 9,
+    "loud": 8.5,
+    "real": 9.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
  },
  "ClosingCavern": {
   "kind": "sound",
@@ -1944,7 +2002,36 @@
   "brief": "a short cheerful circus fanfare on a fairground steam organ",
   "kin": [
    "a whistle"
-  ]
+  ],
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-01",
+   "listened": true,
+   "redo": "",
+   "stamp": "1b9179c59010",
+   "mark": 8.2,
+   "marks": {
+    "recognise": 8.3,
+    "mood": 8.7,
+    "body": 7.47,
+    "shape": 8.43,
+    "clean": 8.27
+   },
+   "heard": "bouncy circus organ sting",
+   "good": "lively phrasing and comic punctuation",
+   "improve": "introduce steam hiss and slight pipe detuning"
+  },
+  "heard": {
+   "on": "2027-01-01",
+   "stamp": "1b9179c59010",
+   "marks": {
+    "recognise": 9,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
  },
  "ClosingCity": {
   "kind": "sound",

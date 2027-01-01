@@ -23,9 +23,9 @@ Everything in the game with its rating, worst first. Written by `scripts/quality
 | [Screens](#screens) | 20 | 8.8 | 20 | 0 | 0 |
 | [Effects](#effects) | 9 | 8.2 | 9 | 0 | 0 |
 | [Film](#film) | 1 | 8.0 | 1 | 0 | 0 |
-| [Sounds](#sounds) | 342 | 8.0 | 211 | 9 | 84 |
+| [Sounds](#sounds) | 342 | 8.0 | 214 | 9 | 81 |
 | [Music](#music) | 26 | 8.1 | 26 | 0 | 0 |
-| [Concept art](#concept-art) | 138 | 8.9 | 138 | 0 | 0 |
+| [Concept art](#concept-art) | 148 | 8.9 | 148 | 0 | 0 |
 
 ## Make these again first
 
@@ -824,7 +824,6 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **–** | Boss Mumble 5 | nobody has judged it yet | computer |
 | **–** | Boss Mumble 7 | nobody has judged it yet | computer |
 | **–** | Boss Mumble 8 | nobody has judged it yet | computer |
-| **–** | Boss Page | nobody has judged it yet | computer |
 | **–** | Box Close | nobody has judged it yet | computer |
 | **–** | Box Open | nobody has judged it yet | computer |
 | **–** | Card Out | nobody has judged it yet | computer |
@@ -833,9 +832,7 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **–** | Closing Arctic | nobody has judged it yet | computer |
 | **–** | Closing Backrooms | nobody has judged it yet | computer |
 | **–** | Closing Beach | nobody has judged it yet | computer |
-| **–** | Closing Castle | nobody has judged it yet | computer |
 | **–** | Closing Cavern | nobody has judged it yet | computer |
-| **–** | Closing Circus | nobody has judged it yet | computer |
 | **–** | Closing City | nobody has judged it yet | computer |
 | **–** | Closing Desert | nobody has judged it yet | computer |
 | **–** | Closing Farm | nobody has judged it yet | computer |
@@ -894,7 +891,7 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **–** | Whistle | nobody has judged it yet | computer |
 | **–** | Wrench Turn | nobody has judged it yet | computer |
 
-<details><summary>211 sounds that are good enough</summary>
+<details><summary>214 sounds that are good enough</summary>
 
 | Mark | What | What is weak | Judged by |
 | ---: | --- | --- | --- |
@@ -902,6 +899,7 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **8** | Car Bump | Astra: excellent comic timing | Astra |
 | **8** | Cat Yowl | Astra: expressive pitch break | Astra |
 | **8** | Ceiling Rumble | Astra: varied debris sizes | Astra |
+| **8** | Closing Castle | Astra: expressive horn bend and recoil | Astra |
 | **8** | Clown Giggle | Astra: wonderfully unhinged pitch contour | Astra |
 | **8** | Contract Stamp | Astra: decisive double action | Astra |
 | **8** | Dinosaur Roar 2 | Thac on 30 December: 'they're all good'. No number was given, so this is the lowest mark that passes | Thac |
@@ -977,6 +975,7 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **8.2** | Card Punch | Astra: authoritative clunk and rebound | Astra |
 | **8.2** | Cat Caught | Astra: expressive nasal complaint | Astra |
 | **8.2** | Closing Candyland | Astra: charming deceleration | Astra |
+| **8.2** | Closing Circus | Astra: lively phrasing and comic punctuation | Astra |
 | **8.2** | Clown Jingle | Astra: unsettling intervals and mechanical ticks | Astra |
 | **8.2** | Clown Pop | Astra: exuberant celebratory cascade | Astra |
 | **8.2** | Dinosaur Breath | Astra: immense rumble and saliva detail | Astra |
@@ -1032,6 +1031,7 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **8.3** | Wolf Howl | Astra: haunting pitch descent | Astra |
 | **8.3** | Wolf Sniff | Astra: purposeful sniff groups and final breath | Astra |
 | **8.4** | Bear Slam | Astra: excellent weight and scattered debris | Astra |
+| **8.4** | Boss Page | Astra: crisp papery attack | Astra |
 | **8.4** | Dinosaur Munch 2 | Astra: convincing wet bites and guttural exertion | Astra |
 | **8.4** | Dog Whine | Astra: expressive pitch breaks | Astra |
 | **8.4** | Ghost Wail | Astra: expressive pitch sweep and spectral decay | Astra |
@@ -1156,11 +1156,15 @@ Pictures from before the gate are not listed. Every new one is rated before anyt
 | **8.5** | [Party A Phone](../assets/previews/Concept_Party_A_Phone.jpg) | the small line under each key is too small for a phone, and the chosen key is hard to tell apart in grey | gate |
 | **8.5** | [School Hall Models 1](../assets/previews/Concept_SchoolHall_Models1.png) | Dot scoreboard resembles a button panel without the court context | gate |
 | **8.5** | [Station Hall Models 1](../assets/previews/Concept_StationHall_Models1.png) | Planet window reads as a standalone display more than a repeating pane | gate |
+| **8.6** | [Depth Models 3](../assets/previews/Concept_Depth_Models3.png) | the clown nose is missing and the snake has two trouser legs: both are on sheet 5; eight socks are a lot for 1200 triangles | gate |
 | **8.7** | [Candyland A](../assets/previews/Concept_Candyland_A.png) | The jelly wobble is subtle beyond the tilted hill on the left. | gate |
 | **8.7** | [Candyland Models 1](../assets/previews/Concept_Candyland_Models1.png) | The ice cream mountain reads more like a sundae at small scale. | gate |
 | **8.7** | [FX Capsule Launch A](../assets/previews/Concept_FX_CapsuleLaunch_A.png) | The hinge switches sides on ascent without a visible turn. The boarding pad is missing. | gate |
 | **8.7** | [FX Desk Life A](../assets/previews/Concept_FX_DeskLife_A.png) | The mint curtain looks like a full-height gate and the dark reset state is absent. | gate |
+| **8.7** | [FX Dust And Ash A](../assets/previews/Concept_FX_DustAndAsh_A.png) | the wall is denser than particles can be around a player | gate |
+| **8.7** | [FX Glow A](../assets/previews/Concept_FX_Glow_A.png) | thin strands of mist look like threads from the side, sheets with gaps hold up better | gate |
 | **8.7** | [FX Pod Launch A](../assets/previews/Concept_FX_PodLaunch_A.png) | The worker makes the pod look about three workers tall instead of five. | gate |
+| **8.7** | [FX Tornado A](../assets/previews/Concept_FX_Tornado_A.png) | the face of our tornado is missing, and the cloud above it is larger than an effect may be | gate |
 | **8.7** | [Hospital Hall Models 1](../assets/previews/Concept_HospitalHall_Models1.png) | Dome quarter joints are hard to distinguish from regular ribs | gate |
 | **8.7** | [Items Backrooms](../assets/previews/Concept_Items_Backrooms.png) | ballast and ceiling tile are hard to name without knowing the place | gate |
 | **8.7** | [Items General 1](../assets/previews/Concept_Items_General1.png) | poster and lamp need clear glass and painted detail that has to be simplified | gate |
@@ -1184,9 +1188,13 @@ Pictures from before the gate are not listed. Every new one is rated before anyt
 | **8.8** | [Characters E](../assets/previews/Concept_Characters_E.png) | Bee has no legs at the back and wings need clear material the game does not have; the slime's bits are small for the triangle budget | gate |
 | **8.8** | [Characters F](../assets/previews/Concept_Characters_F.png) | Fur in long tufts is more than 8,000 triangles can show, so the build has to use fewer and larger tufts; bear and werewolf are at the scary end | gate |
 | **8.8** | [Characters G](../assets/previews/Concept_Characters_G.png) | Pinstripes and small stars belong in the surface, not in the mesh; the ninja's paper clip stars are thin | gate |
+| **8.8** | [Depth Models 1](../assets/previews/Concept_Depth_Models1.png) | dashed outline beside the bare pole is no model, the flag sticks out sideways and would not fit its box: sheet 5 has the narrow one | gate |
+| **8.8** | [Depth Models 4](../assets/previews/Concept_Depth_Models4.png) | the goose badge is missing, it is on sheet 5 | gate |
 | **8.8** | [Desert Broken A](../assets/previews/Concept_DesertBroken_A.png) | the wrecks stand too upright for something people walk over | gate |
 | **8.8** | [Desert Storm A](../assets/previews/Concept_DesertStorm_A.png) | the curl of the gust is one big shape that particles can only hint at | gate |
 | **8.8** | [Desert A](../assets/previews/Concept_Desert_A.png) | The parts of the plane lie so close together that the way between them is hard to see | gate |
+| **8.8** | [FX Capsule Steam A](../assets/previews/Concept_FX_CapsuleSteam_A.png) | it is not our capsule, and the cloud of the launch is closed like a carpet | gate |
+| **8.8** | [FX Fire A](../assets/previews/Concept_FX_Fire_A.png) | the breath is so wide and dense at its end that it hides what stands behind it, and the strip on the floor looks like a second danger area | gate |
 | **8.8** | [Game Thumbnail A](../assets/previews/Concept_Game_Thumbnail_A.png) | the oranges have holes like bowling balls and the blond worker does not look back | gate |
 | **8.8** | [Graveyard Cavern Extra](../assets/previews/Concept_Graveyard_Cavern_Extra.png) | the flowers and thin roots have to become fewer, thicker shapes to stay in the triangle limits | gate |
 | **8.8** | [Items Arctic](../assets/previews/Concept_Items_Arctic.png) | clear ice and glass have to be simpler in the game | gate |
@@ -1220,6 +1228,8 @@ Pictures from before the gate are not listed. Every new one is rated before anyt
 | **8.9** | [Items Candyland](../assets/previews/Concept_Items_Candyland.png) | loose bubbles beside the bottle float and are left out | gate |
 | **9** | [Beach A](../assets/previews/Concept_Beach_A.png) | the lifeguard door sits above stairs, houses in the game need a door at ground level | gate |
 | **9** | [Cavern A](../assets/previews/Concept_Cavern_A.png) | tunnels have cut stone arches, natural mouths would look more like a cave | gate |
+| **9** | [Depth Models 2](../assets/previews/Concept_Depth_Models2.png) | trap and scale are higher than their boxes allow, so they are built flatter | gate |
+| **9** | [Depth Models 5](../assets/previews/Concept_Depth_Models5.png) | the banner hangs beside the pole, which needs the whole width of its box | gate |
 | **9** | [Desert Models 1](../assets/previews/Concept_Desert_Models1.png) | The plane shows its nose and its opening at once, which a straight plane cannot | gate |
 | **9** | [Desert Models 2](../assets/previews/Concept_Desert_Models2.png) | The ruin wall is only seen beside the stairs | gate |
 | **9** | [Desert Models 3](../assets/previews/Concept_Desert_Models3.png) | Only one cliff, although two are needed | gate |
