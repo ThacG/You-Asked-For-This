@@ -1112,5 +1112,72 @@
   "before": [
    8.7
   ]
+ },
+ "effect/HugeWorm": {
+  "kind": "effect",
+  "by": "Claude Code",
+  "picture": "Concept_Effect_HugeWorm_A.png",
+  "faults": [
+   "The slabs of ground look like planks: straight boxes with a wavy grain. Being rebuilt as broken chunks",
+   "The jets are olive where it dives on a road"
+  ],
+  "shots": [
+   "assets/previews/Effect_HugeWorm_1.jpg",
+   "assets/previews/Effect_HugeWorm_2.jpg",
+   "assets/previews/Effect_HugeWorm_3.jpg"
+  ],
+  "on": "2027-01-02",
+  "marks": {
+   "match": 8.8,
+   "story": 9.0,
+   "timing": 8.8,
+   "readable": 8.6,
+   "clean": 8.0
+  },
+  "before": []
+ },
+ "effect/HugeCyclops": {
+  "kind": "effect",
+  "by": "Claude Code",
+  "picture": "Concept_Effect_HugeCyclops_A.png",
+  "faults": [
+   "The slabs round the hole are straight boxes"
+  ],
+  "shots": [
+   "assets/previews/Effect_HugeCyclops_1.jpg",
+   "assets/previews/Effect_HugeCyclops_2.jpg",
+   "assets/previews/Effect_HugeCyclops_3.jpg"
+  ],
+  "on": "2027-01-02",
+  "marks": {
+   "match": 8.7,
+   "story": 9.0,
+   "timing": 8.8,
+   "readable": 8.8,
+   "clean": 8.4
+  },
+  "before": []
+ },
+ "effect/HugeHouse": {
+  "kind": "effect",
+  "by": "Claude Code",
+  "picture": "Concept_Effect_HugeHouse_A.png",
+  "faults": [
+   "Slabs beside the feet stand up like boxes"
+  ],
+  "shots": [
+   "assets/previews/Effect_HugeHouse_1.jpg",
+   "assets/previews/Effect_HugeHouse_2.jpg",
+   "assets/previews/Effect_HugeHouse_3.jpg"
+  ],
+  "on": "2027-01-02",
+  "marks": {
+   "match": 8.6,
+   "story": 9.0,
+   "timing": 8.7,
+   "readable": 8.8,
+   "clean": 8.4
+  },
+  "before": []
  }
 }

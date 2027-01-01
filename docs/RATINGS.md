@@ -21,7 +21,7 @@ Everything in the game with its rating, worst first. Written by `scripts/quality
 | [Characters](#characters) | 121 | 8.3 | 121 | 0 | 0 |
 | [Models](#models) | 1471 | 8.2 | 1226 | 0 | 0 |
 | [Screens](#screens) | 38 | 8.7 | 38 | 0 | 0 |
-| [Effects](#effects) | 17 | 8.5 | 17 | 0 | 0 |
+| [Effects](#effects) | 20 | 8.5 | 20 | 0 | 0 |
 | [Film](#film) | 1 | 8.0 | 1 | 0 | 0 |
 | [Sounds](#sounds) | 476 | 8.2 | 435 | 0 | 0 |
 | [Music](#music) | 26 | 8.1 | 26 | 0 | 0 |
@@ -907,9 +907,12 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **8.5** | Capsule Launch | the papers that float in the cabin are plain blocks | gate |
 | **8.6** | Fire | the breath ends in round balls, the picture has tongues with dark smoke | gate |
 | **8.6** | Gear Wrap | The bands look a little dull in warm evening light | gate |
+| **8.6** | Huge Worm | The slabs of ground look like planks: straight boxes with a wavy grain. Being rebuilt as broken chunks; The jets are olive where it dives on a road | gate |
 | **8.6** | Volcano | the steam of the vents is whiter than the rest; the column leans less than in the picture | gate |
 | **8.7** | Desert Storm | the shadows of the wall are greyer than in the picture | gate |
 | **8.7** | Gear Stapler | From afar the chain and its hook are thin | gate |
+| **8.7** | Huge Cyclops | The slabs round the hole are straight boxes | gate |
+| **8.7** | Huge House | Slabs beside the feet stand up like boxes | gate |
 | **8.7** | Tornado | the top ends in the open sky, the picture has a cloud there; not seen on a phone | gate |
 | **8.9** | Gear Overtime | The tape curls less than in the picture | gate |
 | **9.1** | Gear Stamp | On terrain the slabs are plainer than the ground around them | gate |
