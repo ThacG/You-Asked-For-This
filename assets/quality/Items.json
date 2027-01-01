@@ -3644,15 +3644,15 @@
   },
   "ToolCoverOn": {
    "class": "small",
-   "picture": "Concept_Tools_A.png",
+   "picture": "Concept_Items_Extra.png",
    "box": [
-    0.2,
-    0.35,
-    0.41,
-    0.65
+    0.34,
+    0.45,
+    0.64,
+    0.96
    ],
-   "turn": 28,
-   "height": 25,
+   "turn": 16,
+   "height": 18,
    "rounds": [
     {
      "on": "2027-01-01",
@@ -3668,6 +3668,21 @@
       "not in the picture itself, made in the same way as the folded one"
      ],
      "stamp": "1c2823eb3301"
+    },
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.5,
+      "match": 8.2,
+      "detail": 8.1,
+      "surface": 8.1,
+      "clean": 8.3
+     },
+     "faults": [
+      "the padding gathers sharply under the bobble"
+     ],
+     "stamp": "92295e34146b"
     }
    ]
   },
@@ -3818,15 +3833,15 @@
   },
   "ToolRack": {
    "class": "small",
-   "picture": "Concept_Tools_A.png",
+   "picture": "Concept_Items_Extra.png",
    "box": [
-    0.765,
-    0.69,
-    0.985,
-    0.97
+    0.64,
+    0.48,
+    1,
+    0.98
    ],
-   "turn": 16,
-   "height": 18,
+   "turn": 14,
+   "height": 16,
    "rounds": [
     {
      "on": "2027-01-01",
@@ -3842,32 +3857,81 @@
       "stands on legs because the game puts it on the floor, back is plain"
      ],
      "stamp": "973ef99fc32c"
+    },
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.6,
+      "match": 8.5,
+      "detail": 8.1,
+      "surface": 8.1,
+      "clean": 8.5
+     },
+     "faults": [
+      "the paint is less chipped than in the picture"
+     ],
+     "stamp": "c9ff1ea31b60"
     }
    ]
   },
   "ToolNetCast": {
    "class": "small",
-   "picture": "Concept_Tools_A.png",
+   "picture": "Concept_Items_Extra.png",
    "box": [
-    0.21,
     0,
-    0.41,
-    0.35
+    0.52,
+    0.345,
+    0.95
    ],
-   "turn": 20,
-   "height": 35
+   "turn": 0,
+   "height": 32,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.3,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.2
+     },
+     "faults": [
+      "the threads are straight pieces and the peak is hard to see from above"
+     ],
+     "stamp": "7c448be0bb3c"
+    }
+   ]
   },
   "PhotoFrame": {
    "class": "small",
-   "picture": "Concept_Tools_A.png",
+   "picture": "Concept_Items_Extra.png",
    "box": [
-    0.765,
-    0.69,
-    0.985,
-    0.97
+    0.64,
+    0,
+    1,
+    0.47
    ],
    "turn": 200,
-   "height": 12
+   "height": 12,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.7,
+      "match": 8.4,
+      "detail": 8.1,
+      "surface": 8.2,
+      "clean": 8.5
+     },
+     "faults": [
+      "the frame is narrower, so that it does not cover the picture"
+     ],
+     "stamp": "263b18d9a299"
+    }
+   ]
   },
   "ArcticRoll": {
    "class": "small",
@@ -4214,6 +4278,775 @@
       "the crystals have no sugar grain"
      ],
      "stamp": "9adc5adfae1f"
+    }
+   ]
+  },
+  "HotelRoll": {
+   "class": "small",
+   "picture": "Concept_Items_Hotel.png",
+   "box": [
+    0.0,
+    0.0,
+    0.3333333333333333,
+    0.5
+   ],
+   "turn": 0,
+   "height": 16,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.3,
+      "match": 8.2,
+      "detail": 8.0,
+      "surface": 8.1,
+      "clean": 8.5
+     },
+     "faults": [
+      "the ribs of the rim are uneven and the mother-of-pearl is flat paint"
+     ],
+     "stamp": "8c2bc700d542"
+    }
+   ]
+  },
+  "HotelLoud": {
+   "class": "small",
+   "picture": "Concept_Items_Hotel.png",
+   "box": [
+    0.39,
+    0,
+    0.67,
+    0.46
+   ],
+   "turn": 0,
+   "height": 14,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.7,
+      "match": 8.3,
+      "detail": 8.1,
+      "surface": 8.1,
+      "clean": 8.5
+     },
+     "faults": [
+      "the gold braid of the cap is a plain cord"
+     ],
+     "stamp": "ca7e6b1782d3"
+    }
+   ]
+  },
+  "HotelGlow": {
+   "class": "small",
+   "picture": "Concept_Items_Hotel.png",
+   "box": [
+    0.71,
+    0,
+    0.97,
+    0.47
+   ],
+   "turn": 42,
+   "height": 14,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.7,
+      "match": 8.2,
+      "detail": 8.2,
+      "surface": 8.1,
+      "clean": 8.4
+     },
+     "faults": [
+      "the light in the windows is two flat colours"
+     ],
+     "stamp": "32b658be71c8"
+    }
+   ]
+  },
+  "HotelHeavy": {
+   "class": "small",
+   "picture": "Concept_Items_Hotel.png",
+   "box": [
+    0,
+    0.5,
+    0.41,
+    1
+   ],
+   "turn": 28,
+   "height": 18,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.7,
+      "match": 8.3,
+      "detail": 8.3,
+      "surface": 8.1,
+      "clean": 8.3
+     },
+     "faults": [
+      "the feathers of the boa are large and stiff"
+     ],
+     "stamp": "079b2a51c06f"
+    }
+   ]
+  },
+  "HotelFragile": {
+   "class": "small",
+   "picture": "Concept_Items_Hotel.png",
+   "box": [
+    0.42,
+    0.44,
+    0.65,
+    1
+   ],
+   "turn": 0,
+   "height": 12,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.3,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.5
+     },
+     "faults": [
+      "the crystal is not see-through"
+     ],
+     "stamp": "79960be86f7f"
+    }
+   ]
+  },
+  "HotelTreasure": {
+   "class": "small",
+   "picture": "Concept_Items_Hotel.png",
+   "box": [
+    0.69,
+    0.45,
+    0.98,
+    1
+   ],
+   "turn": 0,
+   "height": 10,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.6,
+      "match": 8.3,
+      "detail": 8.4,
+      "surface": 8.1,
+      "clean": 8.3
+     },
+     "faults": [
+      "the windows are small, so they are only seen from close by"
+     ],
+     "stamp": "881710f74217"
+    }
+   ]
+  },
+  "VolcanoRoll": {
+   "class": "small",
+   "picture": "Concept_Items_Volcano.png",
+   "box": [
+    0.0,
+    0.0,
+    0.3333333333333333,
+    0.47
+   ],
+   "turn": 0,
+   "height": 14,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.7,
+      "match": 8.3,
+      "detail": 8.1,
+      "surface": 8.3,
+      "clean": 8.4
+     },
+     "faults": [
+      "the glow in the cracks has one colour"
+     ],
+     "stamp": "8af6c982d61f"
+    }
+   ]
+  },
+  "VolcanoLoud": {
+   "class": "small",
+   "picture": "Concept_Items_Volcano.png",
+   "box": [
+    0.3333333333333333,
+    0.0,
+    0.6666666666666666,
+    0.47
+   ],
+   "turn": 0,
+   "height": 10,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.6,
+      "match": 8.3,
+      "detail": 8.1,
+      "surface": 8.2,
+      "clean": 8.5
+     },
+     "faults": [
+      "the stone foot has no cracks"
+     ],
+     "stamp": "c1ab6f037424"
+    }
+   ]
+  },
+  "VolcanoGlow": {
+   "class": "small",
+   "picture": "Concept_Items_Volcano.png",
+   "box": [
+    0.6666666666666666,
+    0.0,
+    1.0,
+    0.47
+   ],
+   "turn": 0,
+   "height": 16,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.4,
+      "match": 8.0,
+      "detail": 8.1,
+      "surface": 7.9,
+      "clean": 8.3
+     },
+     "faults": [
+      "the ember is an even pattern of dark and glowing facets"
+     ],
+     "stamp": "ec14d00d06fd"
+    },
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.4,
+      "match": 8.0,
+      "detail": 8.1,
+      "surface": 7.9,
+      "clean": 8.3
+     },
+     "faults": [
+      "the ember is an even pattern of dark and glowing facets"
+     ],
+     "stamp": "ad7652680d66"
+    }
+   ]
+  },
+  "VolcanoHeavy": {
+   "class": "small",
+   "picture": "Concept_Items_Volcano.png",
+   "box": [
+    0.0,
+    0.47,
+    0.3333333333333333,
+    1.0
+   ],
+   "turn": -8,
+   "height": 16,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.3,
+      "match": 8.0,
+      "detail": 8.1,
+      "surface": 8.2,
+      "clean": 8.2
+     },
+     "faults": [
+      "wider than in the picture, because that is its size in the game"
+     ],
+     "stamp": "78199afd6877"
+    }
+   ]
+  },
+  "VolcanoFragile": {
+   "class": "small",
+   "picture": "Concept_Items_Volcano.png",
+   "box": [
+    0.3333333333333333,
+    0.47,
+    0.6666666666666666,
+    1.0
+   ],
+   "turn": 0,
+   "height": 8,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.3,
+      "match": 7.7,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.4
+     },
+     "faults": [
+      "the purple sheen is drawn in steps instead of a soft shine"
+     ],
+     "stamp": "4c7159a0ae52"
+    }
+   ]
+  },
+  "VolcanoTreasure": {
+   "class": "small",
+   "picture": "Concept_Items_Volcano.png",
+   "box": [
+    0.6666666666666666,
+    0.47,
+    1.0,
+    1.0
+   ],
+   "turn": -32,
+   "height": 20,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.3,
+      "match": 7.9,
+      "detail": 8.1,
+      "surface": 8.0,
+      "clean": 8.1
+     },
+     "faults": [
+      "the opal shimmers in flat patches of colour"
+     ],
+     "stamp": "be5a356f3d0b"
+    }
+   ]
+  },
+  "MoonCrystal": {
+   "class": "small",
+   "picture": "Concept_Items_Extra.png",
+   "box": [
+    0.02,
+    0,
+    0.29,
+    0.48
+   ],
+   "turn": 0,
+   "height": 14,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.6,
+      "match": 8.2,
+      "detail": 8.0,
+      "surface": 8.1,
+      "clean": 8.5
+     },
+     "faults": [
+      "the light inside has a plain shape without swirls"
+     ],
+     "stamp": "a43d7c4f38cf"
+    }
+   ]
+  },
+  "WarmEgg": {
+   "class": "small",
+   "picture": "Concept_Items_Extra.png",
+   "box": [
+    0.34,
+    0,
+    0.64,
+    0.48
+   ],
+   "turn": 0,
+   "height": 14,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.5,
+      "match": 8.0,
+      "detail": 8.1,
+      "surface": 8.0,
+      "clean": 8.2
+     },
+     "faults": [
+      "the spots have corners and the cracks are wider than in the picture"
+     ],
+     "stamp": "330c05ddfc5b"
+    }
+   ]
+  },
+  "MoonRoll": {
+   "class": "small",
+   "picture": "Concept_Items_Moon.png",
+   "box": [
+    0,
+    0.03,
+    0.34,
+    0.45
+   ],
+   "turn": 0,
+   "height": 24,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.8,
+      "match": 8.3,
+      "detail": 8.1,
+      "surface": 8.2,
+      "clean": 8.3
+     },
+     "faults": [
+      "two holes at the back run into each other with a ragged edge"
+     ],
+     "stamp": "4e1f3b1c47dc"
+    }
+   ]
+  },
+  "MoonLoud": {
+   "class": "small",
+   "picture": "Concept_Items_Moon.png",
+   "box": [
+    0.4,
+    0,
+    0.62,
+    0.45
+   ],
+   "turn": -22,
+   "height": 14,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.9,
+      "match": 8.6,
+      "detail": 8.5,
+      "surface": 8.2,
+      "clean": 8.6
+     },
+     "faults": [
+      "less chipped than in the picture"
+     ],
+     "stamp": "3db42eb14016"
+    }
+   ]
+  },
+  "MoonGlow": {
+   "class": "small",
+   "picture": "Concept_Items_Moon.png",
+   "box": [
+    0.69,
+    0,
+    0.95,
+    0.45
+   ],
+   "turn": -52,
+   "height": 14,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.5,
+      "match": 7.9,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.1
+     },
+     "faults": [
+      "the knit is ribs only, without single stitches"
+     ],
+     "stamp": "b95f19dd4ff4"
+    }
+   ]
+  },
+  "MoonHeavy": {
+   "class": "small",
+   "picture": "Concept_Items_Moon.png",
+   "box": [
+    0,
+    0.43,
+    0.34,
+    0.98
+   ],
+   "turn": -18,
+   "height": 12,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.3,
+      "match": 8.0,
+      "detail": 8.1,
+      "surface": 8.0,
+      "clean": 8.1
+     },
+     "faults": [
+      "the waist of the anvil is slimmer than in the picture"
+     ],
+     "stamp": "325d1d34bc43"
+    }
+   ]
+  },
+  "MoonFragile": {
+   "class": "small",
+   "picture": "Concept_Items_Moon.png",
+   "box": [
+    0.36,
+    0.45,
+    0.64,
+    0.98
+   ],
+   "turn": 0,
+   "height": 12,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.3,
+      "match": 8.1,
+      "detail": 8.2,
+      "surface": 8.0,
+      "clean": 8.2
+     },
+     "faults": [
+      "the quilting of the lid is thin lines"
+     ],
+     "stamp": "76055e3e6ffb"
+    }
+   ]
+  },
+  "MoonTreasure": {
+   "class": "small",
+   "picture": "Concept_Items_Moon.png",
+   "box": [
+    0.71,
+    0.44,
+    0.96,
+    0.98
+   ],
+   "turn": 0,
+   "height": 8,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.8,
+      "match": 8.5,
+      "detail": 8.2,
+      "surface": 8.2,
+      "clean": 8.4
+     },
+     "faults": [
+      "the craters of the moon are flat spots"
+     ],
+     "stamp": "8f57b57cb5e8"
+    }
+   ]
+  },
+  "UnderwaterRoll": {
+   "class": "small",
+   "picture": "Concept_Items_Underwater.png",
+   "box": [
+    0,
+    0.01,
+    0.31,
+    0.44
+   ],
+   "turn": 0,
+   "height": 8,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.7,
+      "match": 8.4,
+      "detail": 8.2,
+      "surface": 8.1,
+      "clean": 8.5
+     },
+     "faults": [
+      "the tips of the spines have corners"
+     ],
+     "stamp": "cbb026063df1"
+    }
+   ]
+  },
+  "UnderwaterLoud": {
+   "class": "small",
+   "picture": "Concept_Items_Underwater.png",
+   "box": [
+    0.31,
+    0.04,
+    0.69,
+    0.44
+   ],
+   "turn": 36,
+   "height": 12,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.5,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.1,
+      "clean": 8.3
+     },
+     "faults": [
+      "the rubber bulb shows no seams"
+     ],
+     "stamp": "a4423a1e86e6"
+    }
+   ]
+  },
+  "UnderwaterGlow": {
+   "class": "small",
+   "picture": "Concept_Items_Underwater.png",
+   "box": [
+    0.73,
+    0,
+    0.97,
+    0.47
+   ],
+   "turn": 14,
+   "height": 12,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.4,
+      "match": 8.0,
+      "detail": 8.3,
+      "surface": 8.0,
+      "clean": 8.1
+     },
+     "faults": [
+      "the water looks dark and the stalk of the lamp is hard to see"
+     ],
+     "stamp": "1e3fdf896465"
+    }
+   ]
+  },
+  "UnderwaterHeavy": {
+   "class": "small",
+   "picture": "Concept_Items_Underwater.png",
+   "box": [
+    0,
+    0.47,
+    0.31,
+    0.98
+   ],
+   "turn": -22,
+   "height": 14,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.5,
+      "match": 8.1,
+      "detail": 8.3,
+      "surface": 8.1,
+      "clean": 8.3
+     },
+     "faults": [
+      "wider than in the picture, because that is its size in the game"
+     ],
+     "stamp": "e0c0a4e009fd"
+    }
+   ]
+  },
+  "UnderwaterFragile": {
+   "class": "small",
+   "picture": "Concept_Items_Underwater.png",
+   "box": [
+    0.32,
+    0.5,
+    0.61,
+    0.94
+   ],
+   "turn": 0,
+   "height": 16,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.5,
+      "match": 8.2,
+      "detail": 8.1,
+      "surface": 8.0,
+      "clean": 8.1
+     },
+     "faults": [
+      "the shell is not see-through"
+     ],
+     "stamp": "f9ef2104ae6a"
+    }
+   ]
+  },
+  "UnderwaterTreasure": {
+   "class": "small",
+   "picture": "Concept_Items_Underwater.png",
+   "box": [
+    0.64,
+    0.49,
+    1,
+    0.92
+   ],
+   "turn": 0,
+   "height": 12,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.7,
+      "match": 8.2,
+      "detail": 8.2,
+      "surface": 8.1,
+      "clean": 8.3
+     },
+     "faults": [
+      "the strings of pearls have gaps"
+     ],
+     "stamp": "172d71868ea4"
     }
    ]
   }

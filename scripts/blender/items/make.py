@@ -72,7 +72,7 @@ def enter(batch, names):
     for n in names:
         row = b["models"].setdefault(n, {"class": "small"})
         x0, y0, x1, y1, turn, height = info["items"][n]
-        row.update(picture=info["picture"], box=[x0, y0, x1, y1], turn=turn, height=height)
+        row.update(picture=info.get("pictures", {}).get(n, info["picture"]), box=[x0, y0, x1, y1], turn=turn, height=height)
     f.write_text(json.dumps(b, indent=1), encoding="utf-8", newline="\n")
 
 

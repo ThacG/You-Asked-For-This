@@ -1082,12 +1082,12 @@
     36
    ],
    "ToolCoverOn": [
-    0.2,
-    0.35,
-    0.41,
-    0.65,
-    28,
-    25
+    0.34,
+    0.45,
+    0.64,
+    0.96,
+    16,
+    18
    ],
    "ToolHorn": [
     0.41,
@@ -1130,29 +1130,35 @@
     10
    ],
    "ToolRack": [
-    0.765,
-    0.69,
-    0.985,
-    0.97,
-    16,
-    18
+    0.64,
+    0.48,
+    1,
+    0.98,
+    14,
+    16
    ],
    "ToolNetCast": [
-    0.21,
     0,
-    0.41,
-    0.35,
-    20,
-    35
+    0.52,
+    0.345,
+    0.95,
+    0,
+    32
    ],
    "PhotoFrame": [
-    0.765,
-    0.69,
-    0.985,
-    0.97,
+    0.64,
+    0,
+    1,
+    0.47,
     200,
     12
    ]
+  },
+  "pictures": {
+   "PhotoFrame": "Concept_Items_Extra.png",
+   "ToolNetCast": "Concept_Items_Extra.png",
+   "ToolCoverOn": "Concept_Items_Extra.png",
+   "ToolRack": "Concept_Items_Extra.png"
   }
  },
  "arctic": {
@@ -1258,6 +1264,239 @@
     1.0,
     0,
     16
+   ]
+  }
+ },
+ "hotel": {
+  "picture": "Concept_Items_Hotel.png",
+  "items": {
+   "HotelRoll": [
+    0.0,
+    0.0,
+    0.3333333333333333,
+    0.5,
+    0,
+    16
+   ],
+   "HotelLoud": [
+    0.39,
+    0,
+    0.67,
+    0.46,
+    0,
+    14
+   ],
+   "HotelGlow": [
+    0.71,
+    0,
+    0.97,
+    0.47,
+    42,
+    14
+   ],
+   "HotelHeavy": [
+    0,
+    0.5,
+    0.41,
+    1,
+    28,
+    18
+   ],
+   "HotelFragile": [
+    0.42,
+    0.44,
+    0.65,
+    1,
+    0,
+    12
+   ],
+   "HotelTreasure": [
+    0.69,
+    0.45,
+    0.98,
+    1,
+    0,
+    10
+   ]
+  }
+ },
+ "volcano": {
+  "picture": "Concept_Items_Volcano.png",
+  "items": {
+   "VolcanoRoll": [
+    0.0,
+    0.0,
+    0.3333333333333333,
+    0.47,
+    0,
+    14
+   ],
+   "VolcanoLoud": [
+    0.3333333333333333,
+    0.0,
+    0.6666666666666666,
+    0.47,
+    0,
+    10
+   ],
+   "VolcanoGlow": [
+    0.6666666666666666,
+    0.0,
+    1.0,
+    0.47,
+    0,
+    16
+   ],
+   "VolcanoHeavy": [
+    0.0,
+    0.47,
+    0.3333333333333333,
+    1.0,
+    -8,
+    16
+   ],
+   "VolcanoFragile": [
+    0.3333333333333333,
+    0.47,
+    0.6666666666666666,
+    1.0,
+    0,
+    8
+   ],
+   "VolcanoTreasure": [
+    0.6666666666666666,
+    0.47,
+    1.0,
+    1.0,
+    -32,
+    20
+   ]
+  }
+ },
+ "moon": {
+  "picture": "Concept_Items_Moon.png",
+  "items": {
+   "MoonRoll": [
+    0,
+    0.03,
+    0.34,
+    0.45,
+    0,
+    24
+   ],
+   "MoonLoud": [
+    0.4,
+    0,
+    0.62,
+    0.45,
+    -22,
+    14
+   ],
+   "MoonGlow": [
+    0.69,
+    0,
+    0.95,
+    0.45,
+    -52,
+    14
+   ],
+   "MoonHeavy": [
+    0,
+    0.43,
+    0.34,
+    0.98,
+    -18,
+    12
+   ],
+   "MoonFragile": [
+    0.36,
+    0.45,
+    0.64,
+    0.98,
+    0,
+    12
+   ],
+   "MoonTreasure": [
+    0.71,
+    0.44,
+    0.96,
+    0.98,
+    0,
+    8
+   ]
+  }
+ },
+ "extra": {
+  "picture": "Concept_Items_Extra.png",
+  "items": {
+   "MoonCrystal": [
+    0.02,
+    0,
+    0.29,
+    0.48,
+    0,
+    14
+   ],
+   "WarmEgg": [
+    0.34,
+    0,
+    0.64,
+    0.48,
+    0,
+    14
+   ]
+  }
+ },
+ "underwater": {
+  "picture": "Concept_Items_Underwater.png",
+  "items": {
+   "UnderwaterRoll": [
+    0,
+    0.01,
+    0.31,
+    0.44,
+    0,
+    8
+   ],
+   "UnderwaterLoud": [
+    0.31,
+    0.04,
+    0.69,
+    0.44,
+    36,
+    12
+   ],
+   "UnderwaterGlow": [
+    0.73,
+    0,
+    0.97,
+    0.47,
+    14,
+    12
+   ],
+   "UnderwaterHeavy": [
+    0,
+    0.47,
+    0.31,
+    0.98,
+    -22,
+    14
+   ],
+   "UnderwaterFragile": [
+    0.32,
+    0.5,
+    0.61,
+    0.94,
+    0,
+    16
+   ],
+   "UnderwaterTreasure": [
+    0.64,
+    0.49,
+    1,
+    0.92,
+    0,
+    12
    ]
   }
  }

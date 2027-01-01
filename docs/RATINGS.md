@@ -19,13 +19,13 @@ Everything in the game with its rating, worst first. Written by `scripts/quality
 | --- | ---: | ---: | ---: | ---: | ---: |
 | [Places](#places) | 22 | 8.5 | 22 | 0 | 0 |
 | [Characters](#characters) | 88 | 8.3 | 88 | 0 | 0 |
-| [Models](#models) | 1055 | 8.1 | 810 | 0 | 0 |
+| [Models](#models) | 1087 | 8.1 | 843 | 0 | 0 |
 | [Screens](#screens) | 20 | 8.8 | 20 | 0 | 0 |
 | [Effects](#effects) | 9 | 8.2 | 9 | 0 | 0 |
 | [Film](#film) | 1 | 8.0 | 1 | 0 | 0 |
 | [Sounds](#sounds) | 342 | 8.0 | 158 | 9 | 132 |
 | [Music](#music) | 26 | 8.1 | 25 | 0 | 1 |
-| [Concept art](#concept-art) | 134 | 8.9 | 134 | 0 | 0 |
+| [Concept art](#concept-art) | 138 | 8.9 | 138 | 0 | 0 |
 
 ## Make these again first
 
@@ -234,23 +234,6 @@ Average 7.9
 | **8.4** | Ginger House |
 | **9** | Sweet Factory |
 
-### Items
-
-Average 7.9
-
-| Mark | Models |
-| ---: | --- |
-| **7.2** | Museum Roll, Prison Fragile, Beach Roll, Beach Heavy, Circus Fragile, Desert Roll, Desert Loud, Desert Treasure, Farm Treasure |
-| **7.4** | Lava Lamp, Hospital Roll, Castle Glow, Prison Heavy, Station Treasure, Forest Fragile, City Roll, Beach Glow |
-| **7.6** | Plant, Poster, Parachute, Supermarket Heavy, Backrooms Fragile, Backrooms Loud, School Roll, Hospital Heavy, Museum Glow, Prison Roll, Mansion Fragile, Mansion Treasure, Beach Fragile, Circus Heavy, Desert Glow, Farm Heavy, Farm Glow, Graveyard Loud, Graveyard Treasure |
-| **7.8** | Coffee, Supermarket Roll, Backrooms Roll, Hospital Fragile, Hospital Glow, Castle Fragile, Museum Fragile, Museum Treasure, Prison Loud, Station Glow, Station Roll, Station Fragile, Mansion Heavy, Forest Glow, City Fragile, City Heavy, Circus Glow, Desert Fragile, Farm Roll, Graveyard Roll, Graveyard Glow, Graveyard Heavy, Cavern Roll |
-| **7.9** | Tool Cover On |
-| **8** | Coupons, Wet Sign, Cake, Suggestions, Weekend, Supermarket Fragile, School Glow, School Fragile, Castle Roll, Castle Loud, Castle Heavy, Museum Loud, Prison Glow, Prison Treasure, Station Loud, Station Heavy, Mansion Roll, Mansion Loud, Forest Loud, Forest Heavy, Forest Treasure, City Loud, City Glow, Beach Loud, Beach Treasure, Circus Loud, Farm Loud, Graveyard Fragile, Cavern Glow, Cavern Heavy, Cavern Fragile, Cavern Treasure, Tool Cover, Tool Prism |
-| **8.1** | Tool Net, Tool Lunchbox, Tool Basket, Tool Wrench, Tool Stick, Tool Rack, Arctic Glow, Arctic Heavy, Candyland Loud, Candyland Fragile |
-| **8.2** | Stapler, Reply All, Parking, Printer, Supermarket Loud, Supermarket Glow, Supermarket Treasure, Backrooms Glow, Backrooms Heavy, Backrooms Treasure, School Loud, School Heavy, School Treasure, Hospital Loud, Hospital Treasure, Castle Treasure, Museum Heavy, Mansion Glow, Forest Roll, City Treasure, Circus Roll, Desert Heavy, Farm Fragile, Cavern Loud, Tool Camera, Tool Key, Arctic Roll, Candyland Treasure |
-| **8.3** | Tool Whistle, Tool Horn, Tool Detector, Arctic Loud, Arctic Fragile, Candyland Roll |
-| **8.4** | Circus Treasure, Arctic Treasure, Candyland Glow, Candyland Heavy |
-
 ### Capsule
 
 Average 8.0 · [picture](../assets/previews/sheets/Capsule.jpg). Worn paint and metal since 31 December, inside and outside
@@ -259,6 +242,23 @@ Average 8.0 · [picture](../assets/previews/sheets/Capsule.jpg). Worn paint and 
 | ---: | --- |
 | **7.5** | Cap Ceiling, Cap Floor |
 | **8** | Cap Back, Cap Cargo, Cap Console, Cap Door, Cap Front, Cap Locker, Cap Seat, Cap Side L, Cap Side R, Hull Clock, Hull Door, Hull Globe, Hull Lunchbox, Hull Stapler, Hull Tape, Top Clock, Top Globe, Top Lunchbox, Top Stapler, Top Tape |
+
+### Items
+
+Average 8.0
+
+| Mark | Models |
+| ---: | --- |
+| **7.2** | Museum Roll, Prison Fragile, Beach Roll, Beach Heavy, Circus Fragile, Desert Roll, Desert Loud, Desert Treasure, Farm Treasure |
+| **7.4** | Lava Lamp, Hospital Roll, Castle Glow, Prison Heavy, Station Treasure, Forest Fragile, City Roll, Beach Glow |
+| **7.6** | Plant, Poster, Parachute, Supermarket Heavy, Backrooms Fragile, Backrooms Loud, School Roll, Hospital Heavy, Museum Glow, Prison Roll, Mansion Fragile, Mansion Treasure, Beach Fragile, Circus Heavy, Desert Glow, Farm Heavy, Farm Glow, Graveyard Loud, Graveyard Treasure |
+| **7.8** | Coffee, Supermarket Roll, Backrooms Roll, Hospital Fragile, Hospital Glow, Castle Fragile, Museum Fragile, Museum Treasure, Prison Loud, Station Glow, Station Roll, Station Fragile, Mansion Heavy, Forest Glow, City Fragile, City Heavy, Circus Glow, Desert Fragile, Farm Roll, Graveyard Roll, Graveyard Glow, Graveyard Heavy, Cavern Roll |
+| **8** | Coupons, Wet Sign, Cake, Suggestions, Weekend, Supermarket Fragile, School Glow, School Fragile, Castle Roll, Castle Loud, Castle Heavy, Museum Loud, Prison Glow, Prison Treasure, Station Loud, Station Heavy, Mansion Roll, Mansion Loud, Forest Loud, Forest Heavy, Forest Treasure, City Loud, City Glow, Beach Loud, Beach Treasure, Circus Loud, Farm Loud, Graveyard Fragile, Cavern Glow, Cavern Heavy, Cavern Fragile, Cavern Treasure, Tool Cover, Tool Prism |
+| **8.1** | Tool Net, Tool Lunchbox, Tool Basket, Tool Wrench, Tool Stick, Tool Net Cast, Arctic Glow, Arctic Heavy, Candyland Loud, Candyland Fragile, Volcano Glow, Volcano Fragile, Volcano Treasure, Moon Glow, Moon Heavy |
+| **8.2** | Stapler, Reply All, Parking, Printer, Supermarket Loud, Supermarket Glow, Supermarket Treasure, Backrooms Glow, Backrooms Heavy, Backrooms Treasure, School Loud, School Heavy, School Treasure, Hospital Loud, Hospital Treasure, Castle Treasure, Museum Heavy, Mansion Glow, Forest Roll, City Treasure, Circus Roll, Desert Heavy, Farm Fragile, Cavern Loud, Tool Camera, Tool Cover On, Tool Key, Arctic Roll, Candyland Treasure, Hotel Roll, Hotel Fragile, Volcano Heavy, Warm Egg, Moon Fragile, Underwater Loud, Underwater Glow, Underwater Fragile |
+| **8.3** | Tool Whistle, Tool Horn, Tool Detector, Arctic Loud, Arctic Fragile, Candyland Roll, Hotel Loud, Hotel Glow, Hotel Heavy, Hotel Treasure, Volcano Loud, Moon Crystal, Moon Roll, Underwater Heavy, Underwater Treasure |
+| **8.4** | Circus Treasure, Tool Rack, Photo Frame, Arctic Treasure, Candyland Glow, Candyland Heavy, Volcano Roll, Moon Treasure, Underwater Roll |
+| **8.6** | Moon Loud |
 
 ### Hospital
 
@@ -438,6 +438,14 @@ Average 8.4
 | **9** | Circus Tent, Circus Lantern |
 | **9.2** | Star Drum |
 
+### Boss
+
+Average 8.4
+
+| Mark | Models |
+| ---: | --- |
+| **8.4** | Boss |
+
 ### Mansion
 
 Average 8.4 · [picture](../assets/previews/sheets/Mansion.jpg). Rich shapes, wood grain, velvet and leather. Looked at again on 31 December with worn surfaces
@@ -544,13 +552,13 @@ Average 8.5
 | Mark | Models |
 | ---: | --- |
 | **8.1** | Lift Car |
-| **8.2** | Room Trim |
+| **8.2** | Room Trim, End Room |
 | **8.3** | Plinth, Plinth High, Like Stamp, Lift Frame, Room Wall, Room Floor |
 | **8.4** | Yonder |
 | **8.5** | Front Low A, Front Low B, Shelf, Desk Bits, Office Lamp, Planter, Fold Stairs, Archive Box B, Lift Bell, Exit Door |
 | **8.6** | Front Up A, Front Up B, Front Up C, Clip Rail, Drawer Handle, Pencil Lamp, Archive Box, Note Block |
 | **8.7** | Nameplate, Vacant Note, Carpet |
-| **8.8** | Office Desk |
+| **8.8** | Office Desk, End Door, End Door Leaf |
 | **8.9** | Office Chair, Ruler Edge |
 
 ### Forest
@@ -1119,6 +1127,7 @@ Pictures from before the gate are not listed. Every new one is rated before anyt
 | **8.7** | [Prison Hall Models 1](../assets/previews/Concept_PrisonHall_Models1.png) | Scenery behind the bars makes the window opening less clear | gate |
 | **8.7** | [School Hall A](../assets/previews/Concept_SchoolHall_A.png) | Climbing ropes line up with bleachers so landing clearance is unclear | gate |
 | **8.7** | [Targets 4 A](../assets/previews/Concept_Targets4_A.png) | The potato steam fades at the top edge and the seated bear leaves little clearance above the winding key. | gate |
+| **8.7** | [Underwater Models 1](../assets/previews/Concept_Underwater_Models1.png) | coloured glow instead of a plain background, the dome has a closed door and an extra tunnel, the temple gate has two extra columns; the models follow the table for these | gate |
 | **8.7** | [Volcano A](../assets/previews/Concept_Volcano_A.png) | The drill and lift have little sky clearance and the crater rim is mostly hidden by the rig. | gate |
 | **8.7** | [ui/Boards B](../assets/previews/ui/Concept_Boards_B.png) | tabs on the right are smaller than the photos deserve | gate |
 | **8.7** | [ui/Invite B](../assets/previews/ui/Concept_Invite_B.png) | card touches the money tag, claw is cut by the upper edge | gate |
@@ -1180,6 +1189,7 @@ Pictures from before the gate are not listed. Every new one is rated before anyt
 | **9** | [Graveyard Models 1](../assets/previews/Concept_Graveyard_Models1.png) | grass and leaves grow round every model, keep those as separate small pieces | gate |
 | **9** | [HUD A](../assets/previews/Concept_HUD_A.jpg) | the three round buttons stand higher than a thumb rests, so the game puts them around the jump button; empty fourth bay still has a price tag | gate |
 | **9** | [Items Extra](../assets/previews/Concept_Items_Extra.png) | the tray of the tool stand has a rim that would hide what lies on it | gate |
+| **9** | [Items Moon](../assets/previews/Concept_Items_Moon.png) | the anvil stands on a stone instead of floating above it, held by its strap | gate |
 | **9** | [Monsters 7 A](../assets/previews/Concept_Monsters7_A.png) | fur of the rat and trim of Santa have to become chunky tufts | gate |
 | **9** | [Offices A](../assets/previews/Concept_Offices_A.png) | violet is stronger than in the lobby; two storeys need a wide stair for the camera | gate |
 | **9** | [Underwater A](../assets/previews/Concept_Underwater_A.png) | very many corals, build few kinds and repeat them; light on the sand by texture | gate |
@@ -1188,6 +1198,8 @@ Pictures from before the gate are not listed. Every new one is rated before anyt
 | **9.1** | [Castle Models 1](../assets/previews/Concept_Castle_Models1.png) | Stones and ivy are very fine, so the stones belong on a texture and the ivy in a few clumps | gate |
 | **9.1** | [Circus Models 1](../assets/previews/Concept_Circus_Models1.png) | the grin of the clown car is a little creepy, so it gets a plain friendly smile | gate |
 | **9.1** | [Items Hotel](../assets/previews/Concept_Items_Hotel.png) | the feather boa and the tassel are finer than a small model can carry | gate |
+| **9.1** | [Items Underwater](../assets/previews/Concept_Items_Underwater.png) | the fish jar and the shell live from see-through glass, which a small model can only hint at | gate |
+| **9.1** | [Items Volcano](../assets/previews/Concept_Items_Volcano.png) | the jar needs real glass, and the opal shimmers in more colours than flat paint can show | gate |
 | **9.1** | [Monsters 3 A](../assets/previews/Concept_Monsters3_A.png) | The fingers of the teacher are finer than our people can have. The scarecrow stands on air beside its pole. | gate |
 | **9.1** | [Moon Models 1](../assets/previews/Concept_Moon_Models1.png) | the rocket's hold is drawn above the ground with a sloping ramp, in the game it stands on the ground and the ramp lies flat; the rocket is drawn less tall than it has to be | gate |
 | **9.1** | [Museum Models 1](../assets/previews/Concept_Museum_Models1.png) | the brass plates would be too small to read, so they stay blank | gate |

@@ -169,3 +169,10 @@ def chunk(size, ms, cells=(4, 3, 3), wild=.05, power=9, z0=0, window=None, inner
         if sum(f.normal.y for f in bm.faces) > 0:
             bmesh.ops.reverse_faces(bm, faces=bm.faces)
         emit(bm, inner, 20)
+
+
+def screw(p, r=.05, rot=UP, m="vsteel:bare"):
+    with at(p, rot):
+        lathe([(r, 0), (r, .012), (r*.6, .03), (0, .034)], m, n=9)
+        for s in (0, 90):
+            P(rect(r*1.2, r*.28), .006, "vink", (0, 0, .031), (0, 0, s+20), b=0)

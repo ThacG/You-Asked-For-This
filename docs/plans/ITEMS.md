@@ -1,10 +1,10 @@
 # Items, rarities and mutations
 
-Numbers live in src/common/shared/Items.luau and Mutations.luau. This page explains them and lists the models that are missing.
+Numbers live in src/common/shared/Items.luau and Mutations.luau. This page explains them and lists what each model shows.
 
 ## Models to build
 
-110 kinds have no finished model yet: 14 general ones and 96 local ones. The other 10 general items and the four special ones have theirs.
+Every kind has a finished model that passed the quality gate since 1 January 2027: 30 general and special ones and 138 local ones. The scripts are in scripts/blender/items, one file for each group, and `make.py` builds them. The last 38 (Arctic, Candyland, Hotel, Volcano, Moon, Underwater, MoonCrystal and WarmEgg) stay on the list in src/run/shared/Unfinished.luau until their pack is uploaded, because the gate takes a kind off it only when its name is in assets/published.json. Kinds of Hotel, Moon and Cavern have no row below. Their pictures are assets/previews/Concept_Items_Hotel.png, Concept_Items_Moon.png and the sheet named in scripts/blender/items/sheets.json.
 
 - **Where it goes:** `ReplicatedStorage.LootPieces`, one piece named exactly like the id, built and staged like Mug and Pineapple (assets/.local/CapsuleRun/Loot, scripts/blender/capsule/loot.py and stage.py). Nothing goes into DepthPieces any more for these.
 - **Size:** the box around the finished piece in studs, X × Y × Z, as it stands. X is left to right seen from the front, Y is up, −Z is the front. A little more or less is fine, the game reads the real size. The bottom has to be flat enough to stand.

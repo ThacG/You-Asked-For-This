@@ -43,13 +43,6 @@ def quilt(pos, cols, rows, m, amp=1.0, u_closed=False, v_closed=False):
     emit(bm, [m, "vslateD:cloth"], 50)
 
 
-def screw(p, r=.05, rot=UP, m="vsteel:bare"):
-    with at(p, rot):
-        lathe([(r, 0), (r, .012), (r*.6, .03), (0, .034)], m, n=9)
-        for s in (0, 90):
-            P(rect(r*1.2, r*.28), .006, "vink", (0, 0, .031), (0, 0, s+20), b=0)
-
-
 def camera():
     g, w, k = JADE, "vivory:chipped", "viron:satin"
     with at(rot=AWAY):
@@ -123,18 +116,27 @@ def net():
 
 
 def cast():
-    R0, h = 1.92, .5
-    W(oval(R0, R0, 32, .06), .075, ORANGE, 7, closed=True)
-    def thread(a, t):
-        q = (1-t)**.9
-        x, y = (R0-.02)*q*cos(rad(a)), (R0-.02)*q*sin(rad(a))
-        return (x, y, .07+h*(1-(q)**2.2)**.8+.02*sin(rad(3*a))*sin(pi*t))
-    bag(thread, (0, 0, .07+h), 7, 3, .026, CORD, 20)
-    W(oval(1.8, 1.8, 30, .12), .035, CORD, 5, closed=True)
-    for i in range(6):                                                               # small weights keep it down
-        a = rad(60*i+30)
-        with at((R0*cos(a), R0*sin(a), 0), (0, 0, 60*i+30)):
-            C((0, 0, .07), .11, .14, "vsteelD:bare", b=.03, n=10)
+    R0, h, c = 1.72, .98, CORD
+    W(oval(R0, R0, 36, .08), .075, ORANGE, 7, closed=True)
+    def up(x, y):                                                                    # somebody is standing up in the middle
+        q = min(1, (x*x+y*y)**.5/R0)
+        return .09+h*(1-q)**1.7+.035*sin(x*5+y*3)*sin(pi*q)
+    n = 3
+    for i in range(-n, n+1):
+        o = i*R0/(n+.5)
+        l = (R0*R0-o*o)**.5
+        k = 2*max(2, round(l/R0*4))
+        for s in (0, 1):
+            p = [(o*(1-.12*(1-abs(2*j/k-1))), l*(2*j/k-1)) for j in range(k+1)]
+            p = [(a, b_) if s == 0 else (b_, a) for a, b_ in p]
+            W([(a, b_, up(a, b_)) for a, b_ in p], .044, c, 4, caps=False)
+    ball((0, 0, up(0, 0)), .07, c, n=7)
+    for i in range(6):                                                               # weights keep it down
+        with at(rot=(0, 0, 60*i)):
+            for k in (-.045, .045):
+                T((k, -R0, .085), .1, .034, c, (0, 90, 0), 10, 4)
+            T((0, -R0-.1, .16), .05, .018, "vsteelD:bare", (0, 90, 0), 10, 4)
+            ball((0, -R0-.16, .135), .135, "vsteelD:bare", n=12)
 
 
 def whistle():
@@ -316,34 +318,48 @@ def cover():
 
 def cover_on():
     """Hollow: a parcel of 2.2 x 2 x 2.2 fits inside. Its middle is 1.12 above the floor."""
-    q, g = "vslate:cloth", JADE.replace("chipped", "cloth")
-    X, H = 1.17, 2.14
-    top = soft([(-X, -X), (X, -X), (X, X), (-X, X)], .3, 3, True)
-    loop = along([(x, y, 0) for x, y in top])
+    q, g = "vslate:cloth", "vjadeP:cloth"
+    X, z0, top = 1.2, 1.3, 2.42
+    rim = soft([(-X, -X), (X, -X), (X, X), (-X, X)], .34, 3, True)
+    loop = along([(x, y, 0) for x, y in rim])
+    prof = [(1, .12), (1.025, .6), (1.01, 1.0)]+[(max(.0, cos(rad(a)))**.62, z0+(top-z0)*sin(rad(a))**.62) for a in range(0, 91, 9)]
+    line = along([(s, z, 0) for s, z in prof], False)
     def pos(u, v, k):
-        p = loop(u)
-        out = Vector((p.x/X, p.y/X, 0))
-        out = Vector((out.x if abs(out.x) > .75 else 0, out.y if abs(out.y) > .75 else 0, 0)).normalized()
-        return Vector((p.x, p.y, .12+(H-.24)*v))+out*(.04*k)
-    quilt(pos, 24, 9, q, 1.2, u_closed=True)
-    def roof(u, v, k):                                                               # drawn together in the middle
-        p = loop(u)
-        s = (1-v)
-        z = H-.12+.14*(1-s**6)+.13*(1-s)**2
-        return Vector((p.x*s, p.y*s, z+.03*k*min(1, s*3)))
-    quilt(roof, 24, 4, q, .8, u_closed=True)
-    W([(x*1.02, y*1.02, .1) for x, y in top], .11, g, 6, closed=True)
-    W([(x*1.0, y*1.0, H-.1) for x, y in top], .05, g, 5, closed=True)
+        p, l = loop(u), line(v)
+        n = Vector((p.x, p.y, 0)).normalized()
+        e = line(min(1, v+.02))-line(max(0, v-.02))
+        out = (n*e.y+Vector((0, 0, -e.x))).normalized()
+        return Vector((p.x*l.x, p.y*l.x, l.y))+out*(.05*k)*min(1, l.x*4)
+    rows, cols = 6, 28
+    bm = bmesh.new()                                                                 # padding with a light zigzag seam
+    nv = 3*rows+1
+    def put(i, j):
+        v = (j//3+(0, .055, .945)[j % 3])/rows+(.55 if i % 2 else -.55)/rows*min(1, 2*min(j, 3*rows-j)/3)
+        return bm.verts.new(pos(i/cols, min(1, max(0, v)), 1 if j % 3 else .2))
+    V = [[put(i, j) for j in range(nv)] for i in range(cols)]
+    for i in range(cols):
+        for j in range(3*rows):
+            bm.faces.new((V[i][j], V[(i+1) % cols][j], V[(i+1) % cols][j+1], V[i][j+1])).material_index = 0 if j % 3 == 1 or j > 3*rows-5 else 1
+    bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=.002)
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    emit(bm, [q, "vstitch:cloth"], 50)
+    W([(x*1.03, y*1.03, .1) for x, y in rim], .11, g, 6, closed=True)
     for s in (-1, 1):
-        x = .55*s
-        path_ = soft([(x, -X-.1, .1), (x, -X-.1, H+.09), (x, X+.1, H+.09), (x, X+.1, .1)], .28, 3)
-        W(path_, .11, "vfeltT:canvas", section=[(-.16, -1), (.16, -1), (.16, 1), (-.16, 1)], angle=40)
-        with at((x, -X-.12, 1.25), UP):
-            plate(soft(rect(.32, .36), .06, 2, True), .08, "vink:plastic", b=.02, seg=1), B((0, 0, .09), (.18, .2, .03), "viron:plastic", .01)
-    z = H+.42
-    for i in range(3):                                                               # the bobble: wool in tufts
-        ico((0, 0, z), (.38, .38, .35), "vjadeL:fur", 2, .22, 1.3, rot=(50*i, 37*i, 70*i), seed=i+2)
-    T((0, 0, H+.14), .16, .05, g, n=14, k=5)
+        x = .52*s
+        side = [(z, X*k+.07) for k, z in prof if k > .5]
+        path_ = [(x, -y, z) for z, y in side]+[(x, 0, top+.04)]+[(x, y, z) for z, y in side[::-1]]
+        W(path_, .11, "vfeltT:canvas", section=[(-.2, -1), (.2, -1), (.2, 1), (-.2, 1)], angle=40)
+        with at((x, -X-.13, 1.08), UP):
+            plate(soft(rect(.36, .24, 0, -.16), .03, 1, True), .08, "vink:plastic", b=.015, seg=1), plate(soft(rect(.36, .24, 0, .16), .03, 1, True), .08, "vink:plastic", b=.015, seg=1), B((0, 0, .05), (.2, .18, .07), "viron:plastic", .012)
+    z = top+.34                                                                      # the bobble, tied out of wool
+    ball((0, 0, z), .32, g, n=10)
+    for i in range(46):
+        e = math.asin(1-2*(i+.5)/46)
+        a = i*137.5
+        if degrees(e) < -62:
+            continue
+        with at(sp((0, 0, z), .29, a, degrees(e)), (90-degrees(e), 0, a)):
+            lathe([(.085, 0), (.07, .09), (0, .135)], g if i % 3 else "vjadeL:cloth", n=5, angle=80)
 
 
 def horn():
@@ -490,60 +506,78 @@ def prism():
 
 
 def rack():
-    y_, st = YEL, "vsteel:bare"
-    X, D, H = 1.7, .4, 2.2
-    B((0, D-.09, 1.2), (2*X-.06, .12, 1.5), y_, .04, seg=2)                          # the panel, and on it the pegs
+    y_, st = YEL, "vsteelD:bare"
+    X, D, H = 1.7, .42, 2.2
+    B((0, D-.12, 1.32), (2*X-.3, .1, 1.5), y_, .02, seg=1)                           # the panel
     for s in (-1, 1):
-        B((s*(X-.09), D-.09, 1.1), (.18, .2, 2.1), y_, .04, seg=2), B((s*(X-.09), .02, .09), (.2, .76, .12), y_, .035, seg=2)
-        for y in (-.27, .3):
-            C((s*(X-.09), y, .03), .08, .06, "vink:rubber", b=.015, n=10)
-        plate([(-D+.12, 0), (D-.1, 0), (D-.1, -.42), (D-.18, -.42)], .06, y_, (s*(X-.09)-.03, 0, H-.12), SIDE, b=.012, seg=1)
-    B((0, 0, H-.06), (2*X, 2*D, .12), y_, .035, seg=2), B((0, -D+.03, H-.13), (2*X, .06, .2), y_, .02)
-    for x in (-.85, .85):                                                            # where the tools belong
-        for p in (rect(1.3, .035, 0, -.27), rect(1.3, .035, 0, .27), rect(.035, .575, -.65), rect(.035, .575, .65)):
-            P([(a+x, b_) for a, b_ in p], .008, "vink:paint", (0, 0, H-.004), b=0)
-    for x in (-1, 0, 1):
-        with at((x*.95, D-.15, 1.22), UP):
-            plate(soft(rect(.2, .34, 0, .02), .04, 1, True), .05, y_, b=.015, seg=1)
-            W(curve([(0, .06, .03), (0, .0, .14), (0, -.02, .26), (0, .08, .34)], 2), .055, y_, 7)
-            ball((0, .13, .36), .125, y_, n=12)
-            for y in (-.09, .13):
-                screw((0, y, .05), .028, (0, 0, 0))
-    B((0, D-.09, .5), (2*X-.3, .1, .14), y_, .03)
-    for x in (-1, 1):
-        for z in (.62, 1.72):
-            screw((x*1.42, D-.15, z), .07)
-    with at((0, D-.15, 1.62), UP):                                                   # its sign
-        plate(soft(rect(1.9, .26, 0, .0), .04, 1, True), .03, "vcream:chipped", b=.01, seg=1)
-    text("PLEASE RETURN", (0, D-.185, 1.62), .17, "vink:paint", depth=.005, fine=1)
+        x = s*(X-.16)
+        B((x, D-.12, 1.1), (.24, .2, 2.0), y_, .035, seg=2)
+        plate([(-D-.02, 0), (D+.02, 0), (D+.02, .13), (D-.02, .17), (D-.03, .66), (D-.24, .66), (D-.27, .24), (-D-.02, .13)], .2, y_, (x-.1, 0, 0), SIDE, b=.022, seg=1)
+        for y, z in ((D-.13, .3), (D-.13, .56)):                                     # bolted to its feet
+            with at((x+s*.1, y, z), (0, 90*s, 0)):
+                lathe([(.055, 0), (.05, .03), (.025, .045), (0, .05)], st, n=9)
+        for z in (.34, .58):
+            with at((x, D-.23 if z > .5 else D-.25, z), UP):
+                lathe([(.05, 0), (.045, .03), (.02, .045), (0, .05)], st, n=9)
+    B((0, 0, H-.06), (2*X, 2*D, .12), y_, .03, seg=1)                                # the tray with a low rim in front and a high one behind
+    B((0, D-.03, H+.06), (2*X, .07, .24), y_, .02), B((0, -D+.03, H+.005), (2*X, .07, .11), y_, .02)
+    for s in (-1, 1):
+        plate([(-D, -.12), (D, -.12), (D, .18), (D-.12, .18), (-D+.3, .06), (-D, .06)], .07, y_, (s*(X-.035)-.035, 0, H), SIDE, b=.014, seg=1)
+    for x in (-.95, 0, .95):
+        with at((x, D-.17, 1.0), UP):
+            lathe([(.13, 0), (.13, .02), (.1, .04), (0, .045)], st, n=14)
+            W(curve([(0, .0, .03), (0, .1, .1), (0, .19, .17)], 2), .032, st, 6), ball((0, .23, .19), .085, st, n=10)
+            W(curve([(0, -.0, .03), (0, -.12, .07), (0, -.2, .17), (0, -.13, .27), (0, -.06, .27)], 2), .032, st, 6)
+            for y in (-.08, .08):
+                C((y, .0, .04), .018, .02, "vink", b=0, n=6)
+    with at((0, D-.17, 1.62), UP):                                                   # its sign
+        plate(soft(rect(2.3, .5), .05, 2, True), .03, "vcream:chipped", b=.01, seg=1)
+        for x in (-1.07, 1.07):
+            for y in (-.17, .17):
+                lathe([(.035, .03), (.03, .045), (0, .05)], st, (x, y, 0), n=8)
+    text("PLEASE RETURN", (0, D-.205, 1.62), .25, "vink:paint", depth=.005, fine=1)
 
 
 def frame():
-    w = "vdark:wood"
+    w = "vframe:wood"
     with at(rot=AWAY):                                                               # it looks at the room with its other side
         X, Z, y0 = 1.7, 1.3, -.1
         with at((0, 0, 1.55)):
             B((0, .05, 0), (2*X, .06, 2*Z), "vcream:paper", 0)                       # the picture is drawn on top of this
-            inn, mid, out = (X-.13, Z-.12), (X+.02, Z+.03), (X+.2, Z+.21)
+            inn, mid, out = (X-.13, Z-.12), (X-.03, Z-.02), (X+.27, Z+.27)
             sq = lambda p, y: [(-p[0], y, -p[1]), (p[0], y, -p[1]), (p[0], y, p[1]), (-p[0], y, p[1])]
             bm = bmesh.new()
-            rows = [[bm.verts.new(q) for q in sq(*r)] for r in ((inn, .03), (inn, y0-.012), ((X-.1, Z-.09), y0-.03), (mid, y0-.05), ((X+.08, Z+.09), y0-.1), ((X+.16, Z+.17), y0-.09), (out, y0-.04), (out, .1), (inn, .1))]
+            rows = [[bm.verts.new(q) for q in sq(*r)] for r in ((inn, .03), (inn, y0+.02), (mid, y0-.02), (mid, y0-.07), ((X, Z), y0-.1), ((X+.24, Z+.24), y0-.1), (out, y0-.07), (out, .1), (inn, .1))]
             for a, b_ in zip(rows, rows[1:]):
                 for i in range(4):
-                    bm.faces.new((a[i], a[(i+1) % 4], b_[(i+1) % 4], b_[i])).material_index = 1 if a is rows[2] else 0
+                    bm.faces.new((a[i], a[(i+1) % 4], b_[(i+1) % 4], b_[i])).material_index = 1 if a is rows[0] or a is rows[1] else 0
             bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
-            emit(bm, [w, GOLDD], 20)
+            emit(bm, [w, "vdark:wood"], 20)
             for sx in (-1, 1):
                 for sz in (-1, 1):
-                    with at((sx*(X+.06), y0-.07, sz*(Z+.07)), scale=(sx, 1, sz)):
-                        F([(-.32, .04), (-.28, .16), (.16, .16), (.16, -.28), (.04, -.32), (.03, -.05), (-.05, .03)], .05, GOLDD, (0, 0, 0), .012)
-                    screw((sx*(X+.13), y0-.115, sz*(Z+.14)), .04)
-            with at((0, y0-.06, Z+.17), UP):
-                rosette(.24, "vred", 14, .55)
-                P(star(5, .15, .065), .03, "vgold:gilt", (0, 0, .11), b=.008)
-            B((0, y0-.1, -Z-.12), (1.1, .05, .15), GOLDD, .015)
-            for x in (-.48, .48):
-                C((x, y0-.13, -Z-.12), .025, .02, "vsteel:bare", UP, .005, 6)
+                    B((sx*(X+.03), y0-.103, sz*(Z+.03)), (.012, .006, .36), "vink", 0, (0, 45*sx*sz, 0))         # where its sides meet
+                    with at((sx*(X+.3), y0-.085, sz*(Z+.3)), scale=(sx, 1, sz)):
+                        F([(-.62, 0), (-.06, 0), (0, -.06), (0, -.62), (-.24, -.62), (-.3, -.42), (-.42, -.3), (-.62, -.24)], .07, BRASS, (0, 0, 0), .018)
+                        B((-.25, .1, -.0), (.5, .22, .02), BRASS, .006), B((0, .1, -.25), (.02, .22, .5), BRASS, .006)
+                    with at((sx*(X+.12), y0-.15, sz*(Z+.12)), UP):
+                        lathe([(.07, 0), (.06, .03), (.03, .05), (0, .055)], "vbrassD:gilt", n=12)
+            with at((0, y0-.09, Z+.2), UP):                                          # first prize
+                r = .36
+                for s in (-1, 1):
+                    P([(s*.02, -.2), (s*.2, -.28), (s*.3, -.66), (s*.2, -.6), (s*.1, -.7)][::s], .03, "vred:cloth", (0, 0, .01), b=0)
+                n = 20
+                spun([(r*.55, .09), (r, .07), (r, .02), (r*.5, .0)][::-1], "vred:cloth", lambda a, i, q, z: (q*(1-.07*(round(a/9) % 2)*(i in (1, 2))), z+(.03 if round(a/9) % 2 else 0)*(i in (1, 2))), 40, angle=30)
+                lathe([(.21, .08), (.225, .1), (.225, .13), (.19, .145), (.17, .12), (0, .12)], GOLD, n=22, angle=40)
+                bm = bmesh.new()
+                pts = star(5, .155, .065)
+                c, rim_ = bm.verts.new((0, 0, .175)), [bm.verts.new((a, b_, .12)) for a, b_ in pts]
+                for i in range(10):
+                    bm.faces.new((c, rim_[i], rim_[(i+1) % 10]))
+                emit(bm, "vhoney:gilt", 1)
+            F([(a*1.0, b_) for a, b_ in [(-.62, .07), (-.55, .13), (.55, .13), (.62, .07), (.62, -.07), (.55, -.13), (-.55, -.13), (-.62, -.07)]], .05, BRASS, (0, y0-.09, -Z-.07), .012)
+            for x in (-.52, .52):
+                with at((x, y0-.135, -Z-.07), UP):
+                    lathe([(.035, 0), (.03, .02), (0, .03)], "vbrassD:gilt", n=8)
 
 
 if __name__ == "__main__":

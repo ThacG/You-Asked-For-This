@@ -2478,5 +2478,73 @@
    "clean": 9.5
   },
   "stamp": "edb249c94616"
+ },
+ "Concept_Items_Volcano.png": {
+  "kind": "models",
+  "by": "Claude Code",
+  "faults": [
+   "the jar needs real glass, and the opal shimmers in more colours than flat paint can show"
+  ],
+  "on": "2027-01-01",
+  "marks": {
+   "recognise": 9.5,
+   "brief": 9.2,
+   "style": 9.0,
+   "design": 9.0,
+   "build": 8.2,
+   "clean": 9.5
+  },
+  "stamp": "1a1a529b401a"
+ },
+ "Concept_Items_Moon.png": {
+  "kind": "models",
+  "by": "Claude Code",
+  "faults": [
+   "the anvil stands on a stone instead of floating above it, held by its strap"
+  ],
+  "on": "2027-01-01",
+  "marks": {
+   "recognise": 9.3,
+   "brief": 9.0,
+   "style": 9.0,
+   "design": 9.2,
+   "build": 8.2,
+   "clean": 9.5
+  },
+  "stamp": "3140e957aaf9"
+ },
+ "Concept_Underwater_Models1.png": {
+  "kind": "models",
+  "by": "Claude Code",
+  "faults": [
+   "coloured glow instead of a plain background, the dome has a closed door and an extra tunnel, the temple gate has two extra columns; the models follow the table for these"
+  ],
+  "on": "2027-01-01",
+  "marks": {
+   "recognise": 9.5,
+   "brief": 8.0,
+   "style": 9.5,
+   "design": 9.0,
+   "build": 8.0,
+   "clean": 8.0
+  },
+  "stamp": "fd2aa302edb9"
+ },
+ "Concept_Items_Underwater.png": {
+  "kind": "models",
+  "by": "Claude Code",
+  "faults": [
+   "the fish jar and the shell live from see-through glass, which a small model can only hint at"
+  ],
+  "on": "2027-01-01",
+  "marks": {
+   "recognise": 9.5,
+   "brief": 9.3,
+   "style": 9.0,
+   "design": 9.2,
+   "build": 8.2,
+   "clean": 9.5
+  },
+  "stamp": "ec2d634aea13"
  }
 }
