@@ -635,7 +635,8 @@ function Hunter.think(mind: Mind, world: World)
 		if now >= mind.planAt or Brain.arrived(mind) then
 			mind.planAt = now + 0.35
 			local close = KEEPS[attack.way] or row.keeps ~= nil
-			if close and gap < (row.keeps or attack.near or 14) and clear then
+			local fits = free(mind) or Grid.open(world.floor, mind.x, mind.z) -- it never waits halfway round a corner, half in the wall
+			if close and fits and gap < (row.keeps or attack.near or 14) and clear then
 				Brain.stop(mind) -- near enough, it waits for its next turn
 			else
 				go(mind, world, target, Hunter.pace(mind, world))

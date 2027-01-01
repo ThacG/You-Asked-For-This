@@ -68,7 +68,7 @@ local function build(at: Vector3)
 	for _, item in Course.Scenery do
 		if item.piece == "Banner" then -- the cloth is empty, the words are ours
 			local plate = Instance.new("Part")
-			plate.Name, plate.Size, plate.Transparency, plate.CFrame = "BannerText", Vector3.new(36, 4.6, 0.05), 1, CFrame.new(at + item.at + Vector3.new(0, 3.7, 0.9)) * CFrame.Angles(0, math.pi, 0)
+			plate.Name, plate.Size, plate.Transparency, plate.CFrame = "BannerText", Vector3.new(36, 4.6, 0.05), 1, CFrame.new(at + item.at + Vector3.new(0, 2.95, 0.9)) * CFrame.Angles(0, math.pi, 0)
 			plate.Anchored, plate.CanCollide, plate.CanTouch, plate.CanQuery, plate.Parent = true, false, false, false, all
 			local gui = Ui.make("SurfaceGui", { Face = Enum.NormalId.Front, SizingMode = Enum.SurfaceGuiSizingMode.PixelsPerStud, PixelsPerStud = 20, LightInfluence = 0.3, MaxDistance = 400 }, plate)
 			Ui.make("TextLabel", { Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1, Text = Text.Banner, TextScaled = true, FontFace = Kit.COMIC, TextColor3 = Kit.CUT.Red }, gui)

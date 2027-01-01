@@ -7,6 +7,10 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Shared = ReplicatedStorage:WaitForChild("Tutorial")
 local Course = require(Shared:WaitForChild("Course"))
 local Pieces = require(Shared:WaitForChild("Pieces"))
+local Evening = require(script.Parent:WaitForChild("Evening"))
+
+-- Glowing parts come out far stronger and yellower than they are painted. These look like warm paper lamps and thin violet light.
+local CALM = { e8943c = Color3.fromHex("9A7248"), ee9a4a = Color3.fromHex("9A7248"), ["6a45e0"] = Color3.fromHex("5C4A84") }
 
 local Dress = {}
 
@@ -47,6 +51,9 @@ function Dress.make(piece: string, parent: Instance, lamps: boolean?): Model
 			if source.Name == piece and source:IsA("BasePart") then
 				local part = source:Clone()
 				still(part, source.CastShadow)
+				if part.Material == Enum.Material.Neon then
+					part.Color = CALM[string.lower(part.Color:ToHex())] or part.Color
+				end
 				part.Name = (source:GetAttribute("Joint") or "Body") :: string
 				part.CFrame = CFrame.new((source:GetAttribute("Centre") or Vector3.zero) :: Vector3) * source.CFrame.Rotation
 				part.Parent = model
@@ -107,7 +114,15 @@ function Dress.course(origin: Vector3, parent: Instance, lamps: boolean): Folder
 		model:PivotTo(CFrame.new(origin + item.at))
 	end
 	local desk = Instance.new("Part")
-	desk.Name, desk.Size, desk.CFrame, desk.Color, desk.Material = "Desk", Course.Desk.size, CFrame.new(origin + Course.Desk.at), Color3.fromHex("5A3B2A"), Enum.Material.Wood
+	local size = Course.Desk.size
+	desk.Name, desk.Size, desk.Color, desk.Material = "Desk", Vector3.new(size.Z, size.Y, size.X), Color3.fromHex("5A3B2A"), Enum.Material.Wood
+	desk.CFrame = CFrame.new(origin + Course.Desk.at) * CFrame.Angles(0, math.pi / 2, 0) -- turned, so that the grain runs along it
+	local wood = Evening.picture("WoodDark")
+	if wood ~= "" then
+		local grain = Instance.new("Texture")
+		grain.Texture, grain.Face, grain.StudsPerTileU, grain.StudsPerTileV, grain.Parent = wood, Enum.NormalId.Top, 90, 90, desk
+		desk.Color, desk.Material = Color3.fromHex("8A6A5A"), Enum.Material.SmoothPlastic
+	end
 	still(desk, false)
 	desk.Parent = all
 	all.Parent = parent

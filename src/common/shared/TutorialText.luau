@@ -82,7 +82,7 @@ Text.Tasks = {
 	Draw = { list = "TAKE IT OUT", hint = "It is safe in there. Take it out again. {Pocket}" },
 	Drop = { list = "DROP IT", hint = "Need a free hand? Drop it. {Drop}" },
 	Counter = {
-		list = "BRING IT TO THE COUNTER", hint = "Pick up the mug again. {Use}",
+		list = "GO TO THE COUNTER", hint = "Pick up the mug again. {Use}",
 		say = { { text = "MY MUG! ON THE FLOOR!", mood = "Angry" }, { text = "Ha! I am joking. Mugs bounce. Bring it to the counter, please.", mood = "Happy" } },
 	},
 	Write = {
