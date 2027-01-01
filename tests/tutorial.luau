@@ -723,7 +723,7 @@ return function(theatre: any, common: any, tutorial: any): string
 		local ann, stage = here.ready(1, "Ann")
 		stage.at = V(stage.at.X, -20, 0); here.run(0.3)
 		eq(stage.at.X, Course.Starts[4] + Course.Flag.X); here.view(ann); ok(table.find(here.told, "Notice Fallen"))
-		stage.at = nil; stage.died(); here.run(3)
+		stage.at = nil; coroutine.wrap(stage.died)(); here.run(3)
 		eq(stage.at.X, Course.Starts[4] + Course.Flag.X); eq(here.Service.state(ann).room, 4)
 		quiet(here)
 	end)
