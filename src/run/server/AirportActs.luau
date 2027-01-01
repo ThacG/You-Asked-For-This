@@ -575,10 +575,10 @@ return function(tools: any): { [string]: any }
 	end
 
 	local function suitcase(now: any, state: State)
-		local act = Finds.Acts.Tick
-		local box = part(state.mark, "TickingCase", Vector3.new(3, 2, 1.6), now.map.place(Vector3.new(state.net.x, 4, state.net.z + Belts.Ring.mid)), Color3.fromHex("C8503A"))
+		local act = Finds.Acts.Ring
+		local box = part(state.mark, "RingingCase", Vector3.new(3, 2, 1.6), now.map.place(Vector3.new(state.net.x, 4, state.net.z + Belts.Ring.mid)), Color3.fromHex("C8503A"))
 		CollectionService:AddTag(box, "AirportCase")
-		local stop = prompt(box, box.Position, Finds.Rows.TickingCase.name, act.action, act.hold, 9)
+		local stop = prompt(box, box.Position, Finds.Rows.RingingCase.name, act.action, act.hold, 9)
 		local case: Case = { ride = { x = state.net.x, z = state.net.z + Belts.Ring.mid }, part = box, prompt = stop, met = false }
 		state.case = case
 		stop.Triggered:Connect(function(player)
@@ -588,9 +588,9 @@ return function(tools: any): { [string]: any }
 			state.case = nil
 			box:SetAttribute("Stopped", true)
 			stop.Enabled = false
-			gift(now, Finds.Rows.TickingCase.rank :: number, ground(now, case.ride.x, case.ride.z, Belts.High)) -- and it goes round in its place
+			gift(now, Finds.Rows.RingingCase.rank :: number, ground(now, case.ride.x, case.ride.z, Belts.High)) -- and it goes round in its place
 			box.Transparency = 1
-			tools.everybody("CaseTicks")
+			tools.everybody("CaseRings")
 		end)
 	end
 
@@ -624,9 +624,9 @@ return function(tools: any): { [string]: any }
 
 	local function finds(now: any, state: State)
 		local case, one = state.case, state.pilot
-		if case and not case.met and met(case.part.Position, Finds.Acts.Tick.near) then
+		if case and not case.met and met(case.part.Position, Finds.Acts.Ring.near) then
 			case.met = true
-			found("TickingCase")
+			found("RingingCase")
 		end
 		if not one then
 			return
@@ -695,7 +695,7 @@ return function(tools: any): { [string]: any }
 					end
 				end
 				local has = now.map.finds or {}
-				if table.find(has, "TickingCase") then
+				if table.find(has, "RingingCase") then
 					suitcase(now, state)
 				end
 				if table.find(has, "SleepyPilot") then

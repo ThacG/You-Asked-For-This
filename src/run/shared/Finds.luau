@@ -33,7 +33,7 @@ Finds.Acts = {
 	Cake = { near = 26 }, -- eight candles blown out in time, and it opens, see Candy and FindService
 	Geyser = { near = 16 }, -- whoever steps in is lifted, see FindService
 	Aurora = { near = 20, reach = 9 }, -- whoever stands in it stays warm for the rest of the contract
-	Tick = { action = "Stop it", hold = 2, uses = 1, near = 20 }, -- it goes round on the carousel, see AirportActs
+	Ring = { action = "Stop it", hold = 2, uses = 1, near = 20 }, -- it goes round on the carousel, see AirportActs
 	Pilot = { near = 14, reach = 7, lasts = 20 }, -- something to eat or a light beside him wakes him up, see AirportActs
 	Sneeze = { action = "Tickle", hold = 2, uses = 1, near = 16, reach = 24 }, -- everything loose in front flies a terrace up, see FindService
 	Nest = { near = 16 }, -- the warm egg lies in it from the start
@@ -80,7 +80,7 @@ Finds.List = {
 	find("SecretStair", "Castle", 8, "Way", "SECRET STAIR", "For guests who hate long goodbyes.", { main = "ShieldRack", set = { "FireBasket", "CastleBanner" } }),
 	find("Thirteenth", "Hotel", 12, "Floor13", "FLOOR 13", "One ride ends where no button goes.", { built = true, rank = 5, gifts = 1 }),
 	find("GhostPiano", "Hotel", 8, "Piano", "THE GOOD PIANO", "Play it and even monsters sway.", { main = "HotelPiano", set = { "VelvetChair" } }),
-	find("TickingCase", "Airport", 12, "Tick", "TICKING SUITCASE", "It goes round and round. Somebody stop it.", { built = true, rank = 4, gifts = 1 }),
+	find("RingingCase", "Airport", 12, "Ring", "RINGING SUITCASE", "It goes round and round. Somebody answer it.", { built = true, rank = 4, gifts = 1 }),
 	find("SleepyPilot", "Airport", 6, "Pilot", "LATE PILOT", "He overslept. Breakfast might help.", { built = true }),
 	-- Places that come later. Their pieces are stand-ins, see the plan.
 	find("CavernHoard", "Cavern", 20, "Chest", "TREASURE ROOM", "Somebody has been saving up.", { main = "TreasureChest", set = { "TreasureChest", "WarehouseCrates", "LanternPost" }, rank = 4, gifts = 3 }),

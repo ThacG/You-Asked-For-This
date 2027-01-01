@@ -305,7 +305,7 @@ return function(maze: any, Storeys: any, theatre: any): string
 		end
 		local belts = Hall.Belts(folder, plan.belts, 18, tools, { edge = nil })
 		local theNet = plan.belts
-		now = { map = { plan = plan, folder = folder, place = place, layout = maze, homes = homes, belts = belts, finds = { "TickingCase", "SleepyPilot" }, arches = function(link, i)
+		now = { map = { plan = plan, folder = folder, place = place, layout = maze, homes = homes, belts = belts, finds = { "RingingCase", "SleepyPilot" }, arches = function(link, i)
 			return Hall.Arches(folder, link, i, tools)
 		end }, random = Random.new(round), seed = 20 + round, reward = 2, now = clock }
 		told, noises, spawned, secrets, beasts, downs, prey, caught, lying, goal = {}, {}, {}, {}, {}, {}, nil, false, nil, nil
@@ -563,13 +563,13 @@ return function(maze: any, Storeys: any, theatre: any): string
 		bag.place = "Lost"
 
 		-- The suitcase and the pilot.
-		local case, count = mark:FindFirstChild("TickingCase"), #spawned
+		local case, count = mark:FindFirstChild("RingingCase"), #spawned
 		local was = case.Position
 		pass(0.5)
 		check("the suitcase goes round", (case.Position - was).Magnitude > 4)
 		one.Character:PivotTo(CF.new(case.Position + V.new(0, 0, 3)))
 		pass(0.6)
-		check("somebody notices it", heard("FindTickingCase") == 1 and table.find(secrets, "FindTickingCase"))
+		check("somebody notices it", heard("FindRingingCase") == 1 and table.find(secrets, "FindRingingCase"))
 		one.Character:PivotTo(CF.new(case.Position + V.new(0, 0, 3)))
 		pass(0.7)
 		one.Character:PivotTo(CF.new(case.Position + V.new(0, 0, 3)))
@@ -578,7 +578,7 @@ return function(maze: any, Storeys: any, theatre: any): string
 			stop = if item.ClassName == "ProximityPrompt" then item else stop
 		end
 		stop.Triggered:Fire(one)
-		check("opened, it was an alarm clock, and there is something in it", case:GetAttribute("Stopped") and heard("CaseTicks") == 1 and #spawned == count + 1)
+		check("opened, it was an alarm clock, and there is something in it", case:GetAttribute("Stopped") and heard("CaseRings") == 1 and #spawned == count + 1)
 		stop.Triggered:Fire(one)
 		check("only once", #spawned == count + 1)
 		local pilot = mark:FindFirstChild("Pilot")
