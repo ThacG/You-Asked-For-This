@@ -2973,5 +2973,22 @@
    "clean": 10.0
   },
   "stamp": "5ad3212f58ed"
+ },
+ "Concept_TreasureMap_A.png": {
+  "kind": "screen",
+  "by": "Claude Code",
+  "faults": [
+   "the hands are not the player's own avatar, so they are left out"
+  ],
+  "on": "2027-01-01",
+  "marks": {
+   "recognise": 9.5,
+   "brief": 9.0,
+   "style": 9.0,
+   "design": 9.2,
+   "build": 8.8,
+   "clean": 9.0
+  },
+  "stamp": "51c408665806"
  }
 }
