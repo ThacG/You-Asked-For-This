@@ -138,6 +138,48 @@ def bridgeplank():
     plank((-1.3, -.3, .36), (1.5, .06, .03), WDD, 0, (0, 0, -3))
 
 
+def canopytree():
+    """The slim tree the jungle is full of: a leaning trunk on fins, four flat clouds of leaves, a climber. It stands in rows along the border."""
+    trunk = [(0, 0, -.6), (.25, .1, 6), (-.5, .3, 15), (-.1, -.3, 25), (.7, 0, 34), (.5, .1, 42.5)]
+    P = [Vector(p) for p in root(trunk, 1.9, .75, BK, 7, 3)]
+    for i, a in enumerate((10, 82, 155, 228, 300)):           # fins
+        q = lambda r, z: tuple(dirv(a + r * 2) * r + Z * z)
+        root([q(5.6 - i % 2, -.5), q(3.7, 1.3), q(2.2, 4.0), q(1.35, 7.4), q(.9, 10.5)], 1.05, .4, (BK, BKL)[i % 2], 4, 2)
+    near = lambda z: min(P, key=lambda q: abs(q.z - z))
+    for i, (a, z, l, up, r) in enumerate(((35, 29, 7.4, 5.6, 6.2), (160, 32.5, 7.2, 5.0, 5.8), (275, 35.5, 6.8, 4.4, 6.0))):
+        p = near(z)
+        e = p + dirv(a) * l + Z * up
+        root([tuple(p), tuple(p + dirv(a) * l * .55 + Z * up * .4), tuple(e)], .85, .34, BKL, 5, 2)
+        lobe(tuple(e), r, r * .5, i, 10)
+    lobe(tuple(Vector(trunk[-1]) + Z * .2), 7.6, 4.2, 3, 12)
+    climb = [tuple(near(z) + dirv(-20 + z * 5) * (1.95 - z * .026)) for z in (3, 7, 11, 15, 19, 23)]
+    creeper(climb, 14, 1.9, .14, out=dirv(-5))
+    p = near(29) + dirv(35) * 6.9 + Z * 5.5
+    strands(tuple(p - dirv(125) * 1.6), tuple(p + dirv(125) * 1.6), 3, 3.4, MOD, .16)
+
+
+def vinebough():
+    """The bough a vine hangs from, its root in the middle of the trunk at y -8.6, the vine at y 8.1 just under it."""
+    main = [(0, -8.4, -.9), (.25, -5.2, .2), (-.3, -2.0, 1.25), (.35, 1.4, 1.35), (-.1, 4.9, 1.0), (.15, 7.4, .35), (0, 8.5, .05)]
+    P = [Vector(p) for p in root(main, 1.55, .5, BK, 7, 3)]
+    root([(0, 7.9, .25), (.5, 9.3, .9), (.4, 10.4, 2.1)], .46, .12, BKL, 5, 2, True)
+    for s, y, a, l, up in ((1, -1.6, 62, 5.2, 2.6), (-1, 1.9, -58, 4.8, 2.9), (1, 4.6, 48, 3.6, 2.0)):   # twigs with a crown of their own. 0 is the front, so 180 is the tip
+        p = min(P, key=lambda q: abs(q.y - y))
+        way = dirv(180 - a)
+        end = p + way * l + Z * up
+        root([tuple(p), tuple(p + way * l * .5 + Z * up * .35), tuple(end)], .62, .24, BKL, 5, 2)
+        lobe(tuple(end + Z * .1), l * .62, l * .3, int(y * 3) % 7, 9)
+    lobe((.4, 10.0, 2.0), 2.9, 1.5, 4, 9)
+    near = lambda y: min(P, key=lambda q: abs(q.y - y))
+    for y in (-3.4, .4, 3.4):                                 # moss on its back, beards under it
+        p = near(y)
+        fringe(tuple(p + Vector((-.25, -1.2, 1.05))), tuple(p + Vector((-.25, 1.2, .95))), 1.1, .9, (MO, MOL)[int(y) % 2], 4, out=(1, 0, 0))
+        strands(tuple(p + Vector((0, -.9, -.8))), tuple(p + Vector((0, .9, -.8))), 3, 2.0, MOD, .12)
+    torus((0, 8.05, -.05), .62, .34, VN, (90, 0, 0), n=9, k=4)   # the vine is wound round it
+    torus((0, 7.6, .05), .66, .3, VNL, (84, 10, 0), n=9, k=4)
+    creeper([tuple(near(y) + Vector((.9 * cos(y * 1.5), 0, .9 * sin(y * 1.5) + .1))) for y in (-5, -3.6, -2.2, -.8, .6, 2, 3.4, 4.8, 6.2)], 14, 1.2, .13, both=True)
+
+
 def vine():
     """Hangs down from its origin."""
     main = [(0, 0, 0), (.16, .05, -3), (-.14, -.1, -6.5), (.12, .1, -10), (-.1, 0, -13.5), (.1, -.05, -16.4), (.0, 0, -18.0), (.1, .05, -19.6), (-.05, 0, -22.2), (.1, 0, -23.9)]
@@ -249,4 +291,4 @@ def ropeladder():
             lathe([(0, -1.5), (.33, -1.5), (.35, 1.5), (0, 1.5)], ["jwdL:jlog", (WD, WDB)[i % 2], "jwdL:jlog"], n=5, angle=40)
 
 
-MODELS = {"KapokTree": kapoktree, "TreeDeck": treedeck, "RopeBridgePart": ropebridgepart, "BridgePlank": bridgeplank, "Vine": vine, "GorgeTrunk": jungletrunk, "RopeLadder": ropeladder}
+MODELS = {"KapokTree": kapoktree, "TreeDeck": treedeck, "RopeBridgePart": ropebridgepart, "BridgePlank": bridgeplank, "VineBough": vinebough, "CanopyTree": canopytree, "Vine": vine, "GorgeTrunk": jungletrunk, "RopeLadder": ropeladder}

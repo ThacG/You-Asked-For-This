@@ -2990,5 +2990,39 @@
    "clean": 9.0
   },
   "stamp": "51c408665806"
+ },
+ "Concept_Items_ZooCruise.png": {
+  "kind": "models",
+  "by": "Claude Code",
+  "faults": [
+   "the ship in the bottle is fine work that has to be simplified"
+  ],
+  "on": "2027-01-01",
+  "marks": {
+   "recognise": 9.6,
+   "brief": 9.4,
+   "style": 9.3,
+   "design": 9.4,
+   "build": 8.8,
+   "clean": 9.5
+  },
+  "stamp": "f94f61ae02bb"
+ },
+ "Concept_PoolDiver.png": {
+  "kind": "models",
+  "by": "Claude Code",
+  "faults": [
+   "Hair curls are finer than the model can show; build them as chunky balls"
+  ],
+  "on": "2027-01-01",
+  "marks": {
+   "recognise": 9.0,
+   "brief": 9.0,
+   "style": 8.5,
+   "design": 9.0,
+   "build": 8.5,
+   "clean": 9.0
+  },
+  "stamp": "8a38744cd8fb"
  }
 }

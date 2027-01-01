@@ -12,9 +12,11 @@ S = (-1, 1)
 rows = """
 SlothTemple 74 64 48 20000 Fixed Stone 8D7E66 5 2 300 196 -18
 KapokTree 34 34 58 8000 Tall Wood 8E6B47 285 0 545 190 0
+CanopyTree 24 25 49 1900 Tall Wood 8E6B47 575 30 672 250 0
 TreeDeck 18 18 5 3000 Firm Wood 7F5638 572 0 805 200 10
 RopeBridgePart 7 8 5 1000 Fixed Cloth C0924B 815 12 1100 195 55
 BridgePlank 6.2 1.7 .4 200 Light Wood 7F5638 860 95 1070 165 30
+VineBough 14 22 8.2 2000 Light Wood 8E6B47 285 0 545 190 60
 Vine 1.6 1.6 24 800 Light Wood 75703A 1140 0 1230 205 0
 GorgeTrunk 16 52 15 3000 Fixed Wood 8E6B47 8 208 290 360 56
 SnapPlant 10 10 9 1000 Fixed Plant 3F8A2E 545 222 760 372 -35
@@ -106,6 +108,7 @@ def deck():
 BOX = {
     "SlothTemple": temple(),
     "KapokTree": [[0, 0, 15, 7.6, 7.6, 30], [0, 0, 3.5, 15, 9, 7], [0, 0, 3.5, 9, 15, 7], [0, 0, 1.2, 24, 8, 2.4], [0, 0, 1.2, 8, 24, 2.4], [0, 0, 38, 8, 8, 16]],
+    "CanopyTree": [[0, 0, 12, 3.4, 3.4, 24]],
     "TreeDeck": deck(),
     "RopeBridgePart": [[s * 3.35, 0, 2.6, .3, 8, 5] for s in S],
     "BridgePlank": [[0, 0, .2, 6.2, 1.7, .4]],
@@ -135,10 +138,10 @@ MOVING = {
     "TieParrot": [("TieParrotWingL", [.62, .1, 2.05], 0), ("TieParrotWingR", [-.62, .1, 2.05], 0)],
     "BreakSloth": [("BreakSlothArm", [-1.05, -.25, 2.45], 0)],
 }
-HANGS = ("RopeBridgePart", "BridgePlank", "Vine", "SnapJawTop", "SnapJawLow", "TempleBoulder", "IdolPlate", "TreeDeck", "RopeLadder", "ParrotWingL", "ParrotWingR", "TieParrotWingL", "TieParrotWingR", "BreakSlothArm")
-CENTRED = ("Vine", "SnapJawTop", "SnapJawLow", "TempleBoulder", "ParrotWingL", "ParrotWingR", "TieParrotWingL", "TieParrotWingR", "BreakSlothArm")      # their origin is not at the foot
+HANGS = ("RopeBridgePart", "BridgePlank", "VineBough", "Vine", "SnapJawTop", "SnapJawLow", "TempleBoulder", "IdolPlate", "TreeDeck", "RopeLadder", "ParrotWingL", "ParrotWingR", "TieParrotWingL", "TieParrotWingR", "BreakSlothArm")
+CENTRED = ("VineBough", "Vine", "SnapJawTop", "SnapJawLow", "TempleBoulder", "ParrotWingL", "ParrotWingR", "TieParrotWingL", "TieParrotWingR", "BreakSlothArm")      # their origin is not at the foot
 MORE = {**{n: {"over": 3.6} for n in ("SnapJawTop", "SnapJawLow")}, **{n: {"over": 1.5} for n in ("ParrotWingL", "ParrotWingR", "BreakSlothArm")}, "SnapPlant": {"over": 1.3}, **{n: {"over": .85} for n in ("SlothTemple", "BrokenColumn", "TempleWall", "WaterfallCliff", "HammockCamp", "Parrot", "TieParrot")}}      # the origin is a hinge at their edge
-PICTURE = {n: WIDE for n in ("Parrot", "ParrotWingL", "ParrotWingR", "TieParrot", "TieParrotWingL", "TieParrotWingR")}
+PICTURE = {n: WIDE for n in ("CanopyTree", "Parrot", "ParrotWingL", "ParrotWingR", "TieParrot", "TieParrotWingL", "TieParrotWingR")}
 # what has to stay empty, measured in the finished mesh by go.py --audit: (x0, x1), (y0, y1), (z0, z1)
 FREE = {
     "SlothTemple": [((-7, 7), (-32, RAMP0), (FLOOR + .1, FLOOR + 12)), ((-14, 14), (-13.6, RAMP0 - .4), (FLOOR + .1, 12.8))]

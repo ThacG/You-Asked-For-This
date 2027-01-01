@@ -18,7 +18,7 @@ local Vines = {}
 export type Bridge = { folder: Folder, deck: Part, planks: { { BasePart } }, ropes: { BasePart }, hanging: { BasePart } } -- hanging: the two ends as ladders, once it is torn
 export type Made = {
 	bridges: { Bridge }, vines: { BasePart }, nests: { { body: Model, home: CFrame, low: number } }, plants: { BasePart }, flocks: { BasePart },
-	stone: BasePart, plate: BasePart, folder: Instance, upper: { Vector3 }, deck: (number, number, number) -> number?, log: (number, number) -> (),
+	stone: BasePart, plate: BasePart, folder: Instance, upper: { Vector3 }, foot: CFrame, deck: (number, number, number) -> number?, log: (number, number) -> (),
 }
 
 function Vines.build(parent: Instance, threshold: CFrame, feet: number, plan: any, place: (Vector3) -> CFrame, block: (...any) -> Part): Made
@@ -47,7 +47,7 @@ function Vines.build(parent: Instance, threshold: CFrame, feet: number, plan: an
 
 	-- The stream, flowing from the waterfall to the pool.
 	local stream = folder("Stream")
-	local water = block(stream, "Water", Vector3.new(Jungle.Edge * 2, 0.3, Jungle.Half * 2 - 4), at(0, bottom + Jungle.Water, Jungle.Middle), WATER, LOOSE)
+	local water = block(stream, "Water", Vector3.new(Jungle.Edge * 2 + 5, 0.3, Jungle.Half * 2 - 4), at(0, bottom + Jungle.Water, Jungle.Middle), WATER, LOOSE)
 	water.Transparency, water.Reflectance = 0.25, 0.08
 	water:SetAttribute("JungleStream", -v.side) -- clients let it flow this way, see JungleController
 	local pool = block(stream, "Water", Vector3.new(Jungle.Pool.w + 6, 0.3, 12), at(v.pool, bottom + Jungle.Water + 0.02, near), WATER, LOOSE)
@@ -149,9 +149,12 @@ function Vines.build(parent: Instance, threshold: CFrame, feet: number, plan: an
 	for i, vine in v.vines do
 		local tree = plan.pieces[vine.tree :: number]
 		local tip, root = at(vine.x, vine.y + 0.5, vine.z).Position, at(tree.x, vine.y + 3, tree.z).Position
-		local branch = block(hung, "Branch", Vector3.new(1.6, 1.6, (tip - root).Magnitude + 1), CFrame.lookAt((tip + root) / 2, tip), Color3.fromHex("6E5238"), LOOSE)
-		branch.Material = Enum.Material.Wood
-		branch:SetAttribute("Tree", vine.tree)
+		local long, along = (tip - root).Magnitude, CFrame.lookAt((tip + root) / 2, tip)
+		local branch = folder("Branch", hung)
+		show(branch, "VineBough", along, { { 0, 0, 0, 1.6, 1.6, long + 1, Color3.fromHex("6E5238") } }, Vector3.new(1, 1, long / 16.3)) -- it is 16.3 long from the heart of the tree to the vine
+		for _, part in branch:GetChildren() do
+			part:SetAttribute("Tree", vine.tree)
+		end
 		local top = at(vine.x, vine.y, vine.z)
 		local hook = block(hung, "VineHook", Vector3.one, top, LEAF, LOOSE)
 		hook.Transparency = 1
@@ -264,11 +267,11 @@ function Vines.build(parent: Instance, threshold: CFrame, feet: number, plan: an
 		local lamp = block(hall, "Bulb", Vector3.one, at(v.temple.x + spot[1], spot[2], v.temple.z + spot[3]), STONE, LOOSE)
 		lamp.Transparency = 1
 		local light = Instance.new("PointLight")
-		light.Color, light.Range, light.Brightness, light.Shadows, light.Parent = Color3.fromHex("FFB35C"), 26, 1.3, false, lamp
+		light.Color, light.Range, light.Brightness, light.Shadows, light.Parent = Color3.fromHex("FFDCA8"), 26, 0.9, false, lamp
 	end
 
 	return {
-		bridges = bridges, vines = vines, nests = nests, plants = plants, flocks = flocks, stone = stone, plate = plate, folder = parent, upper = upper,
+		bridges = bridges, vines = vines, nests = nests, plants = plants, flocks = flocks, stone = stone, plate = plate, folder = parent, upper = upper, foot = cliff * CFrame.new(-0.55, 6, 4),
 		deck = function(x: number, z: number, y: number): number?
 			for i, nest in v.nests do
 				local level = nest.y + Jungle.level(nests[i].low)

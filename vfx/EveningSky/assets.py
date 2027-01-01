@@ -1,4 +1,5 @@
-"""Two evening skies over open land: Dusk with a big moon for the graveyard, Harvest with the sun on the hills for the farm.
+"""Three evening skies over open land: Dusk with a big moon for the graveyard, Harvest with the sun on the hills for the farm, Golden with
+haze over green hills for the jungle.
 
 Six faces each, worked out from the direction they are seen in, so they meet without a seam. Run `flare bake vfx/EveningSky`.
 SUN has to be where Lighting puts the sun, see Graveyard in src/run/client/Weather.luau.
@@ -19,6 +20,9 @@ LOOKS = {
     "Harvest": dict(LOW1="vec3f(0.80, 0.46, 0.54)", LOW2="vec3f(1.0, 0.64, 0.28)", MID1="vec3f(0.55, 0.33, 0.58)", MID2="vec3f(0.96, 0.44, 0.42)",
                     TOP1="vec3f(0.24, 0.19, 0.44)", TOP2="vec3f(0.38, 0.25, 0.52)", LIT="vec3f(1.0, 0.64, 0.46)", SHADE="vec3f(0.44, 0.26, 0.50)", FAR="vec3f(0.50, 0.32, 0.52)", NEAR="vec3f(0.27, 0.20, 0.34)",
                     DISC="1.0", SHINE="0.0", STARS="0.25"),
+    "Golden": dict(LOW1="vec3f(0.90, 0.80, 0.56)", LOW2="vec3f(1.0, 0.80, 0.42)", MID1="vec3f(0.70, 0.76, 0.66)", MID2="vec3f(1.0, 0.76, 0.50)",
+                   TOP1="vec3f(0.34, 0.54, 0.64)", TOP2="vec3f(0.60, 0.66, 0.64)", LIT="vec3f(1.0, 0.91, 0.70)", SHADE="vec3f(0.72, 0.64, 0.56)", FAR="vec3f(0.60, 0.68, 0.46)", NEAR="vec3f(0.22, 0.36, 0.20)",
+                   DISC="1.0", SHINE="0.0", STARS="0.0"),
 }
 
 SKY = """

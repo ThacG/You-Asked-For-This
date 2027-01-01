@@ -12,7 +12,7 @@ from depthkit import *  # noqa: F403,E402
 from table import TABLE  # noqa: E402
 
 MODELS = {}
-for group in ("work", "small", "handtools", "trophies1", "trophies2"):
+for group in ("work", "small", "handtools", "trophies1", "trophies2", "trophies3"):
     if (HERE/f"{group}.py").exists():
         MODELS.update(importlib.import_module(group).MODELS)
 

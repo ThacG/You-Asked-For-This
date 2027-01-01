@@ -14,6 +14,7 @@ local Giant = require(script.Parent.Creatures.Giant)
 local Grid = require(script.Parent.Creatures.Grid)
 
 local Jungle = require(Run.Jungle)
+local Pool = require(Run.Pool)
 local Zoo = require(Run.Zoo)
 local Vale = require(script.Parent.Open.Vale)
 local Park = require(script.Parent.Open.Park)
@@ -70,7 +71,7 @@ local function bad(plan: any, x: number, z: number): boolean
 			return true
 		end
 	end
-	if plan.belts and Belts.near(plan.belts, x, z, 5) then
+	if plan.belts and Belts.near(plan.belts, x, z, 5) or plan.pool and Pool.near(plan.pool, x, z, 5) then
 		return true
 	end
 	local rig = plan.tractor

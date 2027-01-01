@@ -2,8 +2,10 @@
 -- Buildings full of rooms, in map space: the empty offices, and every place in Themes. The permanent routes still work on the worst
 -- day, when every moving wall shuts.
 local Furniture = require(game:GetService("ReplicatedStorage").Run.Furniture)
+local Canals = require(script.Parent.Canals)
 local Conveyors = require(script.Parent.Conveyors)
 local Layout = require(script.Parent.Parent.Shop.Layout)
+local Pool = require(game:GetService("ReplicatedStorage").Run.Pool)
 local Zoo = require(game:GetService("ReplicatedStorage").Run.Zoo)
 local Themes = require(script.Parent.Themes)
 
@@ -63,9 +65,9 @@ local function key(c: number, r: number): number
 	return r * (GRID + 1) + c
 end
 
-local function put(board: Board, kind: string, c: number, r: number, turned: boolean?)
+local function put(board: Board, kind: string, c: number, r: number, turned: boolean?, size: number?)
 	local spec = Maze.Kinds[kind]
-	local w, h = if turned then spec.h else spec.w, if turned then spec.w else spec.h
+	local w, h = if turned then spec.h else size or spec.w, if turned then spec.w else spec.h
 	local box = { x = (c - 1 + w / 2) * CELL - HALF, z = (r - 1 + h / 2) * CELL, w = w * CELL, d = h * CELL }
 	local room: Room = { id = #board.rooms + 1, kind = kind, wide = spec.wide, c = c, r = r, w = w, h = h, box = box }
 	table.insert(board.rooms, room)
@@ -77,10 +79,15 @@ local function put(board: Board, kind: string, c: number, r: number, turned: boo
 end
 
 -- Stagger the wings. Two straight runs of doorways are the only reliable landmarks on the way back.
-local function placeRooms(random: Random, extra: { string }?): Board?
+-- basin: the hall is three cells wide and in the middle of the building, see shared/Pool.
+local function placeRooms(random: Random, extra: { string }?, basin: boolean?): Board?
 	local board: Board = { rooms = {}, at = {} }
 	put(board, "Entrance", 4, 1)
 	local halls = shuffle(random, { "Hall", "Office", "Waiting" })
+	if basin then
+		local at = table.find(halls, "Hall") :: number
+		halls[1], halls[at] = halls[at], halls[1]
+	end
 	local pairs = { "Partition", "Cubicles" }
 	for _, kind in shuffle(random, { "Archive", "Cubicles", "Meeting" }) do
 		table.insert(pairs, kind)
@@ -121,12 +128,13 @@ local function placeRooms(random: Random, extra: { string }?): Board?
 			end
 			r, area = r + 1, area + w
 		else
-			local hall = random:NextInteger(c, c + w - 2)
-			put(board, kind, hall, r)
+			local size = if basin and kind == "Hall" then Pool.Hall.w else 2
+			local hall = random:NextInteger(c, c + w - size)
+			put(board, kind, hall, r, false, size)
 			local x = c
 			while x < c + w do
 				if x == hall then
-					x += 2
+					x += size
 				elseif x + 1 < c + w and x + 1 ~= hall and random:NextInteger(0, 1) == 1 then
 					pair(x, r, false)
 					small(x, r + 1)
@@ -759,9 +767,13 @@ local function guard(room: Room, links: { Link }, walls: { Rect }, body: number,
 end
 
 -- Puts the furniture of a theme into the rooms. A piece that would block a way, a lever or another piece is left out.
-local function dress(random: Random, rooms: { Room }, links: { Link }, walls: { Rect }, moving: number, theme: Themes.Theme, net: any?): { Thing }?
+local function dress(random: Random, rooms: { Room }, links: { Link }, walls: { Rect }, moving: number, theme: Themes.Theme, net: any?, pool: Pool.Net?): { Thing }?
 	local things: { Thing } = {}
 	local belts = if net then Conveyors.solid(net) else {} -- nothing stands on them, and no way may need them
+	local water = if pool then table.clone(pool.canals) :: { any } else {} -- nothing stands in it, but everybody walks through it
+	if pool and pool.spread then
+		table.insert(water, pool.spread)
+	end
 	-- Lift doors on corridor walls without an opening, far apart. They come first, so that the furniture makes room.
 	local lifts: { [number]: { { number } } } = {}
 	if theme.lifts then
@@ -817,8 +829,8 @@ local function dress(random: Random, rooms: { Room }, links: { Link }, walls: { 
 		if role.inner then
 			local first = #walls + 1
 			inner(random, room, turned, role.inner, links, walls)
-			for i = #walls, first, -1 do -- none of them across a belt
-				for _, belt in belts do
+			for i = #walls, first, -1 do -- none of them across a belt or a canal
+				for _, belt in if pool then water else belts do
 					if math.abs(walls[i].x - belt.x) < (walls[i].w + belt.w) / 2 and math.abs(walls[i].z - belt.z) < (walls[i].d + belt.d) / 2 then
 						table.remove(walls, i)
 						break
@@ -848,6 +860,11 @@ local function dress(random: Random, rooms: { Room }, links: { Link }, walls: { 
 		for _, wall in walls do
 			if math.abs(wall.x - box.x) < (wall.w + box.w) / 2 - 1 and math.abs(wall.z - box.z) < (wall.d + box.d) / 2 - 1 then
 				table.insert(solid, wall)
+			end
+		end
+		for _, one in water do
+			if math.abs(one.x - box.x) < (one.w + box.w) / 2 and math.abs(one.z - box.z) < (one.d + box.d) / 2 then
+				table.insert(solid, { x = one.x, z = one.z, w = one.w + 1, d = one.d + 1 })
 			end
 		end
 		local firm = walls
@@ -883,6 +900,21 @@ local function dress(random: Random, rooms: { Room }, links: { Link }, walls: { 
 			local side = if net.landing.x > 0 then -1 else 1
 			add("FlapBoard", side * (box.w / 2 - GAP - Furniture.List.FlapBoard.d / 2), box.z, -side, 0, true)
 		end
+		if theme.basin and room.kind == "Copy" then -- open in front, so its back stands at a wall without an opening
+			local deep, placed = 20 - GAP - Furniture.List.SaunaHut.d / 2, false
+			for _, quarter in shuffle(random, { 0, 1, 2, 3 }) do
+				local way = DIRS[quarter]
+				if not open[(box.z - way[2] * 20) * 400 + box.x - way[1] * 20] then
+					add("SaunaHut", box.x - way[1] * deep, box.z - way[2] * deep, way[1], way[2], true)
+					table.insert(solid, { x = box.x + way[1] * 3, z = box.z + way[2] * 3, w = 12, d = 12 }) -- and the way in stays free
+					placed = true
+					break
+				end
+			end
+			if not placed and pool then
+				return nil
+			end
+		end
 		if theme.upstairs and room.kind == "Payroll" then -- the lever is on this desk, so it comes first, at a wall without an opening
 			local placed, deep, aside = false, 20 - GAP - Furniture.List.ControlDesk.d / 2, 20 - GAP - Furniture.List.ControlDesk.w / 2
 			for _, quarter in shuffle(random, { 0, 1, 2, 3 }) do
@@ -899,6 +931,13 @@ local function dress(random: Random, rooms: { Room }, links: { Link }, walls: { 
 		end
 		if net and role.great then
 			(room :: any).great = 0 -- round the carousel every side is the front
+		end
+		if pool and room.id == pool.hall then -- the basin, the tower with its boards over the water, and the chair across from it
+			(room :: any).great = 0
+			local b, side = pool.basin, pool.tower
+			add("PoolBasin", b.x, b.z, 0, 1, true)
+			add("DivingTower", b.x + side * (b.w / 2 + 1), b.z, -side, 0, true)
+			add("LifeguardChair", b.x - side * (b.w / 2 + 4.5), b.z, side, 0, true)
 		end
 		if role.great then
 			local turns, back = shuffle(random, { 0, 1, 2, 3 }), (room :: any).great :: number?
@@ -929,6 +968,16 @@ local function dress(random: Random, rooms: { Room }, links: { Link }, walls: { 
 					add(piece[1], box.x + piece[3], box.z + piece[2], way[2], way[1], piece[5])
 				else
 					add(piece[1], box.x + piece[2], box.z + piece[3], way[1], way[2], piece[5])
+				end
+			end
+		end
+		for _, one in if pool and room.id ~= pool.hall and room.id > 1 then water else {} do -- columns to hold on to when the waves come
+			if one.dx and math.abs(one.x - box.x) < (one.w + box.w) / 2 - 6 and math.abs(one.z - box.z) < (one.d + box.d) / 2 - 6 then
+				local aside, off = (if random:NextInteger(0, 1) == 1 then 1 else -1) * (Pool.Canal.wide / 2 + 2.8), random:NextInteger(-5, 5)
+				if one.dx ~= 0 then
+					add("TiledColumn", math.clamp(one.x, box.x - box.w / 2 + 14, box.x + box.w / 2 - 14) + off, one.z + aside, 0, 1, true)
+				else
+					add("TiledColumn", one.x + aside, math.clamp(one.z, box.z - box.d / 2 + 14, box.z + box.d / 2 - 14) + off, 0, 1, true)
 				end
 			end
 		end
@@ -975,9 +1024,16 @@ local function dress(random: Random, rooms: { Room }, links: { Link }, walls: { 
 			local mine: { Thing } = {}
 			for _, wish in wishes do
 				local thing, clear = wish.thing, true
+				if thing.kind == "PoolBasin" then -- it comes first, and the canals end at it
+					table.insert(mine, thing)
+					for _, watch in guards do
+						watch.paint(thing)
+					end
+					continue
+				end
 				for _, list in { mine, solid, if wish.force then {} else ways } :: { { any } } do
 					for _, item in list do
-						if math.abs(item.x - thing.x) < (item.w + thing.w) / 2 + 0.1 and math.abs(item.z - thing.z) < (item.d + thing.d) / 2 + 0.1 and not (thing.kind == "Pillar" and room.id == 1) and not (thing.kind == "BaggageTower" and item.w == item.d) then -- the tower stands inside the carousel
+						if math.abs(item.x - thing.x) < (item.w + thing.w) / 2 + 0.1 and math.abs(item.z - thing.z) < (item.d + thing.d) / 2 + 0.1 and not (thing.kind == "Pillar" and room.id == 1) and not (thing.kind == "BaggageTower" and item.w == item.d) and not (thing.kind == "DivingTower" and item.kind == "PoolBasin") then -- the tower stands inside the carousel, the other one over the water
 							clear = false
 							break
 						end
@@ -1098,7 +1154,7 @@ local function populate(plan: Plan, random: Random, foot: { [number]: number }, 
 				for _ = 1, if firm then 120 else 24 do -- belts leave less free floor
 					local x, z = left + random:NextInteger(2, 18) * STEP, top + random:NextInteger(2, 18) * STEP
 					local walk = foot[point(x, z)]
-					if not walk or (plan.corn and plan.corn.at(x, z)) or (zoo and Zoo.off(zoo, x, z, 1)) then -- nobody would find it in there, or a train would
+					if not walk or (plan.corn and plan.corn.at(x, z)) or ((plan :: any).pool and Pool.near((plan :: any).pool, x, z, 2)) or (zoo and Zoo.off(zoo, x, z, 1)) then -- nobody would find it in there, or a train would
 						continue
 					end
 					local spot = { x = x, z = z, room = room.id, walk = walk }
@@ -1179,7 +1235,7 @@ Maze.populate = populate
 
 function Maze.attempt(seed: number, try: number, theme: Themes.Theme?): (Plan?, string?)
 	local random = Random.new(seed * 64 + try)
-	local board = placeRooms(random, if theme then theme.extra else nil)
+	local board = placeRooms(random, if theme then theme.extra else nil, theme ~= nil and theme.basin)
 	if not board then
 		return nil, "the wings did not fit"
 	end
@@ -1214,6 +1270,23 @@ function Maze.attempt(seed: number, try: number, theme: Themes.Theme?): (Plan?, 
 	if not links or not shifts or #shifts < 4 then
 		return nil, "too few ways through"
 	end
+	local pool = nil :: Pool.Net?
+	if theme and theme.basin then
+		for _, room in board.rooms do -- the sauna needs a wall at its back. Asked here, because the furniture takes the time
+			local open = 0
+			for _, link in links do
+				open += if room.kind == "Copy" and (link.a == room.id or link.b == room.id) then 1 else 0
+			end
+			if open > 3 then
+				return nil, "no wall for the sauna"
+			end
+		end
+		local why: string?
+		pool, why = Canals.lay(random, board.rooms, links, #links - #shifts)
+		if not pool then
+			return nil, why
+		end
+	end
 	local walls = shell(board, links)
 	if net then
 		Conveyors.cut(walls, net.holes)
@@ -1238,7 +1311,7 @@ function Maze.attempt(seed: number, try: number, theme: Themes.Theme?): (Plan?, 
 			end
 		end
 	end
-	local things = if theme then dress(random, board.rooms, links, walls, #shifts, theme, net) else furnish(random, board.rooms, links, walls)
+	local things = if theme then dress(random, board.rooms, links, walls, #shifts, theme, net, pool) else furnish(random, board.rooms, links, walls)
 	if not things then
 		return nil, "no wall for the great hall"
 	end
@@ -1250,6 +1323,22 @@ function Maze.attempt(seed: number, try: number, theme: Themes.Theme?): (Plan?, 
 		table.insert(walls, shift.wall)
 	end
 	local firm: Plan? = nil
+	if pool then
+		for _, kind in { "PoolBasin", "DivingTower", "LifeguardChair", "WaveMachine", "SaunaHut", "TowelRail", "TiledColumn" } do -- without these it is no pool
+			local found = false
+			for _, thing in things do
+				found = found or thing.kind == kind
+			end
+			if not found then
+				return nil, `no {kind}`
+			end
+		end
+		local net: Pool.Net = pool
+		;(plan :: any).pool = net
+		;(plan :: any).wading = function(x: number, z: number): boolean
+			return Pool.depth(net, x, z) > 0
+		end
+	end
 	if net then
 		(plan :: any).belts, (plan :: any).curtains = net, net.holes
 		local solid = table.clone(plan)

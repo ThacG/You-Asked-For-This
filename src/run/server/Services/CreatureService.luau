@@ -75,6 +75,8 @@ CreatureService.Landed = nil :: ((Vector3, Player?) -> ())? -- set by PyramidSer
 CreatureService.Unseen = nil :: ((Player) -> boolean)? -- set by ZooActs: nobody that hunts notices them right now
 CreatureService.Louder = nil :: ((number, number) -> number)? -- set by ZooActs: how much farther a noise carries from there
 CreatureService.Ground = nil :: ((number, number) -> number)? -- set by AirportActs: how much higher the floor is there than the map says
+CreatureService.Track = nil :: ((Brain.Mind) -> Grid.Point?)? -- set by PoolActs: where wet footprints lead a monster that has nothing better to do
+CreatureService.Unseen = nil :: ((Brain.Mind, Brain.Person) -> boolean)? -- set by PoolActs: can this monster not see this person, such as up on the duck or through steam?
 CreatureService.Loot = nil :: ((number) -> ())? -- set by CurseService: a pirate found this
 CreatureService.Chest = nil :: Grid.Point? -- where he takes it, for as long as there is room
 local looks: { [Player]: { x: number, z: number, at: number } } = {} -- where their cameras point, for whatever stops when it is looked at
@@ -505,7 +507,17 @@ function CreatureService.Bring(want: Size, seed: number, extra: boolean?)
 	end
 	local usual, kind = Extras.call("Run", "Kind", want.id) or Kinds.List[want.id], HUNTERS[want.id]
 	local row = if usual then Sizes.row(usual, want.scale) else nil
-	local wide = if row then Hunter.floor(Layout, if row.climbs then Smash.without(plan, BREAKS) else plan, row.body) else Dinosaur.floor(Layout, plan)
+	local ground = plan
+	if plan.pool and Sizes.Swimmers[want.id] then -- the basin is a hole for everybody else
+		ground = table.clone(plan)
+		ground.things = {}
+		for _, thing in plan.things do
+			if thing.kind ~= "PoolBasin" then
+				table.insert(ground.things, thing)
+			end
+		end
+	end
+	local wide = if row then Hunter.floor(Layout, if row.climbs then Smash.without(ground, BREAKS) else ground, row.body) else Dinosaur.floor(Layout, plan)
 	table.clear(rooms)
 	for _, room in plan.rooms do
 		local id = room.wide and Grid.nearest(wide, room.box.x, room.box.z)
@@ -1132,7 +1144,7 @@ local function people(clock: number, dark: boolean?): { Brain.Person }
 			end
 			last[player] = { x = x, z = z, at = clock, speed = speed }
 			table.insert(list, { id = player.UserId, x = x, z = z, speed = speed, crouched = player:GetAttribute("Gait") == "Sneak", sprints = player:GetAttribute("Gait") == "Sprint", unlit = dark and player:GetAttribute("TorchOff") == true, quiet = (player:GetAttribute("PerkQuiet") or 1) * Ailments.loud(player:GetAttribute("Clung") :: number?) * (if (player:GetAttribute("Rush") or 0) > workspace:GetServerTimeNow() then 2 else 1) * (if CreatureService.Louder then CreatureService.Louder(x, z) else 1), big = Ailments.seen(player:GetAttribute("HeadSize") or 1) * (if player:GetAttribute("EggGlow") then Volcano.Egg else 1), lookX = lookX, lookZ = lookZ, high = high(player, root), it = player:GetAttribute("It") == true or nil, laced = player:GetAttribute("Laced") == true or nil,
-				holds = player:GetAttribute("Carrying") ~= nil or StorageService.Held(player) ~= nil or nil, load = #StorageService.Pockets(player.UserId, takable) })
+				holds = player:GetAttribute("Carrying") ~= nil or StorageService.Held(player) ~= nil or nil, load = #StorageService.Pockets(player.UserId, takable), hush = player:GetAttribute("Hushed") :: number? })
 		else
 			last[player] = nil
 		end
@@ -1367,8 +1379,9 @@ local function think(now: Scene, animal: Animal)
 	end
 	animal.brain.think(mind, world)
 	-- With nothing better to do, a hunter goes where the footprints lead.
-	if now.moon and animal ~= now.prey and not lies and not (mind.kind and mind.kind.own) and (mind.mode == "Roam" or mind.mode == "Wander" or mind.mode == "Search") then
-		local to = now.moon.track(mind)
+	local track = if now.moon then now.moon.track else CreatureService.Track
+	if track and animal ~= now.prey and not lies and not (mind.kind and mind.kind.own) and (mind.mode == "Roam" or mind.mode == "Wander" or mind.mode == "Search") then
+		local to = track(mind)
 		if to and (mind.trail ~= to or mind.way ~= mind.trailWay or Brain.arrived(mind)) then
 			local pace = if mind.kind then (mind.kind.roam + mind.kind.run) / 2 else Dinosaur.legs(world.crew, world.depth or 1) * 0.75
 			Brain.follow(mind, Grid.path(world.floor, mind, to), pace)
@@ -1464,7 +1477,16 @@ local function step(now: Scene)
 			end
 		end
 		for i, hunter in now.hunters do -- the target wants nothing to do with them either
-			hunter.world.people, hunter.world.alarm = seen, now.caught
+			local unseen, mine = CreatureService.Unseen, seen
+			if unseen then
+				mine = {}
+				for _, person in seen do
+					if not unseen(hunter.mind, person) then
+						table.insert(mine, person)
+					end
+				end
+			end
+			hunter.world.people, hunter.world.alarm = mine, now.caught
 			table.insert(prey.world.people, { id = `Hunter{i}`, x = hunter.mind.x, z = hunter.mind.z, speed = hunter.mind.speed, crouched = false })
 		end
 		if now.caught then
@@ -1504,8 +1526,8 @@ local function step(now: Scene)
 	end
 
 	-- Between two thoughts they still have to know where everyone really is, or a charge would miss.
-	for _, person in if now.hunters[1] then now.hunters[1].world.people else {} do
-		local player = Players:GetPlayerByUserId(person.id)
+	for _, person in if now.hunters[1] then prey.world.people else {} do -- the same ones that every hunter looks at
+		local player = if type(person.id) == "number" then Players:GetPlayerByUserId(person.id) else nil -- the target sees hunters as people too
 		local root = player and Body.root(player)
 		if root then
 			person.x, person.z = toMap(root.Position)

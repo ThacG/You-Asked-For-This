@@ -15,6 +15,7 @@ export type Style = {
 	panels: number?, off: string?, -- panels: how many of the lamps beside the one that counts still glow, as light on the ceiling only. off: the colour of a dead one
 	brass: boolean?, full: number?, -- brass: one small lamp in a brass ring instead of four panels. full: the share of long walls with something on them
 	hung: number?, -- one lamp with a dark shade for every 40 studs, this far under the ceiling. It lights a pool on the floor and leaves the corners dark
+	round: boolean?, -- those lamps are balls of milky glass under a brass cap
 	rugs: { [string]: Surface }?, -- a carpet with a brass edge in the rooms of these kinds
 	stone: string?, matt: boolean?, -- stone: posts and a cornice round wide openings, in this colour. matt: walls that lamps leave no white spots on
 	rock: boolean?, -- a cave: terrain grows over the walls, see Rock
@@ -95,6 +96,14 @@ Styles.List = {
 		wall = { art = "PlaceSurfaceAirportWall", wide = 17, color = "8F887C", older = { art = "PlaceSurfacePrisonWall", wide = 15, color = "8F887C" } }, floor = { art = "PlaceSurfaceAirportFloor", wide = 16, high = 16, color = "A39A8C", older = { art = "PlaceSurfaceMuseumFloor", wide = 16, high = 16, color = "A39A8C" } }, ceiling = { art = "PlaceSurfaceAirportCeiling", wide = 20, high = 20, color = "55545A", older = { art = "ShopSurfaceConcrete", wide = 24, high = 24, color = "55545A" } },
 		edge = "857F76", trim = "3A3F45", glow = "FFC98A", lamp = Vector3.new(1.7, 0.6, 1.7), full = 0.8, exit = "ARRIVALS", map = "ALL FLIGHTS LATE",
 		hang = { "WallClock", "WallNotice", "WallClock", "WallNotice" }, at = { WallClock = 9, WallNotice = 6 },
+	},
+	-- Cream and turquoise tiles of 1974, warm lamps. Upstairs is as high as the slides begin, see Pool.Slide.top.
+	Pool = {
+		mood = "Pool", high = 17, open = { Wide = 13, Door = 9 }, names = true, puddles = 0.5,
+		stone = "D9D2BE", matt = true,
+		wall = { art = "PlaceSurfacePoolWall", wide = 17, color = "8FBDB4", older = { art = "PlaceSurfaceHospitalWall", wide = 15, color = "B9D2C6" } }, floor = { art = "PlaceSurfacePoolFloor", wide = 16, high = 16, color = "CFC9B4", older = { art = "PlaceSurfaceHospitalFloor", wide = 16, high = 16, color = "CFC9B4" } }, ceiling = { art = "PlaceSurfacePoolCeiling", wide = 20, high = 20, color = "8C9A94", older = { art = "PlaceSurfaceMansionCeiling", wide = 20, high = 20, color = "8C9A94" } },
+		edge = "D9D2BE", trim = "6FA697", glow = "FFD9A0", lamp = Vector3.new(2, 2, 2), hung = 2, round = true, off = "8C8672", full = 0.85, exit = "DRY LAND", map = "NO RUNNING",
+		hang = { "LifeRing", "WallClock", "LifeRing", "WallNotice" }, at = { LifeRing = 6, WallClock = 9, WallNotice = 6 },
 	},
 	Circus = {
 		mood = "Circus", high = 15, open = { Wide = 12, Door = 8.5 }, names = true, puddles = 0.2, tops = { "BigTop", "FlagTop", "WheelTop" },

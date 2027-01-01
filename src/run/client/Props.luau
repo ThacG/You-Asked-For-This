@@ -14,7 +14,7 @@ local Props = {}
 export type Piece = { part: BasePart, at: CFrame }
 export type Prop = { pieces: { Piece }, scale: number }
 
-local SETS = { "CreaturePieces", "BeachPieces", "MuseumPieces", "CastlePieces", "CavernPieces", "GraveyardPieces", "FarmPieces", "KeepPieces", "ArcticPieces", "CandyPieces", "FairPieces", "HotelPieces", "VolcanoPieces", "UnderwaterPieces", "MoonPieces", "AirportPieces", "JunglePieces", "ZooPieces" } -- where loose models may be
+local SETS = { "CreaturePieces", "BeachPieces", "MuseumPieces", "CastlePieces", "CavernPieces", "GraveyardPieces", "FarmPieces", "KeepPieces", "ArcticPieces", "CandyPieces", "FairPieces", "HotelPieces", "VolcanoPieces", "UnderwaterPieces", "MoonPieces", "AirportPieces", "JunglePieces", "PoolPieces", "ZooPieces" } -- where loose models may be
 local folder: Folder?
 local function home(): Folder
 	local art = folder or Instance.new("Folder")
@@ -71,6 +71,21 @@ function Props.put(item: Prop, at: CFrame?)
 	for _, piece in item.pieces do
 		piece.part.CFrame = if at then at * piece.at else CFrame.new(0, -500, 0)
 	end
+end
+
+-- A model that stays where it is and goes together with the part it belongs to. False if there is none, then the caller builds something plain.
+function Props.stand(on: Instance, name: string, at: CFrame): { BasePart }?
+	if not Props.has(name) then
+		return nil
+	end
+	local item = Props.make(name, 1, Color3.new(1, 1, 1))
+	Props.put(item, at)
+	local parts = {}
+	for i, piece in item.pieces do
+		piece.part.Parent = on
+		parts[i] = piece.part
+	end
+	return parts
 end
 
 function Props.drop(item: Prop)

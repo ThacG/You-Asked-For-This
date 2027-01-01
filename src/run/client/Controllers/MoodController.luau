@@ -13,6 +13,7 @@ local Fx = require(Client:WaitForChild("Fx"))
 local GaitController = require(script.Parent:WaitForChild("GaitController"))
 local Hardware = require(Client:WaitForChild("Hardware"))
 local Kit = require(Client:WaitForChild("Kit"))
+local Pool = require(game:GetService("ReplicatedStorage"):WaitForChild("Run"):WaitForChild("Pool"))
 local RunConfig = require(game:GetService("ReplicatedStorage"):WaitForChild("Run"):WaitForChild("RunConfig"))
 local Sfx = require(Client:WaitForChild("Sfx"))
 local SceneryController = require(script.Parent:WaitForChild("SceneryController"))
@@ -50,6 +51,7 @@ local MOODS = {
 	Beach = { day = light("3A5262", "123044", 70, 330), dusk = light("22333F", "0A1C28", 46, 230), drone = "RoomBeach", loud = 0.35 }, -- a warm night by the sea
 	Hotel = { day = light("5A4A44", "171210", 70, 320), dusk = light("20222A", "06070A", 30, 170), drone = "RoomMansion", loud = 0.3 }, -- warm lamps, long corridors
 	Airport = { day = light("4E4C4A", "10131A", 70, 320), dusk = light("16171D", "050609", 30, 170), drone = "RoomStation", loud = 0.25 }, -- warm lamps, a blue night behind the glass
+	Pool = { day = light("857E6C", "3B5A54", 90, 420), dusk = light("2C3634", "0B1E1F", 36, 200), drone = "RoomHospital", loud = 0.2 }, -- warm lamps over green tiles, and a little steam
 	Museum = { day = light("5E564F", "15110F", 70, 320), dusk = light("20222A", "06070A", 30, 170), drone = "RoomMuseum", loud = 0.3 }, -- closed for the night, only the show cases are lit
 	Circus = { day = light("4A3850", "1A0E20", 55, 280), dusk = light("2A2032", "0D0712", 38, 200), drone = "RoomCircus", loud = 0.3 }, -- coloured bulbs and an organ far away
 	Candyland = { day = light("9A7A78", "E0A890", 90, 520), dusk = light("6A4A62", "A86C78", 60, 320), drone = "RoomCircus", loud = 0.25 }, -- a golden evening
@@ -75,7 +77,7 @@ local shop: Instance?
 local dark = false -- a blackout, for the whole contract or until somebody restarts the generator
 local before: { [string]: any }?
 local worn: { [string]: any }? -- NIGHT, FLIGHT or nothing
-local misty = false
+local misty, steamy = false, false
 local closedAt: number? -- when the power went
 local glowing = 0 -- the red lamps
 local thump = 0
@@ -107,10 +109,11 @@ local function dress()
 	local docked, mood = SceneryController.Docked(), shop and MOODS[shop:GetAttribute("Mood") or ""]
 	local want: { [string]: any }? = if Players.LocalPlayer:GetAttribute("InCinematic") then nil elseif not docked or not workspace:FindFirstChild("ContractMap") then FLIGHT elseif shop then (if shop:GetAttribute("Open") then OPEN elseif dark then PITCH elseif not mood then NIGHT elseif closedAt and os.clock() - closedAt > 2 then mood.dusk else mood.day) else nil
 	local fog = shop ~= nil and want ~= nil and want ~= FLIGHT and want ~= OPEN and shop:GetAttribute("Fog") == true
-	if want == worn and fog == misty then
+	local steam = want ~= nil and Players.LocalPlayer:GetAttribute("InSteam") == true -- see PoolController
+	if want == worn and fog == misty and steam == steamy then
 		return
 	end
-	worn, misty = want, fog
+	worn, misty, steamy = want, fog, steam
 	SceneryController.Open(want == OPEN)
 	if want ~= OPEN then
 		Weather.clear()
@@ -118,6 +121,10 @@ local function dress()
 	if want and fog then -- a grey wall that comes along with you
 		want = table.clone(want)
 		want.FogStart, want.FogEnd, want.FogColor = 4, 52, want.FogColor:Lerp(Color3.fromRGB(150, 158, 160), 0.42)
+	end
+	if want and steam then
+		want = table.clone(want)
+		want.FogStart, want.FogEnd, want.FogColor = 3, Pool.Sauna.sight + 2, Color3.fromRGB(196, 210, 206)
 	end
 	for key, value in before or {} :: { [string]: any } do
 		(Lighting :: any)[key] = value
@@ -223,6 +230,7 @@ local CUES = {
 	Volcano = { "StormSiren", 1, 0 }, Moon = { "StormSiren", 1, 0 }, Airport = { "OfferChime", 3, 1.1 },
 	Zoo = { "ProblemWhistle", 3, 1.2 }, -- the keeper blows, until it has a signal of its own
 	Jungle = { "TideHorn", 2, 1.6 }, -- like a horn from the temple, until it has a signal of its own
+	Pool = { "ProblemWhistle", 4, 0.55 }, -- closing time, everybody out
 } :: { [string]: { any } }
 
 -- The rows die one after another, from the far end towards the way out. The entrance keeps its light.

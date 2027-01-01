@@ -72,7 +72,7 @@ Soils.Land = {
 	City = { rest = "Courtyard", zones = { Entrance = "TownSquare", Fountain = "TownSquare", Cinema = "TownSquare" }, path = "TownSquare", edge = "Courtyard" }, -- the streets are parts, see Maps/Streets
 	Cavern = { rest = "CaveRock", zones = { Flow = "Flowstone" }, path = "Stream", edge = "CaveRock" }, -- walls and roof, see Maps/Rock
 	Underwater = { rest = "SeaSand", bare = true, zones = { Coral = "ReefRock", Temple = "ReefRock", Office = "ReefRock", Clams = "SeaSand" }, path = "SeaSand", edge = "SeaDeep" },
-	Jungle = { rest = "ForestFloor", zones = { Temple = "Moss", Ruins = "Moss", Bank = "Moss", Camp = "Leaves", Jeep = "Leaves" }, path = "Trail", edge = "Rock", water = "Stream", bare = true },
+	Jungle = { rest = "FairGrass", zones = { Temple = "ForestFloor", Ruins = "ForestFloor", Camp = "Leaves", Jeep = "Leaves" }, path = "Trail", edge = "Rock", water = "Stream", bare = true },
 	Volcano = { rest = "AshGround", zones = { Steps = "BasaltStep", Heads = "BasaltStep", Pumps = "CinderTrack", Rails = "CinderTrack", Entrance = "CinderTrack" }, path = "CinderTrack", edge = "AshGround", bare = true },
 	Moon = { rest = "MoonDust", zones = { Plain = "MoonDark", Crystal = "MoonDark", Garage = "MoonTrack", Entrance = "MoonTrack" }, path = "MoonTrack", edge = "MoonDark", bare = true },
 	Zoo = { rest = "FairGrass", zones = { Aviary = "TownSquare", Entrance = "TownSquare", Yards = "Courtyard" }, path = "TownSquare", edge = "FairGrass", water = "Trail", bare = true },

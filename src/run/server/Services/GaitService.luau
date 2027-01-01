@@ -6,6 +6,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Body = require(script.Parent.Parent.Body)
 local Kinds = require(script.Parent.Parent.Creatures.Kinds)
 local ProblemService = require(script.Parent.ProblemService)
+local Pool = require(ReplicatedStorage.Run.Pool)
 local RunConfig = require(ReplicatedStorage.Run.RunConfig)
 
 local GaitService = {}
@@ -59,6 +60,9 @@ local function apply(player: Player, mine: Legs)
 		end
 		if player:GetAttribute("Carrying") then
 			speed *= player:GetAttribute("Heft") or 1 -- a hard thing is a heavy thing, see Toughness
+		end
+		if (player:GetAttribute("Sauna") or 0) > workspace:GetServerTimeNow() then -- nice and warm, see PoolActs
+			speed *= Pool.Sauna.pace
 		end
 		speed *= player:GetAttribute("Glue") or 1 -- a puddle, see TrapService
 		if player:GetAttribute("Frozen") or math.max(player:GetAttribute("Pinned") or 0, player:GetAttribute("Hugged") or 0) > workspace:GetServerTimeNow() then

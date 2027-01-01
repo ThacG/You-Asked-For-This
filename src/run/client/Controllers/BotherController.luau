@@ -12,10 +12,12 @@ local Fx = require(Client:WaitForChild("Fx"))
 local Kit = require(Client:WaitForChild("Kit")) :: any
 local Obey = require(Client:WaitForChild("Obey"))
 local Problems = require(Run:WaitForChild("Problems"))
+local Props = require(Client:WaitForChild("Props"))
 local Quiz = require(Run:WaitForChild("Quiz"))
 local RunConfig = require(Run:WaitForChild("RunConfig"))
 local RunText = require(Run:WaitForChild("RunText"))
 local Sfx = require(Client:WaitForChild("Sfx"))
+local SnowCover = require(Client:WaitForChild("SnowCover"))
 local State = require(Client:WaitForChild("State"))
 local Ui = require(Client:WaitForChild("Ui"))
 
@@ -60,30 +62,7 @@ local function clear()
 end
 
 -- Snow ---------------------------------------------------------------------------------------------------------------------------------
-local cover: Part?, flakes: ParticleEmitter?, paths: { [string]: Part } = nil, nil, {}
-
-local function trod(folder: Instance, on: Instance, feet: number)
-	local seen: { [string]: boolean } = {}
-	local turn = folder:GetAttribute("Turn") :: CFrame?
-	for key in string.gmatch(tostring(folder:GetAttribute("Trod") or ""), "[^;]+") do
-		seen[key] = true
-		if not paths[key] and turn then
-			local x, z = key:match("(%-?%d+),(%-?%d+)")
-			local cell = Bothers.Snow.cell
-			local long = (tonumber(z) :: number + 0.5) * cell
-			if x and long < 380 then -- the ground plan. Further up the slower steps say where it is deep
-				local at = turn * CFrame.new(-((tonumber(x) :: number) + 0.5) * cell, 0, long)
-				paths[key] = part("Path", Vector3.new(0.06, cell * 1.25, cell * 1.25), CFrame.new(at.X, feet + 0.34, at.Z) * CFrame.Angles(0, 0, math.pi / 2), Color3.fromHex("B9CBDD"), on, Enum.PartType.Cylinder)
-			end
-		end
-	end
-	for key, patch in paths do
-		if not seen[key] then
-			patch:Destroy()
-			paths[key] = nil
-		end
-	end
-end
+local flakes: ParticleEmitter? = nil
 
 local function snow(folder: Instance, on: Instance)
 	local body, camera = root(me), workspace.CurrentCamera
@@ -92,30 +71,20 @@ local function snow(folder: Instance, on: Instance)
 		return
 	end
 	local humanoid = me.Character and me.Character:FindFirstChildOfClass("Humanoid")
-	local door = folder:GetAttribute("Turn") :: CFrame?
 	if not flakes then
 		local box = part("Flakes", Vector3.new(50, 1, 50), CFrame.new(), WHITE, on)
 		box.Transparency = 1
 		local new = Instance.new("ParticleEmitter")
-		new.Texture, new.Color, new.LightInfluence = "rbxasset://textures/particles/sparkles_main.dds", ColorSequence.new(WHITE), 0.3
-		new.Size, new.Lifetime, new.Speed, new.EmissionDirection = NumberSequence.new(0.28), NumberRange.new(4, 6), NumberRange.new(3, 5), Enum.NormalId.Bottom
+		new.Texture, new.Color, new.LightInfluence = "rbxasset://textures/particles/smoke_main.dds", ColorSequence.new(WHITE), 0.3
+		new.Size, new.Lifetime, new.Speed, new.EmissionDirection = NumberSequence.new(0.34), NumberRange.new(4, 6), NumberRange.new(3, 5), Enum.NormalId.Bottom
 		new.SpreadAngle, new.Drag, new.Parent = Vector2.new(25, 25), 0.2, box
 		flakes = new
 	end
 	local lines = flakes :: ParticleEmitter
 	lines.Rate = (40 + deep * 12) * Obey.look().particles * (if Ui.calm() then 0.4 else 1);
 	(lines.Parent :: BasePart).CFrame = CFrame.new(camera.CFrame.Position + Vector3.yAxis * 9)
-	if door and humanoid then -- a white floor round you, one sheet, as deep as it is
-		local feet = body.Position.Y - body.Size.Y / 2 - humanoid.HipHeight
-		if humanoid.FloorMaterial ~= Enum.Material.Air or not cover then
-			if not cover then
-				cover = part("Snow", Vector3.new(0.1, 240, 240), CFrame.new(), WHITE, on, Enum.PartType.Cylinder)
-			end
-			local sheet = cover :: Part
-			sheet.Transparency = math.max(0.25, 0.75 - deep * 0.08)
-			sheet.CFrame = CFrame.new(body.Position.X, feet + 0.06 + deep * 0.03, body.Position.Z) * CFrame.Angles(0, 0, math.pi / 2)
-			trod(folder, on, feet)
-		end
+	if humanoid then
+		SnowCover.step(folder, on, body.Position.Y - body.Size.Y / 2 - humanoid.HipHeight, body.Position)
 	end
 end
 
@@ -131,12 +100,22 @@ local function throw(folder: Instance)
 	end
 	local from, to = Vector3.new(list[1], list[2], list[3]), Vector3.new(list[4], list[5], list[6])
 	local ball = part("Ball", Vector3.one * 0.9, CFrame.new(from), WHITE, on, Enum.PartType.Ball)
+	local real = if Props.has("Snowball") then Props.make("Snowball", 0.8, WHITE) else nil
+	if real then
+		ball.Transparency = 1
+	end
 	Sfx.at(from, "ProblemGust", 0.3, 40, 1.8)
 	local lasts = math.clamp((to - from).Magnitude / 60, 0.15, 0.8)
 	local t = 0
 	while t < 1 and ball.Parent do
 		t = math.min(1, t + task.wait() / lasts)
 		ball.Position = from:Lerp(to, t) + Vector3.yAxis * 2.5 * 4 * t * (1 - t)
+		if real then
+			Props.put(real, ball.CFrame * CFrame.Angles(-t * 9, 0, 0) * CFrame.new(0, -0.45, 0)) -- it stands on its foot, and turns round its middle
+		end
+	end
+	if real then
+		Props.drop(real)
 	end
 	if ball.Parent then
 		ball:Destroy()
@@ -148,12 +127,24 @@ end
 -- The loudspeaker ------------------------------------------------------------------------------------------------------------------------
 local function horn(mark: BasePart, on: Instance)
 	local at = mark.CFrame
-	part("Pole", Vector3.new(0.35, 7, 0.35), at * CFrame.new(0, 0.4, 0), INK, mark)
-	local bell = part("Bell", Vector3.new(1.6, 2, 2), at * CFrame.new(0, 3.4, 0), YELLOW, mark, Enum.PartType.Cylinder)
+	local foot = at * CFrame.new(0, -3.1, 0)
+	local ready = Props.has("OfficeHornBell") and Props.stand(mark, "OfficeHornPole", foot) ~= nil
+	local real = if ready then Props.make("OfficeHornBell", 1, YELLOW) else nil
+	for _, one in if real then real.pieces else {} do
+		one.part.Parent = mark
+	end
+	local bell = if real then nil else part("Bell", Vector3.new(1.6, 2, 2), at * CFrame.new(0, 3.4, 0), YELLOW, mark, Enum.PartType.Cylinder)
+	if bell then
+		part("Pole", Vector3.new(0.35, 7, 0.35), at * CFrame.new(0, 0.4, 0), INK, mark)
+	end
 	local words = label(mark, "HornSign", 5.6, UDim2.fromScale(7, 1.6))
 	local function update()
 		local turned = mark:GetAttribute("Turned") == true
-		bell.CFrame = at * CFrame.new(0, 3.4, 0) * CFrame.Angles(0, if turned then math.pi * 0.85 else 0, 0.3)
+		if real then
+			Props.put(real, foot * CFrame.Angles(0, if turned then math.pi * 0.85 else 0, 0))
+		elseif bell then
+			bell.CFrame = at * CFrame.new(0, 3.4, 0) * CFrame.Angles(0, if turned then math.pi * 0.85 else 0, 0.3)
+		end
 		words.Text = if turned then "TURNED ROUND" else "LOUDSPEAKER"
 		words.BackgroundColor3 = if turned then MINT else PAPER
 		if turned then
@@ -397,8 +388,8 @@ function BotherController.Start()
 		if not folder or State.get("Phase") ~= "Contract" or me:GetAttribute("Sheltered") then
 			if stage then
 				clear()
-				cover, flakes = nil, nil
-				table.clear(paths)
+				flakes = nil
+				SnowCover.clear()
 				table.clear(pads)
 				table.clear(rang)
 				table.clear(horns)

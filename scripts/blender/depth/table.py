@@ -3,7 +3,8 @@ depth), its limit, how much larger it is built, and where it is in which picture
 
 What the list names and is made elsewhere: ToolCamera and the things to carry of every place are items, see scripts/blender/items."""
 P = "Concept_Depth_Models%d.png"
-WIDE = {1: (2048, 1152), 2: (2048, 1152), 3: (2048, 1152), 4: (2048, 1152), 5: (1280, 720)}
+WIDE = {1: (2048, 1152), 2: (2048, 1152), 3: (2048, 1152), 4: (2048, 1152), 5: (1280, 720), 6: (1280, 720), 7: (1280, 720)}
+OTHER = {6: "Concept_Monsters8_A.png", 7: "Concept_Targets6_A.png"}      # where the trophies of wave seven are seen
 TOOL, TROPHY = (1.1, .85, 1.45), (1.2, 1.6, 1.2)
 ROWS = """
 ToolCabinet Work 3 5 2 1 115 0 465 405 24 14
@@ -76,6 +77,13 @@ TrophyCrocodile TrophyB . 4 890 780 1115 1140 0 12
 TrophySanta TrophyB . 4 1145 790 1440 1140 0 12
 TrophyRat TrophyB . 4 1445 780 1700 1140 0 12
 TrophyDoppelganger TrophyB . 4 1725 775 2045 1140 0 12
+TrophyBaby TrophyC . 6 143 97 214 168 0 12
+TrophyElephant TrophyC . 4 590 490 925 770 0 16
+TrophyTroll TrophyC . 4 1445 780 1700 1140 0 12
+TrophyGiantCrab TrophyC . 6 1200 112 1250 212 0 12
+TrophyBat TrophyC . 6 228 562 343 650 0 12
+TrophyNutcracker TrophyC . 7 162 434 256 524 0 12
+TrophyNoob TrophyC . 4 1725 775 2045 1140 0 12
 """
 TABLE = {}
 for line in ROWS.strip().splitlines():
@@ -85,5 +93,5 @@ for line in ROWS.strip().splitlines():
     pic, x0, y0, x1, y1, turn, height = (int(v) for v in rest)
     w, h = WIDE[pic]
     TABLE[name] = dict(sheet=sheet, kind=kind, size=size, most={"fixture": 3000, "tool": 1500, "trophy": 1200}[kind], k=2 if sheet == "Work" and name != "ParcelDesk" else 4,
-                       picture=P % pic, box=[round(x0/w, 4), round(y0/h, 4), round(x1/w, 4), round(y1/h, 4)], turn=turn, height=height)
-GROUPS = ("Work", "Small", "TrophyA", "TrophyB")
+                       picture=OTHER.get(pic) or P % pic, box=[round(x0/w, 4), round(y0/h, 4), round(x1/w, 4), round(y1/h, 4)], turn=turn, height=height)
+GROUPS = ("Work", "Small", "TrophyA", "TrophyB", "TrophyC")

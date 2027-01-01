@@ -1,6 +1,6 @@
 --!strict
 -- Checks the open places as a builder would see them. Field: with of(). seeds: how many of each.
-local RING = { RingWall = true, RingWallBroken = true, GateHouse = true, CornerTower = true } :: { [string]: boolean }
+local RING = { RingWall = true, RingWallBroken = true, GateHouse = true, CornerTower = true, ZooWall = true, ZooWallHalf = true, ZooStaffDoor = true } :: { [string]: boolean }
 return function(Field: any, Lands: any, Furniture: any, id: string, seeds: number, Places: any, Config: any, Gadgets: any, original: any?): string
 	local failed: { [string]: number }, checks = {}, 0
 	local function check(rule: string, pass: boolean)
@@ -172,6 +172,9 @@ return function(Field: any, Lands: any, Furniture: any, id: string, seeds: numbe
 			if room.wide then
 				check("a zone with a name", land.zones[room.kind] ~= nil)
 			end
+		end
+		for _, yard in if plan.zoo then plan.zoo.yards else {} do -- its zones are all lawn, the animals make the difference
+			table.insert(shape, `{yard.kind}{yard.off}`)
 		end
 		outlines[table.concat(shape)] = true
 		check("starts at the doors", plan.rooms[1].kind == "Entrance" and plan.rooms[1].c == 4 and plan.rooms[1].r == 1)

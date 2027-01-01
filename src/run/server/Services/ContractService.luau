@@ -265,12 +265,17 @@ function ContractService.PutDown(player: Player, byHand: boolean?): boolean -- b
 end
 
 -- The thing lies where way() knows better, for example where its house came down.
-function ContractService.Refloat(way: (Vector3) -> CFrame?)
+function ContractService.Refloat(way: (Vector3) -> (CFrame?, boolean?)) -- the second answer: at just that height
 	local mine = bird
 	if mine and mine.PrimaryPart and mine.PrimaryPart.Anchored and not carrier and not delivered then
-		local to = way(mine:GetPivot().Position)
+		local to, exact = way(mine:GetPivot().Position)
 		if to then
-			place(nil, to)
+			if not exact or (to.Position - mine:GetPivot().Position).Magnitude > 4 then
+				place(nil, to)
+			end
+			if exact then
+				mine:PivotTo(to)
+			end
 		end
 	end
 end

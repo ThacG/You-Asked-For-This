@@ -393,6 +393,9 @@ function Outdoors.Build(threshold: CFrame, seed: number, options: Options?, id: 
 
 	-- The gorge of the jungle with everything that crosses it, the vines, the platforms, the plants and the stone. JungleActs works them.
 	local wild = if plan.vale then Vines.build(group("Jungle"), threshold, FEET, plan, place, block) else nil
+	if wild then -- the bed of the stream rises towards the edge of the map, and the waterfall must not end on it
+		workspace.Terrain:FillBlock(wild.foot, Vector3.new(13, 14.5, 12), Enum.Material.Air)
+	end
 
 	-- The track, the gates, the levers and everything that moves in the zoo. ZooActs works them.
 	local cages = if plan.zoo then ZooBuild.build(group("Zoo"), threshold, FEET, plan, place, block) else nil

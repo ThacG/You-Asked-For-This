@@ -851,5 +851,47 @@
    "touch": 9.0,
    "clean": 8.5
   }
+ },
+ "screen/TreasureMap": {
+  "kind": "screen",
+  "by": "Claude Code",
+  "picture": "Concept_TreasureMap_A.png",
+  "faults": [
+   "On a very low window a notice covers the top edge for a few seconds"
+  ],
+  "shots": [
+   "assets/previews/Screen_TreasureMap_Desktop.jpg",
+   "assets/previews/Screen_TreasureMap_Phone.jpg"
+  ],
+  "on": "2027-01-01",
+  "marks": {
+   "match": 8.5,
+   "readable": 9.0,
+   "devices": 8.5,
+   "touch": 8.5,
+   "clean": 8.0
+  },
+  "before": []
+ },
+ "screen/Bothers": {
+  "kind": "screen",
+  "by": "Claude Code",
+  "picture": "Concept_HUD_A.jpg",
+  "faults": [
+   "On a phone the call lies over the pockets"
+  ],
+  "shots": [
+   "assets/previews/Screen_Bothers_Desktop.jpg",
+   "assets/previews/Screen_Bothers_Phone.jpg"
+  ],
+  "on": "2027-01-01",
+  "marks": {
+   "match": 8.5,
+   "readable": 9.0,
+   "devices": 8.0,
+   "touch": 8.5,
+   "clean": 8.0
+  },
+  "before": []
  }
 }

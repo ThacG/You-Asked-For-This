@@ -14,6 +14,7 @@ local Fx = require(Client:WaitForChild("Fx"))
 local MoodController = require(script.Parent:WaitForChild("MoodController"))
 local Props = require(Client:WaitForChild("Props"))
 local Sfx = require(Client:WaitForChild("Sfx"))
+local SnowCover = require(Client:WaitForChild("SnowCover"))
 local Ui = require(script.Parent.Parent:WaitForChild("Ui"))
 
 local CurseController = {}
@@ -93,7 +94,7 @@ looks.Brew = {
 		Sfx.at(one.to, "FlaskSmash", 0.9, 110, 0.95 + one.seed % 1 * 0.12)
 		burst(one.to, VIOLET, 14, one.radius)
 		local pool = plain(Vector3.new(0.1, one.radius * 1.7, one.radius * 1.7), VIOLET, Enum.PartType.Cylinder)
-		pool.CFrame, pool.Material, pool.Transparency = CFrame.new(one.to + Vector3.yAxis * 0.08) * CFrame.Angles(0, 0, math.pi / 2), Enum.Material.Neon, 0.35
+		pool.CFrame, pool.Material, pool.Transparency = CFrame.new(one.to + Vector3.yAxis * (0.08 + SnowCover.rise())) * CFrame.Angles(0, 0, math.pi / 2), Enum.Material.Neon, 0.35
 		TweenService:Create(pool, TweenInfo.new(1.6, Enum.EasingStyle.Quad, Enum.EasingDirection.In), { Transparency = 1, Size = Vector3.new(0.1, one.radius, one.radius) }):Play()
 		Debris:AddItem(pool, 1.7)
 	end,

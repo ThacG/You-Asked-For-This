@@ -5,6 +5,7 @@ local Belts = require(game:GetService("ReplicatedStorage").Run.Belts)
 local Candy = require(game:GetService("ReplicatedStorage").Run.Candy)
 local Cold = require(game:GetService("ReplicatedStorage").Run.Cold)
 local Jungle = require(game:GetService("ReplicatedStorage").Run.Jungle)
+local Pool = require(game:GetService("ReplicatedStorage").Run.Pool)
 local Zoo = require(game:GetService("ReplicatedStorage").Run.Zoo)
 local Vale = require(script.Parent.Open.Vale)
 local DepthMap = {}
@@ -30,7 +31,7 @@ function DepthMap.new(layout: any, plan: any, loot: { Vector3 }, seed: number)
 			return
 		end
 		local p = if floor then Grid.at(floor, id) else { x = x, z = z }
-		if p.x ^ 2 + p.z ^ 2 < (safe + 4) ^ 2 or plan and plan.lake and Cold.cell(plan.lake, p.x, p.z) or plan and plan.river and (Candy.near(plan.river, p.x, p.z) < Candy.Half + 3 or Candy.caught(plan.caramel, p.x, p.z) or Candy.caught(plan.jellies, p.x, p.z)) or plan and plan.volcano and p.z > 74 or plan and plan.belts and Belts.near(plan.belts, p.x, p.z, 3) or plan and plan.vale and Jungle.off(plan.vale, p.x, p.z) or plan and plan.zoo and Zoo.off(plan.zoo, p.x, p.z, 1) then -- nothing to do on a belt, on thin ice, in the chocolate, in caramel or in jelly, nor where the lava comes
+		if p.x ^ 2 + p.z ^ 2 < (safe + 4) ^ 2 or plan and plan.lake and Cold.cell(plan.lake, p.x, p.z) or plan and plan.river and (Candy.near(plan.river, p.x, p.z) < Candy.Half + 3 or Candy.caught(plan.caramel, p.x, p.z) or Candy.caught(plan.jellies, p.x, p.z)) or plan and plan.volcano and p.z > 74 or plan and plan.belts and Belts.near(plan.belts, p.x, p.z, 3) or plan and plan.vale and Jungle.off(plan.vale, p.x, p.z) or plan and plan.pool and Pool.near(plan.pool, p.x, p.z, 3) or plan and plan.zoo and Zoo.off(plan.zoo, p.x, p.z, 1) then -- nothing to do in a pool or in front of a slide, on a belt, on thin ice, in the chocolate, in caramel or in jelly, nor where the lava comes
 			return
 		end
 		if dry then
@@ -75,7 +76,7 @@ function DepthMap.new(layout: any, plan: any, loot: { Vector3 }, seed: number)
 		end
 	end
 	Random.new(seed + 812):Shuffle(spots)
-	return { spots = spots, free = table.clone(spots), floor = floor, used = {} :: { [number]: number }, taken = {} :: { any }, safe = safe }
+	return { spots = spots, free = table.clone(spots), floor = floor, used = {} :: { [number]: number }, taken = {} :: { any }, safe = safe, pool = plan and plan.pool }
 end
 
 -- The nearest wall or shelf of a place: which way to go, and how far the floor is free that way.
@@ -135,7 +136,7 @@ local function settle(s: any, p: any, deep: number?)
 			return
 		end
 	end
-	if x ^ 2 + z ^ 2 >= (s.safe + 4) ^ 2 then
+	if x ^ 2 + z ^ 2 >= (s.safe + 4) ^ 2 and not (s.pool and Pool.near(s.pool, x, z, 3)) then
 		p.x, p.z = x, z
 	end
 end

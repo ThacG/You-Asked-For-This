@@ -8,6 +8,7 @@ local RunService = game:GetService("RunService")
 local Client = script.Parent.Parent
 local Fx = require(Client:WaitForChild("Fx"))
 local Kit = require(Client:WaitForChild("Kit")) :: any
+local Props = require(Client:WaitForChild("Props"))
 local RunConfig = require(ReplicatedStorage:WaitForChild("Run"):WaitForChild("RunConfig"))
 local Sfx = require(Client:WaitForChild("Sfx"))
 local State = require(Client:WaitForChild("State"))
@@ -43,6 +44,10 @@ local looks: { [string]: (BasePart) -> () } = {}
 
 function looks.Podium(mark)
 	local at = CFrame.new(mark.Position)
+	if Props.stand(mark, "WinnerPodium", at) then
+		Props.stand(mark, "RaceBell", at * CFrame.new(2.2, 1.2, 0)) -- on the third place
+		return
+	end
 	for i, step in { { 0, 1.1 }, { -2.2, 0.75 }, { 2.2, 0.5 } } do -- three folders, and the middle one is the highest
 		piece(mark, Vector3.new(2.2, step[2], 2.4), at * CFrame.new(step[1], step[2] / 2, 0), ({ YELLOW, Color3.fromHex("B9C2CC"), Color3.fromHex("C68A4E") })[i])
 	end
@@ -52,16 +57,25 @@ end
 
 function looks.Flag(mark)
 	local at = CFrame.new(mark.Position)
-	piece(mark, Vector3.new(0.5, 2.4, 2.4), at * CFrame.new(0, 0.25, 0) * CFrame.Angles(0, 0, math.pi / 2), INK, Enum.PartType.Cylinder)
-	piece(mark, Vector3.new(0.3, 7, 0.3), at * CFrame.new(0, 3.5, 0), Color3.fromHex("F1ECE0"))
-	local cloth = piece(mark, Vector3.new(2.8, 1.8, 0.15), at * CFrame.new(1.5, 6, 0), YELLOW)
+	local made = if Props.stand(mark, "RaceFlagPole", at) then Props.stand(mark, "RaceFlagCloth", at) else nil
+	if not made then
+		piece(mark, Vector3.new(0.5, 2.4, 2.4), at * CFrame.new(0, 0.25, 0) * CFrame.Angles(0, 0, math.pi / 2), INK, Enum.PartType.Cylinder)
+		piece(mark, Vector3.new(0.3, 7, 0.3), at * CFrame.new(0, 3.5, 0), Color3.fromHex("F1ECE0"))
+	end
+	local cloth = if made then made[1] else piece(mark, Vector3.new(2.8, 1.8, 0.15), at * CFrame.new(1.5, 6, 0), YELLOW)
+	local glow = Instance.new("Highlight") -- a cloth with a picture on it cannot change its colour
+	glow.Adornee, glow.DepthMode, glow.OutlineTransparency, glow.FillTransparency, glow.Enabled, glow.Parent = cloth, Enum.HighlightDepthMode.Occluded, 1, 0.35, false, mark
 	local board, words = sign(mark, 9)
 	flags[mark] = { cloth = cloth, words = words, sign = board }
 	local number = mark:GetAttribute("Number")
 	local function update()
 		local state = mark:GetAttribute("State")
 		cloth.Color = if state == "Done" then MINT else YELLOW
-		cloth.Material = if state == "Lit" then Enum.Material.Neon else Enum.Material.SmoothPlastic
+		if made then
+			glow.Enabled, glow.FillColor = state == "Lit" or state == "Done", if state == "Done" then MINT else Color3.fromHex("FFE58A")
+		else
+			cloth.Material = if state == "Lit" then Enum.Material.Neon else Enum.Material.SmoothPlastic
+		end
 		cloth.Transparency = if state == "Wait" then 0.35 else 0
 		words.Text = if state == "Done" then `{number} DONE` else tostring(number)
 		words.BackgroundColor3 = if state == "Lit" then YELLOW elseif state == "Done" then MINT else PAPER
@@ -80,6 +94,12 @@ end
 
 function looks.Cross(mark) -- turned earth and nothing more: where it is, only the map says
 	piece(mark, Vector3.new(0.12, 3, 3), CFrame.new(mark.Position + Vector3.yAxis * 0.04) * CFrame.Angles(0, 0, math.pi / 2), Color3.fromHex("6B4A30"), Enum.PartType.Cylinder).Transparency = 0.35
+end
+
+function looks.Mound(mark) -- what is left where the chest was
+	if not Props.stand(mark, "TreasureMound", CFrame.new(mark.Position)) then
+		looks.Cross(mark)
+	end
 end
 
 local function lie(mark: BasePart)

@@ -34,6 +34,18 @@
    ],
    "turn": 0
   },
+  "CanopyTree": {
+   "class": "normal",
+   "most": 1900,
+   "px": [
+    575,
+    30,
+    672,
+    250
+   ],
+   "turn": 0,
+   "picture": "Concept_Jungle_A.png"
+  },
   "TreeDeck": {
    "class": "normal",
    "most": 3000,
@@ -69,6 +81,19 @@
    ],
    "turn": 30,
    "hangs": true
+  },
+  "VineBough": {
+   "class": "normal",
+   "most": 2000,
+   "px": [
+    285,
+    0,
+    545,
+    190
+   ],
+   "turn": 60,
+   "hangs": true,
+   "swims": true
   },
   "Vine": {
    "class": "normal",

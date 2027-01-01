@@ -313,6 +313,7 @@ local function dig(now: Job, player: Player)
 	unhold(now)
 	now.dig:Destroy()
 	now.dig = nil
+	mark(now, "Mound", cross.x, cross.z)
 	now.model:SetAttribute("Stage", "Chest") -- clients draw a chest from now on
 	local body = now.model.PrimaryPart
 	local item = if body then body:FindFirstChild("Catch") :: ProximityPrompt? else nil

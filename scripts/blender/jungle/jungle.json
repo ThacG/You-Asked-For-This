@@ -435,6 +435,27 @@
   "colour": "8E6B47",
   "hides": false
  },
+ "CanopyTree": {
+  "size": [
+   24.0,
+   25.0,
+   49.0
+  ],
+  "solid": [
+   [
+    0,
+    0,
+    12,
+    3.4,
+    3.4,
+    24
+   ]
+  ],
+  "weight": "Tall",
+  "material": "Wood",
+  "colour": "8E6B47",
+  "hides": false
+ },
  "TreeDeck": {
   "size": [
    18.0,
@@ -726,6 +747,18 @@
   "weight": "Light",
   "material": "Wood",
   "colour": "7F5638",
+  "hides": false
+ },
+ "VineBough": {
+  "size": [
+   14.0,
+   22.0,
+   8.2
+  ],
+  "solid": [],
+  "weight": "Light",
+  "material": "Wood",
+  "colour": "8E6B47",
   "hides": false
  },
  "Vine": {

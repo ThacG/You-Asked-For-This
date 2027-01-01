@@ -37,6 +37,7 @@ Treasures.Catches = {
 	Volcano = { "Spark", "It pops like a firework now and then" },
 	Underwater = { "Float", "It floats away when you let go" },
 	Jungle = { "Bite", "Feed the plant something else" }, -- it lies in a plant that is asleep, see JungleActs
+	Pool = { "Afloat", "It sits on a ring in the deep end" }, -- and the waves move the ring, see PoolActs
 	Zoo = { "Twin", "Hold both levers at once" }, -- behind a gate of its own, see ZooActs
 	Arctic = { "Melt", "Loses value in warm hands" },
 	Desert = { "Heat", "Stop to cool it every ten seconds" },

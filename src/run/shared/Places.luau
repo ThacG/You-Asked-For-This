@@ -49,6 +49,8 @@ Places.List = {
 	Airport = { only = "Belts" },
 	-- Vines, a gorge, a temple and platforms in the trees. The numbers are in shared/Jungle. wade: how quick people are in the stream.
 	Jungle = { only = "Vines", least = 0, rest = 1, wade = 0.75 },
+	-- Water to wade, swim, float and slide in, with a wave now and then and a plug at the bottom. The numbers are in shared/Pool.
+	Pool = { only = "Slides" },
 	-- Gates that shut behind hunters, animals that do something for a bucket, and a train. The numbers are in shared/Zoo. stun: how far from
 	-- a gate a hunter keeps it from shutting. whistle: how far the train can be heard. shuts: what a lever says
 	Zoo = { only = "Cages", least = 20, rest = 3, loud = 90, stun = 3, whistle = 70, shuts = "Shut gate" },
@@ -57,7 +59,7 @@ Places.List = {
 -- On how many floors people can walk in a place, see "Floors and time" in docs/GAME_RULES.md. A gallery with stairs counts. Terraces of open land do not, and neither does a roof nobody can reach.
 -- Every new place needs a number that makes sense for it. The clock of a contract grows with it.
 Places.Floors = {
-	School = 2, Hospital = 3, Prison = 3, Mansion = 2, Station = 2, Hotel = 3, Museum = 2, Cavern = 2, Airport = 2,
+	School = 2, Hospital = 3, Prison = 3, Mansion = 2, Station = 2, Hotel = 3, Museum = 2, Cavern = 2, Airport = 2, Pool = 2,
 	Castle = 3, City = 2, Supermarket = 2, -- inside the keep, two houses and over a store room, see Shop/Decks
 	Backrooms = 1, Forest = 1, Beach = 1, Circus = 1, Desert = 1, Graveyard = 1, Farm = 1, Arctic = 1,
 	Candyland = 1, Underwater = 1, Moon = 1, Volcano = 1,

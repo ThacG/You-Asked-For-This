@@ -6,16 +6,16 @@ take the name out here, upload, and run gate.py check."""
 import re
 
 # Every place with a set of models of its own, and the name of that set. HELD are the ones that are not finished.
-BOOKS = {"City": "Town", "Graveyard": "Graveyard", "Cavern": "Cavern", "Farm": "Farm", "Museum": "Museum", "Castle": "Keep", "Arctic": "Arctic", "Circus": "Fair", "Hotel": "Hotel", "Candyland": "Candy", "Volcano": "Volcano", "Underwater": "Underwater", "Moon": "Moon", "Airport": "Airport", "Jungle": "Jungle", "Zoo": "Zoo"}
-HELD: tuple[str, ...] = ("Jungle", "Zoo")
+BOOKS = {"City": "Town", "Graveyard": "Graveyard", "Cavern": "Cavern", "Farm": "Farm", "Museum": "Museum", "Castle": "Keep", "Arctic": "Arctic", "Circus": "Fair", "Hotel": "Hotel", "Candyland": "Candy", "Volcano": "Volcano", "Underwater": "Underwater", "Moon": "Moon", "Airport": "Airport", "Jungle": "Jungle", "Pool": "Pool", "Zoo": "Zoo"}
+HELD: tuple[str, ...] = ("Zoo",)
 PLACES = {p: BOOKS[p] for p in HELD}
-MONSTERS: list[str] = ["Baby", "Elephant", "Troll", "GiantCrab", "Bat", "Nutcracker", "Noob"]
+MONSTERS: list[str] = []
 OBJECTIVES: list[str] = []
-TARGETS: list[str] = ["Trophy", "Turtle", "TreasureMap", "RobotDog"]
-PROBLEMS: list[str] = ["Snow", "Loudspeaker", "Quiz", "Meeting"]  # their horn, phone and buzzer are stand-ins
+TARGETS: list[str] = []
+PROBLEMS: list[str] = []
 
 # The skies of places that wait go with them.
-SKIES = {"Moon": "SkyLunar", "Underwater": "SkySea"}
+SKIES = {"Moon": "SkyLunar", "Underwater": "SkySea", "Jungle": "SkyGolden"}
 SETS, WHOS = "|".join(PLACES.values()), "|".join([*MONSTERS, *TARGETS])
 # A character's file is called after it and the piece: SnowmanBall_Body_123.mesh
 WHO = rf"^({WHOS})_?(Body|Head|Lids|Eyes|Jaw|Ball|Paw|Tail|Arm|Fore|Leg|Shin|Wing)"

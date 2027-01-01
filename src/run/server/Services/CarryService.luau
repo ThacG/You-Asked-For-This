@@ -46,10 +46,10 @@ local function release(one: Fallen)
 end
 
 -- Flat on the floor. Outside that is the shop floor, inside the capsule's own.
-local function lay(one: Fallen, at: CFrame)
+local function lay(one: Fallen, at: CFrame, exact: boolean?) -- exact: in the air or on water, at just that height
 	release(one)
-	local ground = if CapsuleService.Contains(at.Position) then CapsuleService.Origin.Y else Floor.at(at.Position)
-	local up = if CapsuleService.Contains(at.Position) then nil else Floor.up(at.Position)
+	local ground = if exact then at.Y elseif CapsuleService.Contains(at.Position) then CapsuleService.Origin.Y else Floor.at(at.Position)
+	local up = if exact or CapsuleService.Contains(at.Position) then nil else Floor.up(at.Position)
 	if up then
 		ground = CapsuleService.Threshold.Y + up
 	end
@@ -160,12 +160,13 @@ function CarryService.Left(): number
 end
 
 -- Whoever lies where way() knows better is laid there instead. The volcano floats them to the new shore.
-function CarryService.Refloat(way: (Vector3) -> CFrame?)
+-- With a second answer of true they are held at just that height.
+function CarryService.Refloat(way: (Vector3) -> (CFrame?, boolean?))
 	for _, one in fallen do
 		if not one.carrier and not one.saved and one.character.Parent and one.root.Parent then
-			local to = way(one.root.Position)
+			local to, exact = way(one.root.Position)
 			if to then
-				lay(one, to)
+				lay(one, to, exact)
 			end
 		end
 	end

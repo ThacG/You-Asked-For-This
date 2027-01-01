@@ -2099,6 +2099,216 @@
      "stamp": "69ef6f127ecc"
     }
    ]
+  },
+  "TrophyBaby": {
+   "class": "normal",
+   "most": 1200,
+   "picture": "Concept_Monsters8_A.png",
+   "box": [
+    0.1117,
+    0.1347,
+    0.1672,
+    0.2333
+   ],
+   "turn": 0,
+   "height": 12,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.5,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "The drop hangs like a finger, no scratches as on the dummy in the picture"
+     ],
+     "stamp": "dd1d188c91f0"
+    }
+   ]
+  },
+  "TrophyElephant": {
+   "class": "normal",
+   "most": 1200,
+   "picture": "Concept_Depth_Models4.png",
+   "box": [
+    0.2881,
+    0.4253,
+    0.4517,
+    0.6684
+   ],
+   "turn": 0,
+   "height": 16,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 7.5,
+      "surface": 8.0,
+      "clean": 8.5
+     },
+     "faults": [
+      "No picture of its own. The cushion has no cord, the shell of the peanut hardly any net"
+     ],
+     "stamp": "892c592f2b2a"
+    }
+   ]
+  },
+  "TrophyTroll": {
+   "class": "normal",
+   "most": 1200,
+   "picture": "Concept_Depth_Models4.png",
+   "box": [
+    0.7056,
+    0.6771,
+    0.8301,
+    0.9896
+   ],
+   "turn": 0,
+   "height": 12,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.5,
+      "match": 7.5,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.5
+     },
+     "faults": [
+      "No picture of its own. A plain flat card, hardly worn"
+     ],
+     "stamp": "b222ebf1180e"
+    }
+   ]
+  },
+  "TrophyGiantCrab": {
+   "class": "normal",
+   "most": 1200,
+   "picture": "Concept_Monsters8_A.png",
+   "box": [
+    0.9375,
+    0.1556,
+    0.9766,
+    0.2944
+   ],
+   "turn": 0,
+   "height": 12,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.5
+     },
+     "faults": [
+      "Cleaner than in the picture, the darned patch stands off the heel"
+     ],
+     "stamp": "b15df0dcb617"
+    }
+   ]
+  },
+  "TrophyBat": {
+   "class": "normal",
+   "most": 1200,
+   "picture": "Concept_Monsters8_A.png",
+   "box": [
+    0.1781,
+    0.7806,
+    0.268,
+    0.9028
+   ],
+   "turn": 0,
+   "height": 12,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.5,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.5
+     },
+     "faults": [
+      "Less chipped paint than in the picture"
+     ],
+     "stamp": "1feba82e28a7"
+    }
+   ]
+  },
+  "TrophyNutcracker": {
+   "class": "normal",
+   "most": 1200,
+   "picture": "Concept_Targets6_A.png",
+   "box": [
+    0.1266,
+    0.6028,
+    0.2,
+    0.7278
+   ],
+   "turn": 0,
+   "height": 12,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.5,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "The two rings meet in a plain block, the barrel has no teeth"
+     ],
+     "stamp": "956c739fa6da"
+    }
+   ]
+  },
+  "TrophyNoob": {
+   "class": "normal",
+   "most": 1200,
+   "picture": "Concept_Depth_Models4.png",
+   "box": [
+    0.8423,
+    0.6727,
+    0.9985,
+    0.9896
+   ],
+   "turn": 0,
+   "height": 12,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.5,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.5
+     },
+     "faults": [
+      "No picture of its own. No ribbon, the back is plain"
+     ],
+     "stamp": "bd9ea9f12068"
+    }
+   ]
   }
  }
 }

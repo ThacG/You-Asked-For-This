@@ -137,8 +137,8 @@ thing("Crown", "F2B630", { 2.16, 1.3 }, { 1.4, 1.85 }, { own = true, pitch = 0.9
 -- Stand-ins until they have models, see "Wave 7 in detail" in docs/plans/MORE_WORDS.md.
 thing("Trophy", "F2B630", { 2.5, 0.95 }, { 1.2, 2 }, { own = true, pitch = 1 })
 beast("Turtle", "6B8E4E", { eye = { 2.1, 2.5 }, head = { 1.6, 1.5 }, tail = { 1.1, -2 }, without = { "TailTip" }, shell = true, legs = { 0.9, 1.2, 1, 1.2, -1.4 }, pace = 1.3, pitch = 0.6, sounds = voices("ThingMumble", "ThingGasp", "ProblemYawn", "ThingMumble") })
-thing("TreasureMap", "D9C08C", { 2.2, 0.4 }, { 1, 1.7 }, { own = true, pitch = 0.8 })
-thing("Chest", "B5793A", { 2.2, 1 }, { 1.5, 1.6 }, { own = true, pitch = 0.7, trail = "FFC933" }) -- what is under the cross of the map
+thing("TreasureMap", "D9C08C", { 2.18, 0.21 }, { 1, 1.7 }, { own = true, pitch = 0.8 })
+thing("Chest", "B5793A", { 2.2, 0.64 }, { 1.5, 1.6 }, { own = true, pitch = 0.7, trail = "FFC933" }) -- what is under the cross of the map
 beast("RobotDog", "8FD9C0", { eye = { 2.9, 2 }, head = { 2.3, 1 }, tail = { 2.2, -1.5 }, without = { "TailTip" }, legs = { 1.3, 0.7, 0.85, 0.7, -1.1 }, wag = true, awake = 0.6, trail = "8FD9C0", sounds = voices("RobotBeep", "DogBark", "RobotCharge", "RobotBeep") })
 Art.RobotDog.sounds.Warn, Art.RobotDog.sounds.Low, Art.RobotDog.sounds.Fetch = { "DogBark", 1, 140 }, { "DogWhine", 0.8, 90 }, { "RobotBeep", 0.8, 90 }
 Art.Turtle.sounds.Salad = { "SnackCrunch", 0.7, 60 }

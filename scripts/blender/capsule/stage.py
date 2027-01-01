@@ -15,7 +15,7 @@ FOLDER = "doubleg_run"
 SETS = {"CapsulePieces": "models", "LootPieces": "Loot/models", "WindowPieces": "Window/models", "FilmPieces": "Film/models", "ShopPieces": "Shop/models", "SmashPieces": "Smash/models", "OfficePieces": "Office/models",
         "SchoolPieces": "School/models", "HospitalPieces": "Hospital/models", "PrisonPieces": "Prison/models", "MansionPieces": "Mansion/models", "StationPieces": "Station/models", "ForestPieces": "Forest/models", "CityPieces": "City/models", "BeachPieces": "Beach/models", "MuseumPieces": "Museum/models",
         "CircusPieces": "Circus/models", "CastlePieces": "Castle/models", "DesertPieces": "Desert/models",
-        "TownPieces": "Town/models", "GraveyardPieces": "Graveyard/models", "CavernPieces": "Cavern/models", "FarmPieces": "Farm/models", "KeepPieces": "Keep/models", "ArcticPieces": "Arctic/models", "CandyPieces": "Candy/models", "VolcanoPieces": "Volcano/models", "UnderwaterPieces": "Underwater/models", "FairPieces": "Fair/models", "HotelPieces": "Hotel/models", "MoonPieces": "Moon/models", "JunglePieces": "Jungle/models", "ZooPieces": "Zoo/models", "AirportPieces": "Airport/models",
+        "TownPieces": "Town/models", "GraveyardPieces": "Graveyard/models", "CavernPieces": "Cavern/models", "FarmPieces": "Farm/models", "KeepPieces": "Keep/models", "ArcticPieces": "Arctic/models", "CandyPieces": "Candy/models", "VolcanoPieces": "Volcano/models", "UnderwaterPieces": "Underwater/models", "FairPieces": "Fair/models", "HotelPieces": "Hotel/models", "MoonPieces": "Moon/models", "JunglePieces": "Jungle/models", "PoolPieces": "Pool/models", "ZooPieces": "Zoo/models", "AirportPieces": "Airport/models",
         "PartyPieces": "Party/models", "FindPieces": "Finds/models",
         **{f"{n}Pieces": f"{n}/models" for n in ("Manor", "PrisonHall", "StationHall", "SchoolHall", "HospitalHall", "Flights")}}
 NAMES = {"FarmPieces": {"StoneWell": "FarmWell"}, "ArcticPieces": {"IronBrazier": "SnowBrazier"}, "VolcanoPieces": {"StoneHead": "TickleHead", "Basket": "LiftCage"}, "MoonPieces": {"CrystalCluster": "MoonCrystals"}, "AirportPieces": {"LuggagePile": "TerminalBags"}, "JunglePieces": {"FallenTrunk": "GorgeTrunk"}, "ZooPieces": {"TicketBooth": "ZooBooth"}}  # names other places have, see scripts/open_pieces.py
@@ -73,6 +73,18 @@ return function()
 end"""
 
 
+SLIDES = ("E8B930", "E07060", "6FC0A4")                          # the same order as COLORS in PoolHall.luau
+
+
+def painted(picture, piece, dst):
+    """A part with a picture never shows its own colour. So a piece of a slide gets its picture three times: yellow, coral and mint."""
+    import cv2
+    light = cv2.imread(str(picture)).astype("f4")
+    for i, tone in enumerate(SLIDES, 1):
+        paint = np.array(list(bytes.fromhex(tone))[::-1]) / 255
+        cv2.imwrite(str(dst / f"Pool{piece}{i}.png"), np.clip(light * 1.05 * paint, 0, 255).astype("u1"))
+
+
 def main():
     dst = textures(FOLDER)
     data, sheets, trial = {}, {}, "--trial" in sys.argv
@@ -105,10 +117,12 @@ def main():
                 for stale in dst.glob(f"Sheet-{sheet}-*.png"):
                     stale.unlink()
                 shutil.copyfile(picture, dst / sheets[sheet])
+            if sheet and "Slide" in row["parts"]:
+                painted(f.parents[1] / f"textures/{sheet}_color.png", f.stem, dst)
             for surface, p in row["parts"].items():
                 file = f"{name}-{f.stem}-{surface}-{tag}.mesh"
                 (dst / file).write_bytes(mesh_bytes(blob[surface]))
-                rows.append({"name": NAMES.get(name, {}).get(f.stem, f.stem), "surface": "Orb" if (f.stem, surface) == ("FindCrystalBall", "Glow_cyan") else surface, "file": file, "centre": p["centre"], "size": p["size"], **({"sheet": sheets[sheet], "dull": made.get(f.stem, {}).get("material") not in SHINY} if sheet and surface == "Body" else {})})
+                rows.append({"name": NAMES.get(name, {}).get(f.stem, f.stem), "surface": "Orb" if (f.stem, surface) == ("FindCrystalBall", "Glow_cyan") else surface, "file": file, "centre": p["centre"], "size": p["size"], **({"sheet": sheets[sheet], "dull": surface != "Slide" and made.get(f.stem, {}).get("material") not in SHINY} if sheet and surface in ("Body", "Slide") else {})})
     for f in (ROOT / "vfx/CapsuleLaunch/baked").glob("*.png"):
         shutil.copyfile(f, dst / f"FilmFx{f.name}")
     for name, art in {"City": "CityA", "Wood": "Wood", "WoodDark": "WoodDark", "Desk": "Desk", "Cork": "Cork"}.items():

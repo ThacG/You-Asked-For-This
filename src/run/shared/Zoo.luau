@@ -361,6 +361,12 @@ function Zoo.off(park: Park, x: number, z: number, more: number?): boolean
 	if math.abs(x - vault.x) < vault.w / 2 + edge + 2 and math.abs(z - vault.z) < vault.d / 2 + edge + 2 then -- a shut gate needs room for whoever stands in front of it
 		return true
 	end
+	for _, yard in park.yards do -- nor in the way of any other gate, where a shut one would stand on it
+		local gate = Zoo.gate(yard)
+		if math.abs(x - gate.x) < gate.w / 2 + edge + 2 and math.abs(z - gate.z) < gate.d / 2 + edge + 2 then
+			return true
+		end
+	end
 	local track, clear = park.track, Zoo.Clear + edge
 	local u = math.abs(x - track.x)
 	local inner = u < track.half - clear and z > track.near + clear and z < track.far - clear

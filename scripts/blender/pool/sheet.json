@@ -1,0 +1,326 @@
+{
+ "picture": "Concept_Pool_Models1.png",
+ "pixels": {
+  "Concept_Pool_Models1.png": [
+   1280,
+   720
+  ],
+  "Concept_Pool_A.png": [
+   1280,
+   720
+  ],
+  "Concept_PoolDiver.png": [
+   1280,
+   720
+  ]
+ },
+ "models": {
+  "DivingTower": {
+   "class": "hero",
+   "most": 20000,
+   "px": [
+    32,
+    2,
+    228,
+    238
+   ],
+   "turn": 35,
+   "over": 0.6
+  },
+  "TowerTop": {
+   "class": "normal",
+   "most": 3000,
+   "px": [
+    90,
+    2,
+    222,
+    75
+   ],
+   "turn": 35,
+   "hangs": true,
+   "swims": true,
+   "over": 4.6
+  },
+  "SlideCurve": {
+   "class": "normal",
+   "most": 3000,
+   "px": [
+    250,
+    22,
+    414,
+    240
+   ],
+   "turn": 35,
+   "hangs": true,
+   "over": 1.9
+  },
+  "SlideStraight": {
+   "class": "normal",
+   "most": 3000,
+   "px": [
+    455,
+    40,
+    645,
+    240
+   ],
+   "turn": 35,
+   "hangs": true
+  },
+  "SlidePost": {
+   "class": "normal",
+   "most": 400,
+   "px": [
+    290,
+    95,
+    322,
+    232
+   ],
+   "turn": 20
+  },
+  "LifeguardChair": {
+   "class": "normal",
+   "most": 3000,
+   "px": [
+    655,
+    5,
+    798,
+    240
+   ],
+   "turn": -28
+  },
+  "BathPlug": {
+   "class": "normal",
+   "most": 3000,
+   "px": [
+    842,
+    92,
+    1032,
+    240
+   ],
+   "turn": -20
+  },
+  "PlugChain": {
+   "class": "normal",
+   "most": 3000,
+   "px": [
+    905,
+    95,
+    1032,
+    240
+   ],
+   "turn": -40,
+   "hangs": true,
+   "swims": true,
+   "over": 4.4
+  },
+  "WaveMachine": {
+   "class": "normal",
+   "most": 8000,
+   "px": [
+    1050,
+    15,
+    1276,
+    236
+   ],
+   "turn": 28,
+   "over": 0.8
+  },
+  "WaveWheel": {
+   "class": "normal",
+   "most": 3000,
+   "px": [
+    1182,
+    58,
+    1276,
+    190
+   ],
+   "turn": 62,
+   "hangs": true,
+   "swims": true
+  },
+  "WaveBell": {
+   "class": "normal",
+   "most": 1000,
+   "px": [
+    1062,
+    48,
+    1115,
+    98
+   ],
+   "turn": 0,
+   "hangs": true,
+   "swims": true
+  },
+  "PoolLockers": {
+   "class": "normal",
+   "most": 3000,
+   "px": [
+    12,
+    265,
+    228,
+    460
+   ],
+   "turn": -24
+  },
+  "LockerLeaf": {
+   "class": "normal",
+   "most": 800,
+   "px": [
+    165,
+    272,
+    228,
+    445
+   ],
+   "turn": -20,
+   "hangs": true,
+   "over": 1.5
+  },
+  "PoolBench": {
+   "class": "normal",
+   "most": 3000,
+   "px": [
+    242,
+    305,
+    462,
+    455
+   ],
+   "turn": -22
+  },
+  "TowelRail": {
+   "class": "normal",
+   "most": 3000,
+   "px": [
+    460,
+    282,
+    638,
+    455
+   ],
+   "turn": -22
+  },
+  "ShowerColumn": {
+   "class": "normal",
+   "most": 3000,
+   "px": [
+    662,
+    248,
+    822,
+    462
+   ],
+   "turn": -25
+  },
+  "SaunaHut": {
+   "class": "normal",
+   "most": 8000,
+   "px": [
+    832,
+    255,
+    1045,
+    460
+   ],
+   "turn": -28,
+   "over": 0.95
+  },
+  "SaunaStove": {
+   "class": "normal",
+   "most": 3000,
+   "px": [
+    1075,
+    248,
+    1266,
+    460
+   ],
+   "turn": -28
+  },
+  "IceKiosk": {
+   "class": "normal",
+   "most": 8000,
+   "px": [
+    10,
+    485,
+    268,
+    702
+   ],
+   "turn": -25
+  },
+  "SwimRing": {
+   "class": "normal",
+   "most": 1000,
+   "px": [
+    268,
+    498,
+    438,
+    692
+   ],
+   "turn": 0
+  },
+  "RubberDuck": {
+   "class": "normal",
+   "most": 8000,
+   "px": [
+    448,
+    488,
+    635,
+    700
+   ],
+   "turn": 38,
+   "over": 0.8
+  },
+  "TiledColumn": {
+   "class": "normal",
+   "most": 1500,
+   "px": [
+    690,
+    480,
+    802,
+    700
+   ],
+   "turn": 10
+  },
+  "PoolLadder": {
+   "class": "normal",
+   "most": 800,
+   "px": [
+    858,
+    490,
+    1024,
+    710
+   ],
+   "turn": -35
+  },
+  "TubPalm": {
+   "class": "normal",
+   "most": 3000,
+   "px": [
+    1048,
+    465,
+    1276,
+    705
+   ],
+   "turn": 0
+  },
+  "PoolArch": {
+   "class": "normal",
+   "most": 2000,
+   "px": [
+    868,
+    12,
+    988,
+    128
+   ],
+   "turn": 12,
+   "picture": "Concept_Pool_A.png"
+  },
+  "PoolDiver": {
+   "class": "normal",
+   "most": 6500,
+   "px": [
+    150,
+    0,
+    610,
+    660
+   ],
+   "turn": -20,
+   "picture": "Concept_PoolDiver.png"
+  }
+ }
+}

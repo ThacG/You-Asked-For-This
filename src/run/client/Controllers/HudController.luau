@@ -149,6 +149,12 @@ local function surpriseText(turn: number): string?
 end
 
 -- How to leave, for whatever is in their hands. The mint button on the control desk is the only way.
+-- The reader of the treasure map stands where the cross is.
+local function onCross(): boolean
+	local cross, root = Players.LocalPlayer:GetAttribute("Cross"), Players.LocalPlayer.Character and Players.LocalPlayer.Character.PrimaryPart
+	return typeof(cross) == "Vector3" and root ~= nil and ((root.Position - cross) * Vector3.new(1, 0, 1)).Magnitude < 9
+end
+
 local function leaving(): string
 	local input = UserInputService.PreferredInput
 	return if input == Enum.PreferredInput.Touch then "Tap the green button when all are ready" elseif input == Enum.PreferredInput.Gamepad then "Press X at the green button when ready" else "Press E at the green button when ready"
@@ -210,7 +216,7 @@ local function goalText(phase: string, sheet: any): (string, string)
 			return "BACK TO THE CAPSULE", if news then news elseif me and me.aboard then leaving() else "Grab more loot, or go inside"
 		end
 		if Players.LocalPlayer:GetAttribute("Carrying") == "TreasureMap" then -- not caught yet, but in somebody's hands
-			return "FIND THE CROSS", if Players.LocalPlayer:GetAttribute("MapOpen") then "Let a colleague lead you, or stand still." else "Open it to read it. Fold it to run."
+			return "FIND THE CROSS", if onCross() then "You stand on it. Fold it and dig." elseif Players.LocalPlayer:GetAttribute("MapOpen") then "Let a colleague lead you, or stand still." else "Open it to read it. Fold it to run."
 		end
 		local row, task = Objectives.row(sheet.task), State.list("Task")
 		if task and task.stage == "Carry" and Tricks.List[sheet.spec.target] and Tricks.List[sheet.spec.target].trick == "Follow" then
@@ -469,7 +475,7 @@ local function drawCarry(phase: string)
 	local chart = burden == "TreasureMap" and player:GetAttribute("Light") ~= nil or player:GetAttribute("MapOpen") ~= nil
 	spreadButton.Visible = brolly or chart
 	bothName.Size = UDim2.fromOffset(if spreadButton.Visible then 110 else 184, 28) -- up to the first button
-	bothNote.Text = if chart then (if player:GetAttribute("MapOpen") then "Fold it to run." else "Open it to read.") elseif brolly then "Arms full." else "Arms full. No sprinting."
+	bothNote.Text = if chart then (if onCross() then "Fold it and dig." elseif player:GetAttribute("MapOpen") then "Fold it to run." else "Open it to read.") elseif brolly then "Arms full." else "Arms full. No sprinting."
 	spreadButton.Text = (if player:GetAttribute("MapOpen") then "FOLD" elseif player:GetAttribute("Glide") then "SHUT" else "OPEN") .. (if keys == Enum.PreferredInput.KeyboardAndMouse then " F" elseif keys == Enum.PreferredInput.Gamepad then " Y" else "")
 	dropButton.Text = if keys == Enum.PreferredInput.KeyboardAndMouse then "DROP G" elseif keys == Enum.PreferredInput.Gamepad then "DROP ▼" else "DROP"
 	local points = player:GetAttribute("CanPoint") ~= nil and phase == "Contract" and not watching and not HudController.ShelfOpen

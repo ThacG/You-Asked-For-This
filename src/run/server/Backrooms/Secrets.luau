@@ -488,12 +488,13 @@ function Secrets.add(plan: any, layout: any, finds: { string }?, seed: number): 
 			elseif plan.pieces then zone(random, plan, layout, row, before, taken)
 			else chamber(random, plan, layout, row, before, taken)
 		if secret then
-			for _, other in list do -- the things have been counted again, and its own piece is the first one there
+			for _, other in list do -- the things have been counted again. Its own piece is the closest one, there may be more benches
 				if other.thing then
+					local least = math.huge
 					for i, thing in plan.things do
-						if thing.kind == Finds.main(Finds.Rows[other.id]) and thing.room == other.room then
-							other.thing = i
-							break
+						local away = (thing.x - other.x) ^ 2 + (thing.z - other.z) ^ 2
+						if thing.kind == Finds.main(Finds.Rows[other.id]) and thing.room == other.room and away < least then
+							other.thing, least = i, away
 						end
 					end
 				end

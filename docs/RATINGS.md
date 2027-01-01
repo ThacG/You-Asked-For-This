@@ -17,15 +17,15 @@ Everything in the game with its rating, worst first. Written by `scripts/quality
 
 | | How many | Average | Good (8 and up) | Make again (below 6) | Not judged |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| [Places](#places) | 27 | 8.5 | 27 | 0 | 0 |
-| [Characters](#characters) | 88 | 8.3 | 88 | 0 | 0 |
-| [Models](#models) | 1357 | 8.2 | 1113 | 0 | 0 |
-| [Screens](#screens) | 30 | 8.8 | 30 | 0 | 0 |
+| [Places](#places) | 29 | 8.5 | 29 | 0 | 0 |
+| [Characters](#characters) | 108 | 8.3 | 108 | 0 | 0 |
+| [Models](#models) | 1398 | 8.2 | 1154 | 0 | 0 |
+| [Screens](#screens) | 32 | 8.8 | 32 | 0 | 0 |
 | [Effects](#effects) | 13 | 8.3 | 13 | 0 | 0 |
 | [Film](#film) | 1 | 8.0 | 1 | 0 | 0 |
 | [Sounds](#sounds) | 376 | 8.1 | 285 | 8 | 65 |
 | [Music](#music) | 26 | 8.1 | 26 | 0 | 0 |
-| [Concept art](#concept-art) | 163 | 9.0 | 163 | 0 | 0 |
+| [Concept art](#concept-art) | 165 | 9.0 | 165 | 0 | 0 |
 
 ## Make these again first
 
@@ -56,7 +56,9 @@ The lowest marks of everything players see or hear. Small models are listed furt
 | **8.3** | [Museum](../assets/previews/Place_Museum.jpg) | doors cut into arches and paintings lie across their edges | gate |
 | **8.3** | Station Hall | the glow of the reactor is one flat green, no plants on the gallery | gate |
 | **8.4** | Candy | river narrow next to the pool in the picture, only jelly cubes; bitten corner of the gingerbread house looks bare from the side | gate |
+| **8.4** | [Jungle](../assets/previews/Jungle_Play1.jpg) | airier than the picture: no mist over the gorge, no lanterns on the decks, the camp and the jeep stand apart | gate |
 | **8.4** | Keep | walls inside the keep are a little blurred close up | gate |
+| **8.4** | Pool | No railing round the basin because people jump in, and the basin has corners instead of a round edge | gate |
 | **8.4** | School Hall | no lockers up on the galleries as in the picture, ceiling without beams | gate |
 | **8.5** | [Airport](../assets/previews/Airport_Play1.jpg) | no glass front with the rain and the plane seen from the halls; walkways away from the hall are plain; lamp shades of the side tables glow lemon yellow | gate |
 | **8.5** | [Moon](../assets/previews/Moon_Play1.jpg) | few round craters on the open ground compared with the picture, and the mine is a rocky rim instead of a deep pit | gate |
@@ -83,6 +85,7 @@ Animals, monsters and things to catch. Pictures: [1](../assets/previews/sheets/C
 | **8** | Balloon | heavy grey eyelids where the picture smiles with closed eyes; string replaced by legs | gate |
 | **8** | Bubble Horn | Bubbles are opaque pearls and few | gate |
 | **8** | Cat | Thac's pick, moves like a cat | first look |
+| **8** | Chest | Walks on boots with a face, the picture shows a chest in the earth | gate |
 | **8** | Chicken | the first character, a face you remember | first look |
 | **8** | Clown | colourful and creepy | first look |
 | **8** | Dinosaur | scary now, helmet and armour. Thac liked it. | first look |
@@ -96,20 +99,30 @@ Animals, monsters and things to catch. Pictures: [1](../assets/previews/sheets/C
 | **8** | Pirate | full of detail | first look |
 | **8** | Robot | good parts, the sad screen | first look |
 | **8** | Skeleton | good bones and face | first look |
+| **8** | Snow Drift | No picture of its own, judged as the white beach it makes | gate |
+| **8** | Snowball | No picture of its own, judged beside the perfect snowball of the arctic. The thumb mark has a ragged edge | gate |
 | **8** | Spider | scary and funny in its shoes | first look |
 | **8** | Statue | looks like stone, the bird on the hat | first look |
 | **8** | Teacher | shorter and stouter than the picture; hands stiff | gate |
+| **8** | Treasure Map | Has a face, arms and boots the picture lacks, and the map is drawn more simply | gate |
 | **8** | Vampire | cape and face are strong | first look |
 | **8** | Witch | Slimmer with a smaller head than the squat figure in the picture, because the joints are fixed. Hair is shorter, the hat brim is not torn and the shawl is small. | gate |
 | **8** | Wizard | Slimmer with a smaller head than the squat figure in the picture, because the joints are fixed. Fewer stars, plain cape at the back, staff held level. | gate |
+| **8.1** | Bat | Wings do not close around the body, the fur is a pattern with a few tufts, and there is no pipe | gate |
 | **8.1** | Crow | The outer feather tips are angular at close range. | gate |
+| **8.1** | Treasure Mound | Flatter and greyer than the earth around the chest | gate |
+| **8.1** | Troll | Less moss and fewer toadstools than in the picture, and the skin is smoother | gate |
 | **8.1** | Unicorn | Mane is stiff locks without the curls of the picture, colours are stronger, coat is bare of fur | gate |
 | **8.2** | Alien | The suit is slimmer and shows less quilting than in the picture | gate |
+| **8.2** | Giant Crab | Paint peels less than in the picture, the claws are smoother and close like hooks | gate |
+| **8.2** | Phone Handset | No worn edges and no cord | gate |
 | **8.2** | Rabbit | The body has no single hairs and the ears have straight edges | gate |
+| **8.2** | Race Flag | Taller pole and smaller base than in the picture, the cloth is hardly worn | gate |
 | **8.2** | Rat | no fur, only a soft surface, hard edge around the belly, whiskers short, sterner look than the picture | gate |
 | **8.2** | Scarecrow | no crossbar, and only little straw at the hat | gate |
 | **8.2** | Star | burnt tips in three clear bands instead of a soft fade, no halo of its own, the light has to come from the game | gate |
 | **8.2** | Tornado | Ends of loose strands are cut sharply, and the top is a flat lid from above | gate |
+| **8.2** | Winner Podium | Lower than in the picture so that it can be climbed, wear is mostly on top | gate |
 | **8.2** | Yeti | Slimmer with a smaller head than the squat figure in the picture, because the joints are fixed. Fur locks are coarse and the scarf has no knitted stitches. | gate |
 | **8.2** | Zombie | Slimmer with a smaller head than the squat figure in the picture, because the joints are fixed. Hair is spiky and the shirt is cleaner than in the picture. | gate |
 | **8.3** | Bear | Slimmer with a smaller head than the squat figure in the picture, because the joints are fixed. The bib has no folds. | gate |
@@ -117,18 +130,23 @@ Animals, monsters and things to catch. Pictures: [1](../assets/previews/sheets/C
 | **8.3** | Devil | Slimmer with a smaller head than the squat figure in the picture, because the joints are fixed. Suit looks bluish, pinstripes are broken and the trident is held level. | gate |
 | **8.3** | Diamond | The facets are plain colours without the glassy depth of the picture | gate |
 | **8.3** | Duck | The chest feathers end in points and the wings are smaller than in the picture | gate |
+| **8.3** | Elephant | The front of the vest hangs like a board, hide has an even grain instead of wrinkles | gate |
 | **8.3** | Ghost | The folds are shallow and the arms hang straighter than in the picture | gate |
 | **8.3** | Gnome | Hat has less wear than the picture | gate |
 | **8.3** | Grandma | Slimmer body and smaller head than the picture, cheeks are round dots instead of a blush, hair locks look a little carved | gate |
 | **8.3** | Magnet | sleepy lids, paint less chipped than in the picture | gate |
 | **8.3** | Nest Egg | Dots are darker than the pastel ones of the picture and arms end in open hands instead of fists | gate |
 | **8.3** | Ninja | Slimmer with a smaller head than the squat figure in the picture, because the joints are fixed. No quilting on the jacket. | gate |
+| **8.3** | Office Horn | Stands on a pole instead of a wall bracket, little chipped paint | gate |
 | **8.3** | Penguin | The tailcoat only shows from the side and the back | gate |
 | **8.3** | Pig | The coat shows no single hairs and the ears are more open than in the picture | gate |
 | **8.3** | Pumpkin | Rind has little speckling | gate |
+| **8.3** | Race Bell | Base is lighter and cleaner than in the picture, the gold has few marks | gate |
+| **8.3** | Robot Dog | Higher on its legs and with a smaller head than in the picture | gate |
 | **8.3** | Slime | The curl on top is smaller, and the drips and bubbles hardly show | gate |
 | **8.3** | Taco | The meat is hidden by the lettuce and the cheese shreds are few | gate |
 | **8.3** | Toilet | The bath mat is knobbly instead of shaggy and the bubbles are not clear | gate |
+| **8.3** | Turtle | Longer legs and neck than in the picture because the game rig needs them, moss is angular | gate |
 | **8.3** | Werewolf | Slimmer with a smaller head than the squat figure in the picture, because the joints are fixed. Stands upright instead of hunched. | gate |
 | **8.4** | Banana | The bend is hidden from the front, the peel tips are blunter than drawn | gate |
 | **8.4** | Bees | The wings are plain white and not clear like glass | gate |
@@ -144,14 +162,18 @@ Animals, monsters and things to catch. Pictures: [1](../assets/previews/sheets/C
 | **8.4** | Frog | Heavier brows and smaller eyes than the picture, and warts on the back are coarse | gate |
 | **8.4** | Ice Cream | The strawberry scoop drips less and the smile is small | gate |
 | **8.4** | Lucky Block | square sharp edges where the picture is rounded, blush redder, gloves white and open | gate |
+| **8.4** | Noob | Trousers are less wrinkled, the cap sits like a helmet from the front | gate |
 | **8.4** | Pizza | The drips are thicker and the browning of the cheese is weaker than drawn | gate |
 | **8.4** | Potato | Skin is smoother than the crusty peel of the picture, steam is two solid white ribbons | gate |
 | **8.4** | Santa | beard in strips instead of one wavy mass, trim faceted and flat, sack ends as a strap over the shoulder | gate |
 | **8.4** | Snake | The coils are wider and less even than the neat ring in the picture | gate |
 | **8.4** | Train | Smoke is one lump and the face is dark wood | gate |
+| **8.4** | Trophy | Gold is darker than in the picture, short legs | gate |
 | **8.4** | Umbrella | face sits in the shadow of the canopy and is hidden from above, canopy a little flatter, cheeks missing | gate |
+| **8.5** | Baby | Smaller body under the head than in the picture, no dirt on the romper | gate |
 | **8.5** | Cheese | The bite at the thin end is seen from the side more than from the front, and the rind is straighter than in the picture | gate |
 | **8.5** | Kaiju | Thac's pick, strong outline and crystals | first look |
+| **8.5** | Nutcracker | Less worn paint and a narrower mouth than in the picture | gate |
 | **8.5** | Octopus | Skin is one even violet without the brushed darker patches of the picture, and suckers of the curled arms bunch together | gate |
 | **8.5** | Piano | Pale grain is broader than the worn paint of the picture | gate |
 | **8.5** | Shark | The snout is wider than in the picture and the collar is thin | gate |
@@ -274,10 +296,10 @@ Average 8.0
 | **7.6** | Plant, Poster, Parachute, Supermarket Heavy, Backrooms Fragile, Backrooms Loud, School Roll, Hospital Heavy, Museum Glow, Prison Roll, Mansion Fragile, Mansion Treasure, Beach Fragile, Circus Heavy, Desert Glow, Farm Heavy, Farm Glow, Graveyard Loud, Graveyard Treasure |
 | **7.8** | Coffee, Supermarket Roll, Backrooms Roll, Hospital Fragile, Hospital Glow, Castle Fragile, Museum Fragile, Museum Treasure, Prison Loud, Station Glow, Station Roll, Station Fragile, Mansion Heavy, Forest Glow, City Fragile, City Heavy, Circus Glow, Desert Fragile, Farm Roll, Graveyard Roll, Graveyard Glow, Graveyard Heavy, Cavern Roll |
 | **8** | Coupons, Wet Sign, Cake, Suggestions, Weekend, Supermarket Fragile, School Glow, School Fragile, Castle Roll, Castle Loud, Castle Heavy, Museum Loud, Prison Glow, Prison Treasure, Station Loud, Station Heavy, Mansion Roll, Mansion Loud, Forest Loud, Forest Heavy, Forest Treasure, City Loud, City Glow, Beach Loud, Beach Treasure, Circus Loud, Farm Loud, Graveyard Fragile, Cavern Glow, Cavern Heavy, Cavern Fragile, Cavern Treasure, Tool Cover, Tool Prism |
-| **8.1** | Tool Net, Tool Lunchbox, Tool Basket, Tool Wrench, Tool Stick, Tool Net Cast, Arctic Glow, Arctic Heavy, Candyland Loud, Candyland Fragile, Volcano Glow, Volcano Fragile, Volcano Treasure, Moon Glow, Moon Heavy |
-| **8.2** | Stapler, Reply All, Parking, Printer, Supermarket Loud, Supermarket Glow, Supermarket Treasure, Backrooms Glow, Backrooms Heavy, Backrooms Treasure, School Loud, School Heavy, School Treasure, Hospital Loud, Hospital Treasure, Castle Treasure, Museum Heavy, Mansion Glow, Forest Roll, City Treasure, Circus Roll, Desert Heavy, Farm Fragile, Cavern Loud, Tool Camera, Tool Cover On, Tool Key, Arctic Roll, Candyland Treasure, Hotel Roll, Hotel Fragile, Volcano Heavy, Warm Egg, Moon Fragile, Underwater Loud, Underwater Glow, Underwater Fragile |
+| **8.1** | Tool Net, Tool Lunchbox, Tool Basket, Tool Wrench, Tool Stick, Tool Net Cast, Arctic Glow, Arctic Heavy, Candyland Loud, Candyland Fragile, Volcano Glow, Volcano Fragile, Volcano Treasure, Moon Glow, Moon Heavy, Zoo Glow |
+| **8.2** | Stapler, Reply All, Parking, Printer, Supermarket Loud, Supermarket Glow, Supermarket Treasure, Backrooms Glow, Backrooms Heavy, Backrooms Treasure, School Loud, School Heavy, School Treasure, Hospital Loud, Hospital Treasure, Castle Treasure, Museum Heavy, Mansion Glow, Forest Roll, City Treasure, Circus Roll, Desert Heavy, Farm Fragile, Cavern Loud, Tool Camera, Tool Cover On, Tool Key, Arctic Roll, Candyland Treasure, Hotel Roll, Hotel Fragile, Volcano Heavy, Warm Egg, Moon Fragile, Underwater Loud, Underwater Glow, Underwater Fragile, Zoo Loud, Zoo Heavy, Zoo Treasure |
 | **8.3** | Tool Whistle, Tool Horn, Tool Detector, Arctic Loud, Arctic Fragile, Candyland Roll, Hotel Loud, Hotel Glow, Hotel Heavy, Hotel Treasure, Volcano Loud, Moon Crystal, Moon Roll, Underwater Heavy, Underwater Treasure, Airport Roll, Jungle Roll, Jungle Glow |
-| **8.4** | Circus Treasure, Tool Rack, Photo Frame, Arctic Treasure, Candyland Glow, Candyland Heavy, Volcano Roll, Moon Treasure, Underwater Roll, Airport Loud, Airport Glow, Airport Treasure, Jungle Loud, Jungle Treasure, Pool Loud |
+| **8.4** | Circus Treasure, Tool Rack, Photo Frame, Arctic Treasure, Candyland Glow, Candyland Heavy, Volcano Roll, Moon Treasure, Underwater Roll, Airport Loud, Airport Glow, Airport Treasure, Jungle Loud, Jungle Treasure, Pool Loud, Zoo Roll, Zoo Fragile |
 | **8.5** | Airport Fragile, Jungle Heavy, Jungle Fragile, Pool Roll, Pool Glow, Pool Heavy, Pool Fragile |
 | **8.6** | Moon Loud, Pool Treasure |
 | **8.7** | Airport Heavy |
@@ -388,7 +410,9 @@ Average 8.2
 | Mark | Models |
 | ---: | --- |
 | **8** | Kapok Tree, Idol Stand, Golden Sloth, Waterfall Cliff, Tie Parrot Wing L, Tie Parrot Wing R |
+| **8.1** | Vine Bough |
 | **8.2** | Rope Bridge Part, Bridge Plank, Vine, Rope Ladder, Banana Plant, Giant Leaves, Fern Rock, Temple Boulder, Broken Column, Temple Wall, Hammock Camp, Parrot, Parrot Wing L, Parrot Wing R, Tie Parrot, Break Sloth, Break Sloth Arm, Gorge Trunk |
+| **8.3** | Canopy Tree |
 | **8.4** | Tree Deck, Snap Jaw Top, Snap Jaw Low, Idol Plate, Flame Bowl, Lost Jeep |
 | **8.6** | Snap Plant |
 | **9** | Sloth Temple |
@@ -439,6 +463,20 @@ Average 8.3
 | **8.8** | Door |
 | **9** | Guard Tower |
 
+### Depth
+
+Average 8.4
+
+| Mark | Models |
+| ---: | --- |
+| **8.1** | Flagpole, Trophy Troll |
+| **8.2** | Staples, Tool Crackers, Trophy Zombie, Trophy Statue, Trophy Clown, Trophy Mummy, Trophy Gorilla, Trophy Snake, Trophy Goose, Trophy Scarecrow, Trophy Snowman, Trophy Tiger, Trophy Gingerbread, Trophy Tornado, Trophy Frog, Trophy Grandma, Trophy Elephant, Trophy Noob |
+| **8.3** | Flag, Parcel Desk, Tool Duck, Trophy Baby, Trophy Giant Crab, Trophy Nutcracker |
+| **8.4** | Vending, Machine, Decoy, Company Duck, Scale, Tool Net, Trophy Spider, Trophy Shark, Trophy Robot, Trophy Slime, Trophy Skeleton, Trophy Vampire, Trophy Werewolf, Trophy Pirate, Trophy Ninja, Trophy Dragon, Trophy Bees, Trophy Wizard, Trophy Yeti, Trophy Brainrot, Trophy Loafer, Trophy Gnome, Trophy Octopus, Trophy Crocodile, Trophy Santa, Trophy Rat, Trophy Doppelganger, Trophy Bat |
+| **8.5** | Tool Cabinet, Briefing, Intern, Snack, Fragile, Code Sign, Bait Tray, Bait, Hunter Card, Tool Trap, Tool Glove |
+| **8.6** | Target Crate, Generator, Shutter, Card Holder, Trophy Dinosaur, Trophy Alien, Trophy Witch, Trophy Bear, Trophy Devil, Trophy Teacher |
+| **8.8** | Safe, Trophy Ghost |
+
 ### Fair
 
 Average 8.4
@@ -471,20 +509,6 @@ Average 8.4 · [picture](../assets/previews/sheets/Mansion.jpg). Rich shapes, wo
 | Mark | Models |
 | ---: | --- |
 | **8.4** | Antlers, Armchair, Armour, Bookcase, Candle Stand, Coffer, Fern Stand, Fireplace, Folding Screen, Four Poster, Grandfather, Great Bookcase, Long Table, Oval Mirror, Piano Grand, Portrait, Secret Painting, Side Table, Tapestry, Velvet Sofa, Wall Candle, Wine Rack |
-
-### Depth
-
-Average 8.4
-
-| Mark | Models |
-| ---: | --- |
-| **8.1** | Flagpole |
-| **8.2** | Staples, Tool Crackers, Trophy Zombie, Trophy Statue, Trophy Clown, Trophy Mummy, Trophy Gorilla, Trophy Snake, Trophy Goose, Trophy Scarecrow, Trophy Snowman, Trophy Tiger, Trophy Gingerbread, Trophy Tornado, Trophy Frog, Trophy Grandma |
-| **8.3** | Flag, Parcel Desk, Tool Duck |
-| **8.4** | Vending, Machine, Decoy, Company Duck, Scale, Tool Net, Trophy Spider, Trophy Shark, Trophy Robot, Trophy Slime, Trophy Skeleton, Trophy Vampire, Trophy Werewolf, Trophy Pirate, Trophy Ninja, Trophy Dragon, Trophy Bees, Trophy Wizard, Trophy Yeti, Trophy Brainrot, Trophy Loafer, Trophy Gnome, Trophy Octopus, Trophy Crocodile, Trophy Santa, Trophy Rat, Trophy Doppelganger |
-| **8.5** | Tool Cabinet, Briefing, Intern, Snack, Fragile, Code Sign, Bait Tray, Bait, Hunter Card, Tool Trap, Tool Glove |
-| **8.6** | Target Crate, Generator, Shutter, Card Holder, Trophy Dinosaur, Trophy Alien, Trophy Witch, Trophy Bear, Trophy Devil, Trophy Teacher |
-| **8.8** | Safe, Trophy Ghost |
 
 ### Graveyard
 
@@ -564,6 +588,24 @@ Average 8.4
 | **8.6** | Planet Window, Hanging Satellite |
 | **8.7** | Ring Planet |
 | **9** | Reactor Column |
+
+### Pool
+
+Average 8.5
+
+| Mark | Models |
+| ---: | --- |
+| **8** | Pool Bench |
+| **8.1** | Pool Ladder, Slide Post |
+| **8.2** | Pool Lockers, Locker Leaf, Slide Curve, Slide Straight |
+| **8.3** | Bath Plug, Plug Chain, Pool Diver |
+| **8.4** | Sauna Hut |
+| **8.5** | Tiled Column, Towel Rail, Swim Ring, Pool Arch |
+| **8.6** | Wave Bell, Rubber Duck, Tub Palm |
+| **8.7** | Shower Column, Lifeguard Chair, Tower Top, Sauna Stove |
+| **8.8** | Wave Machine, Wave Wheel |
+| **8.9** | Ice Kiosk |
+| **9** | Diving Tower |
 
 ### Flights
 
@@ -763,8 +805,10 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | Mark | What | What is weak | Judged by |
 | ---: | --- | --- | --- |
 | **8** | Crew Up | clear and funny, in the old green frame. Drawn before the new screens. | first look |
+| **8.4** | Bothers | On a phone the call lies over the pockets | gate |
 | **8.4** | Gift Page | the left page is empty below a single result | gate |
 | **8.4** | Watch | Tried with stand-ins only, not with two real players, a real phone or a real controller | gate |
+| **8.5** | Treasure Map | On a very low window a notice covers the top edge for a few seconds | gate |
 | **8.6** | Invite | touches the top edge on a flat window, controller only checked in code | gate |
 | **8.6** | Party | tabs without the small line below the word, controller only checked in code | gate |
 | **8.6** | Time Clock | tried with a simulated phone, not with a finger on a real one; shares the base picture of the staff file | gate |
@@ -1310,6 +1354,7 @@ Pictures from before the gate are not listed. Every new one is rated before anyt
 | **8.8** | [Monsters 6 A](../assets/previews/Concept_Monsters6_A.png) | The far tools are hidden behind the head in profile, so use the front view for arm spacing. | gate |
 | **8.8** | [Monsters 8 A](../assets/previews/Concept_Monsters8_A.png) | The new colleague is a blue monster and not a blocky beginner, so its name has to come from the overall and the upside-down map | gate |
 | **8.8** | [Party B Seats](../assets/previews/Concept_Party_B_Seats.jpg) | the door has to be drawn three times, and the cabin once for every kind of capsule | gate |
+| **8.8** | [Pool Diver](../assets/previews/Concept_PoolDiver.png) | Hair curls are finer than the model can show; build them as chunky balls | gate |
 | **8.8** | [Prompt Slots A](../assets/previews/Concept_Prompt_Slots_A.jpg) | The price tags are blank and the empty bay has a tag too. In the game the tags carry the price and an empty bay has none. | gate |
 | **8.8** | [Pyramid A](../assets/previews/Concept_Pyramid_A.png) | Inside and outside share one picture, so the size of the inside has to be guessed | gate |
 | **8.8** | [Shop C](../assets/previews/Concept_Shop_C.png) | shelves are four storeys high, the game keeps its low ceiling | gate |
@@ -1394,6 +1439,7 @@ Pictures from before the gate are not listed. Every new one is rated before anyt
 | **9.3** | [Beach Models 2](../assets/previews/Concept_Beach_Models2.png) |  | gate |
 | **9.3** | [Hotel A](../assets/previews/Concept_Hotel_A.png) | The revolving door is seen from above and hides how it is entered. Take the door from the model sheet. The dial's marks must stay without digits | gate |
 | **9.3** | [Hotel Models 1](../assets/previews/Concept_Hotel_Models1.png) | The quilt hangs to the floor, so nobody sees that there is room under the bed. Lift it on both long sides | gate |
+| **9.3** | [Items Zoo Cruise](../assets/previews/Concept_Items_ZooCruise.png) | the ship in the bottle is fine work that has to be simplified | gate |
 | **9.3** | [Loading Shop](../assets/previews/Concept_Loading_Shop.jpg) |  | gate |
 | **9.3** | [Monsters 5 A](../assets/previews/Concept_Monsters5_A.png) | The wind of the tornado cannot be built as thin see-through rings. Six solid rings that turn at different speeds, and Flare for the dust. The gnome holds the laces in his fist, so the model has them in his left hand | gate |
 | **9.3** | [ui/Awards A](../assets/previews/ui/Concept_Awards_A.png) | four certificates side by side are narrow on a phone | gate |
