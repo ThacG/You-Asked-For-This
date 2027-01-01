@@ -12,6 +12,25 @@ How the game gets from this repository to testers. The lobby and the capsule run
 
 Step 3 decides what people get when they press Play. An agent never does it without a yes from Thac.
 
+## The big update · files of 1 January 2027, 14:05 · waiting for Thac
+
+Three places this time. They share their saved data, so publish all of them one right after the other.
+
+**First the sounds.** Upload `Pack9.ogg` and `Pack10.ogg` from `Downloads/DoubleG Upload` on create.roblox.com (Creations → Development Items → Audio) as `YAFT Sounds 9` and `YAFT Sounds 10` and send the agent both numbers. It enters them into the three files and says when they are ready. Without this step everything works, but the new sounds stay silent.
+
+1. Open `assets/.local/Release/New/Tutorial.rbxlx`. File → Publish to Roblox As → “You Asked For This!” → **Add as a new place**. The name has to be exactly `Tutorial`, because the lobby finds it by that name. Until it exists the lobby shows no tutorial.
+2. Open `assets/.local/Release/New/Capsule Run.rbxlx`. File → Publish to Roblox As → “You Asked For This!” → the place `Capsule Run` → overwrite.
+3. Open `assets/.local/Release/New/Lobby.rbxlx`. File → Publish to Roblox As → “You Asked For This!” → the start place → overwrite.
+4. Tell the agent. It checks the versions and restarts the old servers.
+
+**New in the lobby:** the tutorial with the boss, sixteen offices behind the workshop, inventory without a limit, the index, levels and ranks, profiles, daily and playtime rewards, the contract of the day, buttons on both sides of the screen.
+
+**New in the capsule run:** the moon and the underwater place, octopus, frog, grandma, crocodile, Santa and rat as monsters, nine new things to catch from the potato to the crown, a real tornado, working tools, side jobs, locks and trouble on the way, crew awards, new effects, and the capsule no longer runs away with SWAP.
+
+**Repaired:** the published game only ever gave 14 kinds of items, because 116 finished models had never been installed, and the lobby showed them with the wrong picture. The extra pocket was lost after the first contract. Things a trick had thrown sank into the floor. Monsters that attack from a distance could stop inside a wall. Displays such as WARMTH stayed on in the next place.
+
+**Checked:** each of the three files was played in Studio with one player from the uploaded models and pictures, without script errors. All 738 new files load. **Not tested:** two real players, the trips between the places, a real phone or controller, real purchases. The version before is in `assets/.local/Release/old/0101f`.
+
 ## Published by Thac on 1 January 2027 at 05:45, old servers restarted
 
 **Both places changed.** Publish both, one right after the other.

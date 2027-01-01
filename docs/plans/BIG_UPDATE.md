@@ -38,10 +38,10 @@ It is worked through around the clock, with at most 5 helpers at once, until Tha
 | 24 | An extra kind of contract | Added by Thac | Built and seen in Studio with its models, one player. Phone size fits |
 | 25 | Details in the world. One of them together with task 13 | Added by Thac | Built and seen in Studio with its models, lobby included, one player |
 | 26 | The last extra | Added by Thac | Built and seen in Studio with its models, one player. Phone size fits |
-| 27 | [Effects with Flare 2.0](#27-effects-with-flare-20) | Added by Thac | Tornado, storm, ash, fire, capsule steam and haze made with Flare 2.0, seen in Studio, passed with 8.3 to 8.7. Seven pictures to be uploaded |
+| 27 | [Effects with Flare 2.0](#27-effects-with-flare-20) | Added by Thac | Tornado, storm, ash, fire, capsule steam and haze made with Flare 2.0, seen in Studio, passed with 8.3 to 8.7. Uploaded |
 | **Then** | **Without an end, until Thac says stop** | | |
 | 0 | [Sounds below 8](#0-sounds-below-8), beside everything else | Thac | In work |
-| 16 | [More places, monsters, objectives and problems](#16-more-of-everything) | Thac | In work. The Moon and the underwater place are built and have passed, files still to be uploaded |
+| 16 | [More places, monsters, objectives and problems](#16-more-of-everything) | Thac | In work. The Moon and the underwater place are in the release files. The airport has its 20 models, its rules and map are in work |
 
 Left out, as Thac said: something to do while down (idea 9) and the weekly event (idea 10).
 
