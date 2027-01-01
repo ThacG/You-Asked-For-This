@@ -1,4 +1,32 @@
 {
+ "map": {
+  "picture": "Concept_Tutorial_A.png",
+  "rounds": [
+   {
+    "on": "2027-01-01",
+    "by": "Claude Code",
+    "marks": {
+     "recognise": 9.5,
+     "match": 9.0,
+     "landmarks": 9.0,
+     "life": 8.7,
+     "light": 9.0,
+     "ground": 8.8,
+     "play": 8.7
+    },
+    "faults": [
+     "white arrows are faint on the light tiles of the shop",
+     "the boss is a stronger pink than drawn and carries no megaphone here"
+    ],
+    "shots": [
+     "assets/previews/Tutorial_Play1.jpg",
+     "assets/previews/Tutorial_Play2.jpg",
+     "assets/previews/Tutorial_Play3.jpg",
+     "assets/previews/Tutorial_Play4.jpg"
+    ]
+   }
+  ]
+ },
  "models": {
   "FrontDesk": {
    "class": "normal",

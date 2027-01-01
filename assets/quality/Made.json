@@ -640,5 +640,28 @@
    "clean": 8.5
   },
   "before": []
+ },
+ "screen/BossTalk": {
+  "kind": "screen",
+  "by": "Claude Code",
+  "picture": "ui/Concept_BossTalk_A.png",
+  "faults": [
+   "not tried with a real controller or a real phone"
+  ],
+  "shots": [
+   "assets/previews/Screen_BossTalk_Desktop.jpg",
+   "assets/previews/Screen_BossTalk_Phone.jpg",
+   "assets/previews/Screen_TutorialForm_Desktop.jpg",
+   "assets/previews/Screen_TutorialChoice_Desktop.jpg"
+  ],
+  "on": "2027-01-01",
+  "marks": {
+   "match": 8.7,
+   "readable": 9.2,
+   "devices": 8.3,
+   "touch": 8.5,
+   "clean": 8.8
+  },
+  "before": []
  }
 }

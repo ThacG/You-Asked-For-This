@@ -19,7 +19,7 @@ function DiplomaView.new(gui: ScreenGui, name: string, go: () -> ()): View
 	-- The diploma
 	Kit.piece(panel, "Scrap", 14, 22, 372, 412, CUT.Mustard, -1, 0, 7)
 	Kit.piece(panel, "Paper", 28, 36, 344, 384, CUT.White, -0.6, 0, 3)
-	Kit.scraps(panel, WORDS.Title, 50, 52, 30)
+	Kit.scraps(panel, WORDS.Title, 75, 52, 30)
 	Kit.text(panel, WORDS.Name, 40, 110, 320, 24, 17, CUT.Teal, CENTER, Kit.PLAIN)
 	local who = Kit.text(panel, name, 44, 136, 312, 44, 34, CUT.Ink, CENTER, Kit.HAND)
 	who.TextSize = Kit.size(name, 312, 34)

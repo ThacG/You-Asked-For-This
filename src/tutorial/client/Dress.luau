@@ -11,6 +11,8 @@ local Evening = require(script.Parent:WaitForChild("Evening"))
 
 -- Glowing parts come out far stronger and yellower than they are painted. These look like warm paper lamps and thin violet light.
 local CALM = { e8943c = Color3.fromHex("9A7248"), ee9a4a = Color3.fromHex("9A7248"), ["6a45e0"] = Color3.fromHex("5C4A84") }
+local MATT = { "^Floor[A-Z]", "^Wall[A-Z]", "^Divider", "^Box", "^Door" } -- painted cardboard: no shine of the sun on it
+local SHINY = { WallClock = true, WallLamp = true }
 
 local Dress = {}
 
@@ -53,6 +55,12 @@ function Dress.make(piece: string, parent: Instance, lamps: boolean?): Model
 				still(part, source.CastShadow)
 				if part.Material == Enum.Material.Neon then
 					part.Color = CALM[string.lower(part.Color:ToHex())] or part.Color
+				elseif not SHINY[piece] then
+					for _, start in MATT do
+						if string.find(piece, start) then
+							part.Material = Enum.Material.Cardboard
+						end
+					end
 				end
 				part.Name = (source:GetAttribute("Joint") or "Body") :: string
 				part.CFrame = CFrame.new((source:GetAttribute("Centre") or Vector3.zero) :: Vector3) * source.CFrame.Rotation

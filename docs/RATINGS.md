@@ -17,10 +17,10 @@ Everything in the game with its rating, worst first. Written by `scripts/quality
 
 | | How many | Average | Good (8 and up) | Make again (below 6) | Not judged |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| [Places](#places) | 25 | 8.5 | 25 | 0 | 0 |
+| [Places](#places) | 26 | 8.5 | 26 | 0 | 0 |
 | [Characters](#characters) | 88 | 8.3 | 88 | 0 | 0 |
 | [Models](#models) | 1272 | 8.2 | 1028 | 0 | 0 |
-| [Screens](#screens) | 20 | 8.8 | 20 | 0 | 0 |
+| [Screens](#screens) | 21 | 8.8 | 21 | 0 | 0 |
 | [Effects](#effects) | 13 | 8.3 | 13 | 0 | 0 |
 | [Film](#film) | 1 | 8.0 | 1 | 0 | 0 |
 | [Sounds](#sounds) | 342 | 8.1 | 279 | 8 | 37 |
@@ -71,6 +71,7 @@ The lowest marks of everything players see or hear. Small models are listed furt
 | **8.7** | Offices | the walls beside the lifts are large and plain; finds on the stands are small next to the big golden ones of the picture; played by one player only | gate |
 | **8.7** | Town | only two houses can be entered | gate |
 | **8.8** | [Arctic](../assets/previews/Arctic_Play1.jpg) | the shore of the lake follows its squares, and the station stands lower than the hill in the picture | gate |
+| **9** | [Tutorial](../assets/previews/Tutorial_Play1.jpg) | white arrows are faint on the light tiles of the shop; the boss is a stronger pink than drawn and carries no megaphone here | gate |
 
 ## Characters
 
@@ -738,6 +739,7 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **8.6** | Invite | touches the top edge on a flat window, controller only checked in code | gate |
 | **8.6** | Party | tabs without the small line below the word, controller only checked in code | gate |
 | **8.7** | Boards | a cut row under the list shows it scrolls, controller only checked in code | gate |
+| **8.7** | Boss Talk | not tried with a real controller or a real phone | gate |
 | **8.7** | Passes | every pass says SOON until Thac makes them, controller only checked in code | gate |
 | **8.7** | Settings | monster hides half its eyes behind the board, controller only checked in code | gate |
 | **8.7** | Storage | the contract sign peeks out behind the panel on a phone; no worn paint and no handles as in the picture; not tried with a finger on a real phone | gate |
