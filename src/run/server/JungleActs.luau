@@ -796,6 +796,9 @@ return function(tools: any): { [string]: any }
 		load = function(now: any)
 			local plan, made = now.map.plan, now.map.jungle
 			local v = plan.vale
+			if not v or not made then -- the plain shop that stands in for a map that could not be built
+				return
+			end
 			local state: State = {
 				time = 0, quiet = 0, wait = 0, links = {}, riders = {}, flyers = {}, sent = {}, gone = {}, things = {}, logs = {}, spans = {}, decks = {}, sunk = {},
 				lifts = {}, fallen = {}, plants = {}, full = {}, polished = {}, flocks = {}, known = nil, afloat = {}, heavy = false, fair = false, hit = {}, rests = false,
@@ -851,7 +854,10 @@ return function(tools: any): { [string]: any }
 			end))
 		end,
 		step = function(now: any, _: number)
-			local state: State = now.jungle
+			local state: State? = now.jungle
+			if not state then
+				return
+			end
 			state.quiet = 0
 			if not state.known then
 				asleep(now)
