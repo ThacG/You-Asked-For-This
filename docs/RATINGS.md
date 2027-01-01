@@ -23,7 +23,7 @@ Everything in the game with its rating, worst first. Written by `scripts/quality
 | [Screens](#screens) | 35 | 8.7 | 35 | 0 | 0 |
 | [Effects](#effects) | 13 | 8.3 | 13 | 0 | 0 |
 | [Film](#film) | 1 | 8.0 | 1 | 0 | 0 |
-| [Sounds](#sounds) | 378 | 8.2 | 373 | 2 | 0 |
+| [Sounds](#sounds) | 378 | 8.3 | 374 | 0 | 0 |
 | [Music](#music) | 26 | 8.1 | 26 | 0 | 0 |
 | [Concept art](#concept-art) | 172 | 9.0 | 172 | 0 | 0 |
 
@@ -33,8 +33,6 @@ The lowest marks of everything players see or hear. Small models are listed furt
 
 | Mark | What | What is weak |
 | ---: | --- | --- |
-| **3** | Rover Motor (sounds) | Astra: soften sharp ticks and warm the whine |
-| **5** | Tractor Motor (sounds) | Astra: round sharp knocks for friendlier character |
 
 ## Places
 
@@ -863,13 +861,12 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 
 | Mark | What | What is weak | Judged by |
 | ---: | --- | --- | --- |
-| **3** | Rover Motor | Astra: soften sharp ticks and warm the whine | Astra |
-| **5** | Tractor Motor | Astra: round sharp knocks for friendlier character | Astra |
+| **7** | Rover Motor | Astra: soften sharp ticks and warm the whine | Astra |
 | **7.5** | Robot Roll | Astra: remove conspicuous clunk, smooth rotational fluctuations | Astra |
 | **7.7** | Statue Scrape | Astra: reduce mechanical resonance and add crumbling grit | Astra |
 | **7.8** | Snow Roll | Astra: retain more crystalline snow crunch beneath the bass | Astra |
 
-<details><summary>373 sounds that are good enough</summary>
+<details><summary>374 sounds that are good enough</summary>
 
 | Mark | What | What is weak | Judged by |
 | ---: | --- | --- | --- |
@@ -1084,6 +1081,7 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **8.2** | Switch Off | Astra: satisfying low mechanical impact | Astra |
 | **8.2** | Tab Pull 2 | Astra: satisfying separation | Astra |
 | **8.2** | Tornado Loop | Astra: imposing rotating roar | Astra |
+| **8.2** | Tractor Motor | Astra: unmistakable rhythmic piston chatter | Astra |
 | **8.2** | Type Back | Astra: unmistakable paired clacks | Astra |
 | **8.2** | Type Key 5 | Astra: convincing two-stage mechanism | Astra |
 | **8.2** | Ui Tap 4 | Astra: satisfying weight and cushioned contact | Astra |

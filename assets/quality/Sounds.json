@@ -10749,7 +10749,7 @@
  "RoverMotor": {
   "kind": "loop",
   "words": "a small electric buggy motor humming while it drives",
-  "like": "FireLoop",
+  "like": "TornadoLoop",
   "brief": "The motor of a toy-like moon buggy, steady hum with a little gravel",
   "kin": [
    "a machine humming",
@@ -10761,7 +10761,7 @@
    "on": "2027-01-02",
    "listened": true,
    "redo": "",
-   "stamp": "a26a3b3b7aa2",
+   "stamp": "035ff9550c22",
    "mark": 7.0,
    "marks": {
     "recognise": 7.3,
@@ -10772,24 +10772,24 @@
    },
    "heard": "sci-fi hovercraft with a rattling panel",
    "good": "sustained futuristic motor tone",
-   "improve": "soften sharp ticks and warm the whine"
+   "improve": "soften sharp ticks and warm the whine",
+   "note": "the same take, only louder than the file that was heard"
   },
   "heard": {
    "on": "2027-01-02",
-   "stamp": "a26a3b3b7aa2",
+   "stamp": "035ff9550c22",
    "marks": {
     "recognise": 3,
-    "loud": 3,
+    "loud": 8.5,
     "real": 9.5,
     "clean": 9.5
    },
    "faults": [
-    "sounds like an electric guitar 94%, not like a small electric buggy motor humming while it drives",
-    "too quiet, 0.04 of 1 at its loudest"
+    "sounds like an electric guitar 95%, not like a small electric buggy motor humming while it drives"
    ]
   },
   "limit": {
-   "stamp": "a26a3b3b7aa2",
+   "stamp": "035ff9550c22",
    "tries": 10,
    "on": "2027-01-02"
   }
@@ -13779,7 +13779,7 @@
  "TractorMotor": {
   "kind": "loop",
   "words": "an old tractor engine chugging",
-  "like": "FireLoop",
+  "like": "TornadoLoop",
   "brief": "An old farm tractor chugging steadily, friendly and a bit rattly",
   "kin": [
    "a truck driving",
@@ -13792,7 +13792,7 @@
    "on": "2027-01-02",
    "listened": true,
    "redo": "",
-   "stamp": "2b9a1ab80a72",
+   "stamp": "a24a42e038a3",
    "mark": 8.2,
    "marks": {
     "recognise": 9.0,
@@ -13803,20 +13803,19 @@
    },
    "heard": "old tractor rattling at idle",
    "good": "unmistakable rhythmic piston chatter",
-   "improve": "round sharp knocks for friendlier character"
+   "improve": "round sharp knocks for friendlier character",
+   "note": "the same take, only louder than the file that was heard"
   },
   "heard": {
    "on": "2027-01-02",
-   "stamp": "2b9a1ab80a72",
+   "stamp": "a24a42e038a3",
    "marks": {
     "recognise": 9,
-    "loud": 5,
+    "loud": 9.5,
     "real": 9.5,
     "clean": 9.5
    },
-   "faults": [
-    "too quiet, 0.08 of 1 at its loudest"
-   ]
+   "faults": []
   }
  },
  "TrollAsk": {
