@@ -1126,6 +1126,11 @@ for part = 1, 4 do -- 240 seeds in all
 		return load("tests/jungle-map.luau")(node(RUN), node(SERVER), load(field), part * 60 - 59, part * 60)
 	end
 end
+for part = 1, 4 do -- 240 seeds in all
+	SUITES[`zoo-map{part}`] = function()
+		return load("tests/zoo-map.luau")(node(RUN), node(SERVER), load(field), part * 60 - 59, part * 60)
+	end
+end
 later("volcano", function(test)
 	return test(node(RUN), node(SERVER), load(field), theatre)
 end)

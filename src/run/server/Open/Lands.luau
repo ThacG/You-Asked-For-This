@@ -17,6 +17,7 @@
 --   volcano   four terraces down to a lake of lava, with streams and ramps, see Crater and shared/Volcano
 --   kelp      the zones called Kelp grow it: blocks like corn that nothing flattens, see Corn
 --   tide      two currents between the far corners and the capsule, see shared/Deep
+--   zoo       ten yards around an aviary, a gate for each of them and a track around everything, see Park and shared/Zoo
 --   edge      what the land ends in: dunes that rise all around, rocks on some stretches of them, and foot, what lies along the rest.
 --             rocks: how much of the edge they take. reach: how far they go out
 local Lands = {}
@@ -30,7 +31,7 @@ export type Land = {
 	rest: string, -- the zone that takes whatever is left over
 	spread: { { kind: string, count: number, least: number, apart: number, square: boolean? } }, -- what the place is about, evenly over all of it
 	zones: { [string]: Zone }, cover: Odds, clutter: Odds, litter: Odds, thick: number, dense: { number }, -- dense: big and small things in a square
-	rows: number?, stream: boolean?, walled: boolean?, lake: boolean?, candy: boolean?, fair: boolean?, town: boolean?, corn: boolean?, volcano: boolean?, kelp: boolean?, tide: boolean?, moon: boolean?, jungle: boolean?, edge: { string }, foot: { string }, rocks: number, reach: number,
+	rows: number?, stream: boolean?, walled: boolean?, lake: boolean?, candy: boolean?, fair: boolean?, town: boolean?, corn: boolean?, volcano: boolean?, kelp: boolean?, tide: boolean?, moon: boolean?, jungle: boolean?, zoo: boolean?, edge: { string }, foot: { string }, rocks: number, reach: number,
 	ground: Ground, shore: Shore?, hunt: Hunt,
 	lamp: string?, -- the colour of windows and lanterns, where it is night
 }
@@ -392,6 +393,23 @@ Lands.List = {
 		litter = { GiantLeaves = 3, FernPatch = 3 }, thick = 4, dense = { 1.8, 1 },
 		edge = { "FernRock", "TempleWall" }, foot = { "BananaPlant", "FernRock", "GiantLeaves" }, rows = 2, rocks = 0.5, reach = 20,
 		ground = { swell = 1.8, long = 100, ripple = 0.05, wave = 9 }, hunt = { sight = 1.5, pace = 1.15 },
+	},
+	-- The visitors are gone and the animals are awake. See Park for where everything goes.
+	Zoo = {
+		id = "Zoo", zoo = true, lamp = "FFC36A", wide = 8, deep = 8, bites = { 0, 0 }, landmark = "Aviary", rest = "Yards",
+		houses = {}, homes = { 0, 0 }, -- every enclosure has a staff door that no hunter fits through
+		spread = { { kind = "OldStreetLamp", count = 9, least = 5, apart = 34 }, { kind = "LeatherBench", count = 6, least = 3, apart = 34 }, { kind = "PaperKiosk", count = 2, least = 1, apart = 70, square = true } },
+		zones = {
+			Entrance = { name = "ZOO ENTRANCE", w = 3, h = 1, count = { 1, 1 }, fill = 0 },
+			Aviary = { name = "THE GREAT AVIARY", w = 2, h = 2, count = { 1, 1 }, fill = 0 },
+			Plaza = { name = "VISITOR PLAZA", w = 1, h = 1, count = { 0, 0 } },
+			Yards = { name = "THE ENCLOSURES", w = 1, h = 1, count = { 0, 0 }, fill = 0.6 },
+		},
+		cover = { PavementTree = 4, BerryBush = 4, FlowerTub = 1 },
+		clutter = { FlowerTub = 3, BerryBush = 2, BalloonCrate = 1 },
+		litter = { FernPatch = 3 }, thick = 3, dense = { 1.6, 1 },
+		edge = { "FernRock", "MossBoulder" }, foot = { "BerryBush", "PavementTree" }, rows = 2, rocks = 0.35, reach = 20,
+		ground = { swell = 0.9, long = 90, ripple = 0.03, wave = 9 }, hunt = { sight = 1.5, pace = 1.15 },
 	},
 } :: { [string]: Land }
 

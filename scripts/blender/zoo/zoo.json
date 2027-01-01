@@ -1,0 +1,1024 @@
+{
+ "ZooAviary": {
+  "size": [
+   64.0,
+   64.0,
+   48.0
+  ],
+  "solid": [
+   [
+    0,
+    0,
+    15,
+    5,
+    5,
+    30
+   ],
+   [
+    -31,
+    14,
+    15,
+    2,
+    12,
+    30
+   ],
+   [
+    -14,
+    31,
+    15,
+    12,
+    2,
+    30
+   ],
+   [
+    -29.5,
+    21.5,
+    15,
+    3,
+    3,
+    30
+   ],
+   [
+    -26.5,
+    24.5,
+    15,
+    3,
+    3,
+    30
+   ],
+   [
+    -24.5,
+    26.5,
+    15,
+    3,
+    3,
+    30
+   ],
+   [
+    -21.5,
+    29.5,
+    15,
+    3,
+    3,
+    30
+   ],
+   [
+    -31,
+    -14,
+    15,
+    2,
+    12,
+    30
+   ],
+   [
+    -14,
+    -31,
+    15,
+    12,
+    2,
+    30
+   ],
+   [
+    -29.5,
+    -21.5,
+    15,
+    3,
+    3,
+    30
+   ],
+   [
+    -26.5,
+    -24.5,
+    15,
+    3,
+    3,
+    30
+   ],
+   [
+    -24.5,
+    -26.5,
+    15,
+    3,
+    3,
+    30
+   ],
+   [
+    -21.5,
+    -29.5,
+    15,
+    3,
+    3,
+    30
+   ],
+   [
+    31,
+    14,
+    15,
+    2,
+    12,
+    30
+   ],
+   [
+    14,
+    31,
+    15,
+    12,
+    2,
+    30
+   ],
+   [
+    29.5,
+    21.5,
+    15,
+    3,
+    3,
+    30
+   ],
+   [
+    26.5,
+    24.5,
+    15,
+    3,
+    3,
+    30
+   ],
+   [
+    24.5,
+    26.5,
+    15,
+    3,
+    3,
+    30
+   ],
+   [
+    21.5,
+    29.5,
+    15,
+    3,
+    3,
+    30
+   ],
+   [
+    31,
+    -14,
+    15,
+    2,
+    12,
+    30
+   ],
+   [
+    14,
+    -31,
+    15,
+    12,
+    2,
+    30
+   ],
+   [
+    29.5,
+    -21.5,
+    15,
+    3,
+    3,
+    30
+   ],
+   [
+    26.5,
+    -24.5,
+    15,
+    3,
+    3,
+    30
+   ],
+   [
+    24.5,
+    -26.5,
+    15,
+    3,
+    3,
+    30
+   ],
+   [
+    21.5,
+    -29.5,
+    15,
+    3,
+    3,
+    30
+   ]
+  ],
+  "weight": "Fixed",
+  "material": "Glass",
+  "colour": "3E6B52",
+  "hides": false,
+  "square": true
+ },
+ "ZooGate": {
+  "size": [
+   26.0,
+   3.0,
+   16.0
+  ],
+  "solid": [
+   [
+    -11.5,
+    0,
+    8,
+    3,
+    3,
+    16
+   ],
+   [
+    11.5,
+    0,
+    8,
+    3,
+    3,
+    16
+   ],
+   [
+    0,
+    0,
+    14,
+    20,
+    1,
+    3
+   ]
+  ],
+  "weight": "Fixed",
+  "material": "Metal",
+  "colour": "3E6B52",
+  "hides": false
+ },
+ "StoneElephant": {
+  "size": [
+   9.0,
+   8.0,
+   13.0
+  ],
+  "solid": [
+   [
+    0,
+    0,
+    1,
+    9,
+    8,
+    2
+   ],
+   [
+    0,
+    0,
+    7.5,
+    7,
+    7,
+    11
+   ]
+  ],
+  "weight": "Fixed",
+  "material": "Stone",
+  "colour": "9A968C",
+  "hides": false
+ },
+ "TicketBooth": {
+  "size": [
+   10.0,
+   10.0,
+   14.0
+  ],
+  "solid": [
+   [
+    0,
+    0,
+    6,
+    9,
+    9,
+    12
+   ]
+  ],
+  "weight": "Firm",
+  "material": "Wood",
+  "colour": "B5483A",
+  "hides": false
+ },
+ "LookoutTower": {
+  "size": [
+   14.0,
+   14.0,
+   30.0
+  ],
+  "solid": [
+   [
+    -6.5,
+    6.5,
+    14,
+    1,
+    1,
+    28
+   ],
+   [
+    -6.5,
+    -6.5,
+    14,
+    1,
+    1,
+    28
+   ],
+   [
+    6.5,
+    6.5,
+    14,
+    1,
+    1,
+    28
+   ],
+   [
+    6.5,
+    -6.5,
+    14,
+    1,
+    1,
+    28
+   ],
+   [
+    0,
+    0,
+    29,
+    14,
+    14,
+    2
+   ],
+   [
+    5.25,
+    0,
+    2.6,
+    3.5,
+    9.22,
+    0.6,
+    40.6,
+    0
+   ],
+   [
+    0,
+    5.25,
+    8.6,
+    9.22,
+    3.5,
+    0.6,
+    0,
+    40.6
+   ],
+   [
+    -5.25,
+    0,
+    14.6,
+    3.5,
+    9.22,
+    0.6,
+    -40.6,
+    0
+   ],
+   [
+    0,
+    -5.25,
+    20.6,
+    9.22,
+    3.5,
+    0.6,
+    0,
+    -40.6
+   ],
+   [
+    5.25,
+    5.25,
+    5.7,
+    3.5,
+    3.5,
+    0.6
+   ],
+   [
+    -5.25,
+    5.25,
+    11.7,
+    3.5,
+    3.5,
+    0.6
+   ],
+   [
+    -5.25,
+    -5.25,
+    17.7,
+    3.5,
+    3.5,
+    0.6
+   ],
+   [
+    5.25,
+    -5.25,
+    23.7,
+    3.5,
+    3.5,
+    0.6
+   ],
+   [
+    1.75,
+    1.75,
+    23.7,
+    10.5,
+    10.5,
+    0.6
+   ],
+   [
+    -5.25,
+    4.5,
+    23.7,
+    3.5,
+    5,
+    0.6
+   ],
+   [
+    0,
+    6.8,
+    25.5,
+    13,
+    0.4,
+    3
+   ],
+   [
+    -6.8,
+    4.5,
+    25.5,
+    0.4,
+    5,
+    3
+   ]
+  ],
+  "weight": "Fixed",
+  "material": "Wood",
+  "colour": "8A6540",
+  "hides": false,
+  "block": [
+   0,
+   0,
+   15,
+   14,
+   14,
+   30
+  ]
+ },
+ "Hippo": {
+  "size": [
+   16.0,
+   24.0,
+   13.0
+  ],
+  "solid": [
+   [
+    0,
+    4,
+    6.5,
+    15,
+    16,
+    13
+   ],
+   [
+    0,
+    -8,
+    0.4,
+    11,
+    8,
+    0.8
+   ]
+  ],
+  "weight": "Fixed",
+  "material": "Plastic",
+  "colour": "8C7C88",
+  "hides": false,
+  "block": [
+   0,
+   0,
+   6.5,
+   15,
+   24,
+   13
+  ]
+ },
+ "HippoJaw": {
+  "size": [
+   11.0,
+   11.0,
+   5.0
+  ],
+  "solid": [],
+  "weight": "Fixed",
+  "material": "Plastic",
+  "colour": "8C7C88",
+  "hides": false
+ },
+ "ZooGiraffe": {
+  "size": [
+   8.0,
+   16.0,
+   14.0
+  ],
+  "solid": [
+   [
+    0,
+    0,
+    7,
+    7,
+    13,
+    14
+   ]
+  ],
+  "weight": "Fixed",
+  "material": "Plastic",
+  "colour": "D9A24A",
+  "hides": false
+ },
+ "GiraffeNeck": {
+  "size": [
+   5.0,
+   9.0,
+   17.0
+  ],
+  "solid": [],
+  "weight": "Fixed",
+  "material": "Plastic",
+  "colour": "D9A24A",
+  "hides": false
+ },
+ "ZooFlamingo": {
+  "size": [
+   3.0,
+   4.0,
+   8.0
+  ],
+  "solid": [],
+  "weight": "Light",
+  "material": "Plastic",
+  "colour": "F08CA0",
+  "hides": false
+ },
+ "ZooMeerkat": {
+  "size": [
+   2.0,
+   2.0,
+   5.0
+  ],
+  "solid": [],
+  "weight": "Light",
+  "material": "Plastic",
+  "colour": "C99A62",
+  "hides": false
+ },
+ "SleepingLion": {
+  "size": [
+   12.0,
+   9.0,
+   6.0
+  ],
+  "solid": [
+   [
+    0,
+    0,
+    2.5,
+    11,
+    8,
+    5
+   ]
+  ],
+  "weight": "Fixed",
+  "material": "Plastic",
+  "colour": "D9A24A",
+  "hides": false
+ },
+ "LionHead": {
+  "size": [
+   5.0,
+   5.0,
+   5.0
+  ],
+  "solid": [],
+  "weight": "Fixed",
+  "material": "Plastic",
+  "colour": "A8622C",
+  "hides": false
+ },
+ "LionCave": {
+  "size": [
+   30.0,
+   20.0,
+   16.0
+  ],
+  "solid": [
+   [
+    0,
+    7,
+    8,
+    30,
+    6,
+    16
+   ],
+   [
+    -12,
+    -3,
+    8,
+    6,
+    14,
+    16
+   ],
+   [
+    12,
+    -3,
+    8,
+    6,
+    14,
+    16
+   ],
+   [
+    0,
+    -2,
+    14,
+    18,
+    12,
+    4
+   ]
+  ],
+  "weight": "Fixed",
+  "material": "Stone",
+  "colour": "8E8C88",
+  "hides": false,
+  "block": [
+   0,
+   0,
+   8,
+   30,
+   20,
+   16
+  ]
+ },
+ "MeerkatMound": {
+  "size": [
+   20.0,
+   16.0,
+   7.0
+  ],
+  "solid": [
+   [
+    0,
+    0,
+    1.5,
+    20,
+    16,
+    3
+   ],
+   [
+    0,
+    0,
+    4.5,
+    12,
+    10,
+    4
+   ]
+  ],
+  "weight": "Fixed",
+  "material": "Stone",
+  "colour": "C9A06A",
+  "hides": false,
+  "block": [
+   0,
+   0,
+   3.5,
+   20,
+   16,
+   7
+  ]
+ },
+ "ReptileHouse": {
+  "size": [
+   34.0,
+   14.0,
+   13.0
+  ],
+  "solid": [
+   [
+    0,
+    6.5,
+    6.5,
+    34,
+    1,
+    13
+   ],
+   [
+    -16.5,
+    0,
+    6.5,
+    1,
+    14,
+    13
+   ],
+   [
+    16.5,
+    0,
+    6.5,
+    1,
+    14,
+    13
+   ],
+   [
+    -12.5,
+    -6.5,
+    6.5,
+    9,
+    1,
+    13
+   ],
+   [
+    12.5,
+    -6.5,
+    6.5,
+    9,
+    1,
+    13
+   ],
+   [
+    0,
+    0,
+    12.5,
+    34,
+    14,
+    1
+   ]
+  ],
+  "weight": "Fixed",
+  "material": "Wood",
+  "colour": "5E7A4A",
+  "hides": false
+ },
+ "MonkeyHut": {
+  "size": [
+   24.0,
+   18.0,
+   18.0
+  ],
+  "solid": [
+   [
+    0,
+    0,
+    9,
+    22,
+    16,
+    18
+   ]
+  ],
+  "weight": "Fixed",
+  "material": "Wood",
+  "colour": "8A6540",
+  "hides": false
+ },
+ "MonkeyTyre": {
+  "size": [
+   4.0,
+   1.4,
+   4.0
+  ],
+  "solid": [],
+  "weight": "Light",
+  "material": "Plastic",
+  "colour": "2E2E32",
+  "hides": false
+ },
+ "IceRock": {
+  "size": [
+   24.0,
+   16.0,
+   12.0
+  ],
+  "solid": [
+   [
+    0,
+    3,
+    5,
+    24,
+    10,
+    10
+   ],
+   [
+    -7,
+    3,
+    9,
+    10,
+    10,
+    6
+   ]
+  ],
+  "weight": "Fixed",
+  "material": "Stone",
+  "colour": "CFE6EE",
+  "hides": false,
+  "block": [
+   0,
+   0,
+   6,
+   24,
+   16,
+   12
+  ]
+ },
+ "ZooEngine": {
+  "size": [
+   6.0,
+   14.0,
+   9.0
+  ],
+  "solid": [],
+  "weight": "Fixed",
+  "material": "Metal",
+  "colour": "B5342C",
+  "hides": false
+ },
+ "ZooWagon": {
+  "size": [
+   6.0,
+   11.0,
+   5.0
+  ],
+  "solid": [],
+  "weight": "Fixed",
+  "material": "Metal",
+  "colour": "2F7F5C",
+  "hides": false
+ },
+ "CageGateLeaf": {
+  "size": [
+   7.0,
+   2.0,
+   11.0
+  ],
+  "solid": [],
+  "weight": "Fixed",
+  "material": "Metal",
+  "colour": "3A4A44",
+  "hides": false
+ },
+ "GateLever": {
+  "size": [
+   3.0,
+   3.0,
+   5.0
+  ],
+  "solid": [
+   [
+    0,
+    0,
+    1,
+    2.4,
+    2.4,
+    2
+   ]
+  ],
+  "weight": "Fixed",
+  "material": "Metal",
+  "colour": "F2B92C",
+  "hides": false
+ },
+ "GateLeverArm": {
+  "size": [
+   1.0,
+   1.0,
+   4.0
+  ],
+  "solid": [],
+  "weight": "Light",
+  "material": "Metal",
+  "colour": "F2B92C",
+  "hides": false
+ },
+ "FeedBucketFruit": {
+  "size": [
+   2.6,
+   2.6,
+   2.6
+  ],
+  "solid": [],
+  "weight": "Light",
+  "material": "Metal",
+  "colour": "D9503F",
+  "hides": false
+ },
+ "FeedBucketFish": {
+  "size": [
+   2.6,
+   2.6,
+   2.6
+  ],
+  "solid": [],
+  "weight": "Light",
+  "material": "Metal",
+  "colour": "7FA9C0",
+  "hides": false
+ },
+ "FeedBucketLeaves": {
+  "size": [
+   2.6,
+   2.6,
+   2.6
+  ],
+  "solid": [],
+  "weight": "Light",
+  "material": "Metal",
+  "colour": "6FA83C",
+  "hides": false
+ },
+ "ZooWall": {
+  "size": [
+   16.0,
+   2.0,
+   8.0
+  ],
+  "solid": [
+   [
+    0,
+    0,
+    4,
+    16,
+    2,
+    8
+   ]
+  ],
+  "weight": "Fixed",
+  "material": "Stone",
+  "colour": "9A968C",
+  "hides": false
+ },
+ "ZooWallHalf": {
+  "size": [
+   8.0,
+   2.0,
+   8.0
+  ],
+  "solid": [
+   [
+    0,
+    0,
+    4,
+    8,
+    2,
+    8
+   ]
+  ],
+  "weight": "Fixed",
+  "material": "Stone",
+  "colour": "9A968C",
+  "hides": false
+ },
+ "ZooStaffDoor": {
+  "size": [
+   8.0,
+   2.0,
+   10.0
+  ],
+  "solid": [
+   [
+    -3.25,
+    0,
+    4.5,
+    1.5,
+    2,
+    9
+   ],
+   [
+    3.25,
+    0,
+    4.5,
+    1.5,
+    2,
+    9
+   ],
+   [
+    0,
+    0,
+    9.4,
+    8,
+    2,
+    1.2
+   ]
+  ],
+  "weight": "Fixed",
+  "material": "Stone",
+  "colour": "9A968C",
+  "hides": false
+ },
+ "ZooTrack": {
+  "size": [
+   9.0,
+   10.0,
+   0.6
+  ],
+  "solid": [],
+  "weight": "Fixed",
+  "material": "Metal",
+  "colour": "6A6058",
+  "hides": false
+ }
+}

@@ -1,0 +1,169 @@
+{
+ "picture": "Concept_Zoo_Models1.png",
+ "models": {
+  "ZooAviary": {
+   "class": "hero",
+   "most": 20000
+  },
+  "ZooGate": {
+   "class": "normal",
+   "most": 3000
+  },
+  "StoneElephant": {
+   "class": "normal",
+   "most": 3000
+  },
+  "TicketBooth": {
+   "class": "normal",
+   "most": 3000
+  },
+  "LookoutTower": {
+   "class": "normal",
+   "most": 8000
+  },
+  "Hippo": {
+   "class": "normal",
+   "most": 8000
+  },
+  "HippoJaw": {
+   "class": "normal",
+   "most": 3000,
+   "hinge": {
+    "on": "Hippo",
+    "at": [
+     0,
+     -4,
+     5
+    ]
+   }
+  },
+  "ZooGiraffe": {
+   "class": "normal",
+   "most": 5000
+  },
+  "GiraffeNeck": {
+   "class": "normal",
+   "most": 3000,
+   "hinge": {
+    "on": "ZooGiraffe",
+    "at": [
+     0,
+     -5,
+     13
+    ]
+   }
+  },
+  "ZooFlamingo": {
+   "class": "normal",
+   "most": 1500
+  },
+  "ZooMeerkat": {
+   "class": "normal",
+   "most": 1500
+  },
+  "SleepingLion": {
+   "class": "normal",
+   "most": 3500
+  },
+  "LionHead": {
+   "class": "normal",
+   "most": 1500,
+   "hinge": {
+    "on": "SleepingLion",
+    "at": [
+     4,
+     -3,
+     3
+    ]
+   }
+  },
+  "LionCave": {
+   "class": "normal",
+   "most": 8000
+  },
+  "MeerkatMound": {
+   "class": "normal",
+   "most": 3000
+  },
+  "ReptileHouse": {
+   "class": "normal",
+   "most": 8000
+  },
+  "MonkeyHut": {
+   "class": "normal",
+   "most": 7500
+  },
+  "MonkeyTyre": {
+   "class": "normal",
+   "most": 500,
+   "hinge": {
+    "on": "MonkeyHut",
+    "at": [
+     0,
+     -14,
+     5
+    ]
+   }
+  },
+  "IceRock": {
+   "class": "normal",
+   "most": 5000
+  },
+  "ZooEngine": {
+   "class": "normal",
+   "most": 8000
+  },
+  "ZooWagon": {
+   "class": "normal",
+   "most": 3000
+  },
+  "CageGateLeaf": {
+   "class": "normal",
+   "most": 1500
+  },
+  "GateLever": {
+   "class": "normal",
+   "most": 1200
+  },
+  "GateLeverArm": {
+   "class": "normal",
+   "most": 300,
+   "hinge": {
+    "on": "GateLever",
+    "at": [
+     0,
+     0,
+     2
+    ]
+   }
+  },
+  "FeedBucketFruit": {
+   "class": "normal",
+   "most": 1500
+  },
+  "FeedBucketFish": {
+   "class": "normal",
+   "most": 1500
+  },
+  "FeedBucketLeaves": {
+   "class": "normal",
+   "most": 1500
+  },
+  "ZooWall": {
+   "class": "normal",
+   "most": 1500
+  },
+  "ZooWallHalf": {
+   "class": "normal",
+   "most": 900
+  },
+  "ZooStaffDoor": {
+   "class": "normal",
+   "most": 1200
+  },
+  "ZooTrack": {
+   "class": "normal",
+   "most": 600
+  }
+ }
+}
