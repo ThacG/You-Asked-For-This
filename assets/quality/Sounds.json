@@ -10741,33 +10741,36 @@
   ],
   "older": "88e6a4efd762",
   "heard": {
-   "on": "2026-12-30",
-   "stamp": "88e6a4efd762",
+   "on": "2027-01-01",
+   "stamp": "91ca03526ea6",
    "marks": {
-    "recognise": 9.5,
-    "loud": 9.5,
-    "real": 9.5,
+    "recognise": 3,
+    "loud": 8.5,
+    "real": 7.5,
     "clean": 9.5
    },
-   "faults": []
+   "faults": [
+    "sounds like plastic bag crinkling 82%, not like digging in sand"
+   ]
   },
   "judge": {
    "by": "Astra",
    "on": "2027-01-01",
-   "stamp": "88e6a4efd762",
    "listened": true,
-   "mark": 6.9,
+   "redo": "",
+   "hearings": 1,
+   "stamp": "91ca03526ea6",
+   "mark": 8.0,
    "marks": {
-    "recognise": 6.8,
-    "mood": 7.2,
-    "body": 6.1,
-    "shape": 7.3,
-    "clean": 7.0
+    "recognise": 8.2,
+    "mood": 8.0,
+    "body": 7.7,
+    "shape": 8.1,
+    "clean": 8.0
    },
-   "heard": "somebody brushing grit off a surface",
-   "good": "convincing repeated strokes",
-   "improve": "add granular scoops and cascading sand",
-   "redo": ""
+   "heard": "hands repeatedly brushing loose dirt",
+   "good": "convincing physical effort and texture",
+   "improve": "add slightly deeper scoops and falling grains"
   }
  },
  "SaucerBeam": {

@@ -23,7 +23,7 @@ Everything in the game with its rating, worst first. Written by `scripts/quality
 | [Screens](#screens) | 32 | 8.8 | 32 | 0 | 0 |
 | [Effects](#effects) | 13 | 8.3 | 13 | 0 | 0 |
 | [Film](#film) | 1 | 8.0 | 1 | 0 | 0 |
-| [Sounds](#sounds) | 376 | 8.2 | 363 | 5 | 2 |
+| [Sounds](#sounds) | 376 | 8.2 | 364 | 5 | 2 |
 | [Music](#music) | 26 | 8.1 | 26 | 0 | 0 |
 | [Concept art](#concept-art) | 167 | 9.0 | 167 | 0 | 0 |
 
@@ -871,12 +871,11 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **6.6** | Robot Roll | Astra: isolate electric whine and rubber contact | Astra |
 | **6.7** | Zombie Grab | Astra: add grabbing contact and a wetter undead snarl | Astra |
 | **6.8** | Office Hum | Astra: foreground electrical ballast buzz and empty-room reflections | Astra |
-| **6.9** | Sand Dig | Astra: add granular scoops and cascading sand | Astra |
 | **7.4** | Wolf Claws | Astra: add parallel claw scrapes and tearing texture | Astra |
 | **–** | Mirror Turn | nobody has judged it yet | computer |
 | **–** | Ui Hover 1 | nobody has judged it yet | computer |
 
-<details><summary>363 sounds that are good enough</summary>
+<details><summary>364 sounds that are good enough</summary>
 
 | Mark | What | What is weak | Judged by |
 | ---: | --- | --- | --- |
@@ -925,6 +924,7 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **8** | Robot Zap | Astra: immediate aggressive crackle | Astra |
 | **8** | Room Desert | Astra: convincing gusts | Astra |
 | **8** | Room Hospital | Astra: resonant metallic knock | Astra |
+| **8** | Sand Dig | Astra: convincing physical effort and texture | Astra |
 | **8** | Saucer Beam | Astra: amusing suction finish | Astra |
 | **8** | Scroll Paper 2 | Astra: clear friction and arrest | Astra |
 | **8** | Shark Swim | Astra: powerful subterranean displacement | Astra |
