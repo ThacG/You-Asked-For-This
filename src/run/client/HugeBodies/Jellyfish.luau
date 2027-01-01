@@ -76,9 +76,9 @@ function Jellyfish.changed(now: any, mode: string)
 	if mode == "Charge" then
 		Sfx.at(at, "JellyCharge", 1, 200, 1, CHANNEL)
 	elseif mode == "Dim" then
-		Sfx.at(at, "JellyOut", 1, 220, 0.8, CHANNEL)
+		Sfx.at(at, "JellyOut", 1, 220, 1, CHANNEL)
 	elseif mode == "Peek" then
-		Sfx.at(at, "JellyHum", 1, 160, 0.8, CHANNEL)
+		Sfx.at(at, "JellyHum", 1, 160, 1, CHANNEL)
 	end
 end
 
@@ -186,7 +186,7 @@ function Jellyfish.draw(now: any, time: number, dt: number)
 	end
 	if now.clock >= now.nextAt and not charge then
 		now.nextAt = now.clock + 8
-		Sfx.at(now.at + Vector3.yAxis * 30, "JellyHum", if dim then 0.3 else 0.5, 110, if dim then 0.6 else 1, CHANNEL)
+		Sfx.at(now.at + Vector3.yAxis * 30, "JellyHum", if dim then 0.3 else 0.5, 110, if dim then 0.85 else 1, CHANNEL)
 	end
 end
 

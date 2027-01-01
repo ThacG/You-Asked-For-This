@@ -171,7 +171,7 @@ def save(name, baked):
 
 
 PAIRS = {"RaceFlag": ("Pole", "Cloth"), "OfficeHorn": ("Pole", "Bell")}
-SINGLE = {"WinnerPodium", "RaceBell", "TreasureMound", "PhoneHandset", "Snowball", "SnowDrift", "BirthdayHat", "BubbleHorn", "PartyGift", "Gingerbread_Pieces", "CyclopsRock", "CyclopsThing", "CyclopsShed"}
+SINGLE = {"WinnerPodium", "RaceBell", "TreasureMound", "PhoneHandset", "Snowball", "SnowDrift", "BirthdayHat", "BubbleHorn", "PartyGift", "Gingerbread_Pieces", "CyclopsRock", "CyclopsRock_BitA", "CyclopsRock_BitB", "CyclopsRock_BitC", "CyclopsThing", "CyclopsShed"}
 
 
 def write(names):

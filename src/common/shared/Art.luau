@@ -38,6 +38,7 @@ local UNTIL = {
 	ColossusWake = "CeilingCreak", ColossusStep = "KaijuStep", ColossusRock = "SurpriseRumble", ColossusHum = "BabySnore", ColossusScratch = "ElephantLean",
 	HouseShutter = "doubleg_bossdesk/PadStep", HouseRise = "CeilingCreak", HouseStep = "ElephantLean", HouseSit = "SmashWood", HouseKnock = "DoorKnock", HouseSnore = "BabySnore", HouseThrow = "KaijuTail",
 	GlSquirt = "SlimeSquish", GlFly = "PassageWhoosh", GlSplat = "SlimeSplat", GlCreep = "SlimeBlorp", GlStep = "SlimeSquish", GlStretch = "SlimeBlorp", GlSnap = "SlimeSplat", GlDry = "SlimeBlorp",
+	PenOpen = "PageFlip1", PenCross = "ErrorRip", PenWord = "ContractStamp", PenStamp = "ContractStamp", CheerPop = "RewardPop1", CheerFirework = "ClownPop",
 	PsThrow = "PageFlip1", PsFold = "ScrollPaper1", PsWrap = "PassageWhoosh", PsFlock = "BatsSwarm", PsDrop = "PageFlip3",
 } :: { [string]: string }
 

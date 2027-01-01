@@ -2707,8 +2707,9 @@
   },
   "limit": {
    "stamp": "845a3aab9158",
-   "tries": 10,
-   "on": "2027-01-02"
+   "tries": 8,
+   "on": "2027-01-02",
+   "stopped": true
   }
  },
  "ChestLoot": {
@@ -4201,7 +4202,45 @@
    "a whale singing",
    "a person snoring"
   ],
-  "like": "BabySnore"
+  "like": "BabySnore",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "ac620952e06d",
+   "mark": 7.3,
+   "marks": {
+    "recognise": 7.2,
+    "mood": 8.2,
+    "body": 6.8,
+    "shape": 7.5,
+    "clean": 7.0
+   },
+   "heard": "sleepy old man humming between breaths",
+   "good": "charming breath rhythm",
+   "improve": "deepen resonance, add subtle stone vibration"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "ac620952e06d",
+   "marks": {
+    "recognise": 7,
+    "loud": 7.5,
+    "real": 8.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like a bear growling 45%, not like a giant humming",
+    "too quiet, 0.18 of 1 at its loudest"
+   ]
+  },
+  "limit": {
+   "stamp": "ac620952e06d",
+   "tries": 8,
+   "on": "2027-01-02",
+   "stopped": true
+  }
  },
  "ColossusRock": {
   "kind": "sound",
@@ -4252,7 +4291,44 @@
    "rocks falling",
    "digging in sand"
   ],
-  "like": "ElephantLean"
+  "like": "ElephantLean",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "0d63353ee9be",
+   "mark": 6.4,
+   "marks": {
+    "recognise": 6.1,
+    "mood": 5.4,
+    "body": 7.8,
+    "shape": 6.8,
+    "clean": 7.4
+   },
+   "heard": "heavy furniture dragged in short bursts",
+   "good": "convincing friction",
+   "improve": "soften aggression, add gritty texture and leisurely rhythm"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "0d63353ee9be",
+   "marks": {
+    "recognise": 3,
+    "loud": 9.5,
+    "real": 9.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like a bear growling 53%, not like stone scratching on stone"
+   ]
+  },
+  "limit": {
+   "stamp": "0d63353ee9be",
+   "tries": 5,
+   "on": "2027-01-02",
+   "stopped": true
+  }
  },
  "ColossusStep": {
   "kind": "sound",
@@ -4264,7 +4340,44 @@
    "an explosion",
    "a drum hit"
   ],
-  "like": "KaijuStep"
+  "like": "KaijuStep",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "3966e629f714",
+   "mark": 7.6,
+   "marks": {
+    "recognise": 7.1,
+    "mood": 7.2,
+    "body": 8.2,
+    "shape": 7.6,
+    "clean": 7.8
+   },
+   "heard": "explosion followed by falling rubble",
+   "good": "substantial impact and debris",
+   "improve": "introduce foot contact before the boom"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "3966e629f714",
+   "marks": {
+    "recognise": 3,
+    "loud": 9.5,
+    "real": 9.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like a rocket launch 88%, not like a giant stone footstep"
+   ]
+  },
+  "limit": {
+   "stamp": "3966e629f714",
+   "tries": 6,
+   "on": "2027-01-02",
+   "stopped": true
+  }
  },
  "ColossusWake": {
   "kind": "sound",
@@ -4274,7 +4387,42 @@
    "rocks falling",
    "a door creaking"
   ],
-  "like": "CeilingCreak"
+  "like": "CeilingCreak",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "9d5e6735aa98",
+   "mark": 7.1,
+   "marks": {
+    "recognise": 6.3,
+    "mood": 6.6,
+    "body": 7.5,
+    "shape": 7.3,
+    "clean": 7.6
+   },
+   "heard": "rocks tumbling into a pile",
+   "good": "detailed cascading stones",
+   "improve": "sustain grinding strain before a relaxed release"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "9d5e6735aa98",
+   "marks": {
+    "recognise": 8,
+    "loud": 9.5,
+    "real": 9.5,
+    "clean": 9.5
+   },
+   "faults": []
+  },
+  "limit": {
+   "stamp": "9d5e6735aa98",
+   "tries": 7,
+   "on": "2027-01-02",
+   "stopped": true
+  }
  },
  "ContractStamp": {
   "kind": "sound",
@@ -7030,8 +7178,9 @@
   },
   "limit": {
    "stamp": "2278129abd5c",
-   "tries": 10,
-   "on": "2027-01-02"
+   "tries": 5,
+   "on": "2027-01-02",
+   "stopped": true
   }
  },
  "GlDry": {
@@ -7077,8 +7226,9 @@
   },
   "limit": {
    "stamp": "3b3a04d3b18e",
-   "tries": 10,
-   "on": "2027-01-02"
+   "tries": 8,
+   "on": "2027-01-02",
+   "stopped": true
   }
  },
  "GlFly": {
@@ -7161,8 +7311,9 @@
   },
   "limit": {
    "stamp": "6190ed78f323",
-   "tries": 10,
-   "on": "2027-01-02"
+   "tries": 5,
+   "on": "2027-01-02",
+   "stopped": true
   }
  },
  "GlSplat": {
@@ -7327,8 +7478,9 @@
   },
   "limit": {
    "stamp": "2fb08385abab",
-   "tries": 10,
-   "on": "2027-01-02"
+   "tries": 9,
+   "on": "2027-01-02",
+   "stopped": true
   }
  },
  "Globe": {
@@ -8110,8 +8262,9 @@
   },
   "limit": {
    "stamp": "3b406676795f",
-   "tries": 10,
-   "on": "2027-01-02"
+   "tries": 5,
+   "on": "2027-01-02",
+   "stopped": true
   }
  },
  "HouseStep": {
@@ -8157,8 +8310,9 @@
   },
   "limit": {
    "stamp": "197d49f71b74",
-   "tries": 10,
-   "on": "2027-01-02"
+   "tries": 9,
+   "on": "2027-01-02",
+   "stopped": true
   }
  },
  "HouseTear": {
@@ -8377,7 +8531,44 @@
    "heavy footsteps",
    "digging in sand"
   ],
-  "like": "ElephantLean"
+  "like": "ElephantLean",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "8ab7a8e19902",
+   "mark": 7.3,
+   "marks": {
+    "recognise": 6.8,
+    "mood": 7.0,
+    "body": 7.5,
+    "shape": 7.4,
+    "clean": 7.6
+   },
+   "heard": "someone stomping through loose fabric",
+   "good": "alternating impacts and swishes",
+   "improve": "emphasize flat slaps and finer feather rustles"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "8ab7a8e19902",
+   "marks": {
+    "recognise": 3,
+    "loud": 9.5,
+    "real": 8.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like a whoosh 100%, not like feathers and feet shuffling"
+   ]
+  },
+  "limit": {
+   "stamp": "8ab7a8e19902",
+   "tries": 6,
+   "on": "2027-01-02",
+   "stopped": true
+  }
  },
  "HydraSulk": {
   "kind": "sound",
@@ -8461,8 +8652,9 @@
   },
   "limit": {
    "stamp": "3e4277cb9c94",
-   "tries": 10,
-   "on": "2027-01-02"
+   "tries": 4,
+   "on": "2027-01-02",
+   "stopped": true
   }
  },
  "IceBreak": {
@@ -8667,8 +8859,9 @@
   },
   "limit": {
    "stamp": "b5deb561ab9f",
-   "tries": 10,
-   "on": "2027-01-02"
+   "tries": 4,
+   "on": "2027-01-02",
+   "stopped": true
   }
  },
  "JellyDown": {
@@ -8681,7 +8874,44 @@
    "water splashing",
    "wind blowing"
   ],
-  "like": "KaijuTail"
+  "like": "KaijuTail",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "e9262b1c08db",
+   "mark": 7.4,
+   "marks": {
+    "recognise": 6.7,
+    "mood": 7.0,
+    "body": 8.0,
+    "shape": 7.6,
+    "clean": 7.8
+   },
+   "heard": "something plunging underwater and bubbling",
+   "good": "substantial watery displacement",
+   "improve": "soften impact, extend the deflating breath"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "e9262b1c08db",
+   "marks": {
+    "recognise": 3,
+    "loud": 9.5,
+    "real": 9.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like bubbles 100%, not like something soft and wet settling down"
+   ]
+  },
+  "limit": {
+   "stamp": "e9262b1c08db",
+   "tries": 6,
+   "on": "2027-01-02",
+   "stopped": true
+  }
  },
  "JellyHoist": {
   "kind": "sound",
@@ -8723,8 +8953,9 @@
   },
   "limit": {
    "stamp": "a0c0c0d67db6",
-   "tries": 10,
-   "on": "2027-01-02"
+   "tries": 5,
+   "on": "2027-01-02",
+   "stopped": true
   }
  },
  "JellyHum": {
@@ -8737,7 +8968,44 @@
    "an electric guitar",
    "a flute"
   ],
-  "like": "BabySnore"
+  "like": "BabySnore",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "52690abba56f",
+   "mark": 7.2,
+   "marks": {
+    "recognise": 6.8,
+    "mood": 7.0,
+    "body": 7.5,
+    "shape": 7.6,
+    "clean": 7.2
+   },
+   "heard": "underwater ghost singing through glass",
+   "good": "luminous shimmering overtones",
+   "improve": "tame eerie pitch bends and grainy background"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "52690abba56f",
+   "marks": {
+    "recognise": 3,
+    "loud": 8.5,
+    "real": 9.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like a gong 100%, not like a glassy electric hum"
+   ]
+  },
+  "limit": {
+   "stamp": "52690abba56f",
+   "tries": 8,
+   "on": "2027-01-02",
+   "stopped": true
+  }
  },
  "JellyLift": {
   "kind": "sound",
@@ -11202,8 +11470,9 @@
   },
   "limit": {
    "stamp": "d0b1ab69af6c",
-   "tries": 10,
-   "on": "2027-01-02"
+   "tries": 7,
+   "on": "2027-01-02",
+   "stopped": true
   }
  },
  "PenOpen": {
@@ -11245,8 +11514,9 @@
   },
   "limit": {
    "stamp": "ba9c1df74e60",
-   "tries": 10,
-   "on": "2027-01-02"
+   "tries": 7,
+   "on": "2027-01-02",
+   "stopped": true
   }
  },
  "PenStamp": {
@@ -11332,8 +11602,9 @@
   },
   "limit": {
    "stamp": "fc55b206c217",
-   "tries": 10,
-   "on": "2027-01-02"
+   "tries": 6,
+   "on": "2027-01-02",
+   "stopped": true
   }
  },
  "PencilTick1": {
@@ -11762,7 +12033,44 @@
    "wood breaking",
    "rustling paper"
   ],
-  "like": "CeilingCreak"
+  "like": "CeilingCreak",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "3da64dd32cf1",
+   "mark": 7.3,
+   "marks": {
+    "recognise": 7.2,
+    "mood": 6.8,
+    "body": 7.6,
+    "shape": 7.7,
+    "clean": 7.3
+   },
+   "heard": "branches tearing through dense undergrowth",
+   "good": "convincing organic rush",
+   "improve": "distinguish stem growth from leaves unfolding"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "3da64dd32cf1",
+   "marks": {
+    "recognise": 3,
+    "loud": 9.5,
+    "real": 9.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like a snake hissing 85%, not like a plant growing fast"
+   ]
+  },
+  "limit": {
+   "stamp": "3da64dd32cf1",
+   "tries": 6,
+   "on": "2027-01-02",
+   "stopped": true
+  }
  },
  "PlantShut": {
   "kind": "sound",
@@ -11883,8 +12191,9 @@
   },
   "limit": {
    "stamp": "8cba33091541",
-   "tries": 10,
-   "on": "2027-01-02"
+   "tries": 4,
+   "on": "2027-01-02",
+   "stopped": true
   }
  },
  "PlantSqueeze": {
@@ -11929,8 +12238,9 @@
   },
   "limit": {
    "stamp": "f5d372341a2b",
-   "tries": 10,
-   "on": "2027-01-02"
+   "tries": 5,
+   "on": "2027-01-02",
+   "stopped": true
   }
  },
  "PlantWhip": {
@@ -12425,8 +12735,9 @@
   },
   "limit": {
    "stamp": "b51ca2c3d121",
-   "tries": 10,
-   "on": "2027-01-02"
+   "tries": 6,
+   "on": "2027-01-02",
+   "stopped": true
   }
  },
  "PsFlock": {
@@ -12468,8 +12779,9 @@
   },
   "limit": {
    "stamp": "3de666ab1392",
-   "tries": 10,
-   "on": "2027-01-02"
+   "tries": 9,
+   "on": "2027-01-02",
+   "stopped": true
   }
  },
  "PsFold": {
@@ -12511,8 +12823,9 @@
   },
   "limit": {
    "stamp": "ce34a73c9458",
-   "tries": 10,
-   "on": "2027-01-02"
+   "tries": 7,
+   "on": "2027-01-02",
+   "stopped": true
   }
  },
  "PsThrow": {
@@ -12555,8 +12868,9 @@
   },
   "limit": {
    "stamp": "5179f0d57b3e",
-   "tries": 10,
-   "on": "2027-01-02"
+   "tries": 9,
+   "on": "2027-01-02",
+   "stopped": true
   }
  },
  "PsWrap": {
@@ -18849,8 +19163,9 @@
   },
   "limit": {
    "stamp": "91f8d28ef4d5",
-   "tries": 10,
-   "on": "2027-01-02"
+   "tries": 9,
+   "on": "2027-01-02",
+   "stopped": true
   }
  },
  "WormSpit": {

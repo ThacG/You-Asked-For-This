@@ -158,7 +158,7 @@ return function(here: any, shared: any): any
 		return nil
 	end
 	function play.prompt(part: any): any
-		return part and part:FindFirstChildWhichIsA("ProximityPrompt")
+		return part and part:FindFirstChildWhichIsA("ProximityPrompt", true)
 	end
 	-- Walks somebody up to a thing and presses it.
 	function play.press(player: any, part: any, stay: boolean?)

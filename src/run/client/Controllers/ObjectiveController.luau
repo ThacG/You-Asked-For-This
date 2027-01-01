@@ -20,7 +20,7 @@ local Ui = require(Client:WaitForChild("Ui"))
 
 local ObjectiveController = {}
 
-type Goal = { x: number, y: number, z: number, l: string }
+type Goal = { x: number, y: number, z: number, l: string, t: string? } -- t: words of its own
 type Mark = { base: Frame, gem: Frame, arrow: Frame, words: TextLabel, at: Vector2?, text: string }
 
 local MOST = 3 -- the closest ones. More would only be noise
@@ -143,7 +143,7 @@ local function draw(dt: number)
 		mark.base.Position = UDim2.fromOffset(math.round(now.X), math.round(now.Y))
 		mark.gem.Size = UDim2.fromOffset(20 + beat, 20 + beat)
 		local way = Compass.far(gap)
-		local label = if inside and gap < READ and i == 1 then Objectives.Labels[goal.l] or way else way
+		local label = if inside and gap < READ and i == 1 then goal.t or Objectives.Labels[goal.l] or way else way
 		if label ~= mark.text then
 			mark.text, mark.words.Text = label, label
 		end

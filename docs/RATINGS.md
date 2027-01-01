@@ -18,12 +18,12 @@ Everything in the game with its rating, worst first. Written by `scripts/quality
 | | How many | Average | Good (8 and up) | Make again (below 6) | Not judged |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | [Places](#places) | 29 | 8.5 | 29 | 0 | 0 |
-| [Characters](#characters) | 118 | 8.3 | 118 | 0 | 0 |
+| [Characters](#characters) | 121 | 8.3 | 121 | 0 | 0 |
 | [Models](#models) | 1444 | 8.2 | 1200 | 0 | 0 |
 | [Screens](#screens) | 38 | 8.7 | 38 | 0 | 0 |
 | [Effects](#effects) | 17 | 8.5 | 17 | 0 | 0 |
 | [Film](#film) | 1 | 8.0 | 1 | 0 | 0 |
-| [Sounds](#sounds) | 476 | 8.2 | 435 | 0 | 8 |
+| [Sounds](#sounds) | 476 | 8.2 | 435 | 0 | 0 |
 | [Music](#music) | 26 | 8.1 | 26 | 0 | 0 |
 | [Concept art](#concept-art) | 204 | 9.0 | 204 | 0 | 0 |
 
@@ -80,6 +80,9 @@ Animals, monsters and things to catch. Pictures: [1](../assets/previews/sheets/C
 | **8** | Chest | Walks on boots with a face, the picture shows a chest in the earth | gate |
 | **8** | Chicken | the first character, a face you remember | first look |
 | **8** | Clown | colourful and creepy | first look |
+| **8** | Cyclops Rock Bit A | No picture of its own, judged by the stone of the sheet; the fresh side is a few large facets | gate |
+| **8** | Cyclops Rock Bit B | No picture of its own, judged by the stone of the sheet; the fresh side is a few large facets | gate |
+| **8** | Cyclops Rock Bit C | No picture of its own, judged by the stone of the sheet; the fresh side is a few large facets | gate |
 | **8** | Dinosaur | scary now, helmet and armour. Thac liked it. | first look |
 | **8** | Dragon | wings, tie and glasses | first look |
 | **8** | Gingerbread | Back and sides lack the mottled crust, limb slabs overlap at the shoulder | gate |
@@ -106,7 +109,6 @@ Animals, monsters and things to catch. Pictures: [1](../assets/previews/sheets/C
 | **8.1** | Troll | Less moss and fewer toadstools than in the picture, and the skin is smoother | gate |
 | **8.1** | Unicorn | Mane is stiff locks without the curls of the picture, colours are stronger, coat is bare of fur | gate |
 | **8.2** | Alien | The suit is slimmer and shows less quilting than in the picture | gate |
-| **8.2** | Cyclops Rock | the moss is a flat green skin, in the sheet it is a thick cushion | gate |
 | **8.2** | Giant Crab | Paint peels less than in the picture, the claws are smoother and close like hooks | gate |
 | **8.2** | Phone Handset | No worn edges and no cord | gate |
 | **8.2** | Rabbit | The body has no single hairs and the ears have straight edges | gate |
@@ -169,6 +171,7 @@ Animals, monsters and things to catch. Pictures: [1](../assets/previews/sheets/C
 | **8.4** | Umbrella | face sits in the shadow of the canopy and is hidden from above, canopy a little flatter, cheeks missing | gate |
 | **8.5** | Baby | Smaller body under the head than in the picture, no dirt on the romper | gate |
 | **8.5** | Cheese | The bite at the thin end is seen from the side more than from the front, and the rind is straighter than in the picture | gate |
+| **8.5** | Cyclops Rock | Rounder and a little taller than the boulder of the sheet, and the locks of moss are few and broad | gate |
 | **8.5** | Kaiju | Thac's pick, strong outline and crystals | first look |
 | **8.5** | Nutcracker | Less worn paint and a narrower mouth than in the picture | gate |
 | **8.5** | Octopus | Skin is one even violet without the brushed darker patches of the picture, and suckers of the curled arms bunch together | gate |
@@ -906,24 +909,32 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 
 | Mark | What | What is weak | Judged by |
 | ---: | --- | --- | --- |
+| **6.4** | Colossus Scratch | Astra: soften aggression, add gritty texture and leisurely rhythm | Astra |
 | **6.4** | Gl Stretch | Astra: smooth granular scrape into rising rubber strain | Astra |
 | **6.6** | St Grind | Astra: separate two rotational scrapes with a clear stop | Astra |
 | **6.8** | House Step | Astra: reduce metallic clang, layer grounded wooden knocks | Astra |
 | **6.9** | Ps Drop | Astra: precede broad flat slap with suspended flutter | Astra |
 | **7** | Bw Wrap | Astra: reduce squelch and establish circular rhythm | Astra |
 | **7** | Rover Motor | Astra: soften sharp ticks and warm the whine | Astra |
+| **7.1** | Colossus Wake | Astra: sustain grinding strain before a relaxed release | Astra |
 | **7.1** | Jelly Hoist | Astra: emphasize tightening fibers, reduce hollow mechanical knocks | Astra |
 | **7.2** | Gl Creep | Astra: thicken liquid, add a slow sticky spreading tail | Astra |
+| **7.2** | Jelly Hum | Astra: tame eerie pitch bends and grainy background | Astra |
 | **7.2** | Ot Go | Astra: distinguish two paper cracks and remove impact thud | Astra |
 | **7.2** | Ps Flock | Astra: stagger wingbeats and suggest circular movement | Astra |
+| **7.3** | Colossus Hum | Astra: deepen resonance, add subtle stone vibration | Astra |
+| **7.3** | Hydra Shuffle | Astra: emphasize flat slaps and finer feather rustles | Astra |
+| **7.3** | Plant Grow | Astra: distinguish stem growth from leaves unfolding | Astra |
 | **7.3** | Ps Fold | Astra: add distinct crease snaps after each sweep | Astra |
 | **7.3** | Worm Dive | Astra: replace repeated impacts with continuous descending friction | Astra |
+| **7.4** | Jelly Down | Astra: soften impact, extend the deflating breath | Astra |
 | **7.4** | Ps Throw | Astra: extend airborne flutter beyond the initial thrust | Astra |
 | **7.4** | Worm Dig | Astra: break mechanical regularity, layer cascading sand | Astra |
 | **7.5** | Cheer Pop | Astra: scatter individual confetti sounds across the tail | Astra |
 | **7.5** | Plant Spit | Astra: sharpen the spit consonant and add airborne saliva | Astra |
 | **7.5** | Robot Roll | Astra: remove conspicuous clunk, smooth rotational fluctuations | Astra |
 | **7.6** | Bw Tug | Astra: emphasize elastic stretching before release | Astra |
+| **7.6** | Colossus Step | Astra: introduce foot contact before the boom | Astra |
 | **7.6** | Gl Snap | Astra: extend recoil slightly, reduce impact weight | Astra |
 | **7.6** | Jelly Charge | Astra: sustain irregular electrical crackles throughout | Astra |
 | **7.7** | Gl Dry | Astra: add a granular crumb tick | Astra |
@@ -939,14 +950,6 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **7.9** | Ms Pick | Astra: bend growl upward into a grin | Astra |
 | **7.9** | Plant Squeeze | Astra: layer twisting vine friction | Astra |
 | **7.9** | St Peel | Astra: sustain elastic tension before a stronger suction release | Astra |
-| **–** | Colossus Hum | nobody has judged it yet | computer |
-| **–** | Colossus Scratch | nobody has judged it yet | computer |
-| **–** | Colossus Step | nobody has judged it yet | computer |
-| **–** | Colossus Wake | nobody has judged it yet | computer |
-| **–** | Hydra Shuffle | nobody has judged it yet | computer |
-| **–** | Jelly Down | nobody has judged it yet | computer |
-| **–** | Jelly Hum | nobody has judged it yet | computer |
-| **–** | Plant Grow | nobody has judged it yet | computer |
 
 <details><summary>435 sounds that are good enough</summary>
 

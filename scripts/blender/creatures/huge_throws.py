@@ -7,10 +7,15 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../materials"))
 from wave7a import *  # noqa: F403
+import petals
+
+petals.add()
 
 mass = partial(mass, lo=(-7, -7, -7), hi=(7, 7, 7))
 FREE = {"ground": None, "reach": .01}                                            # seen from below too, and the bake does the shading
+FRESH = "chip:crag"                                                               # where it broke
 ROCK, MOSS, EARTH, ROOT, PEBBLE = "felt:crag", "frond:moss", "soil:soil", "driftw:bark", ["greyrock:stone", "stone:stone"]
 
 
@@ -55,9 +60,75 @@ def stone():
     form = S.boulder((0, 0, .55), (8.6, 8.0, 6.3), faces=26, k=.05, square=.12)
     chips = S.cut(form, B((3.6, -3.6, 2.9), (1.5, 1.3, 1.2)), B((-4.2, -1.8, -.9), (1.0, 1.5, 1.0)), B((1.4, 4.2, .4), (1.6, 1.0, 1.1)), k=.08)
     crack = lambda p: chips(p) + .12 * np.exp(-((p[:, 0] * .5 + p[:, 2] * .9 - .4 + .25 * np.sin(p[:, 0] * 2)) / .07) ** 2) * (p[:, 1] < 0) * (np.abs(p[:, 0]) < 2.4)
-    moss = green(chips, [((-1.2, .2, 3.1), 1.9), ((.9, .8, 3.0), 1.7), ((-2.6, -.8, 2.4), 1.2), ((1.9, -1.0, 2.7), 1.0), ((2.5, -1.9, 1.7), .75), ((2.9, -2.2, .9), .45), ((-.6, 2.9, 2.2), .9), ((-3.3, .6, 1.3), .6), ((-3.0, 1.9, .8), .5)], 3, .3)
-    mass(lambda p: np.minimum(crack(p), moss(p)), ROCK, 1900, ((lambda p: np.maximum(moss(p), -crack(p)) - .02), MOSS), fine=100)
-    clod((0, 0, -1.7), (3.2, 2.9, 2.1), 420, 4)
+    mass(crack, ROCK, 1260, fine=100)
+    cushion(chips)
+    clod((0, 0, -1.7), (3.2, 2.9, 2.1), 380, 4)
+
+
+PADS = (((-1.3, .2, 3.3), 1.75), ((.7, .9, 3.3), 1.6), ((-2.7, -.5, 2.7), 1.05), ((.6, -.9, 3.1), 1.15), ((1.9, -.6, 2.9), 1.0), ((2.3, -1.6, 2.2), .72), ((2.6, -2.1, 1.6), .7), ((2.9, -2.5, .8), .5), ((-.5, 2.5, 2.7), 1.1),
+        ((-2.3, 1.6, 2.5), .95), ((-3.2, .6, 1.9), .8), ((-3.2, 1.8, 1.2), .7), ((-.9, -1.5, 3.0), .6), ((.9, 3.3, 1.7), .6))
+
+
+def cushion(form, pads=PADS, tris=900, tips=34, seed=7):
+    """A thick blanket of moss that lies on a stone, lumpy on top, with an edge that hangs over and loose tips that grow out of it."""
+    g = random.Random(seed)
+    lumps = lambda p: .1 * np.sin(p[:, 0] * 4.3 + 1) * np.sin(p[:, 1] * 4.7) + .07 * np.sin(p[:, 0] * 7.7 + p[:, 1] * 3.1) * np.sin(p[:, 1] * 6.9 + p[:, 2] * 5)
+    shape = S.rough(S.join(*[B(p, r) for p, r in pads], k=.35), .16, 1.5, seed)
+    moss = lambda p: .5 * (shape(p) + form(p) - .6 + np.sqrt((shape(p) - form(p) + .6) ** 2 + .09)) - lumps(p)
+    mass(moss, "bog:moss", tris, ((lambda p: .05 - lumps(p)), "bogL:moss"), fine=100)
+    for i in range(tips):                                                          # locks all over it
+        c, r = pads[i % len(pads)]
+        a, k = i * 2.4, r * .85 * math.sqrt(g.random())
+        hit = S.touch(moss, (c[0] + k * cos(a), c[1] + k * sin(a), 9), (0, 0, -1), 14)
+        if hit and form(np.array([hit]))[0] > .3:
+            tuft((hit[0], hit[1], hit[2] - .1), (g.uniform(70, 95), 0, math.degrees(math.atan2(hit[1], hit[0])) + 90 + g.uniform(-50, 50)), g.uniform(.45, .65), g.uniform(.22, .3), ["bogL:moss", "bog:moss"][i % 2], .35, 3, .6, 1)
+    for i in range(tips):
+        c, r = pads[i % len(pads)]
+        a = math.atan2(c[1], c[0]) + g.uniform(-1.1, 1.1)
+        o = Vector((cos(a), sin(a), 0))
+        hit = S.touch(moss, tuple(Vector((c[0], c[1], c[2] - r * g.uniform(.25, .75))) + o * 6), tuple(-o), 7)
+        if hit and Vector(hit).xy.dot(o.xy) > 0 and form(np.array([hit]))[0] < .62:
+            tuft(tuple(Vector(hit) - o * .12), (g.uniform(110, 150), 0, math.degrees(a) + 90), g.uniform(.45, .75), g.uniform(.15, .22), ["bog:moss", "bogL:moss"][i % 2], .25, 3, .6, 1)
+
+
+def bit(seed, size, to, moss=False):
+    """A piece of it after it has landed, cut with flat sides: old and dark outside, pale and rough where it broke. to: where the break looks."""
+    def make():
+        g = random.Random(seed)
+        bm = bmesh.new()
+        bmesh.ops.create_cube(bm, size=12)
+        def cut(n, d, m):
+            n = Vector(n).normalized()
+            k = bmesh.ops.bisect_plane(bm, geom=bm.verts[:] + bm.edges[:] + bm.faces[:], plane_co=n * d, plane_no=n, clear_outer=True)
+            e = [x for x in k["geom_cut"] if isinstance(x, bmesh.types.BMEdge)]
+            for f in bmesh.ops.contextual_create(bm, geom=e)["faces"] if e else []:
+                f.material_index = m
+        for i in range(17):
+            z = 1 - 2 * (i + .5) / 17
+            a = i * 2.39996 + g.uniform(-.4, .4)
+            n = Vector((cos(a) * math.sqrt(1 - z * z), sin(a) * math.sqrt(1 - z * z), z))
+            cut(n, .5 * sum(abs(v) * s for v, s in zip(n, size)) ** .5 * (sum((v * s) ** 2 for v, s in zip(n, size)) ** .25) * g.uniform(.86, 1), 0)
+        bmesh.ops.bevel(bm, geom=bm.edges[:], offset=.07, segments=1, affect="EDGES", profile=.5, clamp_overlap=True)
+        cut(to, .28 * min(size), 1)
+        pale = [f for f in bm.faces if f.material_index == 1]
+        mid = bmesh.ops.poke(bm, faces=pale)
+        bmesh.ops.subdivide_edges(bm, edges=[e for v in mid["verts"] for e in v.link_edges], cuts=2)
+        bmesh.ops.triangulate(bm, faces=[f for f in bm.faces if f.material_index == 1])
+        rim_ = {v for f in bm.faces if f.material_index != 1 for v in f.verts}
+        n = Vector(to).normalized()
+        for v in bm.verts:                                                         # knobs and hollows on the fresh side only
+            if v not in rim_ and v.link_faces:
+                v.co += n * g.uniform(-.24, .2) * min(size) * .3
+        bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+        top = max((v.co.copy() for v in bm.verts), key=lambda c: c.z)
+        emit(bm, [ROCK, FRESH], 18)
+        if moss:
+            for i in range(9):
+                a = i * 2.4
+                r = .16 * math.sqrt(i) * 1.2
+                ico((top.x * .45 + r * cos(a), top.y * .45 + r * sin(a), top.z - .1 - .22 * r), (.34, .32, .2), ["bog:moss", "bogL:moss"][i % 2], 1, .2, 1, seed=i, angle=50) if i < 5 else None
+        return FREE
+    return make
 
 
 # ---------------------------------------------------------------- the bathtub
@@ -269,4 +340,5 @@ def ivy():
 
 
 if __name__ == "__main__":
-    run({"CyclopsRock": rock, "CyclopsThing": tub, "CyclopsShed": shed})
+    run({"CyclopsRock": rock, "CyclopsRock_BitA": bit(3, (4.6, 3.8, 3.6), (.2, -1, .35)), "CyclopsRock_BitB": bit(11, (3.6, 3.4, 2.8), (-.8, -.7, .2), True), "CyclopsRock_BitC": bit(23, (2.8, 2.4, 2.4), (.3, -.6, .8)),
+         "CyclopsThing": tub, "CyclopsShed": shed})

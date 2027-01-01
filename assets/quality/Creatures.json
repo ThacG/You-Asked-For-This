@@ -3422,6 +3422,21 @@
       "the moss is a flat green skin, in the sheet it is a thick cushion"
      ],
      "stamp": "9c755a0a75a1"
+    },
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.5,
+      "surface": 8.5,
+      "clean": 8.5
+     },
+     "faults": [
+      "Rounder and a little taller than the boulder of the sheet, and the locks of moss are few and broad"
+     ],
+     "stamp": "6ad391d70cdf"
     }
    ]
   },
@@ -3567,6 +3582,93 @@
       "Petals and bud are angular and have no folds, and the vine lies straighter than in the sheet"
      ],
      "stamp": "4acc1ac1d2d7"
+    }
+   ]
+  },
+  "CyclopsRock_BitA": {
+   "class": "small",
+   "picture": "Concept_Huge_Throws_Sheet.png",
+   "box": [
+    0,
+    0.08,
+    0.32,
+    0.49
+   ],
+   "turn": 20,
+   "height": 20,
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.0,
+      "match": 8.0,
+      "detail": 7.5,
+      "surface": 8.0,
+      "clean": 8.5
+     },
+     "faults": [
+      "No picture of its own, judged by the stone of the sheet; the fresh side is a few large facets"
+     ],
+     "stamp": "cdd9f1991fe9"
+    }
+   ]
+  },
+  "CyclopsRock_BitB": {
+   "class": "small",
+   "picture": "Concept_Huge_Throws_Sheet.png",
+   "box": [
+    0,
+    0.08,
+    0.32,
+    0.49
+   ],
+   "turn": 20,
+   "height": 20,
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.0,
+      "match": 8.0,
+      "detail": 7.5,
+      "surface": 8.0,
+      "clean": 8.5
+     },
+     "faults": [
+      "No picture of its own, judged by the stone of the sheet; the fresh side is a few large facets"
+     ],
+     "stamp": "aa9b9522a5e7"
+    }
+   ]
+  },
+  "CyclopsRock_BitC": {
+   "class": "small",
+   "picture": "Concept_Huge_Throws_Sheet.png",
+   "box": [
+    0,
+    0.08,
+    0.32,
+    0.49
+   ],
+   "turn": 20,
+   "height": 20,
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.0,
+      "match": 8.0,
+      "detail": 7.5,
+      "surface": 8.0,
+      "clean": 8.5
+     },
+     "faults": [
+      "No picture of its own, judged by the stone of the sheet; the fresh side is a few large facets"
+     ],
+     "stamp": "46c007aa9dfe"
     }
    ]
   }
