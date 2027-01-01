@@ -49,6 +49,12 @@ All sounds are made with ElevenLabs or by our own scripts, except that these als
 | The same: Gusty desert wind, Blizzard wind | SSE Library on archive.org | StormLoop |
 | [SSE Library, Geothermal](https://archive.org/details/SSE_Library_GEOTHERMAL): Volcano and lava flow | SSE Library on archive.org | TornadoLoop |
 | [Red Library, Foley Props 1](https://archive.org/details/Red_Library_Foley_Props_1): R10-12 Heavy Leather and Wood Foley | Red Library on archive.org | TurtleStep |
+| [Designer's Choice, Swooshes](https://archive.org/details/Designers-Choice-Collection-Swooshes): Cloth, Swoosh and Swishes, Big, Low | Nicholas A. Judy | PassageWhoosh |
+| [Designer's Choice, Objects](https://archive.org/details/Designers-Choice-Collection-Objects): Chair Scrapes | Nicholas A. Judy | MirrorTurn |
+| [Designer's Choice, Ambiences](https://archive.org/details/Designers-Choice-Collection-Ambiences): Quiet, Nighttime | Nicholas A. Judy | RoomCircus |
+| [Designer's Choice, Clocks](https://archive.org/details/Designers-Choice-Collection-Clocks): Wall | Nicholas A. Judy | Room, RoomMuseum, RoomSchool |
+| [Designer's Choice, Machines](https://archive.org/details/Designers-Choice-Collection-Machines): Bathroom Fan, Whirrs | Nicholas A. Judy | Room, RoomMuseum, RoomSchool |
+| [Red Library, Creaks](https://archive.org/details/Red_Library_Creaks): R23-02 Creaky Wooden Floor 2 | Red Library on archive.org | RoomSchool |
 | [SSE Library, Geothermal](https://archive.org/details/SSE_Library_GEOTHERMAL): Scifi lava bubbling | SSE Library on archive.org | ProblemLava |
 | [Designer's Choice, Geothermal](https://archive.org/details/Designers-Choice-Collection-Geothermal): Lava Bubbles, Designed | Nicholas A. Judy | ProblemLava |
 | [Designer's Choice, Fire](https://archive.org/details/Designers-Choice-Collection-Fire): Small, Crackling, Simulated | Nicholas A. Judy | ProblemLava |
