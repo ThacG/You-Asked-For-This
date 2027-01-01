@@ -425,7 +425,7 @@ local function wind(now: Job, player: Player): boolean
 	CreatureService.Confine()
 	Tales.wind(now.spring)
 	follow(now, player)
-	CreatureService.Say("Carried")
+	CreatureService.Say("Wind")
 	everybody("DogWound")
 	now.model:SetAttribute("Wound", workspace:GetServerTimeNow() + now.row.winds)
 	return true

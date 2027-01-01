@@ -101,6 +101,9 @@ function AwardsView.new(gui: ScreenGui, act: { close: () -> (), sound: (string) 
 		draw = function(rows, before, now)
 			drawn += 1
 			line:ClearAllChildren()
+			if #rows > 0 then
+				act.sound("AwardReveal")
+			end
 			local step = math.min(206, (Kit.Wide - 8) / math.max(1, #rows))
 			for i, row in rows do
 				local award = Awards.Rows[row.award]

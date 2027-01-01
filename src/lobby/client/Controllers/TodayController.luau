@@ -51,7 +51,12 @@ local function startClock(): Frame
 			if answer.ok then
 				view.pop(number)
 				Click.Say(if number then "ParcelOpen" else "CardPunch")
-				task.delay(0.3, Click.Say, "RewardPop")
+				if number then
+					task.delay(0.3, Click.Say, "RewardPop")
+				else -- the card, the stamp on the calendar, and more for somebody who came yesterday too
+					task.delay(0.55, Click.Say, "DailyStamp")
+					task.delay(1, Click.Say, if state and state.card.at > 1 then "StreakReward" else "RewardPop")
+				end
 				view.say(words:format(ClockView.words(answer.reward or { money = 0 })), true)
 			else
 				view.say(why(answer), false)

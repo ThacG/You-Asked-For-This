@@ -63,6 +63,7 @@ end
 
 -- Snow ---------------------------------------------------------------------------------------------------------------------------------
 local flakes: ParticleEmitter? = nil
+local trod = Vector3.zero -- where the last step was heard
 
 local function snow(folder: Instance, on: Instance)
 	local body, camera = root(me), workspace.CurrentCamera
@@ -84,6 +85,13 @@ local function snow(folder: Instance, on: Instance)
 	lines.Rate = (40 + deep * 12) * Obey.look().particles * (if Ui.calm() then 0.4 else 1);
 	(lines.Parent :: BasePart).CFrame = CFrame.new(camera.CFrame.Position + Vector3.yAxis * 9)
 	if humanoid then
+		local gone = (body.Position - trod) * Vector3.new(1, 0, 1)
+		if gone.Magnitude > 4.5 then
+			trod = body.Position
+			if deep > 0 and gone.Magnitude < 12 and humanoid.FloorMaterial ~= Enum.Material.Air then
+				Sfx.play(`doubleg_bossdesk/SnowStep{math.random(4)}`, 0.25 + 0.03 * deep, 0.94 + math.random() * 0.12)
+			end
+		end
 		SnowCover.step(folder, on, body.Position.Y - body.Size.Y / 2 - humanoid.HipHeight, body.Position)
 	end
 end
@@ -120,7 +128,7 @@ local function throw(folder: Instance)
 	if ball.Parent then
 		ball:Destroy()
 		Fx.Step(to, 0.8)
-		Sfx.at(to, "SnowRoll", 0.7, 60, 1.5)
+		Sfx.at(to, "SnowballHit", 0.8, 60)
 	end
 end
 
@@ -161,10 +169,10 @@ local function announced(line: string, folder: Instance)
 	bannerTurn += 1
 	local turn = bannerTurn
 	bannerWords.Text, banner.Visible = line, true
-	Sfx.play("CallBell", 0.6)
+	Sfx.play("SpeakerChime", 0.6)
 	for _, mark in folder:GetChildren() do
 		if mark.Name == "Horn" and mark:IsA("BasePart") then
-			Sfx.at(mark.Position, "AlienChatter", 0.7, 120, 0.8)
+			task.delay(1.8, Sfx.at, mark.Position, "AlienChatter", 0.7, 120, 0.8) -- after the chime
 		end
 	end
 	task.delay(6, function()
@@ -188,6 +196,14 @@ local function card(x: number, arrow: string): { all: Frame, big: TextLabel, sma
 	local big = Kit.text(all, "", if left then 36 else 4, 6, 128, 42, 32, INK, CENTER)
 	local small = Kit.text(all, "", if left then 36 else 4, 50, 128, 20, 16, INK, CENTER)
 	return { all = all, big = big, small = small }
+end
+
+local jingle: AudioPlayer? -- the clock of the question ticks until it is over
+local function hush()
+	if jingle then
+		jingle:Destroy()
+		jingle = nil
+	end
 end
 
 local function quiz(folder: Instance, on: Instance, now: Problems.Now?)
@@ -217,7 +233,10 @@ local function quiz(folder: Instance, on: Instance, now: Problems.Now?)
 				label(pad, "PadSign", 5, UDim2.fromScale(5, 1.8)).Text = if i == 1 then `◀ {left[1]}` else `{right[1]} ▶`
 				pads[i] = pad
 			end
-			Sfx.play("SurpriseChime", 0.6)
+			hush()
+			local new = Sfx.make("QuizQuestion", 0.6)
+			new:Play()
+			jingle = new
 		end
 		clockBar.Size = UDim2.new(math.clamp(now.left / 8, 0, 1), -16, 0, 7)
 		local body = root(me)
@@ -230,6 +249,7 @@ local function quiz(folder: Instance, on: Instance, now: Problems.Now?)
 			end
 		end
 	elseif #pads > 0 then
+		hush()
 		for _, pad in pads do
 			pad:Destroy()
 		end
@@ -238,6 +258,7 @@ local function quiz(folder: Instance, on: Instance, now: Problems.Now?)
 end
 
 local function over(result: string)
+	hush()
 	if result:match("^Right") then
 		Sfx.play("DoubleGiggle", 0.5)
 		Sfx.play("Win", 0.6)
@@ -254,7 +275,7 @@ end
 local phone: Frame, phoneTitle: TextLabel, phoneLine: TextLabel
 local main: TextButton, second: TextButton
 local rang: { [Player]: string } = {}
-local blah = 0
+local boss: AudioPlayer? -- his voice on the line, for as long as the call lasts
 
 local function phones(on: Instance, clock: number)
 	for _, who in Players:GetPlayers() do
@@ -279,6 +300,10 @@ local function phones(on: Instance, clock: number)
 	end
 	local call = me:GetAttribute("Call")
 	phone.Visible = call ~= nil
+	if call ~= "Talk" and boss then
+		boss:Destroy()
+		boss = nil
+	end
 	if not call then
 		return
 	end
@@ -287,9 +312,18 @@ local function phones(on: Instance, clock: number)
 	if call == "Talk" then
 		phoneTitle.Text = if cue then "SAY MM-HM NOW" else `BOSS  {said}/{Bothers.Call.says}`
 		phoneLine.Text = if cue then "..." else RunText.Call[1 + math.floor(clock / 2.5) % #RunText.Call]
-		if not cue and clock > blah then
-			blah = clock + 1.1
-			Sfx.play("WizardMumble", 0.35, 0.9)
+		local voice = boss
+		if not voice then
+			voice = Sfx.make("BossPhone", 0.5)
+			voice.Looping = true
+			boss = voice
+		end
+		if voice.IsPlaying == cue then -- he waits for the answer
+			if cue then
+				voice:Stop()
+			else
+				voice:Play()
+			end
 		end
 	else
 		phoneTitle.Text, phoneLine.Text = "YOUR PHONE RINGS", "Stand still to answer it."

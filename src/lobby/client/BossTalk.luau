@@ -252,7 +252,7 @@ function BossTalk.new(options: Options?): Talk
 		elseif not finished then
 			complete()
 		else
-			voice("UiTap1", 0.35, 1)
+			voice("BossPage", 0.45, 1)
 			start(at + 1)
 		end
 	end

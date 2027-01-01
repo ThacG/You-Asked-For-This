@@ -36,6 +36,7 @@ type Reach = { low: Vector3, size: Vector3, trunk: number, turn: CFrame }
 type Animal = { gold: { [BasePart]: Color3 }?, trace: Model?, over: number?, dim: boolean?, wide: number?,
 	scale: number, echo: boolean, rage: boolean, model: Model, body: BasePart, kind: string, art: any, shimmer: number?, warning: BasePart?, torch: Torch?, stars: Fx.Stars?, steps: number, breath: number, pieces: { Piece }, at: CFrame, phase: number, clock: number, pose: Pose, since: number, mode: string, say: number, feather: Vector3, voice: AudioEmitter,
 	seed: number, near: number, freeze: number, heldAt: number, rig: Rigs.Rig?, tall: number, first: number, fade: number, -- for the rigs
+	run: AudioPlayer?, -- a long sound that stops when it stops
 	haul: BasePart?, hauls: string?, -- what it stole
 	flock: { CFrame }, -- where they are right now
 	crows: { { Piece } }?, -- the birds of a scarecrow
@@ -165,20 +166,20 @@ local function caption(animal: Animal, kind: string, far: number, echo: boolean?
 	end)
 end
 
-local function speak(animal: Animal, kind: string, soft: number?, echo: boolean?)
+local function speak(animal: Animal, kind: string, soft: number?, echo: boolean?): AudioPlayer?
 	local sound = animal.art.sounds[kind]
 	if kind ~= "Step" and kind ~= "Breath" then
 		animal.say = animal.clock
 	end
 	if not sound then
-		return
+		return nil
 	end
 	animal.voice:SetDistanceAttenuation({ [0] = 1, [sound[3] * 0.2] = 0.75, [sound[3]] = 0 })
 	local player = Instance.new("AudioPlayer")
-	local take = sound[4] and math.random(sound[4]) or 1 -- some have several files: Name, Name2
+	local take = sound[4] and math.random(sound[4]) or 1 -- some have several files: Name, Name2, or Name1, Name2
 	caption(animal, kind, sound[3], echo)
-	player.Volume, player.PlaybackSpeed = sound[2] * (soft or 1) * Settings.of(Players.LocalPlayer, "Creatures") / 100 * Sfx.heard(), (0.94 + math.random() * 0.14) * (animal.art.pitch or 1) / math.sqrt(animal.scale) -- small ones have small voices
-	Art.hear(player, if take > 1 then `{sound[1]}{take}` else sound[1])
+	player.Volume, player.PlaybackSpeed = sound[2] * (soft or 1) * Settings.of(Players.LocalPlayer, "Creatures") / 100 * Sfx.heard(), (0.94 + math.random() * 0.14) * (if sound[5] then 1 else animal.art.pitch or 1) / math.sqrt(animal.scale) -- small ones have small voices
+	Art.hear(player, if take > 1 then `{string.gsub(sound[1], "1$", "")}{take}` else sound[1])
 	local wire = Instance.new("Wire")
 	wire.SourceInstance, wire.TargetInstance, wire.Parent = player, animal.voice, player
 	player.Parent = animal.voice
@@ -193,6 +194,7 @@ local function speak(animal: Animal, kind: string, soft: number?, echo: boolean?
 			end
 		end)
 	end
+	return player
 end
 
 -- A scarecrow's crows. In the air they circle over it, which says that it can move. On its arms and hat they say that it cannot.
@@ -654,6 +656,14 @@ local function live(animal: Animal, before: string, feet: CFrame, speed: number)
 	if kind == "Bees" and animal.clock > animal.breath then
 		animal.breath = animal.clock + 2.8
 		speak(animal, "Hum")
+	elseif kind == "Baby" or kind == "GiantCrab" then -- a snore for as long as it sleeps, many feet for as long as they run
+		local on = if kind == "Baby" then mode == "Sleep" else speed > 2
+		if on and not (animal.run and animal.run.Parent) then
+			animal.run = speak(animal, if kind == "Baby" then "Snore" else "Scuttle")
+		elseif not on and animal.run then
+			animal.run:Destroy()
+			animal.run = nil
+		end
 	end
 	if before == mode then
 		if mode == "Box" and animal.clock > animal.breath then

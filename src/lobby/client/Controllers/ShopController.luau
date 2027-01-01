@@ -9,6 +9,7 @@ local RunService = game:GetService("RunService")
 local Passes = require(ReplicatedStorage:WaitForChild("Common"):WaitForChild("Passes"))
 local OfficeText = require(ReplicatedStorage:WaitForChild("Lobby"):WaitForChild("OfficeText"))
 local Client = script.Parent.Parent
+local Click = require(Client:WaitForChild("Shared"):WaitForChild("ClickController"))
 local GiftPage = require(Client:WaitForChild("GiftPage"))
 local Kit = require(Client:WaitForChild("Kit"))
 local ShopView = require(Client:WaitForChild("ShopView"))
@@ -308,6 +309,7 @@ function ShopController.Start()
 				Kit.open("Shop")
 				view.pick("Passes", pass.id)
 				view.say("Thank you! The whole office heard it.", true)
+				Click.Say("PurchaseDone")
 			end
 		elseif (what == "Gift" or what == "Gifted" or what == "GiftKept") and type(value) == "table" then
 			local pass = Passes.byNumber(value.pass) or Passes.get(value.pass)

@@ -397,7 +397,7 @@ local function enter(folder: Instance)
 	on("Shut", function(since, loud)
 		go(now, "Exit", CFrame.identity, 1.1, Enum.EasingStyle.Bounce, since)
 		if loud then
-			Sfx.at(world(now, Tomb.Exit), "GateSlam", 1, 260, 0.6)
+			Sfx.at(world(now, Tomb.Exit), "TombDoorBoom", 1, 260)
 			dust(at, { Tomb.Exit + V(-4, -4.4, -1), Tomb.Exit + V(4, -4.4, -1) }, 0.7)
 		end
 	end)
@@ -441,9 +441,9 @@ local function enter(folder: Instance)
 			shine(now)
 			local lit = Tomb.lit(turns(now))
 			if loud then
-				Sfx.at(world(now, data.mirrors[i]), "LeverPull", 0.6, 60, 1.2)
+				Sfx.at(world(now, data.mirrors[i]), "MirrorTurn", 0.7, 60)
 				if lit > now.lit and lit <= #data.mirrors then -- one more mirror has light on it
-					Sfx.at(world(now, data.mirrors[lit]), "SurpriseChime", 0.45, 110, 0.8 + lit * 0.1)
+					Sfx.at(world(now, data.mirrors[lit]), "LightLock", 0.6, 110, 0.9 + lit * 0.05)
 				end
 			end
 			now.lit = lit

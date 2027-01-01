@@ -83,7 +83,7 @@ function looks.Flag(mark)
 		board.MaxDistance = if state == "Lit" then 400 else RunConfig.LabelReach.Speech
 		board.AlwaysOnTop = state == "Lit" -- so that nobody runs the wrong way
 		if state == "Done" then
-			Sfx.at(mark.Position + Vector3.yAxis * 5, "DoubleTag", 0.8, 120)
+			Sfx.at(mark.Position + Vector3.yAxis * 5, "FlagSnap", 1, 120)
 		elseif state == "Lit" then
 			Sfx.at(mark.Position + Vector3.yAxis * 5, if number == 1 then "TeacherWhistle" else "LiftBell", 0.8, 160)
 		end
@@ -239,7 +239,7 @@ local function draw()
 		return
 	end
 	if (gui:GetAttribute("Off") ~= true) ~= open or drawn == nil and open then
-		Sfx.play("ContractStamp", 0.4, if open then 1.5 else 1.2)
+		Sfx.play("MapUnfold", 0.5, if open then 1 else 1.25)
 		fit()
 	end
 	Kit.show(gui, open);
@@ -299,7 +299,7 @@ local function shine()
 			board.Name, board.Size = "WinnerSign", UDim2.fromScale(5, 1.3);
 			(board:FindFirstChildOfClass("TextLabel") :: TextLabel).Text = "WINNER"
 			Fx.Step(head.Position, 1)
-			Sfx.at(head.Position, "Win", 0.7, 90)
+			Sfx.at(head.Position, "WinnerFanfare", 0.8, 90)
 		elseif head and old and not on then
 			old:Destroy()
 			local board = head:FindFirstChild("WinnerSign")

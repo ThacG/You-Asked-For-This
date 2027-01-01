@@ -18,12 +18,13 @@ local SETS: { [string]: { number } } = {
 	BoxOpen = { 1, 0.5 }, BoxClose = { 1, 0.5 }, BinderOpen = { 1, 0.5 }, BinderClose = { 1, 0.5 }, FileOpen = { 1, 0.5 }, FileClose = { 1, 0.5 }, CatalogOpen = { 1, 0.5 }, ClipboardOpen = { 1, 0.5 },
 	PageFlip = { 4, 0.55 }, TabPull = { 3, 0.5 }, PadlockShut = { 1, 0.55 }, PadlockOpen = { 1, 0.55 }, PinIn = { 1, 0.55 }, PinOut = { 1, 0.55 }, PencilTick = { 3, 0.4 }, SelectAll = { 1, 0.5 },
 	SwitchOn = { 1, 0.5 }, SwitchOff = { 1, 0.5 }, SliderTick = { 1, 0.22 }, TypeKey = { 5, 0.3 }, TypeBack = { 1, 0.3 }, ScrollPaper = { 3, 0.2 },
+	CardOut = { 1, 0.5 }, DailyStamp = { 1, 0.7 }, StreakReward = { 1, 0.55 }, AwardReveal = { 1, 0.5 }, PurchaseDone = { 1, 0.6 }, InviteKnock = { 1, 0.6 },
 	CardPunch = { 1, 0.8 }, ParcelReady = { 1, 0.55 }, ParcelOpen = { 1, 0.75 }, RewardPop = { 3, 0.5 }, ErrorRip = { 1, 0.5 },
 }
 -- What each office screen sounds like when it opens and when it is put away.
 local SCREENS: { [string]: { string } } = {
 	Stuff = { "BoxOpen", "BoxClose" }, Sell = { "BoxOpen", "BoxClose" }, Index = { "BinderOpen", "BinderClose" }, File = { "FileOpen", "FileClose" }, Shop = { "CatalogOpen", "UiClose" },
-	Boards = { "ClipboardOpen", "UiClose" }, Clock = { "ClipboardOpen", "UiClose" }, Daily = { "ClipboardOpen", "UiClose" }, Settings = { "UiOpen", "UiClose" }, Memo = { "PageFlip", "UiClose" },
+	Boards = { "ClipboardOpen", "UiClose" }, Clock = { "CardOut", "UiClose" }, Daily = { "ClipboardOpen", "UiClose" }, Settings = { "UiOpen", "UiClose" }, Memo = { "PageFlip", "UiClose" },
 }
 local FAMILY = { Stuff = true, Index = true, File = true } -- from one to the other one only pulls a tab
 

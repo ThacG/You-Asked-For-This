@@ -306,7 +306,7 @@ return {
 			LegL = { one(1.5, 0.9, 2.4, 1.8, 1.7, 3.6, "8FB8DE"), one(1.5, 1, 4.4, 1.5, 1.7, 0.7, "F0BE9A") }, LegR = { one(-1.5, 0.9, 2.4, 1.8, 1.7, 3.6, "8FB8DE"), one(-1.5, 1, 4.4, 1.5, 1.7, 0.7, "F0BE9A") },
 		},
 		style = { warn = 1.5, arms = -0.8, bend = -0.4, hunch = 0, loll = 0.1, limp = 0, low = -0.04, lunge = 0.6, stride = 0.25 },
-		sounds = { Stir = { "ProblemYawn", 0.5, 60 }, Attack = { "MonkeyScream", 0.7, 130 }, Cry = { "MonkeyScream", 0.7, 130 }, Lullaby1 = { "ThingMumble", 0.4, 40 }, Lullaby2 = { "ProblemYawn", 0.5, 50 }, Asleep = { "ProblemYawn", 0.6, 60 } },
+		sounds = { Stir = { "ProblemYawn", 0.5, 60 }, Attack = { "BabyCry", 0.7, 130 }, Cry = { "BabyCry", 0.7, 130 }, Lullaby = { "BabyLullaby", 0.5, 45 }, Drowsy = { "ProblemYawn", 0.5, 50 }, Asleep = { "ProblemYawn", 0.6, 60 }, Snore = { "BabySnore", 0.45, 70 } },
 	},
 	Elephant = { -- the trunk is its jaw, and the vest on its back is where the load goes
 		rig = "Person", pace = 0.45, mood = "Elephant", order = { "Body", "Head", "Jaw", "ArmL", "ArmR", "LegL", "LegR" },
@@ -321,7 +321,7 @@ return {
 			ArmL = { one(1.4, 1.7, 1.9, 1.4, 3.4, 1.4, "767D8A") }, ArmR = { one(-1.4, 1.7, 1.9, 1.4, 3.4, 1.4, "767D8A") }, LegL = { one(1.4, 1.7, -2, 1.4, 3.4, 1.4, "767D8A") }, LegR = { one(-1.4, 1.7, -2, 1.4, 3.4, 1.4, "767D8A") },
 		},
 		style = { warn = 1, arms = 0, bend = 0, hunch = 0, loll = 0.05, limp = 0, low = -0.04, lunge = 0.6, stride = 0.45 },
-		sounds = { Attack = { "SmashWall", 0.5, 90 }, Spot = { "GooseHonk", 0.4, 80 }, Friend = { "GooseHonk", 0.6, 90 }, Done = { "LootThud", 0.7, 70 }, Step = { "DinosaurStep", 0.35, 70 } },
+		sounds = { Attack = { "ElephantLean", 0.8, 90 }, Spot = { "ElephantTrumpet", 0.5, 90 }, Friend = { "ElephantTrumpet", 0.7, 100 }, Done = { "LootThud", 0.7, 70 }, Step = { "DinosaurStep", 0.35, 70 } },
 	},
 	Troll = { -- modelled sitting. His right hand is the one that is held out
 		rig = "Person", pace = 0.5, mood = "Troll", order = { "Body", "Head", "Jaw", "ArmL", "ArmR", "ForeL", "ForeR", "LegL", "LegR" },
@@ -337,7 +337,7 @@ return {
 			LegL = { one(1.4, 0.9, 2, 1.5, 1.6, 3.2, "6B8E4E"), one(1.4, 1, 3.8, 1.6, 2, 0.8, "7FA35C") }, LegR = { one(-1.4, 0.9, 2, 1.5, 1.6, 3.2, "6B8E4E"), one(-1.4, 1, 3.8, 1.6, 2, 0.8, "7FA35C") },
 		},
 		style = { warn = 1, arms = -0.3, bend = -0.3, hunch = 0, loll = 0.1, limp = 0, low = -0.04, lunge = 0.8, stride = 0.2 },
-		sounds = { Ask = { "DoorKnock", 0.6, 70 }, Attack = { "BearRoar", 0.5, 100 }, Paid = { "CoinJingle", 0.7, 80 }, More = { "CoinJingle", 0.5, 60 }, Sigh = { "ProblemYawn", 0.5, 60 } },
+		sounds = { Ask = { "TrollAsk", 0.8, 70 }, Attack = { "BearRoar", 0.5, 100 }, Paid = { "TrollPaid", 0.8, 80 }, More = { "CoinJingle", 0.5, 60 }, Sigh = { "ProblemYawn", 0.5, 60 } },
 	},
 	GiantCrab = { -- the chest of drawers is its body. Claws are arms, the two legs are the front pairs
 		rig = "Person", pace = 0.9, mood = "Crab", order = { "Body", "Head", "Jaw", "ArmL", "ArmR", "ForeL", "ForeR", "LegL", "LegR" },
@@ -353,7 +353,7 @@ return {
 			LegL = { one(2.9, 0.8, -0.2, 2, 0.5, 0.5, "A83725"), one(2.9, 0.8, 0.8, 2, 0.5, 0.5, "A83725"), one(3.8, 0.4, 0.3, 0.4, 0.9, 1.6, "A83725") }, LegR = { one(-2.9, 0.8, -0.2, 2, 0.5, 0.5, "A83725"), one(-2.9, 0.8, 0.8, 2, 0.5, 0.5, "A83725"), one(-3.8, 0.4, 0.3, 0.4, 0.9, 1.6, "A83725") },
 		},
 		style = { warn = 3, arms = 0, bend = 0, hunch = 0, loll = 0.05, limp = 0, low = -0.04, lunge = 1, stride = 0.5 },
-		sounds = { Attack = { "SpiderHiss", 0.6, 90 }, Idle = { "SpiderStep", 0.25, 45 } },
+		sounds = { Attack = { "CrabClicks", 0.8, 90 }, Scuttle = { "CrabScuttle", 0.45, 55 } },
 	},
 	Bat = { -- wings are arms, wing tips are forearms. Upside down it is the same model, turned over
 		rig = "Person", pace = 1.6, mood = "Bat", order = { "Body", "Head", "Jaw", "ArmL", "ArmR", "ForeL", "ForeR", "LegL", "LegR" },
@@ -369,7 +369,7 @@ return {
 			LegL = { one(0.4, 0.7, 0, 0.3, 0.8, 0.3, "5A3880") }, LegR = { one(-0.4, 0.7, 0, 0.3, 0.8, 0.3, "5A3880") },
 		},
 		style = { warn = 0.8, arms = 0, bend = 0, hunch = 0, loll = 0, limp = 0, low = -0.04, lunge = 1, stride = 0 },
-		sounds = { Ping = { "RabbitSqueak", 0.4, 70 }, Attack = { "BatsSwarm", 0.6, 80 }, Furniture = { "ThingMumble", 0.4, 40 } },
+		sounds = { Ping = { "BatPing", 0.5, 70 }, Attack = { "BatsSwarm", 0.6, 80 }, Furniture = { "ThingMumble", 0.4, 40 } },
 	},
 	Nutcracker = { -- a stiff wooden man. The drum hangs at his left side and belongs to the body
 		rig = "Person", pace = 0.75, mood = "Nutcracker", order = LIMBS, plain = figure("E8B98C", "2F8F8A", "F4F0E0"),
@@ -378,7 +378,7 @@ return {
 			ArmL = { parent = "Body", at = V(1.35, 4.15, 0) }, ArmR = { parent = "Body", at = V(-1.35, 4.15, 0) }, ForeL = { parent = "ArmL", at = V(1.4, 3.1, 0) }, ForeR = { parent = "ArmR", at = V(-1.4, 3.1, 0) },
 		},
 		style = { warn = 1.2, arms = -0.2, bend = -0.1, hunch = -0.05, loll = 0, limp = 0, lunge = 0.9, stride = 1 },
-		sounds = { Beat = { "DoorKnock", 0.25, 60 }, Salute = { "ClownStep", 0.6, 60 }, Attack = { "TeacherWhistle", 0.7, 150 }, Crack = { "SmashWood", 0.8, 90 }, Dismissed = { "DoorKnock", 0.4, 50 } },
+		sounds = { Beat = { "NutDrum", 0.4, 60 }, Salute = { "ClownStep", 0.6, 60 }, Attack = { "TeacherWhistle", 0.7, 150 }, Crack = { "NutCrack", 0.9, 90 }, Dismissed = { "NutDrum", 0.5, 50 } },
 	},
 	Noob = { -- round, blue and keen. The backpack belongs to the body, the map to the left forearm
 		rig = "Person", pace = 1.1, mood = "Noob", order = LIMBS, plain = figure("5B9BD5", "5B9BD5", "E08A3C"),
@@ -387,7 +387,7 @@ return {
 			ArmL = { parent = "Body", at = V(1.15, 3, 0) }, ArmR = { parent = "Body", at = V(-1.15, 3, 0) }, ForeL = { parent = "ArmL", at = V(1.5, 2.25, 0) }, ForeR = { parent = "ArmR", at = V(-1.5, 2.25, 0) },
 		},
 		style = { warn = 1, arms = -0.5, bend = -0.8, hunch = 0, loll = 0.25, limp = 0, lunge = 0.6, stride = 0.9, bounce = 0.5 },
-		sounds = { Friend = { "DoubleGiggle", 0.5, 60 }, Attack = { "SurpriseBeep", 0.7, 90 }, PickUp = { "LootThud", 0.5, 50 }, Done = { "SurpriseChime", 0.5, 60 }, Wrong = { "SurpriseJam", 0.5, 60 }, Nod = { "DoubleGiggle", 0.4, 50 }, Huh = { "ThingMumble", 0.5, 50 }, Idle = { "ThingMumble", 0.3, 45 } },
+		sounds = { Friend = { "NoobHello1", 0.7, 60, 3 }, Attack = { "SurpriseBeep", 0.7, 90 }, PickUp = { "LootThud", 0.5, 50 }, Done = { "SurpriseChime", 0.5, 60 }, Wrong = { "SurpriseJam", 0.5, 60 }, Nod = { "DoubleGiggle", 0.4, 50 }, Huh = { "ThingMumble", 0.5, 50 }, Idle = { "NoobHello1", 0.3, 45, 3 } },
 	},
 	Snowman = { -- stand-in until it has a model. Three balls of snow, the bottom one rolls, see CreatureController.
 		rig = "Person", pace = 0.45, shy = true, order = { "Ball", "Body", "Head", "ArmL", "ArmR" },

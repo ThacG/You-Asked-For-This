@@ -754,7 +754,7 @@ RunText.Frog = { Attack = { "RIBBIT!" }, Idle = { "Croak.", "Hop." } }
 RunText.Crocodile = { Attack = { "SNAP!" }, Idle = { "...", "Just a log." } }
 RunText.Santa = { Attack = { "Let me look in your bags." }, Idle = { "Ho ho ho.", "Who has been naughty?" } }
 RunText.Rat = { Idle = { "Squeak." } }
-RunText.Baby = { Stir = { "Mmh?", "Nnn." }, Attack = { "WAAAH!" }, Cry = { "WAAAH!", "UP! UP!" }, Lullaby1 = { "Mmm." }, Lullaby2 = { "*yawn*" }, Asleep = { "Zzz." } }
+RunText.Baby = { Stir = { "Mmh?", "Nnn." }, Attack = { "WAAAH!" }, Cry = { "WAAAH!", "UP! UP!" }, Lullaby = { "Mmm." }, Drowsy = { "*yawn*" }, Asleep = { "Zzz." } }
 RunText.Elephant = { Spot = { "Oh. Shopping?" }, Attack = { "Excuse me, wall." }, Friend = { "I will remember this." }, Done = { "There you go." }, Idle = { "Hmm, peanuts." } }
 RunText.Troll = { Ask = { "TOLL!", "ONE THING." }, Attack = { "NO TICKET!" }, Paid = { "PLEASURE DOING BUSINESS." }, More = { "AND ANOTHER." }, Sigh = { "Oh, go on then." } }
 RunText.GiantCrab = { Attack = { "ROUND WE GO!", "SIDEWAYS!" }, Idle = { "Mind the drawers." } }

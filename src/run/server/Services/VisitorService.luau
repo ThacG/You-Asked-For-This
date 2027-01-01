@@ -235,7 +235,7 @@ function VisitorService.Event(now: Scene, animal: Animal, event: { any }): boole
 			animal.hugged = player
 		end
 	elseif what == "Lullaby" then
-		VisitorService.Voice(animal, `Lullaby{math.min(event[2], 2)}`)
+		VisitorService.Voice(animal, if event[2] < 2 then "Lullaby" else "Drowsy") -- letters only, the clients read no numbers
 	elseif what == "Asleep" then
 		if animal.hugged then
 			animal.hugged:SetAttribute("Hugged", nil)

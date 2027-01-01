@@ -77,7 +77,20 @@ local function celebrate(player: Player)
 		local root = character and character.PrimaryPart
 		if root and player:GetAttribute("Found") then
 			Fx.Sparkle(root.Position + Vector3.yAxis * 2)
-			Sfx.at(root.Position, "SurpriseChime", 0.6, 60, 1.3)
+		end
+	end)
+	player:GetAttributeChangedSignal("FoundSound"):Connect(function()
+		local character = player.Character
+		local root = character and character.PrimaryPart
+		local rank, odd = string.match(tostring(player:GetAttribute("FoundSound")), "^(%d+),(%d+)")
+		if root and rank then
+			local level = tonumber(rank) :: number
+			if level >= 4 then
+				Sfx.at(root.Position, if level == 4 then "FindEpic" elseif level == 5 then "FindLegendary" else "FindMythic", 0.7, 70)
+			end
+			if odd ~= "0" then
+				task.delay(if level >= 4 then 0.8 else 0, Sfx.at, root.Position, "MutationSparkle", 0.6, 60)
+			end
 		end
 	end)
 end

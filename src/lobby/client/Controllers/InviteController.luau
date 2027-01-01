@@ -4,6 +4,7 @@ local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local OfficeText = require(ReplicatedStorage:WaitForChild("Lobby"):WaitForChild("OfficeText"))
 local Client = script.Parent.Parent
+local Click = require(Client:WaitForChild("Shared"):WaitForChild("ClickController"))
 local InviteView = require(Client:WaitForChild("InviteView"))
 local Kit = require(Client:WaitForChild("Kit"))
 local Ui = require(Client:WaitForChild("Ui"))
@@ -52,6 +53,7 @@ function InviteController.Start()
 		if shown ~= card.id then
 			shown = card.id
 			view.ask(card, #cards - 1)
+			Click.Say("InviteKnock", 1.5)
 		end
 		view.left(card.endsAt - now, WHOLE)
 	end

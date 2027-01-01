@@ -27,13 +27,16 @@ function Art.either(new: string, old: string): string
 	return Art.of(if Art.known(new) then new else old)
 end
 
+-- What is heard for as long as the sound itself has not been uploaded, so that nothing ever happens in silence.
+local UNTIL = { TrollAsk = "ThingMumble", TurtleStep = "doubleg_bossdesk/PadStep", MirrorTurn = "LeverPull" } :: { [string]: string }
+
 -- Gives a player its sound, by name without an ending. Sounds that come with Roblox are named by their whole address.
 function Art.hear(player: AudioPlayer, name: string, folder: string?)
 	if string.find(name, "://", 1, true) then
 		player.Asset = name
 		return
 	end
-	local at = Published.Sounds[key(name, folder)]
+	local at = Published.Sounds[key(name, folder)] or Published.Sounds[UNTIL[name] or ""]
 	if at then
 		player.Asset = `rbxassetid://{at[1]}`
 		player.PlaybackRegion = NumberRange.new(at[2], at[3])

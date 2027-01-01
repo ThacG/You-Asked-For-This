@@ -434,6 +434,13 @@ function StorageService.Grab(player: Player, id: any): boolean
 	end
 	local data = Treasures.Rows[item.kind]
 	local ok = StorageService.Pocket(player, item, Ledger.grab)
+	if ok and not told[-id] and fresh(id) then
+		told[-id] = true -- the sound, which is for lesser finds too
+		local rank = Items.rank(item.kind)
+		if item.m and #item.m > 0 or rank >= 4 then -- what its first grab sounds like, see LootController
+			player:SetAttribute("FoundSound", `{rank},{if item.m then #item.m else 0},{id}`)
+		end
+	end
 	if ok and not told[id] and fresh(id) and Mutations.news(item.kind, item.m) then
 		told[id] = true
 		player:SetAttribute("Found", workspace:GetServerTimeNow()) -- every client lets it sparkle, see LootController
