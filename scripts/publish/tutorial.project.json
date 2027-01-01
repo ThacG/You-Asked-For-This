@@ -1,0 +1,90 @@
+{
+  "name": "TutorialCode",
+  "tree": {
+    "$className": "Folder",
+    "RF": {
+      "$className": "Folder",
+      "Common": {
+        "$path": "../../src/common/first"
+      }
+    },
+    "RS": {
+      "$className": "Folder",
+      "Tutorial": {
+        "$path": "../../src/tutorial/shared",
+        "Loader": {
+          "$path": "../../src/lobby/shared/Loader.luau"
+        }
+      },
+      "Run": {
+        "$path": "../../src/run/shared"
+      },
+      "Contracts": {
+        "$path": "../../src/shared"
+      },
+      "Common": {
+        "$path": "../../src/common/shared",
+        "Client": {
+          "$path": "../../src/common/client"
+        }
+      }
+    },
+    "SSS": {
+      "$className": "Folder",
+      "Tutorial": {
+        "$path": "../../src/tutorial/server",
+        "Travel": {
+          "$className": "Folder",
+          "TravelService": {
+            "$path": "../../src/run/server/Services/TravelService.luau"
+          }
+        }
+      },
+      "Common": {
+        "$path": "../../src/common/server"
+      }
+    },
+    "SPS": {
+      "$className": "Folder",
+      "Tutorial": {
+        "$path": "../../src/tutorial/client",
+        "Ui": {
+          "$path": "../../src/lobby/client/Ui.luau"
+        },
+        "Kit": {
+          "$path": "../../src/lobby/client/Kit.luau"
+        },
+        "Icons": {
+          "$path": "../../src/lobby/client/Icons.luau"
+        },
+        "Faces": {
+          "$path": "../../src/lobby/client/Faces.luau"
+        },
+        "Obey": {
+          "$path": "../../src/lobby/client/Obey.luau"
+        },
+        "BossTalk": {
+          "$path": "../../src/lobby/client/BossTalk.luau"
+        },
+        "Hardware": {
+          "$path": "../../src/run/client/Hardware.luau"
+        },
+        "Sfx": {
+          "$path": "../../src/run/client/Sfx.luau"
+        },
+        "Thumbs": {
+          "$path": "../../src/run/client/Thumbs.luau"
+        },
+        "Shared": {
+          "$className": "Folder",
+          "PromptController": {
+            "$path": "../../src/run/client/Controllers/PromptController.luau"
+          },
+          "ClickController": {
+            "$path": "../../src/run/client/Controllers/ClickController.luau"
+          }
+        }
+      }
+    }
+  }
+}
