@@ -4,6 +4,7 @@
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local TweenService = game:GetService("TweenService")
+local UserInputService = game:GetService("UserInputService")
 local Common = ReplicatedStorage:WaitForChild("Common")
 local Awards = require(Common:WaitForChild("Awards")) :: any
 local Index = require(Common:WaitForChild("Index")) :: any
@@ -174,7 +175,7 @@ function MemoView.new(gui: ScreenGui, act: { close: () -> (), sound: (string) ->
 
 			grid:ClearAllChildren()
 			local list = sort(news)
-			nothing.Visible, foot.Text, foot.TextSize = #list == 0, if #list > 0 then WORDS.Point else "", 16
+			nothing.Visible, foot.Text, foot.TextSize = #list == 0, if #list == 0 then "" elseif UserInputService.PreferredInput == Enum.PreferredInput.Touch then WORDS.Tap else WORDS.Point, 16
 			slip.base.Visible = #list > 0
 			head.Text = WORDS.New:format(#list)
 			head.TextSize = Kit.size(head.Text, 200, 22)

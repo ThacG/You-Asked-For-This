@@ -1,6 +1,7 @@
 --!strict
 -- What the server knows about one's own way up, asked for once and kept: the career, everything owned, the pages of the index and the files
 -- of others. The screens only ever talk to this. The interface is in docs/plans/PROGRESSION.md.
+local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Pile = require(ReplicatedStorage:WaitForChild("Lobby"):WaitForChild("Pile"))
 
@@ -53,7 +54,7 @@ function Career.stash(again: boolean?): { Pile.Thing }?
 	while asking do
 		task.wait()
 	end
-	if things and not again then
+	if things and not again and #things == (Players.LocalPlayer:GetAttribute("Stash") or #things) then -- something may have arrived since
 		return things
 	end
 	asking = true

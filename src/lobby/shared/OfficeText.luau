@@ -120,7 +120,7 @@ OfficeText.Memo = {
 	From = "from level %d",
 	New = "NEW FOR YOU: %d",
 	Nothing = "Quiet day.\nThe plant is fine.",
-	Point = "Point at one to see what it is.",
+	Point = "Point at one to see what it is.", Tap = "Tap one to see what it is.",
 	Entry = "New in your index: %s",
 	Daily = "Contract of the day! Days in a row: %d",
 	More = "The rest is in your index and in the shop.",
