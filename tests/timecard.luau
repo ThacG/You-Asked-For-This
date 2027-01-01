@@ -205,7 +205,7 @@ return function(theatre: any, run: any, server: any, common: any): string
 		eq(saved(here).clock.time ~= nil, true) -- saved because something got ready
 		answer = here.ask(ann, "Parcel", 1)
 		eq(answer.ok, true); eq(answer.reward.money, 15); eq(answer.clock.parcels[1].state, "open"); eq(here.ask(ann, "Parcel", 1).reason, "Opened")
-		eq(ann:GetAttribute("ClockReady"), 0); eq(saved(here).stats.stamps, 1); eq(saved(here).stats.parcels, 1); eq(saved(here).extra, 65); eq(saved(here).xp, 30)
+		eq(ann:GetAttribute("ClockReady"), 0); eq(saved(here).stats.stamps, 1); eq(saved(here).stats.parcels, 1); eq(saved(here).extra, 65); eq(saved(here).xp, 0)
 		eq(here.Perks.view(ann).cash, 65); eq(#here.errors, 0)
 		eq(saved(here).fresh, nil) -- the clock shows it itself
 		local names = {}
@@ -314,13 +314,13 @@ return function(theatre: any, run: any, server: any, common: any): string
 		end)
 		eq(saved(here).extra, 40); eq(TimeCard.played(TimeCard.clean(saved(here).clock), day), 60)
 	end)
-	test("a full shelf pays money, a new level is news, and seven days fill the card", function()
+	test("a full shelf pays money, stamps bring no experience, and seven days fill the card", function()
 		local here = open(3600)
 		here.stores.Profiles = { User_1 = { xp = 40, supplies = { Batteries = 8 }, clock = { at = 1, day = 5, full = 0 } } }
 		local ann = here.join(1, "Ann"); here.run(3)
 		local answer = here.ask(ann, "Punch")
-		eq(answer.reward.money, 0); eq(answer.instead, 30); eq(saved(here).supplies.Batteries, 9); eq(saved(here).rewarded, 2); eq(saved(here).fresh.xp, 40); eq(saved(here).fresh.money, Levels.reward(2).money)
-		eq(saved(here).extra, 30 + Levels.reward(2).money)
+		eq(answer.reward.money, 0); eq(answer.instead, 30); eq(saved(here).supplies.Batteries, 9); eq(saved(here).xp, 40); eq(saved(here).fresh, nil)
+		eq(saved(here).extra, 30)
 		here.stores.Profiles.User_1.clock.at, here.stores.Profiles.User_1.clock.day = 6, 5
 		here.play(function()
 			here.Perks.refresh(ann)

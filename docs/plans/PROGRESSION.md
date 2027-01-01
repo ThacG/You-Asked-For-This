@@ -33,7 +33,7 @@ Level n begins at `50 * (n - 1) ^ 1.8` experience. The hours assume about 1,300 
 - Every level brings `50 + 5 * level` money, all of them together $30,195. Levels 5, 15, 35, 55, 75 and 95 bring supplies, 25, 45, 65 and 85 a decoration. Decorations that still need a model (`Shop.Waiting`) are owned at once and show as coming soon.
 - What somebody owns already is paid out in money. Supplies without room on the shelf, too.
 - Stands: how many things an office shows, 6 for an intern.
-- Experience: a contract brings `100 * 2 ^ ((difficulty - 4.5) / 3)`, 15% more for each depth after the first up to three times, at least 60 when it was done and a third when it was missed. A side job brings 30. The index and the first try of a day bring some, too.
+- Experience: a contract brings `100 * 2 ^ ((difficulty - 4.5) / 3)`, 15% more for each depth after the first up to three times, at least 60 when it was done and a third when it was missed. A side job brings 30, the first try of a day 50 to 200. Nothing else brings any: index, time clock and tutorial pay money and things only (Thac, 1 January 2027).
 - Somebody who played before there were levels begins with 100 for each contract, 30 for each lost run and 50 for each depth, at most level 50. Once.
 
 ## Index
@@ -49,7 +49,7 @@ Level n begins at `50 * (n - 1) ^ 1.8` experience. The hours assume about 1,300 
 
 | Rarity | Common | Uncommon | Rare | Epic | Legendary | Mythic |
 | --- | --- | --- | --- | --- | --- | --- |
-| Experience and money | 20, $10 | 30, $20 | 50, $40 | 90, $80 | 150, $150 | 300, $300 |
+| Money | $10 | $20 | $40 | $80 | $150 | $300 |
 
 - What has no rarity of its own gets one from its difficulty: up to 3 common, 4 uncommon, 5 and 6 rare, 7 epic, 8 and 9 legendary, 10 mythic.
 - **Each full page:** +2% on everything sold, at most +30%. On top of Good manners.
@@ -77,7 +77,6 @@ Place, monster, objective, thing, problem and seed follow from the date in UTC, 
 | Stamp | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Reward | $50 | 2 batteries | $80 | 3 energy bars | $130 | 3 biscuits | $200 and a gift |
-| Experience | 20 | 25 | 30 | 35 | 40 | 50 | 80 |
 
 - Each full card adds 10% money to the stamps after it, up to 50%.
 - Gifts of the first five cards: morning lamps, title Clocked In, lunch break light, ink stamp trail, title Part of the Furniture. After that two boxes of doughnuts. They only come from here.
@@ -87,7 +86,6 @@ Place, monster, objective, thing, problem and seed follow from the date in UTC, 
 | Minutes | 5 | 10 | 20 | 30 | 45 | 60 | 90 | 120 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Reward | $15 | $25 | Batteries | $50 | 2 energy bars | $80 | 2 biscuits | $120 |
-| Experience | 10 | 10 | 15 | 20 | 25 | 30 | 40 | 50 |
 
 - Time stands still after five minutes without a step or a press. Asking for `Clock`, `Mine` or `Daily` is no press, because a screen may do that by itself.
 - The time of a run counts when the run is over, each part for the day it was played on.
@@ -139,7 +137,7 @@ On the result screen of a run the state `Ending` gets `awards = { [userId as tex
 
 A third place of its own with exactly the name **Tutorial**. `Atlas.find(Atlas.Tutorial)` finds it. It needs src/common like the other two.
 
-`ServerScriptService.Common.Lesson`: `read(userId)`, `offer(userId)`, `begin(userId)`, `finish(userId)`. All yield. `finish` returns true only the first time and gives $150 and 50 experience then. State: `profile.tutorial = { offered, begun, done, paid }`. Nothing else in that place writes progress.
+`ServerScriptService.Common.Lesson`: `read(userId)`, `offer(userId)`, `begin(userId)`, `finish(userId)`. All yield. `finish` returns true only the first time and gives $150 then. State: `profile.tutorial = { offered, begun, done, paid }`. Nothing else in that place writes progress.
 
 `reach(userId, room)` writes down how many of its six rooms are finished, as `room` in the same table. `finish` takes it away again, so the next tour begins at the door.
 

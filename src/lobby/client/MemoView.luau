@@ -159,7 +159,7 @@ function MemoView.new(gui: ScreenGui, act: { close: () -> (), sound: (string) ->
 			name.Text, name.TextSize = state.name, Kit.size(state.name, 236, 28)
 			hand.Text = state.note or ""
 			level.Text = tostring(now.level)
-			up.Text = if higher then WORDS.Promoted elseif steps > 0 then WORDS.Up else `+{plain(state.xp - news.xp)} XP`
+			up.Text = if higher then WORDS.Promoted elseif steps > 0 then WORDS.Up elseif state.xp > news.xp then `+{plain(state.xp - news.xp)} XP` else "" -- a new entry alone brings money only
 			up.TextSize = Kit.size(up.Text, 160, 25)
 			from.Text = if steps > 0 then WORDS.From:format(before.level) else ""
 			rank.Text = Levels.Ranks[now.rank].name:upper()

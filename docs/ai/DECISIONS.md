@@ -4,6 +4,7 @@ Add new entries at the top. To reverse one, add an entry that explains why.
 
 | Date | Decision | Reason |
 | --- | --- | --- |
+| 2027-01-01 | Experience only comes from contracts (done or missed), side jobs and the contract of the day. Index, time clock and tutorial pay money and things. | Thac wants levels to show work done |
 | 2027-01-01 | Task 0 goes on after the stop, nothing else does. All ElevenLabs credits that are left may go into it, up to a counter of 117,000 so that nothing costs extra, and recordings that are free for any use (CC0) may be used | Thac: use as much as you want, just get the task done. The stop at 117,000 and the recordings are Claude's choice |
 | 2027-01-01 | Mutations multiply the value of an item in full, also with each other: × 10 and × 20 are × 200. Bad ones make it cheaper, × 0.5. | Thac: crazy scaling is wanted |
 | 2027-01-01 | The game always loads the place that was asked for. There is no stand-in map. A map that fails is built again with another seed. | Thac refused a supermarket instead of the mansion |

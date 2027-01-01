@@ -135,14 +135,12 @@ end
 
 -- Entries of the index: how many and the best value of each. raise: they may have been counted before.
 local function learn(now: Shop.Profile, entries: { [string]: { number } }, raise: boolean): boolean
-	local fresh, day, xp, new = nil, Index.day(os.time()), 0, false
+	local fresh, day, new = nil, Index.day(os.time()), false
 	for id, row in entries do
 		local put = if raise then Index.raise else Index.add
 		if type(row) == "table" and put(now.index, id, math.min(whole(row[1]), 1e6), whole(row[2]), day) then
 			fresh = fresh or news(now)
-			local prize = Index.prize(id)
-			xp += prize.xp
-			give(now, fresh, nil, nil, prize.money)
+			give(now, fresh, nil, nil, Index.prize(id))
 			table.insert(fresh.entries, id)
 			new = true
 		end
@@ -153,13 +151,10 @@ local function learn(now: Shop.Profile, entries: { [string]: { number } }, raise
 			new = true
 		end
 	end
-	if xp > 0 then
-		climb(now, xp)
-	end
 	return new
 end
 
--- The reward of the time clock. The screen of the clock shows it, so it is no news: only a new level is. Returns what came in money because
+-- The reward of the time clock. The screen of the clock shows it, so it is no news. Returns what came in money because
 -- there was no room for the thing itself.
 local function earn(now: Shop.Profile, reward: TimeCard.Reward): number
 	if not now.xp then
@@ -167,14 +162,7 @@ local function earn(now: Shop.Profile, reward: TimeCard.Reward): number
 	end
 	local before = now.extra
 	give(now, { items = {}, money = 0 }, if reward.item then { reward.item } else nil, reward.supplies, reward.money)
-	local instead = now.extra - before - reward.money
-	local xp = (now.xp or 0) + reward.xp
-	if Levels.steps(xp) > now.rewarded then
-		climb(now, reward.xp)
-	else
-		now.xp = xp
-	end
-	return instead
+	return now.extra - before - reward.money
 end
 
 -- Time played, by day. visit: the stay in the lobby or the run. Parcels of a day that is over, ready but never opened, are handed over.
@@ -348,7 +336,7 @@ function Profile.clock(userId: number, what: number?, day: number, visit: string
 	return reward, why, profile, instead
 end
 
-Profile.Lesson = { money = 150, xp = 50 } -- for finishing the tutorial, once
+Profile.Lesson = { money = 150 } -- for finishing the tutorial, once
 local LESSONS = { offered = true, begun = true, done = true }
 
 -- The tutorial writes this and nothing else. Returns whether it was new, and pays for "done" the first time.
@@ -369,7 +357,6 @@ function Profile.lesson(userId: number, step: string): (boolean, Shop.Profile)
 			now.tutorial.paid = true
 			wake(now)
 			give(now, news(now), nil, nil, Profile.Lesson.money)
-			climb(now, Profile.Lesson.xp)
 		end
 		return true
 	end)

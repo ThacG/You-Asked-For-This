@@ -273,8 +273,7 @@ function IndexView.new(gui: ScreenGui, act: Act): View
 			local dark = Kit.box(large, 48, 4, 84, 96, DARK, 18)
 			dark.Rotation = -3
 			Kit.text(dark, WORDS.Unknown, 0, 0, 84, 96, 34, CUT.White, CENTER, Kit.HAND)
-			local gain = Index.Prizes[spot.rank]
-			table.insert(list, { WORDS.Prize, `{Kit.money(gain.money)} + {gain.xp} XP` })
+			table.insert(list, { WORDS.Prize, Kit.money(Index.Prizes[spot.rank]) })
 			line.Text = (WORDS.How :: any)[kind]
 		end
 		title.TextSize = Kit.size(title.Text, 268, 24)

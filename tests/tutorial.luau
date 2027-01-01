@@ -589,12 +589,12 @@ return function(theatre: any, common: any, tutorial: any): string
 		play(here, ann, stage); here.run(5)
 		ok(here.Service.state(ann).over, `stands at {task_(here, ann)}`)
 		local view = here.view(ann)
-		eq(view.reward.money, here.Lesson.Reward.money); eq(view.reward.xp, here.Lesson.Reward.xp); eq(view.over, true); eq(view.word, "ROBOT"); eq(view.about, "Known")
+		eq(view.reward.money, here.Lesson.Reward.money); eq(view.reward.xp, nil); eq(view.over, true); eq(view.word, "ROBOT"); eq(view.about, "Known")
 		for room = 1, 6 do
 			ok(stage.doors[room])
 		end
 		local now = profile(here, 1)
-		eq(now.tutorial.done, true); eq(now.tutorial.room, nil); ok(now.extra >= 150); ok(now.xp >= 50)
+		eq(now.tutorial.done, true); eq(now.tutorial.room, nil); eq(now.extra, 150); eq(now.xp, 0)
 		quiet(here)
 		-- The second time
 		here.quit(ann); here.run(1)

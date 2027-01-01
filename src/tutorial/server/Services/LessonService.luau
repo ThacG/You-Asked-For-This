@@ -119,7 +119,7 @@ local function finish(pupil: Pupil)
 		while pupil.saving do
 			task.wait(0.1)
 		end
-		pupil.reward = if new == nil then { late = true } elseif new then { money = Lesson.Reward.money, xp = Lesson.Reward.xp } else { again = true }
+		pupil.reward = if new == nil then { late = true } elseif new then { money = Lesson.Reward.money } else { again = true }
 		show(pupil)
 	end)
 end

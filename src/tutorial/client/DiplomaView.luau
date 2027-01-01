@@ -53,7 +53,7 @@ function DiplomaView.new(gui: ScreenGui, name: string, go: () -> ()): View
 		draw = function(reward) -- nil until the server has written it down
 			pay.base.Visible = reward ~= nil
 			if reward then
-				local words = if reward.money then `{string.format(WORDS.Reward, Kit.money(reward.money))}   {string.format(WORDS.Xp, reward.xp or 0)}` elseif reward.late then WORDS.Late else WORDS.Again
+				local words = if reward.money then string.format(WORDS.Reward, Kit.money(reward.money)) elseif reward.late then WORDS.Late else WORDS.Again
 				money.Text, money.TextSize = words, Kit.size(words, 392, 22)
 			end
 		end,

@@ -184,7 +184,7 @@ Text.Diploma = {
 		{ "Contract", "DAILY is one odd job, new every day." },
 		{ "Clock", "TIME CLOCK has a stamp and parcels for you." },
 	},
-	Reward = "FIRST PAY: %s", Xp = "+%d XP", Again = "Good as new! The first pay comes only once.", Late = "The printer is stuck. Your pay comes next time.",
+	Reward = "FIRST PAY: %s", Again = "Good as new! The first pay comes only once.", Late = "The printer is stuck. Your pay comes next time.",
 	Go = "TO THE LOBBY", Going = "ON THE WAY...",
 	Bye = { text = "I am so proud. I think there is dust in my eyes. All nine of them. No, two.", mood = "Happy" } :: Line,
 }

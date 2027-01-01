@@ -26,9 +26,7 @@ export type View = { id: string, open: { Seen }, locked: { number } } -- locked:
 
 local Index = {}
 
-Index.Prizes = { -- once for each new entry, by its rarity
-	{ xp = 20, money = 10 }, { xp = 30, money = 20 }, { xp = 50, money = 40 }, { xp = 90, money = 80 }, { xp = 150, money = 150 }, { xp = 300, money = 300 },
-} :: { { xp: number, money: number } }
+Index.Prizes = { 10, 20, 40, 80, 150, 300 } -- money, once for each new entry, by its rarity. Experience only comes from work, see Levels
 Index.PageSell, Index.MostSell = 0.02, 0.3 -- each full page, and all of them together
 Index.PlaceLuck = 0.1 -- a full page of a place: this much more often a find there is one rarity better
 Index.Mutating = { { 0.25, 0.06 }, { 0.5, 0.12 }, { 0.75, 0.18 }, { 1, 0.25 } } -- share of all mutations, and how much likelier they become
@@ -221,9 +219,9 @@ function Index.share(book: Book, id: string?): number
 	return if of > 0 then have / of else 0
 end
 
-function Index.prize(id: string): { xp: number, money: number }
+function Index.prize(id: string): number
 	local row = Index.Rows[id]
-	return if row then Index.Prizes[row.rank] else { xp = 0, money = 0 }
+	return if row then Index.Prizes[row.rank] else 0
 end
 
 -- What a book is good for right now.

@@ -18,7 +18,7 @@ local CENTER, LEFT, RIGHT = Enum.TextXAlignment.Center, Enum.TextXAlignment.Left
 local WORDS = OfficeText.Clock
 local STEEL, DARK, CARD = hex("2F7F80"), hex("17575B"), hex("F7DE9A")
 
-export type Reward = { money: number, xp: number?, supplies: { [string]: number }?, item: string? }
+export type Reward = { money: number, supplies: { [string]: number }?, item: string? }
 export type Parcel = { need: number, state: "wait" | "ready" | "open", reward: Reward }
 export type Card = { at: number, stamped: boolean, full: number } -- at: how many days have a stamp. stamped: today has one. full: finished cards
 export type State = { left: number, card: Card, rewards: { Reward }, played: number, parcels: { Parcel } } -- left: seconds of this day. played: seconds today
@@ -39,9 +39,6 @@ function ClockView.words(reward: Reward): string
 	local list = {}
 	if reward.money > 0 then
 		table.insert(list, `+{Kit.money(reward.money)}`)
-	end
-	if reward.xp and reward.xp > 0 then
-		table.insert(list, `+{reward.xp} XP`)
 	end
 	for id, count in reward.supplies or {} do
 		local item = Shop.get(id)
@@ -312,7 +309,7 @@ function ClockView.example(gui: ScreenGui): View
 	local view = ClockView.new(gui, { close = function() end, punch = function() end, parcel = function() end })
 	local parcels: { Parcel } = {}
 	for i, minutes in { 5, 10, 20, 30, 45, 60, 90, 120 } do
-		parcels[i] = { need = minutes * 60, state = if i < 3 then "open" elseif i < 5 then "ready" else "wait", reward = { money = 10 + i * 10, xp = 20 } }
+		parcels[i] = { need = minutes * 60, state = if i < 3 then "open" elseif i < 5 then "ready" else "wait", reward = { money = 10 + i * 10 } }
 	end
 	view.show(true)
 	view.draw({

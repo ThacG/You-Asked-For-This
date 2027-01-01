@@ -143,7 +143,7 @@ Roblox's own analytics, shown in Creator Hub. No names and nothing personal.
 
 | Reward | For |
 | --- | --- |
-| Money and experience at once | Every new entry, more for rarer ones |
+| Money at once | Every new entry, more for rarer ones |
 | +2% on every sale, up to +30% | Every full page |
 | +10% better finds in that place | The full page of a place |
 | Slightly more mutations, up to +25% | 25, 50, 75 and 100% of all mutations |
