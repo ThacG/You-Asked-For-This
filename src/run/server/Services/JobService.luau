@@ -22,6 +22,14 @@ local function add(id: string, fail: boolean?)
 	end
 end
 
+-- The sign that says Lead, only as long as nobody does.
+local function offer(part: BasePart, on: boolean)
+	local prompt = part:FindFirstChildOfClass("ProximityPrompt")
+	if prompt then
+		prompt.Enabled = on
+	end
+end
+
 function Service.Remove(p: Player, down: boolean)
 	if not ctx then
 		return
@@ -30,6 +38,7 @@ function Service.Remove(p: Player, down: boolean)
 		add("Clean", true)
 	end
 	if ctx.intern and ctx.intern.who == p then
+		offer(ctx.intern.part, true) -- somebody else may lead them
 		ctx.intern = nil
 	end
 	if ctx.feeder == p then
@@ -144,6 +153,7 @@ local function build(r: any)
 		end, Vector3.new(3, 3, 3))
 	elseif id == "Intern" then
 		pickup(id, "Intern", "Lost intern", "Lead", function(p, part)
+			offer(part, false)
 			ctx.intern = { part = part, who = p, planAt = 0, cry = 0, stepAt = workspace:GetServerTimeNow(), panic = 0 }
 			part:SetAttribute("DepthLabel", "Intern")
 		end, Vector3.new(2, 4, 1.5))
@@ -237,7 +247,7 @@ local function escort(now: number, a: any)
 		add("Intern")
 		return
 	end
-	if not a.path or (u - x) ^ 2 + (v - z) ^ 2 < 3 ^ 2 then
+	if not a.path or (u - x) ^ 2 + (v - z) ^ 2 < 5.5 ^ 2 then
 		return
 	end
 	local distance, at = dt * Jobs.Walk, { x = x, z = z }
