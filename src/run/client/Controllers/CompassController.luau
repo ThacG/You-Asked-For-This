@@ -224,6 +224,14 @@ local function draw(dt: number)
 			(one.set :: any)(if mate.d then Kit.RED else MATES[((seat or 1) - 1) % #MATES + 1], if mate.d then "Bang" else "Person")
 		end
 	end
+	local job = me:GetAttribute("CompassJob") -- the nosy compass from the shop
+	local spot = if type(job) == "string" then string.split(job, ",") else {}
+	local x, y, z = tonumber(spot[1]), tonumber(spot[2]), tonumber(spot[3])
+	if x and y and z then
+		local turn, far, level = aim(Vector3.new(x, y, z))
+		local one = put("Job", "Lamp", turn, Compass.far(far), level);
+		(one.set :: any)(Kit.YELLOW, "Tick")
+	end
 	local now = workspace:GetServerTimeNow()
 	for i, ping in known.pings or {} do
 		if ping.e > now then

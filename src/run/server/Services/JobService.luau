@@ -95,6 +95,19 @@ function Service.Unload()
 	Tools.Photo = nil
 end
 
+-- The nearest place where a side job can go on right now, for the nosy compass. Whatever is carried, led or done has no press left.
+function Service.Nearest(from: Vector3): Vector3?
+	local best: Vector3?, least = nil, Jobs.Nose
+	for _, part in if ctx then ctx.spots or {} else {} do
+		local prompt = part:IsDescendantOf(workspace) and part:FindFirstChildOfClass("ProximityPrompt")
+		local gap = (part.Position - from).Magnitude
+		if prompt and prompt.Enabled and gap < least then
+			best, least = part.Position, gap
+		end
+	end
+	return best
+end
+
 local function pickup(id: string, name: string, label: string, action: string, on: (Player, BasePart) -> (), size: Vector3?): BasePart?
 	size = size or Vector3.new(1.6, 1.6, 1.6)
 	local deep = if name == "Machine" or name == "ParcelDesk" then (size :: Vector3).Z else nil -- these stand against a wall
@@ -106,6 +119,7 @@ local function pickup(id: string, name: string, label: string, action: string, o
 	World.prompt(ctx, part, label, action, if id == "Maintenance" then 2 else 0.35, function(p)
 		on(p, part)
 	end)
+	table.insert(ctx.spots, part)
 	return part
 end
 
@@ -190,6 +204,7 @@ local function build(r: any)
 	elseif id == "Safe" then
 		local site = DepthMap.take(ctx.sites, false, 3)
 		local safe = World.part(ctx, "Safe", site, Vector3.new(3, 3, 3), "Safe")
+		table.insert(ctx.spots, safe)
 		World.code(ctx, safe, "Safe", Print.code(ctx.sheet.seed + 29, r.need), function(correct)
 			r.have = correct
 			if correct == r.need then
@@ -235,6 +250,7 @@ function Service.Load(context: any)
 		return
 	end
 	ctx.jobs, previous = jobs, if daily then previous else jobs.key
+	ctx.spots = {}
 	for _, r in ctx.jobs.list do
 		build(r)
 	end
