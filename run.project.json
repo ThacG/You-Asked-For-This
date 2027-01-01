@@ -46,7 +46,7 @@
           "Icons": {
             "$path": "src/lobby/client/Icons.luau"
           }, "Faces": { "$path": "src/lobby/client/Faces.luau" },
-          "SettingsView": {
+          "ThumbView": { "$path": "src/lobby/client/ThumbView.luau" }, "SettingsView": {
             "$path": "src/lobby/client/SettingsView.luau"
           },
           "Obey": {

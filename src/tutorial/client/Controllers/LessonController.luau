@@ -33,7 +33,7 @@ local function fill(line: string): string
 	local once = { Sprint = Settings.of(me, "Sprint") == "Toggle", Sneak = Settings.of(me, "Sneak") == "Toggle" }
 	return Text.fill(line, device, once, function(code)
 		local ok, name = pcall(function()
-			return if device == "Keyboard" then Keys.told(code) else UserInputService:GetStringForKeyCode((Enum.KeyCode :: any)[code])
+			return Keys.told(code)
 		end)
 		return if ok then name else ""
 	end)

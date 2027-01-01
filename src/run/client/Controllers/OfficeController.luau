@@ -54,7 +54,7 @@ function OfficeController.Start()
 	Ui.make("UICorner", { CornerRadius = UDim.new(0, 5) }, tag)
 	local function input()
 		local kind = UserInputService.PreferredInput
-		tag.Visible, tag.Text = kind ~= Enum.PreferredInput.Touch, if kind == Enum.PreferredInput.Gamepad then ">" else Keys.name("KeySettings")
+		tag.Visible, tag.Text = kind ~= Enum.PreferredInput.Touch, if kind == Enum.PreferredInput.Gamepad then Keys.sign("PadMain") else Keys.name("KeySettings")
 		tag.Size, tag.TextSize = UDim2.fromOffset(if #tag.Text > 2 then 44 else 22, 18), if #tag.Text > 5 then 10 else 13
 	end
 	UserInputService:GetPropertyChangedSignal("PreferredInput"):Connect(input)
@@ -64,14 +64,14 @@ function OfficeController.Start()
 	context.Name = "RunOffice"
 	for key, act in {
 		["KeySettings"] = handle.toggle,
-		[Enum.KeyCode.DPadRight :: any] = function() -- only opens: inside, the same button pushes a slider. B closes.
+		["PadMain"] = function() -- only opens: inside, the same button pushes a slider. B closes.
 			if not GuiService.SelectedObject then -- on another screen it moves between the buttons
 				handle.set(true)
 			end
 		end,
 	} do
 		local action = Instance.new("InputAction")
-		action.Name, action.Type = if type(key) == "string" then key else "SettingsPad", Enum.InputActionType.Bool
+		action.Name, action.Type = key, Enum.InputActionType.Bool
 		Keys.attach(action, key)
 		action.Pressed:Connect(act)
 		action.Parent = context

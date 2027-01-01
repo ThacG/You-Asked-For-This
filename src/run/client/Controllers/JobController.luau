@@ -237,7 +237,7 @@ function Controller.Attach(gui: ScreenGui)
 	end
 	State.on({ "SmallPrint", "Phase" }, Controller.Draw)
 	Input.InputBegan:Connect(function(key, used)
-		if not used and panel.Visible and (key.KeyCode == Enum.KeyCode.DPadLeft or key.KeyCode == Keys.code("KeyPrint") and not game:GetService("Players").LocalPlayer:GetAttribute("SettingsOpen")) then
+		if not used and panel.Visible and (key.KeyCode == Keys.code("PadSide") or key.KeyCode == Keys.code("KeyPrint")) and not game:GetService("Players").LocalPlayer:GetAttribute("SettingsOpen") then
 			toggle()
 		end
 	end)

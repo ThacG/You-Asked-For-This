@@ -12,6 +12,7 @@ local Pieces = require(Run:WaitForChild("DepthPieces"))
 local HandsController = require(script.Parent:WaitForChild("HandsController"))
 local PhotoController = require(script.Parent:WaitForChild("PhotoController"))
 local State = require(script.Parent.Parent:WaitForChild("State"))
+local Keys = require(game:GetService("ReplicatedStorage"):WaitForChild("Common"):WaitForChild("Client"):WaitForChild("Keys"))
 local Kit = require(script.Parent.Parent:WaitForChild("Kit"))
 local Sfx = require(script.Parent.Parent:WaitForChild("Sfx"))
 local Fx = require(script.Parent.Parent:WaitForChild("Fx"))
@@ -279,11 +280,11 @@ function Controller.Attach(gui: ScreenGui)
 	Input.InputBegan:Connect(function(input, processed)
 		if processed or me:GetAttribute("SettingsOpen") then
 			return
-		elseif input.UserInputType == Enum.UserInputType.MouseButton1 or input.KeyCode == Enum.KeyCode.ButtonR2 then
+		elseif input.UserInputType == Enum.UserInputType.MouseButton1 or input.KeyCode == Keys.code("PadTool") then
 			fire()
-		elseif camera(held()) and (input.UserInputType == Enum.UserInputType.MouseButton2 or input.KeyCode == Enum.KeyCode.ButtonL2) then
+		elseif camera(held()) and (input.UserInputType == Enum.UserInputType.MouseButton2 or input.KeyCode == Keys.code("PadAim")) then
 			PhotoController.Toggle()
-		elseif input.KeyCode == Enum.KeyCode.ButtonR3 then
+		elseif input.KeyCode == Keys.code("PadZoom") then
 			PhotoController.Zoom()
 		end
 	end)

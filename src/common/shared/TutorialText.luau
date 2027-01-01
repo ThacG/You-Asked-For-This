@@ -15,7 +15,7 @@ Text.Ways = {
 	Look = { Keyboard = "Hold the right mouse button and move.", Gamepad = "Use the right stick.", Touch = "Slide your right thumb." },
 	Use = { Keyboard = "Press %E.", Gamepad = "Press %ButtonX.", Touch = "Tap the tag." },
 	Jump = { Keyboard = "Press %Space.", Gamepad = "Press %ButtonA.", Touch = "Tap the jump button." },
-	Sprint = { Keyboard = "Hold %LeftShift.", Gamepad = "Push the left stick in.", Touch = "Tap SPRINT.", once = "Press %LeftShift." },
+	Sprint = { Keyboard = "Hold %LeftShift.", Gamepad = "Press %ButtonL3.", Touch = "Tap SPRINT.", once = "Press %LeftShift." },
 	Sneak = { Keyboard = "Hold %C.", Gamepad = "Press %ButtonB.", Touch = "Tap SNEAK.", once = "Press %C." },
 	Pocket = { Keyboard = "Press %One.", Gamepad = "Press %ButtonR1.", Touch = "Tap the pocket." },
 	Drop = { Keyboard = "Press %G.", Gamepad = "Press %DPadDown.", Touch = "Tap DROP." },
@@ -23,8 +23,10 @@ Text.Ways = {
 
 local NAMES = {
 	Space = "SPACE", LeftShift = "SHIFT", LeftControl = "CTRL", One = "1", RightShift = "R SHIFT", RightControl = "R CTRL", LeftAlt = "ALT", RightAlt = "R ALT",
-	Insert = "INS", Delete = "DEL", Home = "HOME", End = "END", PageUp = "PG UP", PageDown = "PG DN", DPadDown = "DOWN on the pad",
-	ButtonA = "A", ButtonB = "B", ButtonX = "X", ButtonY = "Y", ButtonR1 = "RB", ButtonL1 = "LB",
+	Insert = "INS", Delete = "DEL", Home = "HOME", End = "END", PageUp = "PG UP", PageDown = "PG DN",
+	DPadDown = "DOWN on the pad", DPadUp = "UP on the pad", DPadLeft = "LEFT on the pad", DPadRight = "RIGHT on the pad",
+	ButtonA = "A", ButtonB = "B", ButtonX = "X", ButtonY = "Y", ButtonRB = "RB", ButtonLB = "LB", ButtonRT = "RT", ButtonLT = "LT", ButtonRS = "RIGHT STICK", ButtonLS = "LEFT STICK",
+	ButtonR1 = "R1", ButtonL1 = "L1", ButtonR2 = "R2", ButtonL2 = "L2", ButtonR3 = "RIGHT STICK", ButtonL3 = "LEFT STICK", -- PlayStation from here
 	ButtonCross = "CROSS", ButtonCircle = "CIRCLE", ButtonSquare = "SQUARE", ButtonTriangle = "TRIANGLE",
 } :: { [string]: string }
 
@@ -42,7 +44,7 @@ function Text.fill(line: string, device: Device, once: { [string]: boolean }?, n
 			return nil
 		end
 		local words = if device == "Keyboard" and way.once and once and once[id] then way.once else (way :: any)[device]
-		return (string.gsub(words, "%%(%a+)", function(code)
+		return (string.gsub(words, "%%(%w+)", function(code)
 			return Text.key(code, if name then name(code) else nil)
 		end))
 	end))

@@ -158,7 +158,7 @@ end
 
 local function leaving(): string
 	local input = UserInputService.PreferredInput
-	return if input == Enum.PreferredInput.Touch then "Tap the green button when all are ready" elseif input == Enum.PreferredInput.Gamepad then "Press X at the green button when ready" else `Press {Keys.name("KeyUse")} at the green button when ready`
+	return if input == Enum.PreferredInput.Touch then "Tap the green button when all are ready" elseif input == Enum.PreferredInput.Gamepad then `Press {Keys.name("PadUse")} at the green button when ready` else `Press {Keys.name("KeyUse")} at the green button when ready`
 end
 
 -- What to do for the task right now.
@@ -471,23 +471,23 @@ local function drawCarry(phase: string)
 	end
 	local now = items[slotNow]
 	local loose = now ~= nil and phase == "Contract" and not (me and me.aboard)
-	local key = if keys == Enum.PreferredInput.KeyboardAndMouse then `   G drops it, {slotNow} puts it away` elseif keys == Enum.PreferredInput.Gamepad then "   ▼ drops it" else "   Tap it to put it away"
+	local key = if keys == Enum.PreferredInput.KeyboardAndMouse then `   {Keys.name("KeyDrop")} drops it, {Keys.name("KeySlot" .. math.max(1, slotNow))} puts it away` elseif keys == Enum.PreferredInput.Gamepad then `   {Keys.sign("PadDrop")} drops it` else "   Tap it to put it away"
 	local kit, out = ToolController.Kit() -- borrowed from the rack. It is in the hand when no pocket is in use
 	local tool = if out and kit then Tools.List[kit] else nil
 	held.Visible = (now ~= nil or tool ~= nil) and not both.Visible and phase == "Contract"
-	held.Text = if now then Mutations.rich(RunConfig.Loot[now.kind].name, now.kind, now.m) .. (if loose then key else "") elseif tool then tool.name .. ": " .. string.lower(tool.tip or "") .. (if keys == Enum.PreferredInput.KeyboardAndMouse then "   G puts it down" else "") else ""
+	held.Text = if now then Mutations.rich(RunConfig.Loot[now.kind].name, now.kind, now.m) .. (if loose then key else "") elseif tool then tool.name .. ": " .. string.lower(tool.tip or "") .. (if keys == Enum.PreferredInput.KeyboardAndMouse then `   {Keys.name("KeyDrop")} puts it down` else "") else ""
 	bothName.Text = if burden then prize(burden) else ""
 	local brolly = burden == "Umbrella" -- the two things with a key of their own
 	local chart = burden == "TreasureMap" and player:GetAttribute("Light") ~= nil or player:GetAttribute("MapOpen") ~= nil
 	spreadButton.Visible = brolly or chart
 	bothName.Size = UDim2.fromOffset(if spreadButton.Visible then 110 else 184, 28) -- up to the first button
 	bothNote.Text = if chart then (if onCross() then "Fold it and dig." elseif player:GetAttribute("MapOpen") then "Fold it to run." else "Open it to read.") elseif brolly then "Arms full." else "Arms full. No sprinting."
-	spreadButton.Text = (if player:GetAttribute("MapOpen") then "FOLD" elseif player:GetAttribute("Glide") then "SHUT" else "OPEN") .. (if keys == Enum.PreferredInput.KeyboardAndMouse then " F" elseif keys == Enum.PreferredInput.Gamepad then " Y" else "")
-	dropButton.Text = if keys == Enum.PreferredInput.KeyboardAndMouse then "DROP G" elseif keys == Enum.PreferredInput.Gamepad then "DROP ▼" else "DROP"
+	spreadButton.Text = (if player:GetAttribute("MapOpen") then "FOLD" elseif player:GetAttribute("Glide") then "SHUT" else "OPEN") .. (if keys == Enum.PreferredInput.KeyboardAndMouse then ` {Keys.name("KeyOther")}` elseif keys == Enum.PreferredInput.Gamepad then ` {Keys.sign("PadOther")}` else "")
+	dropButton.Text = if keys == Enum.PreferredInput.KeyboardAndMouse then `DROP {Keys.name("KeyDrop")}` elseif keys == Enum.PreferredInput.Gamepad then `DROP {Keys.sign("PadDrop")}` else "DROP"
 	local points = player:GetAttribute("CanPoint") ~= nil and phase == "Contract" and not watching and not HudController.ShelfOpen
 	pointTouch.base.Visible = points and keys == Enum.PreferredInput.Touch
 	pointKey.Visible = points and keys ~= Enum.PreferredInput.Touch
-	pointKey.Text = if keys == Enum.PreferredInput.Gamepad then "POINT ▶" else "POINT R"
+	pointKey.Text = if keys == Enum.PreferredInput.Gamepad then `POINT {Keys.sign("PadMain")}` else `POINT {Keys.name("KeyThird")}`
 	dropTouch.base.Visible = (loose or tool ~= nil) and not watching and not HudController.ShelfOpen and not both.Visible and keys == Enum.PreferredInput.Touch
 end
 
@@ -793,17 +793,17 @@ local function bindHands()
 	local function turn(by: number)
 		pick((using() + by) % (pockets() + 1))
 	end
-	bind("Drop", { "KeyDrop", Enum.KeyCode.DPadDown }, function()
+	bind("Drop", { "KeyDrop", "PadDrop" }, function()
 		if State.get("Phase") == "Contract" and not HudController.ShelfOpen and (Players.LocalPlayer:GetAttribute("Holding") or Players.LocalPlayer:GetAttribute("Carrying") or Players.LocalPlayer:GetAttribute("TaskBag")) then
 			drop()
 		end
 	end)
-	bind("Spread", { "KeyOther", Enum.KeyCode.ButtonY }, function()
+	bind("Spread", { "KeyOther", "PadOther" }, function()
 		if State.get("Phase") == "Contract" and not HudController.ShelfOpen and (Players.LocalPlayer:GetAttribute("Carrying") == "Umbrella" or Players.LocalPlayer:GetAttribute("Carrying") == "TreasureMap") then
 			spread()
 		end
 	end)
-	bind("Point", { "KeyThird", Enum.KeyCode.DPadRight }, function()
+	bind("Point", { "KeyThird", "PadMain" }, function()
 		if State.get("Phase") == "Contract" and not HudController.ShelfOpen and Players.LocalPlayer:GetAttribute("CanPoint") and not (UserInputService.PreferredInput == Enum.PreferredInput.Gamepad and (Players.LocalPlayer:GetAttribute("Snowball") or Players.LocalPlayer:GetAttribute("Call"))) then -- the same button says Mm-hm
 			point()
 		end
@@ -815,13 +815,13 @@ local function bindHands()
 			end
 		end)
 	end
-	bind("Torch", { "KeyTorch", Enum.KeyCode.DPadUp }, function()
+	bind("Torch", { "KeyTorch", "PadTorch" }, function()
 		MoodController.Torch()
 	end)
-	bind("Before", { Enum.KeyCode.ButtonL1 }, function()
+	bind("Before", { "PadBefore" }, function()
 		turn(-1)
 	end)
-	bind("After", { Enum.KeyCode.ButtonR1 }, function()
+	bind("After", { "PadAfter" }, function()
 		turn(1)
 	end)
 	context.Parent = gui

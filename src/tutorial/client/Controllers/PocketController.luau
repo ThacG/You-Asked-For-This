@@ -56,7 +56,7 @@ function PocketController.Start()
 
 	local context = Instance.new("InputContext")
 	context.Name = "Pockets"
-	for name, entry in { Slot = { act = slot, keys = { "KeySlot1", Enum.KeyCode.ButtonR1, Enum.KeyCode.ButtonL1 } }, Drop = { act = drop, keys = { "KeyDrop", Enum.KeyCode.DPadDown } } } :: { [string]: any } do
+	for name, entry in { Slot = { act = slot, keys = { "KeySlot1", "PadAfter", "PadBefore" } }, Drop = { act = drop, keys = { "KeyDrop", "PadDrop" } } } :: { [string]: any } do
 		local action = Instance.new("InputAction")
 		action.Name, action.Type = name, Enum.InputActionType.Bool
 		for _, key in entry.keys do

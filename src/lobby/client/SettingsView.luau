@@ -10,6 +10,7 @@ local Settings = require(ReplicatedStorage:WaitForChild("Common"):WaitForChild("
 local Keys = require(ReplicatedStorage.Common:WaitForChild("Client"):WaitForChild("Keys"))
 local TutorialText = require(ReplicatedStorage.Common:WaitForChild("TutorialText"))
 local Kit = require(script.Parent:WaitForChild("Kit"))
+local ThumbView = require(script.Parent:WaitForChild("ThumbView"))
 local Ui = require(script.Parent:WaitForChild("Ui"))
 
 local SettingsView = {}
@@ -23,6 +24,7 @@ export type Data = {
 	change: (id: string, value: any) -> (), -- at once, at every step of a slider
 	send: (id: string, value: any) -> (), -- at most four times a second for each setting
 	close: () -> (),
+	thumbs: (() -> ())?, -- opens what moves the thumb buttons
 }
 export type View = { show: (boolean) -> (), draw: () -> (), pick: (string) -> (), panel: Frame }
 type Row = { base: Frame, draw: () -> () }
@@ -33,9 +35,19 @@ local LINES = {
 	Picture = "We can change the picture, not the view.",
 	Comfort = "Your comfort is our second highest cost.",
 	Controls = "Please keep your hands on the job at all times.",
-	Keys = "For keyboards. Choose a key, then press the new one.",
+	Keys = "Choose a key, then press the new one.",
 	Players = "Colleagues can be turned down, not off.",
 } :: { [string]: string }
+-- The section Keys looks different on every device, and only its keys are called keys.
+local function device(): (string, string, string)
+	local with = UserInputService.PreferredInput
+	if with == Enum.PreferredInput.Gamepad then
+		return "Pad", "BUTTONS", "Choose a button, then press the new one."
+	elseif with == Enum.PreferredInput.Touch then
+		return "Spot", "BUTTONS", "Your thumbs, your rules."
+	end
+	return "Key", "KEYS", LINES.Keys
+end
 local WHERE = { Run = "During a run.", Lobby = "In the lobby." } :: { [string]: string }
 
 function SettingsView.new(gui: ScreenGui, data: Data): View
@@ -204,9 +216,12 @@ function SettingsView.new(gui: ScreenGui, data: Data): View
 		end
 	end
 
-	-- A keycap. Press it, then the new key. Whoever had that key before gets the old one, so no key ever does two things.
+	-- A keycap, or a button of a controller. Press it, then the new one. Whoever had that before gets the old one, so none ever does two things.
 	local function keycap(base: Frame, setting: Settings.Setting): () -> ()
-		local waiting_ = false
+		local waiting_, pad = false, setting.kind == "Pad"
+		local function face(name: string): string
+			return Keys.word((Enum.KeyCode :: any)[name])
+		end
 		local cap: Kit.Press
 		local function put(new: string)
 			local old, other = data.read(setting.id), Settings.holder(data.read, new)
@@ -215,7 +230,7 @@ function SettingsView.new(gui: ScreenGui, data: Data): View
 			end
 			if other then
 				change(other, old)
-				hint.Text = `{(Settings.get(other) :: any).name} is now {Keys.word((Enum.KeyCode :: any)[old])}. They have swapped.`
+				hint.Text = `{(Settings.get(other) :: any).name} is now {face(old)}. They have swapped.`
 			else
 				hint.Text = "Noted. We have told your fingers."
 			end
@@ -224,39 +239,48 @@ function SettingsView.new(gui: ScreenGui, data: Data): View
 		cap = Kit.press(base, "", LEFT, 7, 172, ROW - 16, CUT.White, CUT.Ink, 20, function()
 			waiting_ = true
 			draw()
-			hint.Text = `Press the new key for {setting.name}. Escape leaves it as it is.`
-			Keys.ask(function(name, why)
+			hint.Text = if pad then `Press the new button for {setting.name}. Wait, and it stays as it is.` else `Press the new key for {setting.name}. Escape leaves it as it is.`
+			Keys.ask(setting.kind, function(name, why)
 				waiting_ = false
 				if name then
 					put(name)
 				elseif why == "Taken" then
-					hint.Text = "Roblox needs that key itself. Please take another one."
+					hint.Text = if pad then "That button is taken by Roblox. Please use another one." else "Roblox needs that key itself. Please take another one."
 				else
 					explain(setting)
 				end
 				if base.Parent then
 					draw()
+					if pad then
+						GuiService.SelectedObject = cap.key
+					end
 				end
 			end)
 		end)
 		cap.key.Name = setting.id
 		cap.key:SetAttribute("Sfx", "PencilTick")
 		watch(cap.key, setting)
-		local usual = (Enum.KeyCode :: any)[setting.default]
-		local back = Kit.press(base, `BACK TO {Keys.word(usual)}`, LEFT + 184, 7, 168, ROW - 16, CUT.Grey, CUT.Ink, 16, function()
+		local back = Kit.press(base, `BACK TO {face(setting.default)}`, LEFT + 184, 7, 168, ROW - 16, CUT.Grey, CUT.Ink, 16, function()
 			put(setting.default)
 			draw()
 		end)
 		back.key.Name = `{setting.id}Back`
 		return function()
 			local now = data.read(setting.id)
-			cap.set(true, if waiting_ then "PRESS A KEY" else Keys.word((Enum.KeyCode :: any)[now]), if waiting_ then CUT.Sun else CUT.White)
+			cap.set(true, if waiting_ then (if pad then "PRESS IT" else "PRESS A KEY") else face(now), if waiting_ then CUT.Sun else CUT.White)
 			back.base.Visible = now ~= setting.default
 		end
 	end
 
+	local function rename()
+		local _, called = device()
+		local label = (tabs.keys.Keys :: any):FindFirstChild("Word", true) :: TextLabel
+		label.Text = called
+	end
 	local function fill(id: string)
 		Keys.cancel()
+		local kind, _, line = device()
+		rename()
 		tabs.set(id)
 		for _, row in rows do
 			row.base:Destroy()
@@ -279,7 +303,7 @@ function SettingsView.new(gui: ScreenGui, data: Data): View
 			table.insert(rows, { base = base, draw = function() end })
 		end
 		for _, setting in Settings.List do
-			if setting.section ~= id then
+			if setting.section ~= id or setting.kind == "Spot" or (id == "Keys" and setting.kind ~= kind) then
 				continue
 			end
 			local base = make("Frame", { Name = setting.id, Position = UDim2.fromOffset(4, #rows * ROW), Size = UDim2.fromOffset(608, ROW), BackgroundTransparency = 1 }, roll)
@@ -302,8 +326,21 @@ function SettingsView.new(gui: ScreenGui, data: Data): View
 			end
 			table.insert(rows, { base = base, draw = paint })
 		end
+		if id == "Keys" and kind == "Spot" then
+			local base = make("Frame", { Name = "Thumbs", Position = UDim2.fromOffset(4, 0), Size = UDim2.fromOffset(608, ROW), BackgroundTransparency = 1 }, roll)
+			Kit.text(base, "THUMB BUTTONS", 2, 2, LEFT - 16, ROW - 4, 20, CUT.Ink, nil, Kit.COMIC)
+			Kit.box(base, 0, ROW - 2, 604, 2, Color3.fromHex("9DB8C0")).BackgroundTransparency = 0.35
+			Kit.press(base, "MOVE THEM", LEFT, 7, 172, ROW - 16, CUT.Sun, CUT.Ink, 20, function()
+				if data.thumbs then
+					data.thumbs()
+				end
+			end).key.Name = "MoveThumbs"
+			local note = Kit.text(base, "Sprint, sneak, drop, torch and point. Move them anywhere and choose their size. Jump and the walking stick belong to Roblox.", 2, ROW + 8, 600, 70, 17, Kit.SLATE, nil, Kit.PLAIN)
+			note.TextWrapped, note.TextYAlignment, note.TextTruncate = true, Enum.TextYAlignment.Top, Enum.TextTruncate.None
+			table.insert(rows, { base = base, draw = function() end })
+		end
 		roll.CanvasSize, roll.CanvasPosition = UDim2.fromOffset(0, #rows * ROW), Vector2.zero
-		hint.Text = LINES[id] or ""
+		hint.Text = if id == "Keys" then line else LINES[id] or ""
 		draw()
 	end
 
@@ -356,6 +393,17 @@ function SettingsView.new(gui: ScreenGui, data: Data): View
 		end
 	end
 	pick(current)
+	local changed = UserInputService:GetPropertyChangedSignal("PreferredInput"):Connect(function()
+		if current == "Keys" then
+			pick(current)
+		else
+			rename()
+			tabs.set(current)
+		end
+	end)
+	gui.Destroying:Once(function()
+		changed:Disconnect()
+	end)
 	if Players.LocalPlayer then
 		Ui.focus(panel, function()
 			return tabs.keys[current]
@@ -379,9 +427,30 @@ export type Handle = { set: (boolean) -> (), toggle: () -> (), shown: () -> bool
 -- Everything a place needs. changed is told when the form opens and closes.
 function SettingsView.attach(place: "Lobby" | "Run", changed: ((boolean) -> ())?): Handle
 	local me = Players.LocalPlayer
-	local gui = Kit.gui("SettingsUI", 12)
+	local gui, screen = Kit.gui("SettingsUI", 12), Kit.gui("ThumbsUI", 13) -- the second one measures like the HUD, without the notch
+	local function read(id: string): any
+		return Settings.of(me, id)
+	end
+	local function change(id: string, value: any)
+		me:SetAttribute("Set" .. id, value)
+	end
+	local function send(id: string, value: any)
+		local office = ReplicatedStorage:FindFirstChild("Office")
+		local remote = office and office:FindFirstChild("Settings")
+		if remote and remote:IsA("RemoteEvent") then
+			remote:FireServer(id, value)
+		end
+	end
 	local view: View
+	local away: (() -> ())? = nil -- while the thumb buttons are being moved
 	local function set(on: boolean)
+		if away then
+			away()
+			away = nil
+			if not on then
+				view.show(true) -- so that closing counts
+			end
+		end
 		if view.panel.Visible ~= on then
 			view.show(on)
 			if changed then
@@ -391,21 +460,25 @@ function SettingsView.attach(place: "Lobby" | "Run", changed: ((boolean) -> ())?
 	end
 	view = SettingsView.new(gui, {
 		place = place,
-		read = function(id)
-			return Settings.of(me, id)
-		end,
-		change = function(id, value)
-			me:SetAttribute("Set" .. id, value)
-		end,
-		send = function(id, value)
-			local office = ReplicatedStorage:FindFirstChild("Office")
-			local remote = office and office:FindFirstChild("Settings")
-			if remote and remote:IsA("RemoteEvent") then
-				remote:FireServer(id, value)
-			end
-		end,
+		read = read, change = change, send = send,
 		close = function()
 			set(false)
+		end,
+		thumbs = function()
+			view.show(false)
+			away = ThumbView.open(screen, {
+				read = read, change = function(id, value)
+					change(id, value)
+					send(id, value)
+				end,
+				close = function()
+					if away then
+						away()
+						away = nil
+					end
+					view.show(true)
+				end,
+			})
 		end,
 	})
 	me.AttributeChanged:Connect(function(name)

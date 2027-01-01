@@ -36,7 +36,7 @@
       "$className": "Folder",
       "Lobby": {
         "$path": "../../src/lobby/client",
-        "Hardware": {
+        "Thumbs": { "$path": "../../src/run/client/Thumbs.luau" }, "Hardware": {
           "$path": "../../src/run/client/Hardware.luau"
         },
         "Sfx": {

@@ -12,6 +12,7 @@ local Client = script.Parent.Parent
 local Fx = require(Client:WaitForChild("Fx"))
 local GaitController = require(script.Parent:WaitForChild("GaitController"))
 local Hardware = require(Client:WaitForChild("Hardware"))
+local Keys = require(game:GetService("ReplicatedStorage"):WaitForChild("Common"):WaitForChild("Client"):WaitForChild("Keys"))
 local Kit = require(Client:WaitForChild("Kit"))
 local Pool = require(game:GetService("ReplicatedStorage"):WaitForChild("Run"):WaitForChild("Pool"))
 local RunConfig = require(game:GetService("ReplicatedStorage"):WaitForChild("Run"):WaitForChild("RunConfig"))
@@ -395,7 +396,7 @@ local function buildTorch()
 		local input = UserInputService.PreferredInput
 		local on = dark and State.get("Phase") == "Contract"
 		touch.base.Visible, key.base.Visible = on and input == Enum.PreferredInput.Touch, on and input ~= Enum.PreferredInput.Touch
-		key.label.Text = if input == Enum.PreferredInput.Gamepad then "TORCH ▲" else "TORCH T"
+		key.label.Text = if input == Enum.PreferredInput.Gamepad then `TORCH {Keys.sign("PadTorch")}` else `TORCH {Keys.name("KeyTorch")}`
 		key.label.TextSize = 12
 		for _, button in { touch, key } do
 			button.set(not Players.LocalPlayer:GetAttribute("TorchOff"))
@@ -405,6 +406,7 @@ local function buildTorch()
 	State.on({ "Phase", "EndsAt" }, draw)
 	Players.LocalPlayer:GetAttributeChangedSignal("TorchOff"):Connect(draw)
 	UserInputService:GetPropertyChangedSignal("PreferredInput"):Connect(draw)
+	Keys.follow(draw)
 end
 
 -- A heavy step nearby. strength is 0 to 1.

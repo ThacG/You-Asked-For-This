@@ -196,6 +196,19 @@ return function(theatre: any, Shop: any, Settings: any, Passes: any, OfficeText:
 			end
 		end
 		eq(count, 16)
+		local buttons, choices = {}, 0
+		for _, setting in Settings.List do
+			if setting.kind == "Pad" then
+				assert(not buttons[setting.default], setting.id)
+				buttons[setting.default] = setting.id
+				eq(Settings.clean(setting.id, "ButtonA"), nil); eq(Settings.clean(setting.id, "E"), nil); eq(Settings.clean(setting.id, "ButtonR2"), "ButtonR2")
+			end
+		end
+		for name in Settings.Buttons do
+			choices += 1
+			assert(buttons[name], name .. " does nothing, so nobody could give it back")
+		end
+		eq(choices, 13)
 		for _, bad in { "W", "Space", "I", "Slash", "Escape", "Tab", "F9", "ButtonA", "e", "", 5, true, {} } :: { any } do
 			eq(Settings.clean("KeyUse", bad), nil)
 		end
@@ -205,6 +218,14 @@ return function(theatre: any, Shop: any, Settings: any, Passes: any, OfficeText:
 			return all[id]
 		end
 		eq(Settings.holder(read, "V"), "KeyUse"); eq(Settings.holder(read, "E"), nil); eq(Settings.holder(read, "G"), "KeyDrop"); eq(Settings.holder(read, "High"), nil)
+	end)
+	test("thumb buttons: a place on the screen, a size a thumb can hit, and no nonsense", function()
+		eq(Settings.clean("SpotSprint", ""), ""); eq(Settings.clean("SpotSprint", "850,420,100"), "850,420,100"); eq(Settings.clean("SpotSprint", "5000,0,999"), "1000,0,160"); eq(Settings.clean("SpotSprint", "1,2,3"), "1,2,70")
+		for _, bad in { "x", "1,2", "-1,2,100", "1.5,2,100", "1,2,100,4", " 1,2,100", string.rep("9", 400) .. ",1,100", 5, {}, true } :: { any } do
+			eq(Settings.clean("SpotSprint", bad), nil)
+		end
+		eq(Settings.spot(""), nil); eq(Settings.all({ SpotDrop = "100,900,120" }).SpotDrop, "100,900,120")
+		assert(#Settings.List <= 60, "the server takes 60 changes at once, and RESET ALL sends them all")
 	end)
 	test("nonsense from a client is not a setting", function()
 		for _, bad in { "loud", {}, 0 / 0, true } :: { any } do

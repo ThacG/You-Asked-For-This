@@ -61,12 +61,12 @@ end
 local function bind(gui: ScreenGui)
 	local context = Instance.new("InputContext")
 	context.Name = "Legs"
-	for name, keys in { Sprint = { "KeySprint", Enum.KeyCode.ButtonL3 }, Sneak = { "KeySneak", Keys.Spare, Enum.KeyCode.ButtonB } } :: { [string]: { any } } do
+	for name, keys in { Sprint = { "KeySprint", "PadSprint" }, Sneak = { "KeySneak", Keys.Spare, "PadSneak" } } :: { [string]: { string } } do
 		local hold, press = Instance.new("InputAction"), Instance.new("InputAction")
 		hold.Name, press.Name = name, name .. "Toggle"
 		hold.Type, press.Type = Enum.InputActionType.Bool, Enum.InputActionType.Bool
 		for _, key in keys do
-			Keys.attach(if type(key) == "string" then hold else press, key)
+			Keys.attach(if string.sub(key, 1, 3) == "Key" then hold else press, key)
 		end
 		hold.Pressed:Connect(function()
 			if Settings.of(player, name) == "Toggle" then -- the settings can make a key work by single presses

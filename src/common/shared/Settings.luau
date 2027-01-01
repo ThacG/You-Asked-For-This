@@ -3,7 +3,7 @@
 -- The server checks and saves (src/common/server/Perks), a client may show its own choice at once. Which file obeys which setting stands
 -- in docs/plans/LOBBY_SYSTEM.md.
 export type Setting = {
-	id: string, section: string, kind: "Percent" | "Number" | "Switch" | "Choice" | "Key", name: string, text: string, default: any, place: "Both" | "Run" | "Lobby",
+	id: string, section: string, kind: "Percent" | "Number" | "Switch" | "Choice" | "Key" | "Pad" | "Spot", name: string, text: string, default: any, place: "Both" | "Run" | "Lobby",
 	min: number?, max: number?, step: number?, -- Percent and Number
 	options: { { id: string, name: string } }?, -- Choice
 }
@@ -32,6 +32,17 @@ local function key(id: string, key_: string, name: string, text: string, place: 
 	return { id = id, section = "Keys", kind = "Key", name = name, text = text, default = key_, place = place }
 end
 
+-- button: the same for a controller
+local function pad(id: string, button: string, name: string, text: string, place: any): Setting
+	return { id = id, section = "Keys", kind = "Pad", name = name, text = text, default = button, place = place }
+end
+-- Where a thumb button lies on a touch screen: "" for the usual place, otherwise how far right and down in thousandths of the screen, and
+-- its size in percent, such as "850,420,100".
+local function spot(id: string, name: string): Setting
+	return { id = id, section = "Keys", kind = "Spot", name = name, text = "A thumb button. Yours to move.", default = "", place = "Run" }
+end
+Settings.Least, Settings.Most = 70, 160 -- percent
+
 Settings.Digits = { One = "1", Two = "2", Three = "3", Four = "4", Five = "5", Six = "6", Seven = "7", Eight = "8", Nine = "9", Zero = "0" } :: { [string]: string }
 -- Every key that may be chosen. Missing on purpose, because Roblox uses them itself: W A S D, arrows, Space, I and O (zoom), Escape, Tab,
 -- the slash of the chat and the F keys.
@@ -47,6 +58,15 @@ for _, name in {
 	"Minus", "Equals", "Insert", "Delete", "Home", "End", "PageUp", "PageDown",
 } do
 	Settings.Keys[name] = true
+end
+
+-- Every button of a controller that may be chosen. Each has exactly one job, so choosing one swaps it with whoever had it. A stays the jump
+-- and the yes of every menu, and the sticks walk and look.
+Settings.Buttons = {} :: { [string]: boolean }
+for _, name in {
+	"ButtonX", "ButtonY", "ButtonB", "ButtonL1", "ButtonR1", "ButtonL2", "ButtonR2", "ButtonL3", "ButtonR3", "DPadUp", "DPadDown", "DPadLeft", "DPadRight",
+} do
+	Settings.Buttons[name] = true
 end
 
 Settings.List = {
@@ -90,6 +110,26 @@ Settings.List = {
 	key("KeySlot5", "Five", "Pocket 5", "Only with a larger bag.", "Run"),
 	key("KeySettings", "P", "Settings", "Opens this form.", "Run"),
 
+	pad("PadUse", "ButtonX", "Use", "Picks up, opens, talks, helps.", "Both"),
+	pad("PadOther", "ButtonY", "Second action", "When a thing offers two. Also opens umbrella and map.", "Both"),
+	pad("PadSneak", "ButtonB", "Sneak", "Be quiet. Also the third action of a thing.", "Run"),
+	pad("PadSprint", "ButtonL3", "Sprint", "Press once to start and once to stop.", "Run"),
+	pad("PadDrop", "DPadDown", "Drop", "Puts down what is in your hands.", "Run"),
+	pad("PadMain", "DPadRight", "Point, throw, answer", "Also opens this form when there is nothing to do.", "Run"),
+	pad("PadSide", "DPadLeft", "Side jobs, hang up", "Folds the small print, or ends a call with the boss.", "Run"),
+	pad("PadTorch", "DPadUp", "Torch", "Your lamp, off and on.", "Run"),
+	pad("PadBefore", "ButtonL1", "Pocket before", "Goes through your pockets to the left.", "Run"),
+	pad("PadAfter", "ButtonR1", "Next pocket", "Goes through your pockets to the right.", "Run"),
+	pad("PadTool", "ButtonR2", "Use tool", "Works with what you hold, such as the net or the camera.", "Run"),
+	pad("PadAim", "ButtonL2", "Raise camera", "Only with a camera in your hand.", "Run"),
+	pad("PadZoom", "ButtonR3", "Zoom", "Only with a camera in your hand.", "Run"),
+
+	spot("SpotSprint", "Sprint"),
+	spot("SpotSneak", "Sneak"),
+	spot("SpotDrop", "Drop"),
+	spot("SpotTorch", "Torch"),
+	spot("SpotPoint", "Point"),
+
 	choice("Invites", "Players", "Who can invite me", "To a capsule in the lobby.", "Lobby", { { "Everybody", "Everybody" }, { "Friends", "Friends" }, { "Nobody", "Nobody" } }),
 	choice("Profile", "Players", "Who can see my profile", "Your numbers and awards. Your office is always open.", "Both", { { "Everybody", "Everybody" }, { "Friends", "Friends" }, { "Nobody", "Nobody" } }),
 	switch("Trails", "Players", "Trails of others", "Shows the trails other players wear.", true, "Both"),
@@ -131,6 +171,15 @@ function Settings.get(id: any): Setting?
 	return if type(id) == "string" then byId[id] else nil
 end
 
+-- A place for a thumb button. nil for the usual one and for nonsense.
+function Settings.spot(value: any): { x: number, y: number, size: number }?
+	local x, y, size = string.match(if type(value) == "string" and #value <= 13 then value else "", "^(%d+),(%d+),(%d+)$")
+	if not x then
+		return nil
+	end
+	return { x = math.clamp(tonumber(x) :: number, 0, 1000), y = math.clamp(tonumber(y) :: number, 0, 1000), size = math.clamp(tonumber(size) :: number, Settings.Least, Settings.Most) }
+end
+
 -- A value from outside, made to fit. nil when it makes no sense.
 function Settings.clean(id: any, value: any): any
 	local setting = Settings.get(id)
@@ -140,6 +189,11 @@ function Settings.clean(id: any, value: any): any
 		return if type(value) == "boolean" then value else nil
 	elseif setting.kind == "Key" then
 		return if type(value) == "string" and Settings.Keys[value] then value else nil
+	elseif setting.kind == "Pad" then
+		return if type(value) == "string" and Settings.Buttons[value] then value else nil
+	elseif setting.kind == "Spot" then
+		local at = Settings.spot(value)
+		return if at then `{at.x},{at.y},{at.size}` elseif value == "" then "" else nil
 	elseif setting.kind == "Choice" then
 		for _, option in setting.options :: { any } do
 			if option.id == value then
@@ -154,10 +208,10 @@ function Settings.clean(id: any, value: any): any
 	return math.clamp(min + math.round((value - min) / step) * step, min, max)
 end
 
--- Which setting has this key. read: gives the value of a setting.
+-- Which setting has this key or button. read: gives the value of a setting.
 function Settings.holder(read: (string) -> any, key_: string): string?
 	for _, setting in Settings.List do
-		if setting.kind == "Key" and read(setting.id) == key_ then
+		if (setting.kind == "Key" or setting.kind == "Pad") and read(setting.id) == key_ then
 			return setting.id
 		end
 	end

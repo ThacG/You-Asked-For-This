@@ -167,7 +167,7 @@ return function(theatre: any, common: any, tutorial: any): string
 	end)
 	test("texts follow the device and the settings", function()
 		eq(Text.fill("Go! {Sprint}", "Keyboard"), "Go! Hold SHIFT."); eq(Text.fill("{Sprint}", "Keyboard", { Sprint = true }), "Press SHIFT.")
-		eq(Text.fill("{Sprint}", "Gamepad", { Sprint = true }), "Push the left stick in."); eq(Text.fill("{Use}", "Touch"), "Tap the tag.")
+		eq(Text.fill("{Sprint}", "Gamepad", { Sprint = true }), "Press LEFT STICK."); eq(Text.fill("{Use}", "Touch"), "Tap the tag.")
 		eq(Text.fill("{Use}", "Gamepad", nil, function()
 			return "ButtonSquare"
 		end), "Press SQUARE.")

@@ -347,8 +347,8 @@ local function buttons()
 	local a, b = main.Parent :: GuiObject, second.Parent :: GuiObject
 	a.Visible = open and (me:GetAttribute("Call") == "Talk" or not talks and ball)
 	b.Visible = open and talks
-	main.Text = named(if talks then "MM-HM" else "THROW", Keys.name("KeyMain"), "▶")
-	second.Text = named("HANG UP", Keys.name("KeyHang"), "◀")
+	main.Text = named(if talks then "MM-HM" else "THROW", Keys.name("KeyMain"), Keys.sign("PadMain"))
+	second.Text = named("HANG UP", Keys.name("KeyHang"), Keys.sign("PadSide"))
 end
 
 local function build()
@@ -395,7 +395,7 @@ local function build()
 	end
 	local context = Instance.new("InputContext")
 	context.Name = "BotherInput"
-	for name, keys in { Main = { "KeyMain", Enum.KeyCode.DPadRight }, Second = { "KeyHang", Enum.KeyCode.DPadLeft } } do
+	for name, keys in { Main = { "KeyMain", "PadMain" }, Second = { "KeyHang", "PadSide" } } do
 		local action = Instance.new("InputAction")
 		action.Name, action.Type = name, Enum.InputActionType.Bool
 		for _, key in keys do
