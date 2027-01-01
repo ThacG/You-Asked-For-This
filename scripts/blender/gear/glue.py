@@ -81,7 +81,7 @@ def puddle():
     def shape(p):
         d, z = inland(p), p[:, 2]
         rim = np.hypot((d - .31) * 1.0, z - .19) - .30 - .035 * np.sin(p[:, 0] * 2.1 + 1) * np.cos(p[:, 1] * 1.7)
-        low = .17 + .05 * np.sin(p[:, 0] * 1.3 + .6) * np.sin(p[:, 1] * 1.1 + 2) + .07 * np.exp(-(p[:, 0] ** 2 + p[:, 1] ** 2) / 3.5)
+        low = .36 + .04 * np.sin(p[:, 0] * 1.3 + .6) * np.sin(p[:, 1] * 1.1 + 2) + .06 * np.exp(-(p[:, 0] ** 2 + p[:, 1] ** 2) / 3.5)
         slab = np.maximum(z - low, .3 - d)
         rim = rim - .06 * np.exp(-((d - .5) / .3) ** 2)
         h = np.clip(.5 + .5 * (slab - rim) / .2, 0, 1)
@@ -89,7 +89,7 @@ def puddle():
         return np.maximum(d, -z)
     S.sculpt(S.join(shape, k=.01), (-4.6, -4.7, -.05), (4.6, 4.7, .62), GLUE, 2500, 150)
     for x, y, r in ((.75, .5, .62), (-1.35, -.9, .4), (-.2, 1.9, .26)):                   # air under its skin
-        with at((x, y, .2), (0, 0, 20)):
+        with at((x, y, .33), (0, 0, 20)):
             lathe([(r * 1.16, -.06), (r * 1.06, .05), (r * .98, r * .26), (r * .78, r * .56), (r * .42, r * .76), (0, r * .82)], GLUE, n=14 if r > .3 else 10, angle=85)
 
 

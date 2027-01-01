@@ -272,6 +272,23 @@
     0.00694,
     0.1875,
     0.47917
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 8.5,
+      "detail": 8.5,
+      "surface": 8.5,
+      "clean": 9.0
+     },
+     "faults": [
+      "The dent in the side is softer than in the picture and the label has fewer scratches"
+     ],
+     "stamp": "a4bb83a17e48"
+    }
    ]
   },
   "GearGluePuddle": {
@@ -284,6 +301,23 @@
     0.20833,
     0.44922,
     0.45139
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.5,
+      "detail": 8.5,
+      "surface": 8.5,
+      "clean": 9.0
+     },
+     "faults": [
+      "It is not see-through as in the picture, and a low step runs along the rim"
+     ],
+     "stamp": "4f871a3c18c4"
+    }
    ]
   },
   "GearGlueDry": {
@@ -297,6 +331,23 @@
     0.20833,
     0.44922,
     0.45139
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.5,
+      "match": 8.0,
+      "detail": 8.5,
+      "surface": 8.5,
+      "clean": 9.0
+     },
+     "faults": [
+      "Not on the sheet of models, built after the last line of the brief"
+     ],
+     "stamp": "16421091849c"
+    }
    ]
   },
   "GearGlueCrown": {
@@ -309,6 +360,23 @@
     0.10417,
     0.70312,
     0.4375
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.5,
+      "detail": 8.5,
+      "surface": 8.5,
+      "clean": 8.5
+     },
+     "faults": [
+      "The points are thinner than in the picture, two turned copies stand in each other in the effect to make up for it"
+     ],
+     "stamp": "2640f0bf39df"
+    }
    ]
   },
   "GearGlueBlob": {
@@ -321,6 +389,23 @@
     0.10417,
     0.70312,
     0.4375
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.5,
+      "match": 8.5,
+      "detail": 8.0,
+      "surface": 8.5,
+      "clean": 9.0
+     },
+     "faults": [
+      "A plain shape, it is seen for less than half a second"
+     ],
+     "stamp": "a72430afe418"
+    }
    ]
   },
   "GearGlueLump": {
@@ -333,6 +418,23 @@
     0.10417,
     0.70312,
     0.4375
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.5,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.5,
+      "clean": 8.5
+     },
+     "faults": [
+      "Its folds are a little regular"
+     ],
+     "stamp": "55d95fde116b"
+    }
    ]
   }
  }

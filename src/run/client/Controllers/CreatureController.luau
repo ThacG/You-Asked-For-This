@@ -17,6 +17,7 @@ local DepthPieces = require(Run:WaitForChild("DepthPieces"))
 local Doubles = require(script.Parent.Parent:WaitForChild("Doubles"))
 local Songs = require(script.Parent.Parent:WaitForChild("Songs"))
 local Fx = require(script.Parent.Parent:WaitForChild("Fx"))
+local GearFx = require(script.Parent.Parent:WaitForChild("GearFx"))
 local HandsController = require(script.Parent:WaitForChild("HandsController"))
 local MoodController = require(script.Parent:WaitForChild("MoodController"))
 local Rigs = require(script.Parent.Parent:WaitForChild("Rigs"))
@@ -884,6 +885,10 @@ local function draw(animal: Animal, dt: number)
 	local feet = animal.at * CFrame.new(0, -animal.body.Size.Y / 2, 0) * CFrame.Angles(0, math.pi, 0)
 	if animal.model:GetAttribute("Wriggle") and not Ui.calm() then -- it wants down, see Toughness
 		feet *= CFrame.new(math.sin(animal.clock * 34) * 0.22, 0, 0) * CFrame.Angles(0, 0, math.sin(animal.clock * 27) * 0.14)
+	end
+	local tug = GearFx.Tugs[animal.model] -- it pulls at the glue it stands in
+	if tug then
+		feet = tug.Rotation * feet.Rotation + feet.Position + tug.Position
 	end
 	local bend, hidden
 	if rig then

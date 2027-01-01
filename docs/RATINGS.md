@@ -19,7 +19,7 @@ Everything in the game with its rating, worst first. Written by `scripts/quality
 | --- | ---: | ---: | ---: | ---: | ---: |
 | [Places](#places) | 29 | 8.5 | 29 | 0 | 0 |
 | [Characters](#characters) | 111 | 8.3 | 111 | 0 | 0 |
-| [Models](#models) | 1222 | 8.3 | 1063 | 0 | 0 |
+| [Models](#models) | 1228 | 8.3 | 1069 | 0 | 0 |
 | [Screens](#screens) | 37 | 8.7 | 37 | 0 | 0 |
 | [Effects](#effects) | 17 | 8.5 | 17 | 0 | 0 |
 | [Film](#film) | 1 | 8.0 | 1 | 0 | 0 |
@@ -777,13 +777,15 @@ Average 8.7 · [picture](../assets/previews/sheets/Beach.jpg)
 
 ### Gear
 
-Average 8.9
+Average 8.8
 
 | Mark | Models |
 | ---: | --- |
-| **8.6** | Gear Wrap Worn |
-| **8.7** | Gear Wrap Roll |
-| **8.8** | Gear Stapler, Gear Hook |
+| **8.3** | Gear Glue Lump |
+| **8.5** | Gear Glue Dry, Gear Glue Blob |
+| **8.6** | Gear Wrap Worn, Gear Glue Crown |
+| **8.7** | Gear Wrap Roll, Gear Glue Puddle |
+| **8.8** | Gear Stapler, Gear Hook, Gear Glue Bottle |
 | **8.9** | Gear Clip |
 | **9** | Gear Stamp Hand, Gear Clock |
 | **9.1** | Gear Stamp Giant, Gear Card |

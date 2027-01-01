@@ -171,7 +171,7 @@ RunText.Shift = {
 	Round = "ROUND %d OF %d", Home = "CREW HOME", Late = "TIME UP", Title = "MONSTER OF THE MONTH", Leads = "IN THE LEAD", Wins = "%s is the monster of the month.", Away = "Away",
 	Moves = { Charge = "CHARGE", Vanish = "VANISH", Honk = "HONK", Howl = "HOWL", Lunge = "LUNGE" },
 }
-RunText.Gear = { Yourself = "YOURSELF", Here = "HERE", Hold = "HOLD ON HERE", GearFar = "TOO FAR", GearHome = "TOO CLOSE TO THE DOOR", GearClose = "TOO CLOSE", Cancel = "LET GO TO USE IT" }
+RunText.Gear = { Yourself = "YOURSELF", Here = "HERE", Hold = "HOLD ON HERE", GearFar = "TOO FAR", GearHome = "TOO CLOSE TO THE DOOR", GearClose = "TOO CLOSE", GearEdge = "NO ROOM FOR IT", Cancel = "LET GO TO USE IT" }
 
 RunText.Notices = {
 	PenRent = { "WE ALREADY PAID THE RENT.", "The place stays. Pick another line.", "info" },

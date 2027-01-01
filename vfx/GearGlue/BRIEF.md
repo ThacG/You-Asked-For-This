@@ -17,11 +17,11 @@ An item of the [effect plan](../../docs/plans/ABILITY_EFFECTS.md). Picture: asse
 | 0.45 HIT | The break | It is flat in two frames. A crown of glue stands up, as high as a person, with fat drops on its points, and holds still for 0.06 s. Drops in three sizes fly on in the direction of the throw. |
 | 0.55 to 1.15 | It creeps | The crown falls into itself. From the middle the puddle swells over the edge of its own first shape, overshoots, draws back. Two bubbles grow and burst. |
 | 1.15 on | It lies there | The light wanders along the thick rim, a bubble comes up now and then. Scraps of paper that were there stick to it. |
-| Somebody steps in | It holds | Glue climbs the foot with a slap. Five or six strings stand between body and puddle. They get longer and thinner when the body pulls away, and sag when it gives up. The body leans and tugs, each tug harder than the last. |
+| Somebody steps in | It holds | Glue climbs the foot with a slap. Eight strings stand between body and puddle. They get longer and thinner when the body pulls away, and sag when it gives up. The body leans and tugs, each tug harder than the last. |
 | hold over | POP | The strings snap one after another from thin to thick, the ends whip back into the puddle and make rings. A lump stays on the shoe for 3 s, and each step leaves a pale print. |
 | last 2 s | It ages | The puddle gets dull and amber, cracks run through it, the rim curls up, it shrinks to flakes. The last flake is the bubble from the beginning: pip. |
 
-**What the world does.** Loot inside stands a little in the glue and neither wind nor monster's paw moves it. Dust, scraps and footprints stay. A puddle on a slope follows the slope, its longest finger runs down. Under water it is the same, without drops that fly.
+**What the world does.** Loot inside stands a little in the glue and no wind moves it. A staple still pulls it out. Dust, scraps and footprints stay. A puddle on a slope follows the slope, its longest finger runs down. Under water it is the same, without drops that fly.
 
 **What is too large.** Giants do not stop. The puddle goes along on the sole: it lifts with the foot as one sheet, tears, and the giant shakes its leg once (the stumble of the [stamp](../GearStamp/BRIEF.md)). Then the puddle is gone. Ghosts, whatever tunnels or flies, and wheels do not stick either.
 
@@ -29,10 +29,10 @@ An item of the [effect plan](../../docs/plans/ABILITY_EFFECTS.md). Picture: asse
 
 **Reduced.** Less motion: no crown that stands still, no creeping fingers, the puddle fades in at its size. Strings do not tremble. Fewer flashes: nothing changes, there is none. Phones: half the particles, four strings for each body.
 
-**Budget.** 8 parts for a puddle, 2 parts and 6 beams for each body that is held, at most 4 bodies drawn, 60 particles at the hit, no light.
+**Budget.** 14 parts for a puddle, 7 parts and 8 beams for each body that is held, at most 4 bodies drawn, 60 particles at the hit, no light. Measured by film.luau.
 
 **Ends early.** A new contract, going down and leaving: the puddles go at once. Whoever comes later sees the puddles, because each is an unseen part in the map with its times.
 
 **Sounds.** GlSquirt 0, GlFly 0.1, GlSplat 0.45, GlCreep 0.6, GlStep when somebody is caught, GlStretch for each tug, GlSnap when free, GlDry at the end.
 
-**Looking at it without Studio.** `lune run vfx/GearStamp/film glue-side out.json`, and the same with glue-own and glue-giant.
+**Looking at it without Studio.** `lune run vfx/GearStamp/film glue-side out.json`, then look.py draws it, with the real models when film gets `models=<folder>`. The same with glue-own, glue-mate, glue-beast, glue-giant, glue-slope and glue-dry.

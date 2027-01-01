@@ -2,19 +2,22 @@
 
   python vfx/GearStamp/look.py film.json strip.png [columns] [width of one picture]
 """
-import json, math, pathlib, sys
+import json, math, pathlib, subprocess, sys
 import numpy as np
 from PIL import Image, ImageDraw
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-pictures = {}
+MODELS = ROOT / "assets/.local/CapsuleRun/Gear/baked"
+if not MODELS.exists():  # a worktree has no models of its own
+    MODELS = pathlib.Path(subprocess.run(["git", "rev-parse", "--path-format=absolute", "--git-common-dir"], cwd=ROOT, capture_output=True, text=True).stdout.strip()).parent / "assets/.local/CapsuleRun/Gear/baked"
+pictures, meshes = {}, {}
 SUN = np.array([.45, .8, -.38]); SUN /= np.linalg.norm(SUN)
 
 
 def art(name):
     if name not in pictures:
         bare = name[2:] if name.startswith("Fx") else name
-        found = list((ROOT / "vfx").glob("*/baked/" + bare)) + list((ROOT / "vfx").glob("*/baked/" + name))
+        found = [MODELS / "textures" / name] if name.startswith("Gear_") else list((ROOT / "vfx").glob("*/baked/" + bare)) + list((ROOT / "vfx").glob("*/baked/" + name))
         a = np.asarray(Image.open(found[0]).convert("RGBA"), dtype=np.float32) / 255 if found else np.ones((2, 2, 4), np.float32) * [1, 0, 1, 1]
         levels = [a]  # smaller and smaller, as Studio does
         while min(levels[-1].shape[:2]) > 8:
@@ -23,6 +26,15 @@ def art(name):
             levels.append((b[::2, ::2] + b[1::2, ::2] + b[::2, 1::2] + b[1::2, 1::2]) / 4)
         pictures[name] = levels
     return pictures[name]
+
+
+def mesh(name):
+    """A finished model: its triangles round its own middle, and its picture."""
+    if name not in meshes:
+        row = json.loads((MODELS / "models" / f"{name}.json").read_text())
+        blob = np.load(MODELS / "models" / f"{name}.npz")["Body"].reshape(-1, 3, 11)
+        meshes[name] = blob, np.array(row["parts"]["Body"]["size"]), row["sheet"] + "_color.png"
+    return meshes[name]
 
 
 def place(c):
@@ -139,6 +151,31 @@ class Shot:
         turn, at = place(one["at"])
         half, clear = np.array(one["size"]) / 2, one["clear"]
         color = one["color"]
+        if one.get("mesh"):
+            blob, size, picture = mesh(one["mesh"])
+            scale = half * 2 / size
+            p = (blob[:, :, :3] * scale) @ turn.T + at
+            normals = (blob[:, :, 3:6] / np.maximum(scale, 1e-6)) @ turn.T
+            normals /= np.maximum(np.linalg.norm(normals, axis=2, keepdims=True), 1e-6)
+            flat = np.cross(p[:, 1] - p[:, 0], p[:, 2] - p[:, 0])
+            flat *= np.sign((flat * normals.sum(1)).sum(1))[:, None]
+            seen = (flat * (self.at - p.mean(1))).sum(1) > 0
+
+            def body():
+                keep = self.depth.copy() if clear >= .01 else None
+                for i in np.flatnonzero(seen):
+                    n = normals[i].mean(0)
+                    n /= max(np.linalg.norm(n), 1e-6)
+                    look = self.at - p[i].mean(0)
+                    shine = max(0, n @ (lambda h: h / np.linalg.norm(h))(look / np.linalg.norm(look) + SUN)) ** 60 * .55
+                    self.triangle(p[i], blob[i, :, 6:8], n, color, picture=picture, clear=clear, glow=one["glows"], tint=np.array(color) * (1 + shine))
+                if keep is not None:
+                    self.depth[:] = keep
+            if clear < .01:
+                body()
+            elif clear < .99:
+                self.later.append((np.linalg.norm(at - self.at), 0, body))
+            return
         faces = []  # corners, normal
         if one["shape"] == "Cylinder":
             ring = [(math.cos(a), math.sin(a)) for a in np.linspace(0, 2 * math.pi, 25)]

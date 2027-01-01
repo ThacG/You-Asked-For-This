@@ -25,7 +25,8 @@ local V, S, N, K = Vector3.new, NumberSequence.new, NumberRange.new, NumberSeque
 local FAR = 130 -- nothing is drawn past this many studs
 local LATE = 0.25 -- a beat that is over for longer than this is not caught up
 GearFx.VIOLET, GearFx.ORANGE, GearFx.IVORY, GearFx.INK, GearFx.CHAR = Color3.fromHex("6B3FD4"), Color3.fromHex("FF8A3C"), Color3.fromHex("FFF1D2"), Color3.fromHex("171024"), Color3.fromHex("1C1A20")
-GearFx.Pictures = { "GearPrint", "GearPrintDry", "GearFrame", "GearShade", "GearCracks", "GearJet", "GearDrops", "GearToner", "GearShock", "GearMarks", "GearTape", "GearTapeEnd", "GearTapeBurn", "GearScrap", "GearLines", "GearFoil", "GearPop", "GearChain" }
+GearFx.Pictures = { "GearPrint", "GearPrintDry", "GearFrame", "GearShade", "GearCracks", "GearJet", "GearDrops", "GearToner", "GearShock", "GearMarks", "GearTape", "GearTapeEnd", "GearTapeBurn", "GearScrap", "GearLines", "GearFoil", "GearPop", "GearChain",
+	"GlueString", "GlueTorn", "GlueDrops", "GlueRing", "GlueShine", "GlueShade", "GluePrint", "GlueEdge" }
 
 -- Easing ----------------------------------------------------------------------------------------------------------------------------------
 
@@ -285,7 +286,7 @@ function GearFx.spot(cast: Cast, at: CFrame): Attachment
 end
 
 -- Particles that are thrown at once. props as in Studio, numbers and colours may be plain.
-local LAYOUT = { GearToner = Enum.ParticleFlipbookLayout.Grid4x4, GearScrap = Enum.ParticleFlipbookLayout.Grid4x4, GearDrops = Enum.ParticleFlipbookLayout.Grid2x2, GearPop = Enum.ParticleFlipbookLayout.Grid2x2 } :: { [string]: Enum.ParticleFlipbookLayout }
+local LAYOUT = { GearToner = Enum.ParticleFlipbookLayout.Grid4x4, GearScrap = Enum.ParticleFlipbookLayout.Grid4x4, GearDrops = Enum.ParticleFlipbookLayout.Grid2x2, GearPop = Enum.ParticleFlipbookLayout.Grid2x2, GlueDrops = Enum.ParticleFlipbookLayout.Grid2x2 } :: { [string]: Enum.ParticleFlipbookLayout }
 function GearFx.emitter(on: Instance, art: string, props: { [string]: any }): ParticleEmitter
 	local item = Instance.new("ParticleEmitter") :: any
 	item.Name, item.Texture, item.Enabled, item.Rate = art, Art.of(`Fx{art}.png`), false, 0
@@ -530,6 +531,9 @@ function GearFx.stagger(part: BasePart): (CFrame, number)
 	end
 	return CFrame.Angles(math.abs(lean) * 0.10, 0, lean * 0.20 * now.side) * CFrame.new(0, -math.abs(lean) * 1.6, 0), math.abs(lean)
 end
+
+-- How a monster is pulled about right now: a turn in the world round its feet, and a way. CreatureController adds it to where it stands.
+GearFx.Tugs = setmetatable({}, { __mode = "k" }) :: { [Model]: CFrame? }
 
 -- All pictures once, or the first hit of the evening has none.
 function GearFx.ready()

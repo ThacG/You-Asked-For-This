@@ -409,11 +409,12 @@ While copies of the thing run about, nobody can tell which one it is, so none of
 
 ## Active items and abilities
 
-Bought once with game money and then owned, never for Robux. Each asks for a level and can be improved twice, which asks for a higher one. What somebody owns stays theirs. All numbers are in [Gear.luau](../src/common/shared/Gear.luau). Sixteen more are planned there and only shown in Studio.
+Bought once with game money and then owned, never for Robux. Each asks for a level and can be improved twice, which asks for a higher one. What somebody owns stays theirs. All numbers are in [Gear.luau](../src/common/shared/Gear.luau). Fifteen more are planned there and only shown in Studio.
 
 | Thing | Level | Price | Limit | What it does |
 | --- | --- | --- | --- | --- |
 | Bubble wrap (item) | 2, 9, 21 | $250, 700, 2,200 | 2, 3, 3 in a contract | Around yourself or a colleague you look at, up to 12 studs away, for 60 s. The next hit costs no health. It pops, throws them back, stuns small monsters beside them for 1.5 s and is heard 45 studs away. |
+| Glue bottle (item) | 6, 14, 26 | $600, 1,200, 2,400 | 2, 3, 4 in a contract | A puddle 9, 12 or 16 studs wide where you look, up to 30 studs away, for 25 to 35 s. Whoever walks in with feet on the floor is stuck: small monsters 4 to 6 s, large ones 2 s, colleagues and you 1.2 s. |
 | Grappling stapler (item) | 10, 19, 31 | $1,200, 2,600, 5,500 | 5, 7, 9 in a contract | 45 studs. Pulls you to a wall or onto a ledge, pulls a colleague or light loot to you, or makes a small monster stumble. |
 | Overtime (ability) | 3, 11, 23 | $400, 1,000, 2,800 | every 45, 40, 35 s | 6 s at 1.6 times the speed without getting tired, then 4 s of panting at 0.55. |
 | Stamp of approval (ability) | 8, 17, 29 | $900, 2,000, 4,500 | every 50, 45, 38 s | Lands where you look, up to 45 studs away, 0.9 s after its shadow. Monsters lie flat for 3.5 s, colleagues bounce, loose things break. |
@@ -423,6 +424,7 @@ Bought once with game money and then owned, never for Robux. Each asks for a lev
 - Colleagues can be hit by all of it and it never costs them health.
 - Large monsters are stunned for about a third of the time. Giants only lose their step for a second, never an attack that was announced, and not again for 6 seconds. The target lies flat for 2 seconds at most.
 - The way home stays free: no stamp within 14 studs of the door, nobody is pulled away from the capsule near it or in the last 20 seconds, and every landing has room for a body and a way home on foot.
+- Glue holds each of them once, until they have been out of it for 3 seconds. Ghosts, whatever flies, tunnels or walks on walls, and vehicles do not stick. A giant carries the whole puddle away on its shoe. A staple pulls a colleague out. No wind moves what lies in it, and nobody sticks in the last 20 seconds.
 - A use that is refused costs nothing.
 
 ## For everybody
