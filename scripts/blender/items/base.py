@@ -12,6 +12,8 @@ from kit import *  # noqa: F403
 import colours
 
 colours.add(kit)
+_slot = kit.slot
+kit.slot = lambda m: "Ice" if m == "ice" else _slot(m)          # clearer than plastic and not Glass, which hides what shines behind it
 
 K = 4
 SIDE = (90, 0, 90)         # the same for an outline in YZ, which gets its width towards +X
@@ -21,7 +23,7 @@ u = lambda a, b: rnd.uniform(a, b)
 
 def seen(tris, ground, reach):
     """Leaves out what nobody can ever see. The shade comes from the baked surface, so nothing is cut up for it."""
-    solid = [t for t in tris if t[2] != "glass"]
+    solid = [t for t in tris if t[2] not in ("glass", "ice")]
     bvh = BVHTree.FromPolygons([tuple(v) for p, *_ in solid for v in p], [(3*i, 3*i+1, 3*i+2) for i in range(len(solid))])
     rays, out = kit._rays(180), []
     for p, n, m, g in tris:
@@ -29,7 +31,7 @@ def seen(tris, ground, reach):
         c = (p[0]+p[1]+p[2])/3
         k = min(9, 2+int(max((p[1]-p[0]).length, (p[2]-p[1]).length, (p[0]-p[2]).length)/.8))
         spots = [c]+[c*.012+(p[0]*a+p[1]*b+p[2]*(k-a-b))*(.988/k) for a in range(k+1) for b in range(k+1-a)]
-        if m == "glass" or any(d.dot(f) > .05 and bvh.ray_cast(q+f*.004, d, 400)[0] is None for q in spots for d in rays):
+        if m in ("glass", "ice") or any(d.dot(f) > .05 and bvh.ray_cast(q+f*.004, d, 400)[0] is None for q in spots for d in rays):
             if m in kit.palette.MORE:                # these colours have no material of their own yet
                 m += ":plastic"
             out.append(([Vector(v) for v in p], [Vector(v) for v in n], m, g, [1, 1, 1]))

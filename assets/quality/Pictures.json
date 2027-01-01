@@ -2393,5 +2393,90 @@
    "clean": 9.5
   },
   "stamp": "09bf6f5a8792"
+ },
+ "Concept_Items_Arctic.png": {
+  "kind": "models",
+  "by": "Claude Code",
+  "faults": [
+   "clear ice and glass have to be simpler in the game"
+  ],
+  "on": "2027-01-01",
+  "marks": {
+   "recognise": 9.5,
+   "brief": 9.0,
+   "style": 9.0,
+   "design": 8.5,
+   "build": 8.0,
+   "clean": 9.0
+  },
+  "stamp": "9b79c6335b12"
+ },
+ "Concept_Items_Candyland.png": {
+  "kind": "models",
+  "by": "Claude Code",
+  "faults": [
+   "loose bubbles beside the bottle float and are left out"
+  ],
+  "on": "2027-01-01",
+  "marks": {
+   "recognise": 9.5,
+   "brief": 9.0,
+   "style": 9.0,
+   "design": 9.0,
+   "build": 8.0,
+   "clean": 9.0
+  },
+  "stamp": "6b86e914bf81"
+ },
+ "Concept_Items_Extra.png": {
+  "kind": "models",
+  "by": "Claude Code",
+  "faults": [
+   "the tray of the tool stand has a rim that would hide what lies on it"
+  ],
+  "on": "2027-01-01",
+  "marks": {
+   "recognise": 9.5,
+   "brief": 9.0,
+   "style": 9.0,
+   "design": 8.5,
+   "build": 8.5,
+   "clean": 9.5
+  },
+  "stamp": "6bf9af484b15"
+ },
+ "Concept_Moon_Models1.png": {
+  "kind": "models",
+  "by": "Claude Code",
+  "faults": [
+   "the rocket's hold is drawn above the ground with a sloping ramp, in the game it stands on the ground and the ramp lies flat; the rocket is drawn less tall than it has to be"
+  ],
+  "on": "2027-01-01",
+  "marks": {
+   "recognise": 9.5,
+   "brief": 9.0,
+   "style": 9.5,
+   "design": 9.0,
+   "build": 8.5,
+   "clean": 9.0
+  },
+  "stamp": "7bc9f7656038"
+ },
+ "Concept_Items_Hotel.png": {
+  "kind": "models",
+  "by": "Claude Code",
+  "faults": [
+   "the feather boa and the tassel are finer than a small model can carry"
+  ],
+  "on": "2027-01-01",
+  "marks": {
+   "recognise": 9.5,
+   "brief": 9.2,
+   "style": 9.0,
+   "design": 9.0,
+   "build": 8.3,
+   "clean": 9.5
+  },
+  "stamp": "edb249c94616"
  }
 }
