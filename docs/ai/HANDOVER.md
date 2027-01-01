@@ -15,7 +15,7 @@ Update the section below before stopping and after each milestone, since a limit
 
 ## Latest session · 1 January 2027, evening · Claude Code
 
-**The [big update](../plans/BIG_UPDATE.md) is stopped, on Thac's word.** **Only task 0, the sounds, runs again since 19:35**, on Thac's word, with three helpers. Do not go on with anything else unless Thac says so. The state of every task is in that list.
+**2 January 2027: the [big update](../plans/BIG_UPDATE.md) is a new list now, from Thac's latest playtest. It is only written down. Do not start on it until Thac says so.** The task numbers further down belong to the old list. Thac's screenshots show the newest run being played, but Thac has not said that all three files are published, and the servers were not restarted. One change to the extras is built after those files and needs a new Capsule Run file.
 
 **The big update is online since 20:39**: Tutorial (place 124443130075415, one player per server), Capsule Run version 12, Lobby version 20, with the sound packs 9, 10 and 11. It contains the airport, the jungle, the swimming pool and wave 7. The trips between the three places and two real players are untested until Thac has played.
 
@@ -47,7 +47,7 @@ Update the section below before stopping and after each milestone, since a limit
 
 ## The holiday run · 31 December 2026 · Claude Code
 
-**The holiday run is finished and stopped, on Thac's word.** Do not go on with new words or places unless Thac says so. The [holiday run](../plans/HOLIDAY_RUN.md) has the list, the state of each point and the log. Everything is on the branch feature/doubleg-development-pipeline.
+**The holiday run is finished and stopped, on Thac's word.** Do not go on with new words or places unless Thac says so. Its list was deleted on 2 January because it is no longer needed.
 
 **Waiting for Thac:** a real purchase and a real gift with two accounts, and a round in the published game with music in the lobby.
 

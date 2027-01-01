@@ -4,7 +4,7 @@
 
 ![In the game](../../../assets/previews/OfficeHall_Play2.jpg)
 
-It is task 13 of the [big update](../../plans/BIG_UPDATE.md). The picture is [Concept_Offices_A](../../../assets/previews/Concept_Offices_A.png), rated 9.
+The picture is [Concept_Offices_A](../../../assets/previews/Concept_Offices_A.png), rated 9.
 
 ![Concept and models from the same view](../../../assets/previews/OfficeHall_Compare.jpg)
 

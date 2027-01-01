@@ -1,6 +1,6 @@
 # More words
 
-Item 11 of the [holiday run](HOLIDAY_RUN.md): add what people of all ages type, without an end. How an entry is added is in [adding content](../ADDING_CONTENT.md). Everything needs something only it does, a picture first and a mark of 8.
+Add what people of all ages type, without an end. How an entry is added is in [adding content](../ADDING_CONTENT.md). Everything needs something only it does, a picture first and a mark of 8.
 
 **State on 1 January 2027:** everything in this list up to wave 6 is built with models, rules and sounds and lies in the release files. The airport, the jungle, wave 7 and the swimming pool are finished since then and come with the next release files. Stopped in the middle: the zoo (rules and map merged, 8 of 32 models built, none rated, held back) and the cruise ship (pictures and items pass, nothing else built). What is held back outside Studio is in `Unfinished.luau`, written by `python scripts/publish/waiting.py`.
 

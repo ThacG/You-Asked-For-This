@@ -1,7 +1,7 @@
 --!strict
 -- The menu of the lobby, around the edges as players know it from other games: money and the large buttons on the left, rewards and friends on
--- the right, the own level at the bottom, and only two small tags at the top. Both lower corners stay free for thumbs. What is where, and why:
--- docs/plans/BIG_UPDATE.md, task 19. Drawn in the paper of assets/previews/ui/Concept_Invite_B.png and Concept_Shop_A.png.
+-- the right, the own level at the bottom, and only two small tags at the top. Both lower corners stay free for thumbs.
+-- Drawn in the paper of assets/previews/ui/Concept_Invite_B.png and Concept_Shop_A.png.
 local GuiService = game:GetService("GuiService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
