@@ -37,10 +37,6 @@ return function(theatre: any, shared: any, part: string): string
 	local Guard, Rules, Config = here.load("src/run/server/Guard.luau"), here.load(RUN .. "Pen.luau"), here.load(RUN .. "RunConfig.luau")
 	local Blanks, Fit, Tricks = here.load(RUN .. "Blanks.luau"), here.load(RUN .. "Fit.luau"), here.load(RUN .. "Tricks.luau")
 	local Kinds = here.load(RUN .. "Problems.luau").Kinds
-	local Decks = here.load("src/run/server/Shop/Decks.luau")
-	if not Decks.roof then -- the open maps ask for it. Nobody walks on a roof here
-		Decks.roof = function() end
-	end
 	here.load("src/run/server/Maps/Rooms.luau")
 	here.load("src/run/server/Maps/BigShop.luau")
 	local desk = here.load("src/run/server/Desk.luau").new(Contract, Config, Blanks, Fit)
