@@ -983,7 +983,7 @@
  "effect/GearStamp": {
   "kind": "effect",
   "by": "Claude Code",
-  "picture": "assets/previews/Concept_Effect_GearStamp_A.png",
+  "picture": "Concept_Effect_GearStamp_A.png",
   "faults": [
    "On terrain the slabs are plainer than the ground around them"
   ],
@@ -1006,7 +1006,7 @@
  "effect/GearOvertime": {
   "kind": "effect",
   "by": "Claude Code",
-  "picture": "assets/previews/Concept_Effect_GearOvertime_A.png",
+  "picture": "Concept_Effect_GearOvertime_A.png",
   "faults": [
    "The tape curls less than in the picture"
   ],
@@ -1028,7 +1028,7 @@
  "effect/GearStapler": {
   "kind": "effect",
   "by": "Claude Code",
-  "picture": "assets/previews/Concept_Effect_GearItems_A.png",
+  "picture": "Concept_Effect_GearItems_A.png",
   "faults": [
    "From afar the chain and its hook are thin"
   ],
@@ -1050,7 +1050,7 @@
  "effect/GearWrap": {
   "kind": "effect",
   "by": "Claude Code",
-  "picture": "assets/previews/Concept_Effect_GearItems_A.png",
+  "picture": "Concept_Effect_GearItems_A.png",
   "faults": [
    "The bands look a little dull in warm evening light"
   ],
