@@ -161,7 +161,7 @@ end
 
 -- Loose pieces ------------------------------------------------------------------------------------------------
 
-type Bit = { pieces: { Piece }, at: Vector3, move: Vector3, turn: CFrame, spin: Vector3, half: number, floor: number, wall: Vector3?, normal: Vector3, age: number, rest: boolean }
+type Bit = { pieces: { Piece }, at: Vector3, move: Vector3, turn: CFrame, spin: Vector3, half: number, floor: number, wall: Vector3?, normal: Vector3, age: number, rest: boolean, asked: Vector3? } -- asked: where it last looked for the ground
 local bits: { Bit } = {}
 local heaps: { { Piece } } = {} -- rubble of walls and roofs
 local parts: { BasePart }, frames: { CFrame } = {}, {}
@@ -188,6 +188,23 @@ local function toss(name: string, at: Vector3, move: Vector3, floor: number)
 	})
 end
 
+-- The ground where this piece is now. It broke somewhere else, and on a slope that is higher or lower.
+local solid = RaycastParams.new()
+solid.FilterType, solid.RespectCanCollide = Enum.RaycastFilterType.Include, true
+local function ground(bit: Bit)
+	local asked = bit.asked
+	if asked and ((bit.at - asked) * Vector3.new(1, 0, 1)).Magnitude < 1 then
+		return
+	end
+	bit.asked = bit.at
+	local map = workspace:FindFirstChild("ContractMap")
+	solid.FilterDescendantsInstances = if map then { map, workspace.Terrain } else { workspace.Terrain }
+	local hit = workspace:Raycast(Vector3.new(bit.at.X, math.max(bit.at.Y, bit.floor) + 1.5, bit.at.Z), Vector3.yAxis * -80, solid)
+	if hit then
+		bit.floor = hit.Position.Y
+	end
+end
+
 local function roll(dt: number)
 	for _, bit in bits do
 		if bit.rest then
@@ -199,9 +216,12 @@ local function roll(dt: number)
 		if bit.wall and (bit.at - bit.wall):Dot(bit.normal) < 0.5 and bit.move:Dot(bit.normal) < 0 then
 			bit.move -= bit.normal * bit.move:Dot(bit.normal) * 1.5
 		end
-		local ground = bit.floor + bit.half
-		if bit.at.Y < ground then
-			bit.at = Vector3.new(bit.at.X, ground, bit.at.Z)
+		if bit.at.Y < bit.floor + bit.half then
+			ground(bit)
+		end
+		local low = bit.floor + bit.half
+		if bit.at.Y < low then
+			bit.at = Vector3.new(bit.at.X, low, bit.at.Z)
 			local up = if bit.move.Y < -9 then -bit.move.Y * 0.34 else 0
 			bit.move = Vector3.new(bit.move.X * 0.68, up, bit.move.Z * 0.68)
 			bit.spin *= 0.62

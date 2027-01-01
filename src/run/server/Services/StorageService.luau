@@ -133,6 +133,7 @@ local hands: { [Player]: { id: any, character: Model, body: BasePart } } = {} --
 local heavy: { [Player]: boolean } = {} -- whose arms are full because of loot
 local floor: { [number]: CFrame } = {} -- where loose items lie
 local dropped: { [number]: boolean } = {} -- loose items that somebody put down
+local hung: { [number]: boolean } = {} -- loose items that were put into the air on purpose: no gravity, a bubble, a claw
 
 -- 0 means empty hands: everything stays in the pockets.
 local function slotOf(player: Player): number
@@ -182,6 +183,19 @@ local function hold(player: Player)
 	hands[player] = { id = id, character = character, body = body }
 end
 
+-- How high the next solid thing is below this point: a floor, a table, the ground. Nobody's head counts.
+local function under(at: Vector3): number?
+	local params = RaycastParams.new()
+	params.FilterType, params.RespectCanCollide = Enum.RaycastFilterType.Exclude, true
+	local people: { Instance } = {}
+	for _, player in Players:GetPlayers() do
+		table.insert(people, player.Character)
+	end
+	params.FilterDescendantsInstances = people
+	local hit = workspace:Raycast(at, Vector3.yAxis * -200, params)
+	return if hit then hit.Position.Y else nil
+end
+
 local function show(item: Ledger.Item)
 	if bodies[item.id] then
 		bodies[item.id]:Destroy()
@@ -189,6 +203,8 @@ local function show(item: Ledger.Item)
 	end
 	local spot = floor[item.id]
 	if item.place == "World" and spot then
+		local solid = under(spot.Position)
+		hung[item.id] = solid == nil or solid < spot.Y - high(item) / 2 - 0.6
 		local body = make(item)
 		body:SetAttribute("Item", item.id)
 		body:PivotTo(spot)
@@ -250,6 +266,7 @@ function StorageService.Use(new: Ledger.Ledger)
 	ledger, new.hands = new, pockets
 	table.clear(floor)
 	table.clear(dropped)
+	table.clear(hung)
 	table.clear(born)
 	for _, item in ledger.items do
 		if item.m then -- a save may be older or newer than this server
@@ -569,6 +586,38 @@ function StorageService.Drop(player: Player, slot: any): boolean
 	return dropped
 end
 
+-- Let go of in a jump or up in the wind, it still ends up on something. from: a point over it. It only ever goes down.
+local function laid(item: Ledger.Item, at: CFrame, from: Vector3): CFrame
+	local solid, half = under(from), high(item) / 2
+	return if solid and solid < at.Y - half - 0.3 then at + Vector3.yAxis * (solid - at.Y + half) else at
+end
+
+-- Something broke here, so whatever lay on it comes down. What hung in the air before stays up there, see show.
+function StorageService.Settle(at: Vector3, reach: number)
+	for _, item in ledger.items do
+		local spot, body = floor[item.id], bodies[item.id]
+		if item.place ~= "World" or not spot or not body or hung[item.id] or spot.Y < -400 or ((spot.Position - at) * Vector3.new(1, 0, 1)).Magnitude > reach then
+			continue
+		end
+		local to = laid(item, spot, spot.Position)
+		if to == spot then
+			continue
+		end
+		floor[item.id] = to
+		task.spawn(function()
+			local starts, deep = workspace:GetServerTimeNow(), spot.Y - to.Y
+			while floor[item.id] == to and bodies[item.id] == body do -- until somebody takes it or moves it elsewhere
+				local fell = math.min(60 * (workspace:GetServerTimeNow() - starts) ^ 2, deep)
+				body:PivotTo(spot - Vector3.yAxis * fell)
+				if fell >= deep then
+					return
+				end
+				task.wait()
+			end
+		end)
+	end
+end
+
 -- Something round goes on for a few studs, but never through a wall, over an edge or into the capsule.
 local function rolled(item: Ledger.Item, from: CFrame, at: CFrame): CFrame
 	local way = at.LookVector * Vector3.new(1, 0, 1)
@@ -617,6 +666,7 @@ function StorageService.Lose(userId: number, at: CFrame, slot: number?): boolean
 					noise(at.Position, 175)
 				end
 			end
+			floor[item.id] = laid(item, floor[item.id], Vector3.new(floor[item.id].X, at.Y, floor[item.id].Z))
 			dropped[item.id] = true
 			show(item)
 		end
@@ -639,7 +689,7 @@ function StorageService.Fling(player: Player, at: CFrame): number?
 	if StorageService.Landed then
 		StorageService.Landed(at.Position, player)
 	end
-	floor[item.id] = CFrame.new(at.X, at.Y + high(item) / 2 - 2.9, at.Z) * at.Rotation
+	floor[item.id] = laid(item, CFrame.new(at.X, at.Y + high(item) / 2 - 2.9, at.Z) * at.Rotation, at.Position)
 	dropped[item.id] = true
 	show(item)
 	publish()

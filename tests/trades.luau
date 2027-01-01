@@ -233,6 +233,42 @@ return function(run: any, theatre: any, items: any): string
 	act.use(now, 1, bob)
 	wait(now, 3.1)
 	check("the graves trade again", now.graves[1].state == "Done" and alive() == 4)
+
+	-- Nothing stays in the air: what is let go of in a jump, and what lay on something that broke. The ground is at 0, a table at 4 for x under 20.
+	local table_ = true
+	local function at(x: number, y: number, z: number): any
+		return CF.new(x, y, z).Position
+	end
+	here.ray = function(from)
+		local top = if table_ and from.X < 20 and from.Y >= 4 then 4 else 0
+		return if from.Y >= top then { Position = at(from.X, top, from.Z) } else nil
+	end
+	local function rests(number: number): number
+		return math.round((Storage.At(number).Y - 0.5) * 100) / 100
+	end
+	Storage.Use(Ledger.new(Config))
+	local function let(x: number, high: number): number -- feet so high over the ground
+		local number = give(bob, some)
+		assert(Storage.Lose(2, CF.new(x, high + 2.9, 0), 1), "nothing to lose")
+		return number
+	end
+	check("standing it lies at their feet", rests(let(50, 0)) == 0)
+	check("from a jump it falls to the ground", rests(let(50, 9)) == 0)
+	local onTable, high = let(0, 4), let(0, 12)
+	check("on a table it stays on the table", rests(onTable) == 4 and rests(high) == 4)
+	here.ray = nil
+	local bubble = Storage.Spawn(some, 10, CF.new(5, 30, 0), nil, true).id -- nothing below it: somebody put it into the air
+	here.ray = function(from)
+		return if from.Y >= 0 then { Position = at(from.X, 0, from.Z) } else nil
+	end
+	local far = Storage.At(onTable).Y
+	Storage.Settle(at(60, 0, 0), 10)
+	check("only what was near comes down", Storage.At(onTable).Y == far)
+	Storage.Settle(at(0, 0, 0), 10)
+	here.run(1)
+	check("the table is gone and so it lies on the ground", rests(onTable) == 0 and rests(high) == 0)
+	check("what hangs there on purpose goes on hanging", Storage.At(bubble).Y == 30)
+	here.ray = nil
 	check(`errors {here.errors[1]}`, #here.errors == 0)
 	return `{checks - #failed}/{checks} passed, {math.round(better * 1000) / 10}% better{if #failed > 0 then "\nFAILED: " .. table.concat(failed, " | ") else ""}`
 end

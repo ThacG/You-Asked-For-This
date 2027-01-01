@@ -33,6 +33,7 @@ SmashService.Hit = nil :: ((Player, number, string) -> ())? -- set by ContractSe
 SmashService.Noise = nil :: ((Vector3, number, any?) -> ())? -- set by CreatureService: where, how loud, and which creature made it
 
 -- set by whoever minds what breaks, in map space: a piece of furniture, a piece of wall or something hanging
+SmashService.Gone = nil :: ((Vector3, number) -> ())? -- nothing solid is left there, this far around it: what lay on it comes down
 SmashService.Broke = nil :: ((number, number, boolean?) -> ())? -- the last one: it was a wall
 
 local LOUD = { Light = 45, Firm = 80, Tall = 95 } :: { [string]: number }
@@ -63,6 +64,9 @@ local function act(now: Scene, fates: { Smash.Fate }, by: any?)
 				if core:IsA("BasePart") and core.CanCollide then
 					core.CanCollide, core.CanQuery, core.CanTouch = false, false, false
 				end
+			end
+			if SmashService.Gone then
+				SmashService.Gone(now.map.place(Vector3.new(thing.x, 0, thing.z)).Position, math.max(thing.w, thing.d) / 2 + 2)
 			end
 		end)
 		local land = now.map.place(Vector3.new(fate.landX, 0, fate.landZ)).Position
@@ -234,6 +238,9 @@ local function collapse(now: Scene, index: number, x: number, z: number)
 	local row, at = Furniture.List[house.kind], now.map.place(Vector3.new(house.x, 0, house.z)).Position
 	local dx, dz = house.x - x, house.z - z
 	local far = math.sqrt(dx * dx + dz * dz)
+	if SmashService.Gone then
+		SmashService.Gone(at, math.max(row.w, row.d) * 0.75)
+	end
 	home:SetAttribute("Kind", house.kind)
 	home:SetAttribute("At", at)
 	home:SetAttribute("Size", Vector3.new(math.max(row.w, row.d), row.h, math.min(row.w, row.d)))

@@ -177,7 +177,7 @@ function IndexView.new(gui: ScreenGui, act: Act): View
 	local drawRight: () -> ()
 	local W, H = 100, 104
 	shelf = Shelf.new(panel, 28, 134, 318, 238, 3, W + 2, H + 6, function(parent)
-		local mine = 0
+		local mine, drawn = 0, nil :: Spot?
 		local card = ItemCard.new(parent, W, H, function()
 			local spot = spots[mine]
 			if spot and spot.map then
@@ -235,7 +235,10 @@ function IndexView.new(gui: ScreenGui, act: Act): View
 				else
 					card.tint(Items.Rarities[spot.rank].color, spot.rank)
 				end
-				card.paint(nil, nil)
+				if spot ~= drawn then -- picking a card binds all of them again, and nobody paints the same thing twice
+					drawn = spot
+					card.paint(nil, nil)
+				end
 				plain(spot)
 			end,
 			paint = function(spot: Spot)
