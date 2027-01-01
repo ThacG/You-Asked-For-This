@@ -505,6 +505,290 @@
      "stamp": "327b768a4ea4"
     }
    ]
+  },
+  "LionCave": {
+   "picture": "Concept_Zoo_Models1.png",
+   "class": "normal",
+   "most": 8000,
+   "turn": 0,
+   "box": [
+    0.0,
+    0.56944,
+    0.19062,
+    0.75556
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.6,
+      "detail": 8.5,
+      "surface": 8.8,
+      "clean": 8.6
+     },
+     "faults": [
+      "The bed of straw is a flat disc with few loose stalks, the sheet shows a thick tangle"
+     ],
+     "stamp": "b37f56cb42b7"
+    }
+   ]
+  },
+  "MeerkatMound": {
+   "picture": "Concept_Zoo_Models1.png",
+   "class": "normal",
+   "most": 3000,
+   "turn": 0,
+   "box": [
+    0.81406,
+    0.59167,
+    0.99687,
+    0.75556
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.9,
+      "match": 8.2,
+      "detail": 8.4,
+      "surface": 8.7,
+      "clean": 8.4
+     },
+     "faults": [
+      "The top is flat so that five meerkats can stand there, the sheet shows a pointed heap, and the grass is small"
+     ],
+     "stamp": "59b520a705c5"
+    }
+   ]
+  },
+  "IceRock": {
+   "picture": "Concept_Zoo_Models1.png",
+   "class": "normal",
+   "most": 5000,
+   "turn": 0,
+   "box": [
+    0.62969,
+    0.54722,
+    0.8125,
+    0.75556
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.5,
+      "detail": 8.7,
+      "surface": 8.8,
+      "clean": 8.5
+     },
+     "faults": [
+      "The steps of the slide's curve can be seen as facets"
+     ],
+     "stamp": "e287d81218a3"
+    }
+   ]
+  },
+  "ZooWall": {
+   "picture": "Concept_Zoo_A.png",
+   "class": "normal",
+   "most": 1500,
+   "turn": -20,
+   "box": [
+    0.04688,
+    0.23611,
+    0.28125,
+    0.45833
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.8,
+      "match": 8.3,
+      "detail": 8.4,
+      "surface": 8.8,
+      "clean": 8.7
+     },
+     "faults": [
+      "The model sheet has no wall, it follows the walls of the overview picture, straight instead of round"
+     ],
+     "stamp": "e9ceb1c87e31"
+    }
+   ]
+  },
+  "ZooWallHalf": {
+   "picture": "Concept_Zoo_A.png",
+   "class": "normal",
+   "most": 900,
+   "turn": -20,
+   "box": [
+    0.04688,
+    0.23611,
+    0.28125,
+    0.45833
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.8,
+      "match": 8.3,
+      "detail": 8.4,
+      "surface": 8.8,
+      "clean": 8.7
+     },
+     "faults": [
+      "The model sheet has no wall, it follows the walls of the overview picture, straight instead of round"
+     ],
+     "stamp": "36c3e564b89a"
+    }
+   ]
+  },
+  "ZooStaffDoor": {
+   "picture": "Concept_Zoo_A.png",
+   "class": "normal",
+   "most": 1200,
+   "turn": -25,
+   "box": [
+    0.8125,
+    0.0,
+    0.98438,
+    0.22222
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.6,
+      "match": 8.0,
+      "detail": 8.2,
+      "surface": 8.7,
+      "clean": 8.5
+     },
+     "faults": [
+      "Neither picture shows a staff door, it is made up out of the stones of the wall, and it has no door leaf"
+     ],
+     "stamp": "9c4ca23d3cfc"
+    }
+   ]
+  },
+  "CageGateLeaf": {
+   "picture": "Concept_Zoo_Models1.png",
+   "class": "normal",
+   "most": 1500,
+   "turn": -12,
+   "box": [
+    0.42812,
+    0.8,
+    0.62969,
+    0.96944
+   ]
+  },
+  "GateLever": {
+   "picture": "Concept_Zoo_Models1.png",
+   "class": "normal",
+   "most": 1200,
+   "turn": -52,
+   "box": [
+    0.66875,
+    0.77778,
+    0.7875,
+    0.98611
+   ]
+  },
+  "GateLeverArm": {
+   "picture": "Concept_Zoo_Models1.png",
+   "class": "normal",
+   "most": 300,
+   "turn": -52,
+   "hangs": true,
+   "swims": true,
+   "box": [
+    0.72344,
+    0.77222,
+    0.77812,
+    0.88889
+   ]
+  },
+  "ZooTrack": {
+   "picture": "Concept_Zoo_A.png",
+   "class": "normal",
+   "most": 600,
+   "turn": -30,
+   "box": [
+    0.33594,
+    0.77778,
+    0.75,
+    0.91667
+   ]
+  },
+  "ZooEngine": {
+   "picture": "Concept_Zoo_Models1.png",
+   "class": "normal",
+   "most": 8000,
+   "turn": -58,
+   "box": [
+    0.02187,
+    0.76111,
+    0.18906,
+    0.98889
+   ]
+  },
+  "ZooWagon": {
+   "picture": "Concept_Zoo_Models1.png",
+   "class": "normal",
+   "most": 3000,
+   "turn": -62,
+   "box": [
+    0.22187,
+    0.81111,
+    0.40625,
+    0.98056
+   ]
+  },
+  "FeedBucketFruit": {
+   "picture": "Concept_Zoo_Models1.png",
+   "class": "normal",
+   "most": 1500,
+   "turn": 0,
+   "box": [
+    0.85625,
+    0.77222,
+    0.9625,
+    0.98611
+   ]
+  },
+  "FeedBucketFish": {
+   "picture": "Concept_Zoo_Models1.png",
+   "class": "normal",
+   "most": 1500,
+   "turn": 0,
+   "box": [
+    0.85625,
+    0.77222,
+    0.9625,
+    0.98611
+   ]
+  },
+  "FeedBucketLeaves": {
+   "picture": "Concept_Zoo_Models1.png",
+   "class": "normal",
+   "most": 1500,
+   "turn": 0,
+   "box": [
+    0.85625,
+    0.77222,
+    0.9625,
+    0.98611
+   ]
   }
  },
  "map": {

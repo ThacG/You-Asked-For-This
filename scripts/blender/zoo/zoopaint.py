@@ -9,7 +9,7 @@ tones.WANTED.update({name: (colour, like) for name, colour, like in [
     ("zst", "AC9C86", "stone"), ("zstB", "9F8F7A", "stone"), ("zstC", "B9AA94", "stone"), ("zstD", "75695A", "stoneD"), ("zstL", "C9BBA6", "tan"),
     ("zel", "B39C80", "stone"), ("zelD", "937C62", "stone"), ("zelL", "CDB596", "stone"), ("zelM", "5B3A34", "woodD"), ("zmoss", "7F8C3A", "moss"), ("zmossL", "96A24A", "lettuce"), ("zmossD", "5F6C2C", "leafC"),
     ("zwd", "966B47", "woodM"), ("zwdB", "87603F", "woodM"), ("zwdC", "A67A53", "woodL"), ("zwdD", "5F422C", "woodD"), ("zwdL", "C79B66", "woodL"), ("zseat", "C98A48", "woodL"), ("zseatB", "BA7B3D", "woodL"),
-    ("zth", "C08F4C", "tan"), ("zthB", "AA7A3C", "tan"), ("zthD", "7E5D33", "crust"), ("zthL", "D4A862", "tan"), ("zstraw", "D8AE55", "straw"), ("zstrawL", "E8C878", "straw"), ("zstrawD", "B08838", "crust"),
+    ("zth", "C08F4C", "tan"), ("zthB", "AA7A3C", "tan"), ("zthD", "7E5D33", "crust"), ("zthL", "D4A862", "tan"), ("zstraw", "D8AE55", "tan"), ("zstrawL", "E8C878", "tan"), ("zstrawD", "B08838", "crust"),
     ("zhip", "A8786C", "stone"), ("zhipD", "785650", "stoneD"), ("zhip2", "B88573", "stone"), ("zhip3", "C8917A", "tan"), ("zhipB", "DA9E83", "tan"), ("zmouth", "B24E52", "red"), ("zmouthD", "8A363C", "darkred"), ("ztongue", "E88A8A", "pink"), ("ztooth", "F2E6C8", "cream"),
     ("zgir", "E4B269", "tan"), ("zgirL", "F0D3A0", "cream"), ("zgirP", "AE6A31", "crust"), ("zgirM", "70422A", "woodD"), ("zhoof", "453630", "ink"),
     ("zfl", "F38C84", "pink"), ("zflL", "F9B3A6", "pink"), ("zflD", "E4706A", "pink"), ("zflR", "CF4F57", "red"), ("zflE", "E2524C", "red"), ("zbeak", "F5E4D6", "cream"), ("zink", "2C2624", "ink"), ("zwhite", "FFFDF6", "white"), ("ziris", "6B4327", "woodD"),

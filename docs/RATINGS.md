@@ -19,13 +19,13 @@ Everything in the game with its rating, worst first. Written by `scripts/quality
 | --- | ---: | ---: | ---: | ---: | ---: |
 | [Places](#places) | 29 | 8.5 | 29 | 0 | 0 |
 | [Characters](#characters) | 121 | 8.3 | 121 | 0 | 0 |
-| [Models](#models) | 1480 | 8.2 | 1235 | 0 | 0 |
+| [Models](#models) | 1486 | 8.2 | 1241 | 0 | 0 |
 | [Screens](#screens) | 38 | 8.7 | 38 | 0 | 0 |
 | [Effects](#effects) | 20 | 8.5 | 20 | 0 | 0 |
 | [Film](#film) | 1 | 8.0 | 1 | 0 | 0 |
-| [Sounds](#sounds) | 476 | 8.2 | 435 | 0 | 0 |
+| [Sounds](#sounds) | 507 | 8.2 | 435 | 0 | 31 |
 | [Music](#music) | 26 | 8.1 | 26 | 0 | 0 |
-| [Concept art](#concept-art) | 206 | 8.9 | 206 | 0 | 0 |
+| [Concept art](#concept-art) | 207 | 8.9 | 207 | 0 | 0 |
 
 ## Make these again first
 
@@ -831,14 +831,14 @@ Average 8.7 · [picture](../assets/previews/sheets/Beach.jpg)
 
 ### Zoo
 
-Average 8.8
+Average 8.7
 
 | Mark | Models |
 | ---: | --- |
-| **8.4** | Zoo Gate, Habitat Sign |
-| **8.5** | Monkey Tyre |
-| **8.6** | Lookout Tower, Monkey Hut |
-| **8.7** | Hippo Jaw, Reptile House |
+| **8.4** | Zoo Gate, Habitat Sign, Zoo Staff Door |
+| **8.5** | Monkey Tyre, Meerkat Mound |
+| **8.6** | Lookout Tower, Monkey Hut, Zoo Wall, Zoo Wall Half |
+| **8.7** | Hippo Jaw, Reptile House, Lion Cave, Ice Rock |
 | **8.8** | Hippo, Stone Elephant, Zoo Booth |
 | **9** | Zoo Giraffe, Zoo Flamingo, Sleeping Lion, Zoo Aviary |
 | **9.1** | Giraffe Neck, Zoo Meerkat, Lion Head |
@@ -971,6 +971,37 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **7.9** | Ms Pick | Astra: bend growl upward into a grin | Astra |
 | **7.9** | Plant Squeeze | Astra: layer twisting vine friction | Astra |
 | **7.9** | St Peel | Astra: sustain elastic tension before a stronger suction release | Astra |
+| **–** | Df Blow | nobody has judged it yet | computer |
+| **–** | Df Click | nobody has judged it yet | computer |
+| **–** | Df Crash | nobody has judged it yet | computer |
+| **–** | Df Gust | nobody has judged it yet | computer |
+| **–** | Df Stop | nobody has judged it yet | computer |
+| **–** | Df Thud | nobody has judged it yet | computer |
+| **–** | Long Giggle | nobody has judged it yet | computer |
+| **–** | Long Lace | nobody has judged it yet | computer |
+| **–** | Long Puff | nobody has judged it yet | computer |
+| **–** | Long Run | nobody has judged it yet | computer |
+| **–** | Long Tap | nobody has judged it yet | computer |
+| **–** | Long Trip | nobody has judged it yet | computer |
+| **–** | Long Wiggle | nobody has judged it yet | computer |
+| **–** | Peak Burp | nobody has judged it yet | computer |
+| **–** | Peak Dizzy | nobody has judged it yet | computer |
+| **–** | Peak Heave | nobody has judged it yet | computer |
+| **–** | Peak Rumble | nobody has judged it yet | computer |
+| **–** | Peak Snore | nobody has judged it yet | computer |
+| **–** | Peak Spew | nobody has judged it yet | computer |
+| **–** | Peak Splat | nobody has judged it yet | computer |
+| **–** | Peak Step | nobody has judged it yet | computer |
+| **–** | Whale Achoo | nobody has judged it yet | computer |
+| **–** | Whale Ahh | nobody has judged it yet | computer |
+| **–** | Whale Crumb | nobody has judged it yet | computer |
+| **–** | Whale Hic | nobody has judged it yet | computer |
+| **–** | Whale Mill | nobody has judged it yet | computer |
+| **–** | Whale Slurp | nobody has judged it yet | computer |
+| **–** | Whale Song | nobody has judged it yet | computer |
+| **–** | Whale Spit | nobody has judged it yet | computer |
+| **–** | Whale Spout | nobody has judged it yet | computer |
+| **–** | Whale Suck | nobody has judged it yet | computer |
 
 <details><summary>435 sounds that are good enough</summary>
 
@@ -1558,6 +1589,7 @@ Pictures from before the gate are not listed. Every new one is rated before anyt
 | **9** | [Effect Gear Stamp A](../assets/previews/Concept_Effect_GearStamp_A.png) | the ink jets are as large as the stamp and fill a third of the picture | gate |
 | **9** | [Effect Gear Swap A](../assets/previews/Concept_Effect_GearSwap_A.png) | The arriving shapes stand in the air beside the corner marks | gate |
 | **9** | [Effect Huge Colossus A](../assets/previews/Concept_Effect_HugeColossus_A.png) | the snore is a strong green and could be read as gas, make it pale. The guest sits on the head instead of the bench | gate |
+| **9** | [Effect Huge Plant A](../assets/previews/Concept_Effect_HugePlant_A.png) | In panel 2 the slabs lie on bare cracked clay although it is a meadow, and the flowers of panel 3 stay open while they sleep. In the game the ground is the one that is really there and the flowers close to buds | gate |
 | **9** | [Farm Feed Store](../assets/previews/Concept_Farm_FeedStore.png) | the shop is drawn smaller than the 36 studs it needs inside | gate |
 | **9** | [Finds Models](../assets/previews/Concept_Finds_Models.png) | The lace cloth and the vines need simple cards or a cut-out picture, or they cost too many triangles. | gate |
 | **9** | [Forest A](../assets/previews/Concept_Forest_A.png) | tiny garbled sign on the front of the bus, leave it blank in the model | gate |

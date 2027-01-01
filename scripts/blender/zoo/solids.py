@@ -33,7 +33,7 @@ IceRock 24 16 12 5000 Fixed Stone CFE6EE 806 394 1040 544 0
 ZooEngine 6 14 9 8000 Fixed Metal B5342C 28 548 242 712 58
 ZooWagon 6 11 5 3000 Fixed Metal 2F7F5C 284 584 520 706 62
 CageGateLeaf 7 2 11 1500 Fixed Metal 3A4A44 548 576 806 698 12
-GateLever 3 3 5 1200 Fixed Metal F2B92C 856 560 1008 710 52
+GateLever 3 3 2.6 1200 Fixed Metal F2B92C 856 560 1008 710 52
 GateLeverArm 1 1 4 300 Light Metal F2B92C 926 556 996 640 52
 FeedBucketFruit 2.6 2.6 2.6 1500 Light Metal D9503F 1096 556 1232 710 0
 FeedBucketFish 2.6 2.6 2.6 1500 Light Metal 7FA9C0 1096 556 1232 710 0
@@ -113,7 +113,9 @@ HINGES = {"HippoJaw": ("Hippo", (0, 5, 4), -.95, (0, 0, 5.5)), "GiraffeNeck": ("
 SQUARE = ("ZooAviary",)
 HANGS = (*HINGES, "ZooFlamingo")
 # what has to stay empty, measured in the finished mesh by go.py --audit: (x0, x1), (y0, y1), (z0, z1) in Blender axes
-FREE = {"Hippo": [((-4.4, 4.4), (-10.6, -4.6), (1.3, 7)), ((-2, 2), (-13, -4.6), (1.5, 7))],
+FREE = {"LionCave": [((-8.3, 8.3), (-8, 3.5), (.9, 9)), ((-7.5, 7.5), (-11, 3.5), (.9, 8.5)), ((-5, 5), (-9, 2), (.9, 9.8))], "ReptileHouse": [((-7.5, 7.5), (-7.6, 5.3), (.3, 6.3)), ((-4.6, 4.6), (-7.6, 5), (.3, 9)), ((-15.7, 15.7), (-5.4, 5), (.3, 9))],
+        "LookoutTower": [((3.9, 5.1), (-7.6, -4), (1, 6.5)), ((-5.9, 5.9), (-5.9, 5.9), (24.3, 28.5))], "ZooGate": [((-8.7, 8.7), (-3, 3), (.1, 12.3))], "ZooStaffDoor": [((-2.9, 2.9), (-1.5, 1.5), (.1, 8.6))],
+        "Hippo": [((-4.4, 4.4), (-10.6, -4.6), (1.3, 7)), ((-2, 2), (-13, -4.6), (1.5, 7))],
         "ZooAviary": [((-7.8, 7.8), (-32, -23), (.3, 11)), ((-7.8, 7.8), (23, 32), (.3, 11)), ((-32, -23), (-7.8, 7.8), (.3, 11)), ((23, 32), (-7.8, 7.8), (.3, 11)), ((-17, 17), (-17, -6.5), (.3, 12)), ((-17, 17), (6.5, 17), (.3, 12))]}
 
 made, book = {}, {}
