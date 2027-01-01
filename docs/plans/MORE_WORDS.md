@@ -114,7 +114,7 @@ A lucky block is a thing in the game and costs nothing. It is never sold, and no
 
 ## Later
 
-Zoo, stadium, western town, jungle and a swimming pool without end as places. A baby, an elephant and a mermaid as characters.
+Zoo, stadium, western town and a swimming pool without end as places. A baby, an elephant and a mermaid as characters.
 
 ## Underwater in detail
 
@@ -427,6 +427,72 @@ Width, depth and height in studs. Names in the order of the sheet.
 | SweetsCabinet | 12 x 4 x 10 | 3,000 | Sweets, teddies and perfume, no bottles to drink |
 | RopePosts | 9 x 1.5 x 4.5 | 800 | |
 | ControlDesk | 13 x 7 x 7 | 3,000 | Lever is a piece of its own |
+
+## Jungle in detail
+
+**The feeling:** the company bought an old temple for the parking spaces. The jungle has not signed yet. Everything here wants you off the ground, and then wants you back on it.
+
+Typed as jungle, rainforest, temple, amazon, vines, safari or swamp. **Not a second forest:** the forest is night, campfires and quiet. The jungle is golden daylight, height and speed.
+
+**The map.** Open ground from a seed, 380 by 340 studs, in three parts. In front the clearing with the capsule, in the middle a gorge 34 wide and 20 deep with a shallow stream and a waterfall at one end, behind it the temple, the landmark.
+
+**Vines** are what the place is about.
+
+- At least 14 hang from the giant trees: over the gorge, between the platforms and in the clearings. Jump at one and you hold it. You swing by yourself, W and S make it wider, and jump lets go with all the speed you have.
+- A good swing carries 45 studs, a perfect one 60. Nothing that walks can follow, and a hunter you swing into falls over for 4 seconds.
+- Whoever carries something heavy cannot hold on. Somebody who hangs on a vine already can take one thing from a teammate below.
+- On a phone the jump button takes and lets go, and the stick swings.
+
+**Three more ways over the gorge,** so nobody is ever stuck.
+
+- Two **rope bridges.** Every crossing takes a plank: 8 light ones, a heavy load counts three. Afterwards the bridge hangs down and is a ladder. A big monster tears it at once, falls in and needs 12 seconds to climb out.
+- One **fallen trunk,** hollow, wide enough for everything. It never breaks, but it lies at the end of the map.
+- Whoever falls into the gorge lands softly in the stream. Rope ladders lead out on both sides every 60 studs. Loot that falls in floats to the pool beside the clearing in 40 seconds.
+
+**The temple.** The mouth of the stone sloth is the way in. On a pedestal inside lies one good thing, epic or better. Take it, and two seconds later the boulder comes down the ramp, out of the mouth and across the clearing behind it. It knocks people over for 25 and monsters for 8 seconds, breaks what stands in its way and comes to rest in the gorge. Lay something of the same weight on the plate first, and nothing happens. The side niches are always safe.
+
+**Snapping plants.** Nine stand in the clearings. Whoever steps in is held for 6 seconds, hunters 9, and a teammate frees you at once. It tickles, it does not hurt. Throw them something: they chew on it for 20 seconds and spit it out polished, worth a quarter more. Never the objective.
+
+**Parrots.** Twelve flocks sit on the ground. Whoever runs past sends them up with a noise of 130 studs, sneaking passes. They rise for hunters too, so they tell you where one is.
+
+**Safe houses:** the platforms, for everything that cannot climb or fly. A platform holds for 40 seconds, then the ropes creak and it sinks to the ground for a while.
+
+**Breaking:** trees fall, and a fallen tree can lie across the gorge.
+
+**Finds:** the parrot with a tie (12%): it repeats the last joke and then tells where the most valuable thing lies. The sloth on break (6%): it hands you something legendary, very slowly. Stand still beside it for 20 seconds.
+
+**Treasure catch:** it lies inside a snapping plant that is asleep. Give it something else first.
+
+**Difficulty:** 6. **Floors:** 2, the platforms and their bridges lie 18 studs up. **Traps:** the puddle is a mud hole.
+
+**Items:** Helmet coconut (Roll, common), Frog whistle (Loud, uncommon), Beetle lantern (Glow, rare), Temple doorstop (Heavy, epic), Orchid under glass (Fragile, legendary), The golden sloth (Treasure, mythic).
+
+### Models
+
+Width, depth and height in studs.
+
+| Model | Size | Limit | Remarks |
+| --- | --- | ---: | --- |
+| SlothTemple | 74 x 64 x 48 | 20,000 | The landmark. The mouth is 14 wide and 12 high, the ramp inside 14 wide. Ramp, niches and boulder place free |
+| KapokTree | 34 x 34 x 58 | 8,000 | Free trunk up to 30 |
+| TreeDeck | 18 x 18 x 5 | 3,000 | Round the trunk, railing with two gaps |
+| RopeBridgePart | 7 x 8 x 5 | 1,000 | Ropes only. Plank is a piece of its own |
+| Vine | 1.6 x 1.6 x 24 | 800 | Pivot at the top |
+| FallenTrunk | 16 x 52 x 15 | 3,000 | Hollow, way through of 9 x 9 |
+| SnapPlant | 10 x 10 x 9 | 3,000 | JawL and JawR are pieces of their own, hinge at the base |
+| BananaPlant | 11 x 11 x 14 | 1,500 | |
+| GiantLeaves | 9 x 9 x 7 | 1,000 | |
+| TempleBoulder | 12 x 12 x 12 | 1,500 | Pivot in the middle |
+| IdolStand | 5 x 5 x 5 | 1,500 | Plate is a piece of its own |
+| BrokenColumn | 7 x 7 x 12 | 1,500 | |
+| TempleWall | 16 x 4 x 9 | 1,500 | |
+| FlameBowl | 4 x 4 x 8 | 800 | |
+| WaterfallCliff | 38 x 16 x 34 | 8,000 | The water is an effect |
+| RopeLadder | 3 x 1 x 20 | 500 | |
+| LostJeep | 9 x 15 x 9 | 3,000 | |
+| HammockCamp | 14 x 7 x 9 | 3,000 | With the coffee machine |
+| FernRock | 9 x 8 x 6 | 1,500 | |
+| Parrot, TieParrot, BreakSloth | 1.6 to 4 | 1,500 | Wings and arm are pieces of their own |
 
 ## Candyland in detail
 
