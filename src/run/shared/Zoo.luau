@@ -38,7 +38,7 @@ Zoo.Plinth = { 0, 30 } -- where the golden giraffe waits
 Zoo.Pond = { u = 0, v = 24, wide = 13 } -- of the flamingos
 Zoo.Pool = { u = 12, v = 15, wide = 8 } -- of the penguins
 Zoo.Mouth = { v = 21, wide = 11, deep = 8, high = 9 } -- of the hippo, while it is open
-Zoo.Tyre = { u = 0, v = 17, high = 4 } -- where the monkeys hang things
+Zoo.Tyre = { u = 0, v = 22, high = 4 } -- where the monkeys hang things
 
 function Zoo.spot(yard: Yard, u: number, v: number): (number, number) -- along the front, and how far behind it
 	local along, out = u * yard.side, Zoo.Deep / 2 - v
