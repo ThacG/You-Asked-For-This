@@ -6,7 +6,36 @@
   "brief": "a hand-held air horn, a loud silly blast that scares monsters",
   "kin": [
    "a car horn"
-  ]
+  ],
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-01",
+   "listened": true,
+   "redo": "",
+   "stamp": "83f85f2c7f89",
+   "mark": 8.8,
+   "marks": {
+    "recognise": 9.33,
+    "mood": 8.77,
+    "body": 8.53,
+    "shape": 8.73,
+    "clean": 8.83
+   },
+   "heard": "classic stadium air horn",
+   "good": "instantly identifiable buzzing brass",
+   "improve": "add a little compressed-air spit"
+  },
+  "heard": {
+   "on": "2027-01-01",
+   "stamp": "83f85f2c7f89",
+   "marks": {
+    "recognise": 9.5,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
  },
  "AlienChatter": {
   "kind": "sound",
@@ -51,7 +80,36 @@
   "words": "a drum roll and a triumphant chord",
   "like": "FindEpic",
   "brief": "an award is unveiled, a short drum roll and a ta-da",
-  "kin": []
+  "kin": [],
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-01",
+   "listened": true,
+   "redo": "",
+   "stamp": "10e0592e7b5d",
+   "mark": 8.3,
+   "marks": {
+    "recognise": 8.93,
+    "mood": 8.47,
+    "body": 7.63,
+    "shape": 8.47,
+    "clean": 7.97
+   },
+   "heard": "rattling drum crescendo into a keyboard fanfare",
+   "good": "stronger anticipation",
+   "improve": "separate snare strokes and humanise brass"
+  },
+  "heard": {
+   "on": "2027-01-01",
+   "stamp": "10e0592e7b5d",
+   "marks": {
+    "recognise": 9,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
  },
  "Backrooms": {
   "kind": "music",
@@ -2058,7 +2116,36 @@
   "brief": "the farm closes: a rooster crows in panic and the farm bell is rung fast",
   "kin": [
    "a rooster crowing"
-  ]
+  ],
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-01",
+   "listened": true,
+   "redo": "",
+   "stamp": "e6ccd273cbf5",
+   "mark": 8.1,
+   "marks": {
+    "recognise": 8.83,
+    "mood": 8.8,
+    "body": 7.87,
+    "shape": 7.37,
+    "clean": 7.77
+   },
+   "heard": "Screaming rooster followed by frantic cowbell",
+   "good": "Excellent comic urgency",
+   "improve": "Overlap sounds, preserve final bell decay"
+  },
+  "heard": {
+   "on": "2027-01-01",
+   "stamp": "e6ccd273cbf5",
+   "marks": {
+    "recognise": 9.5,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
  },
  "ClosingForest": {
   "kind": "sound",
@@ -2123,7 +2210,36 @@
   "brief": "a hotel closes: somebody hammers the brass reception bell again and again, impatient and funny",
   "kin": [
    "a bell ringing"
-  ]
+  ],
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-01",
+   "listened": true,
+   "redo": "",
+   "stamp": "a8363998e1a9",
+   "mark": 8.5,
+   "marks": {
+    "recognise": 8.77,
+    "mood": 8.17,
+    "body": 8.37,
+    "shape": 8.37,
+    "clean": 8.8
+   },
+   "heard": "Reception desk bell tapped three times",
+   "good": "Satisfying mechanical knocks and ringing",
+   "improve": "Accelerate into extra impatient taps"
+  },
+  "heard": {
+   "on": "2027-01-01",
+   "stamp": "a8363998e1a9",
+   "marks": {
+    "recognise": 9.5,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
  },
  "ClosingMansion": {
   "kind": "sound",
@@ -2210,7 +2326,36 @@
   "brief": "a museum closes: a burglar alarm bell rings through the marble hall and metal shutters come down",
   "kin": [
    "a bell ringing"
-  ]
+  ],
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-01",
+   "listened": true,
+   "redo": "",
+   "stamp": "d796451989f2",
+   "mark": 8.3,
+   "marks": {
+    "recognise": 8.5,
+    "mood": 8.37,
+    "body": 8.6,
+    "shape": 8.07,
+    "clean": 7.87
+   },
+   "heard": "Burglar alarm followed by crashing metal door",
+   "good": "Excellent physical impact",
+   "improve": "Add descending shutter rattle before slam"
+  },
+  "heard": {
+   "on": "2027-01-01",
+   "stamp": "d796451989f2",
+   "marks": {
+    "recognise": 9,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
  },
  "ClosingPrison": {
   "kind": "sound",
@@ -2298,7 +2443,38 @@
   "brief": "a railway station announcement chime from loudspeakers in a wide hall",
   "kin": [
    "a bell ringing"
-  ]
+  ],
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-01",
+   "listened": true,
+   "redo": "",
+   "stamp": "c578c3ba8a1a",
+   "mark": 8.2,
+   "marks": {
+    "recognise": 8.63,
+    "mood": 8.07,
+    "body": 8.03,
+    "shape": 8.43,
+    "clean": 8.03
+   },
+   "heard": "Two-note public announcement chime in busy terminal",
+   "good": "Excellent hall perspective",
+   "improve": "Give loudspeaker tone slightly more character"
+  },
+  "heard": {
+   "on": "2027-01-01",
+   "stamp": "c578c3ba8a1a",
+   "marks": {
+    "recognise": 3,
+    "loud": 8.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like a cannon 83%, not like a railway station announcement chime"
+   ]
+  }
  },
  "ClosingUnderwater": {
   "kind": "sound",
@@ -2307,7 +2483,36 @@
   "brief": "the sea bed closes: the submarine dive alarm goes ah-oo-gah, ah-oo-gah, muffled under water",
   "kin": [
    "a car horn"
-  ]
+  ],
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-01",
+   "listened": true,
+   "redo": "",
+   "stamp": "7ee0e4698598",
+   "mark": 8.3,
+   "marks": {
+    "recognise": 8.83,
+    "mood": 8.47,
+    "body": 7.7,
+    "shape": 8.4,
+    "clean": 8.3
+   },
+   "heard": "two ghostly submarine horn calls",
+   "good": "convincing submerged resonance",
+   "improve": "strengthen mechanical growl and downward pitch bend"
+  },
+  "heard": {
+   "on": "2027-01-01",
+   "stamp": "7ee0e4698598",
+   "marks": {
+    "recognise": 9,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
  },
  "ClosingVolcano": {
   "kind": "sound",
@@ -4797,11 +5002,11 @@
   "kin": [],
   "older": "ff5af280946c",
   "heard": {
-   "on": "2026-12-31",
-   "stamp": "a6f964f99faf",
+   "on": "2027-01-01",
+   "stamp": "3e640f07d1f5",
    "marks": {
     "recognise": 9,
-    "loud": 9.5,
+    "loud": 8.5,
     "real": 7.5,
     "clean": 9.5
    },
@@ -4810,20 +5015,20 @@
   "judge": {
    "by": "Astra",
    "on": "2027-01-01",
-   "stamp": "a6f964f99faf",
    "listened": true,
-   "mark": 7.3,
+   "redo": "",
+   "stamp": "3e640f07d1f5",
+   "mark": 8.4,
    "marks": {
-    "recognise": 7.0,
-    "mood": 7.6,
-    "body": 6.6,
-    "shape": 7.7,
-    "clean": 7.5
+    "recognise": 8.4,
+    "mood": 8.93,
+    "body": 7.6,
+    "shape": 8.63,
+    "clean": 8.23
    },
-   "heard": "motor accelerating then a comic thump",
-   "good": "clear buildup and payoff",
-   "improve": "add staggered falling objects and floor resonance",
-   "redo": ""
+   "heard": "cartoon power-up followed by objects clattering down",
+   "good": "excellent comic timing",
+   "improve": "give first landing more mass"
   }
  },
  "GuestCough": {
@@ -7561,12 +7766,12 @@
   ],
   "older": "a906245fb2eb",
   "heard": {
-   "on": "2026-12-30",
-   "stamp": "770910cd02eb",
+   "on": "2027-01-01",
+   "stamp": "235ad4985157",
    "marks": {
-    "recognise": 8,
+    "recognise": 9.5,
     "loud": 9.5,
-    "real": 9.5,
+    "real": 7.5,
     "clean": 9.5
    },
    "faults": []
@@ -7574,20 +7779,20 @@
   "judge": {
    "by": "Astra",
    "on": "2027-01-01",
-   "stamp": "770910cd02eb",
    "listened": true,
-   "mark": 7.3,
+   "redo": "",
+   "stamp": "235ad4985157",
+   "mark": 8.0,
    "marks": {
-    "recognise": 6.3,
-    "mood": 7.8,
-    "body": 7.7,
-    "shape": 7.6,
-    "clean": 7.8
+    "recognise": 8.63,
+    "mood": 8.13,
+    "body": 7.63,
+    "shape": 8.1,
+    "clean": 7.47
    },
-   "heard": "futuristic weapon firing",
-   "good": "punchy discharge",
-   "improve": "replace explosive onset with branching electrical crackles",
-   "redo": ""
+   "heard": "electrical short with descending laser zap",
+   "good": "immediate aggressive crackle",
+   "improve": "sharpen initial discharge and soften fizzy cutoff"
   }
  },
  "Room": {
@@ -8669,12 +8874,12 @@
   "scary": true,
   "older": "526fac142b70",
   "heard": {
-   "on": "2026-12-31",
-   "stamp": "19cf38108995",
+   "on": "2027-01-01",
+   "stamp": "03ba43388b79",
    "marks": {
     "recognise": 9,
     "loud": 9.5,
-    "real": 7.5,
+    "real": 8.5,
     "clean": 9.5,
     "scary": 8.5
    },
@@ -8683,20 +8888,20 @@
   "judge": {
    "by": "Astra",
    "on": "2027-01-01",
-   "stamp": "19cf38108995",
    "listened": true,
-   "mark": 7.6,
+   "redo": "",
+   "stamp": "03ba43388b79",
+   "mark": 8.3,
    "marks": {
-    "recognise": 7.7,
-    "mood": 8.1,
-    "body": 7.1,
-    "shape": 7.8,
-    "clean": 7.5
+    "recognise": 8.83,
+    "mood": 8.23,
+    "body": 7.97,
+    "shape": 8.4,
+    "clean": 7.9
    },
-   "heard": "small monster screeching through a rattle",
-   "good": "expressive startled cry",
-   "improve": "separate bone chatter from vocal rasp",
-   "redo": ""
+   "heard": "rattling bones and a creature screech",
+   "good": "excellent brittle clatter",
+   "improve": "give the shriek a hollower comic inflection"
   }
  },
  "SliderTick": {
@@ -9655,7 +9860,36 @@
   "brief": "the reward for playing several days in a row, rising dings and coins",
   "kin": [
    "a bell ringing"
-  ]
+  ],
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-01",
+   "listened": true,
+   "redo": "",
+   "stamp": "313769414a4c",
+   "mark": 8.3,
+   "marks": {
+    "recognise": 8.37,
+    "mood": 8.6,
+    "body": 7.8,
+    "shape": 8.37,
+    "clean": 8.27
+   },
+   "heard": "ascending reward chimes and sparkling coins",
+   "good": "satisfying melodic climb",
+   "improve": "give individual coins more metallic definition"
+  },
+  "heard": {
+   "on": "2027-01-01",
+   "stamp": "313769414a4c",
+   "marks": {
+    "recognise": 9,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
  },
  "Supermarket": {
   "kind": "music",
@@ -10520,22 +10754,22 @@
    "on": "2027-01-01",
    "listened": true,
    "redo": "",
-   "stamp": "fd4ef95ec66c",
-   "mark": 8.1,
+   "stamp": "c5003016f8ec",
+   "mark": 8.5,
    "marks": {
-    "recognise": 7.33,
-    "mood": 8.4,
-    "body": 7.8,
-    "shape": 8.5,
-    "clean": 8.27
+    "recognise": 8.43,
+    "mood": 8.7,
+    "body": 8.4,
+    "shape": 8.67,
+    "clean": 8.07
    },
-   "heard": "cartoon projectile launching with a whistle / cartoon projectile launching with a whistle / cartoon projectile launching with a ricochet",
-   "good": "excellent comic release and retreat",
-   "improve": "establish swirling wind before launch // introduce swirling wind before launch // introduce swirling air before launch"
+   "heard": "spinning wind charging into an explosive launch",
+   "good": "excellent buildup and release",
+   "improve": "extend the receding flight whistle"
   },
   "heard": {
    "on": "2027-01-01",
-   "stamp": "fd4ef95ec66c",
+   "stamp": "c5003016f8ec",
    "marks": {
     "recognise": 9.5,
     "loud": 9.5,
@@ -10894,7 +11128,38 @@
   "brief": "a player blows a referee whistle to lure or warn, one sharp comic blast",
   "kin": [
    "a whistle"
-  ]
+  ],
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-01",
+   "listened": true,
+   "redo": "",
+   "stamp": "7e4247eebd3a",
+   "mark": 8.7,
+   "marks": {
+    "recognise": 9.47,
+    "mood": 8.37,
+    "body": 8.17,
+    "shape": 8.93,
+    "clean": 8.7
+   },
+   "heard": "referee whistle",
+   "good": "unmistakable piercing flutter",
+   "improve": "add a cheekier pitch kick"
+  },
+  "heard": {
+   "on": "2027-01-01",
+   "stamp": "7e4247eebd3a",
+   "marks": {
+    "recognise": 3,
+    "loud": 8.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like steam hissing 100%, not like a person blowing a whistle"
+   ]
+  }
  },
  "Win": {
   "kind": "music",
@@ -11251,34 +11516,34 @@
   "scary": true,
   "older": "e1ce600e0b04",
   "heard": {
-   "on": "2026-12-30",
-   "stamp": "e1ce600e0b04",
+   "on": "2027-01-01",
+   "stamp": "c22209c0041b",
    "marks": {
     "recognise": 9.5,
     "loud": 9.5,
-    "real": 7.5,
+    "real": 9.5,
     "clean": 9.5,
-    "scary": 9.5
+    "scary": 8.5
    },
    "faults": []
   },
   "judge": {
    "by": "Astra",
    "on": "2027-01-01",
-   "stamp": "e1ce600e0b04",
    "listened": true,
-   "mark": 7.4,
+   "redo": "",
+   "stamp": "c22209c0041b",
+   "mark": 8.5,
    "marks": {
-    "recognise": 7.6,
-    "mood": 7.2,
-    "body": 7.5,
-    "shape": 6.9,
-    "clean": 7.7
+    "recognise": 8.93,
+    "mood": 8.7,
+    "body": 8.53,
+    "shape": 8.33,
+    "clean": 8.1
    },
-   "heard": "deep human groan",
-   "good": "hollow low resonance",
-   "improve": "introduce decaying breath and irregular throat rattles",
-   "redo": ""
+   "heard": "deep undead monster groaning",
+   "good": "ominous descending growl",
+   "improve": "introduce uneven breath and wandering vocal strain"
   }
  },
  "ZombieSpot": {

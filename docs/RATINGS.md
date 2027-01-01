@@ -23,7 +23,7 @@ Everything in the game with its rating, worst first. Written by `scripts/quality
 | [Screens](#screens) | 20 | 8.8 | 20 | 0 | 0 |
 | [Effects](#effects) | 9 | 8.2 | 9 | 0 | 0 |
 | [Film](#film) | 1 | 8.0 | 1 | 0 | 0 |
-| [Sounds](#sounds) | 342 | 8.0 | 214 | 9 | 81 |
+| [Sounds](#sounds) | 342 | 8.1 | 227 | 9 | 72 |
 | [Music](#music) | 26 | 8.1 | 26 | 0 | 0 |
 | [Concept art](#concept-art) | 148 | 8.9 | 148 | 0 | 0 |
 
@@ -788,20 +788,16 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **7.1** | Room Hospital | Astra: give beeps clinical timbre, corridor echoes and intermittent dropouts | Astra |
 | **7.1** | Storm Loop | Astra: add abrasive sand impacts and turbulent bass | Astra |
 | **7.2** | Cannon Fly | Astra: sustain turbulent wind to convey prolonged airborne travel | Astra |
-| **7.3** | Gravity On | Astra: add staggered falling objects and floor resonance | Astra |
 | **7.3** | Kaiju Bite | Astra: distinguish jaw closure from structural collapse | Astra |
-| **7.3** | Robot Zap | Astra: replace explosive onset with branching electrical crackles | Astra |
 | **7.3** | Wizard Mumble | Astra: give syllables a deliberate ritual cadence | Astra |
 | **7.4** | Film Drift | Astra: add subtle capsule ventilation and interior resonance | Astra |
 | **7.4** | Shark Swim | Astra: sustain slicing wake instead of splash | Astra |
 | **7.4** | Wolf Claws | Astra: add parallel claw scrapes and tearing texture | Astra |
-| **7.4** | Zombie Groan | Astra: introduce decaying breath and irregular throat rattles | Astra |
 | **7.6** | Ceiling Creak | Astra: lead with stressed stone fractures before smaller fragments fall | Astra |
 | **7.6** | Coin Jingle | Astra: more distinct overlapping coin rings | Astra |
 | **7.6** | Dinosaur Snap | Astra: heavier jaw collision, more displaced air | Astra |
 | **7.6** | Ice Freeze | Astra: add expanding ice fractures beneath the hiss | Astra |
 | **7.6** | Ninja Star | Astra: replace bell-like impact with wood splitting and blade vibration | Astra |
-| **7.6** | Skeleton Spot | Astra: separate bone chatter from vocal rasp | Astra |
 | **7.7** | Laser On | Astra: layer distinct beam activations and sustained hum | Astra |
 | **7.7** | Pad Step | Astra: add yielding metal movement beneath the footfall | Astra |
 | **7.7** | Robot Scan | Astra: add pulsing beam texture and reduce siren character | Astra |
@@ -809,8 +805,6 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **7.8** | Robot Beep | Astra: add deliberate scanning pulses and subtle mechanical movement | Astra |
 | **7.8** | Tape | Astra: distinguish dispenser blade snap from peeling | Astra |
 | **7.9** | Surprise Jam | Astra: add brief motor strain and buckling to communicate jamming | Astra |
-| **–** | Air Horn | nobody has judged it yet | computer |
-| **–** | Award Reveal | nobody has judged it yet | computer |
 | **–** | Basket Drop | nobody has judged it yet | computer |
 | **–** | Binder Close | nobody has judged it yet | computer |
 | **–** | Binder Open | nobody has judged it yet | computer |
@@ -835,13 +829,8 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **–** | Closing Cavern | nobody has judged it yet | computer |
 | **–** | Closing City | nobody has judged it yet | computer |
 | **–** | Closing Desert | nobody has judged it yet | computer |
-| **–** | Closing Farm | nobody has judged it yet | computer |
 | **–** | Closing Forest | nobody has judged it yet | computer |
 | **–** | Closing Hospital | nobody has judged it yet | computer |
-| **–** | Closing Hotel | nobody has judged it yet | computer |
-| **–** | Closing Museum | nobody has judged it yet | computer |
-| **–** | Closing Station | nobody has judged it yet | computer |
-| **–** | Closing Underwater | nobody has judged it yet | computer |
 | **–** | Closing Volcano | nobody has judged it yet | computer |
 | **–** | Daily Stamp | nobody has judged it yet | computer |
 | **–** | Detector Beep | nobody has judged it yet | computer |
@@ -868,7 +857,6 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **–** | Scroll Paper 2 | nobody has judged it yet | computer |
 | **–** | Scroll Paper 3 | nobody has judged it yet | computer |
 | **–** | Select All | nobody has judged it yet | computer |
-| **–** | Streak Reward | nobody has judged it yet | computer |
 | **–** | Tab Pull 1 | nobody has judged it yet | computer |
 | **–** | Tab Pull 2 | nobody has judged it yet | computer |
 | **–** | Tab Pull 3 | nobody has judged it yet | computer |
@@ -888,10 +876,9 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **–** | Ui Tap 2 | nobody has judged it yet | computer |
 | **–** | Ui Tap 3 | nobody has judged it yet | computer |
 | **–** | Ui Tap 4 | nobody has judged it yet | computer |
-| **–** | Whistle | nobody has judged it yet | computer |
 | **–** | Wrench Turn | nobody has judged it yet | computer |
 
-<details><summary>214 sounds that are good enough</summary>
+<details><summary>227 sounds that are good enough</summary>
 
 | Mark | What | What is weak | Judged by |
 | ---: | --- | --- | --- |
@@ -921,6 +908,7 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **8** | Pig Squeal | Astra: convincing frightened escalation | Astra |
 | **8** | Problem Gust | Astra: powerful swelling gust | Astra |
 | **8** | Robot Charge | Astra: layered mechanical acceleration | Astra |
+| **8** | Robot Zap | Astra: immediate aggressive crackle | Astra |
 | **8** | Saucer Beam | Astra: amusing suction finish | Astra |
 | **8** | Shop Power Cut | Astra: convincing cascading shutdown | Astra |
 | **8** | Skeleton Rattle | Astra: playful irregular articulation | Astra |
@@ -937,6 +925,7 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **8.1** | Alien Chatter | Astra: animated inflection and convincing final grunt | Astra |
 | **8.1** | Bats Swarm | Astra: layered wings and distinct squeaks | Astra |
 | **8.1** | Chest Loot | Astra: satisfying material contrast | Astra |
+| **8.1** | Closing Farm | Astra: Excellent comic urgency | Astra |
 | **8.1** | Closing Graveyard | Astra: instantly establishes location | Astra |
 | **8.1** | Closing Prison | Astra: convincing reflected tails | Astra |
 | **8.1** | Devil Ring | Astra: powerful spreading ignition | Astra |
@@ -962,7 +951,6 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **8.1** | Smash Cans | Astra: distinctive hollow rattling decay | Astra |
 | **8.1** | Snake Gulp | Astra: wonderfully exaggerated wet throat movement | Astra |
 | **8.1** | Storm Siren | Astra: convincing vintage rising wail | Astra |
-| **8.1** | Tornado Fling | Astra: excellent comic release and retreat | Astra |
 | **8.1** | Ui Open | Astra: convincing arrival and desk contact | Astra |
 | **8.1** | Vampire Hiss | Astra: menacing throat texture | Astra |
 | **8.1** | Wizard Cast | Astra: forceful rushing discharge | Astra |
@@ -976,6 +964,7 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **8.2** | Cat Caught | Astra: expressive nasal complaint | Astra |
 | **8.2** | Closing Candyland | Astra: charming deceleration | Astra |
 | **8.2** | Closing Circus | Astra: lively phrasing and comic punctuation | Astra |
+| **8.2** | Closing Station | Astra: Excellent hall perspective | Astra |
 | **8.2** | Clown Jingle | Astra: unsettling intervals and mechanical ticks | Astra |
 | **8.2** | Clown Pop | Astra: exuberant celebratory cascade | Astra |
 | **8.2** | Dinosaur Breath | Astra: immense rumble and saliva detail | Astra |
@@ -998,11 +987,14 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **8.2** | Spider Land | Astra: complete dramatic sequence | Astra |
 | **8.2** | Stone Gate Open | Astra: sustained resistance and decisive stop | Astra |
 | **8.2** | Switch Off | Astra: satisfying low mechanical impact | Astra |
+| **8.3** | Award Reveal | Astra: stronger anticipation | Astra |
 | **8.3** | Bear Roar | Astra: convincing guttural aggression | Astra |
 | **8.3** | Boss Happy 2 | Astra: unmistakably upbeat inflection | Astra |
 | **8.3** | Cat Hiss | Astra: convincing initial spit and rasp | Astra |
 | **8.3** | Chicken Squawk | Astra: excellent escalating panic | Astra |
 | **8.3** | Closing Mansion | Astra: wonderfully ominous harmonic decay | Astra |
+| **8.3** | Closing Museum | Astra: Excellent physical impact | Astra |
+| **8.3** | Closing Underwater | Astra: convincing submerged resonance | Astra |
 | **8.3** | Clown Honk | Astra: playful nasal tone | Astra |
 | **8.3** | Devil Laugh | Astra: commanding onset and sinister vocal texture | Astra |
 | **8.3** | Dinosaur Step | Astra: deep impact and settling debris | Astra |
@@ -1022,8 +1014,10 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **8.3** | Room Mansion | Astra: excellent wind movement and mechanical detail | Astra |
 | **8.3** | Saucer Hum | Astra: unmistakable playful pitch modulation | Astra |
 | **8.3** | Shark Spot | Astra: immediate danger cue | Astra |
+| **8.3** | Skeleton Spot | Astra: excellent brittle clatter | Astra |
 | **8.3** | Slime Splat | Astra: wonderfully disgusting texture | Astra |
 | **8.3** | Snack Crunch | Astra: juicy brittle crunch | Astra |
+| **8.3** | Streak Reward | Astra: satisfying melodic climb | Astra |
 | **8.3** | Taxi Horn | Astra: unmistakable brassy dual tone | Astra |
 | **8.3** | Teacher Whistle | Astra: sharp authoritative attack | Astra |
 | **8.3** | Thing Gasp | Astra: convincing startled intake | Astra |
@@ -1036,6 +1030,7 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **8.4** | Dog Whine | Astra: expressive pitch breaks | Astra |
 | **8.4** | Ghost Wail | Astra: expressive pitch sweep and spectral decay | Astra |
 | **8.4** | Goose Hiss | Astra: immediately identifiable character | Astra |
+| **8.4** | Gravity On | Astra: excellent comic timing | Astra |
 | **8.4** | Loot Thud | Astra: compact double contact | Astra |
 | **8.4** | Parcel Open | Astra: delightful release after tearing | Astra |
 | **8.4** | Purchase Denied | Astra: friendly unmistakable denial | Astra |
@@ -1058,6 +1053,7 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **8.5** | Cannon Fire | Astra: excellent comic whistle | Astra |
 | **8.5** | Cat Purr | Astra: believable breathing cycles and chest vibration | Astra |
 | **8.5** | Chicken Pant | Astra: hilarious exhausted finish | Astra |
+| **8.5** | Closing Hotel | Astra: Satisfying mechanical knocks and ringing | Astra |
 | **8.5** | Closing School | Astra: convincing rapid metallic strikes | Astra |
 | **8.5** | Film Arrive | Astra: clear mechanical storytelling | Astra |
 | **8.5** | Ghost Boo | Astra: startling entrance and spectral echo | Astra |
@@ -1069,6 +1065,8 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **8.5** | Tide Horn | Astra: resonant sustained warning and spacious decay | Astra |
 | **8.5** | Tide Loop | Astra: convincing crest and foamy retreat | Astra |
 | **8.5** | Toilet Flush | Astra: unmistakable swirling suction | Astra |
+| **8.5** | Tornado Fling | Astra: excellent buildup and release | Astra |
+| **8.5** | Zombie Groan | Astra: ominous descending growl | Astra |
 | **8.6** | Boss Surprised 1 | Astra: clear questioning pitch leap | Astra |
 | **8.6** | Car Pass | Astra: convincing engine pitch transition | Astra |
 | **8.6** | Clown Step | Astra: delightful weight-to-squeak contrast | Astra |
@@ -1094,7 +1092,9 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **8.7** | Mutation Sparkle | Astra: funny pitch distortion and sparkle | Astra |
 | **8.7** | Purchase Done | Astra: satisfying mechanical sequence and bell | Astra |
 | **8.7** | Tag You | Astra: cheeky bouncing pitch and crisp timing | Astra |
+| **8.7** | Whistle | Astra: unmistakable piercing flutter | Astra |
 | **8.7** | Witch Cackle | Astra: excellent transition into sly giggles | Astra |
+| **8.8** | Air Horn | Astra: instantly identifiable buzzing brass | Astra |
 | **8.8** | Boss Surprised 3 | Astra: unmistakable upward pitch jump | Astra |
 | **8.8** | Cat Meow | Astra: instantly identifiable, endearing inflection | Astra |
 | **8.8** | Chicken Startle | Astra: excellent startled inflection | Astra |
