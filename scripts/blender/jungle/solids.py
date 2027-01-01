@@ -16,7 +16,7 @@ TreeDeck 18 18 5 3000 Firm Wood 7F5638 572 0 805 200 10
 RopeBridgePart 7 8 5 1000 Fixed Cloth C0924B 815 12 1100 195 55
 BridgePlank 6.2 1.7 .4 200 Light Wood 7F5638 860 95 1070 165 30
 Vine 1.6 1.6 24 800 Light Wood 75703A 1140 0 1230 205 0
-JungleTrunk 16 52 15 3000 Fixed Wood 8E6B47 8 208 290 360 56
+GorgeTrunk 16 52 15 3000 Fixed Wood 8E6B47 8 208 290 360 56
 SnapPlant 10 10 9 1000 Fixed Plant 3F8A2E 545 222 760 372 -35
 SnapJawTop 7 7 3.6 900 Fixed Plastic A3B32E 355 205 478 290 -52
 SnapJawLow 7 7 3.4 1100 Fixed Plastic A3B32E 360 265 500 330 -52
@@ -109,7 +109,7 @@ BOX = {
     "TreeDeck": deck(),
     "RopeBridgePart": [[s * 3.35, 0, 2.6, .3, 8, 5] for s in S],
     "BridgePlank": [[0, 0, .2, 6.2, 1.7, .4]],
-    "JungleTrunk": [[0, 0, .55, 12, 51, 1.1], [0, 0, 11.9, 9.4, 51, 2.6]] + [[s * 6.1, 0, 5.6, 2.8, 51, 11.2] for s in S],
+    "GorgeTrunk": [[0, 0, .55, 12, 51, 1.1], [0, 0, 11.9, 9.4, 51, 2.6]] + [[s * 6.1, 0, 5.6, 2.8, 51, 11.2] for s in S],
     "SnapPlant": [[0, .4, 1.0, 6.4, 6.4, 2.0]],
     "BananaPlant": [[0, 0, 3.6, 2.2, 2.2, 7.2]],
     "GiantLeaves": [[0, .2, 2.4, 2.6, 2.4, 4.8]],
@@ -137,14 +137,14 @@ MOVING = {
 }
 HANGS = ("RopeBridgePart", "BridgePlank", "Vine", "SnapJawTop", "SnapJawLow", "TempleBoulder", "IdolPlate", "TreeDeck", "RopeLadder", "ParrotWingL", "ParrotWingR", "TieParrotWingL", "TieParrotWingR", "BreakSlothArm")
 CENTRED = ("Vine", "SnapJawTop", "SnapJawLow", "TempleBoulder", "ParrotWingL", "ParrotWingR", "TieParrotWingL", "TieParrotWingR", "BreakSlothArm")      # their origin is not at the foot
-MORE = {**{n: {"over": 3.6} for n in ("SnapJawTop", "SnapJawLow")}, **{n: {"over": 1.5} for n in ("ParrotWingL", "ParrotWingR", "BreakSlothArm")}, "SnapPlant": {"over": .9}, **{n: {"over": .85} for n in ("SlothTemple", "BrokenColumn", "TempleWall", "WaterfallCliff", "HammockCamp", "Parrot", "TieParrot")}}      # the origin is a hinge at their edge
+MORE = {**{n: {"over": 3.6} for n in ("SnapJawTop", "SnapJawLow")}, **{n: {"over": 1.5} for n in ("ParrotWingL", "ParrotWingR", "BreakSlothArm")}, "SnapPlant": {"over": 1.3}, **{n: {"over": .85} for n in ("SlothTemple", "BrokenColumn", "TempleWall", "WaterfallCliff", "HammockCamp", "Parrot", "TieParrot")}}      # the origin is a hinge at their edge
 PICTURE = {n: WIDE for n in ("Parrot", "ParrotWingL", "ParrotWingR", "TieParrot", "TieParrotWingL", "TieParrotWingR")}
 # what has to stay empty, measured in the finished mesh by go.py --audit: (x0, x1), (y0, y1), (z0, z1)
 FREE = {
     "SlothTemple": [((-7, 7), (-32, RAMP0), (FLOOR + .1, FLOOR + 12)), ((-14, 14), (-13.6, RAMP0 - .4), (FLOOR + .1, 12.8))]
     + [((-7, 7), (RAMP0 + 2 * i, RAMP0 + 2 * i + 2), (slope(RAMP0 + 2 * i + 2) + .12, slope(RAMP0 + 2 * i) + 12)) for i in range(8)] + [((-6.9, 6.9), (RAMP1, 26), (TOP + .12, TOP + 12.4))]
     + [b for a, c in NICHES for s in S for b in [(tuple(sorted((s * 7.3, s * (DEEP - .2)))), (a + .2, c - .2), (slope((a + c) / 2) + .12, slope((a + c) / 2) + 7))]],
-    "JungleTrunk": [((-4.5, 4.5), (-27, 27), (1.15, 10.15))],
+    "GorgeTrunk": [((-4.5, 4.5), (-27, 27), (1.15, 10.15))],
     "TreeDeck": [((-2.8, 2.8), (-2.8, 2.8), (0, 5)), ((-2.2, 2.2), (-9.2, -4.4), (2.25, 5)), ((-2.2, 2.2), (4.4, 9.2), (2.25, 5))],
     "RopeBridgePart": [((-3, 3), (-4, 4), (.75, 5))],
 }

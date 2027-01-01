@@ -54,7 +54,7 @@ def skin(quads, m, angle=40):
     emit(bm, m, angle)
 
 
-def leaf(p, a, pitch, L, W, m, bend=60, n=2, fold=.28, peak=.42, back=None, both=True, twist=0., thick=.03):
+def leaf(p, a, pitch, L, W, m, bend=60, n=2, fold=.28, peak=.42, back=None, both=True, twist=0., thick=.03, angle=22):
     """A leaf that starts at p towards a, rises with pitch degrees and bends down by bend until its tip. 8 triangles with n 2, 16 with n 3."""
     way, side = dirv(a), dirv(a + 90)
     c, rows = Vector(p), []
@@ -72,9 +72,9 @@ def leaf(p, a, pitch, L, W, m, bend=60, n=2, fold=.28, peak=.42, back=None, both
     top = []
     for (l0, c0, r0, u0), (l1, c1, r1, u1) in zip(rows, rows[1:]):
         top += [((l0, c0, c1, l1), u0 + u1), ((c0, r0, r1, c1), u0 + u1)]
-    skin(top, m, 22)
+    skin(top, m, angle)
     if both:
-        skin([([v - Vector(u).normalized() * thick for v in q], -u) for q, u in top], back or m, 22)
+        skin([([v - Vector(u).normalized() * thick for v in q], -u) for q, u in top], back or m, angle)
     return rows[-1][1]
 
 

@@ -25,13 +25,13 @@ def kapoktree():
     parts = [limb([(0, 0, -1), (0, 0, 7), (.1, 0, 15), (0, .1, 24), (.1, 0, 30), (0, 0, 36)], [4.4, 3.8, 3.3, 3.25, 3.6, 3.3], 9, .2, .05)]
     for i in range(9):                                        # roots like fins, they run up the trunk as ribs
         a = 14 + i * 40 + g.uniform(-9, 9)
-        l, t, bend = g.uniform(13.4, 15.9), g.uniform(1.3, 1.75), g.uniform(-16, 16)
+        l, t, bend = g.uniform(13.8, 15.9), g.uniform(1.75, 2.3), g.uniform(-16, 16)
         q = lambda r, z, o=0.: tuple(dirv(a + bend * (r / 15) ** 2 + o) * r + Z * z)
-        parts.append(limb([q(2.65, 17), q(3.35, 11), q(4.9, 6.2), q(7.2, 3.1), q(10.4, 1.2), q(l, -.35)], [.7, t * .9, t * 1.06, t, t * .74, t * .34], 4, .14, .3, i))
+        parts.append(limb([q(2.7, 16.5), q(3.9, 11.5), q(5.7, 7.4), q(8.1, 4.1), q(11.0, 1.7), q(l, -.35)], [.7, t * .9, t * 1.06, t, t * .74, t * .34], 4, .14, .3, i))
         if i % 2:
             parts.append(limb([q(7.5, 2.2), q(10.5, .9, 13), q(13.4, -.3, 19)], [t * .8, t * .56, t * .26], 3, .14, .3))
     boughs = []
-    for i, (a, r, z, t) in enumerate(((20, 9.6, 47.5, 1.9), (80, 9.8, 48.5, 1.7), (141, 9.4, 47.5, 1.9), (200, 9.8, 48.5, 1.7), (262, 9.6, 47.5, 1.9), (320, 9.6, 48.8, 1.7))):
+    for i, (a, r, z, t) in enumerate(((20, 9.6, 47.5, 1.9), (80, 9.8, 48.5, 1.7), (141, 9.4, 46.6, 1.9), (200, 9.8, 48.5, 1.7), (262, 9.6, 47.5, 1.9), (320, 9.6, 48.8, 1.7))):
         q = lambda k, zz, o=0.: tuple(dirv(a + o) * r * k + Z * zz)
         parts.append(limb([q(.1, 30), q(.3, 35.5), q(.62, 41), q(1, z)], [2.0, t, t * .74, t * .42], 5, .16, .3, i))
         boughs.append((a, r, z))
@@ -42,20 +42,21 @@ def kapoktree():
     for i, (a, r, z) in enumerate(((-82, 10.6, 39.5), (50, 11.2, 41), (112, 10.8, 38.6), (176, 10.6, 41), (232, 11.2, 39.8), (-25, 11.0, 42))):          # low boughs with crowns of their own, above the deck
         q = lambda k, zz: tuple(dirv(a) * r * k + Z * zz)
         root([q(.2, 31.5), q(.55, z - 3.4), q(1, z + .4)], 1.15, .4, BK, 5, 3)
-        lobe(q(1.06, z), 5.0, 2.7, 3, 9)
+        lobe(q(1.0, z), 5.9, 2.9, 3, 11)
     for i, (a, r, z) in enumerate(boughs):
-        lobe(tuple(dirv(a) * (r + .4) + Z * (z + rnd.uniform(-.4, .5))), 7.0, 4.6, i, 13)
-    lobe((0, 0, 51.6), 8.4, 6.0, 9, 14)
+        lobe(tuple(dirv(a) * (r + .4) + Z * (z + rnd.uniform(-.4, .5))), 7.5, 3.9, i, 14)
+    lobe((0, 0, 52.4), 9.0, 5.2, 9, 15)
     for a, r, z in ((20, 12, 47.2), (150, 12, 47), (-82, 12, 39.2), (112, 12.4, 38.4), (232, 12, 39.5)):       # beards of moss
         p = dirv(a) * r + Z * z
         s = dirv(a + 90) * 1.5
         strands(p - s, p + s, 3, 3.0, MOD, .17)
-    for a in (-8, 128):                                       # climbers on the trunk, above the deck
+    for a in (-22, 128):                                       # climbers on the trunk, above the deck
         line = [dirv(a + o) * r + Z * z for o, r, z in ((0, 4.3, 32), (8, 3.75, 28), (-4, 3.7, 24.5), (5, 3.75, 21.6))]
-        creeper(line, 15, 1.9, .16, out=dirv(a))
+        hits = [S.touch(shape, tuple(Vector((p.x, p.y, 0)) * 2 + Z * p.z), tuple(-Vector((p.x, p.y, 0)).normalized()), 9) for p in line]
+        creeper([tuple(Vector(h) + dirv(a) * .1) if h else tuple(p) for h, p in zip(hits, line)], 20, 2.3, .16, out=dirv(a))
     for i in (0, 2, 3, 5, 6, 8):                              # plants between the roots
         a = 34 + i * 40 + rnd.uniform(-5, 5)
-        bush(tuple(dirv(a) * rnd.uniform(9.0, 11.0)), rnd.uniform(4.4, 5.4), 6, 2.3, ms=(LF, LFD, LFL))
+        bush(tuple(dirv(a) * rnd.uniform(10.4, 11.8) + Z * .2), rnd.uniform(5.0, 5.9), 6, 2.9, ms=(LF, LFD, LFL))
     bromeliad(tuple(dirv(-52) * 12.2 + Z * .2), 2.2, 8)
 
 
@@ -248,4 +249,4 @@ def ropeladder():
             lathe([(0, -1.5), (.33, -1.5), (.35, 1.5), (0, 1.5)], ["jwdL:jlog", (WD, WDB)[i % 2], "jwdL:jlog"], n=5, angle=40)
 
 
-MODELS = {"KapokTree": kapoktree, "TreeDeck": treedeck, "RopeBridgePart": ropebridgepart, "BridgePlank": bridgeplank, "Vine": vine, "JungleTrunk": jungletrunk, "RopeLadder": ropeladder}
+MODELS = {"KapokTree": kapoktree, "TreeDeck": treedeck, "RopeBridgePart": ropebridgepart, "BridgePlank": bridgeplank, "Vine": vine, "GorgeTrunk": jungletrunk, "RopeLadder": ropeladder}

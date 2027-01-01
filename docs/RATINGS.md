@@ -19,7 +19,7 @@ Everything in the game with its rating, worst first. Written by `scripts/quality
 | --- | ---: | ---: | ---: | ---: | ---: |
 | [Places](#places) | 27 | 8.5 | 27 | 0 | 0 |
 | [Characters](#characters) | 88 | 8.3 | 88 | 0 | 0 |
-| [Models](#models) | 1325 | 8.2 | 1081 | 0 | 0 |
+| [Models](#models) | 1357 | 8.2 | 1113 | 0 | 0 |
 | [Screens](#screens) | 30 | 8.8 | 30 | 0 | 0 |
 | [Effects](#effects) | 13 | 8.3 | 13 | 0 | 0 |
 | [Film](#film) | 1 | 8.0 | 1 | 0 | 0 |
@@ -380,6 +380,18 @@ Average 8.2
 | **8.3** | Cave Ticket Hut, Lake Jetty, Mine Frame, Pick Rack, Hanging Roots |
 | **8.4** | Lake Boat, Powder Crates, Bat Row |
 | **8.5** | Drip Column, Cave Helmet Rack, Cave Rope Fence, Mine Lift, Cave Map Board, Flowstone Shelf |
+
+### Jungle
+
+Average 8.2
+
+| Mark | Models |
+| ---: | --- |
+| **8** | Kapok Tree, Idol Stand, Golden Sloth, Waterfall Cliff, Tie Parrot Wing L, Tie Parrot Wing R |
+| **8.2** | Rope Bridge Part, Bridge Plank, Vine, Rope Ladder, Banana Plant, Giant Leaves, Fern Rock, Temple Boulder, Broken Column, Temple Wall, Hammock Camp, Parrot, Parrot Wing L, Parrot Wing R, Tie Parrot, Break Sloth, Break Sloth Arm, Gorge Trunk |
+| **8.4** | Tree Deck, Snap Jaw Top, Snap Jaw Low, Idol Plate, Flame Bowl, Lost Jeep |
+| **8.6** | Snap Plant |
+| **9** | Sloth Temple |
 
 ### Farm
 
