@@ -7,7 +7,7 @@
 --   lines   { t, seconds, name, text }             every word that is said, and what can only be heard
 --   sounds  { t, sound, loud }
 --   covers  { t, clear, color }                    fades over everything. clear: 1 is open, 0 is shut
---   lights  { t, ambient, bright }
+--   lights  { t, ambient, bright, haze }           haze { from, to, color }: what is far away fades into it
 --   phase   it ends as soon as the run is in another phase than this
 local Reel = {}
 
@@ -15,17 +15,19 @@ Reel.Most = { length = 60, set = 400, shots = 40, lines = 40, sounds = 40, cover
 
 export type Key = { t: number, at: CFrame?, clear: number?, size: Vector3?, color: Color3?, glow: number?, ease: string? }
 -- on: it moves with that row. instead: only there when the model of that row is missing on this device. piece: folder in ReplicatedStorage and
--- name. model: a name among the things sent along. figure: a body that moves by itself. person: a player's character.
+-- name. flame: { wide, long } engine fire that shoots down from it while it is not clear. door: a capsule is shut until this second.
+-- model: a name among the things sent along. figure: a body that moves by itself. person: a player's character.
 export type Row = {
 	name: string?, at: CFrame?, clear: number?, size: Vector3?, color: Color3?, glow: number?, keys: { Key }?, on: string?, instead: string?,
 	shape: string?, material: string?, piece: { string }?, model: string?, scale: number?, figure: string?, mood: string?, person: number?, sits: boolean?,
 	text: string?, ink: Color3?, face: string?, hand: boolean?, light: { range: number, color: Color3 }?, outline: Color3?, rain: boolean?,
+	flame: { number }?, door: number?,
 }
 export type Shot = { t: number, from: CFrame, to: CFrame?, fov: number?, till: number?, ease: string? }
 export type Line = { t: number, seconds: number, name: string?, text: string }
 export type Film = {
 	length: number, set: { Row }, shots: { Shot }, lines: { Line }, sounds: { { t: number, sound: string, loud: number? } },
-	covers: { { t: number, clear: number, color: Color3? } }, lights: { { t: number, ambient: Color3, bright: number? } }, phase: string?, crate: string?,
+	covers: { { t: number, clear: number, color: Color3? } }, lights: { { t: number, ambient: Color3, bright: number?, haze: { from: number, to: number, color: Color3 }? } }, phase: string?, crate: string?,
 }
 export type Look = { at: CFrame, clear: number, size: Vector3, color: Color3, glow: number }
 
@@ -154,12 +156,12 @@ function Reel.cover(film: Film, t: number): (number, Color3)
 	return now.clear + (after.clear - now.clear) * Reel.ease((t - now.t) / math.max(after.t - now.t, 0.01)), if after.clear < now.clear then after.color or color else color
 end
 
-function Reel.light(film: Film, t: number): (Color3?, number)
+function Reel.light(film: Film, t: number): (Color3?, number, { from: number, to: number, color: Color3 }?)
 	if #film.lights == 0 then
-		return nil, 0
+		return nil, 0, nil
 	end
 	local now = last(film.lights, t)
-	return now.ambient, now.bright or 0
+	return now.ambient, now.bright or 0, now.haze
 end
 
 return Reel

@@ -14,6 +14,7 @@ BossBody.Poses = {
 	Happy = { LidL = V(47, 0, 0), LidR = V(47, 0, 0), Head = V(-9, 0, 0), ArmL = V(0, 0, 40), ArmR = V(0, 0, -40), ForeL = V(0, 0, 50), ForeR = V(0, 0, -50), Jaw = V(8, 0, 0) },
 	Angry = { LidL = V(10, 0, 26), LidR = V(10, 0, -26), Head = V(3, 0, 0), ArmL = V(0, 0, 34), ArmR = V(0, 0, -34), ForeL = V(-38, 0, -92), ForeR = V(-38, 0, 92) },
 	Surprised = { Jaw = V(14, 0, 0), LidL = V(-68, 0, 0), LidR = V(-68, 0, 0), ArmL = V(0, 0, 60), ArmR = V(0, 0, -60) },
+	Cup = { ArmL = V(-40, -42, 0), ArmR = V(-40, 42, 0), ForeL = V(-50, -45, 0), ForeR = V(-50, 45, 0), LegL = V(-62, 0, 0), LegR = V(-62, 0, 0), LidL = V(-6, 0, 0), LidR = V(-6, 0, 0), Head = V(3, 0, 0) }, -- sitting, with something warm in both hands
 	Point = { ArmR = V(-80, -8, 0), ForeR = V(-8, 0, 0), Head = V(0, -8, 0), Tie = V(-6, 0, 4) },
 	Wave = { ArmL = V(0, 0, 98), ForeL = V(0, 0, 62), LidL = V(-20, 0, 0), LidR = V(-20, 0, 0) },
 	Phone = { ArmR = V(-30, 0, -40), ForeR = V(-110, 0, 0), Head = V(0, 0, 6) },

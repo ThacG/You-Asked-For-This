@@ -15,6 +15,7 @@ local Client = script.Parent.Parent
 local Common = ReplicatedStorage:WaitForChild("Common")
 local BossBody = require(Common:WaitForChild("Client"):WaitForChild("BossBody")) :: any
 local Reel = require(Common:WaitForChild("Reel"))
+local Art = require(Common:WaitForChild("Art")) :: any
 local Sfx = require(Client:WaitForChild("Sfx")) :: any
 local State = require(Client:WaitForChild("State")) :: any
 local Ui = require(Client:WaitForChild("Ui")) :: any
@@ -28,7 +29,7 @@ local HEAVY = Font.new("rbxasset://fonts/families/BuilderSans.json", Enum.FontWe
 local HAND = Font.new("rbxasset://fonts/families/PatrickHand.json")
 local SIT = { [Enum.HumanoidRigType.R15] = "rbxassetid://2506281703", [Enum.HumanoidRigType.R6] = "rbxassetid://178130996" }
 
-type Thing = { row: Reel.Row, model: PVInstance?, parts: { [BasePart]: number }, lamp: Light?, label: TextLabel?, rain: ParticleEmitter?, body: any, up: Thing?, at: CFrame, size: Vector3? }
+type Thing = { row: Reel.Row, model: PVInstance?, parts: { [BasePart]: number }, lamp: Light?, label: TextLabel?, rain: ParticleEmitter?, fire: { ParticleEmitter | Beam }?, shutter: { BasePart }?, body: any, up: Thing?, at: CFrame, size: Vector3? }
 local stop: ((string) -> ())? = nil -- ends the film that is on
 
 local function quiet(model: Instance)
@@ -53,6 +54,43 @@ local function piece(folder: string, name: string): Model?
 	end
 	model.WorldPivot = CFrame.identity
 	return if #model:GetChildren() > 0 then model else nil
+end
+
+-- What closes the doorway of a capsule, in front of the lit frame around it. The opening film does the same.
+local function shutter(model: Instance): { BasePart }
+	for _, frame in model:GetChildren() do
+		if frame:IsA("BasePart") and frame:GetAttribute("Surface") == "Glow_state" then
+			local door, list = piece("FilmPieces", "FilmShutter"), {}
+			if door then
+				door:PivotTo(CFrame.new(frame.Position.X, 1.5, frame.Position.Z + 0.35))
+				for _, part in door:GetChildren() do
+					table.insert(list, part :: BasePart)
+					part.Parent = model
+				end
+				door:Destroy()
+			end
+			return list
+		end
+	end
+	return {}
+end
+
+-- Engine fire, downwards. A painted flame that runs, and rolling balls of film fire around it.
+local function burn(part: BasePart, wide: number, long: number): { ParticleEmitter | Beam }
+	local top, tip, flame, fire = Instance.new("Attachment"), Instance.new("Attachment"), Instance.new("Beam"), Instance.new("ParticleEmitter")
+	tip.Position, top.Parent, tip.Parent = Vector3.new(0, -long, 0), part, part
+	flame.Texture, flame.TextureMode, flame.TextureLength, flame.TextureSpeed = Art.of("FilmFxtorn.png"), Enum.TextureMode.Static, long, 3.4
+	flame.Attachment0, flame.Attachment1, flame.FaceCamera, flame.Segments = top, tip, true, 6
+	flame.Width0, flame.Width1, flame.LightEmission, flame.LightInfluence, flame.Brightness = wide * 0.8, wide * 0.4, 0.4, 0, 1.6
+	flame.Transparency = NumberSequence.new({ NumberSequenceKeypoint.new(0, 0.05), NumberSequenceKeypoint.new(0.55, 0.2), NumberSequenceKeypoint.new(1, 1) })
+	flame.Enabled, flame.Parent = false, part
+	fire.Texture, fire.FlipbookLayout, fire.FlipbookMode = Art.of("FilmFxjet.png"), Enum.ParticleFlipbookLayout.Grid8x8, Enum.ParticleFlipbookMode.OneShot
+	fire.Enabled, fire.Rate, fire.Lifetime, fire.Speed, fire.SpreadAngle = false, 30, NumberRange.new(0.35, 0.6), NumberRange.new(long * 0.9, long * 1.5), Vector2.new(9, 9)
+	fire.EmissionDirection, fire.Rotation, fire.LightEmission, fire.LightInfluence, fire.Brightness = Enum.NormalId.Bottom, NumberRange.new(150, 210), 0.3, 0, 1.5
+	fire.Size = NumberSequence.new({ NumberSequenceKeypoint.new(0, wide * 0.9), NumberSequenceKeypoint.new(0.5, wide * 1.5), NumberSequenceKeypoint.new(1, wide * 0.5) })
+	fire.Transparency = NumberSequence.new({ NumberSequenceKeypoint.new(0, 0.1), NumberSequenceKeypoint.new(0.7, 0.3), NumberSequenceKeypoint.new(1, 1) })
+	fire.LockedToPart, fire.Parent = true, part
+	return { flame :: any, fire }
 end
 
 local function person(id: number, sits: boolean?): Model?
@@ -137,6 +175,12 @@ local function build(film: Reel.Film, home: Instance): { Thing }
 			else
 				thing.size = Vector3.zero
 			end
+			if row.door then
+				thing.shutter = shutter(model)
+			end
+			if row.flame and model:IsA("BasePart") then
+				thing.fire = burn(model, row.flame[1], row.flame[2])
+			end
 			for _, part in model:GetDescendants() do
 				if part:IsA("BasePart") then
 					thing.parts[part] = part.Transparency
@@ -151,6 +195,10 @@ local function build(film: Reel.Film, home: Instance): { Thing }
 				gui.Face, gui.PixelsPerStud, gui.SizingMode, gui.LightInfluence = (Enum.NormalId :: any)[row.face or "Front"], 60, Enum.SurfaceGuiSizingMode.PixelsPerStud, 0.4
 				label.Size, label.Position, label.BackgroundTransparency = UDim2.fromScale(0.9, 0.86), UDim2.fromScale(0.05, 0.07), 1
 				label.Text, label.TextColor3, label.TextScaled, label.TextWrapped, label.FontFace = row.text, row.ink or DARK, true, true, if row.hand then HAND else HEAVY
+				if gui.Face == Enum.NormalId.Top then -- what lies on a table is read from in front of it, not from the side
+					label.AnchorPoint, label.Position, label.Rotation = Vector2.new(0.5, 0.5), UDim2.fromScale(0.5, 0.5), 90
+					label.Size = UDim2.fromOffset(row.size.X * 54, row.size.Z * 52)
+				end
 				label.Parent, gui.Parent = gui, model
 				thing.label = label
 			end
@@ -165,7 +213,7 @@ local function build(film: Reel.Film, home: Instance): { Thing }
 				rain.Texture, rain.Color = "rbxasset://textures/particles/sparkles_main.dds", ColorSequence.new(Color3.fromHex("B9CDF2"))
 				rain.Size, rain.Squash, rain.Transparency = NumberSequence.new(0.5), NumberSequence.new(3), NumberSequence.new(0.45)
 				rain.Rate, rain.Lifetime, rain.Speed, rain.EmissionDirection, rain.SpreadAngle = 60, NumberRange.new(0.5, 0.8), NumberRange.new(20, 26), Enum.NormalId.Bottom, Vector2.new(2, 2)
-				rain.Orientation, rain.LightInfluence, rain.Parent = Enum.ParticleOrientation.VelocityParallel, 0.3, model
+				rain.Orientation, rain.LightInfluence, rain.Parent = Enum.ParticleOrientation.FacingCameraWorldUp, 0.3, model
 			end
 			model.Parent = home
 		end
@@ -190,11 +238,19 @@ local function draw(list: { Thing }, t: number, dt: number, still: boolean)
 			if thing.size ~= now.size then
 				thing.size, model.Size = now.size, now.size
 			end
-			model.CFrame, model.Transparency, model.Color = thing.at, now.clear, now.color
+			model.CFrame, model.Transparency, model.Color = thing.at, if thing.fire then 1 else now.clear, now.color
+			for _, item in thing.fire or {} do
+				(item :: any).Enabled = now.clear < 1
+			end
 		elseif model then
 			model:PivotTo(thing.at)
 			for part, clear in thing.parts do
 				part.Transparency = clear + (1 - clear) * now.clear
+			end
+			for _, part in thing.shutter or {} do
+				if t >= (thing.row.door :: number) then
+					part.Transparency = 1
+				end
 			end
 		end
 		if thing.lamp then
@@ -220,6 +276,7 @@ local function screen(): (Instance, Frame, TextButton, (Reel.Line?) -> ())
 		Text = "Skip  »", TextSize = 22, FontFace = HEAVY, Modal = true,
 	}, safe)
 	Ui.make("UICorner", { CornerRadius = UDim.new(0, 8) }, skip)
+	Ui.make("UIStroke", { Color = DARK, Thickness = 2, ApplyStrokeMode = Enum.ApplyStrokeMode.Border }, skip) -- the picture may be white too
 	local strip = Ui.make("Frame", { Name = "Line", AnchorPoint = Vector2.new(0.5, 1), Position = UDim2.new(0.5, 0, 1, -18), Size = UDim2.new(0.86, 0, 0, 0), AutomaticSize = Enum.AutomaticSize.Y, BackgroundColor3 = DARK, BackgroundTransparency = 0.15, Visible = false }, safe)
 	Ui.make("UISizeConstraint", { MaxSize = Vector2.new(760, math.huge) }, strip)
 	Ui.make("UICorner", { CornerRadius = UDim.new(0, 10) }, strip)
@@ -250,7 +307,7 @@ local function play(film: Reel.Film, over: () -> ())
 	local gui, cover, skip, say = screen()
 	local camera = workspace.CurrentCamera
 	local old = {
-		ambient = Lighting.Ambient, outdoor = Lighting.OutdoorAmbient, bright = Lighting.Brightness, fogFrom = Lighting.FogStart, fogTo = Lighting.FogEnd,
+		ambient = Lighting.Ambient, outdoor = Lighting.OutdoorAmbient, bright = Lighting.Brightness, fog = Lighting.FogColor, fogFrom = Lighting.FogStart, fogTo = Lighting.FogEnd,
 		fov = camera.FieldOfView, prompts = ProximityPromptService.Enabled, touch = GuiService.TouchControlsEnabled, mouse = UserInputService.MouseIconEnabled,
 	}
 	local core: { [Enum.CoreGuiType]: boolean } = {}
@@ -286,7 +343,7 @@ local function play(film: Reel.Film, over: () -> ())
 			GuiService.SelectedObject = nil
 		end
 		gui:Destroy()
-		Lighting.Ambient, Lighting.OutdoorAmbient, Lighting.Brightness, Lighting.FogStart, Lighting.FogEnd = old.ambient, old.outdoor, old.bright, old.fogFrom, old.fogTo
+		Lighting.Ambient, Lighting.OutdoorAmbient, Lighting.Brightness, Lighting.FogStart, Lighting.FogEnd, Lighting.FogColor = old.ambient, old.outdoor, old.bright, old.fogFrom, old.fogTo, old.fog
 		ProximityPromptService.Enabled, GuiService.TouchControlsEnabled, UserInputService.MouseIconEnabled = old.prompts, old.touch, old.mouse
 		for kind, on in core do
 			StarterGui:SetCoreGuiEnabled(kind, on)
@@ -347,9 +404,11 @@ local function play(film: Reel.Film, over: () -> ())
 			camera.Focus = camera.CFrame * CFrame.new(0, 0, -10)
 			local clear, color = Reel.cover(film, t)
 			cover.BackgroundTransparency, cover.BackgroundColor3 = clear, color
-			local air, bright = Reel.light(film, t)
+			local air, bright, haze = Reel.light(film, t)
 			if air then
 				Lighting.Ambient, Lighting.OutdoorAmbient, Lighting.Brightness = air, air, bright
+				Lighting.FogStart, Lighting.FogEnd = if haze then haze.from else 4000, if haze then haze.to else 9000
+				Lighting.FogColor = if haze then haze.color else old.fog
 			end
 			say(Reel.line(film, t))
 			while film.sounds[cue] and film.sounds[cue].t <= t do
