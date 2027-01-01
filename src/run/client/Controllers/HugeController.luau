@@ -76,9 +76,12 @@ local function worm(now: Shown, time: number, dt: number)
 	local here = part.Position
 	now.at = if (now.at - here).Magnitude > 30 then here else now.at:Lerp(here, 1 - math.exp(-9 * dt))
 	now.yaw += wrap(facing(part.CFrame.LookVector) - now.yaw) * (1 - math.exp(-6 * dt))
-	-- The hill. It shivers when the ring is there.
+	-- The hill. It sinks when the ring is there, a moment before everything comes up. Whoever it passes under looks over it, never into it.
 	local digs = mode == "Roam" or mode == "Hunt" or mode == "Rise"
-	now.lift = ease(now.lift, if not digs then -9 elseif mode == "Hunt" then 0.6 elseif mode == "Rise" then 1.4 else -0.4, 3, dt)
+	local eyes = (CFrame.new(now.at) * CFrame.Angles(0, now.yaw, 0)):PointToObjectSpace(workspace.CurrentCamera.CFrame.Position) / now.scale
+	local gap = Vector3.new(math.max(0, math.abs(eyes.X) - 12), 0, math.max(0, eyes.Z - 10, -42 - eyes.Z)).Magnitude -- it is 52 long, and most of that is behind its tip
+	local near = math.clamp(1 - gap / 8, 0, 1)
+	now.lift = ease(now.lift, if not digs or mode == "Rise" then -9 else (if mode == "Hunt" then 0.6 else -0.4) - 7.5 * near, if near > 0 then 9 else 3, dt)
 	local shake = if mode == "Rise" then 0.35 else 0.08
 	local wobble = Vector3.new(math.noise(now.clock * 9, 1), math.noise(now.clock * 9, 2) * 0.6, math.noise(now.clock * 9, 3)) * shake
 	if now.lift > -8 then
@@ -242,12 +245,12 @@ local function cyclops(now: Shown, time: number, dt: number)
 	local raise = if now.holds then -2.5 elseif fling < 1 then -2.5 + fling * 3 else 0
 	local swing = math.sin(now.clock * 1.3) * 0.12
 	local reach = if mode == "Pick" and not now.holding then -now.lean - 0.25 else raise + swing
-	local right = CFrame.Angles(reach * (1 - now.cover) - 2.03 * now.cover, 0, 0.1 * (1 - now.cover) + 0.74 * now.cover)
-	local left = CFrame.Angles((-swing - now.lean * 0.5) * (1 - now.cover) - 2.03 * now.cover, 0, -0.1 * (1 - now.cover) - 0.74 * now.cover)
+	local right = CFrame.Angles(reach * (1 - now.cover) - 1.78 * now.cover, 0, 0.1 * (1 - now.cover) + 0.74 * now.cover)
+	local left = CFrame.Angles((-swing - now.lean * 0.5) * (1 - now.cover) - 1.78 * now.cover, 0, -0.1 * (1 - now.cover) - 0.74 * now.cover)
 	HugeArt.hang(rig, "ArmR", right)
 	HugeArt.hang(rig, "ArmL", left)
-	local hand = HugeArt.hang(rig, "HandR", CFrame.Angles(-0.3 - now.cover * 1.1, 0, 0))
-	HugeArt.hang(rig, "HandL", CFrame.Angles(-0.2 - now.cover * 1.1, 0, 0))
+	local hand = HugeArt.hang(rig, "HandR", CFrame.Angles(-0.3 - now.cover * 0.95, 0, 0))
+	HugeArt.hang(rig, "HandL", CFrame.Angles(-0.2 - now.cover * 1.05, 0, 0))
 	local knee = root:VectorToWorldSpace(Vector3.zAxis)
 	for _, side in { "L", "R" } do
 		local hip = rig.joints["Leg" .. side].at - rig.joints.Body.at

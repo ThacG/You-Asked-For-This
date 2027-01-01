@@ -6,6 +6,7 @@
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local CreatureArt = require(ReplicatedStorage:WaitForChild("Run"):WaitForChild("CreatureArt"))
+local Props = require(script.Parent:WaitForChild("Props"))
 
 local HugeArt = {}
 
@@ -124,6 +125,15 @@ function HugeArt.build(kind: string, scale: number): Rig
 		spot.CFrame = piece.at:Inverse() * NEW(0, 7.5 * scale, 0)
 		lamp.Color, lamp.Brightness, lamp.Range, lamp.Shadows = Color3.fromHex("FFC27A"), 1.6, 17 * scale, true
 		lamp.Parent, spot.Parent = spot, piece.part
+		for _, item in rig.joints.Body.pieces do -- neon burns brighter than its colour, so its windows are a deep amber. The small one is the fire
+			if item.part:IsA("MeshPart") and item.part.Material == Enum.Material.Neon then
+				local fire = item.part.Size.X < 8 * scale
+				item.part.Color = Color3.fromHex(if fire then "D9501A" else "C97A22")
+				if fire then
+					Props.flames(item.part, 2.6 * scale, 5)
+				end
+			end
+		end
 	end
 	folder.Parent = workspace
 	return rig
