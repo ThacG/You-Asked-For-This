@@ -3824,5 +3824,39 @@
    "clean": 9.0
   },
   "stamp": "b42d622e3fdd"
+ },
+ "Concept_Huge_Hydra_Sheet.png": {
+  "kind": "creature",
+  "by": "Claude Code",
+  "faults": [
+   "The sunglasses mirror palm trees that stand nowhere, and the necks are wide where they leave the body, so the joints need a collar"
+  ],
+  "on": "2027-01-02",
+  "marks": {
+   "recognise": 9.5,
+   "brief": 9.0,
+   "style": 9.0,
+   "design": 9.0,
+   "build": 8.5,
+   "clean": 8.5
+  },
+  "stamp": "9f032a70d275"
+ },
+ "Concept_Huge_Jellyfish_Sheet.png": {
+  "kind": "creature",
+  "by": "Claude Code",
+  "faults": [
+   "The shade is see-through like glass, which the game can only show with a painted shine, and the ribbons bend more than straight pieces can"
+  ],
+  "on": "2027-01-02",
+  "marks": {
+   "recognise": 9.0,
+   "brief": 9.0,
+   "style": 8.5,
+   "design": 9.0,
+   "build": 8.5,
+   "clean": 9.0
+  },
+  "stamp": "662a95e15eaf"
  }
 }
