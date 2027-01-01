@@ -43,6 +43,14 @@ local TABS = {
 	{ id = "Style", name = "STYLE", color = CUT.Lilac }, { id = "Office", name = "OFFICE", color = CUT.Orange }, { id = "Passes", name = "PASSES", color = CUT.Mustard, gap = 12 },
 }
 
+-- The kinds within a page, in the order they are shown: the slot or the section, and the heading. A kind without a heading here goes to the first.
+local KINDS = {
+	{ "Items", "ITEMS" }, { "Abilities", "ABILITIES" }, { "Gear", "GEAR" },
+	{ "Trail", "TRAILS" }, { "Torch", "LAMPS" }, { "Steps", "FOOTPRINTS" }, { "Cheer", "CHEERS" }, { "Mug", "MUGS" }, { "Title", "TITLES" },
+	{ "Glow", "LAMPS" }, { "Desk", "DESKS" }, { "Wall", "WALLS" },
+	{ "OfficeWall", "WALLS" }, { "OfficeFloor", "FLOORS" }, { "OfficeDesk", "DESKS" }, { "OfficeLamp", "LAMPS" },
+}
+
 function ShopView.new(gui: ScreenGui, act: Act): View
 	local desk = Kit.desk(gui, "Shop")
 	local panel = desk.panel
@@ -278,8 +286,37 @@ function ShopView.new(gui: ScreenGui, act: Act): View
 		end
 	end
 
+	-- A long page is sorted by kind, with a heading over each and a row of small tabs above the page that leads there.
+	local chips: { { key: TextButton, y: number } } = {}
+	local heads: { TextLabel } = {}
+	local length = 0 -- of the page, before the screen scales it
+	local function here()
+		local at, top, tall = 1, roll.CanvasPosition.Y, roll.AbsoluteCanvasSize.Y
+		local scale = if length > 0 and tall > 0 then tall / length else 1
+		local last = top > 0 and top + roll.AbsoluteWindowSize.Y >= tall - 2 -- the end of the page: the last kinds cannot reach the top
+		for i, chip in chips do
+			if last or top + 12 >= chip.y * scale then
+				at = i
+			end
+		end
+		for i, chip in chips do
+			chip.key.BackgroundColor3 = if i == at then CUT.Ink else CUT.White
+			chip.key.TextColor3 = if i == at then CUT.White else CUT.Ink
+		end
+	end
+
+	roll:GetPropertyChangedSignal("CanvasPosition"):Connect(here)
+
 	local function fill()
 		tabs.set(section)
+		for _, chip in chips do
+			chip.key:Destroy()
+		end
+		for _, head in heads do
+			head:Destroy()
+		end
+		table.clear(chips)
+		table.clear(heads)
 		for _, card in cards do
 			card.key:Destroy()
 		end
@@ -297,8 +334,59 @@ function ShopView.new(gui: ScreenGui, act: Act): View
 			end
 		end
 		local across, w, h = if passes then 3 else 4, if passes then 124 else 92, if passes then 158 else 146
-		for i, id in ids do
-			local key = make("TextButton", { Name = id, Position = UDim2.fromOffset(6 + (i - 1) % across * (w + 8), 6 + (i - 1) // across * (h + 8)), Size = UDim2.fromOffset(w, h), BackgroundTransparency = 1, Text = "", AutoButtonColor = false, SelectionImageObject = Kit.halo() }, roll)
+		local kinds, known = {} :: { { name: string, ids: { string } } }, {} :: { [string]: { string } }
+		for _, kind in if passes then {} else KINDS do
+			known[kind[1]] = {}
+			table.insert(kinds, { name = kind[2], ids = known[kind[1]] })
+		end
+		for _, id in if passes then {} else ids do
+			local thing = Shop.get(id) :: Shop.Item
+			table.insert(known[thing.slot or thing.section] or kinds[1].ids, id)
+		end
+		for i = #kinds, 1, -1 do
+			if #kinds[i].ids == 0 then
+				table.remove(kinds, i)
+			end
+		end
+		local many = #kinds > 1
+		roll.Position, roll.Size = UDim2.fromOffset(32, if many then 124 else 92), UDim2.fromOffset(414, if many then 302 else 334)
+		local spots, y = {} :: { [string]: Vector2 }, 6
+		if many then
+			table.clear(ids)
+			local left, letters = 34, 0 -- every tab is as wide as its word, and what is left of the page is shared out
+			for _, kind in kinds do
+				letters += #kind.name
+			end
+			local room = math.min(36, (407 - letters * 7.4) / #kinds - 5)
+			for _, kind in kinds do
+				local head = Kit.text(roll, kind.name, 8, y, 380, 22, 17, CUT.Ink, Enum.TextXAlignment.Left, Kit.COMIC)
+				table.insert(heads, head)
+				local key = make("TextButton", { Name = "To" .. kind.name, Position = UDim2.fromOffset(left, 88), Size = UDim2.fromOffset(#kind.name * 7.4 + room, 33), BackgroundColor3 = CUT.White, FontFace = Kit.COMIC, Text = kind.name, TextSize = 14, TextColor3 = CUT.Ink, AutoButtonColor = true, SelectionImageObject = Kit.halo() }, panel)
+				make("UICorner", { CornerRadius = UDim.new(0, 6) }, key)
+				make("UIStroke", { Color = CUT.Ink, Thickness = 1.5, ApplyStrokeMode = Enum.ApplyStrokeMode.Border }, key)
+				left += #kind.name * 7.4 + room + 5
+				local top = y
+				key.Activated:Connect(function()
+					local scale = roll.AbsoluteCanvasSize.Y / math.max(1, length)
+					roll.CanvasPosition = Vector2.new(0, math.max(0, top - 4) * scale)
+					look(kind.ids[1])
+				end)
+				table.insert(chips, { key = key, y = top })
+				y += 26
+				for n, id in kind.ids do
+					spots[id] = Vector2.new(6 + (n - 1) % across * (w + 8), y + (n - 1) // across * (h + 8))
+					table.insert(ids, id)
+				end
+				y += math.ceil(#kind.ids / across) * (h + 8) + 6
+			end
+		else
+			for n, id in ids do
+				spots[id] = Vector2.new(6 + (n - 1) % across * (w + 8), y + (n - 1) // across * (h + 8))
+			end
+			y += math.ceil(#ids / across) * (h + 8)
+		end
+		for _, id in ids do
+			local key = make("TextButton", { Name = id, Position = UDim2.fromOffset(spots[id].X, spots[id].Y), Size = UDim2.fromOffset(w, h), BackgroundTransparency = 1, Text = "", AutoButtonColor = false, SelectionImageObject = Kit.halo() }, roll)
 			local face = make("Frame", { Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1 }, key)
 			Kit.box(face, 2, 4, w, h, CUT.Ink, 7).BackgroundTransparency = 0.72
 			local edge = Kit.box(face, 0, 0, w, h, CUT.White, 7)
@@ -327,7 +415,9 @@ function ShopView.new(gui: ScreenGui, act: Act): View
 			end)
 			table.insert(cards, { id = id, key = key, edge = edge, face = face, sticker = words, strip = strip, veil = veil })
 		end
-		roll.CanvasSize, roll.CanvasPosition = UDim2.fromOffset(0, math.ceil(#ids / across) * (h + 8) + 8), Vector2.zero
+		roll.CanvasSize, roll.CanvasPosition = UDim2.fromOffset(0, y + 2), Vector2.zero
+		length = y + 2
+		here()
 	end
 
 	-- Turns both pages to the people and back. What belongs to the shop only waits underneath, nothing is covered.

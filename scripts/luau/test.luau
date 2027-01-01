@@ -618,6 +618,8 @@ local function theatre(studio: boolean): any
 			raw(item).values.Enabled = true
 		elseif class == "ScreenGui" then
 			raw(item).values.AbsoluteSize, raw(item).values.AbsolutePosition = roblox.Vector2.new(1280, 720), roblox.Vector2.zero
+		elseif class == "ScrollingFrame" then -- at its top, before anything was measured
+			raw(item).values.CanvasPosition, raw(item).values.AbsoluteCanvasSize, raw(item).values.AbsoluteWindowSize = roblox.Vector2.zero, roblox.Vector2.zero, roblox.Vector2.zero
 		elseif class == "TextLabel" then -- two lines, whatever it says
 			raw(item).values.TextBounds = roblox.Vector2.new(200, 32)
 		end

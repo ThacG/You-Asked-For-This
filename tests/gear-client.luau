@@ -336,6 +336,9 @@ return function(theatre: any, Shop: any): string
 			item[name] = value
 		end
 		keys[props.Name or ""] = item
+		if props.Name == "Goods" then
+			item.CanvasPosition, item.AbsoluteCanvasSize, item.AbsoluteWindowSize = { X = 0, Y = 0 }, { X = 0, Y = 0 }, { X = 0, Y = 0 }
+		end
 		return item
 	end, focus = none })
 	stage.stand("src/lobby/client/Icons.luau", { goods = function()
@@ -408,6 +411,7 @@ return function(theatre: any, Shop: any): string
 	shop.pick("Gear", "Overtime")
 	check("an improvement too", buy.on == false and string.find(buy.words, "LEVEL 11") ~= nil)
 	shop.pick("Style")
+	check("a long page is sorted by kind, with a tab for each", keys.ToTRAILS ~= nil and keys.ToFOOTPRINTS ~= nil and keys.ToTITLES ~= nil and keys.ToFLOORS == nil)
 	shop.pick("Office")
 	check("all pages can be turned", Shop ~= nil)
 
