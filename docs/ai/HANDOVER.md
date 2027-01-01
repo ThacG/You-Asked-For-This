@@ -15,7 +15,7 @@ Update the section below before stopping and after each milestone, since a limit
 
 ## Latest session · 1 January 2027, evening · Claude Code
 
-**The [big update](../plans/BIG_UPDATE.md) is stopped, on Thac's word.** Do not go on with it unless Thac says so. No timer, helper or waiting Codex job is left. The state of every task is in that list.
+**The [big update](../plans/BIG_UPDATE.md) is stopped, on Thac's word.** **Only task 0, the sounds, runs again since 19:35**, on Thac's word, with three helpers. Do not go on with anything else unless Thac says so. The state of every task is in that list.
 
 **Three release files wait for Thac**: Tutorial (a new place), Capsule Run and Lobby, with the clicks in the [tester release](../TESTER_RELEASE.md). Before that two sound packs, Pack9.ogg and Pack10.ogg in Downloads/DoubleG Upload, which only Thac can upload. With the two numbers: copy assets/.local/Upload/published_sounds.with_pack9.json over assets/published_sounds.json, run `sounds.py done` for both, `book.py`, give the experience the right to use them, point `CUES` in MoodController to `Closing<Place>` for the 16 places that have one, pack again and put the code into the three files.
 
