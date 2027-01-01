@@ -27,3 +27,6 @@ maps/*/out/
 
 # Worktrees of Claude agents
 .claude/worktrees/
+
+# A project with the optional modules of this computer, see scripts/publish/extras.py
+*.packed.project.json

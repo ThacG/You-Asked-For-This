@@ -132,6 +132,7 @@ Nothing in them may point to this computer. Pictures and models are uploaded one
 | Take the numbers over | `python scripts/publish/upload.py take <answer.json>` |
 | Sounds into packs | `python scripts/publish/sounds.py pack`, afterwards `sounds.py done Pack1 <number>` for each |
 | Numbers into the code | `python scripts/publish/book.py` writes src/common/shared/Published.luau |
+| Optional modules | Modules for ServerScriptService.Extras lie outside Git. pack.sh and release.py take them along when they are on this computer and leave them out otherwise, see src/common/server/Extras.luau and scripts/publish/extras.py |
 | Clean a place | `python scripts/publish/release.py Run` or `Lobby` prints two lines for Studio, in Edit. The first swaps every model and picture for the uploaded one, the second removes test parts. Save afterwards. |
 
 - Start the capsule run from a fresh copy of `CapsuleRun_Work.rbxlx` and install the newest code before the swap. The lobby only needs `dress.py code` when no model changed.
