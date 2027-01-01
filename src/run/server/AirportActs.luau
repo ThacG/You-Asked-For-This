@@ -344,12 +344,11 @@ return function(tools: any): { [string]: any }
 		if not at then
 			return
 		end
-		local out = Vector3.new(at.outX, 0, at.outZ)
-		local foot = now.map.place(Vector3.new(at.x, 4.6, at.z) + out * 0.2)
-		local towards = now.map.place(Vector3.new(at.x, 4.6, at.z) + out).Position - now.map.place(Vector3.new(at.x, 4.6, at.z)).Position
-		local arm = part(state.mark, "BeltLever", Vector3.new(0.5, 2.6, 0.5), CFrame.lookAlong(foot.Position, towards), Color3.fromHex("E2574C"))
+		-- It turns round the foot of this part, towards whoever pulls it. The model sits at that foot too.
+		local foot = now.map.place(Vector3.new(at.foot.x, at.foot.y - 0.1, at.foot.z)) * CFrame.Angles(0, at.turn, 0)
+		local arm = part(state.mark, "BeltLever", Vector3.new(0.5, 2.5, 0.5), foot * CFrame.new(0, 1.25, 0), Color3.fromHex("E2574C"))
 		CollectionService:AddTag(arm, "AirportLever")
-		local pull, hook = prompt(arm, foot.Position, "The big lever", "Turn the belts round", 0.6, 10)
+		local pull, hook = prompt(arm, now.map.place(Vector3.new(at.x, 4.6, at.z)).Position, "The big lever", "Turn the belts round", 0.6, 10)
 		pull.Triggered:Connect(function(player)
 			if not may(now, state, player, hook.WorldPosition, 10) then
 				return
@@ -450,10 +449,18 @@ return function(tools: any): { [string]: any }
 			leaf.Transparency = if modelled then 1 else 0
 			leaf:SetAttribute("Mark", at.mark)
 			leaf:SetAttribute("Out", out)
+			local foot = CFrame.lookAlong(home.Position - Vector3.yAxis * 4.5, -out) -- its front looks out of the room
 			if ShopDress.Has("GateDoor") then
-				ShopDress.Put(state.mark, "GateDoor", CFrame.lookAlong(home.Position - Vector3.yAxis * 4.5, -out), nil, true)
+				ShopDress.Put(state.mark, "GateDoor", foot, nil, true)
 			end
-			for _, side in { -1, 1 } do -- mint while it is open, seen from far away
+			local lit = ShopDress.Has("GateLamp")
+			for _, lamp in if lit then ShopDress.Parts(state.mark, "GateLamp", foot * CFrame.new(Airport.Gate.lamp)) else {} do
+				if string.find(lamp:GetAttribute("Surface") or "", "^Glow_") then
+					lamp:SetAttribute("Gate", at.index)
+					CollectionService:AddTag(lamp, "AirportGateLamp")
+				end
+			end
+			for _, side in if lit then {} else { -1, 1 } do -- mint while it is open, seen from far away
 				local aside = (rect.w + rect.d - 1) / 2 + 0.9
 				local lamp = part(state.mark, "GateLamp", Vector3.new(0.7, 3, 0.7), now.map.place(Vector3.new(rect.x + (if alongX then side * aside else 0), 7, rect.z + (if alongX then 0 else side * aside))) + out * 0.9, LAMP)
 				lamp:SetAttribute("Gate", at.index)

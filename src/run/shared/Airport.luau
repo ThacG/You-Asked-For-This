@@ -11,6 +11,8 @@ Airport.Hatch = { wide = 12, deep = 2.5, high = 11 } -- round a curtain
 Airport.Arch = { wide = 9, deep = 3, high = 11, way = 6.4 }
 Airport.Plane = { far = 46, turn = 0.5 } -- how far behind the glass its middle is
 Airport.Pane = { from = 2, to = 13 } -- the glass, over the floor
+Airport.Lever = { aside = 5.1, high = 4.62, deep = -0.6 } -- where the lever is on the model of the desk
+Airport.Gate = { hinge = 3, deep = -0.5, lamp = Vector3.new(0, 8.95, 0.62), field = Vector3.new(0, 10.55, 0.52) } -- on the model of the gate, from the middle of its foot
 Airport.Case = 2 -- seconds to hold the suitcase that ticks
 
 local STAIRS = 390 -- further along Z begins the next storey, see Storeys
@@ -39,14 +41,22 @@ function Airport.within(box: any, x: number, z: number, more: number?): boolean
 end
 
 -- The lever that turns the belts round: on the desk in the control room, and on the foot of the tower in a building without one.
--- thing: its number in the plan. x, z: where a hand finds it. out: towards whoever pulls it.
-function Airport.lever(plan: any): { thing: number, x: number, z: number, outX: number, outZ: number }?
+-- thing: its number in the plan. x, z: where a hand finds it. out: towards whoever pulls it. foot: the axis it turns round, turn: which way
+-- its piece looks.
+function Airport.lever(plan: any): { thing: number, x: number, z: number, outX: number, outZ: number, turn: number, foot: { x: number, y: number, z: number } }?
 	for _, kind in { "ControlDesk", "BaggageTower" } do
 		for i, thing in plan.things do
 			if thing.kind == kind then
 				local outX, outZ = math.round(-math.sin(thing.turn or 0)), math.round(math.cos(thing.turn or 0))
 				local far = (if outX ~= 0 then thing.w else thing.d) / 2 + 0.4
-				return { thing = i, x = thing.x + outX * far, z = thing.z + outZ * far, outX = outX, outZ = outZ }
+				local desk = kind == "ControlDesk"
+				local aside = if desk then Airport.Lever.aside else 0 -- to the piece's right, which is this way in the map
+				local sideX, sideZ = -outZ * aside, outX * aside
+				local deep = if desk then Airport.Lever.deep else far
+				return {
+					thing = i, x = thing.x + outX * far + sideX, z = thing.z + outZ * far + sideZ, outX = outX, outZ = outZ, turn = thing.turn or 0,
+					foot = { x = thing.x + outX * deep + sideX, y = if desk then Airport.Lever.high else 3.4, z = thing.z + outZ * deep + sideZ },
+				}
 			end
 		end
 	end

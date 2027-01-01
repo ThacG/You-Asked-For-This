@@ -1,8 +1,8 @@
 --!strict
 -- The airport's own building parts: the high baggage hall, the belts with their carousel and the curtains in the walls, and the glass front
 -- with the last plane behind it. Rooms calls this. The tower in the hall is a piece of the plan. What the belts do is AirportActs'.
--- Names of the models this looks for: BeltStraight, BeltCorner, CarouselRing, BeltHatch and OldAirliner. While they are missing, plain
--- blocks of the same sizes stand there. What people stand on is always the same blocks, seen or not, because they have the speed.
+-- Names of the models this looks for: BeltStraight, BeltCorner, CarouselRing, each with its rubber, BeltHatch with its strips and lamp,
+-- MetalArch with its lamp and OldAirliner. While they are missing, plain blocks of the same sizes stand there. What people stand on is always the same blocks, seen or not, because they have the speed.
 local CollectionService = game:GetService("CollectionService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
@@ -15,6 +15,8 @@ local BaggageHall = {}
 local RUBBER, STEEL, RED, STRIP = Color3.fromHex("2B2D30"), Color3.fromHex("8C98A6"), Color3.fromHex("E2574C"), Color3.fromHex("3B3F45")
 local NIGHT, GLASS = Color3.fromHex("10182A"), Color3.fromHex("8FB4CC")
 local LOOSE = { CanCollide = false, CanQuery = false, CastShadow = false }
+local HATCH = Vector3.new(1, 1.2, 1) -- the frame is pulled up, so that somebody standing on the belt fits under it: 6.5 studs over the rubber
+local CURTAIN = 9.4 -- where the strips begin, over the floor
 local TOP = Belts.High - 0.1 -- the floor lies at -0.1
 
 -- The walls above the ordinary ones, a ceiling, and eight lamps.
@@ -72,6 +74,14 @@ function BaggageHall.Belts(folder: Instance, net: Belts.Net, high: number, tools
 			rail.Parent = home
 		end
 	end
+	-- The rubber of a model. Its picture runs along v, which looks with the belt or, where the model is used the other way round, against it.
+	local function runner(belt: number, name: string, at: CFrame, scale: Vector3?, flow: number)
+		for _, part in if ShopDress.Has(name) then ShopDress.Parts(home, name, at, scale) else {} do
+			part:SetAttribute("Belt", belt)
+			part:SetAttribute("Flow", flow)
+			CollectionService:AddTag(part, "AirportRunner")
+		end
+	end
 	local function turnOf(dx: number, dz: number): CFrame -- a model's front looks along +Z, the map runs mirrored along X
 		return CFrame.Angles(0, math.atan2(-dx, dz), 0)
 	end
@@ -81,11 +91,18 @@ function BaggageHall.Belts(folder: Instance, net: Belts.Net, high: number, tools
 			local long = if piece.dx ~= 0 then piece.w else piece.d
 			slab(piece.belt, piece.x, piece.z, piece.dx, piece.dz, long, Belts.Wide, not has.Straight, 0)
 			if has.Straight then
-				ShopDress.Put(home, "BeltStraight", place(Vector3.new(piece.x, -0.1, piece.z)) * turnOf(piece.dx, piece.dz), Vector3.new(1, 1, long / 12), true)
+				local pieces = math.max(1, math.round(long / 12)) -- as many as fit best, each pulled a little to length
+				for i = 1, pieces do
+					local off = ((i - 0.5) / pieces - 0.5) * long
+					local at, scale = place(Vector3.new(piece.x + piece.dx * off, -0.1, piece.z + piece.dz * off)) * turnOf(piece.dx, piece.dz), Vector3.new(1, 1, long / pieces / 12)
+					ShopDress.Put(home, "BeltStraight", at, scale, true)
+					runner(piece.belt, "BeltStraightRubber", at, scale, 1)
+				end
 			end
 		else
 			local px, pz, spin = piece.px :: number, piece.pz :: number, piece.spin :: number
-			local from = math.atan2(piece.z - piece.dz * Belts.Turn - pz, piece.x - piece.dx * Belts.Turn - px)
+			local ex, ez = -piece.dz * spin, piece.dx * spin -- the way it leaves the corner
+			local from = math.atan2(-ez, -ex)
 			local count = 6
 			for i = 1, count do
 				local angle = from + spin * (i - 0.5) / count * math.pi / 2
@@ -93,7 +110,13 @@ function BaggageHall.Belts(folder: Instance, net: Belts.Net, high: number, tools
 				slab(piece.belt, px + math.cos(angle) * Belts.Turn, pz + math.sin(angle) * Belts.Turn, -math.sin(angle) * spin, math.cos(angle) * spin, long, Belts.Wide, not has.Corner, -0.02 - i % 2 * 0.02)
 			end
 			if has.Corner then
-				ShopDress.Put(home, "BeltCorner", place(Vector3.new(piece.x, -0.1, piece.z)) * turnOf(piece.dx, piece.dz), Vector3.new(spin, 1, 1), true)
+				-- The model turns from its right end to its front. The other turn is the same model, run through from its front to its right.
+				local into, leave = Vector3.new(-piece.dx, 0, piece.dz), Vector3.new(-ex, 0, ez) -- the map runs mirrored along X
+				local flow = if (-into):Cross(Vector3.yAxis):Dot(leave) > 0 then 1 else -1
+				local right, front = if flow > 0 then -into else leave, if flow > 0 then leave else -into
+				local at = place(Vector3.new(piece.x, -0.1, piece.z)) * CFrame.fromMatrix(Vector3.zero, right, Vector3.yAxis, front)
+				ShopDress.Put(home, "BeltCorner", at, nil, true)
+				runner(piece.belt, "BeltCornerRubber", at, nil, flow)
 			end
 		end
 	end
@@ -104,6 +127,7 @@ function BaggageHall.Belts(folder: Instance, net: Belts.Net, high: number, tools
 	end
 	if has.Ring then
 		ShopDress.Put(home, "CarouselRing", place(Vector3.new(net.x, -0.1, net.z)), nil, true)
+		runner(0, "CarouselRubber", place(Vector3.new(net.x, -0.1, net.z)), nil, 1) -- both go round anticlockwise, seen from above
 	end
 
 	-- The holes: the wall goes on above them, and strips of rubber hang in them. Everybody walks through a strip.
@@ -117,19 +141,35 @@ function BaggageHall.Belts(folder: Instance, net: Belts.Net, high: number, tools
 		end
 		paper(block(home, "Lintel", size(Belts.Hole.wide, high - Belts.Hole.high, 1), at(0, (high + Belts.Hole.high) / 2 - 0.1, 0), colors.edge), alongX)
 		if has.Hatch then
-			ShopDress.Put(home, "BeltHatch", place(at(0, -0.1, 0)) * turnOf(if alongX then 0 else 1, if alongX then 1 else 0), nil, true)
+			ShopDress.Put(home, "BeltHatch", place(at(0, -0.1, 0)) * turnOf(if alongX then 0 else 1, if alongX then 1 else 0), HATCH, true)
 		else
 			for _, side in { -1, 1 } do
 				block(home, "Hatch", size(1.6, Airport.Hatch.high, Airport.Hatch.deep), at(side * 4.9, Airport.Hatch.high / 2 - 0.1, 0), STEEL, LOOSE)
 			end
 			block(home, "Hatch", size(Airport.Hatch.wide, 1.2, Airport.Hatch.deep), at(0, Belts.Hole.high + 0.4, 0), STEEL, LOOSE)
 		end
-		for i = 1, 8 do
+		local middle = place(at(0, -0.1, 0)) * turnOf(if alongX then 0 else 1, if alongX then 1 else 0)
+		local way = place(at(0, 0, 1)).Position - place(at(0, 0, 0)).Position
+		if ShopDress.Has("HatchStrips") then -- from under the top of the frame down to the rubber
+			local share = (CURTAIN - Belts.High) / 7.7
+			for _, part in ShopDress.Parts(home, "HatchStrips", middle * CFrame.new(0, CURTAIN - 3.95 * share, 0), Vector3.new(1, share, 1)) do
+				part:SetAttribute("Out", way)
+				CollectionService:AddTag(part, "AirportStrip")
+			end
+		end
+		for i = 1, if ShopDress.Has("HatchStrips") then 0 else 8 do
 			local strip = block(home, "Strip", size(0.96, Belts.Hole.high - Belts.High - 0.15, 0.2), at(i - 4.5, (Belts.Hole.high + Belts.High) / 2 - 0.05, if i % 2 == 0 then 0.1 else -0.1), STRIP, { CanCollide = false, CanQuery = false, CanTouch = false, CastShadow = false })
-			strip:SetAttribute("Out", place(at(0, 0, 1)).Position - place(at(0, 0, 0)).Position)
+			strip:SetAttribute("Out", way)
 			CollectionService:AddTag(strip, "AirportStrip")
 		end
-		for _, out in { -1, 1 } do
+		for _, turn in if ShopDress.Has("HatchLamp") then { 0, math.pi } else {} do -- one hangs on each side
+			for _, part in ShopDress.Parts(home, "HatchLamp", middle * CFrame.Angles(0, turn, 0) * CFrame.new(0, 10.25 * HATCH.Y, 1.72)) do
+				if string.find(part:GetAttribute("Surface") or "", "^Glow_") then
+					CollectionService:AddTag(part, "AirportWarning")
+				end
+			end
+		end
+		for _, out in if ShopDress.Has("HatchLamp") then {} else { -1, 1 } do
 			local lamp = block(home, "Warning", Vector3.new(1, 1, 1), at(0, Belts.Hole.high + 1.7, out * 1.2), RED, { CanCollide = false, CanQuery = false, CanTouch = false, CastShadow = false, Shape = Enum.PartType.Ball })
 			CollectionService:AddTag(lamp, "AirportWarning")
 		end
@@ -171,7 +211,7 @@ function BaggageHall.Window(shell: Instance, wall: any, side: number, high: numb
 	if ShopDress.Has("OldAirliner") then
 		ShopDress.Put(out, "OldAirliner", stand, nil, true)
 	else
-		for _, solid in require(ReplicatedStorage.Run.AirportPieces).OldAirliner.solids do
+		for _, solid in require(ReplicatedStorage.Run.OpenPieces).OldAirliner.solids do
 			local part = block(out, "Plane", Vector3.new(solid[4], solid[5], solid[6]), Vector3.new(x, 0, wall.z), Color3.fromHex("D8DCDD"), LOOSE)
 			part.CFrame = stand * CFrame.new(solid[1], solid[2], solid[3])
 		end
@@ -212,7 +252,10 @@ function BaggageHall.Arches(folder: Instance, link: any, index: number, tools: a
 		if modelled then
 			ShopDress.Put(home, "MetalArch", place(at(0, -0.1)) * CFrame.Angles(0, if alongX then 0 else math.pi / 2, 0), Vector3.new(step / shape.wide, 1, 1), true)
 		end
-		for _, out in { -1, 1 } do
+		if ShopDress.Has("ArchLamp") then
+			ShopDress.Put(home, "ArchLamp", place(at(0, -0.1)) * CFrame.Angles(0, if alongX then 0 else math.pi / 2, 0) * CFrame.new(0, 10, 0), nil, true)
+		end
+		for _, out in if ShopDress.Has("ArchLamp") then {} else { -1, 1 } do
 			local y = shape.high - 0.9
 			local spot = at(0, y) + (if alongX then Vector3.new(0, 0, out) else Vector3.new(out, 0, 0)) * (shape.deep / 2 + 0.1)
 			block(home, "ArchLamp", size(3, 0.7, 0.2), spot, Color3.fromHex("3A8C6E"), { Material = Enum.Material.Neon, CanCollide = false, CanQuery = false, CastShadow = false })

@@ -21,10 +21,17 @@ local OPEN, SHUT = Color3.fromHex("3A8C6E"), Color3.fromHex("4A4F58") -- neon bu
 local RED, DIM = Color3.fromHex("FF5A4D"), Color3.fromHex("6E2A26")
 local NEAR = 110 -- curtains further away than this hang still
 local DROPS = 14 -- on the glass
+local OPENED = math.rad(85) -- how far the wings of a gate swing, into the room behind it
+local REPEAT = 4 -- studs of belt in one picture
+-- On the models the picture lies along their own coordinates, so one tile is one picture of the mesh. Look at this once in Studio: if
+-- the picture is too small or runs against the belt, these two numbers are the only ones to change.
+local MESH_TILE, MESH_WAY = 1, 1
 
 local AirportController = {}
 
 type Strip = { part: BasePart, home: CFrame, out: Vector3, swing: number, phase: number }
+type Wing = { looks: { Props.Prop }, foot: CFrame, part: BasePart, angle: number }
+type Runner = { art: Texture, belt: number, flow: number }
 type Rubber = { part: BasePart, way: Vector3, belt: number, art: Texture? }
 local map: Instance?
 local mark: Instance? -- the folder with what the server says
@@ -32,6 +39,8 @@ local made: { Instance } = {} -- everything of this map that is only on this cli
 local links: { RBXScriptConnection } = {}
 local rubber: { [Instance]: Rubber } = {}
 local strips: { [Instance]: Strip } = {}
+local runners: { [Instance]: Runner } = {}
+local wings: { Wing } = {}
 local warnings: { [Instance]: BasePart } = {}
 local lamps: { [Instance]: BasePart } = {}
 local boards: { { frame: Frame, shown: string? } } = {}
@@ -104,13 +113,28 @@ local function addRubber(part: Instance)
 	local art: Texture? = nil
 	if part.Transparency < 1 then
 		local new = keep(Instance.new("Texture"))
-		new.Texture, new.Face, new.StudsPerTileU, new.StudsPerTileV = Art.either("PlaceSurfaceAirportRubber.png", "ShopSurfacePanel.png"), Enum.NormalId.Top, 8, 4
+		new.Texture, new.Face, new.StudsPerTileU, new.StudsPerTileV = Art.of("ShopSurfacePanel.png"), Enum.NormalId.Top, 8, 4
 		new.Transparency, new.Parent = 0.35, part
 		art = new
 	end
 	local belt = part:GetAttribute("Belt") :: number
 	rubber[part] = { part = part, way = part:GetAttribute("Way") :: Vector3, belt = belt, art = art }
 	part.AssemblyLinearVelocity = (part:GetAttribute("Way") :: Vector3) * (if runs(belt) then Belts.Speed * back() else 0)
+end
+
+-- The rubber of a model shows its own picture once more, on a layer that can run.
+local function addRunner(part: Instance)
+	if not (part:IsA("MeshPart") and map and part:IsDescendantOf(map)) then
+		return
+	end
+	local skin = part:FindFirstChildOfClass("SurfaceAppearance")
+	local file = if part.TextureID ~= "" then part.TextureID elseif skin then skin.ColorMap else ""
+	if file == "" then
+		return
+	end
+	local art = keep(Instance.new("Texture"))
+	art.Texture, art.StudsPerTileU, art.StudsPerTileV, art.Parent = file, MESH_TILE, MESH_TILE, part
+	runners[part] = { art = art, belt = part:GetAttribute("Belt") :: number, flow = (part:GetAttribute("Flow") :: number?) or 1 }
 end
 
 local function addStrip(part: Instance)
@@ -130,7 +154,8 @@ local function lever(part: Instance)
 	if not (part:IsA("BasePart") and map and part:IsDescendantOf(map)) then
 		return
 	end
-	local home = part.CFrame
+	local foot = part.CFrame * CFrame.new(0, -part.Size.Y / 2, 0) -- the axis it turns round
+	local home = foot
 	local look = if Props.has("ControlLever") then Props.make("ControlLever", 1, RED) else nil
 	if look then
 		table.insert(looks, look)
@@ -138,8 +163,8 @@ local function lever(part: Instance)
 	end
 	local function lean()
 		local mode = mark and mark:GetAttribute("Lever")
-		local goal = home * CFrame.new(0, -1.2, 0) * CFrame.Angles(if mode == "Warn" or mode == "Back" then -0.9 else 0.5, 0, 0) * CFrame.new(0, 1.2, 0)
-		part.CFrame = goal
+		local goal = foot * CFrame.Angles(if mode == "Warn" or mode == "Back" then 0.8 else -0.5, 0, 0) -- towards whoever pulls it
+		part.CFrame = goal * CFrame.new(0, part.Size.Y / 2, 0)
 		if look then
 			Props.put(look, goal)
 		end
@@ -177,36 +202,50 @@ local function addLamp(part: Instance)
 	end
 end
 
+local function swing(one: Wing)
+	local there = one.part:IsDescendantOf(workspace)
+	for i, look in one.looks do
+		local side = if i == 1 then -1 else 1
+		Props.put(look, if there then one.foot * CFrame.new(side * Airport.Gate.hinge, 0, Airport.Gate.deep) * CFrame.Angles(0, if i == 1 then one.angle else math.pi - one.angle, 0) else nil)
+	end
+end
+
 local function gate(part: Instance)
 	if not (part:IsA("BasePart") and map and part:IsDescendantOf(map)) then
 		return
 	end
 	local shut = part.CFrame
 	local wide = part.Size.X >= part.Size.Z
-	local look = if Props.has("GateLeaf") then Props.make("GateLeaf", 1, NAVY) else nil
-	local turned = shut:ToObjectSpace(CFrame.lookAlong(shut.Position, -(part:GetAttribute("Out") :: Vector3)))
-	if look then
-		table.insert(looks, look)
-		Props.put(look, shut * turned)
+	local modelled = Props.has("GateLeaf")
+	if modelled then -- two wings that swing, both the same model
+		local wing: Wing = { looks = { Props.make("GateLeaf", 1, NAVY), Props.make("GateLeaf", 1, NAVY) }, part = part, angle = if part:GetAttribute("Open") then OPENED else 0,
+			foot = CFrame.lookAlong(shut.Position - Vector3.yAxis * 4.5, -(part:GetAttribute("Out") :: Vector3)) }
+		table.move(wing.looks, 1, 2, #looks + 1, looks)
+		table.insert(wings, wing)
+		swing(wing)
 	end
-	for _, face in if wide then { Enum.NormalId.Front, Enum.NormalId.Back } else { Enum.NormalId.Left, Enum.NormalId.Right } do
+	for _, face in if modelled then {} elseif wide then { Enum.NormalId.Front, Enum.NormalId.Back } else { Enum.NormalId.Left, Enum.NormalId.Right } do
 		picture(panel(part, face, 0.7, 0.35), part:GetAttribute("Mark") :: string)
 	end
 	-- And once more above the door, where it stays while the leaf is away.
 	local out = part:GetAttribute("Out") :: Vector3
 	local sign = keep(Instance.new("Part"))
-	sign.Size, sign.Color, sign.Anchored, sign.CanCollide, sign.CanQuery, sign.CastShadow = Vector3.new(3.4, 3.4, 0.2), INK, true, false, false, false
-	sign.CFrame = CFrame.lookAlong(shut.Position + Vector3.yAxis * 7 + out * 0.9, out)
+	sign.Size, sign.Color, sign.Anchored, sign.CanCollide, sign.CanQuery, sign.CastShadow = if modelled then Vector3.new(1.8, 1.8, 0.05) else Vector3.new(3.4, 3.4, 0.2), INK, true, false, false, false
+	sign.CFrame = CFrame.lookAlong(shut.Position + (if modelled then Vector3.yAxis * (Airport.Gate.field.Y - 4.5) + out * Airport.Gate.field.Z else Vector3.yAxis * 7 + out * 0.9), out) -- the dark field over the door
 	sign.Parent = workspace
 	picture(panel(sign, Enum.NormalId.Front, 0.9, 0.5), part:GetAttribute("Mark") :: string)
 	local function stand(first: boolean)
 		local open = part:GetAttribute("Open") == true
 		local goal = shut + Vector3.yAxis * (if open then 8.6 else 0) -- up into the wall, so that nothing swings at anybody
-		if first or Ui.calm() then
+		if not first then
+			Sfx.at(shut.Position, "LockerDoor", 0.6, 60, if open then 1.1 else 0.7)
+		end
+		if modelled then
+			return -- the wings swing, see frame
+		elseif first or Ui.calm() then
 			part.CFrame = goal
 		else
 			TweenService:Create(part, TweenInfo.new(0.5, Enum.EasingStyle.Quad), { CFrame = goal }):Play()
-			Sfx.at(shut.Position, "LockerDoor", 0.6, 60, if open then 1.1 else 0.7)
 		end
 	end
 	if part:GetAttribute("Open") then
@@ -215,16 +254,6 @@ local function gate(part: Instance)
 	follow(part:GetAttributeChangedSignal("Open"), function()
 		stand(false)
 	end)
-	if look then
-		follow(part:GetPropertyChangedSignal("CFrame"), function()
-			Props.put(look, part.CFrame * turned)
-		end)
-		follow(part.AncestryChanged, function()
-			if not part:IsDescendantOf(workspace) then
-				Props.put(look, nil)
-			end
-		end)
-	end
 end
 
 local function flap(one: { frame: Frame, shown: string? })
@@ -309,10 +338,12 @@ local function arch(home: Instance)
 			task.delay(i * 0.25, Sfx.at, at, "DetectorBeep", 0.8, Belts.Loud, if home:GetAttribute("By") == "Hunter" then 0.8 else 1.1)
 		end
 		for _, part in home:GetDescendants() do
-			if part:IsA("BasePart") and part.Name == "ArchLamp" then
+			local surface = part:GetAttribute("Surface") :: string?
+			if part:IsA("BasePart") and part.Name == "ArchLamp" and part.Color ~= RED and (not surface or string.find(surface, "^Glow_")) then
+				local before = part.Color
 				part.Color = RED
 				task.delay(1.2, function()
-					part.Color = OPEN
+					part.Color = before
 				end)
 			end
 		end
@@ -334,7 +365,7 @@ local function glass(pane: Instance)
 end
 
 local TAGS = {
-	AirportRubber = addRubber, AirportStrip = addStrip, AirportWarning = addWarning, AirportLever = lever, AirportGate = gate, AirportGateLamp = addLamp,
+	AirportRubber = addRubber, AirportRunner = addRunner, AirportStrip = addStrip, AirportWarning = addWarning, AirportLever = lever, AirportGate = gate, AirportGateLamp = addLamp,
 	AirportBoard = board, AirportArch = arch, AirportPane = glass,
 	AirportCase = function(part: Instance)
 		if part:IsA("BasePart") and map and part:IsDescendantOf(map) then
@@ -365,7 +396,7 @@ local function leave()
 	for _, look in looks do
 		Props.drop(look)
 	end
-	for _, list in { links, made, looks, rubber, strips, warnings, lamps, boards, drops } :: { any } do
+	for _, list in { links, made, looks, rubber, runners, wings, strips, warnings, lamps, boards, drops } :: { any } do
 		table.clear(list)
 	end
 end
@@ -383,6 +414,9 @@ local function begin(folder: Instance) -- the server's folder is there, and with
 	end
 	follow(CollectionService:GetInstanceRemovedSignal("AirportRubber"), function(part) -- streamed out
 		rubber[part] = nil
+	end)
+	follow(CollectionService:GetInstanceRemovedSignal("AirportRunner"), function(part)
+		runners[part] = nil
 	end)
 	follow(CollectionService:GetInstanceRemovedSignal("AirportStrip"), function(part)
 		strips[part] = nil
@@ -427,10 +461,23 @@ local function frame(dt: number)
 	end
 	local calm, now = Ui.calm(), os.clock()
 	-- The picture on the rubber runs as fast as the rubber.
-	run = (run + dt * Belts.Speed * back()) % 4
+	run = (run + dt * Belts.Speed * back()) % REPEAT
 	for _, one in rubber do
 		if one.art and runs(one.belt) then
 			one.art.OffsetStudsV = run
+		end
+	end
+	for _, one in runners do
+		if runs(one.belt) then
+			one.art.OffsetStudsV = (run * one.flow * MESH_WAY / REPEAT * MESH_TILE) % MESH_TILE
+		end
+	end
+	for _, one in wings do
+		local goal = if one.part:GetAttribute("Open") or not one.part:IsDescendantOf(workspace) then OPENED else 0
+		if one.angle ~= goal then
+			local step = if calm then OPENED else dt * 3.2
+			one.angle += math.clamp(goal - one.angle, -step, step)
+			swing(one)
 		end
 	end
 	local red = mark:GetAttribute("Lever") == "Warn" and (calm or now % 0.5 < 0.25)

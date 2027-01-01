@@ -1,7 +1,6 @@
 --!strict
 -- Every piece of furniture in the themed places: how big it is in studs, how it breaks and what it is made of. The server plans with the
 -- sizes, Smash with the class, and clients with the material. The older places have their own lists in Layout, Maze and Smash.
-local AirportPieces = require(script.Parent.AirportPieces)
 local DeepPieces = require(script.Parent.DeepPieces)
 local OpenPieces = require(script.Parent.OpenPieces)
 
@@ -95,7 +94,7 @@ Furniture.List = {
 	Stocks = row(7, 3, 6, "Firm", "Wood", "8A5C42"), SupplySacks = row(6, 4, 4, "Light", "Cloth", "D9B98A"), CannonBalls = row(4, 4, 3.2, "Light", "Metal", "2A313B"),
 } :: { [string]: Row }
 
-for _, list in { AirportPieces, DeepPieces, OpenPieces } do -- a piece that has its model wins
+for _, list in { DeepPieces, OpenPieces } do -- a piece that has its model wins
 	for kind, one in list do
 		Furniture.List[kind] = one
 	end

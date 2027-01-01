@@ -63,6 +63,14 @@ local function put(parent: Instance, name: string, at: CFrame, scale: Vector3?, 
 end
 ShopDress.Put = put
 
+-- The same for a model that moves. Answers with its parts, which lie in a folder of their own.
+function ShopDress.Parts(parent: Instance, name: string, at: CFrame, scale: Vector3?): { BasePart }
+	local home = Instance.new("Folder")
+	home.Name, home.Parent = name, parent
+	put(home, name, at, scale, true)
+	return home:GetChildren() :: any
+end
+
 local function pick(random: Random, list: { any }): any
 	return list[random:NextInteger(1, #list)]
 end
