@@ -5049,6 +5049,180 @@
      "stamp": "172d71868ea4"
     }
    ]
+  },
+  "AirportRoll": {
+   "class": "small",
+   "picture": "Concept_Items_Airport.png",
+   "box": [
+    0,
+    0.17,
+    0.18,
+    0.45
+   ],
+   "turn": 0,
+   "height": 40,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.6,
+      "match": 8.1,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.6
+     },
+     "faults": [
+      "the cloth is smooth where the picture shows fleece"
+     ],
+     "stamp": "d95c88e381f5"
+    }
+   ]
+  },
+  "AirportLoud": {
+   "class": "small",
+   "picture": "Concept_Items_Airport.png",
+   "box": [
+    0.17,
+    0.1,
+    0.34,
+    0.47
+   ],
+   "turn": 24,
+   "height": 12,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.3,
+      "detail": 8.1,
+      "surface": 8.0,
+      "clean": 8.5
+     },
+     "faults": [
+      "the brass does not shine in circles as in the picture"
+     ],
+     "stamp": "46134b4e28e2"
+    }
+   ]
+  },
+  "AirportGlow": {
+   "class": "small",
+   "picture": "Concept_Items_Airport.png",
+   "box": [
+    0.335,
+    0.13,
+    0.445,
+    0.46
+   ],
+   "turn": 0,
+   "height": 18,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.8,
+      "match": 8.2,
+      "detail": 8.3,
+      "surface": 8.1,
+      "clean": 8.8
+     },
+     "faults": [
+      "the light is even instead of brightest in its middle"
+     ],
+     "stamp": "8ed0dec8e9e9"
+    }
+   ]
+  },
+  "AirportHeavy": {
+   "class": "small",
+   "picture": "Concept_Items_Airport.png",
+   "box": [
+    0.45,
+    0.1,
+    0.68,
+    0.47
+   ],
+   "turn": -14,
+   "height": 14,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.2,
+      "match": 8.6,
+      "detail": 8.6,
+      "surface": 8.5,
+      "clean": 8.6
+     },
+     "faults": [
+      "the clothes are lumps more than folds"
+     ],
+     "stamp": "44442f663a79"
+    }
+   ]
+  },
+  "AirportFragile": {
+   "class": "small",
+   "picture": "Concept_Items_Airport.png",
+   "box": [
+    0.675,
+    0.1,
+    0.83,
+    0.47
+   ],
+   "turn": 0,
+   "height": 14,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.4,
+      "detail": 8.5,
+      "surface": 8.1,
+      "clean": 8.4
+     },
+     "faults": [
+      "the base has no grain"
+     ],
+     "stamp": "971cece5d77f"
+    }
+   ]
+  },
+  "AirportTreasure": {
+   "class": "small",
+   "picture": "Concept_Items_Airport.png",
+   "box": [
+    0.83,
+    0.15,
+    1,
+    0.46
+   ],
+   "turn": 16,
+   "height": 14,
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.3,
+      "detail": 8.0,
+      "surface": 8.1,
+      "clean": 8.5
+     },
+     "faults": [
+      "the plane is a darker print instead of a recess"
+     ],
+     "stamp": "2800083970a2"
+    }
+   ]
   }
  }
 }

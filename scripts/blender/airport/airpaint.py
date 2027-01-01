@@ -15,6 +15,8 @@ tones.WANTED.update({name: (colour, like) for name, colour, like in [
     ("abrass", "AD823F", "brass"), ("abrassD", "765428", "brass"), ("abrassL", "D3AA5A", "brass"),
     ("agreen", "7B7E6C", "darkgreen"), ("agreenD", "5B5E50", "darkgreen"), ("agreenL", "95977F", "leafC"), ("ashade", "3F7A66", "teal"),
     ("ablackf", "3D3937", "ink"),
+    ("acaseR", "A93A2E", "red"), ("acaseT", "2F7B74", "teal"), ("acaseY", "DDA01F", "yellow"), ("acaseC", "E4D4B4", "cream"), ("acaseN", "2E3A5E", "navy"), ("acaseV", "35333A", "ink"), ("acaseB", "7A4229", "leather"),
+    ("ashirt", "6C8FC4", "blue"), ("ashirtD", "4C6CA0", "blue"), ("abell", "C43A2C", "red"),
     ("amouseL", "3B3A3C", "ink"),
     ("apane", "6F8585", "glazeL"), ("apaneD", "3A4A50", "navy"), ("apaneL", "93A8A5", "glazeL"),
     ("ared", "A03A32", "red"), ("aredD", "6E2724", "darkred"), ("ahideT", "B98A55", "leatherL"), ("ahideC", "D5C3A0", "leatherL"), ("ahideR", "7C3A33", "leather"), ("ahideG", "4B5745", "leather"), ("ahideB", "5E3E2A", "leather"), ("ahideBD", "432B1F", "leather"), ("ahideN", "3F4859", "leather"), ("atire", "36353A", "ink"),
@@ -26,6 +28,8 @@ tones.FINISHES.update({
     "desk": (tones.looks.Finish("dark_wood", 5, .86, (.24, .48), 0, .5, "B57D50", .5), None),
     "strip": (tones.looks.Finish("scuba_suede", 2, .97, (.6, .86), 0, .6, "8F8170", .4), (.3, .05, 5, -1, None)),
     "hide": (tones.looks.Finish("brown_leather", 3, .9, (.35, .68), 0, .6, "B08D66", .5), (.3, .05, 5, -1, None)),
+    "case": (tones.looks.Finish("brown_leather", 2, .94, (.3, .55), 0, .3, "E2C9A0", .35), (.14, .03, 6, -1, None)),                    # single cases: only their edges are rubbed
+    "skin": (tones.looks.Finish("brown_leather", 2, .95, (.3, .55), 0, 0, "", .3), None),                                              # handles, bows and stickers, too small for wear
     "shell": (tones.looks.Finish("metal_plate_02", 9, .9, (.2, .42), .7, .5, "D8CDBE", .3), (.3, .04, 9, -1, None)),                   # bare rolled steel
     "rusty": (tones.looks.Finish("metal_plate_02", 5, .9, (.35, .65), .35, .8, "85553A", .42), (.34, .05, 9, -1, None)),
     "rusted": (tones.looks.Finish("rusty_painted_metal", 4, .8, (.6, .9), .1, .2, "8A5A3C", .3), None),

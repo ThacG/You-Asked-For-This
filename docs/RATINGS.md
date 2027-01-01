@@ -19,7 +19,7 @@ Everything in the game with its rating, worst first. Written by `scripts/quality
 | --- | ---: | ---: | ---: | ---: | ---: |
 | [Places](#places) | 26 | 8.5 | 26 | 0 | 0 |
 | [Characters](#characters) | 88 | 8.3 | 88 | 0 | 0 |
-| [Models](#models) | 1302 | 8.2 | 1058 | 0 | 0 |
+| [Models](#models) | 1313 | 8.2 | 1069 | 0 | 0 |
 | [Screens](#screens) | 30 | 8.8 | 30 | 0 | 0 |
 | [Effects](#effects) | 13 | 8.3 | 13 | 0 | 0 |
 | [Film](#film) | 1 | 8.0 | 1 | 0 | 0 |
@@ -259,9 +259,11 @@ Average 8.0
 | **8** | Coupons, Wet Sign, Cake, Suggestions, Weekend, Supermarket Fragile, School Glow, School Fragile, Castle Roll, Castle Loud, Castle Heavy, Museum Loud, Prison Glow, Prison Treasure, Station Loud, Station Heavy, Mansion Roll, Mansion Loud, Forest Loud, Forest Heavy, Forest Treasure, City Loud, City Glow, Beach Loud, Beach Treasure, Circus Loud, Farm Loud, Graveyard Fragile, Cavern Glow, Cavern Heavy, Cavern Fragile, Cavern Treasure, Tool Cover, Tool Prism |
 | **8.1** | Tool Net, Tool Lunchbox, Tool Basket, Tool Wrench, Tool Stick, Tool Net Cast, Arctic Glow, Arctic Heavy, Candyland Loud, Candyland Fragile, Volcano Glow, Volcano Fragile, Volcano Treasure, Moon Glow, Moon Heavy |
 | **8.2** | Stapler, Reply All, Parking, Printer, Supermarket Loud, Supermarket Glow, Supermarket Treasure, Backrooms Glow, Backrooms Heavy, Backrooms Treasure, School Loud, School Heavy, School Treasure, Hospital Loud, Hospital Treasure, Castle Treasure, Museum Heavy, Mansion Glow, Forest Roll, City Treasure, Circus Roll, Desert Heavy, Farm Fragile, Cavern Loud, Tool Camera, Tool Cover On, Tool Key, Arctic Roll, Candyland Treasure, Hotel Roll, Hotel Fragile, Volcano Heavy, Warm Egg, Moon Fragile, Underwater Loud, Underwater Glow, Underwater Fragile |
-| **8.3** | Tool Whistle, Tool Horn, Tool Detector, Arctic Loud, Arctic Fragile, Candyland Roll, Hotel Loud, Hotel Glow, Hotel Heavy, Hotel Treasure, Volcano Loud, Moon Crystal, Moon Roll, Underwater Heavy, Underwater Treasure |
-| **8.4** | Circus Treasure, Tool Rack, Photo Frame, Arctic Treasure, Candyland Glow, Candyland Heavy, Volcano Roll, Moon Treasure, Underwater Roll |
+| **8.3** | Tool Whistle, Tool Horn, Tool Detector, Arctic Loud, Arctic Fragile, Candyland Roll, Hotel Loud, Hotel Glow, Hotel Heavy, Hotel Treasure, Volcano Loud, Moon Crystal, Moon Roll, Underwater Heavy, Underwater Treasure, Airport Roll |
+| **8.4** | Circus Treasure, Tool Rack, Photo Frame, Arctic Treasure, Candyland Glow, Candyland Heavy, Volcano Roll, Moon Treasure, Underwater Roll, Airport Loud, Airport Glow, Airport Treasure |
+| **8.5** | Airport Fragile |
 | **8.6** | Moon Loud |
+| **8.7** | Airport Heavy |
 
 ### Hospital
 
@@ -441,18 +443,6 @@ Average 8.4
 | **9** | Circus Tent, Circus Lantern |
 | **9.2** | Star Drum |
 
-### Airport
-
-Average 8.4
-
-| Mark | Models |
-| ---: | --- |
-| **8** | Carousel Ring, Carousel Rubber, Hatch Lamp, Gate Lamp |
-| **8.2** | Belt Straight Rubber, Belt Corner Rubber, Hatch Strips, Arch Lamp, Control Lever |
-| **8.4** | Belt Straight, Belt Corner, Belt Hatch, Check In Desk, Flap Board, Gate Seats, Gate Leaf, Boarding Bridge, Baggage Cart, Luggage Pile, Rope Posts |
-| **8.6** | Metal Arch, Scanner Tunnel, Gate Door, Baggage Tug, Stair Truck, Luggage Cart, Sweets Cabinet, Control Desk, Old Airliner |
-| **9** | Baggage Tower |
-
 ### Boss
 
 Average 8.4
@@ -498,6 +488,20 @@ Average 8.4
 | **8.6** | Grave Leaning, Grave Double, Grave Obelisk, Cypress Tree |
 | **8.7** | Grave Round, Grave Fence, Grave Lantern |
 | **9** | Chapel |
+
+### Airport
+
+Average 8.4
+
+| Mark | Models |
+| ---: | --- |
+| **8** | Carousel Ring, Carousel Rubber, Hatch Lamp, Gate Lamp |
+| **8.2** | Belt Straight Rubber, Belt Corner Rubber, Hatch Strips, Arch Lamp, Control Lever |
+| **8.3** | Belt Case 4 |
+| **8.4** | Belt Straight, Belt Corner, Belt Hatch, Check In Desk, Flap Board, Gate Seats, Gate Leaf, Boarding Bridge, Baggage Cart, Luggage Pile, Rope Posts, Belt Case 1 |
+| **8.5** | Belt Case 3 |
+| **8.6** | Metal Arch, Scanner Tunnel, Gate Door, Baggage Tug, Stair Truck, Luggage Cart, Sweets Cabinet, Control Desk, Old Airliner, Belt Case 2, Ringing Case |
+| **9** | Baggage Tower |
 
 ### Museum
 

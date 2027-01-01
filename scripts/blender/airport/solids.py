@@ -7,6 +7,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 SHEET = "Concept_Airport_Models1.png"
+ITEMS = "Concept_Items_Airport.png"
 S = (-1, 1)
 # name, width, depth, height, triangle limit, how it breaks, material, colour, piece of the sheet, turn it is seen at there
 rows = """
@@ -40,7 +41,13 @@ SweetsCabinet 12 4 10 3000 Firm Glass 7E452B 535 540 735 712 16
 RopePosts 9 1.5 4.5 800 Light Metal BD9146 788 575 1002 698 0
 ControlDesk 13 7 7 3000 Firm Metal 717C6C 1030 540 1260 712 22
 ControlLever 1 1 2.6 300 Light Metal A03A32 1200 585 1238 625 22
+BeltCase1 3 2.3 1.2 2000 Light Wood A93A2E 8 445 262 640 -24
+BeltCase2 3 1.2 2.6 2000 Light Wood 2F7B74 262 400 512 635 -22
+BeltCase3 2.3 2.5 1.7 2000 Light Wood 2E3A5E 518 425 728 640 0
+BeltCase4 4 2.3 .9 2000 Light Wood 35333A 728 430 992 622 -24
+RingingCase 3.2 2.9 3.2 3000 Light Wood DDA01F 975 362 1275 655 -24
 """
+LOOSE = ("BeltCase1", "BeltCase2", "BeltCase3", "BeltCase4", "RingingCase")      # single cases, from the sheet of the items
 
 
 def corner():
@@ -120,7 +127,7 @@ for line in rows.strip().splitlines():
     made[n] = dict(size=[float(w), float(d), float(h)], solid=[[round(v, 2) for v in b] for b in BOX.get(n, [])], weight=weight, material=material, colour=colour, hides=False)
     if n in MOVING:
         made[n]["moving"] = [dict(name=part, at=at, turn=t) for part, at, t in MOVING[n]]
-    book[n] = {"class": "hero" if n == "BaggageTower" else "normal", "most": int(most), "px": [int(v) for v in px], "turn": int(turn), **({"hangs": True} if n in HANGS else {}), **MORE.get(n, {})}
+    book[n] = {"class": "hero" if n == "BaggageTower" else "normal", "most": int(most), "px": [int(v) for v in px], "turn": int(turn), **({"hangs": True} if n in HANGS else {}), **MORE.get(n, {}), **({"picture": ITEMS} if n in LOOSE else {})}
 if __name__ == "__main__":
     (HERE / "airport.json").write_text(json.dumps(made, indent=1) + "\n", encoding="utf-8")
-    (HERE / "sheet.json").write_text(json.dumps({"picture": SHEET, "pixels": {SHEET: [1280, 720]}, "models": book}, indent=1) + "\n", encoding="utf-8")
+    (HERE / "sheet.json").write_text(json.dumps({"picture": SHEET, "pixels": {SHEET: [1280, 720], ITEMS: [1280, 720]}, "models": book}, indent=1) + "\n", encoding="utf-8")

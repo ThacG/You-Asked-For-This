@@ -876,6 +876,151 @@
      "stamp": "9e07472922e8"
     }
    ]
+  },
+  "BeltCase1": {
+   "picture": "Concept_Items_Airport.png",
+   "class": "normal",
+   "most": 2000,
+   "turn": 24,
+   "box": [
+    0.00625,
+    0.61806,
+    0.20469,
+    0.88889
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.1,
+      "detail": 8.1,
+      "surface": 8.0,
+      "clean": 8.6
+     },
+     "faults": [
+      "the ribs of the lid stand up instead of being pressed in softly"
+     ],
+     "stamp": "6009706f7b79"
+    }
+   ]
+  },
+  "BeltCase2": {
+   "picture": "Concept_Items_Airport.png",
+   "class": "normal",
+   "most": 2000,
+   "turn": 22,
+   "box": [
+    0.20469,
+    0.55556,
+    0.4,
+    0.88194
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.2,
+      "match": 8.5,
+      "detail": 8.5,
+      "surface": 8.1,
+      "clean": 8.6
+     },
+     "faults": [
+      "the corners are plain grey"
+     ],
+     "stamp": "f2a7b54296a7"
+    }
+   ]
+  },
+  "BeltCase3": {
+   "picture": "Concept_Items_Airport.png",
+   "class": "normal",
+   "most": 2000,
+   "turn": 0,
+   "box": [
+    0.40469,
+    0.59028,
+    0.56875,
+    0.88889
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.4,
+      "detail": 8.0,
+      "surface": 8.2,
+      "clean": 8.7
+     },
+     "faults": [
+      "its bow is flat"
+     ],
+     "stamp": "115a97c15136"
+    }
+   ]
+  },
+  "BeltCase4": {
+   "picture": "Concept_Items_Airport.png",
+   "class": "normal",
+   "most": 2000,
+   "turn": 24,
+   "box": [
+    0.56875,
+    0.59722,
+    0.775,
+    0.86389
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.1,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.4
+     },
+     "faults": [
+      "leather without scuffs, the seam dips under the lid at the waist"
+     ],
+     "stamp": "a4095d629b0a"
+    }
+   ]
+  },
+  "RingingCase": {
+   "picture": "Concept_Items_Airport.png",
+   "class": "normal",
+   "most": 3000,
+   "turn": 24,
+   "box": [
+    0.76172,
+    0.50278,
+    0.99609,
+    0.90972
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-01",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.4,
+      "match": 8.5,
+      "detail": 8.3,
+      "surface": 8.2,
+      "clean": 8.5
+     },
+     "faults": [
+      "the pocket of the lid has hardly any folds and the shirt no collar"
+     ],
+     "stamp": "99d9fc2c5cbe"
+    }
+   ]
   }
  }
 }
