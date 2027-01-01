@@ -51,6 +51,7 @@ local GOODS = {
 	"Doughnuts", "SpareTool", "Glow", "BobbleBoss", "BobbleDuck", "LavaLamp",
 	"DeskPlant", "PosterDuck", "PosterCalm", "CuckooClock", "MugBoss", "MugDuck",
 }
+local GEAR = { "BubbleWrap", "GrapplingStapler", "Overtime", "Stamp" } -- OfficeGear.png, the same size, from scripts/art/gear.py
 local PASSES = { "CrewCoffee", "NightShift", "FirstAid", "PackedLunch", "GoldBadge", "Monster" } -- OfficePasses.png, three in a row of 340
 
 -- OfficeIcons.png, six in a row of 170.
@@ -167,6 +168,8 @@ function Icons.goods(parent: Instance, item: Shop.Item, at: UDim2, size: number)
 			brush.AnchorPoint, brush.Position, brush.Size, brush.Rotation = Vector2.new(0.5, 0.5), UDim2.fromScale(stroke[1], stroke[2]), UDim2.fromScale(stroke[3], 0.2), -8 + i * 2
 			make("UIGradient", { Color = Icons.colors(item) }, brush)
 		end
+	elseif table.find(GEAR, item.id) and Art.known("OfficeGear.png") then
+		cell(all, "Gear", GEAR, item.id, 6, 170, middle, size)
 	elseif item.section == "Items" or item.section == "Abilities" then -- a stand-in with its initials, until each has a picture of its own
 		local plate = Kit.box(all, 0, 0, 1, 1, Color3.fromHex(item.color or "FFFFFF"), 6)
 		plate.AnchorPoint, plate.Position, plate.Size = Vector2.new(0.5, 0.5), middle, UDim2.fromScale(0.86, 0.86)

@@ -3143,5 +3143,127 @@
    "clean": 9.0
   },
   "stamp": "59cfd5411343"
+ },
+ "Concept_Gear_Models1.png": {
+  "kind": "models",
+  "by": "Claude Code",
+  "faults": [
+   "the stapler has a pistol grip with a trigger and reads as a gun, which is not for all ages",
+   "the underside is oblong although the giant stamp is square",
+   "the hook looks like a claw more than like a staple"
+  ],
+  "change": [
+   "give the stapler a closed round D handle of black rubber like a watering can with a big orange thumb button, no pistol grip and no trigger",
+   "draw the tipped stamp with a square block and a square face",
+   "make the hook one flat wide staple with two straight blunt legs"
+  ],
+  "on": "2027-01-02",
+  "marks": {
+   "recognise": 8.0,
+   "brief": 6.0,
+   "style": 9.0,
+   "design": 9.0,
+   "build": 9.0,
+   "clean": 9.0
+  },
+  "stamp": "9a278f51cd43"
+ },
+ "Concept_Effect_GearStamp_A.png": {
+  "kind": "effect",
+  "by": "Claude Code",
+  "faults": [
+   "the ink jets are as large as the stamp and fill a third of the picture"
+  ],
+  "change": [
+   "in the game the jets stay under twice the width of the stamp and leave after 0.6 s"
+  ],
+  "on": "2027-01-02",
+  "marks": {
+   "recognise": 10.0,
+   "brief": 9.0,
+   "style": 9.0,
+   "design": 9.0,
+   "build": 8.0,
+   "clean": 9.0
+  },
+  "stamp": "8a64d7a88bba"
+ },
+ "Concept_Effect_GearOvertime_A.png": {
+  "kind": "effect",
+  "by": "Claude Code",
+  "faults": [
+   "the toner wake is as large as the tapes"
+  ],
+  "change": [
+   "keep the wake under knee height"
+  ],
+  "on": "2027-01-02",
+  "marks": {
+   "recognise": 9.0,
+   "brief": 10.0,
+   "style": 9.0,
+   "design": 9.0,
+   "build": 8.0,
+   "clean": 9.0
+  },
+  "stamp": "9cad13cf976c"
+ },
+ "Concept_Effect_GearItems_A.png": {
+  "kind": "effect",
+  "by": "Claude Code",
+  "faults": [
+   "the chain is made of welded links instead of paper clips"
+  ],
+  "change": [
+   "paper clips hooked into each other, as the two that fall"
+  ],
+  "on": "2027-01-02",
+  "marks": {
+   "recognise": 9.0,
+   "brief": 8.0,
+   "style": 9.0,
+   "design": 8.0,
+   "build": 9.0,
+   "clean": 8.0
+  },
+  "stamp": "2c9b505c58cb"
+ },
+ "Concept_Gear_Models2.png": {
+  "kind": "models",
+  "by": "Claude Code",
+  "faults": [
+   "the giant stamp is drawn narrower than 14 to 20, so the model has to be wider than the picture"
+  ],
+  "after": "Concept_Gear_Models1.png",
+  "on": "2027-01-02",
+  "marks": {
+   "recognise": 9.0,
+   "brief": 9.0,
+   "style": 9.0,
+   "design": 9.0,
+   "build": 9.0,
+   "clean": 9.0
+  },
+  "stamp": "ebb69b974a86"
+ },
+ "Concept_Ballot_A.png": {
+  "kind": "screen",
+  "by": "Claude Code",
+  "faults": [
+   "the slips lean in perspective, which native frames cannot do"
+  ],
+  "change": [
+   "hang them straight, the chosen one lower and larger"
+  ],
+  "on": "2027-01-02",
+  "marks": {
+   "recognise": 9.0,
+   "brief": 9.0,
+   "style": 9.0,
+   "design": 9.0,
+   "build": 8.0,
+   "clean": 9.0
+  },
+  "stamp": "99554ce52291"
  }
 }

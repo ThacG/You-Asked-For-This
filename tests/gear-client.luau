@@ -21,7 +21,23 @@ return function(theatre: any, Shop: any): string
 		end
 	end
 	local calm, sounds, asked, hands = false, {} :: { string }, {} :: { any }, 0
-	here.stand(client .. "Fx.luau", { Step = none, Punch = none })
+	local thrown, calmFlash = 0, false
+	local meta: any = getmetatable(here.workspace) -- particles know how to be thrown in here
+	local index = meta.__index
+	meta.__index = function(item: any, name: string): any
+		if name == "Emit" then
+			return function(_, count: number)
+				thrown += count
+			end
+		end
+		return index(item, name)
+	end
+	here.stand("src/lobby/client/Obey.luau", { look = function()
+		return { particles = 1 }
+	end })
+	here.stand("src/common/shared/Settings.luau", { of = function(_, name)
+		return name == "NoFlash" and calmFlash
+	end })
 	here.stand(client .. "Sfx.luau", { at = function(_, file)
 		table.insert(sounds, file)
 	end, play = none })
@@ -67,11 +83,13 @@ return function(theatre: any, Shop: any): string
 		table.insert(frames, act)
 	end
 	here.services.Debris = { AddItem = none }
+	local ground = here.make("Part", "Ground")
+	ground.Transparency = 0
 	here.ray = function(from: any, way: any): any
 		if way.Y >= 0 or from.Y + way.Y > 0 then
 			return nil
 		end
-		return { Position = from + way * (from.Y / -way.Y), Normal = V.new(0, 1, 0), Instance = { Transparency = 0 } }
+		return { Position = from + way * (from.Y / -way.Y), Normal = V.new(0, 1, 0), Instance = ground }
 	end
 	local me, ben = here.join(1, "me", V.new(0, 3, 60)), here.join(2, "Ben", V.new(0, 3, 70))
 	here.make("PlayerGui", "PlayerGui", me)
@@ -82,7 +100,7 @@ return function(theatre: any, Shop: any): string
 		local hand = here.make("Part", "RightHand", player.Character)
 		hand.CFrame = CF.new(0, 3, 60)
 	end
-	local camera = { CFrame = CF.lookAt(V.new(0, 5, 60), V.new(0, 0, 85)) }
+	local camera: any = { CFrame = CF.lookAt(V.new(0, 5, 60), V.new(0, 0, 85)), FieldOfView = 70 }
 	here.workspace.CurrentCamera, here.workspace.Gravity = camera, 196.2
 	for slot, id in { Item1 = "BubbleWrap", Item2 = "GrapplingStapler", Skill1 = "Overtime", Skill2 = "Stamp" } do
 		me:SetAttribute(slot, id)
@@ -139,17 +157,125 @@ return function(theatre: any, Shop: any): string
 	local now = function(): number
 		return here.workspace:GetServerTimeNow()
 	end
+	local function film(seconds: number) -- the same with everything that is drawn
+		for _ = 1, math.ceil(seconds * 30) do
+			here.run(1 / 30)
+			here.services.RunService.PreRender:Fire(1 / 30)
+		end
+	end
+	local function folders(): { any }
+		local list = {}
+		for _, item in here.workspace:GetChildren() do
+			if item.Name == "GearFx" then
+				table.insert(list, item)
+			end
+		end
+		return list
+	end
+	local home = me:FindFirstChild("PlayerGui")
 	for _, less in { false, true } do
 		calm = less
 		for kind, moments in Show.List do
 			for what in moments do
 				remote.OnClientEvent:Fire({ kind = kind, what = what, by = 2, who = 2, at = V.new(0, 0, 70), when = now() + 0.5, level = 1, from = now(), stops = now() + 0.6, hook = V.new(0, 8, 90), to = V.new(0, 0, 62), radius = 7, high = 30 })
-				here.run(0.2)
+				film(1.2)
 			end
 		end
-		here.run(8)
+		film(8)
+		check("nothing is left over", #folders() == 0 and #home:GetChildren() == 0)
 	end
-	check("every moment is heard", #sounds > 20)
+	check(`every moment is heard, {#sounds}`, #sounds > 40)
+	check("and throws something", thrown > 100)
+	check("no effect broke: " .. tostring(here.warned[1]), #here.warned == 0)
+
+	-- The stamp: its clock, its end, and what it gives back
+	calm = false
+	local function stamp(when: number, more: { [string]: any }?)
+		local event: any = { kind = "Stamp", what = "Cast", by = 1, at = V.new(0, 0, 80), when = when, from = when - 0.9, level = 1, radius = 7, high = 30 }
+		for name, value in more or {} do
+			event[name] = value
+		end
+		remote.OnClientEvent:Fire(event)
+	end
+	stamp(now() + 0.9)
+	film(0.5)
+	check("one use, one folder", #folders() == 1)
+	local function count(class: string): number
+		local all = 0
+		for _, item in if folders()[1] then folders()[1]:GetDescendants() else {} do
+			all += if item:IsA(class) then 1 else 0
+		end
+		return all
+	end
+	check("as many parts as planned, and the model", count("Part") + count("WedgePart") <= 14 + 5 and count("Beam") == 4 and count("PointLight") == 1)
+	local before = #sounds
+	local heard = false
+	for _ = 1, 24 do
+		film(1 / 30)
+		heard = heard or home:FindFirstChild("GearInk") ~= nil
+	end
+	check("the hit is heard and has its inked frame", #sounds > before and heard)
+	film(0.3)
+	check("which is gone at once", home:FindFirstChild("GearInk") == nil)
+	check("and the view is as wide as before", camera.FieldOfView == 70)
+	remote.OnClientEvent:Fire({ kind = "Stamp", what = "Off", by = 1, at = V.new(0, 0, 80), when = now(), level = 1 })
+	check("leaving takes all of it away", #folders() == 0)
+	calmFlash = true
+	film(1)
+	stamp(now() + 0.1)
+	film(0.14)
+	local ink = home:FindFirstChild("GearInk")
+	check("with fewer flashes there is only a soft edge", ink ~= nil and ink:GetChildren()[1].ImageTransparency > 0.3)
+	calmFlash = false
+	film(1)
+	before = #sounds
+	stamp(now() - 2)
+	film(0.1)
+	check("who hears of it late starts in the middle", #folders() == 1 and #sounds == before)
+	state:SetAttribute("Phase", "Vote")
+	film(0.1)
+	check("the end of the contract takes it away", #folders() == 0)
+	state:SetAttribute("Phase", nil)
+
+	-- What hangs on attributes, for somebody who has just come
+	before = #sounds
+	ben:SetAttribute("OverFrom", now() - 3)
+	ben:SetAttribute("OverUntil", now() + 3)
+	ben:SetAttribute("PantUntil", now() + 7)
+	film(0.5)
+	check("a run that goes on already is seen", #folders() == 1 and count("Beam") == 4)
+	for _, name in { "OverFrom", "OverUntil", "PantUntil" } do
+		ben:SetAttribute(name, nil)
+	end
+	film(0.3)
+	check("and ends with the attributes", #folders() == 0)
+	local set = here.make("Folder", "GearPieces", here.replicated)
+	here.make("MeshPart", "GearWrapWorn", set).Size = V.new(5.4, 4.6, 4.2)
+	ben:SetAttribute("Wrapped", 2)
+	film(0.5)
+	check("so is a wrap, with the finished model when it is there", #folders() == 1 and folders()[1]:FindFirstChild("GearWrapWorn") ~= nil)
+	remote.OnClientEvent:Fire({ kind = "BubbleWrap", what = "Pop", by = 2, who = 2, at = V.new(0, 3, 70), when = now(), level = 2, push = V.new(0, 26, 30), left = 1 })
+	film(2)
+	check("with a hit left it stays on", #folders() == 1)
+	ben:SetAttribute("Wrapped", nil)
+	film(1.5)
+	check("and goes with the last one", #folders() == 0)
+	local map = here.make("Folder", "ContractMap", here.workspace)
+	local giant = here.make("Part", "Giant", map)
+	giant.CFrame = CF.new(0, 0, 90)
+	giant:SetAttribute("FootL", V.new(-5, 0, 90))
+	giant:SetAttribute("FootR", V.new(5, 0, 90))
+	giant:SetAttribute("Flinch", now() + 1)
+	local GearFx = here.load(client .. "GearFx.luau")
+	before = thrown
+	film(0.3)
+	local _, lean = GearFx.stagger(giant)
+	check("a giant stumbles and raises dust", lean >= 0 and thrown > before)
+	film(2.5)
+	_, lean = GearFx.stagger(giant)
+	check("and finds its feet", lean == 0 and #folders() == 0)
+	map:Destroy()
+	check("still no effect broke: " .. tostring(here.warned[1]), #here.warned == 0)
 	check("an event nobody knows does no harm", pcall(function()
 		Show.Play({ kind = "Nonsense", what = "Cast", by = 9, at = V.new(0, 0, 0), when = 0, level = 1 })
 	end))

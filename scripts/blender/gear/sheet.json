@@ -1,0 +1,111 @@
+{
+ "picture": "Concept_Gear_Models2.png",
+ "pixels": {
+  "Concept_Gear_Models2.png": [
+   2048,
+   1152
+  ]
+ },
+ "models": {
+  "GearStampGiant": {
+   "class": "hero",
+   "most": 8000,
+   "px": [
+    1455,
+    10,
+    2045,
+    1070
+   ],
+   "turn": 38
+  },
+  "GearStampHand": {
+   "class": "small",
+   "most": 3000,
+   "px": [
+    495,
+    190,
+    710,
+    530
+   ],
+   "turn": 35
+  },
+  "GearWrapRoll": {
+   "class": "small",
+   "most": 3000,
+   "px": [
+    745,
+    200,
+    1070,
+    550
+   ],
+   "turn": 8
+  },
+  "GearWrapWorn": {
+   "class": "small",
+   "most": 2500,
+   "px": [
+    1125,
+    120,
+    1450,
+    545
+   ],
+   "turn": 24,
+   "hangs": true
+  },
+  "GearStapler": {
+   "class": "small",
+   "most": 3000,
+   "px": [
+    15,
+    560,
+    585,
+    1080
+   ],
+   "turn": 62
+  },
+  "GearHook": {
+   "class": "small",
+   "most": 3000,
+   "px": [
+    590,
+    740,
+    825,
+    1040
+   ],
+   "turn": 20
+  },
+  "GearClip": {
+   "class": "small",
+   "most": 400,
+   "px": [
+    835,
+    790,
+    950,
+    1020
+   ],
+   "turn": -20
+  },
+  "GearCard": {
+   "class": "small",
+   "most": 3000,
+   "px": [
+    940,
+    720,
+    1150,
+    1045
+   ],
+   "turn": 14
+  },
+  "GearClock": {
+   "class": "small",
+   "most": 3000,
+   "px": [
+    1155,
+    720,
+    1440,
+    1055
+   ],
+   "turn": 28
+  }
+ }
+}

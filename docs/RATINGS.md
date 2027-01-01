@@ -19,13 +19,13 @@ Everything in the game with its rating, worst first. Written by `scripts/quality
 | --- | ---: | ---: | ---: | ---: | ---: |
 | [Places](#places) | 29 | 8.5 | 29 | 0 | 0 |
 | [Characters](#characters) | 109 | 8.3 | 109 | 0 | 0 |
-| [Models](#models) | 1405 | 8.2 | 1161 | 0 | 0 |
-| [Screens](#screens) | 35 | 8.7 | 35 | 0 | 0 |
+| [Models](#models) | 1414 | 8.2 | 1170 | 0 | 0 |
+| [Screens](#screens) | 36 | 8.7 | 36 | 0 | 0 |
 | [Effects](#effects) | 13 | 8.3 | 13 | 0 | 0 |
 | [Film](#film) | 1 | 8.0 | 1 | 0 | 0 |
 | [Sounds](#sounds) | 378 | 8.3 | 374 | 0 | 0 |
 | [Music](#music) | 26 | 8.1 | 26 | 0 | 0 |
-| [Concept art](#concept-art) | 172 | 9.0 | 172 | 0 | 0 |
+| [Concept art](#concept-art) | 177 | 9.0 | 177 | 0 | 0 |
 
 ## Make these again first
 
@@ -784,6 +784,19 @@ Average 8.7 · [picture](../assets/previews/sheets/Beach.jpg)
 | **9.1** | Lighthouse, Tiki Bar, Giant Sandcastle, Pier Wheel |
 | **9.2** | Ship Wreck |
 
+### Gear
+
+Average 8.9
+
+| Mark | Models |
+| ---: | --- |
+| **8.6** | Gear Wrap Worn |
+| **8.7** | Gear Wrap Roll |
+| **8.8** | Gear Stapler, Gear Hook |
+| **8.9** | Gear Clip |
+| **9** | Gear Stamp Hand, Gear Clock |
+| **9.1** | Gear Stamp Giant, Gear Card |
+
 ### Lobby
 
 Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
@@ -807,6 +820,7 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **8.6** | Invite | touches the top edge on a flat window, controller only checked in code | gate |
 | **8.6** | Party | tabs without the small line below the word, controller only checked in code | gate |
 | **8.6** | Time Clock | tried with a simulated phone, not with a finger on a real one; shares the base picture of the staff file | gate |
+| **8.7** | Ballot | the slips hang flat instead of in perspective | gate |
 | **8.7** | Boards | a cut row under the list shows it scrolls, controller only checked in code | gate |
 | **8.7** | Boss Talk | not tried with a real controller or a real phone | gate |
 | **8.7** | Daily | tried with a simulated phone, not with a finger on a real one; shares the base picture of the staff file | gate |
@@ -1286,6 +1300,7 @@ Pictures from before the gate are not listed. Every new one is rated before anyt
 | ---: | --- | --- | --- |
 | **8** | [Hospital Hall A](../assets/previews/Concept_HospitalHall_A.png) | Dome ribs obscure parts of rotor and platform support is unclear | gate |
 | **8** | [Station Hall A](../assets/previews/Concept_StationHall_A.png) | Extra third stair at right and grip bars blend with railings | gate |
+| **8.5** | [Effect Gear Items A](../assets/previews/Concept_Effect_GearItems_A.png) | the chain is made of welded links instead of paper clips | gate |
 | **8.5** | [FX Capsule Run A](../assets/previews/Concept_FX_CapsuleRun_A.png) | The dinosaur has much longer forelimbs in the windup than in the charge. | gate |
 | **8.5** | [Mansion Models 1](../assets/previews/Concept_Mansion_Models1.png) | The canopy hides the far bedpost and the secret door and organ have very little vertical separation. | gate |
 | **8.5** | [Party A Phone](../assets/previews/Concept_Party_A_Phone.jpg) | the small line under each key is too small for a phone, and the chosen key is hard to tell apart in grey | gate |
@@ -1316,6 +1331,7 @@ Pictures from before the gate are not listed. Every new one is rated before anyt
 | **8.7** | [ui/Invite B](../assets/previews/ui/Concept_Invite_B.png) | card touches the money tag, claw is cut by the upper edge | gate |
 | **8.7** | [ui/Settings A](../assets/previews/ui/Concept_Settings_A.png) | graphics stands on the sound page, no room for the explaining lines | gate |
 | **8.7** | [ui/Shop A](../assets/previews/ui/Concept_Shop_A.png) | claw covers the edge of the fifth card, first card says 120 while the coupon says 300 | gate |
+| **8.8** | [Ballot A](../assets/previews/Concept_Ballot_A.png) | the slips lean in perspective, which native frames cannot do | gate |
 | **8.8** | [Beach Models 1](../assets/previews/Concept_Beach_Models1.png) | the lifeguard station stands on stilts, a safe house needs its door at ground level | gate |
 | **8.8** | [Buyer A](../assets/previews/Concept_Buyer_A.png) | only one side is shown, the back has to be invented | gate |
 | **8.8** | [Characters A](../assets/previews/Concept_Characters_A.png) | the camera lenses of the phone sit on its screen side; the fish bowl is see-through, which the game can only show as solid pale blue; cheese pupils and lids are the same for all six | gate |
@@ -1371,12 +1387,15 @@ Pictures from before the gate are not listed. Every new one is rated before anyt
 | **9** | [Desert Models 1](../assets/previews/Concept_Desert_Models1.png) | The plane shows its nose and its opening at once, which a straight plane cannot | gate |
 | **9** | [Desert Models 2](../assets/previews/Concept_Desert_Models2.png) | The ruin wall is only seen beside the stairs | gate |
 | **9** | [Desert Models 3](../assets/previews/Concept_Desert_Models3.png) | Only one cliff, although two are needed | gate |
+| **9** | [Effect Gear Overtime A](../assets/previews/Concept_Effect_GearOvertime_A.png) | the toner wake is as large as the tapes | gate |
+| **9** | [Effect Gear Stamp A](../assets/previews/Concept_Effect_GearStamp_A.png) | the ink jets are as large as the stamp and fill a third of the picture | gate |
 | **9** | [Farm Feed Store](../assets/previews/Concept_Farm_FeedStore.png) | the shop is drawn smaller than the 36 studs it needs inside | gate |
 | **9** | [Finds Models](../assets/previews/Concept_Finds_Models.png) | The lace cloth and the vines need simple cards or a cut-out picture, or they cost too many triangles. | gate |
 | **9** | [Forest A](../assets/previews/Concept_Forest_A.png) | tiny garbled sign on the front of the bus, leave it blank in the model | gate |
 | **9** | [Forest Models 1](../assets/previews/Concept_Forest_Models1.png) | the leaf crowns have far more leaves than our triangle limit allows, build them as clumps | gate |
 | **9** | [Forest Models 2](../assets/previews/Concept_Forest_Models2.png) | the oak looks nearly like the giant hollow tree, build it slimmer and without the hollow | gate |
 | **9** | [Game Icon A](../assets/previews/Concept_Game_Icon_A.png) | at 64 pixels the dinosaur's helmet melts into the dark background | gate |
+| **9** | [Gear Models 2](../assets/previews/Concept_Gear_Models2.png) | the giant stamp is drawn narrower than 14 to 20, so the model has to be wider than the picture | gate |
 | **9** | [Graveyard A](../assets/previews/Concept_Graveyard_A.png) | the workers hold burning torches, the crew has electric ones | gate |
 | **9** | [Graveyard Models 1](../assets/previews/Concept_Graveyard_Models1.png) | grass and leaves grow round every model, keep those as separate small pieces | gate |
 | **9** | [HUD A](../assets/previews/Concept_HUD_A.jpg) | the three round buttons stand higher than a thumb rests, so the game puts them around the jump button; empty fourth bay still has a price tag | gate |

@@ -10,6 +10,7 @@ local Client = script.Parent.Parent
 local CreatureArt = require(ReplicatedStorage:WaitForChild("Run"):WaitForChild("CreatureArt"))
 local Fit = require(ReplicatedStorage:WaitForChild("Run"):WaitForChild("Fit"))
 local Fx = require(Client:WaitForChild("Fx"))
+local GearFx = require(Client:WaitForChild("GearFx"))
 local MoodController = require(script.Parent:WaitForChild("MoodController"))
 local SceneryController = require(script.Parent:WaitForChild("SceneryController"))
 local Sfx = require(Client:WaitForChild("Sfx"))
@@ -384,6 +385,7 @@ local function drawInside(now: Visitor, time: number, dt: number)
 	local after = (t - now.landed) / 0.2 -- its weight comes down after the foot, and the knees give way a little
 	local sinks = if after < 8 then after * math.exp(1 - after) * 1.3 * size else 0
 	root *= CFrame.new(0, -now.bob * SCALE - sinks, 0)
+	root *= (GearFx.stagger(part)) -- something heavy hit the ground beside it
 
 	local head = math.sin(t * 1.7) * 0.1
 	local player = Players.LocalPlayer.Character

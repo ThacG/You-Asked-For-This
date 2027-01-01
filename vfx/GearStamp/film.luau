@@ -1,0 +1,757 @@
+-- Plays the real scripts of the item and ability effects in a small pretend world and writes down what can be seen at chosen moments, for
+-- look.py to draw. It shows place, size, timing and overlap, not the light and the finish of Studio.
+--   lune run vfx/GearStamp/film <scene> <out.json> [calm] [dark]
+local fs, serde, luau, process, rbx = require("@lune/fs"), require("@lune/serde"), require("@lune/luau"), require("@lune/process"), require("@lune/roblox")
+local V, CF, C3 = rbx.Vector3.new, rbx.CFrame, rbx.Color3
+local UP = rbx.Vector3.yAxis
+local calm, dark = false, false
+for i, word in process.args do
+	calm, dark = calm or word == "calm", dark or word == "dark"
+end
+local clock, START = 1000, 1000
+local seed = 7
+local function dice(): number
+	seed = (seed * 1103515245 + 12345) % 2147483648
+	return seed / 2147483648
+end
+local function between(range: any): number
+	return range.Min + (range.Max - range.Min) * dice()
+end
+
+-- Things ----------------------------------------------------------------------------------------------------------------------------------
+local world: any
+local emitters = {}
+local PARTS = { Part = true, WedgePart = true, MeshPart = true }
+local raw = setmetatable({}, { __mode = "k" })
+local make
+local methods = {}
+function methods:GetChildren()
+	return table.clone(raw[self].children)
+end
+function methods:GetDescendants()
+	local list = {}
+	local function walk(item)
+		for _, child in raw[item].children do
+			table.insert(list, child)
+			walk(child)
+		end
+	end
+	walk(self)
+	return list
+end
+function methods:FindFirstChild(name)
+	for _, child in raw[self].children do
+		if child.Name == name then
+			return child
+		end
+	end
+	return nil
+end
+methods.WaitForChild = methods.FindFirstChild
+function methods:FindFirstChildOfClass(name)
+	for _, child in raw[self].children do
+		if child.ClassName == name then
+			return child
+		end
+	end
+	return nil
+end
+function methods:IsA(name)
+	local class = self.ClassName
+	return class == name or (name == "BasePart" and PARTS[class] == true) or name == "Instance" or (name == "Decal" and class == "Texture")
+end
+function methods:IsDescendantOf(other)
+	local at = self.Parent
+	while at do
+		if at == other then
+			return true
+		end
+		at = at.Parent
+	end
+	return false
+end
+function methods:GetAttribute(name)
+	return raw[self].attributes[name]
+end
+function methods:SetAttribute(name, value)
+	raw[self].attributes[name] = value
+end
+function methods:GetPivot()
+	return (self:FindFirstChild("HumanoidRootPart") or self).CFrame
+end
+function methods:Destroy()
+	for _, child in self:GetChildren() do
+		child:Destroy()
+	end
+	self.Parent = nil
+	emitters[self] = nil
+end
+methods.ClearAllChildren = function(self)
+	for _, child in self:GetChildren() do
+		child:Destroy()
+	end
+end
+function methods:Clone()
+	local copy = make(self.ClassName)
+	for name, value in raw[self].values do
+		if name ~= "Parent" then
+			copy[name] = value
+		end
+	end
+	for _, child in self:GetChildren() do
+		child:Clone().Parent = copy
+	end
+	return copy
+end
+function methods:GetPropertyChangedSignal()
+	return { Connect = function() return { Disconnect = function() end } end }
+end
+methods.GetAttributeChangedSignal = methods.GetPropertyChangedSignal
+local function place(item: any): any
+	return if item.ClassName == "Attachment" then item.Parent.CFrame * raw[item].values.CFrame else item.CFrame
+end
+local AIM = { Top = CF.fromMatrix(rbx.Vector3.zero, rbx.Vector3.xAxis, -rbx.Vector3.zAxis, UP), Bottom = CF.fromMatrix(rbx.Vector3.zero, rbx.Vector3.xAxis, rbx.Vector3.zAxis, -UP), Front = CF.Angles(0, math.pi, 0), Back = CF.new(), Right = CF.Angles(0, math.pi / 2, 0), Left = CF.Angles(0, -math.pi / 2, 0) }
+local function emit(self)
+	local values, from = raw[self].values, place(self.Parent)
+	local aim = from * AIM[(values.EmissionDirection or rbx.Enum.NormalId.Top).Name]
+	local wide = values.SpreadAngle or rbx.Vector2.zero
+	local way = (aim * CF.Angles(math.rad((dice() * 2 - 1) * wide.Y), math.rad((dice() * 2 - 1) * wide.X), 0)):VectorToWorldSpace(rbx.Vector3.zAxis)
+	local start = from.Position
+	if PARTS[self.Parent.ClassName] then
+		local size = self.Parent.Size
+		start = (from * CF.new((dice() - 0.5) * size.X, (dice() - 0.5) * size.Y, (dice() - 0.5) * size.Z)).Position
+	end
+	local sheet = values.FlipbookLayout and ({ Grid2x2 = 2, Grid4x4 = 4, Grid8x8 = 8 })[values.FlipbookLayout.Name]
+	table.insert(raw[self].flying, { at = start, move = way * between(values.Speed or rbx.NumberRange.new(5)), age = 0, life = between(values.Lifetime or rbx.NumberRange.new(5)),
+		turn = between(values.Rotation or rbx.NumberRange.new(0)), spin = between(values.RotSpeed or rbx.NumberRange.new(0)), vary = dice() * 2 - 1, sheet = sheet, first = if sheet and values.FlipbookStartRandom then math.floor(dice() * sheet * sheet) else 0, rate = between(values.FlipbookFramerate or rbx.NumberRange.new(1)) })
+end
+function methods:Emit(count)
+	for _ = 1, count do
+		emit(self)
+	end
+	raw[self].thrown = (raw[self].thrown or 0) + count
+end
+local function sequence(list: any, t: number, vary: number?): number
+	local keys = list.Keypoints
+	for i = 2, #keys do
+		if t <= keys[i].Time then
+			local a, b = keys[i - 1], keys[i]
+			local u = (t - a.Time) / math.max(1e-6, b.Time - a.Time)
+			return a.Value + (b.Value - a.Value) * u + (a.Envelope + (b.Envelope - a.Envelope) * u) * (vary or 0)
+		end
+	end
+	return keys[#keys].Value
+end
+local function colour(list: any, t: number): any
+	local keys = list.Keypoints
+	for i = 2, #keys do
+		if t <= keys[i].Time then
+			return keys[i - 1].Value:Lerp(keys[i].Value, (t - keys[i - 1].Time) / math.max(1e-6, keys[i].Time - keys[i - 1].Time))
+		end
+	end
+	return keys[#keys].Value
+end
+local function fly(dt: number)
+	for item in emitters do
+		local values, flying = raw[item].values, raw[item].flying
+		if item.Parent then
+			local step = dt * (values.TimeScale or 1)
+			if values.Enabled and (values.Rate or 0) > 0 then
+				raw[item].due = (raw[item].due or 0) + values.Rate * step
+				while raw[item].due >= 1 do
+					raw[item].due -= 1
+					emit(item)
+				end
+			end
+			for i = #flying, 1, -1 do
+				local one = flying[i]
+				one.age += step
+				if one.age >= one.life then
+					table.remove(flying, i)
+				else
+					one.move = one.move * (2 ^ (-(values.Drag or 0) * step)) + (values.Acceleration or rbx.Vector3.zero) * step
+					one.at += one.move * step
+					one.turn += one.spin * step
+				end
+			end
+		end
+	end
+end
+
+local meta = {}
+meta.__index = function(self, name)
+	local me = raw[self]
+	if methods[name] then
+		return methods[name]
+	elseif name == "Parent" then
+		return me.parent
+	elseif name == "ClassName" then
+		return me.class
+	elseif name == "WorldCFrame" then
+		return place(self)
+	elseif name == "WorldPosition" then
+		return place(self).Position
+	elseif name == "Position" and me.values.CFrame then
+		return me.values.CFrame.Position
+	elseif me.values[name] ~= nil then
+		return me.values[name]
+	end
+	return self:FindFirstChild(name)
+end
+meta.__newindex = function(self, name, value)
+	local me = raw[self]
+	if name == "Parent" then
+		if me.parent then
+			local list = raw[me.parent].children
+			local i = table.find(list, self)
+			if i then
+				table.remove(list, i)
+			end
+		end
+		me.parent = value
+		if value then
+			table.insert(raw[value].children, self)
+		end
+	elseif name == "WorldCFrame" then
+		me.values.CFrame = me.parent.CFrame:Inverse() * value
+	elseif name == "Position" and PARTS[me.class] then
+		me.values.CFrame = (me.values.CFrame - me.values.CFrame.Position) + value
+	else
+		me.values[name] = value
+	end
+end
+function make(class: string, name: string?, parent: any?): any
+	local item = setmetatable({}, meta)
+	raw[item] = { class = class, children = {}, attributes = {}, values = { Name = name or class }, flying = {} }
+	local values = raw[item].values
+	if PARTS[class] then
+		values.Size, values.CFrame, values.Color, values.Transparency, values.Material = V(4, 1, 2), CF.new(), C3.new(0.6, 0.6, 0.6), 0, rbx.Enum.Material.Plastic
+		values.AssemblyLinearVelocity = rbx.Vector3.zero
+	elseif class == "Attachment" then
+		values.CFrame = CF.new()
+	elseif class == "ParticleEmitter" then
+		emitters[item] = true
+	end
+	if parent then
+		item.Parent = parent
+	end
+	return item
+end
+
+-- Services --------------------------------------------------------------------------------------------------------------------------------
+world = make("Workspace", "Workspace")
+local store, lighting = make("ReplicatedStorage", "ReplicatedStorage"), make("Lighting", "Lighting")
+local solids, people = {}, {}
+local function signal()
+	local list = {}
+	return { list = list, Connect = function(_, act)
+		list[act] = true
+		return { Disconnect = function()
+			list[act] = nil
+		end }
+	end }
+end
+local beats = { PreRender = signal(), Heartbeat = signal(), PreSimulation = signal(), Stepped = signal(), RenderStepped = signal() }
+local waiting = {}
+local function later(seconds, act, ...)
+	local job = { at = clock + (seconds or 0), act = act, with = { ... } }
+	table.insert(waiting, job)
+	return job
+end
+local function go(thread, ...)
+	local ok, why = coroutine.resume(thread, ...)
+	if not ok then
+		print("FAILED " .. tostring(why) .. "\n" .. debug.traceback(thread))
+	end
+end
+local pretend = {
+	delay = later,
+	wait = function(seconds)
+		later(math.max(seconds or 0, 1 / 60), coroutine.running())
+		return coroutine.yield()
+	end,
+	spawn = function(act, ...)
+		local thread = if type(act) == "thread" then act else coroutine.create(act)
+		go(thread, ...)
+		return thread
+	end,
+	defer = function(act, ...)
+		return later(0, act, ...)
+	end,
+	cancel = function(job)
+		local i = table.find(waiting, job)
+		if i then
+			table.remove(waiting, i)
+		end
+	end,
+}
+local sounds = {}
+local me: any
+local players = { LocalPlayer = nil :: any, PlayerRemoving = signal(), PlayerAdded = signal() }
+function players:GetPlayers()
+	return people
+end
+function players:GetPlayerByUserId(id)
+	for _, one in people do
+		if one.UserId == id then
+			return one
+		end
+	end
+	return nil
+end
+local function cast(from: any, way: any): any
+	local best, far = nil, 1
+	for _, box in solids do
+		local space = box.CFrame:Inverse()
+		local a, d, half = space * from, space:VectorToWorldSpace(way), box.Size / 2
+		local low, high, normal = 0, 1, nil
+		local free = false
+		for _, axis in { "X", "Y", "Z" } do
+			if math.abs(d[axis]) < 1e-9 then
+				free = free or math.abs(a[axis]) > half[axis]
+			else
+				local t0, t1 = (-half[axis] - a[axis]) / d[axis], (half[axis] - a[axis]) / d[axis]
+				if t0 > t1 then
+					t0, t1 = t1, t0
+				end
+				if t0 > low then
+					low, normal = t0, axis
+				end
+				high = math.min(high, t1)
+			end
+		end
+		if not free and normal and low <= high and low < far then
+			far = low
+			local n = ({ X = V(1, 0, 0), Y = V(0, 1, 0), Z = V(0, 0, 1) })[normal]
+			best = { Position = from + way * low, Instance = box, Material = box.Material, Normal = box.CFrame:VectorToWorldSpace(if d:Dot(n) > 0 then -n else n), Distance = way.Magnitude * low }
+		end
+	end
+	return best
+end
+raw[world].values.GetServerTimeNow = function()
+	return clock
+end
+raw[world].values.Raycast = function(_, from, way)
+	return cast(from, way)
+end
+raw[world].values.Gravity = 196.2
+local camera: any = { CFrame = CF.new(), FieldOfView = 70, ViewportSize = rbx.Vector2.new(960, 540) }
+function camera:WorldToViewportPoint(at)
+	local spot = self.CFrame:Inverse() * at
+	local scale = 270 / math.tan(math.rad(self.FieldOfView / 2))
+	return V(480 + spot.X / -spot.Z * scale, 270 - spot.Y / -spot.Z * scale, -spot.Z)
+end
+raw[world].values.CurrentCamera = camera
+
+local services = {
+	Players = players, ReplicatedStorage = store, Workspace = world, Lighting = lighting,
+	RunService = setmetatable({ BindToRenderStep = function(_, name, _, act)
+		beats[name] = signal()
+		beats[name].list[act] = true
+	end, UnbindFromRenderStep = function(_, name)
+		beats[name] = nil
+	end, IsStudio = function()
+		return true
+	end }, { __index = beats }),
+	Debris = { AddItem = function(_, item, seconds)
+		later(seconds or 10, function()
+			item:Destroy()
+		end)
+	end },
+	TweenService = { Create = function(_, item, info, goal)
+		return { Play = function()
+			for name, value in goal do
+				item[name] = value
+			end
+		end }
+	end },
+	ContentProvider = { PreloadAsync = function() end },
+}
+
+local stands = {
+	Ui = { calm = function()
+		return calm
+	end }, Obey = { look = function()
+		return { particles = 1 }
+	end }, Settings = { of = function()
+		return false
+	end }, Art = { of = function(name)
+		return name
+	end, known = function()
+		return true
+	end }, Sfx = { at = function(_, name)
+		table.insert(sounds, { clock - START, name })
+	end, play = function() end },
+	Fx = { Step = function() end, Punch = function() end }, Kit = { IVORY = C3.fromHex("FFF1D2"), MINT = C3.fromHex("7CF0C0"), YELLOW = C3.fromHex("FFD23C") },
+	Props = { puffs = function() end, burst = function() end, plain = function(size, color, shape)
+		local part = make("Part")
+		part.Size, part.Color, part.Shape = size, color, shape
+		return part
+	end }, HandsController = { Jab = function() end },
+} :: { [string]: any }
+local loaded = {}
+local token
+local function path(name: string): string?
+	for _, folder in { "src/run/client/", "src/run/client/Controllers/", "src/lobby/client/", "src/common/shared/", "src/run/shared/", "src/common/client/" } do
+		if fs.isFile(folder .. name .. ".luau") then
+			return folder .. name .. ".luau"
+		end
+	end
+	return nil
+end
+function token(name: string): any
+	return { token = name, WaitForChild = function(_, child)
+		return token(child)
+	end, FindFirstChild = function(_, child)
+		return token(child)
+	end }
+end
+raw[store].values.WaitForChild = nil
+local function need(item: any): any
+	local name = item.token
+	if stands[name] then
+		return stands[name]
+	elseif loaded[name] == nil then
+		local at = assert(path(name), name)
+		loaded[name] = luau.load(luau.compile(fs.readFile(at)), { debugName = name, environment = setmetatable({
+			game = { GetService = function(_, which)
+				if which == "ReplicatedStorage" then
+					return setmetatable({ WaitForChild = function(_, child)
+						return token(child)
+					end }, { __index = function(_, key)
+						return if key == "FindFirstChild" then function(_, child)
+							return store:FindFirstChild(child)
+						end else (store :: any)[key]
+					end })
+				end
+				return assert(services[which], which)
+			end }, workspace = world, script = { Parent = token("Client") }, require = need, task = pretend, warn = function(why)
+				print("WARN " .. why)
+			end, os = { clock = function()
+				return clock
+			end, time = os.time }, Instance = { new = make }, TweenInfo = { new = function() end }, RaycastParams = { new = function()
+				return {}
+			end }, Random = Random,
+			Vector3 = rbx.Vector3, Vector2 = rbx.Vector2, CFrame = CF, Color3 = C3, UDim2 = rbx.UDim2, UDim = rbx.UDim, Enum = rbx.Enum, NumberRange = rbx.NumberRange, NumberSequence = rbx.NumberSequence, NumberSequenceKeypoint = rbx.NumberSequenceKeypoint, ColorSequence = rbx.ColorSequence, ColorSequenceKeypoint = rbx.ColorSequenceKeypoint, Font = rbx.Font, Rect = rbx.Rect,
+		}, {}) :: any })()
+	end
+	return loaded[name]
+end
+
+-- The set ---------------------------------------------------------------------------------------------------------------------------------
+local function solid(size: any, at: any, color: string, material: any?): any
+	local part = make("Part", "Solid", world)
+	part.Size, part.CFrame, part.Color, part.Material = size, CF.new(at), C3.fromHex(color), material or rbx.Enum.Material.Concrete
+	table.insert(solids, part)
+	return part
+end
+local LIMBS = { { "Head", V(1.2, 1.2, 1.2), V(0, 1.6, 0), "E8B58A" }, { "UpperTorso", V(2, 2, 1), V(0, 0, 0), "3F6EA8" }, { "LeftHand", V(0.9, 2, 0.9), V(-1.45, 0, 0), "E8B58A" }, { "RightHand", V(0.9, 2, 0.9), V(1.45, 0, 0), "E8B58A" }, { "LeftFoot", V(0.95, 2, 0.95), V(-0.5, -2, 0), "34404E" }, { "RightFoot", V(0.95, 2, 0.95), V(0.5, -2, 0), "34404E" } }
+local function person(id: number, at: any): any
+	local player = make("Player", "Player" .. id)
+	local body = make("Model", "Player" .. id, world)
+	raw[player].values.UserId, raw[player].values.Character = id, body
+	local root = make("Part", "HumanoidRootPart", body)
+	root.Size, root.Transparency, root.CFrame = V(2, 2, 1), 1, at
+	for _, row in LIMBS do
+		local limb = make("Part", row[1], body)
+		limb.Size, limb.Color = row[2], C3.fromHex(row[4])
+	end
+	make("Humanoid", "Humanoid", body)
+	make("PlayerGui", "PlayerGui", player)
+	table.insert(people, player)
+	return player
+end
+local function stand(player: any, at: any, runs: number?) -- runs: how far the swing of the legs is
+	local body = player.Character
+	body.HumanoidRootPart.CFrame = at
+	for _, row in LIMBS do
+		local swing = 0
+		if runs then
+			local side = if string.find(row[1], "Left") then 1 else -1
+			swing = if string.find(row[1], "Foot") then math.sin(runs) * 0.9 * side elseif string.find(row[1], "Hand") then -math.sin(runs) * 1.1 * side else 0
+		end
+		local top = V(0, row[2].Y / 2, 0)
+		body[row[1]].CFrame = at * CF.new(row[3] + top) * CF.Angles(swing, 0, 0) * CF.new(-top)
+	end
+end
+
+local scenes = {}
+local Show: any
+local function play(event: any)
+	event.level = event.level or 1
+	Show.Play(event)
+end
+local function corridor()
+	solid(V(30, 1, 120), V(0, -0.5, 0), "C9C2B2")
+	solid(V(1, 16, 120), V(-15, 8, 0), "D9CDB4")
+	solid(V(1, 16, 120), V(15, 8, 0), "D9CDB4")
+	solid(V(30, 16, 1), V(0, 8, 40), "CFC2A6")
+	if dark then
+		solid(V(30, 1, 120), V(0, 16.5, 0), "B9B2A4")
+	end
+end
+local function open()
+	solid(V(400, 1, 400), V(0, -0.5, 0), "E2C48C", rbx.Enum.Material.Sand)
+	solid(V(10, 14, 8), V(24, 6, 30), "C79A62", rbx.Enum.Material.Rock)
+	solid(V(16, 9, 9), V(-34, 4, 44), "C08F58", rbx.Enum.Material.Rock)
+end
+
+-- who: 1 sees it through their own eyes, 2 watches
+function scenes.stamp(eyes: string)
+	if eyes == "room" then
+		corridor()
+	else
+		open()
+	end
+	local caster = person(1, CF.lookAlong(V(0, 3, -14), V(0, 0, 1)))
+	local other = person(2, CF.lookAlong(V(15, 3, -8), V(-1, 0, 1)))
+	me = if eyes == "side" then other else caster
+	play({ kind = "Stamp", what = "Cast", by = 1, at = V(0, 0, 6), when = START + 0.9, from = START, radius = 7, high = if eyes == "room" and dark then 16 else 60 })
+	return { times = { 0.1, 0.4, 0.8, 0.875, 0.905, 0.935, 1.0, 1.08, 1.2, 1.35, 1.7, 1.9, 2.05, 2.3, 2.6, 3.4 }, each = function()
+		stand(caster, CF.lookAlong(V(0, 3, -14), V(0, 0, 1)))
+		stand(other, CF.lookAlong(V(15, 3, -8), V(-1, 0, 1)))
+		camera.FieldOfView = 70
+		camera.CFrame = if eyes == "side" then CF.lookAt(V(20, 9, -17), V(0, 7.5, 6)) elseif eyes == "top" then CF.lookAt(V(0, 24, -12), V(0, 0, 6)) else CF.lookAt(V(0, 4.6, -14), V(0, 6, 6))
+	end }
+end
+
+function scenes.overtime(eyes: string)
+	solid(V(400, 1, 400), V(0, -0.5, 0), if dark then "B9B2A4" else "E2C48C")
+	for i = 0, 12 do
+		solid(V(3, 9, 3), V(-16, 4.5, i * 20), "8E8676")
+		solid(V(3, 9, 3), V(16, 4.5, i * 20 + 10), "8E8676")
+	end
+	local runner = person(1, CF.lookAlong(V(0, 3, 0), V(0, 0, 1)))
+	local other = person(2, CF.new(0, 3, -60))
+	me = if eyes == "own" then runner else other
+	raw[runner].values.Parent = nil
+	runner:SetAttribute("OverFrom", START + 0.35)
+	runner:SetAttribute("OverUntil", START + 6.35)
+	runner:SetAttribute("PantUntil", START + 10.35)
+	runner:SetAttribute("OverFast", 1.6)
+	play({ kind = "Overtime", what = "Cast", by = 1, who = 1, at = V(0, 3, 0), when = START + 0.35, from = START, stops = START + 6.35, ends = START + 10.35 })
+	local z, last = 0, 0
+	return { times = { 0.08, 0.16, 0.24, 0.3, 0.38, 0.42, 0.5, 0.7, 1.5, 3, 4.9, 5.6, 6.2, 6.45, 6.9, 7.1, 8.4, 9.6 }, each = function(t)
+		local speed = if t < 0.35 then 0 elseif t < 6.35 then 25.6 * math.min(1, (t - 0.35) / 0.12 + 0.4) elseif t < 10.35 then 5 else 16
+		z += speed * math.max(0, t - last)
+		last = t
+		local at = CF.lookAlong(V(0, 3 + (if speed > 6 then 0.25 * math.abs(math.sin(z * 0.55)) else 0), z), V(0, 0, 1))
+		stand(runner, at, if speed > 6 then z * 0.55 else nil)
+		runner.Character.HumanoidRootPart.AssemblyLinearVelocity = V(0, 0, speed)
+		stand(other, CF.new(0, 3, -60))
+		camera.FieldOfView = 70
+		camera.CFrame = if eyes == "own" then CF.lookAlong(at.Position + V(0, 1.6, 0.3), V(0, -0.1, 1)) elseif eyes == "front" then CF.lookAt(at.Position + V(-5, 2, 8), at.Position + V(0, 0, -2)) else CF.lookAt(at.Position + V(-9, 4, -13), at.Position + V(0, 0, -1))
+	end }
+end
+
+function scenes.wrap(eyes: string)
+	corridor()
+	local worn = person(1, CF.lookAlong(V(0, 3, 0), V(0, 0, 1)))
+	local other = person(2, CF.new(3, 3, 9))
+	me = if eyes == "own" then worn else other
+	worn:SetAttribute("Wrapped", 1)
+	play({ kind = "BubbleWrap", what = "Cast", by = 1, who = 1, at = V(0, 3, 0), when = START, stops = START + 120 })
+	later(1.5, function()
+		worn:SetAttribute("Wrapped", nil)
+		Show.Play({ kind = "BubbleWrap", what = "Pop", by = 1, who = 1, at = V(0, 3, 0), when = START + 1.5, level = 1, push = V(-20, 26, -20), left = 0 })
+	end)
+	return { times = { 0.06, 0.14, 0.25, 0.43, 0.6, 0.9, 1.49, 1.52, 1.56, 1.61, 1.68, 1.78, 1.95, 2.2, 2.55, 2.65 }, each = function(t)
+		local u = math.max(0, t - 1.5)
+		local away = math.min(1, u / 0.6)
+		stand(worn, CF.lookAlong(V(-9 * away, 3 + 14 * away * (1 - away), -9 * away), V(0, 0, 1)))
+		stand(other, CF.new(3, 3, 30))
+		camera.FieldOfView = 70
+		camera.CFrame = if eyes == "own" then CF.lookAlong(worn.Character.HumanoidRootPart.CFrame.Position + V(0, 1.6, 0.3), V(0, -0.1, 1)) else CF.lookAt(V(5, 5, 9), V(-0.5, 2.5, 0))
+	end }
+end
+
+function scenes.stapler(eyes: string)
+	corridor()
+	local who = person(1, CF.lookAlong(V(3, 3, -12), V(0, 0, 1)))
+	local other = person(2, CF.new(-7, 3, 0))
+	me = if eyes == "own" then who else other
+	local hooked = V(-6, 9, 39.5)
+	local lands = 0.95
+	if eyes == "loot" then
+		local crate = make("Part", "Crate", world)
+		crate.Size, crate.Color = V(2, 2, 2), C3.fromHex("B0803C")
+		play({ kind = "GrapplingStapler", what = "Loot", by = 1, at = V(-6, 1, 22), to = V(2, 1, -9), when = START, stops = START + 0.7 })
+		lands = 0
+		later(0, function()
+			for i = 0, 200 do
+				later(i / 120, function()
+					local u = math.min(1, i / 120 / 0.7)
+					crate.CFrame = CF.new(V(-6, 1, 22):Lerp(V(2, 1, -9), u) + V(0, 3 * u * (1 - u), 0))
+				end)
+			end
+		end)
+	else
+		play({ kind = "GrapplingStapler", what = "Pull", by = 1, who = 1, at = V(3, 3, -12), when = START, stops = START + 0.95, hook = hooked, p1 = V(3, 3, -12), p2 = V(-6, 9, 37) })
+	end
+	return { times = { 0.03, 0.07, 0.1, 0.125, 0.165, 0.2, 0.24, 0.35, 0.6, 0.9, 1.0, 1.15, 1.4, 1.8, 2.3, 3 }, each = function(t)
+		local u = if lands > 0 then math.clamp((t - 0.2) / 0.75, 0, 1) else 0
+		local at = V(3, 3, -12):Lerp(V(-6, 9, 37), u)
+		if t > 0.95 and lands > 0 then
+			at = V(-6, math.max(3, 9 - 90 * (t - 0.95) ^ 2), 37)
+		end
+		stand(who, CF.lookAlong(at, V(-0.15, 0, 1)))
+		who.Character.RightHand.CFrame = CF.new(at + V(-1.4, 1, 1.6))
+		stand(other, CF.new(-7, 3, 0))
+		camera.FieldOfView = 70
+		camera.CFrame = if eyes == "own" then CF.lookAt(at + V(0, 1.6, 0), hooked + V(0, if u >= 1 then -6 else 0, 0)) elseif eyes == "loot" then CF.lookAt(V(10, 7, -19), V(-3, 2, 12)) elseif eyes == "wall" then CF.lookAt(V(5, 8, 26), V(-6, 7, 39)) else CF.lookAt(V(-12, 8, -19), V(0, 5, 8))
+	end }
+end
+
+-- The film --------------------------------------------------------------------------------------------------------------------------------
+local function list3(v: any): { number }
+	return { v.X, v.Y, v.Z }
+end
+local function rgb(c: any): { number }
+	return { c.R, c.G, c.B }
+end
+local function frame(at: any): { number }
+	return { at:GetComponents() }
+end
+local function seen(): any
+	local out = { parts = {}, beams = {}, particles = {}, lights = {}, gui = {}, boards = {}, ink = false, t = clock - START, camera = frame(camera.CFrame), view = camera.FieldOfView }
+	for _, item in world:GetDescendants() do
+		local class = item.ClassName
+		if PARTS[class] then
+			local pictures = {}
+			for _, child in item:GetChildren() do
+				if (child.ClassName == "Decal" or child.ClassName == "Texture") and (child.Transparency or 0) < 0.995 and child.Texture then
+					table.insert(pictures, { art = child.Texture, face = child.Face.Name, color = rgb(child.Color3 or C3.new(1, 1, 1)), clear = child.Transparency or 0, order = child.ZIndex or 1,
+						tile = if child.ClassName == "Texture" then { child.StudsPerTileU, child.StudsPerTileV, child.OffsetStudsU or 0, child.OffsetStudsV or 0 } else nil })
+				end
+			end
+			table.sort(pictures, function(a, b)
+				return a.order < b.order
+			end)
+			local own = me and me.Character and item:IsDescendantOf(me.Character) and (me.Character.Head.Position - camera.CFrame.Position).Magnitude < 1.6
+			if not own and (item.Transparency < 0.99 or #pictures > 0) then
+				table.insert(out.parts, { shape = if class == "WedgePart" then "Wedge" elseif item.Shape then item.Shape.Name else "Block", size = list3(item.Size), at = frame(item.CFrame), color = rgb(item.Color), clear = item.Transparency, glows = item.Material.Name == "Neon", pictures = pictures })
+			end
+		elseif class == "Beam" and item.Enabled ~= false then
+			local a, b = place(item.Attachment0), place(item.Attachment1)
+			table.insert(out.beams, { art = item.Texture, a = frame(a), b = frame(b), c0 = item.CurveSize0 or 0, c1 = item.CurveSize1 or 0, w0 = item.Width0 or 1, w1 = item.Width1 or 1, clear = { sequence(item.Transparency, 0), sequence(item.Transparency, 0.5), sequence(item.Transparency, 1) }, lit = item.LightInfluence or 1, color = rgb(if item.Color then item.Color.Keypoints[1].Value else C3.new(1, 1, 1)), face = item.FaceCamera, tile = if item.TextureMode.Name == "Stretch" then 0 else item.TextureLength, move = (item.TextureSpeed or 0) * clock, segments = item.Segments })
+		elseif class == "ParticleEmitter" then
+			local values = raw[item].values
+			for _, one in raw[item].flying do
+				local t = one.age / one.life
+				local cell = 0
+				if one.sheet then
+					local total = one.sheet * one.sheet
+					cell = if values.FlipbookMode.Name == "OneShot" then math.min(total - 1, math.floor(t * total)) else (one.first + math.floor(one.age * one.rate)) % total
+				end
+				local clear = if values.Transparency then sequence(values.Transparency, t) else 0
+				table.insert(out.particles, { art = item.Texture, at = list3(one.at), move = list3(one.move), size = math.max(0, sequence(values.Size or rbx.NumberSequence.new(1), t, one.vary)), clear = clear, turn = one.turn, color = rgb(if values.Color then colour(values.Color, t) else C3.new(1, 1, 1)), sheet = one.sheet or 1, cell = cell, along = values.Orientation and values.Orientation.Name or "FacingCamera", lit = values.LightInfluence or 1, front = values.ZOffset or 0 })
+			end
+		elseif class == "PointLight" and item.Enabled ~= false and (item.Brightness or 0) > 0.02 then
+			table.insert(out.lights, { at = list3(place(item.Parent).Position), color = rgb(item.Color), bright = item.Brightness, range = item.Range })
+		elseif class == "BillboardGui" and item.Enabled ~= false then
+			local image = item:GetChildren()[1]
+			table.insert(out.boards, { at = list3(item.Adornee.WorldPosition), size = item.Size.X.Scale, art = image.Image, cut = { image.ImageRectOffset.X, image.ImageRectOffset.Y, image.ImageRectSize.X, image.ImageRectSize.Y }, turn = image.Rotation or 0 })
+		end
+	end
+	local home = me and me:FindFirstChild("PlayerGui")
+	for _, gui in if home then home:GetChildren() else {} do
+		for _, image in gui:GetChildren() do
+			if image.ClassName == "ImageLabel" and image.Visible ~= false then
+				table.insert(out.gui, { art = image.Image, at = { image.Position.X.Scale, image.Position.Y.Scale }, size = { image.Size.X.Scale, image.Size.Y.Scale }, pin = { (image.AnchorPoint or rbx.Vector2.zero).X, (image.AnchorPoint or rbx.Vector2.zero).Y }, clear = image.ImageTransparency or 0, turn = image.Rotation or 0, color = rgb(image.ImageColor3 or C3.new(1, 1, 1)),
+					cut = if image.ImageRectSize then { image.ImageRectOffset.X, image.ImageRectOffset.Y, image.ImageRectSize.X, image.ImageRectSize.Y } else nil })
+			end
+		end
+	end
+	out.ink = lighting:FindFirstChild("GearInk") ~= nil
+	return out
+end
+
+local name, to = process.args[1], process.args[2]
+local which, eyes = string.match(name, "^(%w+)%-?(%w*)$")
+local mock = make("Configuration", "RunState", store)
+mock:SetAttribute("Phase", "Contract")
+Show = need(token("GearShow"))
+if Show.Start then
+	pretend.spawn(Show.Start)
+end
+-- who the own eyes belong to has to be known before the first event
+players.LocalPlayer = setmetatable({}, { __index = function(_, key)
+	return me and me[key]
+end })
+local scene
+do
+	local early = Show.Play
+	local first = {}
+	Show.Play = function(event)
+		table.insert(first, event)
+	end
+	scene = scenes[which](eyes)
+	Show.Play = early
+	players.LocalPlayer = me
+	scene.each(0)
+	for _, event in first do
+		early(event)
+	end
+end
+local shots, most = {}, { parts = 0, particles = 0, beams = 0, lights = 0 }
+local STEP = 1 / 120
+local i = 1
+while scene.times[i] do
+	if clock - START >= scene.times[i] - 1e-6 then
+		local now = seen()
+		table.insert(shots, now)
+		i += 1
+	end
+	clock += STEP
+	scene.each(clock - START)
+	for _, name_ in { "Stepped", "PreSimulation", "Heartbeat", "RenderStepped", "PreRender" } do
+		for act in table.clone(beats[name_].list) do
+			act(STEP, STEP)
+		end
+	end
+	for k, beat in beats do
+		if not table.find({ "Stepped", "PreSimulation", "Heartbeat", "RenderStepped", "PreRender" }, k) then
+			for act in table.clone(beat.list) do
+				act(STEP)
+			end
+		end
+	end
+	table.sort(waiting, function(a, b)
+		return a.at < b.at
+	end)
+	while waiting[1] and waiting[1].at <= clock do
+		local job = table.remove(waiting, 1)
+		if type(job.act) == "thread" then
+			go(job.act, unpack(job.with))
+		else
+			go(coroutine.create(job.act), unpack(job.with))
+		end
+	end
+	fly(STEP)
+	local count = { parts = 0, particles = 0, beams = 0, lights = 0 }
+	for _, folder in world:GetChildren() do
+		if folder.Name == "GearFx" then
+			for _, item in folder:GetDescendants() do
+				if PARTS[item.ClassName] then
+					count.parts += 1
+				elseif item.ClassName == "Beam" then
+					count.beams += 1
+				elseif item.ClassName == "PointLight" then
+					count.lights += 1
+				elseif item.ClassName == "ParticleEmitter" then
+					count.particles += #raw[item].flying
+				end
+			end
+		end
+	end
+	for k, n in count do
+		most[k] = math.max(most[k], n)
+	end
+end
+fs.writeFile(to, serde.encode("json", { name = name, shots = shots, sounds = sounds, most = most, dark = dark }))
+local said = {}
+for _, one in sounds do
+	table.insert(said, string.format("%s %.2f", one[2], one[1]))
+end
+print(`{name}: {#shots} shots, most at once: {most.parts} parts, {most.particles} particles, {most.beams} beams, {most.lights} lights`)
+print(table.concat(said, ", "))

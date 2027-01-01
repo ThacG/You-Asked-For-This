@@ -1,0 +1,330 @@
+"""Colours and finishes of the gear, and what is painted on by hand after the bake: rubbed lacquer, wet ink, light on the bubbles, the print
+of the time card. The game only shows the colour picture, so gloss has to be in it. Everything is painted in the space of the model."""
+import numpy as np
+import looks
+import tones
+
+tones.WANTED.update({name: (colour, like) for name, colour, like in [
+    ("glacq", "741E12", "brick"), ("glacqD", "6A311D", "woodD"), ("glacqL", "C98F58", "woodL"), ("gbrass", "B9822F", "brass"), ("gbrassD", "8A5F1E", "crust"),
+    ("grub", "33313B", "charcoal"), ("grubD", "26242E", "ink"), ("ggrip", "3A3634", "ink"), ("gviolet", "6B3FD4", "violet"), ("gvioletL", "8A63EA", "violet"),
+    ("gred", "9A251E", "red"), ("gredD", "7C1A16", "darkred"), ("gorange", "E0661C", "orange"), ("gorangeD", "A54612", "brick"),
+    ("givory", "F7DDBA", "cream"), ("givoryD", "D6B48F", "tan"), ("givoryL", "F6E2C6", "cream"), ("gsteel", "9A9087", "steel"), ("gsteelD", "605A57", "gunmetal"),
+    ("gwire", "A89E95", "steel"), ("ghole", "1B1A1D", "ink"), ("gfoil", "B6D0E6", "glazeL"), ("gfoilD", "A0C0DB", "glazeL"), ("gbub", "B4D5EA", "glazeL"),
+    ("gcard", "F1D5B2", "paper"), ("gcore", "B47A45", "tan"), ("gink", "22222A", "ink")]})
+F = looks.Finish
+FINISHES = {
+    "lacquer": (F("dark_wood", 8, .9, (.12, .3), 0, .25, "B8743E", .45, True), None),
+    "polished": (F("metal_plate_02", 6, .97, (.12, .3), .7, .25, "F2D890", .2), None),
+    "brushed": (F("metal_plate_02", 5, .95, (.3, .55), .6, .45, "D9D6CE", .35), None),
+    "pad": (F("scuba_suede", 3, .99, (.6, .85), 0, .12, "6E6A7C", .3), None),
+    "hide": (F("brown_leather", 2.2, .97, (.5, .75), 0, .2, "6A6A6E", .7), None),
+    "wet": (F("leather_white", 3, 1, (.04, .1), 0, 0, "", .05), None),
+    "enamel": (F("blue_metal_plate", 6, .97, (.24, .5), .02, .55, "D8C6A8", .4), None),
+    "chained": (F("metal_plate_02", 5, .95, (.3, .55), .6, .1, "D9D6CE", .2), None),
+    "film": (F("leather_white", 3, .99, (.1, .25), 0, .25, "E6F3FB", .2), None),
+    "layers": (F("leather_white", 3, .99, (.1, .25), 0, .1, "E6F3FB", .2), None),
+    "bubble": (F("leather_white", 3, 1, (.04, .12), 0, 0, "", .05), None),
+    "stock": (F("white_plaster_02", 3, .96, (.7, .9), 0, .25, "C9AE7C", .2), None)}
+tones.FINISHES.update(FINISHES)
+tones.add()
+
+
+def rgb(h):
+    return np.array(list(bytes.fromhex(h)), 'f')
+
+
+def _h(c, k):
+    h = (c[:, 0] * 73856093) ^ (c[:, 1] * 19349663) ^ (c[:, 2] * 83492791) ^ (k * 2654435761 & 0x7fffffff)
+    h = ((h ^ (h >> 13)) * 1274126177) & 0x7fffffff
+    return ((h ^ (h >> 16)) & 0xffff).astype('f') / 65535
+
+
+def noise(p, k=0):
+    """Smooth noise from 0 to 1."""
+    f = np.floor(p)
+    c, t = f.astype(np.int64), (p - f).astype('f')
+    t = t * t * (3 - 2 * t)
+    out = 0
+    for i in range(8):
+        d = np.array([i & 1, i >> 1 & 1, i >> 2 & 1])
+        out = out + np.prod(np.where(d, t, 1 - t), 1) * _h(c + d, k)
+    return out
+
+
+def fbm(p, k=0, n=4):
+    return sum(noise(p * 2 ** i, k + i) * .5 ** i for i in range(n)) / sum(.5 ** i for i in range(n))
+
+
+def step(a, b, x):
+    t = np.clip((x - a) / (b - a), 0, 1)
+    return t * t * (3 - 2 * t)
+
+
+def mix(c, to, k):
+    c += ((rgb(to) if isinstance(to, str) else to) - c) * np.clip(k, 0, 1)[:, None]
+
+
+def spot(n, way, sharp):
+    """Light from one direction, as a soft round spot."""
+    w = np.array(way, 'f')
+    return np.clip(n @ (w / np.linalg.norm(w)), 0, 1) ** sharp
+
+
+def sheen(c, p, n, tone, much, k=1.):
+    """Gloss from all around: a soft band where the surface tips upwards, broken by slow noise, so that it holds from every side."""
+    band = np.exp(-((n[:, 2] - .55) / .2) ** 2) * (.55 + .45 * step(.35, .65, noise(p * .45 * k, 41)))
+    mix(c, tone, band * much)
+
+
+def lacquer(x, k=1., marks=()):
+    """Turned, lacquered wood. marks: (angle from the front, z, half width in degrees, half height, how much) where hands rubbed it off."""
+    c, p, n = x['c'], x['p'] * k, x['n']
+    dark = x['key'] == 'glacqD'
+    a, r = np.degrees(np.arctan2(p[:, 0], -p[:, 1])), np.hypot(p[:, 0], p[:, 1])
+    if dark:                                                                       # boards that lie: the grain runs around the block
+        fine, wide = fbm(np.column_stack([p[:, 0] * .5, p[:, 1] * .5, p[:, 2] * 5.0]), 3), fbm(np.column_stack([p[:, 0] * .22, p[:, 1] * .22, p[:, 2] * 1.5]), 5, 3)
+    else:
+        fine, wide = fbm(np.column_stack([p[:, 0] * 3.2, p[:, 1] * 3.2, p[:, 2] * .16]), 3), fbm(np.column_stack([p[:, 0] * .8, p[:, 1] * .8, p[:, 2] * .16]), 5, 3)
+    c *= (.62 + .46 * fine + .34 * wide)[:, None]
+    mix(c, '2B0A07' if not dark else '1F0D08', step(.52, .76, fine) * .42)
+    mix(c, 'B23A20' if not dark else '8C4527', step(.5, .3, wide) * (.28 if not dark else .5))
+    worn = np.zeros(len(c), 'f')
+    scratch = .62 * fbm(np.column_stack([np.sin(np.radians(a)) * 2.9, np.cos(np.radians(a)) * 2.9, p[:, 2] * 5.5]), 9, 3) + .38 * fbm(p * 3.4, 12, 2)        # torn along the turning
+    for at, z, w, h, much in marks:
+        d = np.hypot(((a - at + 180) % 360 - 180) / w, (p[:, 2] - z) / h)
+        worn = np.maximum(worn, step(.02, .24, (1 - d) * .5 + (scratch - .52) * 1.25) * (d < 1.3) * much)
+    if dark:                                                                       # the block is rubbed at its four corners and along its upper rim
+        high = p[:, 2].max()
+        ax, ay = np.abs(p[:, 0]), np.abs(p[:, 1])
+        near = np.minimum(ax / max(ax.max(), 1), ay / max(ay.max(), 1))
+        side = step(.45, .2, np.abs(n[:, 2]))
+        worn = np.maximum(worn, step(.1, .3, (near - .86) * 2.6 + (scratch - .5) * 1.5) * side * step(.38, .5, fbm(p * .3, 27, 2)))
+        rim_ = np.exp(-((n[:, 2] - .62) / .24) ** 2)
+        worn = np.maximum(worn, step(.28, .5, rim_ * .62 + (scratch - .52) * 1.7) * step(.42, .56, fbm(p * .33, 28, 2)))
+    if x['edge'] is not None and dark:
+        corner = step(.4, .56, fbm(p * .55, 15, 3))                                   # whole stretches stay untouched
+        worn = np.maximum(worn, step(.3, .55, x['edge'] * 1.05 + (fbm(p * 1.9, 17, 3) - .62) * 1.3) * (.25 + .75 * corner))
+    wood = rgb('D3A06A') * (.66 + .6 * fine)[:, None]
+    rim = step(.04, .4, worn) * (1 - step(.5, .95, worn))
+    c += (wood - c) * worn[:, None] * .95
+    mix(c, '8A4420', rim * .5)
+    sheen(c, p, n, 'E07A52' if not dark else 'C07A54', (.26 if not dark else .5) * (1 - worn * .8))
+    lit = spot(n, (-.55, -.6, .62), 46) + .75 * spot(n, (.6, .55, .6), 50)          # a window in front and one behind
+    streak = .6 + .4 * step(.35, .6, fbm(np.column_stack([a * .12, r * 0, p[:, 2] * .9]), 19, 2))
+    mix(c, 'FFE3D2', lit * streak * .9 * (1 - .7 * worn) * (.35 if dark else 1))
+
+
+def metal(x, k=1.):
+    """Polished brass, or steel: light and dark bands that follow the way a side looks, as on everything that mirrors a room."""
+    c, p, n = x['c'], x['p'] * k, x['n']
+    brass, soft = 'brass' in x['key'], x['key'] == 'gsteelD'
+    c *= (.84 + .3 * fbm(p * 1.4, 21))[:, None]
+    az = np.degrees(np.arctan2(n[:, 0], -n[:, 1])) + (noise(p * .5, 43) - .5) * 10
+    flat = np.clip(1 - np.abs(n[:, 2]), 0, 1)
+    lobe = lambda at, w: np.exp(-(((az - at + 180) % 360 - 180) / w) ** 2)
+    light = (lobe(-38, 15) + .7 * lobe(22, 7) + .9 * lobe(72, 13) + lobe(148, 16) + .6 * lobe(-96, 8)) * flat
+    deep = (lobe(-5, 12) + lobe(48, 12) + lobe(112, 20) + lobe(-170, 14) + lobe(-68, 12) + lobe(-125, 14)) * flat
+    across = np.sin(p[:, 0] * .9 + p[:, 1] * .8 + p[:, 2] * 1.25 + 1.5 * noise(p * .4, 45))      # so that a large flat side is not one colour
+    light += .5 * step(.55, 1, across)
+    deep += .4 * step(-.45, -1, across)
+    low = np.exp(-((n[:, 2] + .45) / .28) ** 2)                                      # the floor, darker
+    spots = step(.66, .8, fbm(p * 2.6, 23, 3))
+    mix(c, '5A380E' if brass else '443D3A', np.clip(deep * (.62 if brass else .5) + low * .45 + spots * .35, 0, .75))
+    mix(c, 'EDBF62' if brass else ('A39A92' if soft else 'D8CEC3'), np.clip(light * (.85 if brass else .6) + step(.45, .8, n[:, 2]) * .3, 0, .9))
+    if brass:
+        mix(c, 'FFF0BE', np.clip(light - .62, 0, 1) * 1.5)                       # the brightest lines of a polished side
+    if x['edge'] is not None:
+        mix(c, 'F6D58C' if brass else 'DDD3C7', step(.15, 1, x['edge']) * (.35 + .5 * fbm(p * 1.2, 25, 3)) * (.8 if not soft else .55))
+    lit = spot(n, (-.5, -.7, .5), 30) + .8 * spot(n, (.55, .65, .5), 32)
+    mix(c, 'FFF8E0' if brass else 'FFFFFF', lit * .75)
+
+
+def wire(x, k=1.):
+    """Bent, polished wire: one light from above left and a darker core, without corners, because it has none."""
+    c, p, n = x['c'], x['p'] * k, x['n']
+    c[:] = rgb('9C9189')
+    c *= (.9 + .2 * fbm(p * 1.1, 91, 3))[:, None]
+    way = n @ np.array([-.42, -.62, .66], 'f')
+    mix(c, '4E4541', step(.15, -.75, way) * .7)
+    mix(c, '5C514B', np.exp(-((way - .28) / .16) ** 2) * .45)
+    mix(c, 'D9CDC2', np.exp(-((way - .62) / .2) ** 2) * .7)
+    mix(c, 'FFFBF4', step(.84, .98, way) * .85)
+    mix(c, 'E3D6CA', spot(n, (.55, .7, .2), 10) * .6)
+
+
+def chained(x, k=1.):
+    """The chain on the reel: three turns of links around the axis x, which lies at y 2.75, z 3.55."""
+    c, p = x['c'], x['p']
+    a = np.arctan2(p[:, 2] - 3.55, p[:, 1] - 2.75) / (2 * np.pi)
+    row = np.floor((p[:, 0] - 1.48) / .46)
+    v = ((p[:, 0] - 1.48) / .46 - row - .5) * 2                                      # -1 to 1 across a turn
+    u = (a * 11 + row * .37) % 1
+    c[:] = rgb('3A393B')
+    mix(c, '201F21', step(.7, 1, np.abs(v)) * .9)
+    du = np.maximum(np.abs(u - .36) - .17, 0) / .16
+    ring = np.hypot(du, v / .74)
+    body_ = step(.34, .18, np.abs(ring - .8))
+    mix(c, '8F8E8B', body_)
+    mix(c, 'F0EEE8', body_ * step(.16, .03, np.abs(ring - .78 + .1 * v)) * .8)
+    bar = step(.3, .16, np.abs(v)) * step(.3, .2, np.abs((u - .86 + .5) % 1 - .5))      # every second link is seen from its edge
+    mix(c, '7C7B79', bar)
+    mix(c, 'F2F0EA', bar * step(.16, .02, np.abs(v + .06)) * .8)
+
+
+def wet(x, k=1., print_=False):
+    c, p, n = x['c'], x['p'] * k, x['n']
+    c[:] = rgb('6B3FD4')
+    mix(c, '35168A', np.clip(-n[:, 2] * .6 + .1, 0, .7) * .8)
+    mix(c, '8E68F0', np.exp(-((n[:, 2] - .35) / .3) ** 2) * .35)
+    if print_:                                                                     # the raised letters and their frame: bright on top, dark at the sides
+        top = step(.75, .95, -n[:, 2])
+        mix(c, '2A1170', (1 - top) * (n[:, 2] < .2) * (np.abs(p[:, 2]) < .6) * .6)
+        mix(c, 'B290FF', top)
+        pool = fbm(p * 1.3, 75, 3)
+        mix(c, '8C60F8', top * step(.5, .62, pool) * .7)
+        mix(c, 'D9C8FF', top * step(.6, .7, fbm(p * 1.9, 79, 2)) * .7)
+    lit = spot(n, (-.45, -.75, .45), 34) + spot(n, (.6, .55, .5), 34) + .8 * spot(n, (.5, -.8, .15), 60)
+    mix(c, 'F4EEFF', lit * .85)
+
+
+def enamel(x, k=1.):
+    """Paint with chips along its edges and a few scratches."""
+    c, p, n = x['c'], x['p'] * k, x['n']
+    kind = x['key'][:4]
+    chip, under, much = {'gred': ('CDAE92', '4A120E', .5), 'gora': ('F2B27A', '8A3A10', .3), 'givo': ('B58A52', '8A6234', .42)}[kind]
+    c *= (.84 + .32 * fbm(p * .9, 31))[:, None]
+    mix(c, under, step(.58, .8, fbm(p * .55, 35, 3)) * (.22 if kind != 'givo' else .1))                            # old and a little uneven
+    if x['edge'] is not None:
+        rough = fbm(p * 2.1, 33, 4)
+        place = step(.42, .6, fbm(p * .5, 34, 2))                                     # long stretches keep their paint
+        e = x['edge'] * (.62 + .38 * place) + (rough - .6) * 1.3
+        mix(c, under, step(.28, .5, e) * .7)
+        mix(c, chip, step(.5, .72, e) * (.5 + much * .9))
+        mix(c, {'gred': 'DE5A46', 'gora': 'FFB374', 'givo': 'FFF3DC'}[kind], x['edge'] * .32)
+    line = np.abs(noise(np.column_stack([p[:, 0] * .8 + p[:, 2] * .5, p[:, 1] * .7, p[:, 2] * 3.2]), 37) - .5)
+    mix(c, chip, step(.01, .002, line) * step(.6, .75, noise(p * .6, 39)) * much)
+    sheen(c, p, n, {'gred': 'E8705A', 'gora': 'FFC08A', 'givo': 'FFF6E2'}[kind], .4)
+    lit = spot(n, (-.5, -.6, .65), 40) + .7 * spot(n, (.55, .6, .6), 44)
+    mix(c, 'FFF1E2', lit * .5)
+
+
+def glossy(x):
+    """An air bubble, clear as glass: dark at its foot, light from above, and the light that falls through it below."""
+    c, n, q = x['c'], x['n'], x['local']
+    c[:] = rgb('BAD3E9')
+    ring = np.hypot(q[:, 0], q[:, 1])
+    mix(c, '759DC2', step(.8, .97, ring) * .85)
+    mix(c, '9DBCD9', step(.6, .0, np.hypot(q[:, 0] + .1, q[:, 1] - .12)) * .5)
+    below = np.exp(-((ring - .66) / .13) ** 2) * step(.05, -.5, q[:, 1] * .8 - q[:, 0] * .5)
+    mix(c, 'F0FAFF', below * .85)
+    d = np.hypot((q[:, 0] + .34) / 1.25, q[:, 1] - .42)                               # the window
+    mix(c, 'FFFFFF', step(.27, .15, d))
+    d = np.hypot(q[:, 0] - .12, (q[:, 1] - .52) / .7)
+    mix(c, 'F4FBFF', step(.12, .05, d) * .8)
+    mix(c, 'D8ECF8', np.exp(-((ring - .84) / .05) ** 2) * step(-.1, .5, q[:, 1]) * .6)
+
+
+def film(x, k=1.):
+    c, p, n = x['c'], x['p'] * k, x['n']
+    f = fbm(p * 1.1, 51, 4)
+    mix(c, '8FB2D2', step(.5, .36, f) * .45)
+    mix(c, 'E9F3FC', step(.56, .72, fbm(p * np.array([1.6, 1.6, .5]), 53, 3)) * .5)               # soft light on the film
+    mix(c, 'DDEFFA', step(.5, .9, np.abs(n[:, 2])) * .25)
+
+
+def layers(x, k=1.):
+    """The end of the roll: many thin layers, wound up in a spiral."""
+    c, p = x['c'], x['p'] * k
+    film(x, k)
+    r, a = np.hypot(p[:, 0], p[:, 1]), np.arctan2(p[:, 1], p[:, 0])
+    t = ((r + .035 * np.sin(a * 7) + .05 * (fbm(p * 1.5, 57) - .5)) / .165 + a / (2 * np.pi)) % 1
+    mix(c, '5F8CAE', step(.3, .05, np.abs(t - .5)) * .75)
+    mix(c, 'EAF6FD', step(.16, .04, np.abs(t - .12)) * .7)
+    mix(c, '6C97B8', step(1.5, 1.0, r) * .5)
+
+
+def hide(x, k=1.):
+    c, p, n = x['c'], x['p'] * k, x['n']
+    grain = np.abs(fbm(p * 2.6, 81, 3) - .5)
+    mix(c, '17171A', step(.045, .01, grain) * .5)
+    mix(c, '5E5752', step(.5, .75, fbm(p * 1.1, 83, 3)) * .35)
+    sheen(c, p, n, 'A89F97', .34)
+    mix(c, '857C75', spot(n, (-.5, -.7, .5), 14) * .3)
+
+
+def card_print(back=False, size=(3.1, 4.75), px=170):
+    """One side of the time card, x to the right and z upwards from its lower left corner."""
+    import cv2
+    w, h = int(size[0] * px), int(size[1] * px)
+    im = np.zeros((h, w, 4), np.uint8)
+    im[:] = (235, 217, 180, 0)
+    s = lambda v: int(v * px)
+
+    def write(t, x, y, high, tone, thick):
+        k = high * px / 21
+        (tw, _), _ = cv2.getTextSize(t, cv2.FONT_HERSHEY_DUPLEX, k, thick)
+        cv2.putText(im, t, (int(x * px - tw / 2), int(y * px + high * px / 2)), cv2.FONT_HERSHEY_DUPLEX, k, tone, thick, cv2.LINE_AA)
+    cv2.rectangle(im, (0, 0), (w, s(.62)), (222, 100, 28, 255), -1)
+    cv2.rectangle(im, (0, s(.6)), (w, s(.635)), (150, 66, 20, 255), -1)
+    write('OVERTIME' if back else 'TIME CARD', 1.57, .33, .24, (252, 238, 208, 255), 9)
+    blue = (70, 112, 140, 255)
+    if back:                                                      # what the company has to say about it
+        for i, t in enumerate(('THANK YOU', 'FOR STAYING', 'LATE AGAIN')):
+            write(t, 1.35, 1.3 + .42 * i, .21, blue, 7)
+        cv2.rectangle(im, (s(.25), s(1.0)), (s(2.45), s(2.45)), blue, 6)
+        return im.astype('f')
+    top, low = s(1.3), s(4.35)
+    write('IN', 1.53, 1.06, .15, blue, 5), write('OUT', 2.4, 1.06, .15, blue, 5)
+    for i in range(10):
+        y = top + (low - top) * i // 9
+        cv2.line(im, (s(.72), y), (s(2.86), y), blue, 5)
+    for x in (.72, 1.12, 1.94, 2.86):
+        cv2.line(im, (s(x), top), (s(x), low), blue, 5)
+    for i in range(9):
+        write(str(i + 1), .92, 1.3 + 3.05 * (i + .5) / 9, .12, blue, 3)
+    for i, (a, b) in enumerate((('8:00', '5:00'), ('8:00', '6:10'), ('7:55', '7:45'), ('7:40', '9:30'), ('7:00', None))):      # the days get longer
+        for x, t in ((1.53, a), (2.4, b)):
+            if t:
+                write(t, x, 1.3 + 3.05 * (i + .5) / 9 + (i * 37 % 5 - 2) * .008, .13, (96, 62, 190, 255), 4)
+    return im.astype('f')
+
+
+_CARD = None
+
+
+def stock(x, k=1.):
+    c, p, n = x['c'], x['p'] * k, x['n']
+    c *= (.93 + .14 * fbm(p * 1.3, 61))[:, None]
+    mix(c, 'D2AC74', step(.6, .8, fbm(p * .8, 63)) * .3)
+    if x['edge'] is not None:
+        mix(c, 'B98B52', step(.5, .9, x['edge'] + (fbm(p * 2, 65) - .6) * .9) * .5)
+
+
+def printed(x):
+    """The print of the card, on its front and on its back."""
+    import cv2                                                    # Blender has no OpenCV, and only needs the colours of this file
+    global _CARD
+    if _CARD is None:
+        _CARD = card_print(), card_print(True)
+    c, p = x['c'], x['flat']
+    h, w = _CARD[0].shape[:2]
+    X = (p[:, 0] / 3.1 + .5) * w
+    X = np.where(x['side'] > 0, w - X, X)
+    Y = (1 - p[:, 1] / 4.75) * h
+    worn = (.86 + .14 * step(.3, .5, fbm(x['p'] * 5, 67)))[:, None]
+    for pic, side in zip(_CARD, (-1, 1)):
+        v = cv2.remap(pic, np.pad(X, (0, -len(X) % 512)).reshape(-1, 512).astype('f'), np.pad(Y, (0, -len(Y) % 512)).reshape(-1, 512).astype('f'), cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE).reshape(-1, 4)[:len(X)]
+        c += (v[:, :3] - c) * v[:, 3:] / 255 * worn * (x['side'] == side)[:, None]
+
+
+def soaked(x, lines, k=1., inside=None):
+    """Ink that soaked into the rubber along the lower rim, or around the frame of the word. lines: distance to what is wet, 0 on it."""
+    c, p, n = x['c'], x['p'] * k, x['n']
+    d = lines(p) + (fbm(p * 1.25, 71, 4) - .5) * 2.1
+    mix(c, '35206E', step(1.0, .1, d) * .7)
+    mix(c, '6236C8', step(.32, .18, d) * .95)
+    shine = step(.56, .68, fbm(p * np.array([.7, .7, 2.2]), 77, 3))
+    mix(c, '9C7BF6', step(.25, .1, d) * shine * .6)
+    if inside is not None:                                                         # between the letters it stays dark, or nobody could read them
+        mix(c, '1E1440', inside(p) * .92)
+    sheen(c, p, n, '77718C', .25)

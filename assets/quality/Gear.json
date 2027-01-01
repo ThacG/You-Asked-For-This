@@ -1,0 +1,266 @@
+{
+ "models": {
+  "GearStampGiant": {
+   "picture": "Concept_Gear_Models2.png",
+   "class": "hero",
+   "most": 8000,
+   "turn": 38,
+   "box": [
+    0.71045,
+    0.00868,
+    0.99854,
+    0.92882
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 10.0,
+      "match": 8.5,
+      "detail": 9.0,
+      "surface": 8.5,
+      "clean": 9.5
+     },
+     "faults": [
+      "The lacquer shines less than in the picture, and the word on the underside is dim without light from below"
+     ],
+     "stamp": "484e4bc61c9b"
+    }
+   ]
+  },
+  "GearStampHand": {
+   "picture": "Concept_Gear_Models2.png",
+   "class": "small",
+   "most": 3000,
+   "turn": 35,
+   "box": [
+    0.2417,
+    0.16493,
+    0.34668,
+    0.46007
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 10.0,
+      "match": 9.0,
+      "detail": 8.5,
+      "surface": 8.5,
+      "clean": 9.0
+     },
+     "faults": [
+      "Its ink drops are angular from close up, for lack of triangles"
+     ],
+     "stamp": "246efe6478cd"
+    }
+   ]
+  },
+  "GearWrapRoll": {
+   "picture": "Concept_Gear_Models2.png",
+   "class": "small",
+   "most": 3000,
+   "turn": 8,
+   "box": [
+    0.36377,
+    0.17361,
+    0.52246,
+    0.47743
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 10.0,
+      "match": 8.5,
+      "detail": 8.5,
+      "surface": 8.0,
+      "clean": 8.5
+     },
+     "faults": [
+      "The bubbles are nine-sided and look like pearls rather than clear film"
+     ],
+     "stamp": "55fb79fca939"
+    }
+   ]
+  },
+  "GearWrapWorn": {
+   "picture": "Concept_Gear_Models2.png",
+   "class": "small",
+   "most": 2500,
+   "turn": 24,
+   "box": [
+    0.54932,
+    0.10417,
+    0.70801,
+    0.47309
+   ],
+   "hangs": true,
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.5,
+      "detail": 8.5,
+      "surface": 8.5,
+      "clean": 8.5
+     },
+     "faults": [
+      "The bubbles are solid while the film is clear, and the bands go around the arms instead of under them"
+     ],
+     "stamp": "95d9a6e58e48"
+    }
+   ]
+  },
+  "GearStapler": {
+   "picture": "Concept_Gear_Models2.png",
+   "class": "small",
+   "most": 3000,
+   "turn": 62,
+   "box": [
+    0.00732,
+    0.48611,
+    0.28564,
+    0.9375
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 8.5,
+      "detail": 8.5,
+      "surface": 8.5,
+      "clean": 9.0
+     },
+     "faults": [
+      "The reel has visible corners and the chain on its drum is only painted on"
+     ],
+     "stamp": "dd9069a14917"
+    }
+   ]
+  },
+  "GearHook": {
+   "picture": "Concept_Gear_Models2.png",
+   "class": "small",
+   "most": 3000,
+   "turn": 20,
+   "box": [
+    0.28809,
+    0.64236,
+    0.40283,
+    0.90278
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 8.5,
+      "detail": 8.5,
+      "surface": 8.5,
+      "clean": 9.0
+     },
+     "faults": [
+      "The steel is greyer and plainer than the warm, worn steel of the picture"
+     ],
+     "stamp": "709c1f5d94d0"
+    }
+   ]
+  },
+  "GearClip": {
+   "picture": "Concept_Gear_Models2.png",
+   "class": "small",
+   "most": 400,
+   "turn": -20,
+   "box": [
+    0.40771,
+    0.68576,
+    0.46387,
+    0.88542
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 10.0,
+      "match": 8.5,
+      "detail": 8.5,
+      "surface": 8.5,
+      "clean": 9.0
+     },
+     "faults": [
+      "Six-sided wire that shows its corners at the bends, and wound like a real clip, not with the double loop of the picture"
+     ],
+     "stamp": "8ab804b021ed"
+    }
+   ]
+  },
+  "GearCard": {
+   "picture": "Concept_Gear_Models2.png",
+   "class": "small",
+   "most": 3000,
+   "turn": 14,
+   "box": [
+    0.45898,
+    0.625,
+    0.56152,
+    0.90712
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 10.0,
+      "match": 9.0,
+      "detail": 9.0,
+      "surface": 8.5,
+      "clean": 9.0
+     },
+     "faults": [
+      "The printed lines are thicker than in the picture and get soft from close up"
+     ],
+     "stamp": "b4d09451c1ef"
+    }
+   ]
+  },
+  "GearClock": {
+   "picture": "Concept_Gear_Models2.png",
+   "class": "small",
+   "most": 3000,
+   "turn": 28,
+   "box": [
+    0.56396,
+    0.625,
+    0.70312,
+    0.9158
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 10.0,
+      "match": 8.5,
+      "detail": 9.0,
+      "surface": 8.5,
+      "clean": 9.0
+     },
+     "faults": [
+      "The ivory is flatter than the glossy one of the picture, and it stands straight where the picture leans back"
+     ],
+     "stamp": "b932274c0d4b"
+    }
+   ]
+  }
+ }
+}

@@ -958,5 +958,26 @@
    "clean": 8.0
   },
   "before": []
+ },
+ "screen/Ballot": {
+  "kind": "screen",
+  "by": "Claude Code",
+  "picture": "Concept_Ballot_A.png",
+  "faults": [
+   "the slips hang flat instead of in perspective"
+  ],
+  "shots": [
+   "assets/previews/Screen_Ballot_Desktop.jpg",
+   "assets/previews/Screen_Ballot_Phone.jpg"
+  ],
+  "on": "2027-01-02",
+  "marks": {
+   "match": 9.0,
+   "readable": 9.0,
+   "devices": 8.0,
+   "touch": 9.0,
+   "clean": 8.5
+  },
+  "before": []
  }
 }

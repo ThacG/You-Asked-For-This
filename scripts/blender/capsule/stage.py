@@ -16,7 +16,7 @@ SETS = {"CapsulePieces": "models", "LootPieces": "Loot/models", "WindowPieces": 
         "SchoolPieces": "School/models", "HospitalPieces": "Hospital/models", "PrisonPieces": "Prison/models", "MansionPieces": "Mansion/models", "StationPieces": "Station/models", "ForestPieces": "Forest/models", "CityPieces": "City/models", "BeachPieces": "Beach/models", "MuseumPieces": "Museum/models",
         "CircusPieces": "Circus/models", "CastlePieces": "Castle/models", "DesertPieces": "Desert/models",
         "TownPieces": "Town/models", "GraveyardPieces": "Graveyard/models", "CavernPieces": "Cavern/models", "FarmPieces": "Farm/models", "KeepPieces": "Keep/models", "ArcticPieces": "Arctic/models", "CandyPieces": "Candy/models", "VolcanoPieces": "Volcano/models", "UnderwaterPieces": "Underwater/models", "FairPieces": "Fair/models", "HotelPieces": "Hotel/models", "MoonPieces": "Moon/models", "JunglePieces": "Jungle/models", "PoolPieces": "Pool/models", "ZooPieces": "Zoo/models", "AirportPieces": "Airport/models",
-        "PartyPieces": "Party/models", "FindPieces": "Finds/models",
+        "PartyPieces": "Party/models", "FindPieces": "Finds/models", "GearPieces": "Gear/models",
         **{f"{n}Pieces": f"{n}/models" for n in ("Manor", "PrisonHall", "StationHall", "SchoolHall", "HospitalHall", "Flights")}}
 NAMES = {"FarmPieces": {"StoneWell": "FarmWell"}, "ArcticPieces": {"IronBrazier": "SnowBrazier"}, "VolcanoPieces": {"StoneHead": "TickleHead", "Basket": "LiftCage"}, "MoonPieces": {"CrystalCluster": "MoonCrystals"}, "AirportPieces": {"LuggagePile": "TerminalBags"}, "JunglePieces": {"FallenTrunk": "GorgeTrunk"}, "ZooPieces": {"TicketBooth": "ZooBooth"}}  # names other places have, see scripts/open_pieces.py
 LOBBY = ["CapsuleStapler", "CapsuleClock", "CapsuleLunchbox", "CapsuleTape", "CapsuleGlobe", "Desk", "Pad", "Mug", "Monitor", "BooksA", "NoteBig", "Pencil"]  # the film borrows these
@@ -143,7 +143,7 @@ def main():
         shutil.copyfile(f, dst / f.name)
     for f in (ROOT / "vfx/PlaceSurfaces/baked").glob("*.png"):
         shutil.copyfile(f, dst / f"PlaceSurface{f.name}")
-    for where in ("CapsuleRun", "Tornado", "Volcano", "Fire", "CapsuleSteam", "Glow"):   # each effect bakes its own pictures, they share one book
+    for where in ("CapsuleRun", "Tornado", "Volcano", "Fire", "CapsuleSteam", "Glow", "GearStamp", "GearOvertime", "GearWrap"):   # each effect bakes its own pictures, they share one book
         for f in (ROOT / f"vfx/{where}/baked").glob("*.png"):
             shutil.copyfile(f, dst / f"Fx{f.name}")
     n = 1 + max([int(f.stem[4:]) for f in dst.glob("Room*.rbxmx")] or [0])
