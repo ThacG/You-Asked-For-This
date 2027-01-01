@@ -512,11 +512,11 @@ local function stand(player: any, at: any, runs: number?) -- runs: how far the s
 end
 
 -- The pieces of a huge monster, as big as the stage script makes them
-local GROWN, DOWN = { Sandworm = 4.4, Cyclops = 4.45, HauntedHouse = 3.6, Sandworm_Mound = 2.6, CyclopsRock = 1, CyclopsThing = 1, CyclopsShed = 1 } :: { [string]: number }, { HauntedHouse = 4.51 } :: { [string]: number }
+local GROWN, DOWN = { Sandworm = 4.4, Cyclops = 4.45, HauntedHouse = 3.6, Sandworm_Mound = 2.6, CyclopsRock = 1, CyclopsThing = 1, CyclopsShed = 1, Colossus = 4 } :: { [string]: number }, { HauntedHouse = 4.51, Colossus = 5.25 } :: { [string]: number }
 local function herd(kind: string)
 	for _, word in process.args do
 		if string.sub(word, 1, 10) == "creatures=" then
-			local set, folder = make("Folder", "CreaturePieces", store), string.sub(word, 11)
+			local set, folder = store:FindFirstChild("CreaturePieces") or make("Folder", "CreaturePieces", store), string.sub(word, 11)
 			for _, file in fs.readDir(folder) do
 				local bare = string.match(file, "^(.+)%.json$")
 				if bare and string.sub(bare, 1, #kind) == kind and bare ~= kind then
@@ -1029,6 +1029,61 @@ function scenes.house(eyes: string)
 		end
 		camera.FieldOfView = 70
 		camera.CFrame = if eyes == "near" then CF.lookAt(V(-26, 6, 34), V(-2, 12, 6)) else CF.lookAt(V(30, 9, 46), V(3, 19, 0))
+	end }
+end
+
+-- wake: it gets up. step: its feet and a boulder that rolls. sit, sleep: and somebody on the bench scratches it. bench: what that one sees.
+function scenes.stone(eyes: string)
+	field("grass")
+	local bench, rolls = eyes == "bench", eyes == "step" or eyes == "roll"
+	local who = person(1, CF.lookAlong(V(30, 3, 46), V(0, 0, -1)))
+	me = who
+	local part = huge("Colossus", { Scale = 1, Mode = "Still", Leg1 = V(8.5, 0, 0), Leg2 = V(-8.5, 0, 0) })
+	herd("CyclopsRoc")
+	part.CFrame = CF.lookAlong(V(0, 0, 0), V(0, 0, 1))
+	local given = {} :: { [string]: boolean }
+	local function zone(id: string, kind: string, at: any, lands: number, radius: number, more: { [string]: any }?)
+		if not given[id] then
+			given[id] = true
+			local item = make("Part", "Zone", part.Parent)
+			item.Position, item.Transparency = at, 1
+			for key, value in { Kind = kind, Giant = 1, Lands = START + lands, Radius = radius } do
+				item:SetAttribute(key, value)
+			end
+			for key, value in more or {} do
+				item:SetAttribute(key, value)
+			end
+		end
+	end
+	local times = { wake = { 0.95, 1.15, 1.45, 1.8, 2.2, 2.7, 3.2, 3.8, 4.4, 5, 5.8, 6.6 }, step = { 4.95, 5.05, 5.15, 5.3, 5.6, 6, 6.5, 7, 7.5, 8, 8.4, 9 }, sit = { 3, 4, 4.9, 5.05, 5.2, 5.5, 5.8, 6.2, 6.8, 7.4, 8.2, 9 }, sleep = { 1, 2, 3, 3.2, 4, 5, 6, 8 }, bench = { 1, 2.1, 2.25, 2.6, 4.3, 6.3, 7, 8 }, roll = { 5.5, 6, 6.4, 6.8, 7.2, 7.6, 7.9, 8, 8.1, 8.3, 8.7, 9.6 } } :: { [string]: { number } }
+	return { times = times[eyes], each = function(t)
+		stand(who, CF.lookAlong(V(30, 3, 46), V(0, 0, -1)))
+		part.CFrame = CF.lookAlong(V(0, 0, if rolls then math.clamp((t - 3.2) * 4.2, 0, 15) else 0), V(0, 0, 1)) -- the server moves it with its feet
+		local mode
+		if eyes == "wake" then
+			mode = if t < 1 then "Still" elseif t < 3.4 then "Wake" else "Walk"
+		elseif rolls or eyes == "sit" then
+			mode = if t < 2.6 or rolls then "Walk" elseif t < 5 then "Sit" else "Still"
+			if rolls then
+				if t > 3.2 then
+					zone("foot", "Stomp", V(8.5, 0, 13), 5, 7.5, { Foot = 1 })
+				end
+				if t > 4.4 then
+					zone("rock", "Roll", V(2, 0, 22), 6.1, 4.5, { To = V(-12, 0, 66), Lasts = 1.8 })
+				end
+				if t > 5.1 then
+					zone("foot2", "Stomp", V(-8.5, 0, 20), 6.9, 7.5, { Foot = 2 })
+				end
+			elseif t > 2.6 then
+				zone("sit", "Sit", V(0, 0, 0), 5, 15)
+			end
+		else
+			mode = "Sleep"
+			part:SetAttribute("Knock", START + (if t < 2 then -1 elseif t < 4 then 2 elseif t < 6 then 4 else 6))
+		end
+		part:SetAttribute("Mode", mode)
+		camera.FieldOfView = 70
+		camera.CFrame = if bench then CF.lookAlong(V(-1.6, 29.6, -2.2), V(0, -0.35, -1)) elseif eyes == "roll" then CF.lookAt(V(-38, 7, 74), V(-4, 5, 44)) elseif rolls then CF.lookAt(V(-32, 7, 44), V(0, 13, 10)) elseif eyes == "sleep" then CF.lookAt(V(-24, 42, 30), V(-1, 22, 0)) else CF.lookAt(V(-34, 9, 46), V(0, 17, 0))
 	end }
 end
 

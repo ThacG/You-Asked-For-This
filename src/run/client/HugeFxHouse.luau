@@ -162,7 +162,7 @@ function HugeFxHouse.rise(now: any, open: boolean)
 	cast = GearFx.start(name(now, "Rise"), workspace:GetServerTimeNow(), 5.4, function(t)
 		local frame, lifted = now.rig.joints.Body.frame, math.max(0, now.lift)
 		if not plates then
-			plates = if open then HugeFx.plates(cast, soil, 12, half * 1.02, true) else {}
+			plates = if open then HugeFx.plates(cast, soil, 8, half * 1.02, true) else {}
 			hole, torn = HugeFx.hole(cast, at)
 			clods = if open then HugeFx.clods(cast, soil, 9, at + UP, half * 0.9, 15, 36 * scale, 2.6 * scale) else {}
 			waves, pours = {}, {}

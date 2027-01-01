@@ -28,7 +28,7 @@ Huge monster 1. Picture: assets/previews/Concept_Effect_HugeWorm_A.png. The mons
 
 **Sounds it lines up with.** WormDig while it digs, WormBurst at 0, WormDive at 1.9.
 
-**Budget.** At once: 118 parts, 74 particles, 20 beams, no light. Digging alone 15 parts, 5 particles, 2 beams. The warning with less motion 71, 41 and 12. Particles only within 130 studs, the rest within 230.
+**Budget.** At once: 119 parts, 74 particles, 18 beams, no light. Digging alone 34 parts, 5 particles, 2 beams. The warning with less motion 93, 41 and 12. Particles only within 130 studs, the rest within 230.
 
 **Looking at it without Studio.** `lune run vfx/GearStamp/film worm-near out.json creatures=<folder of the baked creatures> [calm]` and `python vfx/GearStamp/look.py out.json out.png 4 480`. Other views: worm-sand, worm-grass, worm-snow, worm-tiles, worm-dig and worm-warn, which is the warning from 40 studs away with a ring in its place.
 

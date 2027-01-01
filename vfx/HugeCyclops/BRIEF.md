@@ -28,6 +28,6 @@ Huge monster 2. Picture: assets/previews/Concept_Effect_HugeCyclops_A.png. The m
 
 **Sounds it lines up with.** CyclopsPick at -0.5, CyclopsThrow at the start of the flight, BoulderLand at LANDS, CyclopsBlind at the star.
 
-**Budget.** At once: pick 26 parts, 26 particles, 2 beams. Landing 62 parts, 36 particles, 6 beams, with the torn ground of the pick still there. Blind 6 billboards and 5 beams, no particles. No light anywhere.
+**Budget.** At once: pick 40 parts, 25 particles, 2 beams. Landing 89 parts, 32 particles, 6 beams, with the torn ground of the pick still there. Blind 6 billboards and 5 beams, no particles. No light anywhere.
 
 **Looking at it without Studio.** `lune run vfx/GearStamp/film cyclops-pick out.json creatures=<folder of the baked creatures> [calm]` and `python vfx/GearStamp/look.py out.json out.png 4 480`. Other views: cyclops-rock, cyclops-tub, cyclops-shed, cyclops-blind.

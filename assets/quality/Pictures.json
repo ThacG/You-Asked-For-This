@@ -3790,5 +3790,22 @@
    "clean": 9.0
   },
   "stamp": "05aaae5269c9"
+ },
+ "Concept_Effect_HugeColossus_A.png": {
+  "kind": "effect",
+  "by": "gpt-image-2.6-sunburst on ElevenLabs",
+  "faults": [
+   "the snore is a strong green and could be read as gas, make it pale. The guest sits on the head instead of the bench"
+  ],
+  "on": "2027-01-02",
+  "marks": {
+   "recognise": 10.0,
+   "brief": 9.0,
+   "style": 9.0,
+   "design": 9.0,
+   "build": 9.0,
+   "clean": 8.0
+  },
+  "stamp": "7a7c828d7f72"
  }
 }

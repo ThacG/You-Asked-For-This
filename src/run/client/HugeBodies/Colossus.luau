@@ -5,10 +5,11 @@
 local Client = script.Parent.Parent
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
-local Fx = require(Client:WaitForChild("Fx"))
 local GearFx = require(Client:WaitForChild("GearFx"))
 local Huge = require(ReplicatedStorage:WaitForChild("Run"):WaitForChild("Huge"))
 local HugeArt = require(Client:WaitForChild("HugeArt"))
+local HugeFx = require(Client:WaitForChild("HugeFx"))
+local HugeFxColossus = require(Client:WaitForChild("HugeFxColossus"))
 local MoodController = require(Client:WaitForChild("Controllers"):WaitForChild("MoodController"))
 local Poses = require(Client:WaitForChild("Poses"))
 local Sfx = require(Client:WaitForChild("Sfx"))
@@ -63,24 +64,35 @@ local function rocks(now: any, time: number)
 	own.rocks = own.rocks or {}
 	for _, zone in if map then map:GetChildren() else {} do
 		if zone.Name == "Zone" and zone:GetAttribute("Kind") == "Roll" and zone:GetAttribute("Giant") == now.part:GetAttribute("Index") and not own.rocks[zone] and time < (zone:GetAttribute("Lands") or 0) then
-			local part = Instance.new("Part")
-			part.Name, part.Shape, part.Size = "Rock", Enum.PartType.Ball, Vector3.one * (zone:GetAttribute("Radius") or 4) * 1.9
-			part.Color, part.Material = Color3.fromHex(ROCK), Enum.Material.Slate
-			part.Anchored, part.CanCollide, part.CanTouch, part.CanQuery, part.Parent = true, false, false, false, workspace
-			own.rocks[zone] = { part = part, from = now.at + Vector3.yAxis * (Huge.Stone.top + Huge.Stone.legs * 0.6), start = time }
+			local radius = zone:GetAttribute("Radius") or 4
+			local part = HugeFxColossus.boulder(radius * 1.9)
+			if not part then
+				local ball = Instance.new("Part")
+				ball.Shape, ball.Size = Enum.PartType.Ball, Vector3.one * radius * 1.9
+				ball.Color, ball.Material = Color3.fromHex(ROCK), Enum.Material.Slate
+				part = ball
+			end
+			local rock = part :: BasePart
+			rock.Name, rock.Anchored, rock.CanCollide, rock.CanTouch, rock.CanQuery, rock.Parent = "Rock", true, false, false, false, workspace
+			local way, path = (zone:GetAttribute("To") or zone.Position) - zone.Position, {}
+			local steps = math.clamp(math.ceil(way.Magnitude / 6), 2, 9)
+			for i = 0, steps do -- where the ground really is along its way
+				path[i + 1] = HugeFx.level(zone.Position + way * i / steps)
+			end
+			own.rocks[zone] = { part = rock, size = radius * 1.9, path = path, from = now.at + Vector3.yAxis * (Huge.Stone.top + Huge.Stone.legs * 0.6), start = time, fx = HugeFxColossus.roll(now, path, zone:GetAttribute("Lands"), zone:GetAttribute("Lasts") or 1, radius) }
 		end
 	end
 	for zone, rock in own.rocks do
 		local lands, lasts, to = zone:GetAttribute("Lands"), zone:GetAttribute("Lasts") or 1, zone:GetAttribute("To")
 		if not zone.Parent or time > lands + lasts then
-			if zone.Parent then
-				Fx.Step(rock.part.Position - Vector3.yAxis * 3, 1)
+			if not zone.Parent and time < lands then -- it was called off
+				GearFx.stop(rock.fx)
 			end
 			rock.part:Destroy()
 			own.rocks[zone] = nil
 		elseif time < lands then -- off its shoulder
 			local t = math.clamp((time - rock.start) / (lands - rock.start), 0, 1)
-			rock.part.CFrame = CFrame.new(rock.from:Lerp(zone.Position + Vector3.yAxis * rock.part.Size.X / 2, t * t) + Vector3.yAxis * math.sin(t * math.pi) * 4)
+			rock.part.CFrame = CFrame.new(rock.from:Lerp(rock.path[1] + Vector3.yAxis * rock.size / 2, t * t) + Vector3.yAxis * math.sin(t * math.pi) * 4) * CFrame.Angles(t * 2.4, 0, t * 0.9)
 		else
 			if not rock.rolls then
 				rock.rolls = true
@@ -88,8 +100,10 @@ local function rocks(now: any, time: number)
 				thump(zone.Position, 0.5, 80)
 			end
 			local t, way = (time - lands) / lasts, to - zone.Position
-			local size = rock.part.Size.X
-			rock.part.CFrame = CFrame.new(zone.Position + way * t + Vector3.yAxis * (size / 2 + math.abs(math.sin(t * 14)) * 0.8)) * CFrame.fromAxisAngle(Vector3.yAxis:Cross(way.Unit), way.Magnitude * t / (size / 2))
+			local size = rock.size
+			local along = math.clamp(t, 0, 1) * (#rock.path - 1)
+			local i = math.min(math.floor(along), #rock.path - 2)
+			rock.part.CFrame = CFrame.new(rock.path[i + 1]:Lerp(rock.path[i + 2], along - i) + Vector3.yAxis * (size / 2 + math.abs(math.sin(t * 14)) * 0.8)) * CFrame.fromAxisAngle(Vector3.yAxis:Cross(way.Unit), way.Magnitude * t / (size / 2))
 		end
 	end
 end
@@ -97,12 +111,20 @@ end
 function Colossus.part(now: any)
 	for _, rock in now.own.rocks or {} do
 		rock.part:Destroy()
+		GearFx.stop(rock.fx)
 	end
+	HugeFxColossus.gone(now)
 end
 
 function Colossus.changed(now: any, mode: string)
+	if mode ~= "Sleep" then
+		HugeFxColossus.awake(now)
+	end
 	if mode == "Wake" then
 		Sfx.at(now.at, "ColossusWake", 1, 240, 1, CHANNEL)
+		if not now.own.away and now.own.feet then
+			HugeFxColossus.wake(now)
+		end
 	elseif mode == "Reach" then
 		Sfx.at(now.at, "ColossusWake", 1, 200, 1.1, CHANNEL)
 	end
@@ -114,6 +136,9 @@ function Colossus.draw(now: any, time: number, dt: number)
 	if mode == "Away" then
 		for _, name in rig.order do
 			HugeArt.hide(rig, name)
+		end
+		if not own.away then
+			HugeFxColossus.gone(now)
 		end
 		own.away = true
 		return
@@ -134,6 +159,9 @@ function Colossus.draw(now: any, time: number, dt: number)
 			if lands > foot.lands then
 				foot.from, foot.to, foot.lands = foot.at, zone.Position, lands
 			end
+		elseif zone.Name == "Zone" and (zone:GetAttribute("Kind") == "Sit" or zone:GetAttribute("Kind") == "Lean") and zone:GetAttribute("Giant") == index and (zone:GetAttribute("Lands") or 0) > (own.sat or 0) then
+			own.sat = zone:GetAttribute("Lands")
+			HugeFxColossus.sit(now, zone.Position, own.sat, zone:GetAttribute("Radius") or Huge.Stone.bottom, zone:GetAttribute("Kind") == "Lean")
 		end
 	end
 	local stands = mode == "Walk"
@@ -150,6 +178,7 @@ function Colossus.draw(now: any, time: number, dt: number)
 			if p >= 1 then
 				foot.at, foot.to = foot.to, nil
 				thump(foot.at, 1, 170)
+				HugeFxColossus.step(now, i, foot.at)
 			end
 		elseif not stands then
 			local at = part:GetAttribute("Leg" .. i)
@@ -169,6 +198,10 @@ function Colossus.draw(now: any, time: number, dt: number)
 	HugeArt.hang(rig, "Head", CFrame.Angles(now.look, math.sin(now.clock * 0.6) * (if hides then 0 else 0.3), 0))
 	now.shut = ease(now.shut, if hides then 1 elseif now.clock % 4.7 < 0.2 then 1 else 0, 9, dt)
 	HugeArt.hang(rig, "Lids", CFrame.new(0, 3.4 * (1 - now.shut) * scale, 0))
+	HugeFxColossus.eyes(now)
+	if sleeps then
+		HugeFxColossus.sleep(now)
+	end
 	-- Its arms: folded over its knees, swinging as it walks, and one through the wall of a building.
 	local reach = mode == "Reach" or mode == "Hand" or mode == "Lift"
 	now.lean = ease(now.lean, if reach then (if mode == "Lift" then 2.2 else 0.95) elseif stands then 0 else 0.85, 3, dt)
@@ -194,6 +227,7 @@ function Colossus.draw(now: any, time: number, dt: number)
 	if rap > now.knock then
 		now.knock = rap
 		Sfx.at(now.at + Vector3.yAxis * 20, "ColossusScratch", 0.9, 90, 1, CHANNEL)
+		HugeFxColossus.scratch(now)
 	end
 	if (sleeps or mode == "Still") and now.clock >= now.nextAt then -- whoever listens hears that the hill hums
 		now.nextAt = now.clock + 7
