@@ -65,8 +65,17 @@ local function along(at: Vector3, way: Vector3): CFrame
 	return CFrame.lookAlong(at, way, up) * CFrame.Angles(0, math.pi, 0)
 end
 
--- Something in a hand or in the air: a rock, a piece of furniture, or a whole house.
+-- Something in a hand or in the air: a rock, a bathtub, or a garden shed. Each model is one mesh around its own middle. Blocks without them.
+local THROWN = { House = "CyclopsShed", Thing = "CyclopsThing" } :: { [string]: string }
 local function lump(what: string?): BasePart
+	local set = ReplicatedStorage:FindFirstChild("CreaturePieces")
+	local ready = set and set:FindFirstChild(what and THROWN[what] or "CyclopsRock")
+	if ready and ready:IsA("BasePart") then
+		local model = ready:Clone()
+		model.Anchored, model.CanCollide, model.CanTouch, model.CanQuery = true, false, false, false
+		model.Parent = workspace
+		return model
+	end
 	local part = Instance.new("Part")
 	part.Name, part.Material = "Lump", Enum.Material.SmoothPlastic
 	part.Anchored, part.CanCollide, part.CanTouch, part.CanQuery = true, false, false, false

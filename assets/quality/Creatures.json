@@ -3407,7 +3407,23 @@
    ],
    "turn": 30,
    "height": 12,
-   "rounds": []
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "the moss is a flat green skin, in the sheet it is a thick cushion"
+     ],
+     "stamp": "9c755a0a75a1"
+    }
+   ]
   },
   "CyclopsThing": {
    "class": "small",
@@ -3420,7 +3436,23 @@
    ],
    "turn": 30,
    "height": 12,
-   "rounds": []
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 10.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "the feet are plain paws without the lion faces of the sheet, and the foam is a little angular"
+     ],
+     "stamp": "9dccce7d4806"
+    }
+   ]
   },
   "CyclopsShed": {
    "class": "small",
@@ -3433,7 +3465,23 @@
    ],
    "turn": 30,
    "height": 12,
-   "rounds": []
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 10.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "thin grass blades and hardly any chipped paint"
+     ],
+     "stamp": "227e68c59a6d"
+    }
+   ]
   }
  }
 }
