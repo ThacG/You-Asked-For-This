@@ -10025,7 +10025,7 @@
  },
  "RobotRoll": {
   "kind": "loop",
-  "brief": "a robot rolling along on rubber wheels, even electric motor whir, no start and no stop",
+  "brief": "a small robot driving along, steady electric motor whir, a loop",
   "words": "a small electric motor driving",
   "kin": [
    "a machine humming"
