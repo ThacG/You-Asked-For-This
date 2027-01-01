@@ -13,9 +13,11 @@ local HandsController = require(script.Parent:WaitForChild("HandsController"))
 local PhotoController = require(script.Parent:WaitForChild("PhotoController"))
 local State = require(script.Parent.Parent:WaitForChild("State"))
 local Keys = require(game:GetService("ReplicatedStorage"):WaitForChild("Common"):WaitForChild("Client"):WaitForChild("Keys"))
+local Hardware = require(script.Parent.Parent:WaitForChild("Hardware"))
 local Kit = require(script.Parent.Parent:WaitForChild("Kit"))
 local Sfx = require(script.Parent.Parent:WaitForChild("Sfx"))
 local Fx = require(script.Parent.Parent:WaitForChild("Fx"))
+local Thumbs = require(script.Parent.Parent:WaitForChild("Thumbs"))
 local Ui = require(script.Parent.Parent:WaitForChild("Ui"))
 local Controller = {}
 
@@ -28,6 +30,8 @@ function Controller.Caption(item: any): string?
 end
 local me = Players.LocalPlayer
 local use: TextButton, second: TextButton, third: TextButton
+-- The same three as round buttons for a thumb. LOWER and ZOOM take the places of DROP and SNEAK, which are away while the camera is up.
+local useTouch: Hardware.Push, lowerTouch: Hardware.Push, zoomTouch: Hardware.Push, count: TextLabel
 local aim: TextLabel
 local dial: Frame, needle: Frame, warm: TextLabel
 local beepAt = 0
@@ -135,6 +139,14 @@ local function beep()
 	end
 end
 
+-- What the thumb button says. left: how often the tool still works. idle: grey, because a press does nothing now.
+local function thumb(words: string, left: number, idle: boolean?)
+	useTouch.label.Text, count.Text = words, tostring(left)
+	useTouch.label.TextSize = if #words > 6 then 12 else 15
+	count.Visible = left > 0
+	useTouch.tint(if idle then Kit.IVORY:Lerp(Kit.SLATE, 0.5) else Kit.YELLOW)
+end
+
 function Controller.Draw()
 	local tool = held()
 	local row = tool and Tools.List[tool.name]
@@ -145,13 +157,16 @@ function Controller.Draw()
 	local kit, out = Controller.Kit()
 	local belt = kit ~= nil and not out and not me:GetAttribute("Carrying") and not me:GetAttribute("Watching") and State.get("Phase") == "Contract"
 	local base = use.Parent :: Frame
-	base.Visible = row ~= nil or belt
+	local touch = with == Enum.PreferredInput.Touch
+	base.Visible = (row ~= nil or belt) and not touch
+	useTouch.base.Visible = (row ~= nil or belt) and touch
 	aim.Visible = row ~= nil and (row.source == "Net" or row.source == "Slow" or row.source == "Horn")
 	aim.Text = if tool and tool.borrowed then "+" else "+\nAIM NET"
 	local raised = camera(tool) and PhotoController.Raised()
 	for _, extra in { second, third } do
-		(extra.Parent :: Frame).Visible = camera(tool) and (raised or extra == second)
+		(extra.Parent :: Frame).Visible = camera(tool) and (raised or extra == second) and not touch
 	end
+	lowerTouch.base.Visible, zoomTouch.base.Visible = raised and touch, raised and touch
 	if tool and row then
 		local key = if pad then "RT " elseif mouse then "CLICK: " else ""
 		if tool.name == "Pen" then
@@ -165,11 +180,17 @@ function Controller.Draw()
 		else
 			use.Text = key .. (if uses > 0 then `USE ×{uses}` else "FLASH")
 		end
+		if left > 0 and tool.name ~= "Pen" and (tool.name ~= "Camera" or raised or not tool.borrowed) then
+			thumb(`{left}s`, uses, true)
+		else
+			thumb(if raised then "SNAP" elseif tool.name == "Cover" then (if me:GetAttribute("ToolOn") then "OFF" else "COVER") elseif tool.name == "Pen" then "WRITE" else ACTS[tool.name] or "USE", uses, tool.borrowed and row.uses > 0 and uses == 0)
+		end
 		if camera(tool) then
 			second.Text = (if pad then "LT " elseif mouse then "RIGHT: " else "") .. (if raised then "LOWER" else "RAISE")
 			third.Text = (if pad then "R3 " elseif mouse then "WHEEL: " else "") .. "ZOOM"
 		end
 	elseif belt then
+		thumb("TAKE", 0)
 		use.Text = if mouse then `KEY {Keys.name("KeySlot" .. (me:GetAttribute("KitSlot") or 1))}: TOOL` elseif pad then "RB: TOOL" else "TAKE TOOL"
 	end
 	shorten()
@@ -268,6 +289,18 @@ function Controller.Attach(gui: ScreenGui)
 	second, third = key("RAISE", -60, PhotoController.Toggle), key("ZOOM", -120, function()
 		PhotoController.Zoom()
 	end)
+	useTouch = Hardware.round(gui, "Use", "Use", Thumbs.SIZE, press)
+	lowerTouch = Hardware.round(gui, "Lower", "Down", Thumbs.SIZE, PhotoController.Toggle)
+	zoomTouch = Hardware.round(gui, "Zoom", "Lens", Thumbs.SIZE, function()
+		PhotoController.Zoom()
+	end)
+	for spot, push in { Use = useTouch, Drop = lowerTouch, Sneak = zoomTouch } do
+		push.base.Visible = false
+		Thumbs.place(gui, push.base, spot)
+	end
+	count = Kit.text(useTouch.base, "", 0, 0, 28, 28, 16, Kit.IVORY, Enum.TextXAlignment.Center)
+	count.Name, count.AnchorPoint, count.Position, count.BackgroundColor3, count.BackgroundTransparency, count.ZIndex = "Count", Vector2.new(0.5, 0.5), UDim2.fromScale(0.86, 0.14), Hardware.INK, 0, 8
+	Ui.make("UICorner", { CornerRadius = UDim.new(0.5, 0) }, count)
 	aim = Kit.text(gui, "+\nAIM NET", 0, 0, 92, 48, 18, Kit.IVORY, Enum.TextXAlignment.Center)
 	aim.AnchorPoint, aim.Position = Vector2.new(0.5, 0.25), UDim2.fromScale(0.5, 0.5)
 	local stroke = Instance.new("UIStroke")

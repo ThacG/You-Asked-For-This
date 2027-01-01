@@ -113,12 +113,13 @@ local function build(): ScreenGui
 	local function show()
 		local monster = (State.list("MonsterShift") or {}).owner == player.UserId -- has two buttons of its own there
 		for _, button in buttons do
-			button.base.Visible = not monster and UserInputService.PreferredInput == Enum.PreferredInput.Touch and State.get("Phase") == "Contract" and not GaitController.Covered and not Vehicles.of(player:GetAttribute("Ride")) -- a driver has pedals there
+			button.base.Visible = not monster and UserInputService.PreferredInput == Enum.PreferredInput.Touch and State.get("Phase") == "Contract" and not GaitController.Covered and not player:GetAttribute("Zoom") and not Vehicles.of(player:GetAttribute("Ride")) -- a driver has pedals there
 		end
 	end
 	redraw = show
 	UserInputService:GetPropertyChangedSignal("PreferredInput"):Connect(show)
 	player:GetAttributeChangedSignal("Ride"):Connect(show)
+	player:GetAttributeChangedSignal("Zoom"):Connect(show) -- the camera of a contract has buttons there
 	State.on({ "Phase", "MonsterShift" }, function()
 		show()
 		if State.get("Phase") ~= "Contract" then

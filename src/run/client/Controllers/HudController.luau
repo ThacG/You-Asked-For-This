@@ -557,7 +557,7 @@ local function drawCarry(phase: string)
 	local key = if keys == Enum.PreferredInput.KeyboardAndMouse then `   {Keys.name("KeyDrop")} drops it, {Keys.name("KeySlot" .. math.max(1, slotNow))} puts it away` elseif keys == Enum.PreferredInput.Gamepad then `   {Keys.sign("PadDrop")} drops it` else "   Tap it to put it away"
 	local kit, out = ToolController.Kit() -- borrowed from the rack. It is in the hand when no pocket is in use
 	local tool = if out and kit then Tools.List[kit] else nil
-	held.Visible = (now ~= nil or tool ~= nil) and not both.Visible and phase == "Contract"
+	held.Visible = (now ~= nil or tool ~= nil) and not both.Visible and phase == "Contract" and not player:GetAttribute("Zoom")
 	held.Text = if now then Mutations.rich(RunConfig.Loot[now.kind].name, now.kind, now.m) .. (if loose then key else "") elseif tool then tool.name .. ": " .. string.lower(tool.tip or "") .. (if keys == Enum.PreferredInput.KeyboardAndMouse then `   {Keys.name("KeyDrop")} puts it down` else "") else ""
 	bothName.Text = if burden then prize(burden) else ""
 	local brolly = burden == "Umbrella" -- the two things with a key of their own
@@ -573,7 +573,7 @@ local function drawCarry(phase: string)
 	pointTouch.base.Visible = points and keys == Enum.PreferredInput.Touch
 	;(pointKey.Parent :: Frame).Visible = points and keys ~= Enum.PreferredInput.Touch
 	pointKey.Text = if keys == Enum.PreferredInput.Gamepad then `POINT {Keys.sign("PadMain")}` else `POINT {Keys.name("KeyThird")}`
-	dropTouch.base.Visible = (loose or tool ~= nil) and not watching and not HudController.ShelfOpen and not both.Visible and keys == Enum.PreferredInput.Touch
+	dropTouch.base.Visible = (loose or tool ~= nil) and not watching and not HudController.ShelfOpen and not both.Visible and not player:GetAttribute("Zoom") and keys == Enum.PreferredInput.Touch
 end
 
 -- Bottom: the control desk with END RUN and GO DEEPER. A lamp over each button for everyone who chose it.
@@ -997,7 +997,7 @@ function HudController.Start()
 	Players.LocalPlayer:GetAttributeChangedSignal("AwardsOpen"):Connect(draw)
 	Players.LocalPlayer:GetAttributeChangedSignal("MonsterAward"):Connect(draw)
 	UserInputService:GetPropertyChangedSignal("PreferredInput"):Connect(draw)
-	for _, name in { "Carrying", "Slot", "Holding", "TaskBag", "PerkHands", "Watching", "Kit", "KitSlot", "Glide", "MapOpen", "CanPoint", "Light", "Item1", "Item2", "ItemLeft1", "ItemLeft2", "Skill1", "Skill2" } do
+	for _, name in { "Carrying", "Slot", "Holding", "TaskBag", "PerkHands", "Watching", "Kit", "KitSlot", "Glide", "Zoom", "MapOpen", "CanPoint", "Light", "Item1", "Item2", "ItemLeft1", "ItemLeft2", "Skill1", "Skill2" } do
 		Players.LocalPlayer:GetAttributeChangedSignal(name):Connect(draw)
 	end
 	Keys.follow(draw)

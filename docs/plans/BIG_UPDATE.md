@@ -22,27 +22,27 @@ Thac's list of 2 January 2027, after playing the newest version. It replaces the
 | **Smoother** | | | |
 | 7 | Low gravity: items should fall slowly, not hang in the air | Not looked into | Done, measured in Studio on the moon |
 | 8 | Items drifting in the river or falling from the sky move in jerks | Not looked into | Done, measured on a recording: even steps, no leaps |
-| 9 | Vehicles such as the moon rover: smooth driving, wheels that turn and steer, and a proper screen while driving. Look at how other games do it first | Not looked into | Driving, screen and sliding off rocks work in Studio. Open: wheels that turn on the rover, motor sounds, tractor in Studio |
+| 9 | Vehicles such as the moon rover: smooth driving, wheels that turn and steer, and a proper screen while driving. Look at how other games do it first | Not looked into | Done on the rover: driving, turning wheels and the screen with gas, brake and reverse seen in Studio. Tractor in Studio and motor sounds (made, in the next sound pack) still open |
 | **Changes** | | | |
 | 10 | Announce when somebody presses LEAVE and when time is running out | A message for LEAVE is sent to the others today, but Thac did not notice it. Has to be impossible to miss, with sound | Done, countdown seen in Studio. The plate for LEAVE with a name not yet seen |
 | 11 | Items of the objective use one of the four slots. The party stick uses none today | No bug: on 1 January tools were kept out of the slots on purpose. Thac has changed that for all of them. What needs both hands stays in both hands | Done, seen in Studio |
 | 12 | The torch can always be switched on and off, not only in the dark | Found in the code: the button only exists during a blackout (MoodController) | Done, seen in Studio |
 | 13 | One change to the extras | Details in the private folder on Thac's computer | Built, rule tests pass, needs a new Capsule Run file |
 | **Added on 2 January** | | | |
-| 21 | The tornado looks like a problem, not like a monster. Give it an identity, such as a face | It has a small face on a band (StormController), which nobody notices. Needs a new picture, rated, before anything is built | New character drawn (9.0), being built |
+| 21 | The tornado looks like a problem, not like a monster. Give it an identity, such as a face | It has a small face on a band (StormController), which nobody notices. Needs a new picture, rated, before anything is built | Done: new character with a face, seen in Studio. Its index picture has to be drawn again |
 | 22 | The chocolate river of Candyland carries players and items. The rivers of all other maps do nothing | Every place with flowing water or lava has to be looked at one by one. Still water stays still | Forest, jungle and underwater currents carry people and items. Jungle seen in Studio, forest and underwater not yet |
-| 23 | Things you walk or fall through: the stairs to the second storey of a house, roofs of some houses. Forest, jungle or moon, Thac is not sure. Check collisions thoroughly, on every map | Not looked into. Needs a check that goes over every model of every place, so that it cannot come back | Being worked on |
+| 23 | Things you walk or fall through: the stairs to the second storey of a house, roofs of some houses. Forest, jungle or moon, Thac is not sure. Check collisions thoroughly, on every map | Not looked into. Needs a check that goes over every model of every place, so that it cannot come back | Every place is checked by a test, faults repaired. Some houses still have to be walked in Studio |
 | 24 | Lava hurts for as long as somebody stands in it. It no longer moves them away. Seen in the volcano | Found in the code: 20 health and a jump to the shore (VolcanoActs). Everything else that puts people somewhere else when they touch something has to be looked at too | Done, measured in Studio: 14 health a second, nobody is moved |
-| 25 | Thac gets lost a lot. Finding the way has to be easier | A compass strip below the clock, signs along the way home in every building and at the crossings of the city, a soft light over the capsule outdoors. See [game rules](../GAME_RULES.md#finding-the-way) | Built and tested without Studio. Not seen in Studio, no mark from the gate yet |
+| 25 | Thac gets lost a lot. Finding the way has to be easier | A compass strip below the clock, signs along the way home in every building and at the crossings of the city, a soft light over the capsule outdoors. See [game rules](../GAME_RULES.md#finding-the-way) | Done, seen in Studio. No mark from the gate yet |
 | **New** | | | |
-| 14 | [The red pen](#14-the-red-pen) | Picked by Thac, designed by Claude Code | Open |
-| 15 | [Secret word pairs](#15-secret-word-pairs) | Picked by Thac, designed by Claude Code | Open |
-| 16 | [The excuse form](#16-the-excuse-form) | Picked by Thac, who set the rules: one for the crew, once per run, a good one lets them go on | Being built |
-| 17 | [The target writes a review](#17-the-target-writes-a-review) | Picked by Thac, designed by Claude Code. Numbers are proposals | Being built |
-| 18 | [Items, abilities and what levels unlock](#18-items-abilities-and-levels) | Asked for by Thac, designed by Claude Code. Numbers are proposals | System and first four being built |
-| 26 | More in the shop, and cosmetics that unlock by level like items and abilities | Asked for by Thac, see [section 18](#18-items-abilities-and-levels) | Open |
-| 19 | [Huge monsters](#19-huge-monsters) | Asked for by Thac: the kaiju is nearly alone | Open |
-| 27 | [More modes](#27-more-modes): Quick shift, Monster shift and Story | Picked by Thac on 2 January, designed by Claude Code | Quick shift being built, the others designed |
+| 14 | [The red pen](#14-the-red-pen) | Picked by Thac, designed by Claude Code | Done, written with in Studio by one player. Its model and four sounds are being made |
+| 15 | [Secret word pairs](#15-secret-word-pairs) | Picked by Thac, designed by Claude Code | Rules and code done, rule tests. Pictures being drawn, not yet played |
+| 16 | [The excuse form](#16-the-excuse-form) | Picked by Thac, who set the rules: one for the crew, once per run, a good one lets them go on | Done, form seen in Studio, sounds made. Not yet played with an answer from the AI |
+| 17 | [The target writes a review](#17-the-target-writes-a-review) | Picked by Thac, designed by Claude Code. Numbers are proposals | Done, seen in Studio, sounds made |
+| 18 | [Items, abilities and what levels unlock](#18-items-abilities-and-levels) | Asked for by Thac, designed by Claude Code. Numbers are proposals | System and first four done, seen in Studio and rated, sounds made. Next four being built |
+| 26 | More in the shop, and cosmetics that unlock by level like items and abilities | Asked for by Thac, see [section 18](#18-items-abilities-and-levels) | 40 looks by level, a better compass and ten decorations built. Models of the decorations being made, looks not yet seen in Studio |
+| 19 | [Huge monsters](#19-huge-monsters) | Asked for by Thac: the kaiju is nearly alone | All ten being drawn. Rules for the sandworm, cyclops and haunted house done, their models being built |
+| 27 | [More modes](#27-more-modes): Quick shift, Monster shift and Story | Picked by Thac on 2 January, designed by Claude Code | Quick shift done with one player. Monster shift done with one player, both need two. Story designed |
 | 20 | [New words](#20-new-words-without-an-end) | When nothing else is open, until `/stop` | Open |
 
 ## 14. The red pen

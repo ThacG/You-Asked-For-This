@@ -166,7 +166,7 @@ local function draw(dt: number)
 	local camera = workspace.CurrentCamera
 	local root = me.Character and me.Character.PrimaryPart
 	local on = State.get("Phase") == "Contract" and root ~= nil and camera ~= nil and camera.CameraType ~= Enum.CameraType.Scriptable
-		and me:GetAttribute("Sheltered") ~= true and me:GetAttribute("Watching") == nil and Settings.of(me, "Compass") ~= false
+		and me:GetAttribute("Sheltered") ~= true and me:GetAttribute("Watching") == nil and not me:GetAttribute("Zoom") and Settings.of(me, "Compass") ~= false
 	board.Visible = on
 	if not on or not root then
 		table.clear(shown)
