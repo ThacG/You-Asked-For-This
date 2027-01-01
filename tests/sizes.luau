@@ -9,7 +9,7 @@ return function(maps: { [string]: any }, creatures: any, Smash: any, Fit: any, h
 	end
 	table.sort(names)
 	-- The newest stand at the end, so that everybody else stays in the group and on the map they were tried on
-	for _, new in { "Loafer", "Snowman", "Tiger", "Gingerbread", "Gnome", "Tornado", "Octopus", "Frog", "Grandma", "Crocodile", "Santa", "Rat" } do
+	for _, new in { "Loafer", "Snowman", "Tiger", "Gingerbread", "Gnome", "Tornado", "Octopus", "Frog", "Grandma", "Crocodile", "Santa", "Rat", "Baby", "Elephant", "Troll", "GiantCrab", "Bat", "Nutcracker", "Noob" } do
 		table.remove(names, table.find(names, new))
 		table.insert(names, new)
 	end

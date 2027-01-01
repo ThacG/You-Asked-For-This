@@ -12,7 +12,7 @@ function RunText.clock(seconds: number): string
 end
 
 -- What things are called on screens and paper, when that is not their id.
-RunText.Names = { Backrooms = "Back office", Station = "Space station", IceCream = "Ice cream", NestEgg = "Egg", ToyCar = "Toy car", LuckyBlock = "Lucky block", TrafficLight = "Traffic light" } :: { [string]: string }
+RunText.Names = { Backrooms = "Back office", Station = "Space station", IceCream = "Ice cream", NestEgg = "Egg", ToyCar = "Toy car", LuckyBlock = "Lucky block", TrafficLight = "Traffic light", GiantCrab = "Giant crab" } :: { [string]: string }
 RunText.Other = nil :: { [string]: string }? -- what this one contract calls them instead, from sheet.extra
 function RunText.name(id: string): string
 	return (RunText.Other and RunText.Other[id]) or RunText.Names[id] or id
@@ -227,6 +227,33 @@ RunText.Notices = {
 	Snapped = { "SNAP", "That was not a log.", "danger" },
 	Listed = { "ON THE LIST", "He is checking it twice.", "info" },
 	Nibbled = { "NIBBLED", "Something ran over your shoe.", "info" },
+	Hugged = { "GROUP HUG", "It lets go in five seconds.", "warn" },
+	Trampled = { "EXCUSE ME", "The elephant did not look.", "danger" },
+	Tolled = { "NO TICKET", "You owe him two things now.", "danger" },
+	Snipped = { "SNIP", "It only reaches sideways.", "danger" },
+	Echoed = { "FOUND YOU", "Stand still when the ring comes.", "danger" },
+	Drummed = { "NO RUNNING", "He takes it very seriously.", "danger" },
+	Helped = { "HELPED", "He meant well.", "info" },
+	BabyAsleep = { "SHHH", "It is asleep again.", "good" },
+	ElephantFriend = { "FRIEND", "It carries one heavy thing for you.", "good" },
+	ElephantHeavy = { "TOO LIGHT", "Only heavy things go on its back.", "info" },
+	ElephantStranger = { "WHO ARE YOU?", "Feed it first.", "info" },
+	ElephantLoaded = { "LOADED", "It walks to the capsule now.", "good" },
+	ElephantUnloaded = { "DELIVERED", "It is lying by the capsule door.", "good" },
+	TollEmpty = { "NOTHING TO GIVE", "Stand still in front of him.", "info" },
+	TollPaid = { "TOLL PAID", "Everybody may pass for a minute.", "good" },
+	TollMore = { "ONE MORE", "You still owe him something.", "warn" },
+	TollMercy = { "GO ON THEN", "The way is free, but not for long.", "good" },
+	PocketOpen = { "POCKET OPEN", "Your thing fell on the floor.", "warn" },
+	BatFound = { "IT HEARD YOU MOVE", "Stand still. Now.", "danger" },
+	BatFurniture = { "YOU ARE A CHAIR", "Well done. Keep it up.", "good" },
+	Saluted = { "AT EASE", "He marches behind you. Find a lock.", "good" },
+	NotYourGuard = { "NOT YOUR GUARD", "Duck twice in front of him.", "info" },
+	NutCracked = { "CRACKED", "The nutcracker opened it.", "good" },
+	NothingToCrack = { "NO NUT HERE", "Take him to a lock or a crate.", "info" },
+	NoobFriend = { "NEW COLLEAGUE", "Look at a thing and press POINT.", "good" },
+	PointedAt = { "ON IT", "Let us see what comes back.", "good" },
+	PointedNowhere = { "WHICH ONE?", "Look at something light on the floor.", "info" },
 	Naughty = { "NAUGHTY LIST", "Santa took it. Hit his sack.", "warn" },
 	Present = { "A PRESENT", "Empty hands are nice hands.", "good" },
 	SackOpen = { "THE SACK BURST", "Everything rolled out.", "good" },
@@ -597,6 +624,13 @@ RunText.Frog = { Attack = { "RIBBIT!" }, Idle = { "Croak.", "Hop." } }
 RunText.Crocodile = { Attack = { "SNAP!" }, Idle = { "...", "Just a log." } }
 RunText.Santa = { Attack = { "Let me look in your bags." }, Idle = { "Ho ho ho.", "Who has been naughty?" } }
 RunText.Rat = { Idle = { "Squeak." } }
+RunText.Baby = { Stir = { "Mmh?", "Nnn." }, Attack = { "WAAAH!" }, Cry = { "WAAAH!", "UP! UP!" }, Lullaby1 = { "Mmm." }, Lullaby2 = { "*yawn*" }, Asleep = { "Zzz." } }
+RunText.Elephant = { Spot = { "Oh. Shopping?" }, Attack = { "Excuse me, wall." }, Friend = { "I will remember this." }, Done = { "There you go." }, Idle = { "Hmm, peanuts." } }
+RunText.Troll = { Ask = { "TOLL!", "ONE THING." }, Attack = { "NO TICKET!" }, Paid = { "PLEASURE DOING BUSINESS." }, More = { "AND ANOTHER." }, Sigh = { "Oh, go on then." } }
+RunText.GiantCrab = { Attack = { "ROUND WE GO!", "SIDEWAYS!" }, Idle = { "Mind the drawers." } }
+RunText.Bat = { Ping = { "eek?" }, Attack = { "THAT MOVED!" }, Furniture = { "Oh. A chair." } }
+RunText.Nutcracker = { Salute = { "SIR!", "MADAM!" }, Attack = { "NO RUNNING!" }, Crack = { "CRACK!" }, Dismissed = { "Back to my round." } }
+RunText.Noob = { Friend = { "Hi! First day!", "Are you my boss?" }, Attack = { "What does this do?", "Oops!" }, PickUp = { "Found one!" }, Done = { "Is this right?", "Delivery!" }, Wrong = { "It looked like this." }, Nod = { "On it!" }, Huh = { "Which one?" }, Idle = { "Where is the toilet?" } }
 RunText.Grandma = { Ask = { "Give me your arm, dear?" }, Tut = { "Tut. Young people." }, Attack = { "MIND YOUR MANNERS!" }, Idle = { "Lovely weather.", "Where did I put my glasses?" } }
 RunText.Snowman = { Spot = { "SNOW TIME!" }, Attack = { "SNOWBALL!" }, Melt = { "Oh. Puddle." }, Idle = { "Just a snowman.", "Lovely and cold.", "Nothing to see here." } }
 RunText.Loafer = { Idle = { "Mm.", "This is my spot.", "No rush." }, Sniff = { "Snack?" }, Munch = { "Munch. Munch." } }
@@ -683,6 +717,13 @@ RunText.MonsterTips = {
 	Crocodile = { "A log with eyes is no log.", "Stay six steps away.", "Jump over it.", "On land it soon lies down." },
 	Santa = { "He takes from the fullest bags.", "Empty hands get a present.", "Drop something beside his sack.", "A tool hit empties it too." },
 	Rat = { "They carry loot to their nest.", "Run, and they scatter.", "Follow one to find the pile.", "A torch scares them in the dark." },
+	Baby = { "It sleeps. Loud noises wake it.", "Three loud noises and it crawls.", "Duck beside it, slowly, three times.", "A hug lasts five seconds. Then run." },
+	Elephant = { "It follows whoever carries things.", "It walks through walls. Mind your head.", "Put food down and it is your friend.", "A friend carries one heavy thing home." },
+	Troll = { "Any one thing pays for the whole crew.", "Do not squeeze past. That costs two.", "Nothing to give? Stand still and wait.", "Monsters have to pay too." },
+	GiantCrab = { "It only runs sideways.", "Stand right in front of its nose.", "It turns for three seconds first.", "A snip opens one pocket." },
+	Bat = { "Stand still when the ring comes past.", "It cannot see you, or your torch.", "A ring comes every four seconds.", "Found? Freeze and it thinks again." },
+	Nutcracker = { "Never run where he can see you.", "Duck twice in front of him. He salutes.", "He opens one lock for you.", "He only turns on the beat." },
+	Noob = { "Duck or say hello and he follows you.", "Point at a thing and he fetches it.", "He brings things home. Sometimes.", "He is loud. He means well." },
 	Grandma = { "Hold E and give her your arm.", "Walk her to a seat. She pays in biscuits.", "Do not run past her.", "Three times ignored: the handbag." },
 	Gingerbread = { "A line on the floor? Step off it sideways.", "It cannot turn while it runs.", "Make it hit a wall. It falls to crumbs.", "Wet floor makes it slow." },
 	Gnome = { "Turn round. It runs when you look at it.", "It goes for your shoelaces from behind.", "A friend holds E to untie you.", "Alone, you are free after 6 seconds." },

@@ -38,6 +38,7 @@ local Trades = require(game:GetService("ReplicatedStorage").Run.Trades)
 
 local NerveService = require(script.Parent.NerveService)
 local Ailments = require(game:GetService("ReplicatedStorage").Run.Ailments)
+local VisitorService = require(script.Parent.VisitorService)
 local Volcano = require(game:GetService("ReplicatedStorage").Run.Volcano)
 local DepthPieces = require(game:GetService("ReplicatedStorage").Run.DepthPieces)
 local CreatureService = {}
@@ -283,6 +284,7 @@ end
 
 function CreatureService.Unload()
 	scene = nil
+	VisitorService.Unload()
 	table.clear(last)
 	table.clear(looks)
 end
@@ -600,6 +602,7 @@ function CreatureService.Bring(want: Size, seed: number, extra: boolean?)
 			local own = animal.world :: any
 			own.claims, own.nest = shared.claims, shared.nest
 		end
+		VisitorService.Bring(new, animal, i == 1 and not extra)
 		animal.thinkAt = THINK * i / (count + 1) -- they take turns thinking
 		animal.model.Parent = map.folder
 		table.insert(new.hunters, animal)
@@ -1017,6 +1020,22 @@ function CreatureService.Looks(player: Player, yaw: any)
 	end
 end
 
+-- Somebody points something out to whoever listens to them. Where they look is what the server knows, never what a client claims.
+function CreatureService.Point(player: Player): boolean
+	local x, z = CreatureService.Facing(player)
+	return VisitorService.Point(scene, player, x, z)
+end
+
+-- Which way somebody looks, in map space.
+function CreatureService.Facing(player: Player): (number, number)
+	local root, seen = Body.root(player), looks[player]
+	if seen and os.clock() - seen.at < 0.7 then
+		return seen.x, seen.z
+	end
+	local look = if root then CapsuleService.Threshold:VectorToObjectSpace(root.CFrame.LookVector) else Vector3.zero
+	return -look.X, look.Z
+end
+
 -- Has a target got a brain of its own yet?
 function CreatureService.Knows(target: string): boolean
 	return TARGETS[target] ~= nil
@@ -1132,7 +1151,9 @@ end
 local function events(animal: Animal)
 	local mind = animal.mind
 	for _, event in mind.events :: { any } do
-		if event[1] == "Ate" then
+		if scene and mind.kind and VisitorService.Event(scene, animal, event) then
+			continue
+		elseif event[1] == "Ate" then
 			StorageService.Eat(event[2])
 		elseif event[1] == "Knock" then -- a paw, and something falls
 			SmashService.Knock(event[2], math.sin(mind.yaw), math.cos(mind.yaw), mind)
@@ -1285,6 +1306,7 @@ local function think(now: Scene, animal: Animal)
 		end
 		;(world :: any).heat = all
 	end
+	VisitorService.Think(now, animal)
 	if mind.kind and mind.kind.own == "Rat" then
 		local prizes = {}
 		for _, one in StorageService.Lying() do
@@ -1485,7 +1507,7 @@ local function step(now: Scene)
 				hunter.mind.floats, hunter.mind.over = nil, 0
 			end
 		end
-		if hunter.mind.kind and (hunter.mind.kind.own == "Ginger" or hunter.mind.kind.own == "Frog") then -- every screen draws his line, and the tongue
+		if hunter.mind.kind and (hunter.mind.kind.own == "Ginger" or hunter.mind.kind.own == "Frog" or hunter.mind.kind.own == "Crab") then -- every screen draws his line, and the tongue
 			local mind = hunter.mind
 			local line = if (mind.mode == "Windup" or mind.mode == "Charge") and mind.to then now.map.place(Vector3.new(mind.to.x, 0, mind.to.z)).Position else nil
 			hunter.model:SetAttribute("Line", line)
@@ -1501,6 +1523,7 @@ local function step(now: Scene)
 			end
 		end
 		hunter.struck = nil
+		VisitorService.Step(now, hunter, helpless)
 		if helpless then
 			hunter.mind.paw = nil
 			continue
@@ -1523,6 +1546,7 @@ local function step(now: Scene)
 		end
 		if NerveService.Down(hunter) then
 			letGo(now, hunter)
+			VisitorService.Empty(now, hunter)
 			dropArms(hunter) -- beaten, so it hands everything back
 			continue
 		end
@@ -1566,6 +1590,13 @@ local function step(now: Scene)
 end
 
 function CreatureService.Start()
+	VisitorService.Voice = voice :: any
+	VisitorService.Hit = function(player, why, away, share)
+		if CreatureService.Hit then
+			CreatureService.Hit(player, why, away, share)
+		end
+	end
+	Players.PlayerRemoving:Connect(VisitorService.Forget)
 	SmashService.Noise = function(position, loud, by)
 		CreatureService.Noise("Clatter", position, loud, by)
 		local x, z = toMap(position)

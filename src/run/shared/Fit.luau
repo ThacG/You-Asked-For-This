@@ -87,6 +87,13 @@ Fit.Rows = {
 		Crocodile = { high = 2.5, wide = 4, least = 0.6, needs = "Ground", power = 1 },
 		Santa = { high = 7, wide = 4, least = 0.6, needs = "Ground", power = 1 },
 		Rat = { high = 1.5, wide = 1.5, least = 0.6, needs = "Ground", power = 0 },
+		Baby = { high = 10, wide = 8, least = 0.6, needs = "Ground", power = 1 },
+		Elephant = { high = 9, wide = 6, least = 0.6, needs = "Ground", power = 4 },
+		Troll = { high = 8, wide = 6, least = 0.6, needs = "Ground", power = 2 },
+		GiantCrab = { high = 7, wide = 8, least = 0.6, needs = "Ground", power = 2 },
+		Bat = { high = 5, wide = 5, least = 0.6, power = 0 },
+		Nutcracker = { high = 8, wide = 4, least = 0.6, needs = "Ground", power = 1 },
+		Noob = { high = 5, wide = 4, least = 0.6, needs = "Ground", power = 0 },
 	},
 	Targets = {
 		Chicken = { high = 4.4, wide = 3, least = 0.6, needs = "Ground" },

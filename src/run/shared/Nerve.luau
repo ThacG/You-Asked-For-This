@@ -70,6 +70,13 @@ Nerve.List = {
 	Crocodile = row(96, "Trap", "Slip", "Very small toothbrush", 150, "Only one tooth fits at a time.", "I am a log. Carry on."),
 	Santa = row(90, "Crackers", "Slip", "Crumpled wish list", 151, "Most of it is crossed out.", "I am checking that twice."),
 	Rat = row(50, "Trap", "Furniture", "Tiny cheese voucher", 9, "Expired on Tuesday.", "Squeak to my manager."),
+	Baby = row(78, "Glove", "Furniture", "Spare dummy", 152, "Boiled twice. Still sticky.", "Again! I was nearly asleep."),
+	Elephant = row(125, "Crackers", "Fire", "Peanut on a cushion", 153, "It remembers who ate the others.", "I will remember that."),
+	Troll = row(105, "Slip", "Net", "Toll ticket", 154, "Valid one way. Nobody knows which.", "That will be two things."),
+	GiantCrab = row(94, "Slip", "Trap", "Left sock", 155, "It lived in the second drawer.", "Come round the side and say that."),
+	Bat = row(58, "Horn", "Flash", "Tiny headphones", 156, "Noise cancelling. Ironically.", "I cannot see what you mean."),
+	Nutcracker = row(98, "Furniture", "Glove", "Brass drum key", 157, "Wind until it salutes.", "At ease. I insist."),
+	Noob = row(40, "Horn", "Crackers", "First day badge", 158, "The name is spelled wrong twice.", "Was that the right button?"),
 	Doppelganger = row(68, "Flash", "Slip", "Badge with your photo", 136, "Nobody at the front desk noticed.", "I was about to do that myself."),
 } :: { [string]: typeof(row(0, "", "", "", 0, "", "")) }
 

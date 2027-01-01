@@ -290,6 +290,97 @@ return {
 		style = { warn = 1, arms = 0, bend = 0, hunch = 0, loll = 0, limp = 0, low = -0.04, lunge = 0.3, stride = 1 },
 		sounds = { Idle = { "DoubleGiggle", 0.08, 30 } },
 	},
+	-- Stand-ins until they have models, see "Wave 7 in detail" in docs/plans/MORE_WORDS.md. mood: poses of their own, see the client's Moods.
+	Baby = { -- modelled sitting, legs stretched out to the front
+		rig = "Person", pace = 0.5, mood = "Baby", order = { "Body", "Head", "Jaw", "ArmL", "ArmR", "ForeL", "ForeR", "LegL", "LegR" },
+		joints = {
+			Body = { at = V(0, 1.2, 0) }, Head = { parent = "Body", at = V(0, 5.2, 0) }, Jaw = { parent = "Head", at = V(0, 6.4, 1.6) }, LegL = { at = V(1.3, 1.1, 0.8) }, LegR = { at = V(-1.3, 1.1, 0.8) },
+			ArmL = { parent = "Body", at = V(2, 4.4, 0) }, ArmR = { parent = "Body", at = V(-2, 4.4, 0) }, ForeL = { parent = "ArmL", at = V(3.1, 3.4, 0.4) }, ForeR = { parent = "ArmR", at = V(-3.1, 3.4, 0.4) },
+		},
+		plain = {
+			Body = { one(0, 2.9, 0, 4.6, 4.6, 3.8, "8FB8DE"), one(0, 2.9, 1.95, 3.4, 0.5, 0.1, "FFF4D3") },
+			Head = { one(0, 7.4, 0.1, 4.6, 4.2, 4.2, "F0BE9A"), one(0, 9.7, 0.4, 0.9, 0.6, 1.4, "F2CF5B"), one(1, 7.8, 2.25, 0.6, 0.7, 0.2, "2B2440"), one(-1, 7.8, 2.25, 0.6, 0.7, 0.2, "2B2440") },
+			Jaw = { one(0, 6.4, 2.4, 1.5, 0.9, 0.4, "4B8BD0"), one(0, 6.4, 2.8, 0.7, 0.7, 0.4, "F2CF5B") },
+			ArmL = { one(2.6, 3.9, 0.2, 1.4, 1.6, 1.4, "8FB8DE") }, ArmR = { one(-2.6, 3.9, 0.2, 1.4, 1.6, 1.4, "8FB8DE") },
+			ForeL = { one(3.3, 2.8, 0.6, 1.2, 1.6, 1.2, "F0BE9A") }, ForeR = { one(-3.3, 2.8, 0.6, 1.2, 1.6, 1.2, "F0BE9A") },
+			LegL = { one(1.5, 0.9, 2.4, 1.8, 1.7, 3.6, "8FB8DE"), one(1.5, 1, 4.4, 1.5, 1.7, 0.7, "F0BE9A") }, LegR = { one(-1.5, 0.9, 2.4, 1.8, 1.7, 3.6, "8FB8DE"), one(-1.5, 1, 4.4, 1.5, 1.7, 0.7, "F0BE9A") },
+		},
+		style = { warn = 1.5, arms = -0.8, bend = -0.4, hunch = 0, loll = 0.1, limp = 0, low = -0.04, lunge = 0.6, stride = 0.25 },
+		sounds = { Stir = { "ProblemYawn", 0.5, 60 }, Attack = { "MonkeyScream", 0.7, 130 }, Cry = { "MonkeyScream", 0.7, 130 }, Lullaby1 = { "ThingMumble", 0.4, 40 }, Lullaby2 = { "ProblemYawn", 0.5, 50 }, Asleep = { "ProblemYawn", 0.6, 60 } },
+	},
+	Elephant = { -- the trunk is its jaw, and the vest on its back is where the load goes
+		rig = "Person", pace = 0.45, mood = "Elephant", order = { "Body", "Head", "Jaw", "ArmL", "ArmR", "LegL", "LegR" },
+		joints = {
+			Body = { at = V(0, 3.6, 0) }, Head = { parent = "Body", at = V(0, 6, 2.8) }, Jaw = { parent = "Head", at = V(0, 5.2, 4.9) },
+			ArmL = { at = V(1.4, 3.4, 1.9) }, ArmR = { at = V(-1.4, 3.4, 1.9) }, LegL = { at = V(1.4, 3.4, -2) }, LegR = { at = V(-1.4, 3.4, -2) },
+		},
+		plain = {
+			Body = { one(0, 5, -0.2, 4.4, 4, 6.6, "8C93A0"), one(0, 6.2, -0.2, 4.7, 2.2, 3.4, "F2CF5B"), one(0, 4.6, -3.7, 0.3, 2, 0.3, "767D8A") },
+			Head = { one(0, 6.2, 4, 3, 3, 2.6, "8C93A0"), one(2.3, 6.3, 3.3, 2, 2.8, 0.3, "A3A9B5"), one(-2.3, 6.3, 3.3, 2, 2.8, 0.3, "A3A9B5"), one(0, 7.4, 5.35, 1, 0.7, 0.2, "C9A24B"), one(0.9, 4.8, 5.4, 0.3, 0.3, 1.4, "F4F0E0"), one(-0.9, 4.8, 5.4, 0.3, 0.3, 1.4, "F4F0E0") },
+			Jaw = { one(0, 3.9, 5.5, 0.9, 3.2, 0.9, "8C93A0"), one(0, 2.2, 5.8, 0.7, 0.7, 1.2, "8C93A0") },
+			ArmL = { one(1.4, 1.7, 1.9, 1.4, 3.4, 1.4, "767D8A") }, ArmR = { one(-1.4, 1.7, 1.9, 1.4, 3.4, 1.4, "767D8A") }, LegL = { one(1.4, 1.7, -2, 1.4, 3.4, 1.4, "767D8A") }, LegR = { one(-1.4, 1.7, -2, 1.4, 3.4, 1.4, "767D8A") },
+		},
+		style = { warn = 1, arms = 0, bend = 0, hunch = 0, loll = 0.05, limp = 0, low = -0.04, lunge = 0.6, stride = 0.45 },
+		sounds = { Attack = { "SmashWall", 0.5, 90 }, Spot = { "GooseHonk", 0.4, 80 }, Friend = { "GooseHonk", 0.6, 90 }, Done = { "LootThud", 0.7, 70 }, Step = { "DinosaurStep", 0.35, 70 } },
+	},
+	Troll = { -- modelled sitting. His right hand is the one that is held out
+		rig = "Person", pace = 0.5, mood = "Troll", order = { "Body", "Head", "Jaw", "ArmL", "ArmR", "ForeL", "ForeR", "LegL", "LegR" },
+		joints = {
+			Body = { at = V(0, 1.2, 0) }, Head = { parent = "Body", at = V(0, 4.9, 0.4) }, Jaw = { parent = "Head", at = V(0, 5.3, 1) }, LegL = { at = V(1.3, 1.2, 0.6) }, LegR = { at = V(-1.3, 1.2, 0.6) },
+			ArmL = { parent = "Body", at = V(2, 4.2, 0) }, ArmR = { parent = "Body", at = V(-2, 4.2, 0) }, ForeL = { parent = "ArmL", at = V(2.7, 2.8, 0.3) }, ForeR = { parent = "ArmR", at = V(-2.7, 2.8, 0.3) },
+		},
+		plain = {
+			Body = { one(0, 2.9, 0, 4.2, 3.8, 3.2, "6B8E4E"), one(0, 3, 1.8, 1.4, 1, 0.8, "B5573E") },
+			Head = { one(0, 6.2, 0.6, 2.8, 2.4, 2.6, "7FA35C"), one(0, 5.9, 2.2, 0.7, 1.1, 0.9, "8FB36A"), one(0, 7.6, 0.6, 2.6, 0.7, 2.6, "3C4A78"), one(0, 7.3, 2, 2.2, 0.2, 0.8, "2B2440"), one(1.4, 4.9, -0.6, 0.7, 0.6, 0.7, "D95B4A") },
+			Jaw = { one(0, 5, 1.2, 2.4, 0.6, 1.8, "6B8E4E"), one(0.7, 5.5, 2, 0.3, 0.5, 0.3, "F4F0E0"), one(-0.7, 5.5, 2, 0.3, 0.5, 0.3, "F4F0E0") },
+			ArmL = { one(2.5, 3.5, 0.1, 1.2, 1.8, 1.2, "6B8E4E") }, ArmR = { one(-2.5, 3.5, 0.1, 1.2, 1.8, 1.2, "6B8E4E") }, ForeL = { one(2.8, 2, 0.5, 1.2, 1.8, 1.3, "7FA35C") }, ForeR = { one(-2.8, 2, 0.5, 1.2, 1.8, 1.3, "7FA35C") },
+			LegL = { one(1.4, 0.9, 2, 1.5, 1.6, 3.2, "6B8E4E"), one(1.4, 1, 3.8, 1.6, 2, 0.8, "7FA35C") }, LegR = { one(-1.4, 0.9, 2, 1.5, 1.6, 3.2, "6B8E4E"), one(-1.4, 1, 3.8, 1.6, 2, 0.8, "7FA35C") },
+		},
+		style = { warn = 1, arms = -0.3, bend = -0.3, hunch = 0, loll = 0.1, limp = 0, low = -0.04, lunge = 0.8, stride = 0.2 },
+		sounds = { Ask = { "DoorKnock", 0.6, 70 }, Attack = { "BearRoar", 0.5, 100 }, Paid = { "CoinJingle", 0.7, 80 }, More = { "CoinJingle", 0.5, 60 }, Sigh = { "ProblemYawn", 0.5, 60 } },
+	},
+	GiantCrab = { -- the chest of drawers is its body. Claws are arms, the two legs are the front pairs
+		rig = "Person", pace = 0.9, mood = "Crab", order = { "Body", "Head", "Jaw", "ArmL", "ArmR", "ForeL", "ForeR", "LegL", "LegR" },
+		joints = {
+			Body = { at = V(0, 1.6, 0) }, Head = { parent = "Body", at = V(0, 2.4, 1.6) }, Jaw = { parent = "Body", at = V(0, 5, 1.2) }, LegL = { at = V(1.8, 1.6, 0) }, LegR = { at = V(-1.8, 1.6, 0) },
+			ArmL = { parent = "Body", at = V(2, 2.2, 1.2) }, ArmR = { parent = "Body", at = V(-2, 2.2, 1.2) }, ForeL = { parent = "ArmL", at = V(3.6, 2.6, 1.8) }, ForeR = { parent = "ArmR", at = V(-3.6, 2.6, 1.8) },
+		},
+		plain = {
+			Body = { one(0, 1.7, 0.2, 4.4, 1.4, 3.4, "C4432F"), one(0, 4.4, -0.4, 3.8, 4, 2.8, "9A6B43"), one(0, 3.6, 1.05, 3.2, 0.9, 0.2, "B98757") },
+			Jaw = { one(0, 5.2, 1.4, 3.2, 0.9, 1.2, "B98757"), one(0.5, 5.8, 1.7, 1, 0.5, 0.6, "F4F9FF") },
+			Head = { one(0.5, 3, 1.9, 0.3, 1.2, 0.3, "C4432F"), one(-0.5, 3, 1.9, 0.3, 1.2, 0.3, "C4432F"), one(0.5, 3.8, 1.9, 0.6, 0.6, 0.6, "F4F9FF"), one(-0.5, 3.8, 1.9, 0.6, 0.6, 0.6, "F4F9FF") },
+			ArmL = { one(2.9, 2.4, 1.5, 1.8, 0.8, 0.8, "C4432F") }, ArmR = { one(-2.9, 2.4, 1.5, 1.8, 0.8, 0.8, "C4432F") }, ForeL = { one(4, 3.2, 2.2, 1.3, 2, 1, "D95B4A") }, ForeR = { one(-4, 3.2, 2.2, 1.3, 2, 1, "D95B4A") },
+			LegL = { one(2.9, 0.8, -0.2, 2, 0.5, 0.5, "A83725"), one(2.9, 0.8, 0.8, 2, 0.5, 0.5, "A83725"), one(3.8, 0.4, 0.3, 0.4, 0.9, 1.6, "A83725") }, LegR = { one(-2.9, 0.8, -0.2, 2, 0.5, 0.5, "A83725"), one(-2.9, 0.8, 0.8, 2, 0.5, 0.5, "A83725"), one(-3.8, 0.4, 0.3, 0.4, 0.9, 1.6, "A83725") },
+		},
+		style = { warn = 3, arms = 0, bend = 0, hunch = 0, loll = 0.05, limp = 0, low = -0.04, lunge = 1, stride = 0.5 },
+		sounds = { Attack = { "SpiderHiss", 0.6, 90 }, Idle = { "SpiderStep", 0.25, 45 } },
+	},
+	Bat = { -- wings are arms, wing tips are forearms. Upside down it is the same model, turned over
+		rig = "Person", pace = 1.6, mood = "Bat", order = { "Body", "Head", "Jaw", "ArmL", "ArmR", "ForeL", "ForeR", "LegL", "LegR" },
+		joints = {
+			Body = { at = V(0, 2, 0) }, Head = { parent = "Body", at = V(0, 2.9, 0) }, Jaw = { parent = "Head", at = V(0, 3.3, 0.7) }, LegL = { parent = "Body", at = V(0.4, 1.1, 0) }, LegR = { parent = "Body", at = V(-0.4, 1.1, 0) },
+			ArmL = { parent = "Body", at = V(0.8, 2.6, 0) }, ArmR = { parent = "Body", at = V(-0.8, 2.6, 0) }, ForeL = { parent = "ArmL", at = V(2.5, 2.7, 0) }, ForeR = { parent = "ArmR", at = V(-2.5, 2.7, 0) },
+		},
+		plain = {
+			Body = { one(0, 2, 0, 1.9, 2, 1.6, "7A4FA3") },
+			Head = { one(0, 3.7, 0.1, 1.9, 1.6, 1.6, "8C5FB8"), one(0.9, 5, 0, 0.8, 1.6, 0.3, "F0A0B8"), one(-0.9, 5, 0, 0.8, 1.6, 0.3, "F0A0B8"), one(1.1, 3.8, 0, 0.5, 0.9, 0.9, "F2CF5B"), one(-1.1, 3.8, 0, 0.5, 0.9, 0.9, "F2CF5B") },
+			Jaw = { one(0, 3.2, 0.95, 0.8, 0.3, 0.3, "5A3880"), one(0.25, 3.1, 1.1, 0.15, 0.3, 0.1, "F4F9FF"), one(-0.25, 3.1, 1.1, 0.15, 0.3, 0.1, "F4F9FF") },
+			ArmL = { one(1.7, 2.3, 0, 1.8, 1.8, 0.15, "5A3880") }, ArmR = { one(-1.7, 2.3, 0, 1.8, 1.8, 0.15, "5A3880") }, ForeL = { one(3.2, 2.4, 0, 1.6, 1.5, 0.15, "6B4592") }, ForeR = { one(-3.2, 2.4, 0, 1.6, 1.5, 0.15, "6B4592") },
+			LegL = { one(0.4, 0.7, 0, 0.3, 0.8, 0.3, "5A3880") }, LegR = { one(-0.4, 0.7, 0, 0.3, 0.8, 0.3, "5A3880") },
+		},
+		style = { warn = 0.8, arms = 0, bend = 0, hunch = 0, loll = 0, limp = 0, low = -0.04, lunge = 1, stride = 0 },
+		sounds = { Ping = { "RabbitSqueak", 0.4, 70 }, Attack = { "BatsSwarm", 0.6, 80 }, Furniture = { "ThingMumble", 0.4, 40 } },
+	},
+	Nutcracker = { -- a stiff wooden man. The drum hangs at his left side and belongs to the body
+		rig = "Person", pace = 0.75, mood = "Nutcracker", order = LIMBS, plain = figure("E8B98C", "2F8F8A", "F4F0E0"),
+		joints = PERSON, style = { warn = 1.2, arms = -0.2, bend = -0.1, hunch = -0.05, loll = 0, limp = 0, lunge = 0.9, stride = 1 },
+		sounds = { Beat = { "DoorKnock", 0.25, 60 }, Salute = { "ClownStep", 0.6, 60 }, Attack = { "TeacherWhistle", 0.7, 150 }, Crack = { "SmashWood", 0.8, 90 }, Dismissed = { "DoorKnock", 0.4, 50 } },
+	},
+	Noob = { -- round, blue and keen. The backpack belongs to the body, the map to the left forearm
+		rig = "Person", pace = 1.1, mood = "Noob", order = LIMBS, plain = figure("5B9BD5", "5B9BD5", "E08A3C"),
+		joints = PERSON, style = { warn = 1, arms = -0.5, bend = -0.8, hunch = 0, loll = 0.25, limp = 0, lunge = 0.6, stride = 0.9, bounce = 0.5 },
+		sounds = { Friend = { "DoubleGiggle", 0.5, 60 }, Attack = { "SurpriseBeep", 0.7, 90 }, PickUp = { "LootThud", 0.5, 50 }, Done = { "SurpriseChime", 0.5, 60 }, Wrong = { "SurpriseJam", 0.5, 60 }, Nod = { "DoubleGiggle", 0.4, 50 }, Huh = { "ThingMumble", 0.5, 50 }, Idle = { "ThingMumble", 0.3, 45 } },
+	},
 	Snowman = { -- stand-in until it has a model. Three balls of snow, the bottom one rolls, see CreatureController.
 		rig = "Person", pace = 0.45, shy = true, order = { "Ball", "Body", "Head", "ArmL", "ArmR" },
 		joints = {

@@ -798,6 +798,10 @@ local function onRequest(player: Player, action: any, first: any, second: any, t
 		StorageService.Move(player, first, second, third)
 	elseif action == "StoreAll" then
 		StorageService.StoreAll(player, first)
+	elseif action == "Point" then -- at whatever they look at. Nothing comes with it, so there is nothing to believe
+		if not TrickService.Point(player) then
+			CreatureService.Point(player)
+		end
 	elseif action == "Spread" then
 		TrickService.Toggle(player)
 	elseif action == "Drop" then

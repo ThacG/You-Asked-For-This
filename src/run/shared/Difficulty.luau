@@ -20,11 +20,11 @@ Difficulty.List = {
 	-- How hard it is to get away from, and what being caught costs. In its usual size.
 	Monster = {
 		Loafer = 1,
-		Goose = 2, Gnome = 2, Santa = 2,
+		Goose = 2, Gnome = 2, Santa = 2, Noob = 2,
 		Zombie = 3, Slime = 3, Teacher = 3, Gingerbread = 3, Rat = 3, Grandma = 3,
-		Skeleton = 4, Mummy = 4, Pirate = 4, Scarecrow = 4, Frog = 4,
-		Dinosaur = 5, Ghost = 5, Clown = 5, Spider = 5, Robot = 5, Bear = 5, Bees = 5, Brainrot = 5, Snowman = 5, Tiger = 5,
-		Shark = 6, Vampire = 6, Alien = 6, Witch = 6, Gorilla = 6, Snake = 6, Doppelganger = 6, Octopus = 6, Crocodile = 6,
+		Skeleton = 4, Mummy = 4, Pirate = 4, Scarecrow = 4, Frog = 4, Baby = 4,
+		Dinosaur = 5, Ghost = 5, Clown = 5, Spider = 5, Robot = 5, Bear = 5, Bees = 5, Brainrot = 5, Snowman = 5, Tiger = 5, Troll = 5, GiantCrab = 5, Bat = 5,
+		Shark = 6, Vampire = 6, Alien = 6, Witch = 6, Gorilla = 6, Snake = 6, Doppelganger = 6, Octopus = 6, Crocodile = 6, Elephant = 6, Nutcracker = 6,
 		Statue = 7, Werewolf = 7, Wizard = 7, Yeti = 7, Tornado = 7,
 		Ninja = 8, Dragon = 8, Devil = 8,
 		Kaiju = 10,

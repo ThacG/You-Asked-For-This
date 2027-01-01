@@ -762,6 +762,29 @@ local function runLine(animal: Animal, feet: CFrame)
 	line.CFrame = CFrame.lookAt(start + flat / 2, start + flat)
 end
 
+-- The ring of a bat's squeak: light that runs over the floor, and through walls. The server says when it began, see Kinds.Bat.
+local RING = { pace = 40, far = 60 }
+local function ringOf(animal: Animal, feet: CFrame)
+	local began = animal.model:GetAttribute("Ring") :: number?
+	local wide = if began then (workspace:GetServerTimeNow() - began) * RING.pace else 0
+	local ring = animal.model:FindFirstChild("Ring") :: CylinderHandleAdornment?
+	if not began or wide <= 0 or wide > RING.far then
+		if ring then
+			ring:Destroy()
+		end
+		return
+	end
+	if not ring then
+		local new = Instance.new("CylinderHandleAdornment")
+		new.Name, new.Color3, new.Height, new.Adornee = "Ring", Color3.fromHex("BFE9FF"), 1.6, workspace.Terrain
+		new.Parent, ring = animal.model, new
+	end
+	local one = ring :: CylinderHandleAdornment
+	one.Radius, one.InnerRadius = wide, math.max(0, wide - 1.4)
+	one.Transparency = 0.25 + 0.6 * wide / RING.far
+	one.CFrame = CFrame.new(feet.Position + Vector3.yAxis * 0.6) * CFrame.Angles(math.pi / 2, 0, 0)
+end
+
 local function draw(animal: Animal, dt: number)
 	local last = animal.mode
 	local mode = animal.model:GetAttribute("Mode") :: string
@@ -926,8 +949,10 @@ local function draw(animal: Animal, dt: number)
 	if animal.art.beak then
 		haul(animal, world, placed)
 	end
-	if animal.kind == "Gingerbread" or animal.kind == "Frog" then
+	if animal.kind == "Gingerbread" or animal.kind == "Frog" or animal.kind == "GiantCrab" then
 		runLine(animal, feet)
+	elseif animal.kind == "Bat" then
+		ringOf(animal, feet)
 	end
 	local gold = ((animal.model:GetAttribute("Gilded") or 0) :: number) > workspace:GetServerTimeNow()
 	if gold ~= (animal.gold ~= nil) then -- a golden statue for a moment
@@ -996,7 +1021,7 @@ local function draw(animal: Animal, dt: number)
 end
 
 -- A charge throws you. The server took the health already, the push is only for the feeling.
-local THROWS = { Charge = 1, Kicked = 1, Flushed = 0.95, Slipped = 0.6, RunOver = 1.35, Quaked = 0.7, Hurled = 0.8, Handbagged = 1.3, Draught = 0.45, Sneezed = 0.5, Blown = 0.45, HandDried = 0.85 } :: { [string]: number }
+local THROWS = { Charge = 1, Kicked = 1, Flushed = 0.95, Slipped = 0.6, RunOver = 1.35, Quaked = 0.7, Hurled = 0.8, Handbagged = 1.3, Draught = 0.45, Sneezed = 0.5, Blown = 0.45, HandDried = 0.85, Tolled = 1.35, Trampled = 0.7, Drummed = 0.6 } :: { [string]: number }
 local function thrown(away: Vector3, force: number)
 	local character = Players.LocalPlayer.Character
 	local root = character and character:FindFirstChild("HumanoidRootPart") :: BasePart?

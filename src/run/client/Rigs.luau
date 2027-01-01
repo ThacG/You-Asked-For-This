@@ -4,6 +4,8 @@
 -- An animal here has mode, since, clock, phase, say, art, still and seed.
 local BeastRigs = require(script.Parent:WaitForChild("BeastRigs"))
 
+local moods = require(script.Parent:WaitForChild("Moods"))
+
 local Rigs = {}
 
 export type Pose = { [string]: number } -- radians and studs. tall: squash and stretch, 1 is normal
@@ -181,6 +183,9 @@ function Person.pose(animal: any, speed: number): Pose
 	elseif mode == "Won" then
 		pose.lean, pose.head, pose.jaw, pose.lift = -0.15, -0.3, 0.2 + math.max(0, sin(t * 13)) * 0.35, abs(sin(t * 6.5)) * 0.18
 		pose.armL, pose.armR, pose.wideL, pose.wideR, pose.foreL, pose.foreR = -0.5, -0.5, 0.35, 0.35, -1.5, -1.5
+	end
+	if animal.art.mood then
+		moods(pose, animal, s, t)
 	end
 	if style.quad and speed > 6 and (mode == "Chase" or mode == "Track") then -- on all fours it is faster
 		pose.lean, pose.low, pose.head, pose.look = 1.12, 0.35, if mode == "Track" then -0.35 + sin(t * 11) * 0.05 else -0.75, if mode == "Track" then sin(t * 3) * 0.4 else 0

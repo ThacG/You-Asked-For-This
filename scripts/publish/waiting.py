@@ -9,7 +9,7 @@ import re
 BOOKS = {"City": "Town", "Graveyard": "Graveyard", "Cavern": "Cavern", "Farm": "Farm", "Museum": "Museum", "Castle": "Keep", "Arctic": "Arctic", "Circus": "Fair", "Hotel": "Hotel", "Candyland": "Candy", "Volcano": "Volcano", "Underwater": "Underwater", "Moon": "Moon"}
 HELD: tuple[str, ...] = ()
 PLACES = {p: BOOKS[p] for p in HELD}
-MONSTERS: list[str] = []
+MONSTERS: list[str] = ["Baby", "Elephant", "Troll", "GiantCrab", "Bat", "Nutcracker", "Noob"]
 OBJECTIVES: list[str] = []
 TARGETS: list[str] = []
 
