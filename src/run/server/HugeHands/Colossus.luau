@@ -106,8 +106,10 @@ function Hand.show(now: any, beast: any, changed: boolean, host: any)
 	part:SetAttribute("Ladder", host.ground(now, foot.x, foot.z))
 	local rises = mind.mode == "Walk"
 	own.climb.Parent.WorldPosition = host.ground(now, foot.x, foot.z) + Vector3.yAxis * 4
-	own.ear.Parent.WorldPosition = part.Position + Vector3.yAxis * (Huge.Stone.top + 3 + (if rises then Huge.Stone.legs else 0))
-	own.down.Parent.WorldPosition = own.ear.Parent.WorldPosition
+	-- Both lie in front of whoever sits on the bench: the ear where its head begins, the way down where the ladder ends.
+	local up, size = Huge.Stone.top + 2 + (if rises then Huge.Stone.legs else 0), part:GetAttribute("Scale") or 1
+	own.ear.Parent.WorldPosition = part.CFrame:PointToWorldSpace(Vector3.new(7.5, up, 4.5) * size)
+	own.down.Parent.WorldPosition = part.CFrame:PointToWorldSpace(Vector3.new(0, up, 11) * size)
 	local sits = mind.mode == "Still" or mind.mode == "Sleep"
 	own.climb.Enabled = sits or mind.mode == "Walk" or mind.mode == "Hand"
 	local ride = next(mind.riders) ~= nil
@@ -133,9 +135,10 @@ function Hand.hold(_: any, player: Player, hold: any, clock: number)
 	if clock >= hold.placed then
 		hold.placed = clock + 0.3
 		local mode = hold.beast.mind.mode
-		local high = Huge.Stone.top + (if mode == "Walk" then Huge.Stone.legs else 0) + 3
+		local size = hold.beast.part:GetAttribute("Scale") or 1
+		local high = (Huge.Stone.bench + (if mode == "Walk" then Huge.Stone.legs else 0)) * size + 1.7
 		local seat = player.UserId % Huge.Stone.seats;
-		(player.Character :: Model):PivotTo(hold.beast.part.CFrame * CFrame.new((seat - 1.5) * 4, high, 3))
+		(player.Character :: Model):PivotTo(hold.beast.part.CFrame * CFrame.new((1.5 - seat) * Huge.Stone.apart * size, high, 1.6 * size) * CFrame.Angles(0, math.pi, 0))
 	end
 end
 

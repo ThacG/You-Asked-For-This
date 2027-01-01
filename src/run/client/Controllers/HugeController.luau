@@ -15,6 +15,7 @@ local HugeFxCyclops = require(Client:WaitForChild("HugeFxCyclops"))
 local HugeFxHouse = require(Client:WaitForChild("HugeFxHouse"))
 local HugeFxWorm = require(Client:WaitForChild("HugeFxWorm"))
 local MoodController = require(script.Parent:WaitForChild("MoodController"))
+local Poses = require(Client:WaitForChild("Poses"))
 local Sfx = require(Client:WaitForChild("Sfx"))
 
 -- What came after the first three: one module each with its plain blocks, how it moves, and where its guests sit.
@@ -23,6 +24,7 @@ type Body = {
 	draw: (now: any, time: number, dt: number) -> (),
 	changed: ((now: any, mode: string) -> ())?, -- once, when it starts something else
 	seat: ((now: any, player: Player, time: number) -> CFrame?)?, -- where somebody it has is right now
+	pose: Poses.Pose?, -- and how that body is held
 	busy: { [string]: boolean }, -- what it does then is close enough for the music
 	out: string?, -- the sound when it lets somebody go
 	part: ((now: any) -> ())?, -- it is gone
@@ -637,6 +639,15 @@ local function draw(dt: number)
 end
 
 function HugeController.Start()
+	RunService.Stepped:Connect(function()
+		for player, mine in held do -- nobody it has stands there as if they were falling
+			local character, what = player.Character, player:GetAttribute("Swallowed") :: string?
+			local body = if what then BODIES[what] else nil
+			if character and not mine.hidden then
+				Poses.apply(character, if mine.flew then Poses.Ball elseif body and body.pose then body.pose else Poses.Surf, 1)
+			end
+		end
+	end)
 	RunService.PreRender:Connect(draw)
 	Players.PlayerRemoving:Connect(function(player)
 		held[player] = nil

@@ -9,6 +9,7 @@ local Fx = require(Client:WaitForChild("Fx"))
 local GearFx = require(Client:WaitForChild("GearFx"))
 local Huge = require(ReplicatedStorage:WaitForChild("Run"):WaitForChild("Huge"))
 local HugeArt = require(Client:WaitForChild("HugeArt"))
+local Poses = require(Client:WaitForChild("Poses"))
 local Sfx = require(Client:WaitForChild("Sfx"))
 
 local V = Vector3.new
@@ -16,7 +17,7 @@ local GREEN, STEM, GUM, TOOTH, POT, PETAL, FACE, LEAF = "8BC34A", "5B7F34", "B83
 local CHANNEL = "Creatures"
 local STEMS = 5
 
-local Flytrap = { busy = {}, out = "PlantSpit" }
+local Flytrap = { pose = Poses.Hang, busy = {}, out = "PlantSpit" }
 local head: any = {
 	order = { "Pot", "Stem1", "Stem2", "Stem3", "Stem4", "Stem5", "Head", "Jaw", "Leaf1", "Leaf2", "Leaf3" },
 	joints = {

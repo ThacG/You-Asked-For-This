@@ -28,6 +28,21 @@ Poses.Surf = {
 	LeftAnkle = CFrame.Angles(0.4, 0, 0.35), RightAnkle = CFrame.Angles(0.4, 0, -0.35),
 } :: Pose
 
+-- Both arms up, legs together and a little behind.
+Poses.Hang = {
+	Root = CFrame.identity, Waist = CFrame.Angles(0.08, 0, 0), Neck = CFrame.Angles(0.2, 0, 0),
+	LeftHip = CFrame.Angles(-0.25, 0, 0.04), RightHip = CFrame.Angles(0.15, 0, -0.04), LeftKnee = CFrame.Angles(-0.7, 0, 0), RightKnee = CFrame.Angles(-0.4, 0, 0),
+	LeftShoulder = CFrame.Angles(2.95, 0, 0.12), RightShoulder = CFrame.Angles(3.05, 0, -0.12), LeftElbow = CFrame.Angles(0.15, 0, 0), RightElbow = CFrame.Angles(0.1, 0, 0),
+	LeftAnkle = CFrame.Angles(-0.4, 0, 0), RightAnkle = CFrame.Angles(-0.4, 0, 0),
+} :: Pose
+-- On a bench, hands on the knees.
+Poses.Bench = {
+	Root = CFrame.identity, Waist = CFrame.Angles(0.06, 0, 0), Neck = CFrame.Angles(0.05, 0, 0),
+	LeftHip = CFrame.Angles(1.5, 0, -0.06), RightHip = CFrame.Angles(1.5, 0, 0.06), LeftKnee = CFrame.Angles(-1.35, 0, 0), RightKnee = CFrame.Angles(-1.35, 0, 0),
+	LeftShoulder = CFrame.Angles(0.6, 0, -0.05), RightShoulder = CFrame.Angles(0.6, 0, 0.05), LeftElbow = CFrame.Angles(0.45, 0, 0), RightElbow = CFrame.Angles(0.45, 0, 0),
+	LeftAnkle = CFrame.Angles(-0.1, 0, 0), RightAnkle = CFrame.Angles(-0.1, 0, 0),
+} :: Pose
+
 local function jointsOf(character: Model): { { any } }
 	local list = known[character]
 	if not list or #list < 13 then -- parts may still arrive

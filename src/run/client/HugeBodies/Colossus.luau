@@ -10,13 +10,14 @@ local GearFx = require(Client:WaitForChild("GearFx"))
 local Huge = require(ReplicatedStorage:WaitForChild("Run"):WaitForChild("Huge"))
 local HugeArt = require(Client:WaitForChild("HugeArt"))
 local MoodController = require(Client:WaitForChild("Controllers"):WaitForChild("MoodController"))
+local Poses = require(Client:WaitForChild("Poses"))
 local Sfx = require(Client:WaitForChild("Sfx"))
 
 local V = Vector3.new
 local ROCK, DARK, MOSS, WOOD, CLOTH, GOLD, EYE = "8C8A86", "6F6D6A", "6E8F3A", "7A5636", "D9C39A", "E8C45A", "7FF0C4"
 local CHANNEL = "Creatures"
 
-local Colossus = { busy = { Wake = true, Walk = true, Sit = true }, out = "ColossusStep" }
+local Colossus = { pose = Poses.Bench, busy = { Wake = true, Walk = true, Sit = true }, out = "ColossusStep" }
 Colossus.kinds = {
 	Colossus = {
 		order = { "Body", "Head", "Lids", "ArmL", "ArmR", "HandL", "HandR", "LegL", "LegR", "ShinL", "ShinR", "Ladder", "Chest" },
@@ -202,10 +203,10 @@ function Colossus.draw(now: any, time: number, dt: number)
 	end
 end
 
--- On the bench, side by side.
+-- On the bench, side by side, with the view behind it. The bench stands at 25.9 above the ground it sits on, and the body is at 8.
 function Colossus.seat(now: any, player: Player): CFrame?
 	local body = now.own.up
-	return body and body * CFrame.new(((player.UserId % Huge.Stone.seats) - 1.5) * 3.4 * now.scale, 19 * now.scale, -3.4 * now.scale)
+	return body and body * CFrame.new(((player.UserId % Huge.Stone.seats) - 1.5) * Huge.Stone.apart * now.scale, (Huge.Stone.bench - 8) * now.scale + 1.7, -1.6 * now.scale)
 end
 
 return Colossus

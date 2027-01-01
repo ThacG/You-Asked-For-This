@@ -41,7 +41,8 @@ Huge.Stone = { -- the colossus
 	wake = 2.4, sit = 2.4, tread = 1.8, -- seconds of warning
 	beat = 1.9, pace = 13, -- seconds for one step, and how long that is
 	rock = 4.5, lane = 52, speed = 26, warn = 1.7, -- what rolls off it: how wide, how far, how fast, and how long it is announced
-	seats = 4, scratches = 3, window = 10, sleep = 45,
+	seats = 4, apart = 3.2, bench = 25.9, -- how far from each other its guests sit, and how high the bench is while it sits
+	scratches = 3, window = 10, sleep = 45,
 }
 Huge.Plant = { -- the hungry one
 	need = 3, nap = 45, droop = 35, -- so many flowers closed at once, how long one stays closed, and how long all of it sleeps then
