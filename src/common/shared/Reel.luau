@@ -11,7 +11,7 @@
 --   phase   it ends as soon as the run is in another phase than this
 local Reel = {}
 
-Reel.Most = { length = 60, set = 400, shots = 40, lines = 40, sounds = 40, covers = 40, lights = 40 } :: { [string]: number }
+Reel.Most = { length = 60, set = 500, shots = 40, lines = 40, sounds = 40, covers = 40, lights = 40 } :: { [string]: number }
 
 export type Key = { t: number, at: CFrame?, clear: number?, size: Vector3?, color: Color3?, glow: number?, ease: string? }
 -- on: it moves with that row. instead: only there when the model of that row is missing on this device. piece: folder in ReplicatedStorage and

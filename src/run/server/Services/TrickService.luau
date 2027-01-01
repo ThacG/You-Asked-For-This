@@ -211,7 +211,7 @@ local function every(now: Job, look: any, far: number): boolean
 end
 
 local function spawn(now: Job, kind: string, value: number, x: number, z: number)
-	StorageService.Spawn(kind, math.floor(value * now.worth + 0.5), CFrame.new(world(now, x, z) + Vector3.yAxis * (StorageService.High(kind) / 2 - 0.05)) * CFrame.Angles(0, now.random:NextNumber(0, 6.28), 0))
+	StorageService.Spawn(kind, math.floor(value * now.worth + 0.5), CFrame.new(world(now, x, z) + Vector3.yAxis * (StorageService.Tall(kind) / 2 - 0.05)) * CFrame.Angles(0, now.random:NextNumber(0, 6.28), 0))
 end
 
 function loose.Eggs(now, _, look, began) -- every fright costs it an egg

@@ -726,7 +726,7 @@ function StorageService.Step(now: number)
 	end
 end
 
-function StorageService.High(kind: string): number
+function StorageService.Tall(kind: string): number
 	return LootArt.height(kind)
 end
 

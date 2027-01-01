@@ -230,6 +230,12 @@ function Person.turns(animal: any, pose: Pose): ({ [string]: CFrame }, { [string
 		ForeR = turn(pose.foreR, 0, 0),
 		LegL = legL, LegR = legR, ShinL = shinL, ShinR = shinR,
 	}
+	if animal.model and animal.model:GetAttribute("Sits") then -- on a chair: the hips come down, the thighs lie flat
+		local down = CFrame.new(0, -1, 0)
+		bend.Body, bend.LegL, bend.LegR = down * turn(0.06, 0, pose.roll), down * turn(-1.5, 0, 0), down * turn(-1.5, 0, 0)
+		bend.ShinL, bend.ShinR = turn(1.5, 0, 0), turn(1.42, 0, 0)
+		bend.ArmL, bend.ArmR, bend.ForeL, bend.ForeR = turn(-0.45, 0, 0), turn(-0.5, 0, 0), turn(-0.9, 0, 0), turn(-0.8, 0, 0)
+	end
 	if pose.pile > 0.005 then
 		for name, down in heap(animal.art) do
 			bend[name] = (bend[name] or CFrame.identity):Lerp(down, pose.pile)

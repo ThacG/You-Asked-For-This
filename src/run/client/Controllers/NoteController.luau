@@ -24,7 +24,7 @@ local WAITING = 6 -- lines and sheets that may wait for their turn
 -- One after the other at the lower edge, whoever says them and wherever they come from.
 local function speech(): (any) -> ()
 	local gui = Kit.gui("NoteLines", 28)
-	local home = UDim2.new(0.5, 0, 1, -96) -- above the pockets, and above the buttons of a phone
+	local home = UDim2.new(0.5, 0, 1, -110) -- above the pockets, and above the buttons of a phone
 	local strip = make("Frame", { Name = "Line", AnchorPoint = Vector2.new(0.5, 1), Position = home, Size = UDim2.fromOffset(520, 62), BackgroundTransparency = 1, Visible = false }, gui)
 	Kit.fit(gui, strip)
 	Kit.piece(strip, "Paper", 0, 0, 520, 62, CUT.White, 0, 2, 4)
@@ -66,15 +66,31 @@ local function sheets(): (any) -> ()
 	local gui = Kit.gui("NoteSheet", 27)
 	local home, beside = UDim2.fromScale(0.5, 0.46), UDim2.fromScale(0.17, 0.52) -- note.beside: something in the middle has to stay free
 	local sheet = make("Frame", { Name = "Sheet", AnchorPoint = Vector2.new(0.5, 0.5), Position = home, Size = UDim2.fromOffset(440, 292), BackgroundTransparency = 1, Visible = false }, gui)
-	Kit.fit(gui, sheet)
+	local scale = make("UIScale", {}, sheet)
 	Kit.piece(sheet, "Paper", 0, 0, 440, 228, CUT.White, -1, 3, 6)
 	local title = Kit.marker(sheet, "", 110, -12, 220, 34, 20)
 	local words = Kit.text(sheet, "", 30, 32, 380, 176, 24, CUT.Ink, CENTER, Kit.HAND)
 	words.TextWrapped, words.TextTruncate, words.RichText = true, Enum.TextTruncate.None, true
+	local drawn = make("ImageLabel", { Name = "Drawn", Position = UDim2.fromOffset(24, 20), Size = UDim2.fromOffset(188, 188), BackgroundTransparency = 1, Rotation = -2, ZIndex = words.ZIndex, Visible = false }, sheet) -- note.picture: its words stand beside it
 	local queue: { any } = {}
 	local now: any, turned, place = nil, false, home
 	local turn: any
 	local draw: () -> ()
+	-- On a phone a sheet beside the middle goes between the clock and the pockets, in full and a little smaller.
+	local function fit()
+		local room = gui.AbsoluteSize
+		scale.Scale = math.max(0.4, math.min(room.X / 830, room.Y / 345, math.clamp(room.Y / 660, 1, 1.5) * Ui.text()))
+		place = if now and now.beside then beside else home
+		if now and now.beside and room.Y < 440 then
+			scale.Scale = math.min(scale.Scale, room.Y * 0.63 / 292)
+			place = UDim2.fromOffset(10 + 220 * scale.Scale, 76 + 146 * scale.Scale)
+		elseif now and now.beside then
+			place = UDim2.new(0, math.max(beside.X.Scale * room.X, 14 + 220 * scale.Scale), beside.Y.Scale, 0)
+		end
+		if sheet.Visible then
+			sheet.Position = place
+		end
+	end
 	local function nextOne()
 		now, turned = table.remove(queue, 1), false
 		draw()
@@ -97,20 +113,32 @@ local function sheets(): (any) -> ()
 	draw = function()
 		if now then
 			local text = tostring(if turned then now.back else now.text or "")
-			words.Text, words.TextSize = text, Kit.size((string.gsub(text, "<[^>]+>", "")), 370, 26, 5)
+			local art = if type(now.picture) == "string" and not turned then now.picture else nil
+			drawn.Image, drawn.Visible = art or "", art ~= nil
+			words.Position, words.Size = UDim2.fromOffset(if art then 222 else 30, 32), UDim2.fromOffset(if art then 196 else 380, 176)
+			words.Text, words.TextSize = text, Kit.size((string.gsub(text, "<[^>]+>", "")), if art then 190 else 370, 26, 5)
 			title.Text = tostring(now.title or "")
 			;(title.Parent :: GuiObject).Visible = now.title ~= nil
 			turn.base.Visible = now.back ~= nil
-			place = if now.beside then beside else home
-			if sheet.Visible then
-				sheet.Position = place
-			end
+			fit()
 		end
 		if sheet.Visible ~= (now ~= nil) then
 			Ui.show(sheet, place, now ~= nil, Vector2.new(0, 16))
 		end
 	end
 	Kit.keys(gui, sheet, { [Enum.KeyCode.ButtonB] = nextOne }, 2400)
+	Ui.sized(gui, fit)
+	local whole = make("TextButton", { Name = "Whole", Size = UDim2.fromOffset(440, 228), BackgroundTransparency = 1, Text = "", AutoButtonColor = false, Selectable = false, ZIndex = 20 }, sheet)
+	whole.Activated:Connect(function(input: InputObject) -- a thumb may hit the paper anywhere, its buttons are small on a phone
+		if input.UserInputType ~= Enum.UserInputType.Touch then
+			return
+		elseif now and now.back and not turned then
+			turned = true
+			draw()
+		else
+			nextOne()
+		end
+	end)
 	task.spawn(function() -- or the words of the first one stand there without their paper
 		ContentProvider:PreloadAsync({ gui })
 	end)

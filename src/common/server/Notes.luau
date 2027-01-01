@@ -2,7 +2,7 @@
 -- Shows or plays something at the moment it is needed: a line with its name under it, a sheet of paper to read, a sound. What it says always
 -- comes from here, clients only draw it, see NoteController. Nothing waits for an answer.
 --   { kind = "Line", name, text, seconds }                a line somebody says, always as text
---   { kind = "Paper", title, text, back, seconds }        a sheet to read, back: what is written on its other side
+--   { kind = "Paper", title, text, back, picture, seconds }  a sheet to read, back: what is written on its other side, picture: drawn on it
 --   { kind = "Sound", sound, loud, at, far }              at and far: somewhere in the world
 --   { kind = "Pass", models, people, from, to, seconds }  copies of these fly by, only on screens
 --   { kind = "Reel", id, film }                           a short film, see Notes.reel
