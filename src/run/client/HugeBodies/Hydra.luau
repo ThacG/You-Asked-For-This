@@ -15,6 +15,13 @@ local TEAL, BELLY, DARK, EYE, PUPIL = "4FA79B", "EAD9B0", "3B857B", "F6F1E2", "2
 local CRESTS = { "D8432F", "EE8A2C", "F0C53A", "4B7FD1", "8C5BBF" } -- red, orange, yellow, blue, purple, as the rules count them
 local CHANNEL = "Creatures"
 local HEADS, PIECES = 5, 5
+-- As on the sheet, and the same numbers as in scripts/blender/creatures/joints_huge.py, for the middle one, its neighbours and the outer ones.
+local SHOULDER = { V(0, 7.9, 5.6), V(5.5, 7, 5), V(10, 4.6, 4.4) } -- where a neck leaves the body, from the joint of the body
+local NECK = 4.4 -- how long a piece of neck is. It stretches
+local LEAVES = { V(0, 1, 0.3).Unit, V(0.5, 1, 0.26).Unit, V(0.8, 0.95, 0.3).Unit } -- and which way
+local REST = { V(0, 33.6, 0), V(12.4, 31.2, 0), V(25, 24.4, 0) } -- where their heads are in the open
+local LOOKS = { 0.75, 0.68, 0.55, 0.42, -0.62 } -- to which side they look: four of them at the worried one
+local OPEN = { 0.34, 0.05, 0.46, 0.3, 0.38 } -- how far their mouths hang open
 
 local Hydra = { busy = { Quarrel = true }, out = "HydraPeck" }
 local kind: any = {
@@ -40,8 +47,8 @@ for i = 1, HEADS do
 	end
 	table.insert(kind.order, "Head" .. i)
 	table.insert(kind.order, "Jaw" .. i)
-	kind.joints["Head" .. i] = { V((i - 3) * 7, 36, 12) }
-	kind.joints["Jaw" .. i] = { V((i - 3) * 7, 34.8, 12.6), "Head" .. i }
+	kind.joints["Head" .. i] = { V((i - 3) * 9, 36, 12) }
+	kind.joints["Jaw" .. i] = { V((i - 3) * 9, 34.8, 12.6), "Head" .. i }
 	kind.plain["Head" .. i] = {
 		{ V(7, 5.4, 9.6), V(0, 0.6, 3), TEAL, "Ball" }, { V(1, 4.4, 7), V(0, 3.6, 0), CRESTS[i], "Ball" },
 		{ V(1.9, 2.3, 1.4), V(1.7, 2.3, 5), EYE, "Ball" }, { V(1.9, 2.3, 1.4), V(-1.7, 2.3, 5), EYE, "Ball" }, { V(0.8, 1.1, 0.6), V(1.7, 2.2, 5.7), PUPIL, "Ball" }, { V(0.8, 1.1, 0.6), V(-1.7, 2.2, 5.7), PUPIL, "Ball" },
@@ -59,6 +66,12 @@ end
 local function along(at: Vector3, way: Vector3): CFrame -- a frame whose +Z looks along this way
 	local up = if math.abs(way.Unit.Y) > 0.98 then Vector3.xAxis else Vector3.yAxis
 	return CFrame.lookAlong(at, way, up) * CFrame.Angles(0, math.pi, 0)
+end
+local function laid(at: Vector3, way: Vector3, back: Vector3): CFrame -- a neck piece: +Z along the way, and its top where the back is once it stands upright. Turns evenly, without a jump when it passes straight up
+	local w = way.Unit
+	local axis = Vector3.yAxis:Cross(w)
+	local up = if axis.Magnitude < 1e-3 then back else CFrame.fromAxisAngle(axis.Unit, math.acos(math.clamp(w.Y, -1, 1))):VectorToWorldSpace(back)
+	return CFrame.lookAlong(at, w, up) * CFrame.Angles(0, math.pi, 0)
 end
 local function thump(at: Vector3, strength: number, far: number)
 	MoodController.Thump(math.clamp(strength * (1 - (workspace.CurrentCamera.CFrame.Position - at).Magnitude / far), 0, 1))
@@ -151,7 +164,8 @@ function Hydra.draw(now: any, time: number, dt: number)
 	for i = 1, HEADS do
 		local fan, ask = (i - 3) * 0.5, asks[i]
 		local knot = part:GetAttribute("Knot" .. i) :: number?
-		local shoulder = rig.joints.Body.frame * V((i - 3) * 2.6 * scale, 5.5 * scale, 9 * scale)
+		local far, mirror = math.abs(i - 3) + 1, V(if i < 3 then -1 else 1, 1, 1)
+		local shoulder = rig.joints.Body.frame * (SHOULDER[far] * mirror * scale)
 		local breath = math.sin(now.clock * (1.1 + i * 0.13) + i * 2)
 		local rest, look = nil :: Vector3?, nil :: Vector3?
 		if sulks then -- flat on the ground, each of them looking somewhere else
@@ -167,10 +181,10 @@ function Hydra.draw(now: any, time: number, dt: number)
 		elseif indoors then
 			rest, look = V(math.sin(fan) * 11, 8 + (i % 2) * 5 + breath, 19 + (i % 3) * 3), V(math.sin(fan), -0.1, 1)
 		else
-			rest, look = V(math.sin(fan) * 24, 34 - math.abs(i - 3) * 2.5 + breath * 1.2, 9 + math.cos(fan) * 5), V(math.sin(fan + breath * 0.3), -0.25, 1)
+			rest, look = REST[far] * mirror + V(0, breath * 1.2, 9 + math.cos(fan) * 5), V(math.tan(LOOKS[i] + breath * 0.15), -0.14, 1)
 		end
 		local want, face = root * ((rest :: Vector3) * scale), root:VectorToWorldSpace(look :: Vector3)
-		local open = if shouts and knot then 0.25 + math.abs(math.sin(now.clock * 11 + i)) * 0.5 elseif i == 5 and not sulks then 0.12 else 0.04
+		local open = if shouts and knot then 0.25 + math.abs(math.sin(now.clock * 11 + i)) * 0.5 elseif sulks or indoors then 0.04 else OPEN[i] + breath * 0.04
 		local quick = 4
 		if ask then -- up, back, and down with its mouth open
 			local p = math.clamp((time - ask.from) / math.max(0.2, ask.lands - ask.from), 0, 1)
@@ -200,8 +214,10 @@ function Hydra.draw(now: any, time: number, dt: number)
 		HugeArt.hang(rig, "Jaw" .. i, CFrame.Angles(open, 0, 0))
 		-- The neck: out of the shoulder upwards, and into the back of the head.
 		local span = (head.at - shoulder).Magnitude
-		local a = shoulder + root:VectorToWorldSpace(V(math.sin(fan) * 0.5, 1, 0.25)) * span * (if sulks then 0.15 else 0.42)
-		local b = head.at - frame:VectorToWorldSpace(Vector3.zAxis) * span * 0.3
+		local a = shoulder + root:VectorToWorldSpace(LEAVES[far] * mirror) * span * (if sulks then 0.15 else 0.36)
+		local front, top = frame:VectorToWorldSpace(Vector3.zAxis), frame:VectorToWorldSpace(Vector3.yAxis)
+		local into = (front * 0.3 + top * 0.7 + (head.at - shoulder) / math.max(span, 0.1) * 0.55).Unit -- from below and behind
+		local b = head.at - into * span * 0.34
 		if knot and not sulks then -- over to the other side first, so that the two cross
 			a += root:VectorToWorldSpace(Vector3.xAxis) * (if i < knot then 9 else -9) * scale
 		end
@@ -209,14 +225,23 @@ function Hydra.draw(now: any, time: number, dt: number)
 			local u = 1 - t
 			return shoulder * (u * u * u) + a * (3 * u * u * t) + b * (3 * u * t * t) + head.at * (t * t * t)
 		end
+		-- How far the neck has to turn on its way, so that its back ends at the back of the head.
+		local back = root:VectorToWorldSpace(-Vector3.zAxis)
+		local straight = laid(Vector3.zero, into, back)
+		local wants = straight:VectorToObjectSpace(top * 0.3 - front * 0.9)
+		local twist = head.twist or 0
+		twist += wrap(math.atan2(-wants.X, wants.Y) - twist) * (1 - math.exp(-6 * dt))
+		head.twist = math.clamp(twist, -2.6, 2.6)
 		for n = 1, PIECES do
 			local p, q = at((n - 1) / PIECES), at(n / PIECES)
-			HugeArt.set(rig, `Neck{i}{string.char(64 + n)}`, along(p, if (q - p).Magnitude > 0.05 then q - p else Vector3.yAxis))
+			local name = `Neck{i}{string.char(64 + n)}`
+			HugeArt.stretch(rig, name, (q - p).Magnitude / (NECK * scale))
+			HugeArt.set(rig, name, laid(p, if (q - p).Magnitude > 0.05 then q - p else Vector3.yAxis, back) * CFrame.Angles(0, 0, head.twist * (n - 0.5) / PIECES))
 		end
 		if i == 4 then
 			if sleepsBlue and not ask and not knot and not sulks then
 				local size = 0.5 + breath * 0.5
-				HugeArt.set(rig, "Bubble", frame * CFrame.new(0.8, -0.4, (6.6 + size) * scale))
+				HugeArt.set(rig, "Bubble", frame * CFrame.new(V(1, 2.1, 8.8 + size) * scale))
 			else
 				HugeArt.hide(rig, "Bubble")
 			end

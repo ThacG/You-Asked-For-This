@@ -3671,6 +3671,50 @@
      "stamp": "46c007aa9dfe"
     }
    ]
+  },
+  "Hydra": {
+   "class": "hero",
+   "picture": "Concept_Huge_Hydra_Sheet.png",
+   "box": [
+    0.03,
+    0,
+    0.63,
+    0.67
+   ],
+   "turn": -4,
+   "height": 5,
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 9.0,
+      "detail": 9.0,
+      "surface": 9.0,
+      "clean": 8.8
+     },
+     "faults": [
+      "The crests and brows are a little angular against the sky, and the body is somewhat smaller beside its heads than on the sheet"
+     ],
+     "stamp": "4c128dd14831"
+    },
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 9.0,
+      "detail": 9.0,
+      "surface": 9.0,
+      "clean": 8.8
+     },
+     "faults": [
+      "The crests and brows are a little angular against the sky, and the body is somewhat smaller beside its heads than on the sheet"
+     ],
+     "stamp": "604c90eb34c5"
+    }
+   ]
   }
  }
 }

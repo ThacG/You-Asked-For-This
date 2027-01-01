@@ -18,7 +18,7 @@ Everything in the game with its rating, worst first. Written by `scripts/quality
 | | How many | Average | Good (8 and up) | Make again (below 6) | Not judged |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | [Places](#places) | 29 | 8.5 | 29 | 0 | 0 |
-| [Characters](#characters) | 121 | 8.3 | 121 | 0 | 0 |
+| [Characters](#characters) | 122 | 8.3 | 122 | 0 | 0 |
 | [Models](#models) | 1495 | 8.2 | 1250 | 0 | 0 |
 | [Screens](#screens) | 38 | 8.7 | 38 | 0 | 0 |
 | [Effects](#effects) | 20 | 8.5 | 20 | 0 | 0 |
@@ -195,6 +195,7 @@ Animals, monsters and things to catch. Pictures: [1](../assets/previews/sheets/C
 | **9** | Flytrap | The stem stands nearly straight where the sheet has an S, and its tendrils carry no flowers; the head is a little plain between the veins | gate |
 | **9** | Haunted House | The legs have no wood grain, flowers and moss are coarse, and there are far fewer roots than in the picture | gate |
 | **9** | Sandworm | Petals are thinner than in the picture and stand apart at their roots, the lower two cut a little into the mound | gate |
+| **9.1** | Hydra | The crests and brows are a little angular against the sky, and the body is somewhat smaller beside its heads than on the sheet | gate |
 
 ## Models
 

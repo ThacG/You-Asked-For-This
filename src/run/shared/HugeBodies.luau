@@ -26,7 +26,28 @@ local function both(joints: { [string]: { any } }): { [string]: { any } }
 	return out
 end
 
+-- The hydra: a body, and five times the same neck of five pieces with a head of its own on it.
+local function hydra(): any
+	local order = { "Body", "Tail", "TailTip", "LegFL", "LegFR", "LegBL", "LegBR", "Bubble" }
+	local joints: { [string]: { any } } = {
+		Body = { V(0, 8, 0) }, Tail = { V(0, 6, -11), "Body" }, TailTip = { V(0, 4, -21), "Tail" }, Bubble = { V(0, 0, 0) },
+		LegFL = { V(8, 5, 6), "Body" }, LegFR = { V(-8, 5, 6), "Body" }, LegBL = { V(8, 5, -7), "Body" }, LegBR = { V(-8, 5, -7), "Body" },
+	}
+	for i = 1, 5 do
+		for n, piece in { "A", "B", "C", "D", "E" } do -- each begins at its joint and goes to the front
+			table.insert(order, "Neck" .. i .. piece)
+			joints["Neck" .. i .. piece] = { V((i - 3) * 3, 12 + n * 4, 8), nil, if i > 1 then "Neck1" .. piece else nil }
+		end
+		table.insert(order, "Head" .. i)
+		table.insert(order, "Jaw" .. i)
+		joints["Head" .. i] = { V((i - 3) * 9, 36, 12) }
+		joints["Jaw" .. i] = { V((i - 3) * 9, 34.8, 12.6), "Head" .. i }
+	end
+	return kind(order, joints)
+end
+
 return {
+	Hydra = hydra(),
 	Sandworm = kind( -- every collar is centred on itself, so that it can follow the one before it along a line
 		{ "Head", "Petal1", "Petal2", "Petal3", "Petal4", "Petal5", "Seg1", "Seg2", "Seg3", "Seg4", "Seg5", "Seg6", "Seg7", "Seg8", "Seg9", "Seg10", "Mound" },
 		{

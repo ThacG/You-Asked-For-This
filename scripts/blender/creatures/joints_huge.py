@@ -130,7 +130,7 @@ def stems(to=(.3, 6.5, 1), open_=.5):
     return {**out, "Head": (.1, .5, 0, *[u - v for u, v in zip(to, JOINTS["Flytrap"]["Head"])]), "Jaw": (open_, 0, 0), **{f"Leaf{i + 1}": mul(turn(0, i * 2.1, 0), turn(.35, 0, 0)) for i in range(3)}}
 
 
-def lay(way, back):
+def lay(way, back, longer=1):
     """How a long piece lies along a way: back is where its top looks while it stands upright. Like HugeArt.lay."""
     n = math.sqrt(sum(v * v for v in way)) or 1
     w = [v / n for v in way]
@@ -138,7 +138,7 @@ def lay(way, back):
     k = math.hypot(ax[0], ax[2])
     up = back if k < 1e-3 else [sum(a * b for a, b in zip(row[:3], back)) for row in around([v / k for v in ax], math.acos(max(-1, min(1, w[1]))))[:3]]
     x = [up[1] * w[2] - up[2] * w[1], up[2] * w[0] - up[0] * w[2], up[0] * w[1] - up[1] * w[0]]
-    return [[x[i], up[i], w[i], 0] for i in range(3)] + [[0, 0, 0, 1]]
+    return [[x[i], up[i], w[i] * longer, 0] for i in range(3)] + [[0, 0, 0, 1]]
 
 
 def bent(a, b, c, d):
@@ -151,32 +151,35 @@ def piece(who, joint, at_, turned):
     return mul(shift(*[v / GROWN[who] - j for v, j in zip(at_, JOINTS[who][joint])]), turned)
 
 
-SHOULDER = {0: (0, 15.1, 5.6), 1: (4.5, 14.3, 5.0), 2: (8.1, 12.0, 4.2)}          # where the necks leave the body, from the middle one out
-LEAVES = {0: (0, 1, .3), 1: (.5, 1, .26), 2: (1.05, .85, .3)}                     # and which way
+NECK = 4.4                                                                        # how long a piece of neck is, from joint to joint
+SHOULDER = {0: (0, 15.9, 5.6), 1: (5.5, 15.0, 5.0), 2: (10.0, 12.6, 4.4)}          # where the necks leave the body, from the middle one out
+LEAVES = {0: (0, 1, .3), 1: (.5, 1, .26), 2: (.8, .95, .3)}                     # and which way
+LOOKS = (.75, .68, .55, .42, -.62)                                                   # to which side they look
 OPEN = (.34, .05, .46, .3, .38)                                                   # how far their mouths are open, from the red one to the purple one
 
 
 def hydra():
     """The hydra as src/run/client/HugeBodies/Hydra.luau draws it while it roams in the open: every neck on a line from the shoulder to its head."""
-    out = {"Tail": (0, .5, 0), "TailTip": (0, .5, 0)}
+    out = {"Tail": (0, -.6, 0), "TailTip": (0, -.7, 0)}
     for i in HEADS:
         d, fan = i - 3, (i - 3) * .5
         side = math.copysign(1, d)
         sh = [v * (side if k == 0 else 1) for k, v in enumerate(SHOULDER[abs(d)])]
         way = [v * (side if k == 0 else 1) for k, v in enumerate(LEAVES[abs(d)])]
-        at_ = [math.sin(fan) * 24, 34 - abs(d) ** 1.5 * 2.9, 9 + math.cos(fan) * 5]
-        face = lay([0, 1, 0], [0, 0, -1])
-        yaw = math.sin(fan) * .55
-        face = mul(turn(0, yaw, 0), turn(.12, 0, 0))
+        at_ = [side * (0, 12.4, 25)[abs(d)], (33.6, 31.2, 24.4)[abs(d)], 9 + math.cos(fan) * 5]
+        face = mul(turn(0, LOOKS[i - 1], 0), turn(.12, 0, 0))
         span = math.dist(at_, sh)
-        into = [face[k][2] * .42 + face[k][1] * .9 for k in range(3)]
-        on = bent(sh, [p + q * span * .4 for p, q in zip(sh, way)], [p - q * span * .3 for p, q in zip(at_, into)], at_)
+        into = [face[k][2] * .3 + face[k][1] * .7 + (at_[k] - sh[k]) / span * .55 for k in range(3)]      # from below and behind, and a little from where it comes from
+        size = math.hypot(*into)
+        on = bent(sh, [p + q * span * .36 / math.hypot(*way) for p, q in zip(sh, way)], [p - q * span * .34 / size for p, q in zip(at_, into)], at_)
         for n, name in enumerate(NECKS):
             p, q = on(n / 5), on((n + 1) / 5)
-            out[f"Neck{i}{name}"] = piece("Hydra", f"Neck{i}{name}", p, lay([b - a for a, b in zip(p, q)], [0, 0, -1]))
+            t = LOOKS[i - 1] * (n + .5) / len(NECKS)                                # the neck turns with its head, bit by bit
+            out[f"Neck{i}{name}"] = piece("Hydra", f"Neck{i}{name}", p, lay([b - a for a, b in zip(p, q)], [-math.sin(t), 0, -math.cos(t)], math.dist(p, q) / NECK))
         out[f"Head{i}"] = piece("Hydra", f"Head{i}", at_, face)
+        if i == 4:                                                                # on its nose, while it sleeps
+            out["Bubble"] = piece("Hydra", "Bubble", [at_[k] + face[k][0] * 1 + face[k][1] * 2.9 + face[k][2] * 9.3 for k in range(3)], face)
         out[f"Jaw{i}"] = (OPEN[i - 1], 0, 0)
-    out["Bubble"] = (0, 0, 0, 0, -9, 0)
     return out
 
 
