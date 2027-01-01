@@ -23,9 +23,9 @@ Everything in the game with its rating, worst first. Written by `scripts/quality
 | [Screens](#screens) | 30 | 8.8 | 30 | 0 | 0 |
 | [Effects](#effects) | 13 | 8.3 | 13 | 0 | 0 |
 | [Film](#film) | 1 | 8.0 | 1 | 0 | 0 |
-| [Sounds](#sounds) | 342 | 8.1 | 279 | 8 | 37 |
+| [Sounds](#sounds) | 342 | 8.1 | 281 | 8 | 35 |
 | [Music](#music) | 26 | 8.1 | 26 | 0 | 0 |
-| [Concept art](#concept-art) | 154 | 8.9 | 154 | 0 | 0 |
+| [Concept art](#concept-art) | 156 | 8.9 | 156 | 0 | 0 |
 
 ## Make these again first
 
@@ -832,7 +832,6 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **7.6** | Dinosaur Snap | Astra: heavier jaw collision, more displaced air | Astra |
 | **–** | Basket Drop | nobody has judged it yet | computer |
 | **–** | Card Out | nobody has judged it yet | computer |
-| **–** | Catalog Open | nobody has judged it yet | computer |
 | **–** | Clipboard Open | nobody has judged it yet | computer |
 | **–** | Closing Backrooms | nobody has judged it yet | computer |
 | **–** | Closing Hospital | nobody has judged it yet | computer |
@@ -856,7 +855,6 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **–** | Tab Pull 3 | nobody has judged it yet | computer |
 | **–** | Tornado Loop | nobody has judged it yet | computer |
 | **–** | Type Key 2 | nobody has judged it yet | computer |
-| **–** | Type Key 3 | nobody has judged it yet | computer |
 | **–** | Type Key 4 | nobody has judged it yet | computer |
 | **–** | Type Key 5 | nobody has judged it yet | computer |
 | **–** | Ui Close | nobody has judged it yet | computer |
@@ -868,7 +866,7 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **–** | Ui Tap 3 | nobody has judged it yet | computer |
 | **–** | Ui Tap 4 | nobody has judged it yet | computer |
 
-<details><summary>279 sounds that are good enough</summary>
+<details><summary>281 sounds that are good enough</summary>
 
 | Mark | What | What is weak | Judged by |
 | ---: | --- | --- | --- |
@@ -917,6 +915,7 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **8** | Thing Caught | Astra: hilarious protesting cadence | Astra |
 | **8** | Thing Mumble | Astra: expressive nonsense syllables | Astra |
 | **8** | Type Key 1 | Astra: compact mechanical impact | Astra |
+| **8** | Type Key 3 | Astra: satisfying compact mechanism | Astra |
 | **8** | Waterfall | Astra: sustained cascade with lively gurgles | Astra |
 | **8** | Yeti Roar | Astra: imposing scale and atmospheric decay | Astra |
 | **8.1** | Alien Chatter | Astra: animated inflection and convincing final grunt | Astra |
@@ -979,6 +978,7 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **8.2** | Box Open | Astra: readable release and outward motion | Astra |
 | **8.2** | Card Punch | Astra: authoritative clunk and rebound | Astra |
 | **8.2** | Cat Caught | Astra: expressive nasal complaint | Astra |
+| **8.2** | Catalog Open | Astra: convincing layered paper | Astra |
 | **8.2** | Closing Candyland | Astra: charming deceleration | Astra |
 | **8.2** | Closing Cavern | Astra: convincing cavernous decay | Astra |
 | **8.2** | Closing Circus | Astra: lively phrasing and comic punctuation | Astra |
@@ -1323,6 +1323,8 @@ Pictures from before the gate are not listed. Every new one is rated before anyt
 | **9.2** | [Paintings A](../assets/previews/Concept_Paintings_A.png) | Six flat paintings, so nothing to build but frames. | gate |
 | **9.2** | [Panels A](../assets/previews/Concept_Panels_A.jpg) | domes and curled paper need many frames in the game, so they are built flatter; the tall sheet has to be split into three separate screens | gate |
 | **9.2** | [Paper A](../assets/previews/Concept_Paper_A.jpg) | tall sheet, so on a phone it has to become wide; TODAYS without an apostrophe, the game writes TODAY'S | gate |
+| **9.2** | [Pool A](../assets/previews/Concept_Pool_A.png) | The water fills the round basin up to the floor, in the game it lies a little lower so that one sees the edge | gate |
+| **9.2** | [Pool Models 1](../assets/previews/Concept_Pool_Models1.png) | The slide pieces are whole slides and have to be cut into parts that fit together | gate |
 | **9.2** | [Props Extra](../assets/previews/Concept_Props_Extra.png) | the straw between the crates is finer than the models can be | gate |
 | **9.2** | [Targets 5 A](../assets/previews/Concept_Targets5_A.png) | the umbrella has no legs, it hops on its hook | gate |
 | **9.2** | [Task Models](../assets/previews/Concept_Task_Models.png) | The jackal lies instead of sitting, which suits the guard posts better. The tools on the board stay flat shapes. | gate |
