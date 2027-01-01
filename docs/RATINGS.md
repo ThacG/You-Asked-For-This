@@ -23,7 +23,7 @@ Everything in the game with its rating, worst first. Written by `scripts/quality
 | [Screens](#screens) | 32 | 8.8 | 32 | 0 | 0 |
 | [Effects](#effects) | 13 | 8.3 | 13 | 0 | 0 |
 | [Film](#film) | 1 | 8.0 | 1 | 0 | 0 |
-| [Sounds](#sounds) | 376 | 8.2 | 363 | 4 | 1 |
+| [Sounds](#sounds) | 376 | 8.2 | 364 | 4 | 1 |
 | [Music](#music) | 26 | 8.1 | 26 | 0 | 0 |
 | [Concept art](#concept-art) | 171 | 9.0 | 171 | 0 | 0 |
 
@@ -870,12 +870,11 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **6.7** | Zombie Grab | Astra: add grabbing contact and a wetter undead snarl | Astra |
 | **7.4** | Problem Lava | Astra: add sharper intermittent steam escapes | Astra |
 | **7.5** | Passage Whoosh | Astra: add loose stone debris | Astra |
-| **7.6** | Cannon Fly | Astra: add playful flutter and continued wind | Astra |
 | **7.7** | Statue Scrape | Astra: reduce mechanical resonance and add crumbling grit | Astra |
 | **7.8** | Room Circus | Astra: distinguish canvas snaps from wooden clattering | Astra |
 | **–** | Mirror Turn | nobody has judged it yet | computer |
 
-<details><summary>363 sounds that are good enough</summary>
+<details><summary>364 sounds that are good enough</summary>
 
 | Mark | What | What is weak | Judged by |
 | ---: | --- | --- | --- |
@@ -883,6 +882,7 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **8** | Basket Drop | Astra: Distinct thump and springy rebound | Astra |
 | **8** | Bees Angry | Astra: convincing layered insect pitches | Astra |
 | **8** | Boss Mumble 4 | Astra: distinct consonant | Astra |
+| **8** | Cannon Fly | Astra: convincing acceleration and recession | Astra |
 | **8** | Car Bump | Astra: excellent comic timing | Astra |
 | **8** | Cat Yowl | Astra: expressive pitch break | Astra |
 | **8** | Ceiling Creak | Astra: pronounced initial fracture | Astra |

@@ -1729,7 +1729,7 @@
   "older": "061aa6c49e40",
   "heard": {
    "on": "2027-01-01",
-   "stamp": "117fc9a1262f",
+   "stamp": "cbe9edca7a8d",
    "marks": {
     "recognise": 3,
     "loud": 9.5,
@@ -1737,31 +1737,27 @@
     "clean": 9.5
    },
    "faults": [
-    "sounds like a rocket launch 91%, not like a whoosh of a person flying past"
+    "sounds like a rocket launch 99%, not like a whoosh of a person flying past"
    ]
   },
   "judge": {
    "by": "Astra",
    "on": "2027-01-01",
    "listened": true,
-   "redo": "the same file got 7.2 and 8.0, made again",
-   "hearings": 2,
-   "others": [
-    7.2,
-    8.0
-   ],
-   "stamp": "117fc9a1262f",
-   "mark": 7.6,
+   "redo": "",
+   "hearings": 1,
+   "stamp": "cbe9edca7a8d",
+   "mark": 8.0,
    "marks": {
-    "recognise": 7.4,
-    "mood": 6.9,
-    "body": 8.0,
-    "shape": 7.8,
-    "clean": 7.9
+    "recognise": 8.1,
+    "mood": 7.3,
+    "body": 8.2,
+    "shape": 8.4,
+    "clean": 7.8
    },
-   "heard": "aircraft swooping past",
-   "good": "strong rushing trajectory",
-   "improve": "add playful flutter and continued wind"
+   "heard": "Something enormous hurtling past",
+   "good": "convincing acceleration and recession",
+   "improve": "add playful rising whistle"
   }
  },
  "Capsule": {
