@@ -67,6 +67,7 @@ local last: { [Player]: { x: number, z: number, at: number, speed: number } } = 
 
 CreatureService.Hit = nil :: ((Player, string, Vector3, number?) -> ())? -- set by ContractService: who, the row in Kinds.Hurts, which way it pushes, and how much of the usual damage, see Sizes.hurt
 CreatureService.Golden = nil :: ((Player) -> boolean)? -- set by ContractService: does this monster turn to gold at their touch?
+CreatureService.Apart = nil :: ((BasePart, number, number, number) -> boolean)? -- set by JungleActs: is somebody too far above or below a monster that stands at x, z and is this big?
 CreatureService.Drop = nil :: ((Player) -> ())? -- set by ContractService: lets go of what the contract has them carry
 CreatureService.Strike = nil :: ((Hunter.Strike, number) -> ())? -- set by ContractService: an attack that is marked on the floor, and how strong it is
 CreatureService.Landed = nil :: ((Vector3, Player?) -> ())? -- set by PyramidService: something thrown came down here
@@ -1192,6 +1193,12 @@ local function events(animal: Animal)
 			if player and root and CreatureService.Hit then
 				local x, z = toMap(root.Position)
 				if (Floor.up(root.Position) or 0) > 7.5 * math.max(1, animal.scale) or CreatureService.Warm(x, z) then -- not through the floor they stand on, and not into a fire
+					if event[3] == "Pawed" then
+						mind.paw = nil
+					end
+					continue
+				end
+				if CreatureService.Apart and CreatureService.Apart(root, mind.x, mind.z, animal.scale) then -- up on the cliff, down in the gorge, see JungleActs
 					if event[3] == "Pawed" then
 						mind.paw = nil
 					end

@@ -15,6 +15,8 @@ function StateService.Init()
 	StateService.Look.Name, StateService.Look.Parent = "Look", folder
 	StateService.Steer = Instance.new("UnreliableRemoteEvent") -- the driver of the tractor: -1 left to 1 right, or "Off", see FarmActs
 	StateService.Steer.Name, StateService.Steer.Parent = "Steer", folder
+	StateService.Vine = Instance.new("RemoteEvent") -- "Grab" with the number of a vine, or "Drop". Back comes "No", see JungleActs
+	StateService.Vine.Name, StateService.Vine.Parent = "Vine", folder
 	notice = Instance.new("RemoteEvent")
 	notice.Name, notice.Parent = "Notice", folder
 	folder.Parent = ReplicatedStorage
@@ -22,6 +24,7 @@ end
 
 StateService.Look = nil :: any
 StateService.Steer = nil :: any
+StateService.Vine = nil :: any
 StateService.Request = nil :: any -- set in Init, listened to by RunDirector
 
 function StateService.Set(name: string, value: any)

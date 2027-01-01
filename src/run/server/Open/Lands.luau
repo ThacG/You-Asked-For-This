@@ -30,7 +30,7 @@ export type Land = {
 	rest: string, -- the zone that takes whatever is left over
 	spread: { { kind: string, count: number, least: number, apart: number, square: boolean? } }, -- what the place is about, evenly over all of it
 	zones: { [string]: Zone }, cover: Odds, clutter: Odds, litter: Odds, thick: number, dense: { number }, -- dense: big and small things in a square
-	rows: number?, stream: boolean?, walled: boolean?, lake: boolean?, candy: boolean?, fair: boolean?, town: boolean?, corn: boolean?, volcano: boolean?, kelp: boolean?, tide: boolean?, moon: boolean?, edge: { string }, foot: { string }, rocks: number, reach: number,
+	rows: number?, stream: boolean?, walled: boolean?, lake: boolean?, candy: boolean?, fair: boolean?, town: boolean?, corn: boolean?, volcano: boolean?, kelp: boolean?, tide: boolean?, moon: boolean?, jungle: boolean?, edge: { string }, foot: { string }, rocks: number, reach: number,
 	ground: Ground, shore: Shore?, hunt: Hunt,
 	lamp: string?, -- the colour of windows and lanterns, where it is night
 }
@@ -373,6 +373,25 @@ Lands.List = {
 		litter = { Pebbles = 1 }, thick = 4, dense = { 2, 1.1 },
 		edge = { "MoonRockA" }, foot = { "MoonRockB", "MoonRockB", "MoonCrystals" }, rocks = 0.6, reach = 20,
 		ground = { swell = 1.2, long = 90, ripple = 0.03, wave = 9 }, hunt = { sight = 1.5, pace = 1.15 },
+	},
+	-- Golden light, a gorge and a temple with a stone in its mouth. See Vale for where everything goes.
+	Jungle = {
+		id = "Jungle", jungle = true, lamp = "FFC36A", wide = 9, deep = 8, bites = { 1, 3 }, landmark = "Temple", rest = "Thicket",
+		houses = {}, homes = { 0, 0 }, spread = {}, -- the platforms in the trees are the safe places
+		zones = {
+			Entrance = { name = "VISITOR CLEARING", w = 3, h = 1, count = { 1, 1 }, fill = 0.3, cover = { FernRock = 1 }, clutter = { FernRock = 1 } },
+			Temple = { name = "THE SLOTH TEMPLE", w = 2, h = 2, count = { 1, 1 }, fill = 0, sets = { { { "SlothTemple", 0, 0, 0 } } } },
+			Bank = { name = "THE GORGE", w = 1, h = 1, count = { 0, 0 }, fill = 0.6, cover = { BananaPlant = 2, FernRock = 1 }, clutter = { FernRock = 1 } },
+			Camp = { name = "FACILITY SURVEY CAMP", w = 1, h = 1, count = { 1, 1 }, fill = 0.4, sets = { { { "HammockCamp", 0, 0, 0 } } } },
+			Jeep = { name = "FUTURE PARKING SPACES", w = 1, h = 1, count = { 1, 1 }, fill = 0.4, sets = { { { "LostJeep", 0, 0, 20 } } } },
+			Ruins = { name = "OLD RUINS", w = 1, h = 1, count = { 1, 1 }, fill = 1, cover = { BrokenColumn = 2, TempleWall = 1 }, clutter = { FlameBowl = 1, BrokenColumn = 1 } },
+			Thicket = { name = "THE THICKET", w = 1, h = 1, count = { 0, 0 } },
+		},
+		cover = { BananaPlant = 6, FernRock = 4, BrokenColumn = 2, TempleWall = 1.5 },
+		clutter = { FernRock = 3, FlameBowl = 2, BananaPlant = 2 },
+		litter = { GiantLeaves = 3, FernPatch = 3 }, thick = 4, dense = { 1.8, 1 },
+		edge = { "FernRock", "TempleWall" }, foot = { "BananaPlant", "FernRock", "GiantLeaves" }, rows = 2, rocks = 0.5, reach = 20,
+		ground = { swell = 1.8, long = 100, ripple = 0.05, wave = 9 }, hunt = { sight = 1.5, pace = 1.15 },
 	},
 } :: { [string]: Land }
 

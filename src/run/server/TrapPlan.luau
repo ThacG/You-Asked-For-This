@@ -13,6 +13,9 @@ local Field = require(script.Parent.Open.Field)
 local Giant = require(script.Parent.Creatures.Giant)
 local Grid = require(script.Parent.Creatures.Grid)
 
+local Jungle = require(Run.Jungle)
+local Vale = require(script.Parent.Open.Vale)
+
 local TrapPlan = {}
 
 export type Spot = { x: number, z: number }
@@ -43,6 +46,8 @@ local function bad(plan: any, x: number, z: number): boolean
 	elseif plan.shore and plan.shore.line - x * plan.shore.side <= plan.shore.sand + 6 then
 		return true
 	elseif plan.volcano and not Crater.clear(plan.volcano, { x = x, z = z, w = 5, d = 5 }, true) then
+		return true
+	elseif plan.vale and not (Vale.clear(plan.vale, { x = x, z = z, w = 5, d = 5 }, true) and not Jungle.off(plan.vale, x, z, 2)) then
 		return true
 	end
 	for _, one in plan.crossings or {} do
@@ -250,8 +255,9 @@ function TrapPlan.lay(layout: any, plan: any, options: Options): Laid
 	end
 	local random = Random.new(options.seed + 619)
 	local kinds = Traps.kinds(difficulty)
-	local floor = Grid.new(layout, plan, 1)
-	local roomy = Grid.new(layout, plan, 3) -- a point open here has space for a trap
+	local ground = Vale.solid(plan) -- what nobody walks across counts as a wall
+	local floor = Grid.new(layout, ground, 1)
+	local roomy = Grid.new(layout, ground, 3) -- a point open here has space for a trap
 	local sites = DepthMap.new(layout, plan, options.loot or {}, options.seed)
 	laid.spots = sites.spots
 	-- Ways from the capsule to far task spots. Who walks them meets the traps.
@@ -331,7 +337,7 @@ function TrapPlan.lay(layout: any, plan: any, options: Options): Laid
 	end
 
 	-- The free way is kept for a body 5 studs wide, and where a passage is narrower than that, for a person.
-	local ways = { way(layout, plan, Traps.Path, sites.spots), way(layout, plan, 1, sites.spots) }
+	local ways = { way(layout, ground, Traps.Path, sites.spots), way(layout, ground, 1, sites.spots) }
 
 	local met = table.create(routes, 0)
 	local total = 0

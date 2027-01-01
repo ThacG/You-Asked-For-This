@@ -47,6 +47,8 @@ Places.List = {
 	Moon = { only = "Prints", least = 0 },
 	-- Belts that carry whoever stands on them, gates that open in turn, arches that hear what you have. The numbers are in shared/Belts.
 	Airport = { only = "Belts" },
+	-- Vines, a gorge, a temple and platforms in the trees. The numbers are in shared/Jungle. wade: how quick people are in the stream.
+	Jungle = { only = "Vines", least = 0, rest = 1, wade = 0.75 },
 } :: { [string]: Place }
 
 -- On how many floors people can walk in a place, see "Floors and time" in docs/GAME_RULES.md. A gallery with stairs counts. Terraces of open land do not, and neither does a roof nobody can reach.
@@ -56,6 +58,7 @@ Places.Floors = {
 	Castle = 3, City = 2, Supermarket = 2, -- inside the keep, two houses and over a store room, see Shop/Decks
 	Backrooms = 1, Forest = 1, Beach = 1, Circus = 1, Desert = 1, Graveyard = 1, Farm = 1, Arctic = 1,
 	Candyland = 1, Underwater = 1, Moon = 1, Volcano = 1,
+	Jungle = 2, -- the platforms in the trees and the bridges between them
 } :: { [string]: number }
 Places.PerFloor = 0.12 -- so much longer for every floor above the first. The way to the farthest corner is in the seconds of the map already.
 

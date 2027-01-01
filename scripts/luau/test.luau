@@ -83,6 +83,9 @@ local function node(path: string): any
 						return node(full)
 					end
 				end
+				if path == "src/run/client" then -- both places share their screens' building blocks
+					return node(`src/lobby/client/{name}.luau`)
+				end
 				error(`{path} has no {name}`)
 			end,
 		})
@@ -416,6 +419,13 @@ SUITES["places-moon"] = function()
 	return load("tests/places.luau")({ "Moon" }, load(field).of, load(`{SERVER}/Backrooms/Gadgets.luau`), load(`{RUN}/Places.luau`), load("src/shared/Contract.lua"), load(`{RUN}/RunText.luau`), load(`{RUN}/Fit.luau`), load(`{SERVER}/Smash.luau`), load(`{RUN}/Furniture.luau`))
 end
 
+SUITES["finds-jungle"] = function()
+	return load("tests/finds.luau")(node(RUN), node(SERVER), load(layout), load(maze), { "Jungle" })
+end
+SUITES["places-jungle"] = function()
+	return load("tests/places.luau")({ "Jungle" }, load(field).of, load(`{SERVER}/Backrooms/Gadgets.luau`), load(`{RUN}/Places.luau`), load("src/shared/Contract.lua"), load(`{RUN}/RunText.luau`), load(`{RUN}/Fit.luau`), load(`{SERVER}/Smash.luau`), load(`{RUN}/Furniture.luau`))
+end
+
 for _, name in { "ceiling", "jobs", "lock", "nerve", "tools", "treasures", "trouble" } do
 	SUITES[name] = function()
 		return load(`tests/{name}.luau`)(node(RUN), node(SERVER), load(layout), load(maze))
@@ -510,7 +520,7 @@ local function theatre(studio: boolean): any
 		end
 		return item
 	end
-	local KINDS = { Part = { "BasePart", "PVInstance" }, Seat = { "BasePart", "PVInstance" }, Model = { "PVInstance" }, PointLight = { "Light" }, SurfaceLight = { "Light" } } :: { [string]: { string } }
+	local KINDS = { Part = { "BasePart", "PVInstance" }, Seat = { "BasePart", "PVInstance" }, TrussPart = { "BasePart", "PVInstance" }, Model = { "PVInstance" }, PointLight = { "Light" }, SurfaceLight = { "Light" } } :: { [string]: { string } }
 	local EVENTS = { "Changed$", "^On", "Added$", "Removing$", "Finished$", "Failed$", "^Triggered$", "HoldBegan$", "HoldEnded$" }
 	local methods, meta = {}, {}
 	local function raw(item: any): any
@@ -753,8 +763,8 @@ local function theatre(studio: boolean): any
 	function methods:GetServerTimeNow(): number
 		return 1000 + here.now
 	end
-	function methods:Raycast(): any
-		return nil
+	function methods:Raycast(from: any, way: any): any -- here.ray: what a test wants to be hit
+		return if here.ray then here.ray(from, way) else nil
 	end
 	function methods:GetPartBoundsInBox(): { any }
 		return {}
@@ -814,7 +824,7 @@ local function theatre(studio: boolean): any
 		}),
 		Players = players, ServerStorage = make("ServerStorage"), ReplicatedStorage = replicated, ServerScriptService = here.scripts, MarketplaceService = make("MarketplaceService"), TeleportService = make("TeleportService"), AssetService = make("AssetService"), GuiService = make("GuiService"), UserInputService = make("UserInputService"),
 		RunService = {
-			Heartbeat = signal(),
+			Heartbeat = signal(), PreSimulation = signal(), Stepped = signal(), PreRender = signal(), -- the last three for scripts of a client
 			IsStudio = function()
 				return studio
 			end,
@@ -853,6 +863,9 @@ local function theatre(studio: boolean): any
 				return list
 			end,
 			GetInstanceAddedSignal = function()
+				return signal()
+			end,
+			GetInstanceRemovedSignal = function()
 				return signal()
 			end,
 			HasTag = function(_, item, tag)
@@ -932,7 +945,7 @@ local function theatre(studio: boolean): any
 	here.size = function(value: any): number -- letters it takes in a store
 		return #serde.encode("json", value)
 	end
-	here.heartbeat = services.RunService.Heartbeat
+	here.heartbeat, here.services, here.signal = services.RunService.Heartbeat, services, signal
 	here.Vector3, here.CFrame = roblox.Vector3, roblox.CFrame
 
 	local env = {
@@ -1083,6 +1096,17 @@ end)
 later("moon", function(test)
 	return test(node(RUN), node(SERVER), load(field), theatre)
 end)
+later("jungle", function(test)
+	return test(node(RUN), node(SERVER), load(field), theatre)
+end)
+later("jungle-client", function(test)
+	return test(node(RUN), theatre)
+end)
+for part = 1, 4 do -- 240 seeds in all
+	SUITES[`jungle-map{part}`] = function()
+		return load("tests/jungle-map.luau")(node(RUN), node(SERVER), load(field), part * 60 - 59, part * 60)
+	end
+end
 later("volcano", function(test)
 	return test(node(RUN), node(SERVER), load(field), theatre)
 end)

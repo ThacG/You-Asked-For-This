@@ -18,7 +18,7 @@ function Print.fits(id: string, c: any): boolean
 		return c.grid and c.crew >= 1
 	end
 	if id == "Maintenance" then
-		return c.place ~= "Forest" and c.place ~= "Desert" and c.place ~= "Beach" and c.place ~= "Graveyard" and c.place ~= "City" and c.place ~= "Farm" and c.place ~= "Castle" and c.place ~= "Arctic" and c.place ~= "Candyland" and c.place ~= "Circus" and c.place ~= "Volcano" and c.place ~= "Underwater" and c.place ~= "Moon"
+		return c.place ~= "Forest" and c.place ~= "Desert" and c.place ~= "Beach" and c.place ~= "Graveyard" and c.place ~= "City" and c.place ~= "Farm" and c.place ~= "Castle" and c.place ~= "Arctic" and c.place ~= "Candyland" and c.place ~= "Circus" and c.place ~= "Volcano" and c.place ~= "Underwater" and c.place ~= "Moon" and c.place ~= "Jungle"
 	end
 	if id == "Fragile" then
 		return not c.slippery

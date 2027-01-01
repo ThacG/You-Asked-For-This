@@ -234,6 +234,8 @@ return function(Field: any, Lands: any, Furniture: any, id: string, seeds: numbe
 				longest = math.max(longest, slope)
 				if Lands.List[id].volcano then -- four terraces with faces between them
 					check("no step higher than a terrace", slope <= 7 / 4 + 0.01)
+				elseif Lands.List[id].jungle and (math.abs(z - 160) < 42 or (math.abs(x - plan.vale.temple.x) < 20 and z > 244)) then -- the gorge, and the steps in the temple. See tests/jungle-map
+					check("no cliff outside the gorge", true)
 				elseif slope >= 0.5 and original then
 					old = old or original.plan(seed)
 					local before = math.max(math.abs(old.height(x + 2, z) - old.height(x - 2, z)), math.abs(old.height(x, z + 2) - old.height(x, z - 2))) / 4

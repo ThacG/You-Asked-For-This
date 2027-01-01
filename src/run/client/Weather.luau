@@ -95,6 +95,14 @@ Weather.Places = {
 		sky = "Harvest", lean = 34,
 		drone = "RoomDesert", loud = 0.4,
 	},
+	-- A golden evening in the rainforest: the sun low between giant trees, haze over the gorge and green shade.
+	Jungle = {
+		day = look("7A8460", "C0B080", 2.9, 16.8, 0.26, 1.3, "E8C890", "8A9A68", 0.3, 0, "FFF0D0", 0.03),
+		dusk = look("5A6448", "9C8A60", 2, 17.2, 0.32, 1.9, "C8A070", "5A6A4C", 0.35, 0, "F0D0A0", 0.05),
+		dark = look("10160F", "1A2018", 0.12, 0.2, 0.44, 1.5, "1E2A1C", "0A100A", 0, 0, "1C2818"),
+		sky = "Harvest", lean = 34,
+		drone = "RoomForest", loud = 0.35,
+	},
 	-- Black sky and a hard white sun: no air, so no haze and no clouds. The big blue planet is drawn by MoonController.
 	Moon = {
 		day = look("50546E", "7C809C", 2.4, 14.5, 0, 0, "101018", "08080E", 0, 0, "FFFFFF"),

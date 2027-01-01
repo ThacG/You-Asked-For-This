@@ -16,6 +16,7 @@ Difficulty.List = {
 		Mansion = 6, Graveyard = 6, Backrooms = 6,
 		Cavern = 7, Arctic = 7, Moon = 7,
 		Underwater = 8, Volcano = 9,
+		Jungle = 6,
 	},
 	-- How hard it is to get away from, and what being caught costs. In its usual size.
 	Monster = {

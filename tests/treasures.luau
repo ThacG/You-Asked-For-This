@@ -22,7 +22,7 @@ return function(run: any)
 			assert(seen[trait], `{place} has nothing {trait}`)
 		end
 	end
-	assert(n == 144, tostring(n))
+	assert(n == 150, tostring(n))
 	local Pay = require(run.Parent.server.DepthPay)
 	local Ledger = require(run.Parent.server.Ledger)
 	for depth = 1, 3 do -- the receipt tells, and changes no price
@@ -45,5 +45,5 @@ return function(run: any)
 		assert(report.Jobs > full * 0.4 and report.Jobs < full * 0.5, "three jobs and the bonus are worth less than half a contract")
 		assert(Pay.receipt(old.items, past, 0, full, full).Jobs == 0)
 	end
-	return "144 items of their own, 24 unique catches"
+	return "150 items of their own, 25 unique catches"
 end

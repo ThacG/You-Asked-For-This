@@ -30,6 +30,7 @@ Traps.Puddle = {
 	Airport = { "SPILT COFFEE", "5A3A22" }, Mansion = { "CANDLE WAX", "E3D3A8" }, Graveyard = { "ECTOPLASM", "8CE6B0" }, Backrooms = { "DAMP CARPET", "8A7A34" },
 	Cavern = { "CAVE MUD", "46423E" }, Arctic = { "SLUSH", "B7CEDA" }, Moon = { "SOFT DUST", "8D8F96" },
 	Underwater = { "SEAWEED", "2F6B44" }, Volcano = { "HOT TAR", "3A2620" },
+	Jungle = { "MUD HOLE", "5A3E22" },
 } :: { [string]: { string } }
 
 function Traps.meets(difficulty: number): number

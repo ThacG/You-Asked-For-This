@@ -36,6 +36,7 @@ Treasures.Catches = {
 	Moon = { "Feather", "It floats down slowly" },
 	Volcano = { "Spark", "It pops like a firework now and then" },
 	Underwater = { "Float", "It floats away when you let go" },
+	Jungle = { "Bite", "Feed the plant something else" }, -- it lies in a plant that is asleep, see JungleActs
 	Arctic = { "Melt", "Loses value in warm hands" },
 	Desert = { "Heat", "Stop to cool it every ten seconds" },
 	Farm = { "Crack", "Cracks a little when you sprint" },

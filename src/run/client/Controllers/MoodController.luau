@@ -55,6 +55,7 @@ local MOODS = {
 	Candyland = { day = light("9A7A78", "E0A890", 90, 520), dusk = light("6A4A62", "A86C78", 60, 320), drone = "RoomCircus", loud = 0.25 }, -- a golden evening
 	Underwater = { day = light("2A6A88", "0E3A58", 40, 260), dusk = light("1C4A68", "08243C", 30, 200), drone = "RoomForest", loud = 0.3 }, -- blue water
 	Volcano = { day = light("5A3A36", "2A120C", 60, 320), dusk = light("3A2424", "1A0A08", 40, 230), drone = "RoomDesert", loud = 0.35 }, -- ash and a red glow
+	Jungle = { day = light("8A7A58", "D8A868", 80, 480), dusk = light("5A5040", "A87848", 55, 300), drone = "RoomForest", loud = 0.35 }, -- golden light between giant trees
 	Moon = { day = light("3C4056", "05060C", 90, 480), dusk = light("262A3E", "030408", 55, 300), drone = "RoomStation", loud = 0.2 }, -- grey under a black sky
 	Arctic = { day = light("3A4C74", "0C1630", 60, 300), dusk = light("22304E", "080E20", 42, 220), drone = "RoomForest", loud = 0.3 }, -- blue night, warm windows
 	Castle = { day = light("364056", "0E1424", 55, 280), dusk = light("20273A", "080C16", 38, 200), drone = "RoomCastle", loud = 0.35 }, -- blue stone and orange fire
@@ -219,6 +220,7 @@ local CUES = {
 	Forest = { "TideHorn", 1, 0 }, Desert = { "CallBell", 4, 0.6 }, Graveyard = { "GraveBell", 4, 1.9 }, Farm = { "CallBell", 5, 0.45 },
 	City = { "StormSiren", 1, 0 }, Arctic = { "TideHorn", 1, 0 }, Candyland = { "OfferChime", 3, 1.3 }, Underwater = { "TideHorn", 1, 0 },
 	Volcano = { "StormSiren", 1, 0 }, Moon = { "StormSiren", 1, 0 }, Airport = { "OfferChime", 3, 1.1 },
+	Jungle = { "TideHorn", 2, 1.6 }, -- like a horn from the temple, until it has a signal of its own
 } :: { [string]: { any } }
 
 -- The rows die one after another, from the far end towards the way out. The entrance keeps its light.

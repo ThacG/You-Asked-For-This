@@ -9,6 +9,7 @@ local Corn = require(script.Parent.Parent.Open.Corn)
 local Field = require(script.Parent.Parent.Open.Field)
 local Frozen = require(script.Parent.Parent.Open.Frozen)
 local Candy = require(Run.Candy)
+local Jungle = require(Run.Jungle)
 local Crater = require(script.Parent.Parent.Open.Crater)
 local Volcano = require(game:GetService("ReplicatedStorage").Run.Volcano)
 local Gadgets = require(script.Parent.Gadgets)
@@ -286,6 +287,8 @@ local function dry(plan: any, x: number, z: number, wide: number): boolean
 		return not Frozen.wet(x, z, wide * 2, wide * 2)
 	elseif plan.volcano then -- never on a rim, a ramp or in a stream
 		return Crater.clear(plan.volcano, { x = x, z = z, w = wide * 2, d = wide * 2 }, true)
+	elseif plan.vale then -- not in the gorge, in the temple, in front of its stone or beside a plant
+		return not Jungle.off(plan.vale, x, z, wide + 2)
 	end
 	return true
 end
@@ -477,7 +480,7 @@ function Secrets.add(plan: any, layout: any, finds: { string }?, seed: number): 
 			continue
 		end
 		local random, before = Finds.dice(id .. "Place", seed), examine(plan, layout)
-		local secret = if row.act == "Dig" or row.act == "Aurora" or row.act == "Geyser" or row.act == "Nest" or row.act == "Whale" or row.act == "Shy" or row.act == "Golf" then bury(random, plan, layout, row, before, taken)
+		local secret = if row.act == "Dig" or row.act == "Aurora" or row.act == "Geyser" or row.act == "Nest" or row.act == "Whale" or row.act == "Shy" or row.act == "Golf" or row.act == "Listen" or row.act == "Linger" then bury(random, plan, layout, row, before, taken)
 			elseif row.act == "Lift" then press(random, plan, layout, row, before, taken)
 			elseif plan.pieces then zone(random, plan, layout, row, before, taken)
 			else chamber(random, plan, layout, row, before, taken)
