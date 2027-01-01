@@ -731,6 +731,34 @@ function scenes.glue(eyes: string)
 	end }
 end
 
+-- Somebody walks inside a flock for a while. torn: a player who is the monster hits it.
+function scenes.paper(eyes: string)
+	corridor()
+	local inside = person(1, CF.lookAlong(V(0, 3, 0), V(0, 0, 1)))
+	local other = person(2, CF.lookAlong(V(-6, 3, -2), V(1, 0, 0)))
+	me = if eyes == "own" then inside else other
+	local hit, stops = START + 0.6, START + (if eyes == "drop" or eyes == "torn" then 1.6 else 5.6)
+	inside:SetAttribute("PaperFrom", hit)
+	inside:SetAttribute("PaperUntil", stops)
+	play({ kind = "PaperStorm", what = "Cast", by = 1, who = 1, at = V(0, 3, 0), when = hit, from = START, stops = stops })
+	if eyes == "torn" then
+		later(1.4, function()
+			inside:SetAttribute("PaperUntil", nil)
+			Show.Play({ kind = "PaperStorm", what = "Torn", by = 1, who = 1, at = V(0, 3, 0), when = clock, level = 1 })
+		end)
+	end
+	local times = if eyes == "drop" then { 1.55, 1.7, 1.84, 1.92, 1.99, 2.03, 2.1, 2.2, 2.5, 2.9, 3.4, 4.5 } elseif eyes == "torn" then { 1.38, 1.44, 1.5, 1.56, 1.63, 1.7, 1.85, 2.1 } elseif eyes == "own" then { 0.3, 0.55, 0.65, 0.75, 1.2, 2, 2.6, 3.1 }
+		else { 0.06, 0.16, 0.28, 0.36, 0.42, 0.55, 0.63, 0.66, 0.7, 0.78, 0.95, 1.2, 1.6, 2.1, 3, 4 }
+	return { times = times, each = function(t)
+		local z = if eyes == "walk" then math.max(0, t - 1) * 16 else 0
+		stand(inside, CF.lookAlong(V(0, 3, z), V(0, 0, 1)), if z > 0 then z * 0.55 else nil)
+		inside.Character.HumanoidRootPart.AssemblyLinearVelocity = V(0, 0, if z > 0 then 16 else 0)
+		stand(other, CF.lookAlong(V(-6, 3, -2), V(1, 0, 0.3)))
+		camera.FieldOfView = 70
+		camera.CFrame = if eyes == "own" then CF.lookAlong(V(0, 4.6, 0.3), V(0, -0.05, 1)) elseif eyes == "throw" then CF.lookAt(V(5, 4, 9), V(0, 6, 0)) elseif eyes == "walk" then CF.lookAt(V(13, 7, z - 9), V(0, 5.5, z)) else CF.lookAt(V(12, 6, -13), V(0, 5.8, 0))
+	end }
+end
+
 -- The film --------------------------------------------------------------------------------------------------------------------------------
 local function list3(v: any): { number }
 	return { v.X, v.Y, v.Z }
@@ -757,7 +785,7 @@ local function seen(): any
 				return a.order < b.order
 			end)
 			local own = me and me.Character and item:IsDescendantOf(me.Character) and (me.Character.Head.Position - camera.CFrame.Position).Magnitude < 1.6
-			if not own and (item.Transparency < 0.99 or #pictures > 0) then
+			if not own and (item.LocalTransparencyModifier or 0) < 0.5 and (item.Transparency < 0.99 or #pictures > 0) then
 				table.insert(out.parts, { shape = if class == "WedgePart" then "Wedge" elseif item.Shape then item.Shape.Name else "Block", mesh = item.Model, size = list3(item.Size), at = frame(item.CFrame), color = rgb(item.Color), clear = item.Transparency, glows = item.Material.Name == "Neon", pictures = pictures })
 			end
 		elseif class == "Beam" and item.Enabled ~= false then
@@ -786,7 +814,7 @@ local function seen(): any
 	for _, gui in if home then home:GetChildren() else {} do
 		for _, image in gui:GetChildren() do
 			if image.ClassName == "ImageLabel" and image.Visible ~= false then
-				table.insert(out.gui, { art = image.Image, at = { image.Position.X.Scale, image.Position.Y.Scale }, size = { image.Size.X.Scale, image.Size.Y.Scale }, pin = { (image.AnchorPoint or rbx.Vector2.zero).X, (image.AnchorPoint or rbx.Vector2.zero).Y }, clear = image.ImageTransparency or 0, turn = image.Rotation or 0, color = rgb(image.ImageColor3 or C3.new(1, 1, 1)),
+				table.insert(out.gui, { art = image.Image, at = { image.Position.X.Scale, image.Position.Y.Scale }, size = { image.Size.X.Scale * (if image.SizeConstraint and image.SizeConstraint.Name == "RelativeYY" then 9 / 16 else 1), image.Size.Y.Scale }, pin = { (image.AnchorPoint or rbx.Vector2.zero).X, (image.AnchorPoint or rbx.Vector2.zero).Y }, clear = image.ImageTransparency or 0, turn = image.Rotation or 0, color = rgb(image.ImageColor3 or C3.new(1, 1, 1)),
 					cut = if image.ImageRectSize then { image.ImageRectOffset.X, image.ImageRectOffset.Y, image.ImageRectSize.X, image.ImageRectSize.Y } else nil })
 			end
 		end

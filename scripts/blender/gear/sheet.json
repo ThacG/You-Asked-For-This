@@ -8,6 +8,10 @@
   "Concept_Gear_Models3.png": [
    1280,
    720
+  ],
+  "Concept_Effect_GearPaper_A.png": [
+   1280,
+   720
   ]
  },
  "models": {
@@ -183,6 +187,108 @@
    ],
    "turn": 12,
    "picture": "Concept_Gear_Models3.png"
+  },
+  "GearPaperStack": {
+   "class": "small",
+   "most": 3000,
+   "px": [
+    915,
+    35,
+    1270,
+    330
+   ],
+   "turn": -32,
+   "picture": "Concept_Gear_Models3.png"
+  },
+  "GearPaperBird": {
+   "class": "small",
+   "most": 400,
+   "px": [
+    5,
+    395,
+    305,
+    660
+   ],
+   "turn": -62,
+   "hangs": true,
+   "picture": "Concept_Gear_Models3.png"
+  },
+  "GearPaperSheet": {
+   "class": "small",
+   "most": 400,
+   "px": [
+    940,
+    365,
+    1250,
+    685
+   ],
+   "turn": -12,
+   "hangs": true,
+   "picture": "Concept_Gear_Models3.png"
+  },
+  "GearPaperCore": {
+   "class": "small",
+   "most": 3000,
+   "px": [
+    370,
+    90,
+    860,
+    590
+   ],
+   "turn": 10,
+   "hangs": true,
+   "picture": "Concept_Effect_GearPaper_A.png"
+  },
+  "GearPaperCoat": {
+   "class": "small",
+   "most": 3000,
+   "px": [
+    370,
+    90,
+    860,
+    590
+   ],
+   "turn": 10,
+   "hangs": true,
+   "picture": "Concept_Effect_GearPaper_A.png"
+  },
+  "GearPaperFlock": {
+   "class": "small",
+   "most": 3000,
+   "px": [
+    275,
+    110,
+    970,
+    430
+   ],
+   "turn": 40,
+   "hangs": true,
+   "picture": "Concept_Effect_GearPaper_A.png"
+  },
+  "GearPaperBack": {
+   "class": "small",
+   "most": 3000,
+   "px": [
+    275,
+    110,
+    970,
+    430
+   ],
+   "turn": -40,
+   "hangs": true,
+   "picture": "Concept_Effect_GearPaper_A.png"
+  },
+  "GearPaperLitter": {
+   "class": "small",
+   "most": 3000,
+   "px": [
+    300,
+    480,
+    1060,
+    690
+   ],
+   "turn": 0,
+   "picture": "Concept_Effect_GearPaper_A.png"
   }
  }
 }

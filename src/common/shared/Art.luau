@@ -31,6 +31,7 @@ end
 local UNTIL = {
 	TrollAsk = "ThingMumble", TurtleStep = "doubleg_bossdesk/PadStep", MirrorTurn = "LeverPull",
 	GlSquirt = "SlimeSquish", GlFly = "PassageWhoosh", GlSplat = "SlimeSplat", GlCreep = "SlimeBlorp", GlStep = "SlimeSquish", GlStretch = "SlimeBlorp", GlSnap = "SlimeSplat", GlDry = "SlimeBlorp",
+	PsThrow = "PageFlip1", PsFold = "ScrollPaper1", PsWrap = "PassageWhoosh", PsFlock = "BatsSwarm", PsDrop = "PageFlip3",
 } :: { [string]: string }
 
 -- Gives a player its sound, by name without an ending. Sounds that come with Roblox are named by their whole address.

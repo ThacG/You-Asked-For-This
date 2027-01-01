@@ -23,9 +23,22 @@ GearGlueCrown small 3000 590 75 900 315 12
 GearGlueBlob small 500 590 75 900 315 60
 GearGlueLump small 700 590 75 900 315 12
 """
-LOOSE = ('GearWrapWorn', 'GearGlueDry')
+PAPER = """
+GearPaperStack small 3000 915 35 1270 330 -32
+GearPaperBird small 400 5 395 305 660 -62
+GearPaperSheet small 400 940 365 1250 685 -12
+"""
+STORM = """
+GearPaperCore small 3000 370 90 860 590 10
+GearPaperCoat small 3000 370 90 860 590 10
+GearPaperFlock small 3000 275 110 970 430 40
+GearPaperBack small 3000 275 110 970 430 -40
+GearPaperLitter small 3000 300 480 1060 690 0
+"""
+THIRD = 'Concept_Effect_GearPaper_A.png'
+LOOSE = ('GearWrapWorn', 'GearGlueDry', 'GearPaperBird', 'GearPaperSheet', 'GearPaperCore', 'GearPaperCoat', 'GearPaperFlock', 'GearPaperBack')
 models = {}
-for line in (ROWS.strip() + LATER).strip().splitlines():
+for line in (ROWS.strip() + LATER + PAPER.strip() + STORM).strip().splitlines():
     n, kind, most, *px, turn = line.split()
-    models[n] = {'class': kind, 'most': int(most), 'px': [int(v) for v in px], 'turn': int(turn), **({'hangs': True} if n in LOOSE else {}), **({'picture': SECOND} if n in LATER else {})}      # it hangs on a body
-(HERE / 'sheet.json').write_text(json.dumps({'picture': SHEET, 'pixels': {SHEET: [2048, 1152], SECOND: [1280, 720]}, 'models': models}, indent=1) + '\n', encoding='utf-8')
+    models[n] = {'class': kind, 'most': int(most), 'px': [int(v) for v in px], 'turn': int(turn), **({'hangs': True} if n in LOOSE else {}), **({'picture': SECOND} if n in LATER + PAPER else {'picture': THIRD} if n in STORM else {})}      # it hangs on a body
+(HERE / 'sheet.json').write_text(json.dumps({'picture': SHEET, 'pixels': {SHEET: [2048, 1152], SECOND: [1280, 720], THIRD: [1280, 720]}, 'models': models}, indent=1) + '\n', encoding='utf-8')

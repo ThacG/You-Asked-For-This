@@ -171,6 +171,8 @@ On every player, set by the server in both places. Never trust them from a clien
 | `Skill1`, `Skill2`, `ItemGrade1`, `SkillGrade1` and so on | in a run: the abilities, and how far each thing is improved |
 | `ReadyItem1`, `ReadySkill1` and so on | in a run: when it works again, in the time of the server |
 | `Wrapped`, `Pulled`, `OverFrom`, `OverUntil`, `PantUntil` | in a run: bubble wrap around them, in the air on a chain, running and panting. See `GearRules` |
+| `PaperFrom`, `PaperUntil` | in a run: from when and until when a flock of paper hides them, in the time of the server |
+| `PaperHit` | in a run: when a player who is the monster struck the flock apart |
 | `Stuck` | in a run: until when they stand in glue, in the time of the server |
 | `BagBiscuit`, `BagWakeCall`, `BagSpareTool` | in a run: 1 while the supply is still there |
 | `EquipTitle`, `EquipTrail`, `EquipTorch`, `EquipSteps`, `EquipCheer`, `EquipMug`, `EquipOfficeWall`, `EquipOfficeFloor`, `EquipOfficeDesk`, `EquipOfficeLamp` | ID of the item worn, look it up with `Shop.get` |

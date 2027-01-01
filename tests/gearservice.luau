@@ -489,6 +489,57 @@ return function(theatre: any, Gear: any): string
 	Service.Rest()
 	check("the end of the contract takes all of it", #lies() == 0 and ben:GetAttribute("Stuck") == nil and not Glue.sticks(V.new(1, 0.5, 61)))
 
+	-- Paper storm ---------------------------------------------------------------------------------------------------------------------
+	local GearRules = here.load("src/run/shared/GearRules.luau")
+	local function paper()
+		fresh()
+		along, giants = { [ann] = { Skill1 = { id = "PaperStorm", grade = 2 } }, [ben] = { Skill1 = { id = "PaperStorm", grade = 1 } } }, false
+	end
+	local function hidden(player: any): boolean
+		return GearRules.papered(player, now())
+	end
+	paper()
+	use(ann, "Skill1", ahead)
+	cast = last(ben, "Cast")
+	check("a flock for everybody, with its times", cast and cast.who == 1 and math.abs(cast.when - cast.from - 0.6) < 0.01 and math.abs(cast.stops - cast.when - 6) < 0.01)
+	check("whoever comes later reads them on the player", ann:GetAttribute("PaperFrom") == cast.when and ann:GetAttribute("PaperUntil") == cast.stops)
+	check("nobody is hidden before it has closed", not hidden(ann))
+	step(0.7)
+	check("then they are, and only they", hidden(ann) and not hidden(ben))
+	use(ann, "Skill1", ahead)
+	check("it waits for its next time", ann:GetAttribute("PaperUntil") == cast.stops and math.abs(ann:GetAttribute("ReadySkill1") - (cast.from + 50)) < 0.1)
+	check("nothing is thrown, heard or hurt by it", #crushed == 0 and #held == 0 and #flat == 0)
+	step(4.9)
+	check("it lasts as long as its level says", hidden(ann))
+	step(1.1)
+	check("and ends by itself, without a word", not hidden(ann) and ann:GetAttribute("PaperFrom") == nil and ann:GetAttribute("PaperUntil") == nil and last(ben, "Off") == nil)
+	paper()
+	use(ann, "Skill1", ahead)
+	step(1)
+	ann:SetAttribute("PaperHit", true)
+	step(0.1)
+	local torn = last(ben, "Torn")
+	check("struck by a player who is the monster it flies apart", not hidden(ann) and torn and torn.who == 1 and ann:GetAttribute("PaperHit") == nil)
+	for _, why in { "door", "held", "down", "over" } do
+		paper()
+		use(ann, "Skill1", ahead)
+		step(1)
+		local was = hidden(ann)
+		if why == "door" then
+			move(ann, 0, -4)
+		elseif why == "held" then
+			ann:SetAttribute("Swallowed", true)
+		elseif why == "down" then
+			Service.Drop(ann)
+		else
+			Service.Rest()
+		end
+		step(0.2)
+		check(`it ends early: {why}`, was and not hidden(ann) and ann:GetAttribute("PaperUntil") == nil)
+		check(`and everybody is told: {why}`, why == "over" or last(ben, "Off") ~= nil)
+		ann:SetAttribute("Swallowed", nil)
+	end
+
 	-- The end, and the next contract ------------------------------------------------------------------------------------------------
 	fresh()
 	use(ann, "Skill2", V.new(0, 0, 60))

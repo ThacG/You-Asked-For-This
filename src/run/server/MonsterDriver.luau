@@ -2,6 +2,7 @@
 -- Drive the same hunter that tools, gear and the creature renderer already know.
 local Players = game:GetService("Players")
 local Shift = require(game:GetService("ReplicatedStorage").Run.MonsterShift)
+local GearRules = require(game:GetService("ReplicatedStorage").Run.GearRules)
 local Grid = require(script.Parent.Creatures.Grid)
 local Hunter = require(script.Parent.Creatures.Hunter)
 local Stimuli = require(script.Parent.Creatures.Stimuli)
@@ -72,7 +73,8 @@ local function strike(a: any, owner: Player, special: boolean)
 		for _, person in a.world.people do
 			if person.id == p.UserId then visible = true break end
 		end
-		if not visible then continue end
+		local papered = not visible and GearRules.papered(p, workspace:GetServerTimeNow()) -- a player sees the flock and may strike at it
+		if not visible and not papered then continue end
 		local x, z = Floor.map(root.Position)
 		local dx, dz = x - m.x, z - m.z
 		local d = gap(dx, dz)
@@ -82,6 +84,11 @@ local function strike(a: any, owner: Player, special: boolean)
 		local point = { x = x, z = z, id = p.UserId }
 		if not Shift.hit(d, reach, ping, gap(x,z), Grid.sees(a.world.floor, m, point), if special then 1 else facing) then continue end
 		if not special and m.kind and not Hunter.contact(m, a.world.floor, point, reach + Shift.allowance(ping)) then continue end
+		if papered then -- it flies apart, and that was this blow
+			p:SetAttribute("PaperHit", true)
+			if not special then break end
+			continue
+		end
 		local why = if special and card.kind == "Werewolf" then "Howled" else move.attack
 		Contract.ShiftStrike(p, why, if d > 0 then (root.Position - origin).Unit else Vector3.yAxis, 1, not special)
 		if not Body.root(p) then Shift.caught(card) end

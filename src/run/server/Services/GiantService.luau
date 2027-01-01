@@ -7,6 +7,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Body = require(script.Parent.Parent.Body)
 local CapsuleService = require(script.Parent.CapsuleService)
 local Floor = require(script.Parent.Parent.Floor)
+local GearRules = require(game:GetService("ReplicatedStorage").Run.GearRules)
 local Smash = require(script.Parent.Parent.Smash)
 local Fit = require(ReplicatedStorage.Run.Fit)
 local Giant = require(script.Parent.Parent.Creatures.Giant)
@@ -99,7 +100,8 @@ local function people(now: Scene, clock: number): { Giant.Person }
 		if player:GetAttribute("Carrying") == now.sheet.spec.target then
 			loud = math.max(loud, CRYING)
 		end
-		table.insert(list, { id = player.UserId, x = x, z = z, vx = vx, vz = vz, loud = loud * echo, open = SmashService.Open(x, z) and not SmashService.Covered(x, z) })
+		local papered = GearRules.papered(player, workspace:GetServerTimeNow()) -- not seen, but a foot still comes down where it comes down
+		table.insert(list, { id = player.UserId, x = x, z = z, vx = vx, vz = vz, loud = loud * echo, open = not papered and SmashService.Open(x, z) and not SmashService.Covered(x, z) })
 	end
 	return list
 end

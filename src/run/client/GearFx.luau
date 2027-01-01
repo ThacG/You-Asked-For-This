@@ -26,7 +26,8 @@ local FAR = 130 -- nothing is drawn past this many studs
 local LATE = 0.25 -- a beat that is over for longer than this is not caught up
 GearFx.VIOLET, GearFx.ORANGE, GearFx.IVORY, GearFx.INK, GearFx.CHAR = Color3.fromHex("6B3FD4"), Color3.fromHex("FF8A3C"), Color3.fromHex("FFF1D2"), Color3.fromHex("171024"), Color3.fromHex("1C1A20")
 GearFx.Pictures = { "GearPrint", "GearPrintDry", "GearFrame", "GearShade", "GearCracks", "GearJet", "GearDrops", "GearToner", "GearShock", "GearMarks", "GearTape", "GearTapeEnd", "GearTapeBurn", "GearScrap", "GearLines", "GearFoil", "GearPop", "GearChain",
-	"GlueString", "GlueTorn", "GlueDrops", "GlueRing", "GlueShine", "GlueShade", "GluePrint", "GlueEdge" }
+	"GlueString", "GlueTorn", "GlueDrops", "GlueRing", "GlueShine", "GlueShade", "GluePrint", "GlueEdge",
+	"PaperTurn", "PaperPuff", "PaperWind", "PaperShadow", "PaperDoodle", "PaperEdge" }
 
 -- Easing ----------------------------------------------------------------------------------------------------------------------------------
 
@@ -207,7 +208,7 @@ function GearFx.part(cast: Cast, name: string, size: Vector3, color: Color3, mat
 end
 
 -- One of the finished models, when it is there. Every piece remembers where it belongs: see GearFx.pose.
-export type Model = { pieces: { { part: BasePart, at: Vector3, size: Vector3, turn: CFrame? } }, size: Vector3 }
+export type Model = { pieces: { { part: BasePart, at: Vector3, size: Vector3, turn: CFrame?, centre: Vector3? } }, size: Vector3 } -- centre: from its own origin
 function GearFx.model(cast: Cast, name: string): Model?
 	local set, pieces = ReplicatedStorage:FindFirstChild("GearPieces"), {}
 	local low, high = Vector3.one * math.huge, Vector3.one * -math.huge
@@ -217,7 +218,7 @@ function GearFx.model(cast: Cast, name: string): Model?
 			local at = (ready:GetAttribute("Centre") or Vector3.zero) :: Vector3
 			part.Anchored, part.CanCollide, part.CanTouch, part.CanQuery, part.CastShadow = true, false, false, false, false
 			part.Parent = cast.folder
-			table.insert(pieces, { part = part, at = at, size = part.Size, turn = nil })
+			table.insert(pieces, { part = part, at = at, size = part.Size, turn = nil, centre = at })
 			low, high = low:Min(at - part.Size / 2), high:Max(at + part.Size / 2)
 		end
 	end
@@ -286,7 +287,7 @@ function GearFx.spot(cast: Cast, at: CFrame): Attachment
 end
 
 -- Particles that are thrown at once. props as in Studio, numbers and colours may be plain.
-local LAYOUT = { GearToner = Enum.ParticleFlipbookLayout.Grid4x4, GearScrap = Enum.ParticleFlipbookLayout.Grid4x4, GearDrops = Enum.ParticleFlipbookLayout.Grid2x2, GearPop = Enum.ParticleFlipbookLayout.Grid2x2, GlueDrops = Enum.ParticleFlipbookLayout.Grid2x2 } :: { [string]: Enum.ParticleFlipbookLayout }
+local LAYOUT = { GearToner = Enum.ParticleFlipbookLayout.Grid4x4, GearScrap = Enum.ParticleFlipbookLayout.Grid4x4, GearDrops = Enum.ParticleFlipbookLayout.Grid2x2, GearPop = Enum.ParticleFlipbookLayout.Grid2x2, GlueDrops = Enum.ParticleFlipbookLayout.Grid2x2, PaperTurn = Enum.ParticleFlipbookLayout.Grid4x4, PaperPuff = Enum.ParticleFlipbookLayout.Grid2x2 } :: { [string]: Enum.ParticleFlipbookLayout }
 function GearFx.emitter(on: Instance, art: string, props: { [string]: any }): ParticleEmitter
 	local item = Instance.new("ParticleEmitter") :: any
 	item.Name, item.Texture, item.Enabled, item.Rate = art, Art.of(`Fx{art}.png`), false, 0
@@ -296,7 +297,7 @@ function GearFx.emitter(on: Instance, art: string, props: { [string]: any }): Pa
 	end
 	if art == "GearToner" then -- it is drawn from its birth to its last crescent
 		item.FlipbookMode, item.Rotation = Enum.ParticleFlipbookMode.OneShot, N(-30, 30)
-	elseif art == "GearScrap" then
+	elseif art == "GearScrap" or art == "PaperTurn" then
 		item.FlipbookMode, item.FlipbookFramerate, item.FlipbookStartRandom = Enum.ParticleFlipbookMode.Loop, N(9, 17), true
 		item.Rotation, item.RotSpeed = N(0, 360), N(-90, 90)
 	elseif LAYOUT[art] then -- four different ones, each stays as it is

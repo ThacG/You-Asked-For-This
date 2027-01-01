@@ -337,6 +337,55 @@ return function(theatre: any, Shop: any): string
 	check("the end of the contract lets go", human.PlatformStand == false)
 	check("nothing failed: " .. tostring(here.errors[1]), #here.errors == 0)
 
+	-- The paper storm: whoever is inside is not drawn, and comes back whatever happens
+	film(6)
+	local torso = ben.Character:FindFirstChild("RightHand")
+	local function storm(seconds: number, late: boolean?)
+		ben:SetAttribute("PaperFrom", now() + (if late then -2 else 0.6))
+		ben:SetAttribute("PaperUntil", now() + seconds)
+		if not late then
+			remote.OnClientEvent:Fire({ kind = "PaperStorm", what = "Cast", by = 2, who = 2, at = V.new(0, 0, 70), when = now() + 0.6, from = now(), stops = now() + seconds, level = 1 })
+		end
+	end
+	local function ends(what: string?)
+		ben:SetAttribute("PaperFrom", nil)
+		ben:SetAttribute("PaperUntil", nil)
+		if what then
+			remote.OnClientEvent:Fire({ kind = "PaperStorm", what = what, by = 2, who = 2, at = V.new(0, 0, 70), when = now(), level = 1 })
+		end
+	end
+	storm(3)
+	film(0.5)
+	check("they are seen until the flock has closed", #folders() == 1 and (torso.LocalTransparencyModifier or 0) == 0)
+	film(0.5)
+	check("then they are not", torso.LocalTransparencyModifier == 1 and #folders() == 1)
+	film(2.3)
+	ends()
+	check("they stand there again when it has dropped", torso.LocalTransparencyModifier == 0)
+	film(4)
+	check("the paper is swept up", #folders() == 0)
+	storm(6)
+	film(2)
+	ends("Torn")
+	film(0.2)
+	check("struck, they are seen at once", torso.LocalTransparencyModifier == 0)
+	film(4)
+	storm(6)
+	film(0.3)
+	ends("Off")
+	film(0.2)
+	check("nothing closes around somebody who is gone before the hit", #folders() == 0 and torso.LocalTransparencyModifier == 0)
+	storm(4, true)
+	film(0.5)
+	check("whoever comes later sees the flock too", #folders() == 1 and torso.LocalTransparencyModifier == 1)
+	phase = "Vote"
+	state:SetAttribute("Phase", "Vote")
+	film(0.2)
+	check("the end of the contract takes it away", #folders() == 0 and torso.LocalTransparencyModifier == 0)
+	ends()
+	state:SetAttribute("Phase", nil)
+	phase = "Contract"
+
 	-- The pages of the inventory and the shop, with things that take everything
 	local keys: { [string]: any } = {}
 	local function thing(): any

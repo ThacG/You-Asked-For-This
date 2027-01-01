@@ -64,6 +64,23 @@ return function(theatre: any): string
 		assert(hits == before)
 		wrapped = false
 		here.run(3)
+		local wasX, wasZ = m.x, m.z
+		a.world.people = {} -- inside a paper storm nothing that hunts sees anybody, but a player sees paper and strikes at it
+		crew:SetAttribute("PaperFrom", here.workspace:GetServerTimeNow() - 1)
+		crew:SetAttribute("PaperUntil", here.workspace:GetServerTimeNow() + 5)
+		send(owner, "Attack")
+		tick()
+		assert(hits == before and crew:GetAttribute("PaperHit") == true, "the flock takes the blow")
+		for _, name in { "PaperFrom", "PaperUntil", "PaperHit" } do
+			crew:SetAttribute(name, nil)
+		end
+		here.run(3)
+		send(owner, "Attack")
+		tick()
+		assert(hits == before, "nobody is hit who is not there")
+		a.world.people = { { id = 2 } }
+		m.x, m.z = wasX, wasZ
+		here.run(3)
 		send(owner, "Attack")
 		tick()
 		assert(hits == before+1 and s.scores["1"] == 45, kind)

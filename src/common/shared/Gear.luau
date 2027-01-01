@@ -73,7 +73,12 @@ Gear.List = {
 		{ price = 2000, level = 17, wait = 45, words = "16 studs wide, longer flat", range = 52, radius = 8, lands = 0.9, flat = 4.5, giant = 1.2 },
 		{ price = 4500, level = 29, wait = 38, words = "19 studs wide, much longer", range = 60, radius = 9.5, lands = 0.9, flat = 5.5, giant = 1.5 },
 	}, true),
-	soon("Ability", "PaperStorm", "Paper storm", 12, 1500, { 55, 50, 45 }, "Paper whirls around you. Nobody sees who is inside.", { "5 seconds hidden", "6 seconds hidden", "7 seconds hidden" }),
+	-- begins: seconds from the press until nobody sees them any more. lasts: seconds that stays so
+	ability("PaperStorm", "Paper storm", "Paper whirls around you. Nobody sees who is inside.", "FFF1D2", {
+		{ price = 1500, level = 12, wait = 55, words = "5 seconds hidden", begins = 0.6, lasts = 5 },
+		{ price = 3000, level = 20, wait = 50, words = "6 seconds hidden", begins = 0.6, lasts = 6 },
+		{ price = 6000, level = 32, wait = 45, words = "7 seconds hidden", begins = 0.6, lasts = 7 },
+	}),
 	soon("Ability", "SwapShift", "Swap shift", 16, 2000, { 50, 45, 38 }, "You and whoever you look at trade places.", { "40 studs", "50 studs", "60 studs" }),
 	soon("Ability", "GoingUp", "Going up", 22, 3000, { 55, 50, 45 }, "A lift shoots out of the floor under you.", { "16 studs up", "20 studs up", "24 studs up" }),
 	soon("Ability", "FireDrill", "Fire drill", 28, 4200, { 90, 80, 70 }, "Every monster around leaves the building in good order.", { "40 studs", "50 studs", "60 studs" }),

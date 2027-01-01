@@ -124,6 +124,12 @@ function Rules.running(player: Player, clock: number): boolean
 	return Rules.legs(player, clock) > 1
 end
 
+-- Is this person inside a paper storm right now? Then nothing that hunts sees them.
+function Rules.papered(player: Player, clock: number): boolean
+	local from, till = player:GetAttribute("PaperFrom") :: number?, player:GetAttribute("PaperUntil") :: number?
+	return from ~= nil and till ~= nil and clock >= from and clock < till
+end
+
 -- Anything that keeps somebody from using their hands and head. Shared, so that the client does not ask for nothing.
 local HELD = { "Swallowed", "Frozen", "Hidden", "Flight", "Whirled", "Turtle", "Detention", "Bubble", "Frog", "Vine", "Slide", "Balloon", "Ride", "Pulled" }
 function Rules.held(player: Player, clock: number): boolean
