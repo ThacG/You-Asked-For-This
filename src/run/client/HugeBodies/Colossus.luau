@@ -102,9 +102,9 @@ end
 
 function Colossus.changed(now: any, mode: string)
 	if mode == "Wake" then
-		Sfx.at(now.at, "ColossusWake", 1, 240, 0.6, CHANNEL)
+		Sfx.at(now.at, "ColossusWake", 1, 240, 1, CHANNEL)
 	elseif mode == "Reach" then
-		Sfx.at(now.at, "ColossusWake", 1, 200, 0.75, CHANNEL)
+		Sfx.at(now.at, "ColossusWake", 1, 200, 1.1, CHANNEL)
 	end
 end
 
@@ -197,7 +197,7 @@ function Colossus.draw(now: any, time: number, dt: number)
 	end
 	if (sleeps or mode == "Still") and now.clock >= now.nextAt then -- whoever listens hears that the hill hums
 		now.nextAt = now.clock + 7
-		Sfx.at(now.at + Vector3.yAxis * 8, "ColossusHum", if sleeps then 0.8 else 0.25, if sleeps then 90 else 40, 0.5, CHANNEL)
+		Sfx.at(now.at + Vector3.yAxis * 8, "ColossusHum", if sleeps then 0.8 else 0.25, if sleeps then 90 else 40, 1, CHANNEL)
 	elseif mode == "Wake" then
 		thump(now.at, 0.5, 70)
 	end

@@ -27,7 +27,7 @@ local CLICK = "rbxasset://sounds/volume_slider.ogg" -- comes with Roblox
 local INK_RED = Color3.fromHex("A62222")
 local GLINT = Color3.fromHex("FF3B30")
 -- Stand-ins until the pen has sounds of its own.
-local SOUNDS = { Open = "PageFlip1", Cross = "ErrorRip", Word = "ContractStamp" }
+local SOUNDS = { Open = "PenOpen", Cross = "PenCross", Word = "PenWord", Stamp = "PenStamp" }
 local LINE, WORD = 42, 168 -- the height of one line, and where its word begins
 local ROOM = 190 -- how wide an old word may get before it ends in dots
 
@@ -121,7 +121,7 @@ local function pick(choice: Choice?)
 		cross(choice, form)
 		field.Text, field.Position = "", UDim2.fromOffset(12 + WORD + ROOM + 12, choice.base.Position.Y.Offset + 1)
 		say("Write one word. The pen writes only once.")
-		Sfx.play(SOUNDS.Cross, 0.5, 1.2)
+		Sfx.play(SOUNDS.Cross, 0.5)
 	end
 end
 
@@ -311,7 +311,7 @@ local function correct(sheet: any)
 			return
 		end
 		cross(row, slip)
-		Sfx.play(SOUNDS.Cross, 0.7, 1.2)
+		Sfx.play(SOUNDS.Cross, 0.7)
 		task.wait(0.45)
 		if showing ~= mine or not slip.Visible then
 			return
@@ -340,7 +340,7 @@ local function correct(sheet: any)
 		task.wait(0.8)
 		if showing == mine and slip.Visible then
 			stamp.Text = RunText.Advice
-			Sfx.play(SOUNDS.Word, 1, 0.8)
+			Sfx.play(SOUNDS.Stamp, 1)
 		end
 	end)
 end

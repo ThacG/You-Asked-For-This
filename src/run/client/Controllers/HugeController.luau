@@ -124,8 +124,8 @@ local function worm(now: Shown, time: number, dt: number)
 		HugeArt.hide(rig, "Mound")
 	end
 	if digs and now.clock >= (now.done.Dig or 0) then
-		now.done.Dig = now.clock + 2.6
-		Sfx.at(now.at, "WormDig", if mode == "Roam" then 0.5 else 0.85, if mode == "Roam" then 90 else 150, if mode == "Rise" then 1.25 else 1, CHANNEL)
+		now.done.Dig = now.clock + 5.4
+		Sfx.at(now.at, "WormDig", if mode == "Roam" then 0.5 else 0.85, if mode == "Roam" then 90 else 150, if mode == "Rise" then 1.1 else 1, CHANNEL)
 	end
 	if digs and mode ~= "Rise" and now.lift > -6 then
 		HugeFxWorm.dig(now, if mode == "Hunt" then 1 else 0.4, 11 * now.scale)
@@ -236,7 +236,7 @@ local function cyclops(now: Shown, time: number, dt: number)
 			local at = part:GetAttribute("Foot" .. side) :: Vector3?
 			now.feet[side] = { from = at or now.at, at = at or now.at, to = nil, lands = 0, swing = SWING }
 		end
-		Sfx.at(now.at, "CyclopsGrunt", 0.9, 320, 0.7, CHANNEL)
+		Sfx.at(now.at, "CyclopsGrunt", 0.9, 320, 0.95, CHANNEL)
 	end
 	local sum, tilt = Vector3.zero, 0
 	for side, foot in now.feet do
@@ -310,14 +310,14 @@ local function cyclops(now: Shown, time: number, dt: number)
 			return place(one, t)
 		end)
 		now.holding, now.holds, now.throwAt = nil, nil, time
-		Sfx.at(now.at, "CyclopsThrow", 1, 260, 0.8, CHANNEL)
+		Sfx.at(now.at, "CyclopsThrow", 1, 260, 1, CHANNEL)
 	elseif holds and time > (part:GetAttribute("Until") or 0) - 0.5 then -- it has reached the ground
 		if not now.holding then
 			now.holding, now.holds, now.own.got = lump(holds), holds, time
 			HugeFxCyclops.pick(now, Vector3.new(hand.X, part.Position.Y, hand.Z), function()
 				return now.holding and now.holding.Position
 			end)
-			Sfx.at(now.at, "CyclopsPick", 0.9, 180, 0.8, CHANNEL)
+			Sfx.at(now.at, "CyclopsPick", 0.9, 180, 1, CHANNEL)
 		end
 	elseif not holds and now.holding then
 		now.holding:Destroy()
@@ -336,7 +336,7 @@ local function cyclops(now: Shown, time: number, dt: number)
 	now.own.dizzy = blind
 	if blind and now.clock >= now.nextAt then
 		now.nextAt = now.clock + 2.6
-		Sfx.at(now.at, "CyclopsBlind", 0.9, 240, 0.6, CHANNEL)
+		Sfx.at(now.at, "CyclopsBlind", 0.9, 240, 1, CHANNEL)
 	end
 end
 
@@ -413,7 +413,7 @@ local function house(now: Shown, time: number, dt: number)
 	now.shut = ease(now.shut, if mode == "Sleep" then 1 elseif sits then blink else (if now.clock % 1.3 < 0.2 then 0.8 else 0), 22, dt)
 	if blink == 1 and mode == "Still" and now.clock >= (now.done.Blink or 0) then
 		now.done.Blink = now.clock + 2
-		Sfx.at(now.at + Vector3.yAxis * 14, "HouseShutter", 0.5, 45, 0.8, CHANNEL)
+		Sfx.at(now.at + Vector3.yAxis * 14, "HouseShutter", 0.5, 45, 1, CHANNEL)
 	end
 	for name, way in SHUTTERS do
 		HugeArt.hang(rig, name, CFrame.Angles(0, way * 2.75 * now.shut, 0))
@@ -458,7 +458,7 @@ local function house(now: Shown, time: number, dt: number)
 	end
 	if mode == "Sleep" and now.clock >= now.nextAt then
 		now.nextAt = now.clock + 5
-		Sfx.at(now.at + Vector3.yAxis * 6, "HouseSnore", 0.7, 80, 0.55, CHANNEL)
+		Sfx.at(now.at + Vector3.yAxis * 6, "HouseSnore", 0.7, 80, 1, CHANNEL)
 	elseif mode == "Stir" then
 		thump(now.at, 0.5, 45)
 	end
@@ -472,9 +472,9 @@ local function changed(now: Shown, mode: string, was: string)
 	if body and body.changed then
 		body.changed(now, mode)
 	elseif now.kind == "Cyclops" and mode == "Pick" then
-		Sfx.at(now.at, "CyclopsGrunt", 0.9, 260, 0.75, CHANNEL)
+		Sfx.at(now.at, "CyclopsGrunt", 0.9, 260, 1, CHANNEL)
 	elseif now.kind == "HauntedHouse" and (mode == "Stir" or mode == "Lean") then
-		Sfx.at(now.at, "HouseRise", 1, 150, 0.7, CHANNEL)
+		Sfx.at(now.at, "HouseRise", 1, 150, 1, CHANNEL)
 		if mode == "Stir" then
 			HugeFxHouse.stir(now, now.part:GetAttribute("Since") or workspace:GetServerTimeNow())
 		end

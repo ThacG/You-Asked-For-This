@@ -2707,8 +2707,9 @@
   },
   "limit": {
    "stamp": "845a3aab9158",
-   "tries": 10,
-   "on": "2027-01-02"
+   "tries": 8,
+   "on": "2027-01-02",
+   "stopped": true
   }
  },
  "ChestLoot": {
@@ -4236,8 +4237,9 @@
   },
   "limit": {
    "stamp": "ac620952e06d",
-   "tries": 10,
-   "on": "2027-01-02"
+   "tries": 8,
+   "on": "2027-01-02",
+   "stopped": true
   }
  },
  "ColossusRock": {
@@ -4323,8 +4325,9 @@
   },
   "limit": {
    "stamp": "0d63353ee9be",
-   "tries": 10,
-   "on": "2027-01-02"
+   "tries": 5,
+   "on": "2027-01-02",
+   "stopped": true
   }
  },
  "ColossusStep": {
@@ -4371,8 +4374,9 @@
   },
   "limit": {
    "stamp": "3966e629f714",
-   "tries": 10,
-   "on": "2027-01-02"
+   "tries": 6,
+   "on": "2027-01-02",
+   "stopped": true
   }
  },
  "ColossusWake": {
@@ -4415,8 +4419,9 @@
   },
   "limit": {
    "stamp": "9d5e6735aa98",
-   "tries": 10,
-   "on": "2027-01-02"
+   "tries": 7,
+   "on": "2027-01-02",
+   "stopped": true
   }
  },
  "ContractStamp": {
@@ -7173,8 +7178,9 @@
   },
   "limit": {
    "stamp": "2278129abd5c",
-   "tries": 10,
-   "on": "2027-01-02"
+   "tries": 5,
+   "on": "2027-01-02",
+   "stopped": true
   }
  },
  "GlDry": {
@@ -7220,8 +7226,9 @@
   },
   "limit": {
    "stamp": "3b3a04d3b18e",
-   "tries": 10,
-   "on": "2027-01-02"
+   "tries": 8,
+   "on": "2027-01-02",
+   "stopped": true
   }
  },
  "GlFly": {
@@ -7304,8 +7311,9 @@
   },
   "limit": {
    "stamp": "6190ed78f323",
-   "tries": 10,
-   "on": "2027-01-02"
+   "tries": 5,
+   "on": "2027-01-02",
+   "stopped": true
   }
  },
  "GlSplat": {
@@ -7470,8 +7478,9 @@
   },
   "limit": {
    "stamp": "2fb08385abab",
-   "tries": 10,
-   "on": "2027-01-02"
+   "tries": 9,
+   "on": "2027-01-02",
+   "stopped": true
   }
  },
  "Globe": {
@@ -8253,8 +8262,9 @@
   },
   "limit": {
    "stamp": "3b406676795f",
-   "tries": 10,
-   "on": "2027-01-02"
+   "tries": 5,
+   "on": "2027-01-02",
+   "stopped": true
   }
  },
  "HouseStep": {
@@ -8300,8 +8310,9 @@
   },
   "limit": {
    "stamp": "197d49f71b74",
-   "tries": 10,
-   "on": "2027-01-02"
+   "tries": 9,
+   "on": "2027-01-02",
+   "stopped": true
   }
  },
  "HouseTear": {
@@ -8554,8 +8565,9 @@
   },
   "limit": {
    "stamp": "8ab7a8e19902",
-   "tries": 10,
-   "on": "2027-01-02"
+   "tries": 6,
+   "on": "2027-01-02",
+   "stopped": true
   }
  },
  "HydraSulk": {
@@ -8640,8 +8652,9 @@
   },
   "limit": {
    "stamp": "3e4277cb9c94",
-   "tries": 10,
-   "on": "2027-01-02"
+   "tries": 4,
+   "on": "2027-01-02",
+   "stopped": true
   }
  },
  "IceBreak": {
@@ -8846,8 +8859,9 @@
   },
   "limit": {
    "stamp": "b5deb561ab9f",
-   "tries": 10,
-   "on": "2027-01-02"
+   "tries": 4,
+   "on": "2027-01-02",
+   "stopped": true
   }
  },
  "JellyDown": {
@@ -8894,8 +8908,9 @@
   },
   "limit": {
    "stamp": "e9262b1c08db",
-   "tries": 10,
-   "on": "2027-01-02"
+   "tries": 6,
+   "on": "2027-01-02",
+   "stopped": true
   }
  },
  "JellyHoist": {
@@ -8938,8 +8953,9 @@
   },
   "limit": {
    "stamp": "a0c0c0d67db6",
-   "tries": 10,
-   "on": "2027-01-02"
+   "tries": 5,
+   "on": "2027-01-02",
+   "stopped": true
   }
  },
  "JellyHum": {
@@ -8986,8 +9002,9 @@
   },
   "limit": {
    "stamp": "52690abba56f",
-   "tries": 10,
-   "on": "2027-01-02"
+   "tries": 8,
+   "on": "2027-01-02",
+   "stopped": true
   }
  },
  "JellyLift": {
@@ -11453,8 +11470,9 @@
   },
   "limit": {
    "stamp": "d0b1ab69af6c",
-   "tries": 10,
-   "on": "2027-01-02"
+   "tries": 7,
+   "on": "2027-01-02",
+   "stopped": true
   }
  },
  "PenOpen": {
@@ -11496,8 +11514,9 @@
   },
   "limit": {
    "stamp": "ba9c1df74e60",
-   "tries": 10,
-   "on": "2027-01-02"
+   "tries": 7,
+   "on": "2027-01-02",
+   "stopped": true
   }
  },
  "PenStamp": {
@@ -11583,8 +11602,9 @@
   },
   "limit": {
    "stamp": "fc55b206c217",
-   "tries": 10,
-   "on": "2027-01-02"
+   "tries": 6,
+   "on": "2027-01-02",
+   "stopped": true
   }
  },
  "PencilTick1": {
@@ -12047,8 +12067,9 @@
   },
   "limit": {
    "stamp": "3da64dd32cf1",
-   "tries": 10,
-   "on": "2027-01-02"
+   "tries": 6,
+   "on": "2027-01-02",
+   "stopped": true
   }
  },
  "PlantShut": {
@@ -12170,8 +12191,9 @@
   },
   "limit": {
    "stamp": "8cba33091541",
-   "tries": 10,
-   "on": "2027-01-02"
+   "tries": 4,
+   "on": "2027-01-02",
+   "stopped": true
   }
  },
  "PlantSqueeze": {
@@ -12216,8 +12238,9 @@
   },
   "limit": {
    "stamp": "f5d372341a2b",
-   "tries": 10,
-   "on": "2027-01-02"
+   "tries": 5,
+   "on": "2027-01-02",
+   "stopped": true
   }
  },
  "PlantWhip": {
@@ -12712,8 +12735,9 @@
   },
   "limit": {
    "stamp": "b51ca2c3d121",
-   "tries": 10,
-   "on": "2027-01-02"
+   "tries": 6,
+   "on": "2027-01-02",
+   "stopped": true
   }
  },
  "PsFlock": {
@@ -12755,8 +12779,9 @@
   },
   "limit": {
    "stamp": "3de666ab1392",
-   "tries": 10,
-   "on": "2027-01-02"
+   "tries": 9,
+   "on": "2027-01-02",
+   "stopped": true
   }
  },
  "PsFold": {
@@ -12798,8 +12823,9 @@
   },
   "limit": {
    "stamp": "ce34a73c9458",
-   "tries": 10,
-   "on": "2027-01-02"
+   "tries": 7,
+   "on": "2027-01-02",
+   "stopped": true
   }
  },
  "PsThrow": {
@@ -12842,8 +12868,9 @@
   },
   "limit": {
    "stamp": "5179f0d57b3e",
-   "tries": 10,
-   "on": "2027-01-02"
+   "tries": 9,
+   "on": "2027-01-02",
+   "stopped": true
   }
  },
  "PsWrap": {
@@ -19136,8 +19163,9 @@
   },
   "limit": {
    "stamp": "91f8d28ef4d5",
-   "tries": 10,
-   "on": "2027-01-02"
+   "tries": 9,
+   "on": "2027-01-02",
+   "stopped": true
   }
  },
  "WormSpit": {

@@ -70,11 +70,11 @@ end
 
 function Hydra.changed(now: any, mode: string)
 	if mode == "Quarrel" then
-		Sfx.at(now.at + V(0, 20, 0), "HydraQuarrel", 1, 220, 0.8, CHANNEL)
+		Sfx.at(now.at + V(0, 20, 0), "HydraQuarrel", 1, 220, 1, CHANNEL)
 	elseif mode == "Sulk" then
-		Sfx.at(now.at + V(0, 8, 0), "HydraSulk", 1, 200, 0.7, CHANNEL)
+		Sfx.at(now.at + V(0, 8, 0), "HydraSulk", 1, 200, 1, CHANNEL)
 	elseif mode == "Lean" then
-		Sfx.at(now.at, "HydraShuffle", 1, 180, 0.8, CHANNEL)
+		Sfx.at(now.at, "HydraShuffle", 1, 180, 1, CHANNEL)
 	end
 end
 
@@ -225,7 +225,7 @@ function Hydra.draw(now: any, time: number, dt: number)
 	if now.clock >= now.nextAt then
 		now.nextAt = now.clock + 5 + math.random() * 3
 		if sulks then
-			Sfx.at(now.at + V(0, 5, 0), "HydraSulk", 0.5, 80, 0.8, CHANNEL)
+			Sfx.at(now.at + V(0, 5, 0), "HydraSulk", 0.5, 80, 1, CHANNEL)
 		elseif not shouts then
 			Sfx.at(now.at + V(0, 30, 0), "HydraMutter", 0.6, 120, 0.8 + math.random() * 0.4, CHANNEL)
 		end

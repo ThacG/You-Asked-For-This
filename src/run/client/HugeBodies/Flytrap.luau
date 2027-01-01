@@ -110,7 +110,7 @@ local function vine(now: any, one: any, time: number, dt: number)
 		end
 		if one.was ~= awake then
 			if one.was ~= nil then
-				Sfx.at(to, "PlantShut", 0.6, 50, if awake then 1.2 else 0.8, CHANNEL)
+				Sfx.at(to, "PlantShut", 0.6, 50, if awake then 1.15 else 1, CHANNEL)
 			end
 			one.was = awake
 		end
@@ -131,9 +131,9 @@ end
 
 function Flytrap.changed(now: any, mode: string)
 	if mode == "Droop" then
-		Sfx.at(now.at, "PlantYawn", 1, 220, 0.6, CHANNEL)
+		Sfx.at(now.at, "PlantYawn", 1, 220, 0.9, CHANNEL)
 	elseif mode == "Awake" then
-		Sfx.at(now.at, "PlantGrow", 1, 220, 0.7, CHANNEL)
+		Sfx.at(now.at, "PlantGrow", 1, 220, 1, CHANNEL)
 	end
 end
 
@@ -216,7 +216,7 @@ function Flytrap.draw(now: any, time: number, dt: number)
 	end
 	if sleeps and now.clock >= now.nextAt then
 		now.nextAt = now.clock + 5
-		Sfx.at(now.at + Vector3.yAxis * 8, "PlantYawn", 0.6, 90, 0.6, CHANNEL)
+		Sfx.at(now.at + Vector3.yAxis * 8, "PlantYawn", 0.6, 90, 1, CHANNEL)
 	end
 end
 
