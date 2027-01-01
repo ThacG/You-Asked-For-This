@@ -38,7 +38,7 @@ It is worked through around the clock, with at most 5 helpers at once, until Tha
 | 24 | An extra kind of contract | Added by Thac | Planned |
 | 25 | Details in the world. One of them together with task 13 | Added by Thac | Planned |
 | 26 | The last extra | Added by Thac | Planned |
-| 27 | [Effects with Flare 2.0](#27-effects-with-flare-20) | Added by Thac | Flare 2.0 installed, effects planned |
+| 27 | [Effects with Flare 2.0](#27-effects-with-flare-20) | Added by Thac | Tornado, storm, ash, fire, capsule steam and haze made with Flare 2.0 and seen offline. Waiting for seven pictures to be uploaded and for a look in Studio |
 | **Then** | **Without an end, until Thac says stop** | | |
 | 0 | [Sounds below 8](#0-sounds-below-8), beside everything else | Thac | In work |
 | 16 | [More places, monsters, objectives and problems](#16-more-of-everything) | Thac | In work, the held back words first |
