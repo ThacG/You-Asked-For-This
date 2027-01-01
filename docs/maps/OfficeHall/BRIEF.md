@@ -75,7 +75,7 @@ Everything is in `Workspace.OfficeHall`. Marks are invisible parts that nobody t
 
 The stands are in the order in which they should appear. The first 6 are the ones a visitor sees first, so an intern's office does not look empty. Hide the others until the rank has them. A `SurfaceGui` on a model of the hall uses the face `Back`.
 
-**Wallpapers:** OfficeWallPlum, OfficeWallStripe, OfficeWallTeal. **Floors:** OfficeFloorOak, OfficeFloorPlum, OfficeFloorCheck. Another one is a picture of 512 x 512 that repeats, made in [textures.py](../../../scripts/blender/offices/textures.py).
+**Wallpapers:** OfficeWallPlum, OfficeWallStripe, OfficeWallTeal, OfficeWallBoxes, OfficeWallBrick, OfficeWallMarble. **Floors:** OfficeFloorOak, OfficeFloorPlum, OfficeFloorCheck, OfficeFloorLawn, OfficeFloorPool, OfficeFloorMarble. Another one is a picture of 512 x 512 that repeats, made in [textures.py](../../../scripts/blender/offices/textures.py).
 
 ## Light
 
