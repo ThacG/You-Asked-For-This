@@ -1,10 +1,11 @@
 --!strict
 -- The two pages of the inventory beside MY LOOT. MY ITEMS: everything that was bought, with the two slots for what comes along on the next
--- run. ABILITIES: their slots, which wait for the first ability. The shop only sells, things are taken along here (Thac, 1 January 2027).
+-- run. ABILITIES: the same for those, with a second slot from level 20. The shop only sells, things are taken along here (Thac, 1 January 2027).
 -- The same cardboard box as MY LOOT, after assets/previews/ui/Concept_Stuff_A.png. It only draws and reports presses, the server decides.
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
+local Gear = require(ReplicatedStorage:WaitForChild("Common"):WaitForChild("Gear"))
 local Rows = require(ReplicatedStorage:WaitForChild("Common"):WaitForChild("Rows"))
 local Shop = require(ReplicatedStorage.Common:WaitForChild("Shop"))
 local OfficeText = require(ReplicatedStorage:WaitForChild("Lobby"):WaitForChild("OfficeText"))
@@ -21,8 +22,8 @@ local WORDS = OfficeText.Kit
 local COLUMNS, WIDE, HIGH = 5, 91, 92
 local FILTERS = { "All", "Supplies", "Gear", "Looks" }
 
-export type Seen = { owned: { [string]: number }, supplies: { [string]: number }, kit: { [string]: string }, equipped: { [string]: string }, passes: { [string]: boolean }, [string]: any }
-export type Act = { tab: (string) -> (), close: () -> (), shop: () -> (), item: (slot: number, id: string | false) -> (), wear: (slot: string, id: string | false) -> () }
+export type Seen = { owned: { [string]: number }, supplies: { [string]: number }, kit: { [string]: string }, skills: { [string]: string }, equipped: { [string]: string }, passes: { [string]: boolean }, [string]: any }
+export type Act = { tab: (string) -> (), close: () -> (), shop: () -> (), item: (slot: number, id: string | false) -> (), skill: (slot: number, id: string | false) -> (), wear: (slot: string, id: string | false) -> () }
 export type View = { panel: Frame, show: (boolean) -> (), draw: (Seen?) -> (), busy: (boolean) -> (), say: (string, boolean) -> () }
 type Slot = { base: Frame, key: TextButton, edge: Frame, stage: Frame, word: TextLabel, count: TextLabel }
 
@@ -34,13 +35,16 @@ function BagView.list(seen: Seen, filter: string): { Shop.Item }
 		table.insert(all, thing)
 	end
 	for _, item in all do
-		local kind = if item.section == "Supplies" then 1 elseif item.section == "Gear" then 2 else 3
+		if (item.section == "Abilities") ~= (filter == "Skills") then
+			continue -- they have a page of their own
+		end
+		local kind = if item.section == "Supplies" or item.section == "Items" or item.section == "Abilities" then 1 elseif item.section == "Gear" then 2 else 3
 		local waits = false
 		for _, id in seen.kit do
 			waits = waits or id == item.id
 		end
 		local mine = Shop.has(seen :: any, item.id) > 0 or (kind == 1 and waits) or (item.pass ~= nil and seen.passes[item.pass] == true)
-		if mine and (filter == "All" or filter == ({ "Supplies", "Gear", "Looks" })[kind]) then
+		if mine and (filter == "All" or filter == "Skills" or filter == ({ "Supplies", "Gear", "Looks" })[kind]) then
 			table.insert(groups[kind], item)
 		end
 	end
@@ -60,6 +64,16 @@ function BagView.new(gui: ScreenGui, page: string, act: Act): View
 	local things: { Shop.Item } = {}
 	local filter, chosen, waiting = "All", "", false
 	local draw: () -> ()
+	local function bag(now: Seen): { [string]: string } -- what lies in the slots of this page
+		return (if skills then now.skills else now.kit) or {}
+	end
+	local function fits(item: Shop.Item): boolean -- can it lie in one of them
+		return if skills then item.section == "Abilities" else item.section == "Supplies" or item.section == "Items"
+	end
+	local put = if skills then act.skill else act.item
+	local function opened(i: number): boolean
+		return not skills or ((Players.LocalPlayer and Players.LocalPlayer:GetAttribute("Level") or 1) :: number) >= Shop.Fits.Skills[i]
+	end
 
 	-- From the back to the front: the boss, the tabs, the box, its papers.
 	Kit.art(panel, "CrewMonster", 474, -20, 112, 77)
@@ -91,20 +105,20 @@ function BagView.new(gui: ScreenGui, page: string, act: Act): View
 		local word = Kit.text(base, "", -6, 75, 94, 20, 14, CUT.Ink, CENTER, Kit.COMIC)
 		local number = Kit.text(base, "", 46, 52, 32, 20, 16, CUT.Pine, Enum.TextXAlignment.Right, Kit.COMIC)
 		number.ZIndex = 3
-		local key = make("TextButton", { Name = "Key", Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1, AutoButtonColor = false, Text = "", SelectionImageObject = Kit.halo(), ZIndex = 5, Selectable = not skills }, base)
+		local key = make("TextButton", { Name = "Key", Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1, AutoButtonColor = false, Text = "", SelectionImageObject = Kit.halo(), ZIndex = 5 }, base)
 		key.Activated:Connect(function()
 			local now = seen
-			if skills or not now or waiting then
+			if not now or waiting or not opened(i) then
 				return
 			end
-			local there, item = now.kit[tostring(i)], Shop.get(chosen)
-			if item and item.section == "Supplies" and there ~= item.id and (now.supplies[item.id] or 0) > 0 then
-				act.item(i, item.id)
+			local there, item = bag(now)[tostring(i)], Shop.get(chosen)
+			if item and fits(item) and there ~= item.id and Shop.has(now :: any, item.id) > 0 then
+				put(i, item.id)
 			elseif there and there ~= chosen then
 				chosen = there
 				draw()
 			elseif there then
-				act.item(i, false)
+				put(i, false)
 			end
 		end)
 		slots[i] = { base = base, key = key, edge = edge, stage = stage, word = word, count = number }
@@ -138,18 +152,20 @@ function BagView.new(gui: ScreenGui, page: string, act: Act): View
 			return
 		elseif not item then
 			act.shop()
-		elseif item.section == "Supplies" then
+		elseif fits(item) then
 			local free: number? = nil
-			for i = Shop.Fits.Items, 1, -1 do
-				local there = now.kit[tostring(i)]
+			for i = #slots, 1, -1 do
+				local there = bag(now)[tostring(i)]
 				if there == item.id then
-					act.item(i, false)
+					put(i, false)
 					return
 				end
-				free = if there == nil or (now.supplies[there] or 0) < 1 then i else free
+				free = if opened(i) and (there == nil or Shop.has(now :: any, there) < 1) then i else free
 			end
 			if free then
-				act.item(free, item.id)
+				put(free, item.id)
+			elseif skills then
+				put(1, item.id) -- with a single slot the new one takes its place
 			else
 				script.Parent:SetAttribute("Refused", os.clock())
 				hint.Text = WORDS.Full
@@ -180,17 +196,17 @@ function BagView.new(gui: ScreenGui, page: string, act: Act): View
 		fact.Text = ""
 		local now = seen
 		if not item or not now then
-			main.base.Visible = not skills
+			main.base.Visible = true
 			main.set(not waiting, WORDS.Shop, CUT.Coral)
 			return
 		end
 		local have = Shop.has(now :: any, item.id)
-		if item.section == "Supplies" then
-			local along = false
-			for _, id in now.kit do
+		if fits(item) then
+			local along, grade = false, Gear.grade(item.id, have)
+			for _, id in bag(now) do
 				along = along or id == item.id
 			end
-			fact.Text = if have > 0 then WORDS.Have:format(have) else WORDS.Out
+			fact.Text = if grade and grade.uses then WORDS.Uses:format(grade.uses) elseif grade and grade.wait then WORDS.Wait:format(grade.wait) elseif have > 0 then WORDS.Have:format(have) else WORDS.Out
 			main.base.Visible = have > 0 or along
 			main.set(not waiting, if along then WORDS.Away else WORDS.Put, if along then CUT.Sky else CUT.Pine)
 		elseif item.slot then
@@ -207,7 +223,7 @@ function BagView.new(gui: ScreenGui, page: string, act: Act): View
 	end
 
 	local shelf: Shelf.View? = nil
-	if not skills then
+	do
 		shelf = Shelf.new(panel, 212, 234, 474, 184, COLUMNS, WIDE, HIGH, function(parent)
 			local mine: Shop.Item? = nil
 			local base = make("Frame", { Name = "Card", Size = UDim2.fromOffset(WIDE - 7, HIGH - 8), BackgroundTransparency = 1 }, parent)
@@ -236,14 +252,14 @@ function BagView.new(gui: ScreenGui, page: string, act: Act): View
 						Icons.goods(picture, item, UDim2.fromScale(0.5, 0.52), 56)
 					end
 					local slot: string? = nil
-					for number, id in now.kit do
+					for number, id in bag(now) do
 						slot = if id == item.id then number else slot
 					end
 					local have = Shop.has(now :: any, item.id)
 					local on = item.slot ~= nil and now.equipped[item.slot] == item.id
-					words.Text = if item.section == "Supplies" then (if slot then `x{have}  {WORDS.Slot:format(tonumber(slot) :: number)}` else `x{have}`) elseif on then "IN USE" elseif item.section == "Gear" and item.levels and #item.levels > 1 then WORDS.Level:format(have) elseif item.section == "Gear" then WORDS.Works else "YOURS"
+					words.Text = if Gear.get(item.id) then (if slot then WORDS.Slot:format(tonumber(slot) :: number) else WORDS.Grade:format(have)) elseif item.section == "Supplies" then (if slot then `x{have}  {WORDS.Slot:format(tonumber(slot) :: number)}` else `x{have}`) elseif on then "IN USE" elseif item.section == "Gear" and item.levels and #item.levels > 1 then WORDS.Level:format(have) elseif item.section == "Gear" then WORDS.Works else "YOURS"
 					words.TextSize = Kit.size(words.Text, WIDE - 23, 14)
-					strip.BackgroundColor3 = if slot or on then CUT.Leaf elseif item.section == "Supplies" then CUT.Sun elseif item.section == "Gear" then CUT.Sky else CUT.Grey
+					strip.BackgroundColor3 = if slot or on then CUT.Leaf elseif fits(item) then CUT.Sun elseif item.section == "Gear" then CUT.Sky else CUT.Grey
 					edge.BackgroundColor3, edge.Rotation = if item.id == chosen then CUT.Mustard else CUT.White, if item.id == chosen then -2 else 0
 				end,
 			}
@@ -255,9 +271,10 @@ function BagView.new(gui: ScreenGui, page: string, act: Act): View
 		for i, slot in slots do
 			slot.stage:ClearAllChildren()
 			local opens = if skills then Shop.Fits.Skills[i] else 1
-			local open = not skills or ((Players.LocalPlayer and Players.LocalPlayer:GetAttribute("Level") or 1) :: number) >= opens
-			local item = if now and not skills then Shop.get(now.kit[tostring(i)]) else nil
-			local have = if item and now then now.supplies[item.id] or 0 else 0
+			local open = opened(i)
+			local item = if now and open then Shop.get(bag(now)[tostring(i)]) else nil
+			local have = if item and now then Shop.has(now :: any, item.id) else 0
+			local grade = if item then Gear.grade(item.id, have) else nil
 			if item then
 				local picture = Icons.goods(slot.stage, item, UDim2.fromScale(0.5, 0.5), 64)
 				for _, part in if have < 1 then picture:GetDescendants() else {} do
@@ -272,11 +289,11 @@ function BagView.new(gui: ScreenGui, page: string, act: Act): View
 			end
 			slot.word.Text = if not open then WORDS.Level:format(opens) elseif item and have < 1 then WORDS.Out elseif item then WORDS.Slot:format(i) else WORDS.Empty
 			slot.word.TextColor3 = if item and have < 1 then CUT.Red else CUT.Ink
-			slot.count.Text = if item and have > 0 then `x{have}` else ""
+			slot.count.Text = if grade then (if grade.uses then `x{grade.uses}` else "") elseif item and have > 0 then `x{have}` else ""
 			slot.edge.BackgroundColor3 = if item and item.id == chosen then CUT.Mustard elseif item then CUT.Leaf else CUT.White
 		end
 		if shelf and now then
-			things = BagView.list(now, filter)
+			things = BagView.list(now, if skills then "Skills" else filter)
 			local there = false
 			for _, item in things do
 				there = there or item.id == chosen
@@ -285,8 +302,8 @@ function BagView.new(gui: ScreenGui, page: string, act: Act): View
 				chosen = if things[1] then things[1].id else ""
 			end
 			shelf.set(things)
-			empty.Text = if #things == 0 then WORDS.None else ""
-			hint.Text = WORDS.OneEach
+			empty.Text = if #things > 0 then "" elseif skills then WORDS.NoSkills else WORDS.None
+			hint.Text = if skills then WORDS.SkillText elseif Gear.get(chosen) then WORDS.Again else WORDS.OneEach
 			local every = #BagView.list(now, "All")
 			count.Text = `{every} {WORDS.Things}`
 			count.TextSize = Kit.size(count.Text, 108, 18)
@@ -337,7 +354,7 @@ end
 function BagView.example(gui: ScreenGui, page: string?): View
 	local view: View
 	local seen: Seen = {
-		owned = { Trainers = 2, AlarmClock = 3, GlowMint = 1, TrailMint = 1, Pocket = 1 }, supplies = { Biscuit = 3, EnergyBar = 1, WakeCall = 2 }, kit = { ["1"] = "Biscuit" },
+		owned = { Trainers = 2, AlarmClock = 3, GlowMint = 1, TrailMint = 1, Pocket = 1, BubbleWrap = 2, GrapplingStapler = 1, Overtime = 1, Stamp = 3 }, supplies = { Biscuit = 3, EnergyBar = 1, WakeCall = 2 }, kit = { ["1"] = "Biscuit" }, skills = { ["1"] = "Overtime" },
 		equipped = { Glow = "GlowMint" }, passes = {},
 	}
 	view = BagView.new(gui, page or "Items", {
@@ -352,6 +369,10 @@ function BagView.example(gui: ScreenGui, page: string?): View
 				end
 			end
 			seen.kit[tostring(slot)] = id or nil :: any
+			view.draw(seen)
+		end,
+		skill = function(slot, id)
+			seen.skills[tostring(slot)] = id or nil :: any
 			view.draw(seen)
 		end,
 		wear = function(slot, id)

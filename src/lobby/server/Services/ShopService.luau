@@ -56,6 +56,11 @@ local WISHES: { [string]: (Player, any, any) -> (string?, { [string]: any }?) } 
 		Perks.update(player, profile)
 		return reason
 	end,
+	Skill = function(player, slot, id)
+		local reason, profile = Profile.skill(player.UserId, slot, id)
+		Perks.update(player, profile)
+		return reason
+	end,
 	Pass = function(player, id)
 		Perks.update(player, Profile.look(player.UserId)) -- a gift may have come without a word. No answer, no window.
 		return PassDesk.prompt(player, id)

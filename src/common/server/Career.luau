@@ -36,6 +36,8 @@ function Career.view(profile: Shop.Profile): { [string]: any }
 			more += 1
 		end
 	end
+	local ahead = Shop.ahead(profile, 1)[1] -- what the shop sells them next, for the bar with the level
+	view.soon = if ahead then { name = ahead.item.name, level = ahead.level } else nil
 	view.rank = Levels.Ranks[view.rank].id
 	view.rev, view.stands, view.index = profile.rev, Levels.stands(view.level), { have = have, of = of, pages = pages, more = more }
 	view.bonus, view.streak, view.tutorial, view.fresh = Index.bonus(profile.index), Daily.standing(Daily.clean(profile.daily), Daily.day(os.time())), profile.tutorial, profile.fresh

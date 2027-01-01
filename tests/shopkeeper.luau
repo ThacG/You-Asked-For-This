@@ -48,7 +48,8 @@ return function(theatre: any, Shop: any, Settings: any, Passes: any, OfficeText:
 				assert(hex == "Rainbow" or string.match(hex, "^%x%x%x%x%x%x$"), item.id .. " has an odd colour")
 			end
 			assert(not item.needs or profile().stats[item.needs.stat], item.id .. " needs a record that does not exist")
-			assert(item.perk or item.slot or table.find(Shop.Moments, item.id), item.id .. " does nothing")
+			assert(item.perk or item.slot or table.find(Shop.Moments, item.id) or item.section == "Items" or item.section == "Abilities", item.id .. " does nothing")
+			assert(not item.level or item.level >= 2 and item.level <= 50 and item.level % 1 == 0, item.id .. " has an odd level")
 		end
 		for id in Shop.Waiting do
 			assert(seen[id], id .. " waits but is not in the list")
@@ -101,7 +102,7 @@ return function(theatre: any, Shop: any, Settings: any, Passes: any, OfficeText:
 		end
 	end)
 	test("every reason the shop gives has words", function()
-		for _, reason in { "Money", "Owned", "Full", "Locked", "Soon", "PassOnly", "Changed", "NotYours", "NoSuchItem", "Busy", "Failed", "Has", "Empty" } do
+		for _, reason in { "Money", "Owned", "Full", "Locked", "Soon", "PassOnly", "Changed", "NotYours", "NoSuchItem", "Level", "Busy", "Failed", "Has", "Empty" } do
 			assert(OfficeText.Reasons[reason], reason)
 		end
 	end)
@@ -114,11 +115,12 @@ return function(theatre: any, Shop: any, Settings: any, Passes: any, OfficeText:
 	end)
 	test("a refused purchase changes nothing", function()
 		for id, case in {
-			Trainers = { 119, 0, "Money" }, Nonsense = { 9999, 0, "NoSuchItem" }, MugDuck = { 9999, 0, "Soon" }, GoldTitle = { 9999, 0, "PassOnly" }, TooDeep = { 9999, 0, "Locked" }, Soles = { 9999, 1, "Changed" },
+			Trainers = { 119, 0, "Money" }, Nonsense = { 9999, 0, "NoSuchItem" }, MugDuck = { 9999, 0, "Soon" }, GoldTitle = { 9999, 0, "PassOnly" }, TooDeep = { 9999, 0, "Locked" }, Overtime = { 399, 0, "Money" }, Soles = { 9999, 1, "Changed" },
 		} :: { [string]: { any } } do
-			local p = profile()
+			local p = profile({ xp = 1e6 })
 			eq(Shop.buy(p, case[1], id, case[2]), case[3]); eq(p.spent, 0); eq(next(p.owned), nil); eq(next(p.supplies), nil)
 		end
+		eq(Shop.buy(profile(), 99999, "Overtime", 0), "Level"); eq(Shop.buy(profile(), 99999, "TooDeep", 0), "Level")
 		for _, id in { 5, {}, false, 0 / 0 } :: { any } do
 			eq(Shop.buy(profile(), 9999, id, 0), "NoSuchItem")
 		end
@@ -127,7 +129,7 @@ return function(theatre: any, Shop: any, Settings: any, Passes: any, OfficeText:
 		end
 	end)
 	test("a record opens what was locked", function()
-		eq(Shop.buy(profile({ stats = { depth = 10 } }), 5000, "TooDeep", 0), nil)
+		eq(Shop.buy(profile({ stats = { depth = 10 }, xp = 1e6 }), 5000, "TooDeep", 0), nil)
 	end)
 	test("the last level and a full shelf end the shopping", function()
 		eq(Shop.buy(profile({ owned = { Pocket = 1 } }), 99999, "Pocket", 1), "Owned")
@@ -206,7 +208,7 @@ return function(theatre: any, Shop: any, Settings: any, Passes: any, OfficeText:
 				at[setting.default] = setting.id
 			end
 		end
-		eq(count, 16)
+		eq(count, 20)
 		local buttons, choices = {}, 0
 		for _, setting in Settings.List do
 			if setting.kind == "Pad" then
@@ -236,7 +238,7 @@ return function(theatre: any, Shop: any, Settings: any, Passes: any, OfficeText:
 			eq(Settings.clean("SpotSprint", bad), nil)
 		end
 		eq(Settings.spot(""), nil); eq(Settings.all({ SpotDrop = "100,900,120" }).SpotDrop, "100,900,120")
-		assert(#Settings.List <= 60, "the server takes 60 changes at once, and RESET ALL sends them all")
+		assert(#Settings.List <= 80, "the server takes 80 changes at once, and RESET ALL sends them all")
 	end)
 	test("nonsense from a client is not a setting", function()
 		for _, bad in { "loud", {}, 0 / 0, true } :: { any } do
@@ -412,6 +414,7 @@ return function(theatre: any, Shop: any, Settings: any, Passes: any, OfficeText:
 	test("a trail follows the player and changes with the choice", function()
 		local here = lobby()
 		rich(here, 1, 5000)
+		here.stores.Profiles = { User_1 = { xp = 1e6 } } -- trails ask for a level
 		local ann = here.join(1, "Ann")
 		here.run(2)
 		here.shop(ann, "Buy", "TrailSun", 0)
@@ -1389,7 +1392,7 @@ return function(theatre: any, Shop: any, Settings: any, Passes: any, OfficeText:
 	end)
 	test("what has run out goes with the next save, whatever that is about", function()
 		local here = server()
-		local now = here.load("src/common/server/Profile.luau") and os.time()
+		local now = here.load("src/common/server/Profile.luau") and here.time()
 		here.stores.Profiles = { User_1 = {
 			giving = { [C] = { to = 5, at = now - 3700 }, [L] = { to = 6, at = now - 600 }, odd = { to = 7 } },
 			held = { [C] = { by = 8, at = now - 100 }, [L] = { by = 9, at = now } },

@@ -458,6 +458,16 @@ function Profile.item(userId: number, slot: any, id: any): (string?, Shop.Profil
 	return reason, profile
 end
 
+-- The same for an ability.
+function Profile.skill(userId: number, slot: any, id: any): (string?, Shop.Profile)
+	local reason: string?
+	local profile = change(userId, function(now)
+		reason = Shop.setSkill(now, slot, id)
+		return reason == nil
+	end)
+	return reason, profile
+end
+
 -- Only the settings that were changed, so two servers do not undo each other.
 function Profile.settings(userId: number, list: { [string]: any }): Shop.Profile
 	return change(userId, function(now)

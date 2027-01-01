@@ -66,6 +66,9 @@ function BagController.Start()
 			item = function(slot, id)
 				ask("Item", slot, id)
 			end,
+			skill = function(slot, id)
+				ask("Skill", slot, id)
+			end,
 			wear = function(slot, id)
 				ask("Wear", slot, id)
 			end,

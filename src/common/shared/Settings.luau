@@ -109,6 +109,10 @@ Settings.List = {
 	key("KeySlot3", "Three", "Pocket 3", "Takes it in your hand, or puts it away.", "Run"),
 	key("KeySlot4", "Four", "Pocket 4", "Only with a larger bag.", "Run"),
 	key("KeySlot5", "Five", "Pocket 5", "Only with a larger bag.", "Run"),
+	key("KeyItem1", "Z", "Item 1", "Hold to aim, let go to use it.", "Run"),
+	key("KeyItem2", "B", "Item 2", "Hold to aim, let go to use it.", "Run"),
+	key("KeySkill1", "V", "Ability", "Hold to aim, let go to use it.", "Run"),
+	key("KeySkill2", "H", "Second ability", "From level 20.", "Run"),
 	key("KeySettings", "P", "Settings", "Opens this form.", "Run"),
 
 	pad("PadUse", "ButtonX", "Use", "Picks up, opens, talks, helps.", "Both"),
@@ -122,7 +126,7 @@ Settings.List = {
 	pad("PadBefore", "ButtonL1", "Pocket before", "Goes through your pockets to the left.", "Run"),
 	pad("PadAfter", "ButtonR1", "Next pocket", "Goes through your pockets to the right.", "Run"),
 	pad("PadTool", "ButtonR2", "Use tool", "Works with what you hold, such as the net or the camera.", "Run"),
-	pad("PadAim", "ButtonL2", "Raise camera", "Only with a camera in your hand.", "Run"),
+	pad("PadAim", "ButtonL2", "Camera, items, abilities", "Raises a camera. Or hold it: L1, R1 items, R2, R3 abilities.", "Run"),
 	pad("PadZoom", "ButtonR3", "Zoom", "Only with a camera in your hand.", "Run"),
 
 	spot("SpotSprint", "Sprint"),

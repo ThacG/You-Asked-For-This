@@ -36,7 +36,7 @@ export type View = {
 	pick: (section: string, id: string?) -> (), say: (words: string, good: boolean) -> (), busy: (boolean) -> (),
 	openGift: () -> (), gift: GiftPage.View, giftPrice: (id: string, robux: number) -> (), -- 0: the gift is not on sale
 }
-type Card = { id: string, key: TextButton, edge: Frame, face: Frame, sticker: TextLabel, strip: ImageLabel }
+type Card = { id: string, key: TextButton, edge: Frame, face: Frame, sticker: TextLabel, strip: ImageLabel, veil: Frame? }
 
 local TABS = {
 	{ id = "Gear", name = "GEAR", color = CUT.Sun }, { id = "Supplies", name = "SUPPLIES", color = CUT.Leaf }, { id = "Capsule", name = "CAPSULE", color = CUT.Sky },
@@ -121,7 +121,11 @@ function ShopView.new(gui: ScreenGui, act: Act): View
 		local price = Shop.next(now :: any, id)
 		if not price then
 			return if what.slot then "YOURS" else "MAX", CUT.Leaf
-		elseif Shop.refuse(now :: any, math.huge, id, Shop.has(now :: any, id)) == "Locked" then
+		end
+		local why = Shop.refuse(now :: any, math.huge, id, Shop.has(now :: any, id))
+		if why == "Level" then
+			return OfficeText.Kit.Level:format(Shop.from(what, Shop.has(now :: any, id))), CUT.Grey
+		elseif why == "Locked" then
 			return "LOCKED", CUT.Grey
 		end
 		return Kit.money(price), CUT.Sun
@@ -221,7 +225,7 @@ function ShopView.new(gui: ScreenGui, act: Act): View
 			fact.Text = if price then `Next: {what.levels[have + 1]}` else `All of it: {what.levels[#what.levels]}`
 		end
 		fact.Text = fact.Text:upper()
-		fact.TextColor3 = if why == "Locked" then CUT.Red else CUT.Pine
+		fact.TextColor3 = if why == "Locked" or why == "Level" then CUT.Red else CUT.Pine
 		local words, large = "", false
 		if why == "Soon" then
 			words = OfficeText.Soon
@@ -233,6 +237,8 @@ function ShopView.new(gui: ScreenGui, act: Act): View
 			words = "SHELF FULL"
 		elseif why == "Locked" then
 			words = "LOCKED"
+		elseif why == "Level" then
+			words = `FROM {OfficeText.Kit.Level:format(Shop.from(what, have))}`
 		else
 			words, large = `BUY {Kit.money(price or 0)}`, true
 			if why == "Money" then
@@ -255,6 +261,10 @@ function ShopView.new(gui: ScreenGui, act: Act): View
 			if seen then
 				card.sticker.Text, card.strip.ImageColor3 = sticker(card.id, seen)
 				card.strip.BackgroundColor3 = card.strip.ImageColor3
+				if card.veil then -- out of reach for now
+					local have = Shop.has(seen :: any, card.id)
+					card.veil.Visible = have < 1 and Shop.refuse(seen :: any, math.huge, card.id, have) == "Level"
+				end
 			end
 		end
 	end
@@ -282,7 +292,7 @@ function ShopView.new(gui: ScreenGui, act: Act): View
 		end
 		for _, thing in all do
 			local hidden = not passes and thing.earned and not (seen and mine(thing, seen)) -- a reward is only there for those who have it
-			if not hidden and (passes or thing.section == section) then
+			if not hidden and (passes or (Shop.Tabs[thing.section] or thing.section) == section) then
 				table.insert(ids, thing.id)
 			end
 		end
@@ -300,6 +310,10 @@ function ShopView.new(gui: ScreenGui, act: Act): View
 			else
 				Icons.goods(face, Shop.get(id) :: Shop.Item, UDim2.fromOffset(w / 2, 60), 84)
 			end
+			local veil = if passes then nil else Kit.box(face, 4, 4, w - 8, h - 8, Color3.fromHex("DAD5CB"), 5)
+			if veil then
+				veil.Name, veil.BackgroundTransparency, veil.Visible = "Veil", 0.3, false
+			end
 			local words, strip = Kit.marker(face, "", 5, h - 29, w - 10, 23, 15)
 			words.Position, words.Size, words.TextWrapped = UDim2.new(), UDim2.fromScale(1, 1), false
 			key.Activated:Connect(function()
@@ -311,7 +325,7 @@ function ShopView.new(gui: ScreenGui, act: Act): View
 			key.SelectionGained:Connect(function()
 				look(id)
 			end)
-			table.insert(cards, { id = id, key = key, edge = edge, face = face, sticker = words, strip = strip })
+			table.insert(cards, { id = id, key = key, edge = edge, face = face, sticker = words, strip = strip, veil = veil })
 		end
 		roll.CanvasSize, roll.CanvasPosition = UDim2.fromOffset(0, math.ceil(#ids / across) * (h + 8) + 8), Vector2.zero
 	end
