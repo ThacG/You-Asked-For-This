@@ -186,6 +186,21 @@
       "stands on a whole house, because players have to go inside"
      ],
      "stamp": "48f297359837"
+    },
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 8.5,
+      "detail": 9.0,
+      "surface": 9.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "stands on a whole house, because players have to go inside, with stairs at the back up to its roof"
+     ],
+     "stamp": "084607fb55aa"
     }
    ]
   },

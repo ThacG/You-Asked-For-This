@@ -95,7 +95,7 @@ def tower():
     R = lambda z: 8.8-3*(z-3)/24
     for x in sides2:
         for y in sides2:
-            S.sculpt(S.rough(S.join(S.boulder((x*9, y*9, 1.1), (5, 5, 3.6), 5, .25, .9), S.boulder((x*8.9, y*8.9, 3), (3.4, 3.4, 1.8), 4, .2, .9), k=.1), .06, 1.4, int(x+2*y)), (x*9-3, y*9-3, -.4), (x*9+3, y*9+3, 4.2), "stone:crag", 300, 40, tone=lambda m: MOSS if m[2] < .5+.5*sin(m[0]*2+m[1]*1.4) else None)
+            S.sculpt(S.rough(S.join(S.boulder((x*9, y*9, 1.1), (5, 5, 3.6), 5, .25, .9), S.boulder((x*8.9, y*8.9, 3), (3.4, 3.4, 1.8), 4, .2, .9), k=.1), .06, 1.4, int(x+2*y)), (x*9-3, y*9-3, -.4), (x*9+3, y*9+3, 4.2), "stone:crag", 270, 40, tone=lambda m: MOSS if m[2] < .5+.5*sin(m[0]*2+m[1]*1.4) else None)
             sweep([(x*R(3)*1.01, y*R(3)*1.01, 2.6), (x*R(28), y*R(28), 28)], [.86, .74], "trunk:beam", section=CUBE, angle=30)
             for z in Z:
                 box((x*R(z), y*R(z), z+.1), (1.95, 1.95, .9), "gunmetal:rust", .05, seg=1)
@@ -104,12 +104,14 @@ def tower():
             for z in Z[:3]:
                 plank(0, -R(z)-.1, z, R(z)*2+2.6, .8, 1, BEAM, .08)
             for lo, hi in zip(Z, Z[1:]):
+                if k == 3 and hi == 27:                                      # the way out to the last stairs
+                    continue
                 for s in sides2:
                     beam((s*(R(lo)-.6), -R(lo)+.05-.32*(s > 0), lo+.7), (-s*(R(hi)-.6), -R(hi)+.05-.32*(s > 0), hi-.7), .38, "woodM:beam")
                 mid = (lo+hi)/2
                 cyl((0, -R(mid)-.6, mid), .34, .5, iron, (90, 0, 0), .05, 8)
-    # The stairs turn back at each floor
-    for i, (lo, hi) in enumerate(((.2, 11), (11, 19), (19, 27))):
+    # The stairs turn back at each floor. The last ones are outside, see below
+    for i, (lo, hi) in enumerate(((.2, 11), (11, 19))):
         s, y = (1 if i % 2 else -1), (-1.8 if i % 2 else 1.8)
         x0, x1, n = -s*-4.4, -s*4.4, round((hi-lo)/.95)
         for j in range(n):
@@ -122,16 +124,47 @@ def tower():
                 plank(x0+(x1-x0)*t, y+e*1.5, lo+(hi-lo)*t+1.5, .24, .24, 3, "woodM:beam")
         if i:
             plank(x0*1.02, 0, lo-.1, 2.6, 6.6, .4, OLD, .05)
+    # Out through the frame, up along the outside and through a hatch onto the gallery
+    plank(-4.5, 0, 18.9, 2.6, 6.6, .4, OLD, .05), plank(-5.05, 4.65, 18.92, 3.7, 2.7, .4, PLANK, .05), plank(-8.25, 5.4, 18.92, 2.9, 2.5, .4, OLD, .05)
+    fence([(-3.3, -.2, 19.1), (-3.3, 5.9, 19.1), (-5.8, 5.9, 19.1)], 2.9, BEAM, "woodM:beam", 3.2, .15, cap=False)
+    fence([(-9.55, 4.3, 19.1), (-9.55, 6.55, 19.1), (-7.5, 6.55, 19.1)], 2.9, BEAM, "woodM:beam", 3.2, .15, cap=False)
+    for x0, x1 in ((-9.3, -7.2), (-7.2, -7.2)):
+        beam((x0, 6.3, 18.7), (x1, 6.9, 15.4), .24, BEAM), beam((x0, 4.5, 18.7), (-7, 6.4, 15.4), .24, BEAM)
+    low, top = (4.2, 19.1), (-6.3, 28.4)
+    along = lambda t: (low[0]+(top[0]-low[0])*t, low[1]+(top[1]-low[1])*t)
+    for j in range(10):
+        y, z = along((j+.5)/10)
+        plank(-8.2, y, z+.35, 2.6, 1.15, .22, OLD, .03)
+    for x in (-9.5, -6.9):
+        beam((x, low[0], low[1]-.1), (x, top[0], top[1]-.25), .18, BEAM)
+        t = .72 if x < -9 else .62                                            # the rails end under the gallery's own
+        (y0, z0), (y1, z1) = along(.02), along(t)
+        sweep([(x, y0, z0+2.9), (x, y1, z1+2.9)], .12, "woodM:beam", 5)
+        for q in (.02, .32, t):
+            y, z = along(q)
+            plank(x, y, z+1.45, .24, .24, 2.9, "woodM:beam")
+    beam((-6.7, -6.2, 20), (-7, -1.6, 24.1), .26, BEAM), beam((-7.1, -6.5, 20), (-9.4, -2.3, 24.6), .26, BEAM)
     # Platform
     for i in range(5):
-        plank(0, -7.6+i*3.8, 27.4, 20.4, .8, .9, BEAM, .06)
+        y, short = -7.6+i*3.8, 3.6 if i in (1, 2) else 0                       # two beams end at the hatch
+        plank(short/2, y, 27.4, 20.4-short, .8, .9, BEAM, .06)
+    plank(-6.55, -2, 27.4, .5, 8.6, .9, BEAM, .06)
     for i in range(13):
-        plank(-9.6+i*1.6, 0, 28.15, 1.5, 20.4+u(-.3, .3), .5, (OLD, PLANK, "woodM:planks")[i % 3], .06)
+        x, long, m = -9.6+i*1.6, 20.4+u(-.3, .3), (OLD, PLANK, "woodM:planks")[i % 3]
+        if i > 2:
+            plank(x, 0, 28.15, 1.5, long, .5, m, .06)
+            continue
+        plank(x, (2+long/2)/2, 28.15, 1.5, long/2-2, .5, m, .06), plank(x, (-6.3-long/2)/2, 28.15, 1.5, long/2-6.3, .5, m, .06)
+        if i != 1:
+            plank((-9.98, 0, -6.4)[i], -2.15, 28.15, (.74, 0, .9)[i], 8.3, .5, m, .05)
+    fence([(-9.6, 2.05, 28.4), (-6.8, 2.05, 28.4)], 3.4, BEAM, "woodM:beam", 3.3, .2)      # so that nobody walks into the hatch
     for k in range(4):
         with at(rot=(0, 0, 90*k)):
             plank(0, -10.1, 27.7, 20.8, .5, 1.3, BEAM, .08)
             fence([(-9.7, -9.7, 28.4), (9.7, -9.7, 28.4)], 3.4, BEAM, "woodM:beam", 3.3, .26)
             for x in (-7, 7):
+                if (k, x) == (3, -7):                                        # the landing is under it
+                    continue
                 beam((x*.84, -6.4, 23.6), (x, -9.8, 27.3), .32, BEAM)
     # Cabin: boards below, light all around
     C = 6.3

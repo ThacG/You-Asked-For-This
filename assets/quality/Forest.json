@@ -52,6 +52,21 @@
       "cabin and dish are smaller above the legs than in the picture"
      ],
      "stamp": "efb0801a2fcd"
+    },
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 10.0,
+      "match": 8.5,
+      "detail": 9.0,
+      "surface": 8.5,
+      "clean": 9.0
+     },
+     "faults": [
+      "cabin and dish are smaller above the legs than in the picture, the last stairs run outside the frame so that they reach the gallery"
+     ],
+     "stamp": "5a939c4a3ea5"
     }
    ]
   },

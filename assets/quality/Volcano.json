@@ -117,6 +117,21 @@
       "dark walled store stands behind the stilts, domes and dish smaller than on the sheet"
      ],
      "stamp": "696af29d665c"
+    },
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "dark walled store stands behind the stilts, domes and dish smaller than on the sheet"
+     ],
+     "stamp": "de29dc9ecc6c"
     }
    ]
   },

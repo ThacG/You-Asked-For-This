@@ -18,10 +18,11 @@ from pathlib import Path
 
 import numpy as np
 
+import gate
 from solid_open import OPEN
 
 ROOT = Path(__file__).resolve().parents[2]
-LOCAL = ROOT / "assets/.local/CapsuleRun"
+LOCAL = gate.LOCAL / "CapsuleRun"                           # the main folder, also from a worktree
 # The order of ShopDress.Load. A later place that has a model of the same name replaces it.
 INSIDE = ("Shop", "Office", "School", "Hospital", "Prison", "Mansion", "Station", "Cavern", "Museum", "Hotel", "Airport", "Pool", "PrisonHall", "StationHall", "SchoolHall", "HospitalHall", "Manor", "Flights")
 ORDER = ("Shop", "Office", "School", "Hospital", "Prison", "Mansion", "Station", "Forest", "Beach", "Museum", "Circus", "Castle", "Desert", "Cavern", "Graveyard", "Town", "Farm", "Keep", "Arctic", "Candy", "Fair", "Hotel", "Finds",
@@ -282,7 +283,7 @@ def weight(one):
 
 def pieces():
     """Every piece with a model: name, file, boxes and moving parts. And where each comes from, and all rows."""
-    lune = ROOT / "assets/.local/tools/lune.exe"
+    lune = gate.LOCAL / "tools/lune.exe"
     rows = json.loads(subprocess.run([str(lune) if lune.exists() else "lune", "run", "scripts/luau/pieces"], cwd=ROOT, capture_output=True, check=True).stdout)
     files, home = {}, {}
     for place in ORDER:
