@@ -5,7 +5,7 @@ local Pen = {}
 
 Pen.Name = "Pen" -- its row in Tools
 Pen.Kind = "ToolPen" -- what it is called in a pocket
-Pen.Seconds = 15 -- to choose a line and write
+Pen.Seconds = 20 -- to choose a line and write
 Pen.Grace = 0.6 -- the last press may still be on its way
 Pen.Arrives = 10 -- seconds until the new monster is there
 Pen.Waits = 8 -- and so much longer when nowhere is far enough from everybody

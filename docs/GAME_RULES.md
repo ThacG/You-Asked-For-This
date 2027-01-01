@@ -43,7 +43,7 @@ Whoever is down watches the others. The bar at the bottom shows whose eyes they 
 
 One red pen lies in every contract, as far from the capsule as things can lie. It glints red from a distance and takes one of the four slots. It can be handed on, dropped and stolen like any item. It stays in the contract when the capsule leaves.
 
-- Press the button of the pen and the contract unfolds in your hand. Nothing stops around you. Pick a line, cross it out and write a word within 15 seconds. The pen writes once and is then gone.
+- Press the button of the pen and the contract unfolds in your hand. Nothing stops around you. Pick a line, cross it out and write a word within 20 seconds. The pen writes once and is then gone.
 - It is not used up when the time runs out, when the word is refused, when the line cannot be changed or when somebody else was faster. Words are filtered and matched as on the contract form.
 - **Monster:** the old one is gone at once and lets go of everybody, gives back what it holds and takes its curses with it. The new one comes 10 seconds later, at least 60 studs from everybody. When nowhere is that far it waits up to 8 more seconds and then takes the farthest place. Monsters that head office added or a surprise brought stay.
 - **Problem:** the old one stops at once, the new one starts 5 seconds later. Problems that head office added go on.

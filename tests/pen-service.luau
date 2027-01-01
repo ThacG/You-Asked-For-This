@@ -249,7 +249,7 @@ return function(theatre: any, shared: any, part: string): string
 		unfold(bob, lying[1].id)
 		check("nobody unfolds the pen of somebody else", bob:GetAttribute("PenUntil") == nil)
 		unfold(ann, lying[1].id)
-		check("it unfolds for 15 seconds", math.abs((ann:GetAttribute("PenUntil") or 0) - here.workspace:GetServerTimeNow() - 15) < 0.2)
+		check("it unfolds for 20 seconds", math.abs((ann:GetAttribute("PenUntil") or 0) - here.workspace:GetServerTimeNow() - 20) < 0.2)
 		write(ann, "Place", "beach")
 		check("the rent is paid", told(ann).PenRent and lineOf("Place").id == "Forest" and #pens() == 1 and ann:GetAttribute("PenUntil"))
 		for _, bad in { 7, "", "Office", "Task" } :: { any } do
@@ -262,7 +262,7 @@ return function(theatre: any, shared: any, part: string): string
 		check("a refused word does not use up the pen", told(ann).PenCensored and #pens() == 1 and ann:GetAttribute("PenUntil"))
 		write(ann, "Monster", "zombie")
 		check("the same word is no other word", told(ann).PenSame and #pens() == 1)
-		pass(16)
+		pass(21)
 		check("when the time runs out the pen is still full", told(ann).PenTime and #pens() == 1 and ann:GetAttribute("PenUntil") == nil and Storage.Held(ann) ~= nil)
 		clean("writing")
 
@@ -419,7 +419,7 @@ return function(theatre: any, shared: any, part: string): string
 		-- The giant outside
 		cross(ann, "Monster", "kaiju")
 		check("a giant hunts outside", sheet.monster.form == "Outside")
-		pass(16)
+		pass(21)
 		check("it is there", Giants.Look() ~= nil)
 		cross(bob, "Monster", "chicken") -- no monster goes by that name, whatever comes instead
 		check("a giant goes as well", Giants.Look() == nil and folder():FindFirstChild("Giant") == nil)

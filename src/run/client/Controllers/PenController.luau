@@ -273,9 +273,16 @@ local function correct(sheet: any)
 	stamp.Text = ""
 	local mine = showing
 	local changed: Printed?
+	local lines = 0
 	for i, row in printed do
 		local line = lineOf(Pen.Lines[i])
-		row.base.Visible, row.strike.Visible, row.new.Visible, row.by.Text = line ~= nil, false, false, ""
+		-- Only what matters now, since it hangs in front of everybody in the middle of the work
+		local counts = line ~= nil and (line.blank == sheet.pen.blank or (advised(sheet) and table.find(sheet.pair.blanks, line.blank) ~= nil))
+		row.base.Visible, row.strike.Visible, row.new.Visible, row.by.Text = counts, false, false, ""
+		if counts then
+			row.base.Position = UDim2.fromOffset(12, 36 + lines * LINE)
+			lines += 1
+		end
 		if line then
 			local lead, word = says(line)
 			row.lead.Text, row.word.Text, row.word.Size = lead, word, UDim2.fromOffset(440, LINE)
@@ -286,6 +293,10 @@ local function correct(sheet: any)
 			end
 		end
 	end
+	local high = 88 + lines * LINE
+	slip.Size, (pay.Parent :: Frame).Size = UDim2.fromOffset(660, high), UDim2.fromOffset(652, high - 8)
+	pay.Position, hard.Position = UDim2.fromOffset(16, high - 48), UDim2.fromOffset(420, high - 48)
+	stamp.Position = UDim2.fromOffset(300, high - 96)
 	local was = paid
 	pay.Text = `PAYS {RunText.money(sheet.pay)}{if was and was ~= sheet.pay then ` (WAS {RunText.money(was)})` else ""}`
 	hard.Text = `{Difficulty.word(sheet.hard or 1)} {sheet.hard or 1}/10`
