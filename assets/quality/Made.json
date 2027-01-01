@@ -1068,5 +1068,26 @@
    "clean": 8.3
   },
   "before": []
+ },
+ "screen/MonsterShift": {
+  "kind": "screen",
+  "by": "Claude Code",
+  "picture": "Concept_MonsterShift_A.png",
+  "faults": [
+   "never seen on a real phone or with a second player"
+  ],
+  "shots": [
+   "assets/previews/Screen_MonsterShift_Pick.jpg",
+   "assets/previews/Screen_MonsterShift_Phone.jpg"
+  ],
+  "on": "2027-01-02",
+  "marks": {
+   "match": 9.0,
+   "readable": 9.0,
+   "devices": 8.5,
+   "touch": 8.5,
+   "clean": 9.0
+  },
+  "before": []
  }
 }

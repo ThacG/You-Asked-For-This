@@ -101,6 +101,8 @@ local function drive(scene: any, a: any, helpless: boolean, dt: number, drag: an
 	protect(a, now)
 	if not owner or now < s.opened + Shift.HeadStart or now >= s.opened + Shift.Length then
 		button, s.input, s.active = nil, nil, 0
+		m.mode = "Chase" -- on its feet, and out of its box
+		a.model:SetAttribute("Mode", m.mode)
 		a.model:SetAttribute("Vanished", false)
 		return
 	end

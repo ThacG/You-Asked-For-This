@@ -111,14 +111,15 @@ local function build(): ScreenGui
 		buttons[name] = button
 	end
 	local function show()
+		local monster = (State.list("MonsterShift") or {}).owner == player.UserId -- has two buttons of its own there
 		for _, button in buttons do
-			button.base.Visible = UserInputService.PreferredInput == Enum.PreferredInput.Touch and State.get("Phase") == "Contract" and not GaitController.Covered and not Vehicles.of(player:GetAttribute("Ride")) -- a driver has pedals there
+			button.base.Visible = not monster and UserInputService.PreferredInput == Enum.PreferredInput.Touch and State.get("Phase") == "Contract" and not GaitController.Covered and not Vehicles.of(player:GetAttribute("Ride")) -- a driver has pedals there
 		end
 	end
 	redraw = show
 	UserInputService:GetPropertyChangedSignal("PreferredInput"):Connect(show)
 	player:GetAttributeChangedSignal("Ride"):Connect(show)
-	State.on({ "Phase" }, function()
+	State.on({ "Phase", "MonsterShift" }, function()
 		show()
 		if State.get("Phase") ~= "Contract" then
 			set("Walk")

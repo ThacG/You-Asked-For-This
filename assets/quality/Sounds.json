@@ -111,6 +111,91 @@
    "faults": []
   }
  },
+ "BaChosen": {
+  "kind": "sound",
+  "words": "paper torn off and stamped",
+  "brief": "the winning slip is torn off the printer and stamped at once, one crisp rip and a firm thump. Tells: this job it is",
+  "like": "DailyStamp",
+  "kin": [
+   "rustling paper",
+   "a drum hit",
+   "a door slamming"
+  ],
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "a23287310c05",
+   "mark": 8.0,
+   "marks": {
+    "recognise": 8.2,
+    "mood": 7.8,
+    "body": 7.4,
+    "shape": 8.3,
+    "clean": 8.1
+   },
+   "heard": "paper torn then a wooden knock",
+   "good": "clear two-stage action",
+   "improve": "give stamp rubbery compression"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "a23287310c05",
+   "marks": {
+    "recognise": 9,
+    "loud": 9.5,
+    "real": 8.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
+ },
+ "BaPrint": {
+  "kind": "sound",
+  "words": "a dot matrix printer printing three slips",
+  "brief": "an old office printer rattles out three slips one after another, three quick chunky bursts. Tells: choose a job",
+  "like": "PhotoPrint",
+  "kin": [
+   "a machine humming",
+   "a robot beeping",
+   "a train"
+  ],
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "5bdbdb8178ef",
+   "mark": 7.9,
+   "marks": {
+    "recognise": 8.6,
+    "mood": 7.8,
+    "body": 7.4,
+    "shape": 8.3,
+    "clean": 7.5
+   },
+   "heard": "photocopier feeding three sheets",
+   "good": "unmistakable mechanical rhythm",
+   "improve": "vary each feed, add paper flicks"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "5bdbdb8178ef",
+   "marks": {
+    "recognise": 9,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  },
+  "limit": {
+   "stamp": "5bdbdb8178ef",
+   "tries": 10,
+   "on": "2027-01-02"
+  }
+ },
  "BabyCry": {
   "kind": "sound",
   "words": "a big baby crying loudly and comically",
@@ -1601,6 +1686,180 @@
    "heard": "goofy bass singer scatting over accordion chops / deep comic nonsense singing with accordion punches / rubbery bass singer doing comic accordion scat",
    "good": "distinct rhythmic punctuation",
    "improve": "more nasal delivery, clearer consistent claps // make claps unambiguous on all sixteen beats // clap every beat, not just alternating accents"
+  }
+ },
+ "BwPip": {
+  "kind": "sound",
+  "words": "one small bubble of bubble wrap popping",
+  "brief": "the last little bubble of the wrap goes pip on the floor, one tiny dry pop, a joke",
+  "like": "RewardPop1",
+  "kin": [
+   "a balloon popping",
+   "a small metal click",
+   "water dripping"
+  ],
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "1dbce5208046",
+   "mark": 8.0,
+   "marks": {
+    "recognise": 7.8,
+    "mood": 7.5,
+    "body": 7.8,
+    "shape": 8.3,
+    "clean": 8.4
+   },
+   "heard": "tiny sharp finger snap",
+   "good": "beautifully economical punctuation",
+   "improve": "add slight hollow plastic resonance"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "1dbce5208046",
+   "marks": {
+    "recognise": 3,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like a slap 100%, not like one small bubble of bubble wrap popping"
+   ]
+  }
+ },
+ "BwPop": {
+  "kind": "sound",
+  "words": "bubble wrap popping all at once",
+  "brief": "you were hit and all the bubble wrap bursts: one fat pop and then a fast wave of crisp bubbles. Tells: it saved you, and it is gone",
+  "like": "OrbPop",
+  "kin": [
+   "a balloon popping",
+   "fire crackling",
+   "a gunshot"
+  ],
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "c14a65073c68",
+   "mark": 8.1,
+   "marks": {
+    "recognise": 8.4,
+    "mood": 8.0,
+    "body": 7.8,
+    "shape": 8.5,
+    "clean": 8.0
+   },
+   "heard": "balloon popping followed by firecrackers",
+   "good": "excellent cascading pops",
+   "improve": "give initial burst more hollow weight"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "c14a65073c68",
+   "marks": {
+    "recognise": 8,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
+ },
+ "BwTug": {
+  "kind": "sound",
+  "words": "plastic wrap pulled tight",
+  "brief": "the bubble wrap is pulled tight with one short firm tug, squeaky plastic. Tells: you are safe",
+  "like": "MapUnfold",
+  "kin": [
+   "plastic bag crinkling",
+   "rustling paper"
+  ],
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "22b787c18544",
+   "mark": 7.6,
+   "marks": {
+    "recognise": 7.2,
+    "mood": 7.6,
+    "body": 7.4,
+    "shape": 8.0,
+    "clean": 7.7
+   },
+   "heard": "sticky tape ripped and slapped down",
+   "good": "decisive fastening snap",
+   "improve": "emphasize elastic stretching before release"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "22b787c18544",
+   "marks": {
+    "recognise": 3,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like slime squishing 79%, not like plastic wrap pulled tight"
+   ]
+  },
+  "limit": {
+   "stamp": "22b787c18544",
+   "tries": 10,
+   "on": "2027-01-02"
+  }
+ },
+ "BwWrap": {
+  "kind": "sound",
+  "words": "bubble wrap being wrapped around something",
+  "brief": "somebody is wrapped in bubble wrap in half a second, fast crinkly plastic going round and round",
+  "like": "MapUnfold",
+  "kin": [
+   "plastic bag crinkling",
+   "rustling paper"
+  ],
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "b9964e44d5f2",
+   "mark": 7.0,
+   "marks": {
+    "recognise": 6.3,
+    "mood": 7.5,
+    "body": 7.1,
+    "shape": 7.0,
+    "clean": 7.2
+   },
+   "heard": "wet plastic being vigorously scrunched",
+   "good": "lively tactile detail",
+   "improve": "reduce squelch and establish circular rhythm"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "b9964e44d5f2",
+   "marks": {
+    "recognise": 3,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like a whoosh 78%, not like bubble wrap being wrapped around something"
+   ]
+  },
+  "limit": {
+   "stamp": "b9964e44d5f2",
+   "tries": 10,
+   "on": "2027-01-02"
   }
  },
  "CallBell": {
@@ -5215,6 +5474,169 @@
    ]
   }
  },
+ "ExMiss": {
+  "kind": "sound",
+  "words": "a dry rubber stamp that fails with a squeak",
+  "brief": "the boss's stamp refuses, a dull hollow knock and a sad dry squeak, comical. Tells: this point does not count",
+  "like": "DailyStamp",
+  "kin": [
+   "a door creaking",
+   "a drum hit",
+   "a slap"
+  ],
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "f9208b0f86cf",
+   "mark": 8.5,
+   "marks": {
+    "recognise": 8.7,
+    "mood": 9.0,
+    "body": 8.0,
+    "shape": 8.7,
+    "clean": 8.2
+   },
+   "heard": "heavy knock followed by toy squeak",
+   "good": "excellent comic timing",
+   "improve": "bend squeak slightly downward"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "f9208b0f86cf",
+   "marks": {
+    "recognise": 9,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
+ },
+ "ExNo": {
+  "kind": "sound",
+  "words": "a stamp and paper crumpled into a metal bin",
+  "brief": "the boss refuses your excuse, a big stamp, the paper is crumpled and lands in a metal bin. Tells: it costs you, but funny",
+  "like": "ErrorRip",
+  "kin": [
+   "rustling paper",
+   "metal crashing",
+   "a drum hit",
+   "a door slamming"
+  ],
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "dd9cd9690350",
+   "mark": 8.4,
+   "marks": {
+    "recognise": 8.8,
+    "mood": 8.6,
+    "body": 8.1,
+    "shape": 8.5,
+    "clean": 8.2
+   },
+   "heard": "stamp, paper crunch, hollow metal dunk",
+   "good": "beautifully readable sequence",
+   "improve": "shorten the stray final squeak"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "dd9cd9690350",
+   "marks": {
+    "recognise": 9,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
+ },
+ "ExStamp": {
+  "kind": "sound",
+  "words": "a rubber stamp on paper",
+  "brief": "the boss stamps your excuse, one solid satisfying thump of a rubber stamp on paper. Tells: this point counts",
+  "like": "DailyStamp",
+  "kin": [
+   "a door slamming",
+   "a drum hit",
+   "a bass drum",
+   "a slap"
+  ],
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "5f3e9f4c921d",
+   "mark": 8.3,
+   "marks": {
+    "recognise": 8.5,
+    "mood": 8.0,
+    "body": 8.4,
+    "shape": 8.2,
+    "clean": 8.3
+   },
+   "heard": "chunky stamp hitting a desk",
+   "good": "satisfying weight and rebound",
+   "improve": "shorten secondary clack slightly"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "5f3e9f4c921d",
+   "marks": {
+    "recognise": 3,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like a small metal click 100%, not like a rubber stamp on paper"
+   ]
+  }
+ },
+ "ExYes": {
+  "kind": "sound",
+  "words": "a stamp and a cash register bell",
+  "brief": "the boss accepts your excuse, a big stamp and a bright bell, final and happy. Tells: you get away with it",
+  "like": "PurchaseDone",
+  "kin": [
+   "a bell ringing",
+   "a small metal click"
+  ],
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "6fa80eff0b34",
+   "mark": 8.8,
+   "marks": {
+    "recognise": 9.0,
+    "mood": 8.9,
+    "body": 8.7,
+    "shape": 8.8,
+    "clean": 8.7
+   },
+   "heard": "deep rubber stamp followed by service bell",
+   "good": "decisive approval and lovely sustain",
+   "improve": "slightly tighten bell entrance"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "6fa80eff0b34",
+   "marks": {
+    "recognise": 8,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
+ },
  "FileClose": {
   "kind": "sound",
   "words": "closing a paper folder",
@@ -6502,6 +6924,222 @@
    "improve": "give first landing more mass"
   }
  },
+ "GsDrop": {
+  "kind": "sound",
+  "words": "a few paper clips dropping on a floor",
+  "brief": "the chain lets go and a few loose clips drop on a hard floor, light tinkling",
+  "like": "LeverPull",
+  "kin": [
+   "keys jingling",
+   "a small metal click",
+   "a chain rattling",
+   "glass breaking"
+  ],
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "dcaff974829a",
+   "mark": 8.4,
+   "marks": {
+    "recognise": 8.6,
+    "mood": 8.3,
+    "body": 8.0,
+    "shape": 8.4,
+    "clean": 8.5
+   },
+   "heard": "little metal rings bouncing together",
+   "good": "bright staggered collisions",
+   "improve": "distinguish initial release from floor bounces"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "dcaff974829a",
+   "marks": {
+    "recognise": 9.5,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
+ },
+ "GsHook": {
+  "kind": "sound",
+  "words": "a metal staple hitting a wall",
+  "brief": "a big steel staple bites into a wall, one hard metal hit and a few crumbs of plaster",
+  "like": "Stapler",
+  "kin": [
+   "a small metal click",
+   "metal crashing",
+   "a gunshot",
+   "a slap",
+   "a door slamming"
+  ],
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "5d5db4b36d08",
+   "mark": 7.9,
+   "marks": {
+    "recognise": 7.8,
+    "mood": 7.5,
+    "body": 8.1,
+    "shape": 8.3,
+    "clean": 8.0
+   },
+   "heard": "hammer blow followed by falling rubble",
+   "good": "substantial impact and debris",
+   "improve": "sharpen steel bite, make debris drier"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "5d5db4b36d08",
+   "marks": {
+    "recognise": 3,
+    "loud": 9.5,
+    "real": 8.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like a cannon 29%, not like a metal staple hitting a wall"
+   ]
+  },
+  "limit": {
+   "stamp": "5d5db4b36d08",
+   "tries": 10,
+   "on": "2027-01-02"
+  }
+ },
+ "GsPull": {
+  "kind": "sound",
+  "words": "a chain being reeled in quickly",
+  "brief": "you are pulled along a chain that reels in, quick little metal clicks getting faster and a rush of air",
+  "like": "PassageWhoosh",
+  "kin": [
+   "a chain rattling",
+   "a whoosh",
+   "keys jingling",
+   "a small metal click"
+  ],
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "6245b75b6de6",
+   "mark": 8.0,
+   "marks": {
+    "recognise": 8.2,
+    "mood": 7.8,
+    "body": 8.0,
+    "shape": 8.4,
+    "clean": 7.5
+   },
+   "heard": "mechanical winch spinning up",
+   "good": "compelling acceleration and tension",
+   "improve": "separate individual links from terminal buzz"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "6245b75b6de6",
+   "marks": {
+    "recognise": 3,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like a laser 100%, not like a chain being reeled in quickly"
+   ]
+  }
+ },
+ "GsShoot": {
+  "kind": "sound",
+  "words": "a heavy stapler firing with a spring",
+  "brief": "a big stapler shoots a staple with a chain behind it, one hard spring-loaded metal ka-chak with a kick",
+  "like": "Stapler",
+  "kin": [
+   "a small metal click",
+   "metal crashing",
+   "a gunshot",
+   "a chain rattling"
+  ],
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "2dabbad6b4f9",
+   "mark": 8.0,
+   "marks": {
+    "recognise": 8.0,
+    "mood": 7.8,
+    "body": 7.6,
+    "shape": 8.3,
+    "clean": 8.4
+   },
+   "heard": "nail gun firing",
+   "good": "immediate punch and metallic aftermath",
+   "improve": "emphasize spring mechanism"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "2dabbad6b4f9",
+   "marks": {
+    "recognise": 8,
+    "loud": 9.5,
+    "real": 9.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
+ },
+ "GsTwang": {
+  "kind": "sound",
+  "words": "a steel cable twanging as it goes tight",
+  "brief": "a thin chain of staples goes tight and sings, one bright metal twang that wobbles and dies",
+  "like": "LeverPull",
+  "kin": [
+   "an electric guitar",
+   "a violin",
+   "a sword",
+   "a gong",
+   "an electric zap"
+  ],
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "8d6099ad25e0",
+   "mark": 8.1,
+   "marks": {
+    "recognise": 7.4,
+    "mood": 8.8,
+    "body": 7.5,
+    "shape": 8.5,
+    "clean": 8.4
+   },
+   "heard": "cartoon spring going boing",
+   "good": "wonderfully expressive pitch wobble",
+   "improve": "add metallic link chatter before resonance"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "8d6099ad25e0",
+   "marks": {
+    "recognise": 9.5,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
+ },
  "GuestCough": {
   "kind": "sound",
   "words": "a person coughing",
@@ -7592,6 +8230,138 @@
    "improve": "add guttural aggression beneath the shrill final cries"
   }
  },
+ "MsPick": {
+  "kind": "sound",
+  "words": "a punch clock and a playful monster growl",
+  "brief": "you are the monster in this round: a punch clock clunk and then a playful rubbery growl that rises, cheeky, not frightening",
+  "like": "QuizQuestion",
+  "kin": [
+   "a tiger growling",
+   "a bear growling",
+   "a zombie groaning",
+   "a dragon roaring",
+   "a lion roaring"
+  ],
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "424c99cd1514",
+   "mark": 7.9,
+   "marks": {
+    "recognise": 8.0,
+    "mood": 7.5,
+    "body": 8.2,
+    "shape": 7.7,
+    "clean": 8.1
+   },
+   "heard": "bell clunk followed by cartoon dog growling",
+   "good": "memorable comic juxtaposition",
+   "improve": "bend growl upward into a grin"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "424c99cd1514",
+   "marks": {
+    "recognise": 9,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  },
+  "limit": {
+   "stamp": "424c99cd1514",
+   "tries": 10,
+   "on": "2027-01-02"
+  }
+ },
+ "MsSaved": {
+  "kind": "sound",
+  "words": "somebody is pulled up and dusted off, a small bell",
+  "brief": "the intern pulls you back on your feet: a firm grab, cloth, two quick pats and one small hopeful bell. Tells: back in the game",
+  "like": "QuizQuestion",
+  "kin": [
+   "a bell ringing",
+   "rustling paper",
+   "a slap"
+  ],
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "d83340f10053",
+   "mark": 8.2,
+   "marks": {
+    "recognise": 8.0,
+    "mood": 8.6,
+    "body": 7.5,
+    "shape": 8.4,
+    "clean": 8.6
+   },
+   "heard": "several body pats followed by service bell",
+   "good": "readable upbeat resolution",
+   "improve": "add cloth tug before pats"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "d83340f10053",
+   "marks": {
+    "recognise": 3,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like a sword 85%, not like somebody is pulled up and dusted off, a small bell"
+   ]
+  }
+ },
+ "MsSwap": {
+  "kind": "sound",
+  "words": "a factory shift change with a punch clock and a whistle",
+  "brief": "next round, everybody swaps jobs: time cards are shuffled, a punch clock clunks and a short steam whistle toots",
+  "like": "QuizQuestion",
+  "kin": [
+   "a whistle",
+   "a train",
+   "steam hissing",
+   "rustling paper"
+  ],
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "081b133aa029",
+   "mark": 8.1,
+   "marks": {
+    "recognise": 8.3,
+    "mood": 8.5,
+    "body": 7.5,
+    "shape": 8.2,
+    "clean": 8.1
+   },
+   "heard": "paper fed into machine followed by cartoon horn",
+   "good": "clear playful sequence",
+   "improve": "give whistle steamier decay"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "081b133aa029",
+   "marks": {
+    "recognise": 3,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like an electric zap 100%, not like a factory shift change with a punch clock and a whistle"
+   ]
+  }
+ },
  "MummyGroan": {
   "kind": "sound",
   "brief": "an ancient dry mummy groaning, frightening",
@@ -8302,6 +9072,256 @@
    "heard": "explosive bubble pop with glittering fizz / punchy bubble explosion with fizzy debris / a bubble exploding with fairy dust",
    "good": "satisfying rupture and sparkle",
    "improve": "soften the explosive undertone // give sparkle a melodic contour // soften the initial crack"
+  }
+ },
+ "OtGo": {
+  "kind": "sound",
+  "words": "a whip crack of paper tape and a rush of air",
+  "brief": "somebody bursts into a sprint: two long paper tapes crack out behind the shoulders like whips and a rush of air follows, powerful",
+  "like": "PassageWhoosh",
+  "kin": [
+   "a whoosh",
+   "a gunshot",
+   "a slap",
+   "rustling paper"
+  ],
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "dae3a3f2a9f3",
+   "mark": 7.2,
+   "marks": {
+    "recognise": 6.2,
+    "mood": 7.5,
+    "body": 8.1,
+    "shape": 7.7,
+    "clean": 7.9
+   },
+   "heard": "whip striking a punching bag",
+   "good": "powerful forward momentum",
+   "improve": "distinguish two paper cracks and remove impact thud"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "dae3a3f2a9f3",
+   "marks": {
+    "recognise": 3,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like a rocket launch 93%, not like a whip crack of paper tape and a rush of air"
+   ]
+  },
+  "limit": {
+   "stamp": "dae3a3f2a9f3",
+   "tries": 10,
+   "on": "2027-01-02"
+  }
+ },
+ "OtInhale": {
+  "kind": "sound",
+  "words": "a person quickly breathing in",
+  "brief": "one sharp deep breath in right before a sprint, under half a second, no voice",
+  "like": "PassageWhoosh",
+  "kin": [
+   "wind blowing",
+   "a whoosh",
+   "a person coughing"
+  ],
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "ea064eff15b1",
+   "mark": 8.3,
+   "marks": {
+    "recognise": 8.7,
+    "mood": 7.9,
+    "body": 8.0,
+    "shape": 8.5,
+    "clean": 8.2
+   },
+   "heard": "person gasping for breath",
+   "good": "convincing urgent intake",
+   "improve": "trim faint voiced throat sound"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "ea064eff15b1",
+   "marks": {
+    "recognise": 9,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
+ },
+ "OtPant": {
+  "kind": "sound",
+  "words": "an exhausted person breathing out",
+  "brief": "one heavy tired breath out of somebody who ran too long, no voice, comical",
+  "like": "ThingPant",
+  "kin": [
+   "a person coughing",
+   "a person snoring",
+   "wind blowing",
+   "steam hissing"
+  ],
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "f2b2223ad31b",
+   "mark": 8.2,
+   "marks": {
+    "recognise": 8.6,
+    "mood": 7.8,
+    "body": 8.0,
+    "shape": 8.2,
+    "clean": 8.3
+   },
+   "heard": "exhausted runner forcefully exhaling",
+   "good": "convincing physical fatigue",
+   "improve": "add slight comic lip flutter"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "f2b2223ad31b",
+   "marks": {
+    "recognise": 9.5,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
+ },
+ "OtPunch": {
+  "kind": "sound",
+  "words": "an old punch clock stamping a time card",
+  "brief": "a time card goes into a heavy brass punch clock and is punched, one big satisfying ka-chunk. Starts the hero ability overtime",
+  "like": "CardPunch",
+  "kin": [
+   "a small metal click",
+   "a door slamming",
+   "metal crashing",
+   "a gunshot",
+   "a bell ringing"
+  ],
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "0a9c072fa155",
+   "mark": 8.1,
+   "marks": {
+    "recognise": 7.5,
+    "mood": 7.8,
+    "body": 8.3,
+    "shape": 8.4,
+    "clean": 8.5
+   },
+   "heard": "heavy mechanical lock engaging",
+   "good": "satisfying two-stage punch",
+   "improve": "expose card insertion and brass resonance"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "0a9c072fa155",
+   "marks": {
+    "recognise": 9,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
+ },
+ "OtRip": {
+  "kind": "sound",
+  "words": "thick paper being ripped",
+  "brief": "two long paper tapes are ripped off in one violent tear and flutter down. Tells: overtime is over",
+  "like": "MapUnfold",
+  "kin": [
+   "rustling paper"
+  ],
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "682ab42423aa",
+   "mark": 8.0,
+   "marks": {
+    "recognise": 8.0,
+    "mood": 7.8,
+    "body": 8.1,
+    "shape": 8.3,
+    "clean": 7.6
+   },
+   "heard": "thick sheet ripping then scattering",
+   "good": "forceful tear and lighter aftermath",
+   "improve": "separate tape strands and extend flutter"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "682ab42423aa",
+   "marks": {
+    "recognise": 3,
+    "loud": 9.5,
+    "real": 9.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like slime squishing 95%, not like thick paper being ripped"
+   ]
+  }
+ },
+ "OtTick": {
+  "kind": "sound",
+  "words": "a single tick of a mechanical clock",
+  "brief": "one urgent tick of an old time clock, heard four times a second when the time runs out, short and dry",
+  "like": "LeverPull",
+  "kin": [
+   "a clock ticking",
+   "a small metal click"
+  ],
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "25d517d04607",
+   "mark": 8.0,
+   "marks": {
+    "recognise": 7.6,
+    "mood": 7.5,
+    "body": 7.7,
+    "shape": 8.5,
+    "clean": 8.6
+   },
+   "heard": "mechanical switch clicking",
+   "good": "decisive dry attack",
+   "improve": "introduce a tiny metallic escapement recoil"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "25d517d04607",
+   "marks": {
+    "recognise": 9.5,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
   }
  },
  "PadStep": {
@@ -10794,6 +11814,45 @@
    "on": "2027-01-02"
   }
  },
+ "RvPrint": {
+  "kind": "sound",
+  "words": "a small receipt printer printing",
+  "brief": "a little receipt printer prints one short slip with the customer's review, zip zip and a tiny cut",
+  "like": "PhotoPrint",
+  "kin": [
+   "a machine humming",
+   "a robot beeping"
+  ],
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "5c82c6f9f434",
+   "mark": 8.2,
+   "marks": {
+    "recognise": 8.7,
+    "mood": 8.2,
+    "body": 7.8,
+    "shape": 8.6,
+    "clean": 7.6
+   },
+   "heard": "a tiny printer buzzing twice and snipping",
+   "good": "immediately readable rhythm",
+   "improve": "soften abrasive buzz and sharpen cutter click"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "5c82c6f9f434",
+   "marks": {
+    "recognise": 9,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
+ },
  "SandDig": {
   "kind": "sound",
   "brief": "digging in dry sand with the hands",
@@ -12373,6 +13432,333 @@
    "heard": "frantic wooden clattering footsteps",
    "good": "convincing many-legged scuttle",
    "improve": "deepen alternating impacts, sharpen hard-floor reflections"
+  }
+ },
+ "StBounce": {
+  "kind": "sound",
+  "words": "a big springy rubber boing",
+  "brief": "a colleague is thrown up into the air by a springy rubber ring of ink, one comical bouncy boing. Tells: harmless",
+  "like": "OrbPop",
+  "kin": [
+   "a whoosh",
+   "a whistle"
+  ],
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "2b43bc7e1785",
+   "mark": 8.7,
+   "marks": {
+    "recognise": 9.0,
+    "mood": 9.2,
+    "body": 8.1,
+    "shape": 8.7,
+    "clean": 8.3
+   },
+   "heard": "cartoon spring wobbling",
+   "good": "wonderfully silly decaying oscillation",
+   "improve": "add a small wet launch accent"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "2b43bc7e1785",
+   "marks": {
+    "recognise": 9,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
+ },
+ "StCreak": {
+  "kind": "sound",
+  "words": "a huge wooden beam creaking under its weight",
+  "brief": "a wooden stamp as big as a house hangs in the air above you, its timber groans once under its own weight, under half a second. Tells: danger, get out from under it",
+  "like": "CeilingCreak",
+  "kin": [
+   "a door creaking",
+   "wood breaking"
+  ],
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "7b169bded713",
+   "mark": 8.0,
+   "marks": {
+    "recognise": 8.2,
+    "mood": 8.0,
+    "body": 7.6,
+    "shape": 8.2,
+    "clean": 8.0
+   },
+   "heard": "heavy wooden furniture creaking",
+   "good": "convincing strained timber",
+   "improve": "deepen the resonance for architectural scale"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "7b169bded713",
+   "marks": {
+    "recognise": 8,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
+ },
+ "StGrind": {
+  "kind": "sound",
+  "words": "heavy stone slabs grinding under a huge rubber stamp",
+  "brief": "the giant stamp twists twice on broken slabs to be sure, two short heavy gritty grinds",
+  "like": "StatueScrape",
+  "kin": [
+   "rocks falling",
+   "digging in sand"
+  ],
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "d0f9ecb0a8ff",
+   "mark": 6.6,
+   "marks": {
+    "recognise": 5.6,
+    "mood": 6.8,
+    "body": 8.1,
+    "shape": 5.9,
+    "clean": 7.2
+   },
+   "heard": "heavy rubble rolling and collapsing",
+   "good": "substantial stone weight",
+   "improve": "separate two rotational scrapes with a clear stop"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "d0f9ecb0a8ff",
+   "marks": {
+    "recognise": 8,
+    "loud": 9.5,
+    "real": 9.5,
+    "clean": 9.5
+   },
+   "faults": []
+  },
+  "limit": {
+   "stamp": "d0f9ecb0a8ff",
+   "tries": 10,
+   "on": "2027-01-02"
+  }
+ },
+ "StPeel": {
+  "kind": "sound",
+  "words": "a huge sticky rubber pad peeled off wet ink",
+  "brief": "the giant rubber stamp peels off a floor of thick wet ink, sticky, stretching, then it lets go",
+  "like": "MapUnfold",
+  "kin": [
+   "slime squishing"
+  ],
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "68db51410a3c",
+   "mark": 7.9,
+   "marks": {
+    "recognise": 8.2,
+    "mood": 8.1,
+    "body": 7.8,
+    "shape": 7.9,
+    "clean": 7.7
+   },
+   "heard": "thick bubbling slime being pulled apart",
+   "good": "convincing wet viscosity",
+   "improve": "sustain elastic tension before a stronger suction release"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "68db51410a3c",
+   "marks": {
+    "recognise": 3,
+    "loud": 9.5,
+    "real": 9.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like bubbles 85%, not like a huge sticky rubber pad peeled off wet ink"
+   ]
+  },
+  "limit": {
+   "stamp": "68db51410a3c",
+   "tries": 10,
+   "on": "2027-01-02"
+  }
+ },
+ "StSlam": {
+  "kind": "sound",
+  "words": "a gigantic wooden stamp slamming on a concrete floor",
+  "brief": "a wooden office stamp as big as a house slams flat on the floor, enormous weight, a wet slap of ink and slabs that jump up. The big hit of the game's hero ability",
+  "like": "KaijuStep",
+  "kin": [
+   "a cannon",
+   "an explosion",
+   "a door slamming",
+   "rocks falling",
+   "a building collapsing",
+   "a bass drum"
+  ],
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "dfa766eba750",
+   "mark": 8.4,
+   "marks": {
+    "recognise": 8.0,
+    "mood": 8.5,
+    "body": 8.8,
+    "shape": 8.6,
+    "clean": 8.0
+   },
+   "heard": "massive explosive crash scattering rubble",
+   "good": "tremendous impact and detailed debris",
+   "improve": "distinguish wet contact and wooden resonance"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "dfa766eba750",
+   "marks": {
+    "recognise": 9,
+    "loud": 9.5,
+    "real": 9.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
+ },
+ "StSnap": {
+  "kind": "sound",
+  "words": "gooey strings snapping one after another",
+  "brief": "four thick strings of sticky ink stretch and snap one after another, small, wet and rubbery",
+  "like": "OrbPop",
+  "kin": [
+   "slime squishing",
+   "a balloon popping",
+   "water dripping"
+  ],
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "1b4fe0f02c0c",
+   "mark": 8.1,
+   "marks": {
+    "recognise": 8.0,
+    "mood": 8.7,
+    "body": 7.6,
+    "shape": 8.2,
+    "clean": 8.0
+   },
+   "heard": "four little cartoon suction pops",
+   "good": "delightful rubbery articulation",
+   "improve": "add tiny rising stretches before each release"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "1b4fe0f02c0c",
+   "marks": {
+    "recognise": 9.5,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
+ },
+ "StTick": {
+  "kind": "sound",
+  "words": "a pencil tick and a tiny desk bell",
+  "brief": "approved: a quick tick of a pencil and one tiny friendly ding. Tells: it worked",
+  "like": "OrbPop",
+  "kin": [
+   "a bell ringing"
+  ],
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "363482cb45b0",
+   "mark": 8.5,
+   "marks": {
+    "recognise": 8.5,
+    "mood": 8.8,
+    "body": 8.0,
+    "shape": 8.6,
+    "clean": 8.5
+   },
+   "heard": "quick scribble and cheerful notification chime",
+   "good": "immediate positive feedback",
+   "improve": "soften the slightly abrasive pencil onset"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "363482cb45b0",
+   "marks": {
+    "recognise": 9,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
+ },
+ "StUp": {
+  "kind": "sound",
+  "words": "a wooden rubber stamp snatched up off an ink pad",
+  "brief": "somebody snatches a wooden rubber stamp off its ink pad and swings it up, a sticky smack and a swish, under half a second. Tells: a big stamp is coming",
+  "like": "DailyStamp",
+  "kin": [
+   "a whoosh",
+   "slime squishing"
+  ],
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "bd3af8341069",
+   "mark": 8.2,
+   "marks": {
+    "recognise": 8.2,
+    "mood": 8.1,
+    "body": 7.7,
+    "shape": 8.7,
+    "clean": 8.3
+   },
+   "heard": "suction pop followed by a quick whoosh",
+   "good": "tightly connected lift and swing",
+   "improve": "add a wooden handle knock"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "bd3af8341069",
+   "marks": {
+    "recognise": 9.5,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
   }
  },
  "Stapler": {

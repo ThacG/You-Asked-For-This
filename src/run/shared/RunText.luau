@@ -163,6 +163,13 @@ RunText.Photos = {
 
 -- On the slots and beside the aim of an item or ability. Wait and the rest of the reasons are in Notices.
 RunText.Ballot = { Title = "PICK A CONTRACT", Levels = { "EASY", "MEDIUM", "HARD" }, Vote = "VOTE", Mine = "YOUR VOTE", Wait = "..." }
+RunText.Shift = {
+	Pick = "PICK YOUR MONSTER", Other = "%s IS PICKING", Traits = { "SPEED", "REACH", "ATTACK" }, Attack = "ATTACK",
+	TipMine = "You get the green one when the clock ends.", Tip = "Get the duck home and leave. You have a 20 second head start.",
+	Job = "CATCH THE CREW", Start = "CREW HEAD START %d", Back = "AWAY FROM THE DOOR %d", Points = '%d<font color="#FFFFFF" size="17"> PTS</font>',
+	Round = "ROUND %d OF %d", Home = "CREW HOME", Late = "TIME UP", Title = "MONSTER OF THE MONTH", Leads = "IN THE LEAD", Wins = "%s is the monster of the month.", Away = "Away",
+	Moves = { Charge = "CHARGE", Vanish = "VANISH", Honk = "HONK", Howl = "HOWL", Lunge = "LUNGE" },
+}
 RunText.Gear = { Yourself = "YOURSELF", Here = "HERE", Hold = "HOLD ON HERE", GearFar = "TOO FAR", GearHome = "TOO CLOSE TO THE DOOR", GearClose = "TOO CLOSE", Cancel = "LET GO TO USE IT" }
 
 RunText.Notices = {

@@ -748,7 +748,7 @@ local GREEN = Color3.fromHex("17694A")
 local MonsterView = require(script.Parent.Parent:WaitForChild("MonsterView"))
 local function drawEnding(phase: string)
 	local result = State.list("Ending")
-	ending.Visible = phase == "Ended" and result ~= nil and not Players.LocalPlayer:GetAttribute("AwardsOpen")
+	ending.Visible = phase == "Ended" and result ~= nil and not Players.LocalPlayer:GetAttribute("AwardsOpen") and not Players.LocalPlayer:GetAttribute("MonsterAward")
 	if not ending.Visible then
 		return
 	end
@@ -763,8 +763,7 @@ local function drawEnding(phase: string)
 	if shift and shift.winner then
 		endTitle.Text, endTitle.TextScaled = "MONSTER OF\nTHE MONTH", true
 		local winner = Players:GetPlayerByUserId(shift.winner)
-		endLine.Text = (if winner then winner.DisplayName else "Away") .. " wins!\n" .. MonsterView.result(shift)
-		endLine.TextScaled = true
+		endLine.Text = RunText.Shift.Wins:format(if winner then winner.DisplayName else RunText.Shift.Away)
 	end
 	endPay[1].Text, endPay[2].Text, endPay[3].Text = RunText.money(pay.own), RunText.money(pay.share), RunText.money(pay.total)
 	local choice = State.list("After")
@@ -996,6 +995,7 @@ function HudController.Start()
 	StarterGui:SetCoreGuiEnabled(Enum.CoreGuiType.Backpack, false) -- it listens to the same keys
 	State.on({ "MonsterShift", "Phase", "EndsAt", "Job", "Target", "Soon", "Crew", "Items", "Risk", "Pot", "Depth", "Sheet", "Writing", "Excuse", "Ending", "After", "Surprise", "Bonus", "Lock", "Task" }, draw)
 	Players.LocalPlayer:GetAttributeChangedSignal("AwardsOpen"):Connect(draw)
+	Players.LocalPlayer:GetAttributeChangedSignal("MonsterAward"):Connect(draw)
 	UserInputService:GetPropertyChangedSignal("PreferredInput"):Connect(draw)
 	for _, name in { "Carrying", "Slot", "Holding", "TaskBag", "PerkHands", "Watching", "Kit", "KitSlot", "Glide", "MapOpen", "CanPoint", "Light", "Item1", "Item2", "ItemLeft1", "ItemLeft2", "Skill1", "Skill2" } do
 		Players.LocalPlayer:GetAttributeChangedSignal(name):Connect(draw)

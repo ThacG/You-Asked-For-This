@@ -47,7 +47,8 @@ function Shift.join(s: any, id: number)
 	end
 end
 
-function Shift.deal(s: any, here: { any }, now: number): boolean
+-- now: nothing while somebody is still loading. Then the clock starts with Shift.clock.
+function Shift.deal(s: any, here: { any }, now: number?): boolean
 	for i = s.turn + 1, #s.order do
 		if not table.find(here, s.order[i]) then continue end
 		s.turn += 1
@@ -56,14 +57,14 @@ function Shift.deal(s: any, here: { any }, now: number): boolean
 		local pack = table.clone(Shift.Names)
 		shuffle(pack, s.seed + s.turn * 101)
 		s.cards = { pack[1], pack[2], pack[3] }
-		s.pick, s.untilPick, s.opened, s.kind = 1, now + Shift.Pick, nil, nil
+		s.pick, s.untilPick, s.opened, s.kind = 1, if now then now + Shift.Pick else nil, nil, nil
 		return true
 	end
 	return false
 end
 
 function Shift.choose(s: any, who: number, index: any, now: number): boolean
-	if who ~= s.owner or now >= s.untilPick or (index ~= 1 and index ~= 2 and index ~= 3) then return false end
+	if who ~= s.owner or (s.untilPick and now >= s.untilPick) or (index ~= 1 and index ~= 2 and index ~= 3) then return false end
 	s.pick = index
 	return true
 end

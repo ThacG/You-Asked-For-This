@@ -25,6 +25,11 @@ return function(M, Run, Desk, Contract, Config, Blanks, Fit, Party)
 			local now, seen = 0, {}
 			for turn = 1, count do
 				assert(Run.tick(r, now) == "pick")
+				assert((r.endsAt == nil) == (turn == 1)) -- the first choice waits for everybody who still loads
+				if turn == 1 then
+					assert(not Run.tick(r, now + 50))
+					Run.begin(r, now)
+				end
 				reconnect()
 				assert(not seen[s.owner] and s.cards[1] ~= s.cards[2] and s.cards[2] ~= s.cards[3])
 				seen[s.owner] = true

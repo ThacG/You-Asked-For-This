@@ -3282,6 +3282,77 @@
      "stamp": "5d188552fd8c"
     }
    ]
+  },
+  "Sandworm": {
+   "picture": "Concept_Huge_Sandworm_B.png",
+   "box": [
+    0.13,
+    0.08,
+    0.95,
+    0.8
+   ],
+   "turn": -38,
+   "height": 14,
+   "class": "hero",
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 9.0,
+      "detail": 9.0,
+      "surface": 9.0,
+      "clean": 8.5
+     },
+     "faults": [
+      "Petals are thinner than in the picture and stand apart at their roots, and the lower two cut a little into the mound in this pose"
+     ],
+     "stamp": "204fc68fb7be"
+    }
+   ]
+  },
+  "Cyclops": {
+   "picture": "Concept_Huge_Cyclops_Sheet.png",
+   "box": [
+    0.285,
+    0.03,
+    0.535,
+    0.6
+   ],
+   "turn": 30,
+   "height": 8,
+   "class": "hero",
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 9.0,
+      "detail": 9.0,
+      "surface": 8.5,
+      "clean": 9.0
+     },
+     "faults": [
+      "The pale belly ends in a hard line where the picture fades, and the skin is plainer than the freckled skin in the picture"
+     ],
+     "stamp": "f2040875b1b7"
+    }
+   ]
+  },
+  "HauntedHouse": {
+   "picture": "Concept_Huge_HauntedHouse_Sheet.png",
+   "box": [
+    0.265,
+    0.03,
+    0.53,
+    0.61
+   ],
+   "turn": 30,
+   "height": 8,
+   "class": "hero",
+   "rounds": []
   }
  }
 }

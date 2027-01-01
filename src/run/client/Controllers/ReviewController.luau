@@ -62,7 +62,7 @@ local function draw()
 		end
 		if not slip.Visible and since == 0 then
 			since = os.clock()
-			Sfx.play("PageFlip1", 0.5) -- a stand-in
+			Sfx.play("RvPrint", 0.5)
 		end
 		words.Text = if high then `{review.text} {review.own}` elseif (os.clock() - since) // PAGE % 2 == 0 then review.text else review.own
 		slip.Size = UDim2.fromOffset(WIDE, if high then math.clamp(41 + math.ceil(words.TextBounds.Y / scale), 60, HIGH) else LOW) -- no empty paper below the words

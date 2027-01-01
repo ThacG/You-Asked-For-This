@@ -229,13 +229,19 @@ local function build()
 		slip.pay.Text, slip.clock.Text = RunText.money(sheet.pay), RunText.clock(sheet.seconds)
 	end
 
+	local asked = false
 	State.on({ "Phase", "Crew", "Offers" }, function()
 		local offers = State.list("Offers")
 		local open = State.get("Phase") == "Ballot" and offers ~= nil
 		if not open then
+			if asked and State.get("Phase") == "Reveal" then -- torn off and stamped: this job it is
+				Sfx.play("BaChosen", 0.7)
+			end
+			asked = asked and State.get("Phase") == "Ballot" -- the offers may go before the phase does
 			desk.Visible = false
 			return
 		end
+		asked = true
 		local crew, mine = State.list("Crew") or {}, (State.me() or {}).vote
 		for i, sheet in offers :: { any } do
 			local slip = slips[i]
@@ -250,11 +256,11 @@ local function build()
 		local moved = chosen ~= mine
 		chosen = mine
 		if not desk.Visible then
+			Sfx.play("BaPrint", 0.6) -- one file with all three slips
 			if not Ui.calm() then -- out of the printer, one after the other
 				for i, slip in slips do
 					slip.paper.Position, slip.paper.Rotation = slip.home - UDim2.fromOffset(0, if tall then 60 else 150), 0
 					task.delay(i * 0.16, function()
-						Sfx.play(CLICK, 1, 0.5)
 						TweenService:Create(slip.paper, PRINTED, { Position = slip.home, Rotation = if tall then 0 else TILT[i] }):Play()
 					end)
 				end

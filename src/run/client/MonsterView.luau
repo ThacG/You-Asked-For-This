@@ -1,5 +1,5 @@
 --!strict
--- Same printed roster as Quick shift, assets/previews/Concept_Paper_A.jpg.
+-- Being the monster: camera, movement, what you hear through walls and whom you cannot see. What is on the screen is in MonsterDesk.
 local Players = game:GetService("Players")
 local Input = game:GetService("UserInputService")
 local RunService = game:GetService("RunService")
@@ -7,7 +7,9 @@ local Replicated = game:GetService("ReplicatedStorage")
 local Shift = require(Replicated:WaitForChild("Run"):WaitForChild("MonsterShift"))
 local State = require(script.Parent.State)
 local Kit = require(script.Parent.Kit)
+local MonsterDesk = require(script.Parent.MonsterDesk)
 local Ui = require(script.Parent.Ui)
+local Sfx = require(script.Parent.Sfx)
 local me = Players.LocalPlayer
 local View = {}
 local remote: RemoteEvent
@@ -20,19 +22,6 @@ local start = Vector2.zero
 local pending: string?
 local hidden: { [Instance]: any } = {}
 local rings: { BillboardGui } = {}
-
-local function name(id: number): string
-	local p = Players:GetPlayerByUserId(id)
-	return if p then p.DisplayName else "Seat " .. tostring(id)
-end
-
-function View.result(s: any): string
-	local rows = {}
-	for _, mate in State.list("Crew") or {} do
-		table.insert(rows, mate.name .. " " .. tostring(s.scores[tostring(mate.id)] or 0))
-	end
-	return table.concat(rows, "   /   ")
-end
 
 local function ring(at: Vector3)
 	if not driving then return end
@@ -167,39 +156,31 @@ function View.start()
 	remote = Replicated:WaitForChild("RunState"):WaitForChild("Hunt") :: RemoteEvent
 	remote.OnClientEvent:Connect(ring)
 	inputs()
-	local gui = Kit.gui("MonsterShift", 8)
-	local center = Enum.TextXAlignment.Center
-	local desk = Kit.box(gui, 0, 0, 510, 310, Kit.CHARCOAL, 14)
-	desk.AnchorPoint, desk.Position, desk.Visible = Vector2.one / 2, UDim2.fromScale(0.5, 0.5), false
-	local scale = Ui.make("UIScale", {}, desk)
-	local title = Kit.text(desk, "", 10, 5, 490, 42, 24, Kit.YELLOW, center)
-	Kit.box(desk, 8, 44, 494, 16, Kit.INK, 6)
-	Kit.box(desk, 15, 53, 486, 246, Kit.SLATE, 4)
-	local paper = Kit.box(desk, 12, 50, 486, 246, Kit.IVORY, 5)
-	local clip = Kit.box(paper, 182, -7, 122, 13, Kit.YELLOW, 5)
-	Ui.make("UIStroke", { Color = Kit.INK, Thickness = 2 }, clip)
-	local note = Kit.text(paper, "", 14, 12, 458, 220, 22, Kit.INK, center)
-	note.TextWrapped = true
-	local cards = {}
-	for i = 1, 3 do
-		cards[i] = Kit.button(paper, "", 13, 12 + (i-1)*76, 460, 70, Kit.YELLOW, Kit.INK, 20, function() State.ask("Vote", i) end)
-	end
-	Ui.freeMouse("MonsterPick", function() return desk.Visible end)
-	Ui.focus(desk, function() return if note.Visible then nil else cards[1] end)
-	local hud = Kit.box(gui, 0, 0, 440, 73, Kit.CHARCOAL, 12)
-	hud.AnchorPoint, hud.Position, hud.Visible = Vector2.new(0.5,0), UDim2.new(0.5,0,0,5), false
-	local size = Ui.make("UIScale", {}, hud)
-	local clock = Kit.text(hud, "", 6, 3, 428, 34, 22, Kit.IVORY, center)
-	local limit = Kit.text(hud, "", 6, 37, 428, 30, 18, Kit.YELLOW, center)
-	local buttons = Kit.box(gui, 0, 0, 292, 78, Kit.CHARCOAL, 12)
-	buttons.AnchorPoint, buttons.Position, buttons.Visible = Vector2.one, UDim2.new(1,-10,1,-14), false
-	local buttonScale = Ui.make("UIScale", {}, buttons)
-	local hit = Kit.button(buttons, "ATTACK", 6, 6, 130, 66, Kit.YELLOW, Kit.INK, 17, function() press("Attack") end)
-	local special = Kit.button(buttons, "", 143, 6, 143, 66, Kit.MINT, Kit.INK, 17, function() press("Special") end)
+	local desk = MonsterDesk.new(Kit.gui("MonsterShift", 8), press)
+	Ui.freeMouse("MonsterPick", desk.open)
+	local heard: string? = nil
+	State.on({ "Phase", "MonsterShift" }, function() -- a new round: you are the monster, or everybody else swaps jobs
+		local s = State.list("MonsterShift")
+		local round = if s and State.get("Phase") == "Pick" then `{s.turn} {s.owner}` else nil
+		if round and round ~= heard then
+			Sfx.play(if s.owner == me.UserId then "MsPick" else "MsSwap", 0.7)
+		end
+		heard = round
+	end)
+	local down: { [number]: boolean } = {}
+	State.on({ "Crew", "Phase" }, function() -- somebody is back on their feet, louder when it is you
+		local playing = State.list("MonsterShift") ~= nil and State.get("Phase") == "Contract"
+		for _, mate in State.list("Crew") or {} do
+			if playing and mate.here and down[mate.id] and not mate.down then
+				Sfx.play("MsSaved", if mate.id == me.UserId then 0.8 else 0.35)
+			end
+			down[mate.id] = playing and mate.here and mate.down == true
+		end
+	end)
 	local check = 0
 	RunService:BindToRenderStep("MonsterPilot", Enum.RenderPriority.Camera.Value + 4, function(dt)
 		local s, phase = State.list("MonsterShift"), State.get("Phase")
-		if not s and not driving and not desk.Visible then return end
+		if not s and not driving and not desk.open() then return end
 		local now = workspace:GetServerTimeNow()
 		local mine = s and s.owner == me.UserId
 		local active = mine and phase == "Contract" and s.opened ~= nil
@@ -213,24 +194,9 @@ function View.start()
 			table.clear(rings)
 		end
 		driving = active == true
-		hud.Visible, buttons.Visible = driving, driving
-		local screen = gui.AbsoluteSize
-		scale.Scale = math.min(1.5, (screen.X-16)/510, (screen.Y-16)/310)
-		size.Scale, buttonScale.Scale = math.min(1.2, screen.X/456), math.clamp(screen.X/640, 0.72, 1.2)
-		note.Visible = not (phase == "Pick" and mine)
-		desk.Visible = s ~= nil and (phase == "Pick" or phase == "Break")
-		if not s then return end
-		local seconds = math.max(0, math.ceil((State.get("EndsAt") or now) - now))
-		if desk.Visible then
-			title.Text = if phase == "Pick" then `ROUND {s.turn} / {s.count}    •    {if mine then "PICK YOUR MONSTER" else "MONSTER SHIFT"}    {seconds}s` else `ROUND {s.turn}    •    {if s.won then "CREW HOME" else "TIME UP"}`
-			note.Text = if phase == "Pick" then name(s.owner) .. " is choosing.\n\nGet the duck home and leave.\nYou have a 20 second head start." else View.result(s) .. "\n\nNext round in " .. seconds
-			for i, face in cards do
-				face.Parent.Visible = not note.Visible
-				local kind = s.cards[i]
-				face.BackgroundColor3 = if i == s.pick then Kit.MINT else Kit.YELLOW
-				face.Text = (if i == s.pick then "✓  " else "") .. kind:upper() .. "    /    " .. Shift.Moves[kind].move .. "   " .. Shift.Moves[kind].wait .. "s"
-			end
-		end
+		local ends = State.get("EndsAt")
+		desk.draw(s, phase, mine == true, driving, now, if ends then math.max(0, math.ceil(ends - now)) else nil)
+		desk.stick(if finger then start else nil, if finger then left else Vector2.zero)
 		if not driving then return end
 		local map = workspace:FindFirstChild("ContractMap")
 		local model = map and map:FindFirstChild(s.kind) :: Model?
@@ -238,15 +204,6 @@ function View.start()
 		if not body or not s.kind then return end
 		pilot(s, body, dt, now)
 		if now >= check then conceal(body.Position) check = now + 0.1 end
-		local waitFor = math.ceil(s.opened + Shift.HeadStart - now)
-		clock.Text = string.format("%s    %d:%02d    %d PTS", s.kind:upper(), seconds // 60, seconds % 60, s.scores[tostring(me.UserId)])
-		limit.Text = if waitFor > 0 then `Crew head start   {waitFor}s` elseif s.near then `BACK UP    {math.max(0,math.ceil(s.near + 5 - now))}s    /    Stay 30 studs away` else `Door   {s.door or "—"} studs    /    30 stud limit`
-		local function label(word: string, ready: number, mouse: string, pad: string): string
-			local hint = if Input.PreferredInput == Enum.PreferredInput.Gamepad then pad elseif Input.PreferredInput == Enum.PreferredInput.Touch then "" else mouse
-			return word:upper() .. " " .. (if ready > now then tostring(math.ceil(ready-now)) .. "s" else hint)
-		end
-		hit.Text = label("Attack", s.attack, "LMB", "RT")
-		special.Text = label(Shift.Moves[s.kind].move, s.special, "Q", "LT")
 	end)
 end
 

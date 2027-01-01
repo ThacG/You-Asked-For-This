@@ -658,6 +658,9 @@ local function step()
 	local event = Run.tick(current, now)
 	if event == "pick" then
 		saveHere()
+		if not current.endsAt then
+			holdUntil = now + RunConfig.LoadWait
+		end
 	elseif event == "travel" then
 		if Extras.call("Run", "Phase", "leaving", current) == true then -- they show something on the way, and may move current.endsAt. The contract's clock starts later
 			publish()

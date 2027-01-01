@@ -22,8 +22,7 @@ local LEFT, RIGHT, CENTER = Enum.TextXAlignment.Left, Enum.TextXAlignment.Right,
 local CLICK = "rbxasset://sounds/volume_slider.ogg" -- comes with Roblox
 local RED, GREEN = Color3.fromHex("A62222"), Color3.fromHex("17694A")
 local LEADS = { Left = Excuse.Lead, Right = Excuse.Middle } :: { [string]: string }
--- Stand-ins until the boss has sounds of his own.
-local SOUNDS = { Hit = "DailyStamp", Miss = "CardPunch", Yes = "StreakReward", No = "ErrorRip" }
+local SOUNDS = { Hit = "ExStamp", Miss = "ExMiss", Yes = "ExYes", No = "ExNo" }
 
 local gui: ScreenGui
 local form: Frame
@@ -249,7 +248,7 @@ local function drawPaper(excuse: any)
 			spot.ink.BackgroundColor3, spot.edge.Color, spot.label.Text, spot.label.TextColor3 = color, color, stamp.why, color
 			slam(spot.ink, spot.scale)
 			if not quiet then
-				Sfx.play(if stamp.got then SOUNDS.Hit else SOUNDS.Miss, 0.7, if stamp.got then 1 else 0.8)
+				Sfx.play(if stamp.got then SOUNDS.Hit else SOUNDS.Miss, 0.7)
 			end
 		elseif fallen == #spots + 1 then
 			local color = if excuse.accepted then GREEN else RED

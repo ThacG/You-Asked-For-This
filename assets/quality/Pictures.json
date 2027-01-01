@@ -3265,5 +3265,265 @@
    "clean": 9.0
   },
   "stamp": "99554ce52291"
+ },
+ "Concept_Huge_Cyclops_A.png": {
+  "kind": "creature",
+  "by": "Claude Code",
+  "faults": [
+   "the fingers of the raised hand touch the upper edge of the picture; the kilt hides the knees, so walking needs a wide kilt"
+  ],
+  "on": "2027-01-02",
+  "marks": {
+   "recognise": 10.0,
+   "brief": 9.0,
+   "style": 9.0,
+   "design": 9.0,
+   "build": 8.0,
+   "clean": 8.0
+  },
+  "stamp": "4253bfef67b4"
+ },
+ "Concept_Huge_HauntedHouse_A.png": {
+  "kind": "creature",
+  "by": "Claude Code",
+  "faults": [
+   "crosses on graves in the background, leave them out on the map; much fine trim that has to be simplified in the model"
+  ],
+  "on": "2027-01-02",
+  "marks": {
+   "recognise": 10.0,
+   "brief": 9.0,
+   "style": 10.0,
+   "design": 10.0,
+   "build": 8.0,
+   "clean": 8.0
+  },
+  "stamp": "7fe206514868"
+ },
+ "Concept_Huge_Colossus_A.png": {
+  "kind": "creature",
+  "by": "Claude Code",
+  "faults": [
+   "sits with its legs folded, so how it stands and walks is not visible; moss in loose tufts has to become flat patches"
+  ],
+  "on": "2027-01-02",
+  "marks": {
+   "recognise": 9.0,
+   "brief": 9.0,
+   "style": 9.0,
+   "design": 9.0,
+   "build": 8.0,
+   "clean": 9.0
+  },
+  "stamp": "b18542c4f506"
+ },
+ "Concept_Huge_Hydra_A.png": {
+  "kind": "creature",
+  "by": "Claude Code",
+  "faults": [
+   "more cartoon than the rest: star eyes, drawn sparkles and sweat drops; two necks in a real knot cannot move apart as rigid joints"
+  ],
+  "on": "2027-01-02",
+  "marks": {
+   "recognise": 9.0,
+   "brief": 9.0,
+   "style": 8.0,
+   "design": 8.0,
+   "build": 8.0,
+   "clean": 8.0
+  },
+  "stamp": "710b2c9f4218"
+ },
+ "Concept_Huge_SkyWhale_A.png": {
+  "kind": "creature",
+  "by": "Claude Code",
+  "faults": [
+   "the nose almost touches the left edge; the furnished room inside needs its own budget of triangles"
+  ],
+  "on": "2027-01-02",
+  "marks": {
+   "recognise": 10.0,
+   "brief": 10.0,
+   "style": 10.0,
+   "design": 10.0,
+   "build": 8.0,
+   "clean": 9.0
+  },
+  "stamp": "a081b440e75d"
+ },
+ "Concept_Huge_Centipede_A.png": {
+  "kind": "creature",
+  "by": "Claude Code",
+  "faults": [
+   "about twenty segments instead of fourteen, and every shoe is another model, so the shoes have to repeat"
+  ],
+  "on": "2027-01-02",
+  "marks": {
+   "recognise": 10.0,
+   "brief": 9.0,
+   "style": 9.0,
+   "design": 9.0,
+   "build": 8.0,
+   "clean": 8.0
+  },
+  "stamp": "69b880725117"
+ },
+ "Concept_Huge_Plant_A.png": {
+  "kind": "creature",
+  "by": "Claude Code",
+  "faults": [
+   "the leaf fingers read a little like teeth, keep them round and soft; six vines are hard to follow where they pass behind the barn"
+  ],
+  "on": "2027-01-02",
+  "marks": {
+   "recognise": 10.0,
+   "brief": 9.0,
+   "style": 9.0,
+   "design": 8.0,
+   "build": 8.0,
+   "clean": 8.0
+  },
+  "stamp": "5744928bd2a2"
+ },
+ "Concept_Huge_Volcano_A.png": {
+  "kind": "creature",
+  "by": "Claude Code",
+  "faults": [
+   "the smoke touches the upper edge; feet are blocky and close to the colossus, so build the colossus rounder"
+  ],
+  "on": "2027-01-02",
+  "marks": {
+   "recognise": 10.0,
+   "brief": 10.0,
+   "style": 9.0,
+   "design": 9.0,
+   "build": 8.0,
+   "clean": 8.0
+  },
+  "stamp": "fc5999c665c5"
+ },
+ "Concept_Huge_Jellyfish_A.png": {
+  "kind": "creature",
+  "by": "Claude Code",
+  "faults": [
+   "the see-through bell with light inside needs glass and neon in Roblox and will look flatter; the ribbons have to become chains of joints"
+  ],
+  "on": "2027-01-02",
+  "marks": {
+   "recognise": 9.0,
+   "brief": 9.0,
+   "style": 9.0,
+   "design": 9.0,
+   "build": 7.0,
+   "clean": 9.0
+  },
+  "stamp": "ee1346a0596c"
+ },
+ "Concept_Huge_Sandworm_A.png": {
+  "kind": "creature",
+  "by": "Claude Code",
+  "faults": [
+   "the wet red folds and the shiny pink mouth look like raw meat, wrong for all ages; the mouth touches the upper edge"
+  ],
+  "change": [
+   "dry terracotta bellows instead of fleshy folds, matt apricot felt inside the petals, sky above the mouth"
+  ],
+  "on": "2027-01-02",
+  "marks": {
+   "recognise": 9.0,
+   "brief": 9.0,
+   "style": 8.0,
+   "design": 9.0,
+   "build": 8.0,
+   "clean": 6.0
+  },
+  "stamp": "3fe38d600b2d"
+ },
+ "Concept_Huge_Sandworm_B.png": {
+  "kind": "creature",
+  "by": "Claude Code",
+  "faults": [
+   "the petals are as thick as cushions and look stuck in the open position, the closed mouth is not visible here"
+  ],
+  "after": "Concept_Huge_Sandworm_A.png",
+  "on": "2027-01-02",
+  "marks": {
+   "recognise": 9.0,
+   "brief": 9.0,
+   "style": 9.0,
+   "design": 9.0,
+   "build": 9.0,
+   "clean": 8.0
+  },
+  "stamp": "dbff38ee0bb1"
+ },
+ "Concept_Huge_Cyclops_Sheet.png": {
+  "kind": "models",
+  "by": "Claude Code",
+  "faults": [
+   "the side view faces right although it was asked from the left, and the toes show a different number of bumps from view to view"
+  ],
+  "on": "2027-01-02",
+  "marks": {
+   "recognise": 10.0,
+   "brief": 9.0,
+   "style": 9.0,
+   "design": 9.0,
+   "build": 9.0,
+   "clean": 8.0
+  },
+  "stamp": "da10b374e504"
+ },
+ "Concept_Huge_HauntedHouse_Sheet.png": {
+  "kind": "models",
+  "by": "Claude Code",
+  "faults": [
+   "roots, ivy and gingerbread are too fine for 20,000 triangles and have to become fewer, thicker pieces"
+  ],
+  "on": "2027-01-02",
+  "marks": {
+   "recognise": 10.0,
+   "brief": 10.0,
+   "style": 9.0,
+   "design": 9.0,
+   "build": 8.0,
+   "clean": 9.0
+  },
+  "stamp": "b0884c0774a7"
+ },
+ "Concept_Huge_Sandworm_Sheet.png": {
+  "kind": "models",
+  "by": "Claude Code",
+  "faults": [
+   "the petals of the closed bud are coloured differently from each other, in the model all five are the same leather"
+  ],
+  "on": "2027-01-02",
+  "marks": {
+   "recognise": 9.0,
+   "brief": 9.0,
+   "style": 9.0,
+   "design": 9.0,
+   "build": 9.0,
+   "clean": 8.0
+  },
+  "stamp": "ef80ebb14c37"
+ },
+ "Concept_MonsterShift_A.png": {
+  "kind": "screen",
+  "by": "Claude Code",
+  "faults": [
+   "the red zone sits at the wrong end of the bar, in the game it is next to the door",
+   "the key on the red button says E, in the game it is the left mouse button"
+  ],
+  "on": "2027-01-02",
+  "marks": {
+   "recognise": 9.0,
+   "brief": 9.0,
+   "style": 9.0,
+   "design": 9.0,
+   "build": 9.0,
+   "clean": 8.5
+  },
+  "stamp": "d7e0af5f79a5"
  }
 }

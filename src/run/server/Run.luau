@@ -200,13 +200,16 @@ function Run.leave(run: Run, id: any, now: number, coming: boolean?): boolean
 	return true
 end
 
--- Everyone can see the form or the ballot, so the clock starts and the blanks are shared out.
+-- Everyone can see the form, the ballot or the monsters, so the clock starts and the blanks are shared out.
 function Run.begin(run: Run, now: number)
 	if run.phase == "Write" and not run.endsAt then
 		run.asks = run.desk.share(Run.here(run), run.seed)
 		run.endsAt = now + run.rules.WriteTime
 	elseif run.phase == "Ballot" and not run.endsAt then
 		run.endsAt = now + (run.mode.ballot :: number)
+	elseif run.phase == "Pick" and not run.endsAt then
+		run.endsAt = now + Shift.Pick
+		run.shift.untilPick = run.endsAt
 	end
 end
 
@@ -369,10 +372,13 @@ function Run.tick(run: Run, now: number): string?
 		else
 			run.shift.waited = nil
 			if run.resume == "Pick" and run.phase == "Boarding" then
-				run.shift.untilPick = now + Shift.Pick
-				enter(run, "Pick", Shift.Pick, now)
+				run.shift.untilPick = nil
+				enter(run, "Pick", nil, now)
 				return "pick"
-			elseif Shift.deal(run.shift, here, now) then
+			elseif run.phase == "Boarding" and Shift.deal(run.shift, here) then -- the clock waits for those who still load, see Run.begin
+				enter(run, "Pick", nil, now)
+				return "pick"
+			elseif run.phase == "Break" and Shift.deal(run.shift, here, now) then
 				enter(run, "Pick", Shift.Pick, now)
 				return "pick"
 			end

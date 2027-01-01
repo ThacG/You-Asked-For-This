@@ -605,6 +605,8 @@ local function theatre(studio: boolean): any
 			raw(item).values.Enabled = true
 		elseif class == "ScreenGui" then
 			raw(item).values.AbsoluteSize, raw(item).values.AbsolutePosition = roblox.Vector2.new(1280, 720), roblox.Vector2.zero
+		elseif class == "TextLabel" then -- two lines, whatever it says
+			raw(item).values.TextBounds = roblox.Vector2.new(200, 32)
 		end
 		item.Parent = parent
 		return item

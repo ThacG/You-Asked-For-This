@@ -23,21 +23,12 @@ export type Event = { kind: string, what: string, by: number, at: Vector3, when:
 
 local V = Vector3.new
 local WRAP, CLIP, RUN, INK = Color3.fromHex("BFE4FF"), Color3.fromHex("C9CDD2"), Color3.fromHex("FF8A3C"), Color3.fromHex("6B46C1")
--- Sounds that stand in until the real ones are there. Left: the name the real one will get.
-local SOUNDS = {
-	BwWrap = { "PassageWhoosh", 1.5 }, BwTug = { "MapUnfold", 1.6 }, BwPop = { "OrbPop", 0.9 }, BwPip = { "OrbPop", 1.9 },
-	GsShoot = { "NetThrow", 1.3 }, GsHook = { "LeverPull", 1.4 }, GsTwang = { "LeverPull", 1.9 }, GsPull = { "PassageWhoosh", 1.2 }, GsDrop = { "LeverPull", 2.2 },
-	OtPunch = { "LeverPull", 1.2 }, OtInhale = { "PassageWhoosh", 1.8 }, OtGo = { "PassageWhoosh", 1.35 }, OtTick = { "LeverPull", 2 }, OtRip = { "MapUnfold", 1.4 }, OtPant = { "ProblemYawn", 1.3 },
-	StUp = { "MapUnfold", 1.2 }, StCreak = { "CeilingCreak", 1 }, StSlam = { "BearSlam", 0.85 }, StGrind = { "StatueScrape", 1.2 }, StPeel = { "MapUnfold", 0.9 }, StSnap = { "OrbPop", 0.7 }, StTick = { "OrbPop", 1.6 }, StBounce = { "OrbPop", 0.5 },
-} :: { [string]: { any } }
-
 local function now(): number
 	return workspace:GetServerTimeNow()
 end
 
 local function sound(name: string, at: Vector3, volume: number, far: number)
-	local row = SOUNDS[name]
-	Sfx.at(at, row[1], volume, far, row[2])
+	Sfx.at(at, name, volume, far)
 end
 
 local function body(id: number): (BasePart?, Model?)

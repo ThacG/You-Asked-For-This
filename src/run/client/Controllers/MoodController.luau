@@ -407,7 +407,7 @@ local function buildTorch()
 	Kit.fit(gui, key.base)
 	local function draw()
 		local input = UserInputService.PreferredInput
-		local on = State.get("Phase") == "Contract"
+		local on = State.get("Phase") == "Contract" and (State.list("MonsterShift") or {}).owner ~= Players.LocalPlayer.UserId -- monsters see well enough
 		touch.base.Visible, key.base.Visible = on and input == Enum.PreferredInput.Touch, on and input ~= Enum.PreferredInput.Touch
 		key.label.Text = if input == Enum.PreferredInput.Gamepad then `TORCH {Keys.sign("PadTorch")}` else `TORCH {Keys.name("KeyTorch")}`
 		key.label.TextSize = 12
@@ -416,7 +416,7 @@ local function buildTorch()
 		end
 	end
 	drawTorch = draw
-	State.on({ "Phase", "EndsAt" }, draw)
+	State.on({ "Phase", "EndsAt", "MonsterShift" }, draw)
 	Players.LocalPlayer:GetAttributeChangedSignal("TorchOff"):Connect(draw)
 	UserInputService:GetPropertyChangedSignal("PreferredInput"):Connect(draw)
 	Keys.follow(draw)
