@@ -9,9 +9,11 @@
 --   heard(x, z, loud)   there was a noise
 --   struck(id, how)     a hunter got somebody
 --   left(id)            somebody is gone for good, or down. What they carried lies on the floor already
+--   goals(id)           where this one has to go now: a list of { x, z, high?, text? }. Shown on the compass and as markers, like every task
 -- When everybody is down at the same time the stage is cleared and the chapter begins again at its last checkpoint, with a new play(stage).
 -- So a chapter never has to clean up, and nothing can be lost or stuck.
 local CollectionService = game:GetService("CollectionService")
+local HttpService = game:GetService("HttpService")
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local ServerScriptService = game:GetService("ServerScriptService")
@@ -38,6 +40,7 @@ local StoryService = {}
 
 StoryService.Down = 6 -- seconds until somebody wakes up at the checkpoint while the others go on
 StoryService.Again = 3 -- and when everybody is down
+local LOW = 1.1 -- studs between a thing and the lower edge of the tag of its prompt
 local REACH, REST = 9, 0.3 -- how far away something can be pressed, and the pause between two presses
 local FONT = Font.new("rbxasset://fonts/families/BuilderSans.json", Enum.FontWeight.ExtraBold)
 local HAND = Font.new("rbxasset://fonts/families/PatrickHand.json")
@@ -406,7 +409,14 @@ local function stage(now: Live): any
 				act(player.UserId)
 			end
 		end)
-		item.Parent = on
+		-- The tag of a prompt stands on its point, so that lies below the thing: whatever is written on it can still be read.
+		local low = on:FindFirstChild("Below") :: Attachment?
+		if not low then
+			local new = Instance.new("Attachment")
+			new.Name, new.CFrame, new.Parent = "Below", on.CFrame:ToObjectSpace(CFrame.new(on.Position - Vector3.yAxis * (on.Size.Y / 2 + LOW))), on
+			low = new
+		end
+		item.Parent = low
 		return item
 	end
 
@@ -534,6 +544,8 @@ local function plain(now: Live)
 	end
 end
 
+local said: { [string]: boolean } = {} -- which parts of the chapter have had an error
+
 -- Hangs the signs on whoever should wear one. Somebody who got up again has a new body.
 local function hang(now: Live)
 	for id, sign in now.signs do
@@ -560,6 +572,29 @@ local function hang(now: Live)
 			local weld = Instance.new("WeldConstraint")
 			weld.Part0, weld.Part1, weld.Parent = root, part, part
 			part.Parent, sign.part = now.folder, part
+		end
+	end
+end
+
+-- Where everybody has to go now, in the same words as any other task, see ObjectiveService.Sync.
+local function point(now: Live?)
+	for _, player in Players:GetPlayers() do
+		local list = {}
+		local act = if now and now.play and not now.over and not now.wiped and person(player) then now.play.goals else nil
+		if act then
+			local ok, goals = pcall(act, player.UserId)
+			if not ok and not said.goals then
+				said.goals = true
+				warn(`[StoryService] goals of chapter {(now :: Live).chapter.number}:`, goals)
+			end
+			for _, goal in if ok and type(goals) == "table" then goals else {} do
+				local at = (now :: Live).map.place(Vector3.new(goal.x, goal.high or 3, goal.z)).Position
+				table.insert(list, { x = math.round(at.X), y = math.round(at.Y), z = math.round(at.Z), l = "Story", t = goal.text })
+			end
+		end
+		local text = if #list > 0 then HttpService:JSONEncode(list) else nil
+		if player:GetAttribute("TaskGoals") ~= text then
+			player:SetAttribute("TaskGoals", text)
 		end
 	end
 end
@@ -592,7 +627,6 @@ local function begin(now: Live)
 end
 
 -- Calls a part of the chapter. An error in it is told once and never stops the run.
-local said: { [string]: boolean } = {}
 local function ask(now: Live, what: string, ...: any)
 	local act = now.play and now.play[what]
 	if act then
@@ -676,6 +710,7 @@ function StoryService.Step(now: number): string?
 		if not one.wiped and not one.over then
 			one.wiped = true
 			CreatureService.Dismiss()
+			point(one)
 			for _, player in crew() do
 				StateService.Tell(player, "BackAgain")
 			end
@@ -704,6 +739,7 @@ function StoryService.Step(now: number): string?
 	end
 	ask(one, "step", now - one.opened :: number, dt)
 	hang(one)
+	point(one)
 	if one.over then
 		StoryService.Win()
 	end
@@ -717,6 +753,7 @@ function StoryService.Win()
 		return
 	end
 	one.over, one.showing = true, true
+	point(nil)
 	local here = {}
 	for _, player in crew() do
 		table.insert(here, player.UserId)
@@ -785,6 +822,7 @@ function StoryService.Unload()
 	local one = live
 	live = nil
 	if one then
+		point(nil)
 		plain(one)
 		for id in table.clone(one.hands) do
 			let(one, id)

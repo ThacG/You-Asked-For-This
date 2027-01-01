@@ -31,6 +31,10 @@ local function chapter(number: number, change: { [string]: any }?): any
 					end)
 				end
 			end
+			play.goals = function(_id: number): { any }
+				local spot = stage.plan.loot[pressed + 1]
+				return if pressed < 2 then { { x = spot.x, z = spot.z, text = "BUTTON" } } else {}
+			end
 			play.pressed = function(): number
 				return pressed
 			end
@@ -163,6 +167,8 @@ return function(theatre: any, shared: any, part: string, Run: any, Config: any, 
 		check("the film on the way there", #play.films == 1 and play.films[1].when == "before")
 		check("nothing else is on the map", #play.Creatures.Hunters() == 0 and play.map():FindFirstChild("Duck") == nil)
 		check("the goal is there and no clock", play.goal() == "PRESS THE BUTTONS" and here.replicated:FindFirstChild("RunState"):GetAttribute("EndsAt") == nil)
+		local goal = here.services.HttpService:JSONDecode(ann:GetAttribute("TaskGoals") or "[]")[1]
+		check("the compass and the markers lead there", goal and goal.t == "BUTTON" and math.abs(goal.x - play.part("Button1").Position.X) < 1 and math.abs(goal.z - play.part("Button1").Position.Z) < 1)
 		check("nobody leaves before it is done", (function()
 			play.home(ann)
 			play.ask(ann, "Leave")
@@ -196,6 +202,7 @@ return function(theatre: any, shared: any, part: string, Run: any, Config: any, 
 		end)
 		play.pass(2)
 		local ending = play.ended()
+		check("no marker stays behind", ann:GetAttribute("TaskGoals") == nil)
 		check("it is finished", ending and ending.chapter.won and ending.chapter.more and ending.kind == "Returned")
 		check("the last film", play.films[2] and play.films[2].when == "after")
 		check("it pays for the time", ending.pay["1"].total >= 10 and ending.pay["1"].total <= 80, ending.pay["1"].total)
