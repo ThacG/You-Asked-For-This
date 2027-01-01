@@ -368,6 +368,66 @@ Width, depth and height in studs. Names in the order of the sheet.
 | MarbleHearth | 14 x 4 x 11 | 3,000 | |
 | BrassPalm, MiniBar, FabricLamp, SuitcaseStack | 2 to 6 | 1,500 | |
 
+## Airport in detail
+
+**The feeling:** the last flight left years ago, and the belts never heard about it. Everything here is on its way somewhere, sometimes with you on top.
+
+The [picture](../../assets/previews/Concept_Airport_A.png) and the [models](../../assets/previews/Concept_Airport_Models1.png) are both rated 9. Typed as airport, airplane, plane, terminal, runway, flight, pilot or luggage.
+
+**The rooms.** A building from the maze, like the hotel, with a hall of 80 by 80 studs: the baggage hall with the tower in the middle, the landmark. Other rooms: check-in with the flap board (the entrance), security, gate lounge with the glass front and the plane outside, sweets and toy shop, cafe, customs, control room, lost property, staff room. Scuffed terrazzo, in the lounge navy carpet, warm lamps, rain behind the glass.
+
+**The belts** are what the place is about.
+
+- Five belts, each 8 studs wide, run from far rooms through holes in the walls to the carousel around the tower. A sixth runs from the carousel to the check-in beside the capsule.
+- They move 14 studs a second and carry what lies or stands on them: loot, people, monsters. Walking along the belt adds to it, walking against it at normal speed stands almost still.
+- The holes have rubber curtains, 8 wide and 8 high. People, loot and small monsters fit through, big ones do not and have to walk around. Nobody can see through a curtain.
+- Whatever reaches the carousel goes round until somebody takes it, or until the sixth belt takes it along: one thing in three each time it passes. So loot finds its way home slowly, and a hunter does as well.
+- **The big lever** in the control room turns all belts around for 30 seconds. A bell rings and the red lamps blink for 2 seconds first. Then they bring things from the carousel out to the rooms. It rests for 20 seconds afterwards.
+- Nothing on a belt hurts anybody. A belt stops for 6 seconds when something heavy falls across its curtain.
+
+**The gates.** Four gates in the lounge and the corridors, each with a picture on it (plane, cloud, sun, umbrella), so nobody has to read. Every 60 seconds the board flaps over and shows another one, heard everywhere as a soft rattle, and only that one is open and lit in mint. Behind each lies a small boarding room with one good thing, epic or better one time in four. From inside every gate opens at any time, so nobody is ever locked in.
+
+**The metal arches** stand in six doorways. Whoever walks through with more than one thing, in the hand and the pockets together, makes it ring for 130 studs. One thing, or none, passes in silence. Things can be sent around it on a belt. Hunters ring too, which helps the crew.
+
+**Safe houses:** lost property and the staff room, each with one narrow door.
+
+**Breaking:** the flap board falls when something big hits its wall, the arches can be knocked over and then stay silent.
+
+**Finds:** the suitcase that ticks (12%): it goes round on the carousel, hold E for 2 seconds and it turns out to be an alarm clock inside a treasure. The pilot who overslept (6%): a cap and a snore in the last row of the lounge. Lay something to eat or any glowing thing beside them, and they announce over the loudspeaker where the most valuable thing is.
+
+**Treasure catch:** it is checked luggage. Put down anywhere on a floor, it rolls slowly to the nearest belt.
+
+**Difficulty:** 5. **Floors:** 2, the control room and the cafe lie above the check-in. **Traps:** the puddle is spilled coffee.
+
+**Items:** Neck pillow (Roll, common), Gate gong (Loud, uncommon), Runway lamp (Glow, rare), Overweight trunk (Heavy, epic), Snow globe from nowhere (Fragile, legendary), First class ticket (Treasure, mythic).
+
+### Models
+
+Width, depth and height in studs. Names in the order of the sheet.
+
+| Model | Size | Limit | Remarks |
+| --- | --- | ---: | --- |
+| BaggageTower | 24 x 24 x 34 | 20,000 | The landmark with its spiral chute. Stands in the middle of the carousel |
+| BeltStraight | 8 x 12 x 3 | 800 | They fit together end to end. The rubber is a piece of its own named Rubber, so the game can move its picture |
+| BeltCorner | 12 x 12 x 3 | 1,500 | Quarter turn, same Rubber |
+| CarouselRing | 40 x 40 x 3 | 3,000 | Round the tower, opening of 26 in the middle, Rubber as above |
+| BeltHatch | 12 x 2.5 x 11 | 1,500 | Opening of 8 x 8, Strips (the curtain) and Lamp are pieces of their own |
+| CheckInDesk | 13 x 6 x 7 | 3,000 | |
+| FlapBoard | 26 x 2.5 x 12 | 3,000 | Flaps blank, the game draws the picture on them |
+| MetalArch | 9 x 3 x 11 | 1,500 | Way through of 6.4 x 9, Lamp is a piece of its own |
+| ScannerTunnel | 9 x 15 x 8 | 3,000 | |
+| GateSeats | 13 x 4 x 5 | 1,500 | |
+| GateDoor | 14 x 3 x 12 | 3,000 | Leaf and Lamp are pieces of their own. The sign field above it is free for the picture |
+| BoardingBridge | 12 x 26 x 12 | 3,000 | |
+| OldAirliner | 74 x 60 x 24 | 20,000 | Only seen through the glass |
+| BaggageTug, BaggageCart | 7 x 11 x 7, 6 x 10 x 5 | 3,000 | |
+| StairTruck | 8 x 20 x 15 | 3,000 | |
+| LuggagePile | 9 x 6 x 7 | 1,500 | |
+| LuggageCart | 5 x 9 x 7 | 1,500 | |
+| SweetsCabinet | 12 x 4 x 10 | 3,000 | Sweets, teddies and perfume, no bottles to drink |
+| RopePosts | 9 x 1.5 x 4.5 | 800 | |
+| ControlDesk | 13 x 7 x 7 | 3,000 | Lever is a piece of its own |
+
 ## Candyland in detail
 
 **The feeling:** a child's dream in which everything is sweet, nothing stands still and the floor has its own opinion. Typed as candyland, candy, sweets, chocolate, dessert, cake or sugar.

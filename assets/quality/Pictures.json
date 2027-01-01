@@ -2732,5 +2732,40 @@
    "clean": 9.0
   },
   "stamp": "56e10eea0386"
+ },
+ "Concept_Airport_A.png": {
+  "kind": "map",
+  "by": "Claude Code",
+  "faults": [
+   "the belts curve in free bends, in the game they are straight pieces and quarter turns",
+   "the workers are as tall as the belts, in the game a person is 5 studs"
+  ],
+  "on": "2027-01-01",
+  "marks": {
+   "recognise": 10.0,
+   "brief": 9.0,
+   "style": 9.0,
+   "design": 9.0,
+   "build": 8.0,
+   "clean": 9.0
+  },
+  "stamp": "6e5a2d65aba0"
+ },
+ "Concept_Airport_Models1.png": {
+  "kind": "models",
+  "by": "Claude Code",
+  "faults": [
+   "the glass cabinet shows bottles, in the game it holds sweets, teddies and perfume"
+  ],
+  "on": "2027-01-01",
+  "marks": {
+   "recognise": 10.0,
+   "brief": 9.0,
+   "style": 9.0,
+   "design": 9.0,
+   "build": 9.0,
+   "clean": 9.0
+  },
+  "stamp": "4ea50bfe8872"
  }
 }

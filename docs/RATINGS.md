@@ -25,7 +25,7 @@ Everything in the game with its rating, worst first. Written by `scripts/quality
 | [Film](#film) | 1 | 8.0 | 1 | 0 | 0 |
 | [Sounds](#sounds) | 342 | 8.1 | 279 | 8 | 37 |
 | [Music](#music) | 26 | 8.1 | 26 | 0 | 0 |
-| [Concept art](#concept-art) | 148 | 8.9 | 148 | 0 | 0 |
+| [Concept art](#concept-art) | 150 | 8.9 | 150 | 0 | 0 |
 
 ## Make these again first
 
@@ -1253,6 +1253,7 @@ Pictures from before the gate are not listed. Every new one is rated before anyt
 | **8.9** | [Characters B](../assets/previews/Concept_Characters_B.png) | Coffee steam and splash touch the top edge; the diamond's glitter stars and the coffee drops hang in the air and have to be left out of the model | gate |
 | **8.9** | [Characters C](../assets/previews/Concept_Characters_C.png) | The far arm of the toilet is hidden, so the build has to follow the other arm; lids are thinner than on sheets A and B | gate |
 | **8.9** | [Items Candyland](../assets/previews/Concept_Items_Candyland.png) | loose bubbles beside the bottle float and are left out | gate |
+| **9** | [Airport A](../assets/previews/Concept_Airport_A.png) | the belts curve in free bends, in the game they are straight pieces and quarter turns; the workers are as tall as the belts, in the game a person is 5 studs | gate |
 | **9** | [Beach A](../assets/previews/Concept_Beach_A.png) | the lifeguard door sits above stairs, houses in the game need a door at ground level | gate |
 | **9** | [Cavern A](../assets/previews/Concept_Cavern_A.png) | tunnels have cut stone arches, natural mouths would look more like a cave | gate |
 | **9** | [Depth Models 2](../assets/previews/Concept_Depth_Models2.png) | trap and scale are higher than their boxes allow, so they are built flatter | gate |
@@ -1286,6 +1287,7 @@ Pictures from before the gate are not listed. Every new one is rated before anyt
 | **9.1** | [Museum Models 1](../assets/previews/Concept_Museum_Models1.png) | the brass plates would be too small to read, so they stay blank | gate |
 | **9.1** | [Targets 2 A](../assets/previews/Concept_Targets2_A.png) | The shoes of the football have three stripes like a brand, so the model gets plain shoes. The string of the balloon is too thin to build. | gate |
 | **9.1** | [Traps Models 1](../assets/previews/Concept_Traps_Models1.png) | the clip is half open and not flat | gate |
+| **9.2** | [Airport Models 1](../assets/previews/Concept_Airport_Models1.png) | the glass cabinet shows bottles, in the game it holds sweets, teddies and perfume | gate |
 | **9.2** | [Boss A](../assets/previews/Concept_Boss_A.png) | the phone receiver changes sides between the views; soft fuzz has to become clean tufts | gate |
 | **9.2** | [Castle A](../assets/previews/Concept_Castle_A.png) | The keep and the ring wall need reusable stone modules, or the triangles run away | gate |
 | **9.2** | [Cavern Models 1](../assets/previews/Concept_Cavern_Models1.png) | crates stand beside the booth, build them as loose props | gate |
