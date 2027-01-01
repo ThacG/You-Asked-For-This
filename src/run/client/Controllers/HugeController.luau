@@ -69,8 +69,7 @@ end
 
 -- The sandworm --------------------------------------------------------------------------------------------------
 
-local SEGMENTS = 10
-local LONG = 7 -- from one segment to the next, in its model
+local SEGMENTS, PETALS = 10, 5
 
 local function worm(now: Shown, time: number, dt: number)
 	local rig, part, mode = now.rig, now.part, now.mode
@@ -113,7 +112,9 @@ local function worm(now: Shown, time: number, dt: number)
 		return Huge.arc(arc.from, arc.to, math.clamp(t, 0, 1)) + Vector3.yAxis * deep
 	end
 	local t = (time - arc.at) / lasts
-	local gap = LONG * now.scale / reach
+	local function behind(name: string): number -- how much later this one is where the head was
+		return -rig.joints[name].at.Z * now.scale / reach
+	end
 	local function put(name: string, when: number): CFrame
 		local frame = along(at(when), at(when + 0.02) - at(when - 0.02))
 		HugeArt.set(rig, name, frame)
@@ -121,12 +122,12 @@ local function worm(now: Shown, time: number, dt: number)
 	end
 	local head = put("Head", t)
 	for i = 1, SEGMENTS do
-		put("Seg" .. i, t - gap * i)
+		put("Seg" .. i, t - behind("Seg" .. i))
 	end
 	-- Open on the way up, shut over whatever was there, and open again for the landing.
 	local open = if t < 0.14 then 1 elseif t < 0.24 then 1 - (t - 0.14) * 10 elseif t > 0.55 and t < 0.72 then 0.7 else 0.05
 	local middle = rig.joints.Head.at
-	for i = 1, 4 do
+	for i = 1, PETALS do
 		local name = "Petal" .. i
 		local joint = rig.joints[name]
 		if joint then
@@ -147,7 +148,7 @@ local function worm(now: Shown, time: number, dt: number)
 		for i = 1, 6 do
 			Fx.Step(arc.to + CFrame.Angles(0, i * 1.05, 0).LookVector * Huge.Worm.dive * 0.8, 1.2)
 		end
-	elseif t > 1 + gap * (SEGMENTS + 1) then
+	elseif t > 1 + behind("Seg" .. SEGMENTS) * 1.2 then
 		now.arc = nil
 		for _, name in rig.order do
 			if name ~= "Mound" then
@@ -234,23 +235,23 @@ local function cyclops(now: Shown, time: number, dt: number)
 	HugeArt.hang(rig, "Head", CFrame.Angles(-now.lean * 0.75 + 0.3 + now.cover * 0.25, now.look * 0.65, math.sin(now.clock * 0.8) * 0.04 + now.cover * math.sin(now.clock * 9) * 0.06))
 	HugeArt.hang(rig, "Eye", CFrame.Angles(0.12, 0, 0))
 	local wink = if now.clock % 5.3 < 0.16 then 1 else math.max(now.cover, 0)
-	HugeArt.hang(rig, "Lid", CFrame.Angles(-1.5 * (1 - wink), 0, 0)) -- up under its brow, or down over the eye
+	HugeArt.hang(rig, "Lid", CFrame.Angles(-1.25 * (1 - wink), 0, 0)) -- up under its brow, or down over the eye
 
 	-- Its arms. The right one picks up and throws, both cover the eye.
 	local fling = math.clamp((time - now.throwAt) / 0.5, 0, 1)
 	local raise = if now.holds then -2.5 elseif fling < 1 then -2.5 + fling * 3 else 0
 	local swing = math.sin(now.clock * 1.3) * 0.12
 	local reach = if mode == "Pick" and not now.holding then -now.lean - 0.25 else raise + swing
-	local right = CFrame.Angles(reach * (1 - now.cover) - 2.45 * now.cover, 0, 0.1 - 0.5 * now.cover)
-	local left = CFrame.Angles((-swing - now.lean * 0.5) * (1 - now.cover) - 2.45 * now.cover, 0, -0.1 + 0.5 * now.cover)
+	local right = CFrame.Angles(reach * (1 - now.cover) - 2.03 * now.cover, 0, 0.1 * (1 - now.cover) + 0.74 * now.cover)
+	local left = CFrame.Angles((-swing - now.lean * 0.5) * (1 - now.cover) - 2.03 * now.cover, 0, -0.1 * (1 - now.cover) - 0.74 * now.cover)
 	HugeArt.hang(rig, "ArmR", right)
 	HugeArt.hang(rig, "ArmL", left)
-	local hand = HugeArt.hang(rig, "HandR", CFrame.Angles(-0.3 - now.cover * 0.5, 0, 0))
-	HugeArt.hang(rig, "HandL", CFrame.Angles(-0.2 - now.cover * 0.5, 0, 0))
+	local hand = HugeArt.hang(rig, "HandR", CFrame.Angles(-0.3 - now.cover * 1.1, 0, 0))
+	HugeArt.hang(rig, "HandL", CFrame.Angles(-0.2 - now.cover * 1.1, 0, 0))
 	local knee = root:VectorToWorldSpace(Vector3.zAxis)
 	for _, side in { "L", "R" } do
 		local hip = rig.joints["Leg" .. side].at - rig.joints.Body.at
-		HugeArt.leg(rig, "Leg" .. side, "Shin" .. side, root * HugeArt.rest(rig, "Body") * CFrame.new(0, -drop, 0) * CFrame.new(hip * scale), now.feet[side].at, knee, Vector3.new(0, -rig.joints["Shin" .. side].at.Y, 0))
+		HugeArt.leg(rig, "Leg" .. side, "Shin" .. side, root * HugeArt.rest(rig, "Body") * CFrame.new(0, -drop, 0) * CFrame.new(hip * scale), now.feet[side].at, knee, Vector3.new(0, -rig.sole, 0))
 	end
 
 	-- What it has in its hand.
@@ -297,6 +298,7 @@ end
 -- The haunted house ------------------------------------------------------------------------------------------------
 
 local CORNERS = { "FR", "BL", "BR", "FL" } -- as the server counts them
+local SHUTTERS = { ShutOutL = -1, ShutInR = -1, ShutInL = 1, ShutOutR = 1 } :: { [string]: number } -- modelled open, and the way they shut
 
 local function house(now: Shown, time: number, dt: number)
 	local rig, part, mode, scale = now.rig, now.part, now.mode, now.scale
@@ -341,10 +343,14 @@ local function house(now: Shown, time: number, dt: number)
 		now.done.Blink = now.clock + 2
 		Sfx.at(now.at + Vector3.yAxis * 14, "HouseShutter", 0.5, 45, 0.8, CHANNEL)
 	end
-	HugeArt.hang(rig, "ShutterL", CFrame.Angles(0, -math.pi * now.shut, 0))
-	HugeArt.hang(rig, "ShutterR", CFrame.Angles(0, math.pi * now.shut, 0))
+	for name, way in SHUTTERS do
+		HugeArt.hang(rig, name, CFrame.Angles(0, way * 2.75 * now.shut, 0))
+	end
 	now.door = ease(now.door, if walks or mode == "Sit" then 0 else 1, 6, dt)
-	HugeArt.hang(rig, "Door", CFrame.Angles(0, 1.9 * now.door, 0))
+	HugeArt.hang(rig, "DoorL", CFrame.Angles(0, 1.95 * now.door, 0))
+	HugeArt.hang(rig, "DoorR", CFrame.Angles(0, -1.95 * now.door, 0))
+	-- The end of its carpet lies in front of the door, and hangs out like a tongue as soon as it stands.
+	HugeArt.hang(rig, "Tongue", CFrame.Angles(-1.45 * (1 - math.clamp(now.lift / 7, 0, 1)) + (if walks then math.sin(now.clock * 5) * 0.18 - 0.15 else 0), 0, 0))
 	HugeArt.hang(rig, "Chimney", CFrame.Angles(0, 0, math.sin(now.clock * 13) * 0.08 * shake))
 	-- Four legs, and none at all while it pretends.
 	for number, corner in CORNERS do
@@ -365,7 +371,7 @@ local function house(now: Shown, time: number, dt: number)
 			local upper, lower = "Leg" .. corner, "Shin" .. corner
 			local hang = body * HugeArt.rest(rig, upper)
 			local out = body:VectorToWorldSpace(rig.joints[upper].at * Vector3.new(1, 0, 1))
-			HugeArt.leg(rig, upper, lower, hang, foot.at, if out.Magnitude > 0.1 then out.Unit else Vector3.zAxis, Vector3.new(0, -9.9, 0))
+			HugeArt.leg(rig, upper, lower, hang, foot.at, if out.Magnitude > 0.1 then out.Unit else Vector3.zAxis, Vector3.new(0, -rig.sole, 0))
 		else
 			HugeArt.hide(rig, "Leg" .. corner)
 			HugeArt.hide(rig, "Shin" .. corner)

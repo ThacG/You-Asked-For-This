@@ -131,7 +131,7 @@ local function laugh(short: string, left: string, right: string): number?
 			local ok, text = pcall(function()
 				if not mind then
 					mind = Instance.new("TextGenerator") :: any
-					mind.Name, mind.SystemPrompt, mind.Temperature, mind.TopP, mind.Seed = "ExcuseReader", Excuse.Brief, 0.2, 0.5, 7
+					mind.Name, mind.SystemPrompt, mind.Temperature, mind.TopP, mind.Seed = "ExcuseReader", Excuse.Brief, 0, 0.1, 7
 					mind.Parent = script
 				end
 				return mind:GenerateTextAsync({ UserPrompt = Excuse.ask(left, right), MaxTokens = 10 }).GeneratedText
@@ -225,7 +225,7 @@ function ExcuseService.Step(here: { Player }): boolean?
 		return nil
 	end
 	if state.stage == "Wait" and now >= state.at + RunConfig.ExcuseWait then
-		state.form = Excuse.open(ids, state.turn, now + RunConfig.ExcuseTime, function(id)
+		state.form = Excuse.open(ids, state.turn, now + (if #ids > 1 then RunConfig.ExcuseTime else RunConfig.ExcuseAlone), function(id)
 			return pause(id) <= RunConfig.ExcuseTime
 		end)
 		state.stage = "Write"

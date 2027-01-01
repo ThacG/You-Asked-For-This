@@ -16,6 +16,7 @@ LOCAL = ROOT / "assets/.local/Creatures"
 FOLDER = "doubleg_run"
 sys.path[:0] = [str(ROOT / "maps/BossDeskLobby"), str(ROOT / "scripts"), str(ROOT / "scripts/quality"), str(ROOT / "scripts/publish"), str(pathlib.Path(__file__).resolve().parent)]
 import gate
+import joints_huge
 import sounds
 import whole
 from dress import item, mesh_bytes
@@ -93,7 +94,9 @@ def main():
         for slot, p in head["parts"].items():
             name = f"{f.stem}_{slot}_{tag}.mesh"
             (dst / name).write_bytes(mesh_bytes(np.load(npz)[slot]))
-            data.append([*p["centre"], *p["size"], name, f.stem.replace("_", ""), slot, *([sheets[sheet]] if sheet and slot == "Body" else [])])
+            k, down = joints_huge.grown(f.stem)                  # what is bigger than a house is modelled small
+            x, h, z = p["centre"]
+            data.append([*(round(v, 4) for v in (x * k, (h - down) * k, z * k, *(v * k for v in p["size"]))), name, f.stem.replace("_", ""), slot, *([sheets[sheet]] if sheet and slot == "Body" else [])])
     colours = LOCAL / "textures/Palette.png"
     palette = f"CreaturePalette{int(colours.stat().st_mtime) % 10 ** 7}.png"       # also remembered by name
     for stale in dst.glob("CreaturePalette[0-9]*.png"):

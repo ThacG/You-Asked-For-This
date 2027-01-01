@@ -23,7 +23,7 @@ Huge.Eye = {
 }
 Huge.House = {
 	half = 9, room = 7, -- from its middle to its outer wall, and how far from the middle counts as inside
-	door = 2.6, mat = 3.5, -- half of the door, and how far in front of the wall the doormat lies
+	door = 3.2, mat = 3.5, -- half of the door, and how far in front of the wall the doormat lies
 	stir = 1.8, -- seconds of warning before it gets up
 	beat = 1.25, pace = 11, -- seconds for one step, and how long that is
 	tread = 1.5, sit = 1.6, -- how long a step and its bottom are announced

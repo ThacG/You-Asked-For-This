@@ -394,5 +394,21 @@ return function(theatre: any): string
 			table.insert(failed, it.here.errors[1])
 		end
 	end
+	-- The bodies: every joint hangs on one that is placed before it, and has blocks for a place without the models.
+	do
+		local here = theatre(true)
+		local Art, Kinds = here.load("src/run/client/HugeArt.luau"), here.load("src/run/shared/HugeBodies.luau")
+		for _, kind in { "Sandworm", "Cyclops", "HauntedHouse" } do
+			local rig = Art.build(kind, 1)
+			local seen = {}
+			for _, name in Kinds[kind].order do
+				local joint = rig.joints[name]
+				check(`{kind}: {name} has a body`, joint and #joint.pieces > 0)
+				check(`{kind}: {name} comes after the one it hangs on`, joint and (joint.parent == nil or seen[joint.parent]))
+				seen[name] = true
+			end
+		end
+		check("five petals, like in the picture", Kinds.Sandworm.joints.Petal5 and not Kinds.Sandworm.joints.Petal6)
+	end
 	return `{checks} checks, {#failed} failed{if #failed > 0 then "\n" .. table.concat(failed, "\n") else ""}`
 end

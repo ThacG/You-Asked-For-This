@@ -486,6 +486,9 @@ def _rays(n):
     return [Vector((cos(GOLD * i) * math.sqrt(1 - z * z), sin(GOLD * i) * math.sqrt(1 - z * z), z)) for i in range(n) for z in [1 - 2 * (i + .5) / n]]
 
 
+KEEP = None      # a model that somebody can walk into says here which triangles stay although nobody sees them from outside
+
+
 def shade(tris, ground, reach):
     """Ambient shade 0 to 1 per corner, and whether each triangle can be seen from outside."""
     solid = [t for t in tris if t[2] != "glass"]
@@ -546,7 +549,7 @@ def shade(tris, ground, reach):
         c = (p[0] + p[1] + p[2]) / 3
         if ground is not None and f.z < -.97 and c.z < ground + .2:
             continue
-        ok = m in ("glass", "warmwall")         # linings are only seen through a small opening, which the rays can miss
+        ok = m in ("glass", "warmwall") or KEEP is not None and KEEP(p)      # linings are only seen through a small opening, which the rays can miss
         k = min(9, 2 + int(max((p[1] - p[0]).length, (p[2] - p[1]).length, (p[0] - p[2]).length) / 1.6))      # denser on big faces
         for q in [c] + [c * .012 + (p[0] * a + p[1] * b + p[2] * (k - a - b)) * (.988 / k) for a in range(k + 1) for b in range(k + 1 - a)]:
             if ok:
