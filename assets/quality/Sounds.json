@@ -613,7 +613,38 @@
   "words": "an angry man grunting",
   "like": "ThingMumble",
   "brief": "one tiny syllable of a cartoon boss who is angry, rough and falling. Many run in a row while his text types, like a talking blip",
-  "kin": []
+  "kin": [],
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-01",
+   "listened": true,
+   "redo": "",
+   "stamp": "715fef079022",
+   "mark": 8.4,
+   "marks": {
+    "recognise": 8.73,
+    "mood": 8.8,
+    "body": 8.1,
+    "shape": 8.1,
+    "clean": 8.47
+   },
+   "heard": "angry nasal grunt",
+   "good": "wonderfully indignant rasp",
+   "improve": "exaggerate the downward pitch bend"
+  },
+  "heard": {
+   "on": "2027-01-01",
+   "stamp": "715fef079022",
+   "marks": {
+    "recognise": 3,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like a duck quacking 100%, not like an angry man grunting"
+   ]
+  }
  },
  "BossAngry4": {
   "kind": "sound",
@@ -922,14 +953,74 @@
   "words": "a man mumbling one syllable",
   "like": "ThingMumble",
   "brief": "one tiny syllable of a grumpy cartoon boss mumbling. Many of these run in a row while his text types, like a talking blip",
-  "kin": []
+  "kin": [],
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-01",
+   "listened": true,
+   "redo": "",
+   "stamp": "b30861316338",
+   "mark": 8.0,
+   "marks": {
+    "recognise": 8.37,
+    "mood": 7.8,
+    "body": 7.97,
+    "shape": 7.5,
+    "clean": 8.6
+   },
+   "heard": "man saying “guh”",
+   "good": "distinct consonant",
+   "improve": "add gravel and a disgruntled pitch drop"
+  },
+  "heard": {
+   "on": "2027-01-01",
+   "stamp": "b30861316338",
+   "marks": {
+    "recognise": 9,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
  },
  "BossMumble5": {
   "kind": "sound",
   "words": "a man mumbling one syllable",
   "like": "ThingMumble",
   "brief": "one tiny syllable of a grumpy cartoon boss mumbling. Many of these run in a row while his text types, like a talking blip",
-  "kin": []
+  "kin": [],
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-01",
+   "listened": true,
+   "redo": "",
+   "stamp": "4e158177ff01",
+   "mark": 8.2,
+   "marks": {
+    "recognise": 8.53,
+    "mood": 8.63,
+    "body": 7.9,
+    "shape": 7.87,
+    "clean": 8.2
+   },
+   "heard": "low nasal grumble",
+   "good": "convincingly annoyed",
+   "improve": "give the vowel slightly more definition"
+  },
+  "heard": {
+   "on": "2027-01-01",
+   "stamp": "4e158177ff01",
+   "marks": {
+    "recognise": 3,
+    "loud": 8.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like a pig grunting 100%, not like a man mumbling one syllable"
+   ]
+  }
  },
  "BossMumble6": {
   "kind": "sound",
@@ -974,7 +1065,36 @@
   "words": "a man mumbling one syllable",
   "like": "ThingMumble",
   "brief": "one tiny syllable of a grumpy cartoon boss mumbling. Many of these run in a row while his text types, like a talking blip",
-  "kin": []
+  "kin": [],
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-01",
+   "listened": true,
+   "redo": "",
+   "stamp": "f6c386629bc0",
+   "mark": 8.2,
+   "marks": {
+    "recognise": 8.3,
+    "mood": 8.3,
+    "body": 8.1,
+    "shape": 7.87,
+    "clean": 8.5
+   },
+   "heard": "low growling “ruh”",
+   "good": "convincing grumpy character",
+   "improve": "soften the abrupt vowel cutoff"
+  },
+  "heard": {
+   "on": "2027-01-01",
+   "stamp": "f6c386629bc0",
+   "marks": {
+    "recognise": 9,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
  },
  "BossMumble8": {
   "kind": "sound",
@@ -2254,7 +2374,38 @@
   "words": "an icebreaker ship horn",
   "like": "TideHorn",
   "brief": "the Arctic closes: an icebreaker ship blows its deep horn twice over cracking ice",
-  "kin": []
+  "kin": [],
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-01",
+   "listened": true,
+   "redo": "",
+   "stamp": "436bb1e33348",
+   "mark": 8.1,
+   "marks": {
+    "recognise": 7.63,
+    "mood": 8.2,
+    "body": 8.43,
+    "shape": 8.13,
+    "clean": 8.0
+   },
+   "heard": "foghorn over breaking timber",
+   "good": "imposing double blast",
+   "improve": "replace woody crunches with crystalline ice fractures"
+  },
+  "heard": {
+   "on": "2027-01-01",
+   "stamp": "436bb1e33348",
+   "marks": {
+    "recognise": 3,
+    "loud": 8.5,
+    "real": 9.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like wood breaking 98%, not like an icebreaker ship horn"
+   ]
+  }
  },
  "ClosingBackrooms": {
   "kind": "sound",
@@ -2384,7 +2535,36 @@
   "brief": "a cave closes: a miner rings the hand bell fast while the rock rumbles, echoing",
   "kin": [
    "a bell ringing"
-  ]
+  ],
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-01",
+   "listened": true,
+   "redo": "",
+   "stamp": "a17c40880801",
+   "mark": 8.2,
+   "marks": {
+    "recognise": 8.13,
+    "mood": 8.33,
+    "body": 8.03,
+    "shape": 8.4,
+    "clean": 8.0
+   },
+   "heard": "frantic alarm bell over distant thunder",
+   "good": "convincing cavernous decay",
+   "improve": "add tumbling stone impacts"
+  },
+  "heard": {
+   "on": "2027-01-01",
+   "stamp": "a17c40880801",
+   "marks": {
+    "recognise": 8,
+    "loud": 9.5,
+    "real": 9.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
  },
  "ClosingCircus": {
   "kind": "sound",
@@ -2514,7 +2694,38 @@
   "words": "a hunting horn in a forest",
   "like": "TideHorn",
   "brief": "the forest closes: a ranger blows a hunting horn, birds flutter up",
-  "kin": []
+  "kin": [],
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-01",
+   "listened": true,
+   "redo": "",
+   "stamp": "edc44d495fb9",
+   "mark": 8.1,
+   "marks": {
+    "recognise": 8.1,
+    "mood": 8.8,
+    "body": 7.63,
+    "shape": 8.33,
+    "clean": 7.67
+   },
+   "heard": "comical brass fanfare followed by birdsong",
+   "good": "expressive horn phrasing",
+   "improve": "make wingbeats unmistakable and less percussive"
+  },
+  "heard": {
+   "on": "2027-01-01",
+   "stamp": "edc44d495fb9",
+   "marks": {
+    "recognise": 3,
+    "loud": 8.5,
+    "real": 9.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like an elephant trumpeting 89%, not like a hunting horn in a forest"
+   ]
+  }
  },
  "ClosingGraveyard": {
   "kind": "sound",
@@ -11506,14 +11717,72 @@
   "words": "a typewriter key",
   "like": "ContractStamp",
   "brief": "a letter is deleted, the backspace of a typewriter, a soft double clack",
-  "kin": []
+  "kin": [],
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-01",
+   "listened": true,
+   "redo": "",
+   "stamp": "8a739244fd65",
+   "mark": 8.2,
+   "marks": {
+    "recognise": 8.33,
+    "mood": 7.9,
+    "body": 7.9,
+    "shape": 8.47,
+    "clean": 8.53
+   },
+   "heard": "mechanical key pressed and released",
+   "good": "unmistakable paired clacks",
+   "improve": "add slight carriage movement underneath"
+  },
+  "heard": {
+   "on": "2027-01-01",
+   "stamp": "8a739244fd65",
+   "marks": {
+    "recognise": 9,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
  },
  "TypeKey1": {
   "kind": "sound",
   "words": "a typewriter key",
   "like": "ContractStamp",
   "brief": "a letter is typed, one soft stroke of a typewriter key",
-  "kin": []
+  "kin": [],
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-01",
+   "listened": true,
+   "redo": "",
+   "stamp": "4f6c3218753c",
+   "mark": 8.0,
+   "marks": {
+    "recognise": 7.73,
+    "mood": 7.77,
+    "body": 7.8,
+    "shape": 8.17,
+    "clean": 8.53
+   },
+   "heard": "mechanical key clack",
+   "good": "compact mechanical impact",
+   "improve": "soften the initial knock slightly"
+  },
+  "heard": {
+   "on": "2027-01-01",
+   "stamp": "4f6c3218753c",
+   "marks": {
+    "recognise": 9,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
  },
  "TypeKey2": {
   "kind": "sound",
