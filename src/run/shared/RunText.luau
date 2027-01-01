@@ -12,7 +12,7 @@ function RunText.clock(seconds: number): string
 end
 
 -- What things are called on screens and paper, when that is not their id.
-RunText.Names = { Backrooms = "Back office", Station = "Space station", IceCream = "Ice cream", NestEgg = "Egg", ToyCar = "Toy car", LuckyBlock = "Lucky block", TrafficLight = "Traffic light", GiantCrab = "Giant crab", TreasureMap = "Treasure map", RobotDog = "Robot dog" } :: { [string]: string }
+RunText.Names = { Backrooms = "Back office", Station = "Space station", IceCream = "Ice cream", NestEgg = "Egg", ToyCar = "Toy car", LuckyBlock = "Lucky block", TrafficLight = "Traffic light", GiantCrab = "Giant crab", TreasureMap = "Treasure map", RobotDog = "Robot dog", HauntedHouse = "Haunted house" } :: { [string]: string }
 RunText.Other = nil :: { [string]: string }? -- what this one contract calls them instead, from sheet.extra
 function RunText.name(id: string): string
 	return (RunText.Other and RunText.Other[id]) or RunText.Names[id] or id
@@ -420,6 +420,21 @@ RunText.Notices = {
 	Quaked = { "SHAKEN", "Jump over the wave.", "danger" },
 	Hurled = { "SPECIAL DELIVERY", "It throws furniture. Leave the red circle.", "danger" },
 	Swallowed = { "SWALLOWED", "Jump again and again to get out!", "danger" },
+	WormComes = { "SOMETHING DIGS", "It hears steps. Stand still.", "warn" },
+	Wormed = { "DOWN THE HATCH", "You taste of overtime. It spits you out.", "danger" },
+	WormOut = { "PTOOEY", "You are back, and a bit sandy.", "good" },
+	WormFooled = { "NOTHING BUT AIR", "It bites into thin air and spits out a prize.", "good" },
+	Dived = { "WORM FROM ABOVE", "The second ring is where it comes down.", "danger" },
+	Bouldered = { "AIR MAIL", "The shadow shows where it lands.", "danger" },
+	Dazzled = { "WHO TURNED ON THE LIGHT?", "It sees nothing now. It hears very well.", "good" },
+	EyePeek = { "AN EYE ON YOU", "Shine a torch into it, or get out of sight.", "warn" },
+	Trodden = { "FOUR LEFT FEET", "Houses do not look where they walk.", "danger" },
+	SatOn = { "MIND THE HOUSE", "It sits down where the ring is.", "danger" },
+	HouseUp = { "THE HOUSE MOVES", "Get out of the door, now.", "warn" },
+	HouseTaken = { "MOVING HOUSE", "Knock three times, or enjoy the ride.", "danger" },
+	HouseOut = { "EVICTED", "It threw you out. Rude.", "info" },
+	HouseKnock = { "KNOCK KNOCK", "%s more and it goes to sleep.", "info" },
+	HouseSleeps = { "IT SNORES", "Have a look inside. Quietly.", "good" },
 	SpatOut = { "PTOOEY", "You are out. A bit sticky.", "good" },
 	Stung = { "STUNG", "Stand still and they lose interest.", "danger" },
 	Orbed = { "ZAPPED BY MAGIC", "Lead the ball into a wall, or into him.", "danger" },
@@ -869,6 +884,9 @@ RunText.TargetTips = {
 RunText.MonsterTips = {
 	Dinosaur = { "Nothing that hunts fits a staff door.", "It hears running and falling things.", "It loves fish.", "Dodge its charge at the last moment.", "Drop what you carry and run." },
 	Kaiju = { "It hears running. Sneak and it loses you.", "It aims ahead of you. Turn.", "Head through the roof? Freeze.", "Tail coming? Run to its feet.", "Under a hole in the roof it sees you." },
+	Sandworm = { "It hears steps. Stand still, let the hill pass.", "A ring on the ground? Walk out of it.", "Throw something. It eats the noise.", "It comes down somewhere else. Look for ring two." },
+	Cyclops = { "One eye. Shine a torch into it.", "Dazzled, it throws at whatever it hears.", "A shadow on the ground? Step aside.", "It cannot see you behind tall things." },
+	HauntedHouse = { "A house that blinks is not a house.", "Shaking? Out of the door, quick.", "Knock three times and it falls asleep.", "Asleep? Look what it has in the cupboard." },
 	Zombie = { "They are slow. Do not get cornered.", "Break one's sight and it forgets you.", "They call each other. Move on.", "Lead them away, then double back." },
 	Ghost = { "Walls do not stop it. Distance does.", "Sneak and it hardly sees you.", "It is slower than your sprint.", "It gives up. Just keep moving." },
 	Statue = { "It only moves while nobody looks.", "Back away and keep your eyes on it.", "One watches, one works.", "It needs light to be watched." },

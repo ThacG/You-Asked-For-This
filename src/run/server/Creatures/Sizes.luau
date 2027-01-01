@@ -3,6 +3,7 @@
 -- kaiju. Small ones are quick and weak. Big ones are slow, loud and strong, and break more. Huge ones and giants do not fit through a
 -- door, so they walk like the kaiju, see Giant. Everything stays announced and can be beaten. Pure rules, sizes in studs.
 local Fit = require(game:GetService("ReplicatedStorage").Run.Fit)
+local Huge = require(game:GetService("ReplicatedStorage").Run.Huge)
 
 local Sizes = {}
 
@@ -48,7 +49,7 @@ end
 
 -- What this monster can be here. Biggest first where it matters, so a wish that does not fit becomes the next smaller one.
 function Sizes.fits(place: string, id: string, size: string): boolean
-	if id == "Kaiju" or size == "Usual" or size == "Small" then
+	if id == "Kaiju" or Huge.List[id] or size == "Usual" or size == "Small" then
 		return true
 	elseif size == "Big" then
 		return Sizes.most(place, id) >= Sizes.Range.Big[1]
@@ -65,10 +66,10 @@ function Sizes.make(base: Size, place: string, size: string, random: Random): Si
 	if size == "Usual" then
 		return { id = base.id, form = base.form, scale = base.scale, size = size, build = build }
 	end
-	local range = (if base.id == "Kaiju" then Sizes.Kaiju else Sizes.Range)[size]
+	local range = (if base.id == "Kaiju" then Sizes.Kaiju elseif Huge.List[base.id] then Huge.Scale else Sizes.Range)[size]
 	local from, to = range[1], range[2]
 	local form = base.form
-	if base.id == "Kaiju" then
+	if base.id == "Kaiju" or Huge.List[base.id] then
 		form = "Outside"
 	elseif size == "Big" then
 		to = math.min(to, Sizes.most(place, base.id))

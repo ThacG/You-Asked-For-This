@@ -5,6 +5,7 @@ local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Client = script.Parent.Parent
+local HugeController = require(script.Parent:WaitForChild("HugeController"))
 local KaijuController = require(script.Parent:WaitForChild("KaijuController"))
 local MoodController = require(script.Parent:WaitForChild("MoodController"))
 local RunConfig = require(ReplicatedStorage:WaitForChild("Run"):WaitForChild("RunConfig"))
@@ -85,7 +86,7 @@ local function step(dt: number)
 	if (MoodController.Fear or 0) > 0.6 then
 		scaredAt = os.clock()
 	end
-	if KaijuController.Near then
+	if KaijuController.Near or HugeController.Near then
 		giantAt = os.clock()
 	end
 	local name = pick()

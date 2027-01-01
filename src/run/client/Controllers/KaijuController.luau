@@ -9,6 +9,7 @@ local RunService = game:GetService("RunService")
 local Client = script.Parent.Parent
 local CreatureArt = require(ReplicatedStorage:WaitForChild("Run"):WaitForChild("CreatureArt"))
 local Fit = require(ReplicatedStorage:WaitForChild("Run"):WaitForChild("Fit"))
+local Huge = require(ReplicatedStorage:WaitForChild("Run"):WaitForChild("Huge"))
 local Fx = require(Client:WaitForChild("Fx"))
 local GearFx = require(Client:WaitForChild("GearFx"))
 local MoodController = require(script.Parent:WaitForChild("MoodController"))
@@ -123,7 +124,7 @@ end
 
 local function wanted(): any
 	local sheet = State.list("Sheet")
-	return State.get("Phase") == "Contract" and sheet ~= nil and sheet.monster ~= nil and sheet.monster.form == "Outside" and CreatureArt.Kinds[sheet.monster.id] ~= nil and SceneryController.Docked() and sheet.monster
+	return State.get("Phase") == "Contract" and sheet ~= nil and sheet.monster ~= nil and sheet.monster.form == "Outside" and not Huge.List[sheet.monster.id] and CreatureArt.Kinds[sheet.monster.id] ~= nil and SceneryController.Docked() and sheet.monster
 end
 
 -- inside: it is in the building right now, and nobody here is at the window.

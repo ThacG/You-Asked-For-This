@@ -37,6 +37,10 @@ local blaze, floorAt = 0, 0
 type Pupil = { kept: Detention.Kept, at: CFrame, part: BasePart }
 local pupils: { [Player]: Pupil } = {} -- who sits in detention
 
+-- All three are set by HugeService, for whoever is in the sandworm or the haunted house.
+CurseService.Worm = nil :: ((Player) -> ())?
+CurseService.Held = nil :: ((Player) -> boolean)?
+CurseService.Loose = nil :: ((Player) -> ())?
 CurseService.Drop = nil :: ((Player) -> ())? -- set by ContractService: lets go of the target or a colleague
 
 -- Tied shoelaces.
@@ -309,6 +313,7 @@ end
 -- Nothing else hurts somebody who is inside a snake or a block of ice.
 function CurseService.Safe(player: Player): boolean
 	return bellies[player] ~= nil or iced[player] ~= nil or pupils[player] ~= nil or toys[player] ~= nil or StormService.Flying(player) or player:GetAttribute("Turtle") ~= nil
+		or (CurseService.Held ~= nil and CurseService.Held(player))
 end
 
 -- One kick against the inside of a snake.
@@ -378,6 +383,9 @@ end
 -- The doors are shut and they are about to be sat down: the flight ends here.
 function CurseService.Settle(player: Player)
 	StormService.Settle(player)
+	if CurseService.Loose then
+		CurseService.Loose(player)
+	end
 end
 
 local function clear(cold: boolean) -- cold: also what froze in the arctic and not by a monster
@@ -478,7 +486,7 @@ end
 
 -- Monsters that put somebody down elsewhere let go of whoever is close to the capsule, and some of whoever has their arms full. The bite
 -- still hurts. See Homeward.
-local AWAY = { Abducted = Homeward.moves, Detained = Homeward.moves, Pawed = Homeward.grabs, Swallowed = Homeward.grabs, Tongued = Homeward.grabs } :: { [string]: (Homeward.Who) -> boolean }
+local AWAY = { Abducted = Homeward.moves, Detained = Homeward.moves, Pawed = Homeward.grabs, Swallowed = Homeward.grabs, Tongued = Homeward.grabs, Wormed = Homeward.grabs } :: { [string]: (Homeward.Who) -> boolean }
 function CurseService.Spares(player: Player, why: string): boolean
 	local may, root = AWAY[why], Body.root(player)
 	if not may or not root then
@@ -497,6 +505,10 @@ function CurseService.Struck(player: Player, why: string)
 	elseif why == "Frogged" then
 		player:SetAttribute("Frog", now + Kinds.Frog.lasts)
 		ProblemService.Resize(player, Kinds.Frog.size)
+	elseif why == "Wormed" then
+		if CurseService.Worm then
+			CurseService.Worm(player)
+		end
 	elseif why == "Drained" then
 		CreatureService.Feed()
 	elseif why == "Abducted" then

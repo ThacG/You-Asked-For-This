@@ -242,7 +242,7 @@ local function goalText(phase: string, sheet: any): (string, string)
 		local where = RunText.PlaceTips[sheet.spec.location] or about
 		local tip = if count % 3 == 0 then where[1 + count // 3 % #where] elseif count % 3 == 1 then about[1 + count // 3 % #about] else danger[1 + count // 3 % #danger]
 		local nerves = sheet.monster and Nerve.List[sheet.monster.id]
-		if sheet.depthOn and nerves and count % 4 == 3 then
+		if sheet.depthOn and nerves and not giant and count % 4 == 3 then
 			tip = `Hunter: try {nerves.weak}. It laughs at {nerves.laughs}.`
 		end
 		local twist = if turn % 2 == 0 or not sheet.big then RunText.Twists[sheet.twists[1 + math.floor(turn / 2) % math.max(1, #sheet.twists)]] else nil

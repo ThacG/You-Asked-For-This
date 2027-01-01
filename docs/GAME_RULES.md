@@ -195,8 +195,8 @@ Every word has a difficulty from 1 to 10, and together they set what the contrac
 | **5** | hotel, desert, city, castle, prison, station, airport, swimming pool | dinosaur, ghost, clown, spider, robot, bear, bees, brainrot, snowman, tiger, troll, giant crab, bat | echoes, fog, sleepy, tag, flood, traffic light, loudspeaker | collect, guard, find, rainbow | rabbit, monkey, pizza, phone, toilet, train, potato, toy car, lucky block, money, homework, trophy, treasure map |
 | **6** | mansion, graveyard, backrooms, jungle | shark, vampire, alien, witch, gorilla, snake, doppelganger, octopus, crocodile, elephant, nutcracker | freeze, earthquake, lag, backwards | escort, swap | cheese, diamond, football |
 | **7** | cavern, arctic, moon | statue, werewolf, wizard, yeti, tornado | blackout, rage, meteors | assemble | sock, piano, nest egg |
-| **8** | underwater | ninja, dragon, devil | double, invisible | – | – |
-| **9** | volcano | – | lava | – | – |
+| **8** | underwater | ninja, dragon, devil, haunted house | double, invisible | – | – |
+| **9** | volcano | sandworm, cyclops | lava | – | – |
 | **10** | – | kaiju | – | – | – |
 
 - 1 to 3 is easy, 4 to 6 fair, 7 to 8 hard, 9 to 10 brutal. The printed contract shows it behind every word and for the whole contract.
@@ -293,6 +293,12 @@ Small or narrow maps have room for fewer. Monsters with a body get caught by cli
 - Grandma (also typed as granny, nana, old lady or grandpa) asks for your arm. Hold E for a second and walk her to a seat, or 60 studs until she unfolds her own. She knits for 60 seconds, a biscuit heals 25, and once a contract she hands back a find. Ignore her three times, or run past, and the handbag throws you (6 health).
 - Monsters come in five sizes: Small, Usual, Big, Huge and Giant, up to 96 studs high. Huge and Giant need open sky. Deeper contracts bring bigger ones, and words such as "giant bear" ask for one. The bigger, the more they break.
 - A huge or giant one on two legs never stands at one edge. In open places it walks through the whole map between two attacks, slowly, and now and then towards a noise. Every step is shown 1.9 seconds before it lands and never chosen where somebody is. It steps on something at most every 8 seconds, and stays out of the capsule area. The next attack starts wherever it is. In a building it comes in from another side every time. Sneaking and standing still hide you from it.
+
+Three huge ones break the map in a way of their own. They are held back to Studio until their models are ready. None of them kills somebody with full health, comes near the capsule, or eats the last house.
+
+- **Sandworm:** a hill of earth follows footsteps. Running is heard from 150 studs, walking from 85, standing still not at all. Two seconds after the ring shows it bursts out, arcs over and dives in 42 to 60 studs away. Whoever it swallows is spat out there (40 health). Fool it three times for its trophy. Inside a building it only comes through the ground floor.
+- **Cyclops:** sees 130 studs, but only ahead. It throws rocks and now and then a house at whoever it sees, with a shadow on the ground for 1.9 seconds (38 health). A torch in the eye for 1.5 seconds or a camera flash blinds it for 9 seconds. Then it throws at the loudest noise. Inside it looks through a hole in the roof.
+- **Haunted house:** looks like any other house. Stay inside for 7 seconds or 5 on the doormat, and it gets up, walks off with you and throws you out with its furniture. Its feet do 30 health. Knock three times within 8 seconds and it sleeps for 40, with loot inside. In a building it leans in through the wall and moves in for a while.
 
 - **Low gravity:** everybody jumps 15 studs high and comes down slowly. Loot lies on the floor and on shelves as always. Dropped, thrown or knocked about, it falls slowly in an arc.
 - **Giant heads:** every head grows by a quarter per minute of the contract, up to 2.2 times. From 1.6 times it only passes a narrow door when you sneak. Getting out always works. Whoever stands upright is seen a little further.
@@ -454,6 +460,7 @@ The game is for all ages. No blood, no gore, no gambling, no alcohol, no scares 
 | Active items and abilities | [Gear.luau](../src/common/shared/Gear.luau), [GearRules.luau](../src/run/shared/GearRules.luau), [Gears](../src/run/server/Gears) |
 | What fits into which place | [Fit.luau](../src/run/shared/Fit.luau) |
 | What breaks | [Smash.luau](../src/run/server/Smash.luau) |
+| Sandworm, cyclops, haunted house | [Huge.luau](../src/run/shared/Huge.luau), [Huge](../src/run/server/Creatures/Huge), [HugeService.luau](../src/run/server/Services/HugeService.luau) |
 | Why something was decided | [Decisions](ai/DECISIONS.md) |
 | Rules for the agents who build the game | [AGENTS.md](../AGENTS.md) |
 | How good something has to be | [Quality gate](QUALITY_GATE.md), marks in [ratings](RATINGS.md) |

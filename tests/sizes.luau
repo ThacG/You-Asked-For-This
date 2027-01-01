@@ -3,6 +3,7 @@
 -- at one size. part: "small a", "big c" and so on, so that no run takes long.
 return function(maps: { [string]: any }, creatures: any, Smash: any, Fit: any, hunters: any, part: string?): string
 	local Sizes, Kinds = require(creatures.Sizes) :: any, require(creatures.Kinds) :: any
+	local Huge = (require(game:GetService("ReplicatedStorage").Run.Huge) :: any).List
 	local names = {}
 	for name in Kinds.List do
 		table.insert(names, name)
@@ -61,8 +62,8 @@ return function(maps: { [string]: any }, creatures: any, Smash: any, Fit: any, h
 						assert(one.id == base.id and one.build > 0.85 and one.build < 1.2, `{id}: {one.build}`)
 						assert(one.scale * body.high <= Sizes.Tallest + 0.5, `{id} is {one.scale * body.high} high`)
 						if one.form == "Outside" then
-							assert(Sizes.Walkers[id], `{id} has no legs to stomp with`)
-							assert(id == "Kaiju" or one.scale >= 3, `{id} waits outside at {one.scale}`)
+							assert(Sizes.Walkers[id] or Huge[id], `{id} has no legs to stomp with`)
+							assert(id == "Kaiju" or Huge[id] or one.scale >= 3, `{id} waits outside at {one.scale}`)
 							assert(here.has.Roof, place)
 						else
 							assert(body.high * one.scale <= here.high + 0.01 and body.wide * one.scale <= here.wide + 0.01, `{want} {id} gets stuck in {place}`)

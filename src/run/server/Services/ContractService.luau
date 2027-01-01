@@ -31,6 +31,7 @@ local RollingRow = require(ReplicatedStorage.Run.Rolling)
 local Tricks = require(ReplicatedStorage.Run.Tricks)
 local GearService = require(script.Parent.GearService)
 local GiantService = require(script.Parent.GiantService)
+local HugeService = require(script.Parent.HugeService)
 local Kinds = require(script.Parent.Parent.Creatures.Kinds)
 local LootArt = require(ReplicatedStorage.Run.LootArt)
 local ObjectiveService = require(script.Parent.ObjectiveService)
@@ -1535,6 +1536,8 @@ function ContractService.Start()
 		end
 	end
 	StormService.Drop = CurseService.Drop
+	require(script.Parent.ToolService).Snap = HugeService.Flash
+	ObjectiveService.Snap = HugeService.Flash
 	StormService.Hurt = function(player, hurts) -- a hard landing, which nobody dies from
 		local humanoid = Body.humanoid(player)
 		if ContractService.IsOpen() and humanoid then
