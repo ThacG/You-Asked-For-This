@@ -2036,6 +2036,23 @@
     0.63889,
     0.375,
     0.6875
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-03",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.8,
+      "match": 8.6,
+      "detail": 8.4,
+      "surface": 8.7,
+      "clean": 8.8
+     },
+     "faults": [
+      "mirrors the lamps, but not the rides around it"
+     ],
+     "stamp": "d39921d27f51"
+    }
    ]
   },
   "CoasterLink": {

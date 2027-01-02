@@ -19,7 +19,7 @@ Everything in the game with its rating, worst first. Written by `scripts/quality
 | --- | ---: | ---: | ---: | ---: | ---: |
 | [Places](#places) | 31 | 8.5 | 31 | 0 | 0 |
 | [Characters](#characters) | 127 | 8.3 | 127 | 0 | 0 |
-| [Models](#models) | 1614 | 8.4 | 1444 | 0 | 0 |
+| [Models](#models) | 1615 | 8.4 | 1445 | 0 | 0 |
 | [Screens](#screens) | 38 | 8.7 | 38 | 0 | 0 |
 | [Effects](#effects) | 55 | 8.8 | 55 | 0 | 0 |
 | [Film](#film) | 1 | 8.0 | 1 | 0 | 0 |
@@ -709,7 +709,7 @@ Average 8.5
 | **8.4** | Flume Trough, Cup Plate, Queue Post, Ride Lever, Ride Lever Arm, Bell Lamp |
 | **8.5** | Coaster Skirt, Flume Log, Flume Base, Flume Pool, Flume Rock, Prize Bell, Prize Balloon, Height Bear, Queue Ribbon, Sign Ride, Sign Long, Sign Prize |
 | **8.6** | Coaster Post, Coaster Frame, Low Arch, Ride Station, Bumper Hall, Tin Pyramid |
-| **8.7** | Teacup Ride, Ghost Hall, Ghost Car |
+| **8.7** | Teacup Ride, Ghost Hall, Ghost Car, Park Puddle |
 | **8.8** | Park Gate, Cardboard Ghost, Prize Stall, Grand Stall, Snack Cart, Bulb Lamp, Info Desk |
 | **8.9** | Coaster Train, Wheel Ring |
 | **9** | Ghost Front, Plush Bear |
