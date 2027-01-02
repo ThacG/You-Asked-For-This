@@ -40,5 +40,20 @@
  "GearSwapCards": {"size": [0.85, 0.3, 1.3], "material": "Concrete", "limit": 3000},
  "GearSwapTwist": {"size": [2.4, 6.9, 2.4], "material": "Concrete", "limit": 3000},
  "GearSwapFigure": {"size": [4.2, 0.13, 5.4], "material": "Concrete", "limit": 800},
- "GearSwapRag": {"size": [4.6, 0.13, 4.2], "material": "Concrete", "limit": 800}
+ "GearSwapRag": {"size": [4.6, 0.13, 4.2], "material": "Concrete", "limit": 800},
+ "GearBossBody": {"size": [11.9, 10.95, 11.8], "material": "Plastic", "limit": 3000},
+ "GearBossHead": {"size": [4.54, 4.73, 4.72], "material": "Plastic", "limit": 2500},
+ "GearBossArm": {"size": [5.9, 4.06, 4.1], "material": "Plastic", "limit": 700},
+ "GearBossTie": {"size": [2.68, 3.62, 7.3], "material": "Plastic", "limit": 400},
+ "GearBossTape": {"size": [2.35, 1.35, 2.5], "material": "Plastic", "limit": 200},
+ "GearBossPlug": {"size": [1.52, 3.42, 2.17], "material": "Plastic", "limit": 700},
+ "GearBossPack": {"size": [1.14, 0.92, 0.57], "material": "Plastic", "limit": 3000},
+ "GearBossRag": {"size": [3.9, 1.4, 4.4], "material": "Plastic", "limit": 800},
+ "GearBossMoustache": {"size": [4.5, 2.2, 1.5], "material": "Plastic", "limit": 1400},
+ "GearBossLimp": {"size": [8.13, 1.79, 5.43], "material": "Plastic", "limit": 3000},
+ "GearOpenerBlade": {"size": [0.6, 3.3, 0.95], "material": "Metal", "limit": 3000},
+ "GearOpenerSheath": {"size": [0.75, 2.3, 0.4], "material": "Metal", "limit": 3000},
+ "GearOpenerCrescent": {"size": [12.4, 7.6, 1.1], "material": "Concrete", "limit": 3000},
+ "GearOpenerEdge": {"size": [12.4, 7.0, 0.4], "material": "Concrete", "limit": 400},
+ "GearOpenerLetter": {"size": [1.6, 0.12, 1.6], "material": "Concrete", "limit": 400}
 }

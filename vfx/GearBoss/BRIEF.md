@@ -1,28 +1,34 @@
 # Inflatable boss
 
-**A design. Its picture is not drawn yet, so nothing may be built.** An item of the [effect plan](../../docs/plans/ABILITY_EFFECTS.md), level 18. The picture becomes assets/previews/Concept_Effect_GearBoss_A.png and has to pass as `kind=effect`.
+An item of the [effect plan](../../docs/plans/ABILITY_EFFECTS.md). Picture: assets/previews/Concept_Effect_GearBoss_A.png. Models: assets/previews/Concept_Gear_Boss.png.
 
 **Story.** A flat rubber square with a valve. You throw it and it blows itself up into the boss, three times as tall as you. Every monster near has something to tell him at last. He gets fuller with every argument, until the seams strain. Then he bursts, and the longest raspberry in the history of the company pushes everybody away. The last rag comes down with the moustache on it.
 
 **Feelings.** Plop, pfff, who is that?, oh no, BANG, pfffrrrt.
 
+**Format.** 0.95 s until he is full, 7 to 8.5 s on his feet, 3.4 s after the bang. He stands on an unseen part in workspace.GearWorld, so whoever comes later sees him too. Only the server says when he bursts, until then he holds his breath.
+
 | Seconds | Beat | What happens |
 | --- | --- | --- |
-| 0 | Trigger | A flat folded square slaps on the floor and the valve pops open. |
-| 0.25 to 0.95 | He swells | Legs, belly, arms and the head at the end, each with an overshoot and a squeak. Creases run up him and vanish. |
-| 1.0 on | They argue | Hunters turn to him, stop and shout. He nods and wobbles with every word and gets 2 percent fuller. |
-| The last 1.2 s | Too full | Tape snaps, pale lines show at the seams, thin jets of air, the floor is swept round his feet. |
-| The last 0.12 s | Held breath | He stands still, and everybody looks at the plug. |
-| HIT | Bang | One ink frame, his skin flies off in seven large rags, a ring of air and dust runs out 20 studs. Light bodies fly, large ones step back. |
-| 0.1 to 1.6 after it | Raspberry | What is left of him, the head and one sleeve, shoots round the room on a jet of air and sinks. |
-| 2.2 after it | The moustache | A last rag floats down with it and lies there for a second. |
+| 0 to 0.14 | Trigger | The folded pack turns over in the air and slaps on the floor. At 0.21 its valve pops. |
+| 0.33 to 0.95 | He swells | First high and thin, then broad, arms one after the other, the head last, the tie unrolls. Each goes past its size and back, each pushes dust away. |
+| 1 on | They argue | Monsters lean over and hop with every word. Bubbles with scribbles fly to him. He nods, shakes his head, wobbles and gets 2 percent fuller, 16 at most. |
+| The last 1.2 s | Too full | He gets a fifth broader, his head sinks in, his arms stand up. Air whistles out of four seams, the tape lets go and sails off, the plug dances, the floor is swept. |
+| The last 0.14 s | Held breath | Nothing moves, the air stops, and the plug stands up. |
+| HIT | Bang | One ink frame for whoever put him there, a jagged star, seven rags, curls of air, a ring of dust up to 40 studs wide. The plug flies like a cork. |
+| 0.04 to 1.6 after it | Raspberry | His head and one sleeve shoot round the room on a string of little clouds, flutter and flop down. |
+| 0.35 to 2.2 after it | The moustache | The last rag swings down with it, lies there for a second, and is gone at 3.3. |
 
-**Proposed rules, for the server.** Stands up to 25 studs away for 7, 7 or 8 s. Hunters within 30 studs that could hear him go to him instead of a player, unless they already hold somebody. Large ones for half as long, giants look down and go on. The bang pushes like the fan does but once, 16, 18 or 22 studs around him, harms nobody and breaks loose things. Not within 14 studs of the door. Cutting, treading on him or a strike bursts him at once.
+**Colour jobs.** Charcoal and white rubber are him. Orange is only his tie and the plug, so the eye is on what gives way first. Cream lines are air. Sand is the floor that answers.
 
-**Colour jobs.** Charcoal and white rubber are him. Orange is only his tie and the plug, so the eye is on what gives way first. Cream lines are air.
+**What you see of yourself.** The view narrows a little in the held breath and is pushed at the bang, up to 60 studs away. People near him sail through the air with their arms out.
 
-**Budget.** 14 parts, 60 particles, 2 beams, 1 light. Swollen and flat body as two models, 8,000 triangles at most.
+**Reduced.** Less motion: no wobbling, no hops, two calm jets, no star and no curls. At the bang his empty skin sinks down where he stood. Phones: three jets, four rags, no light.
 
-**Sounds.** BoSlap 0.4 s rubber on tiles, BoFill 0.8 s rising air with squeaks, BoCreak 1.2 s straining seams, BoBang 0.5 s dull balloon bang, BoRasp 1.5 s long falling raspberry, BoFlop 0.3 s.
+**Budget.** 14 parts, 4 beams, 50 particles, one light, one Highlight. Measured by film.luau. Triangles altogether 7,500 while he stands.
 
-**To draw with gpt-image-2.6-sunburst, 16:9.** Key art of one game effect at its big moment, for a comedic all-ages co-op office game. Style: painted 3D cartoon render with thick hand-drawn dark ink outlines, chunky blocky avatars with square heads, worn retro-office materials, warm lamp light in a dark abandoned supermarket with beige floor tiles. Scene, seen from a low three-quarter camera: in the middle stands an enormous inflatable rubber boss, a fat vinyl balloon figure three times as tall as a person, seconds before it bursts. Pear-shaped round body, tiny square head sunk between swollen shoulders, short stubby arms standing straight out like sausages, huge black moustache, angry bushy eyebrows, charcoal balloon suit, white shirt, orange tie stretched flat over the belly. It looks unmistakably like a pool toy: thick welded seams, shiny soft highlights, a big air valve with a plug on a short strap at the hip, a few flat creases left at the ankles. It is far too full: the seams strain and show pale stretched lines, two patches of tape hold the belly, one seam lets out a thin jet of air drawn with ivory ink lines, the plug is just popping off. On the left a comical orange round cartoon monster argues with a raised finger and an open mouth, cheeks blown back by the air. On the right a small blue cartoon dinosaur monster covers its ears and leans away. In front small, a blocky colleague in suspenders ducks behind a fallen shopping trolley and holds a little hand pump. On the floor a round ring swept free of dust round its feet, papers sliding outwards, long soft shadow. Colours: charcoal and white rubber, orange only on the tie and plug, warm beige floor, muted background. Funny and harmless. No text, no letters, no logo, no numbers, no fire, nothing scary. Clean composition, the silhouette of the swollen boss readable at first glance.
+**Ends early.** Something sharp, a stamp, the bang of another boss or the foot of a giant bursts him at once. A new contract takes him away without a bang. When whoever threw him goes down before he is full, he is gone.
+
+**Sounds.** BoSlap 0.14, BoFill 0.33, BoTalk with every word, BoCreak 1.2 before the bang, silence for 0.14, BoBang and BoRasp at the bang, BoFlop when the tape goes and when he lands.
+
+**Looking at it without Studio.** `lune run vfx/GearStamp/film boss out.json`, as for the [glue](../GearGlue/BRIEF.md). The same with boss-picture, boss-own, boss-near, boss-later and boss-flat, and with the words calm and shop.

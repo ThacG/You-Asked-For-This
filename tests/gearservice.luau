@@ -19,6 +19,8 @@ return function(theatre: any, Gear: any): string
 	local loot: { [number]: any } = {}
 	local landed, blocked, way = {} :: { any }, false, true
 	local held, giants = {} :: { any }, true
+	local breached, inner, shelf = {} :: { any }, false, nil :: number?
+	local called, trapped = {} :: { [any]: number }, false
 	here.stand(base .. "Services/CapsuleService.luau", { Threshold = CF.new(0, 0, 0), Contains = function(at)
 		return at.Z < 0
 	end })
@@ -63,6 +65,18 @@ return function(theatre: any, Gear: any): string
 			end
 		end
 		return true
+	end, Call = function(beast, x, z, near, dt) -- it walks straight there
+		if trapped then
+			return nil
+		end
+		called[beast] = (called[beast] or 0) + 1
+		local at = beast.model:GetPivot().Position
+		local way = V.new(-x, at.Y, z) - at
+		if way.Magnitude <= near then
+			return true
+		end
+		beast.model:PivotTo(CF.new(at + way.Unit * 15 * dt))
+		return false
 	end, Clock = function()
 		return 0
 	end, Drift = function(beast, dx, dz)
@@ -79,6 +93,13 @@ return function(theatre: any, Gear: any): string
 	end })
 	here.stand(base .. "Services/SmashService.luau", { Watch = function() end, Crush = function(x, z, radius)
 		table.insert(crushed, { x = x, z = z, radius = radius })
+	end, Breach = function(x, z, size, power)
+		table.insert(breached, { x = x, z = z, size = size, power = power })
+		return 1
+	end, Ahead = function(x, z, dx, dz, far) -- the wall at 100 is an inner one when a test says so
+		return if inner and z < 100 and z + dz * far >= 100 then { x = x, z = 100 } else nil
+	end, Near = function(_, z)
+		return if shelf and math.abs(z - shelf) < 3 then { { index = 1, x = 0, z = shelf, w = 4, d = 1, h = 8, need = 3 } } else {}
 	end })
 	here.stand(base .. "Services/StorageService.luau", { Lying = function()
 		local list = {}
@@ -238,7 +259,7 @@ return function(theatre: any, Gear: any): string
 		Service.Use(ann, odd[1], odd[2], odd[3])
 	end
 	check("odd requests do nothing", ann:GetAttribute("Wrapped") == nil and #events(ann) == 0)
-	along[ann] = { Item1 = { id = "InflatableBoss", grade = 1 } }
+	along[ann] = { Item1 = { id = "EmergencySlide", grade = 1 } }
 	use(ann, "Item1", ahead)
 	use(ann, "Item2", ahead)
 	check("what is not finished or not with them does nothing", #events(ann) == 0)
@@ -721,6 +742,189 @@ return function(theatre: any, Gear: any): string
 	Service.Rest()
 	step(0.6)
 	check("the end of the contract ends it", where(ann) == 50 and where(ben) == 75)
+
+	-- Inflatable boss -----------------------------------------------------------------------------------------------------------------
+	local BOSS = { Item1 = { id = "InflatableBoss", grade = 2 }, Item2 = { id = "LetterOpener", grade = 2 }, Skill1 = { id = "Stamp", grade = 1 } }
+	local function boss(wide: boolean?)
+		fresh()
+		table.clear(breached); table.clear(called)
+		inner, shelf, trapped = false, nil, false
+		along, giants = { [ann] = BOSS, [ben] = BOSS }, false
+		move(ann, 0, 50)
+		move(ben, if wide then 0 else 60, if wide then 76 else 40)
+	end
+	boss()
+	local pal, tall_, deaf, busy_, quarry = beast(0, 85, { power = 1, mode = "Chase" }), beast(25, 64, { big = true, mode = "Roam" }), beast(0, 130, { mode = "Roam" }), beast(-20, 64, { mode = "Carry" }), beast(10, 64, { prey = true })
+	use(ann, "Item1", V.new(0, 0, 64))
+	cast = last(ben, "Cast")
+	check("he stands where somebody looked, as high as the room allows, and looks at them", cast and math.abs(cast.at.Z - 64) < 0.1 and cast.high == 15 and cast.face.Z < -0.99 and math.abs(cast.when - cast.from - 0.95) < 0.01)
+	check("whoever comes later finds him", #lies() == 1 and lies()[1].Name == "Boss" and lies()[1]:GetAttribute("High") == 15 and lies()[1]:GetAttribute("Until") == cast.stops and ann:GetAttribute("ItemLeft1") == 1)
+	step(0.8)
+	check("nobody talks to him before he is there", next(called) == nil and z(pal) == 85)
+	step(1.6)
+	check("whoever hunts and hears him comes over", called[pal] and z(pal) < 76 and called[tall_])
+	check("not whoever is too far, has its arms full, or has to be caught", not called[deaf] and not called[busy_] and not called[quarry])
+	check("and tells him what it thinks", last(ben, "Argue") ~= nil)
+	check("which makes him fuller", lies()[1]:GetAttribute("Until") < cast.stops and lies()[1]:GetAttribute("Until") >= cast.when + 3)
+	check("he can be heard", noises[1] == 34)
+	step(2.5)
+	local said = called[tall_]
+	step(1)
+	check("the large ones have enough of it sooner", called[tall_] == said)
+	step(3.5)
+	local bang = last(ben, "Bang")
+	check("then he bursts, once", #lies() == 0 and bang and bang.high == 15 and noises[#noises] == 60)
+	check("what is small flies and lies there, a large one loses its step", z(pal) > 76 and #flat >= 2)
+	for _, one in flat do
+		if one.beast == tall_ then
+			check("and no longer than that", one.seconds <= 0.8)
+		end
+	end
+	check("the target only for a moment", (function()
+		for _, one in flat do
+			if one.beast == quarry then
+				return one.seconds == 1
+			end
+		end
+		return false
+	end)())
+	check("people sail through the air and are not hurt", (function()
+		local seen = last(ann, "Bounce")
+		return seen and seen.who == 1 and seen.push.Y > 25 and seen.push.Z < 0
+	end)())
+	boss()
+	blocked = true
+	use(ann, "Item1", V.new(0, 0, 64))
+	check("not where he does not fit", (last(ann, "No") or {}).why == "GearRoom" and ann:GetAttribute("ItemLeft1") == 2)
+	boss()
+	move(ann, 0, 26)
+	use(ann, "Item1", V.new(0, 0, 15))
+	check("and not at the door", (last(ann, "No") or {}).why == "GearHome")
+	boss()
+	use(ann, "Item1", V.new(0, 0, 64))
+	here.now += 2.1
+	use(ann, "Item1", V.new(3, 0, 62))
+	check("two of them need their own room", (last(ann, "No") or {}).why == "GearRoom" and #lies() == 1)
+	step(1)
+	giants = true
+	step(0.2)
+	check("a giant treads on him", #lies() == 0 and last(ben, "Bang").flat == true)
+	boss()
+	use(ann, "Item1", V.new(0, 0, 64))
+	step(1.2)
+	use(ben, "Skill1", V.new(0, 0, 64))
+	local near_ = last(ann, "No")
+	use(ann, "Skill1", V.new(0, 0, 64))
+	step(1)
+	check("a stamp lands on him", #lies() == 0 and last(ben, "Bang").flat == true and (near_ == nil or near_.by == 2))
+	boss()
+	trapped = true
+	local stuck = beast(0, 75, { mode = "Chase" })
+	use(ann, "Item1", V.new(0, 0, 64))
+	step(2)
+	check("whoever finds no way to him is left alone", z(stuck) == 75 and last(ben, "Argue") == nil)
+	boss()
+	local played = beast(0, 75, { mode = "Chase" })
+	played.model:SetAttribute("Driver", 2)
+	use(ann, "Item1", V.new(0, 0, 64))
+	step(2)
+	check("a colleague who plays the monster walks where they like", not called[played])
+	Service.Drop(ann)
+	check("he stays when his owner goes down", #lies() == 1)
+	use(ben, "Item1", V.new(60, 0, 54))
+	Service.Drop(ben)
+	check("one that is still flat goes with them", #lies() == 1 and last(ann, "Off") ~= nil)
+	Service.Rest()
+	check("the end of the contract takes him, without a bang", #lies() == 0 and last(ben, "Bang") == nil)
+
+	-- Letter opener -------------------------------------------------------------------------------------------------------------------
+	boss(true)
+	local first_, wide_, by_, prey_ = beast(0, 62, { power = 1 }), beast(7, 70, { big = true }), beast(14, 62, { power = 1 }), beast(-3, 66, { prey = true })
+	use(ann, "Item2", V.new(0, 3, 90))
+	cast = last(ben, "Cast")
+	check("everybody sees the blade come out", cast and cast.face.Z > 0.99 and math.abs(cast.when - cast.from - 0.35) < 0.01)
+	step(0.3)
+	check("nothing is opened before the swing", #flat == 0 and last(ben, "Swing") == nil)
+	step(0.2)
+	local swing = last(ben, "Swing")
+	check("the whole way is known at the swing", swing and math.abs(swing.long - 44) < 0.1 and swing.wide == 12 and #swing.cuts == 0)
+	step(0.6)
+	check("whoever is in its way is blown over, and nobody twice", z(first_) > 68 and #flat == 3 and z(by_) == 62)
+	check("a large one only loses its step", z(wide_) == 70)
+	check("the target lies there for a moment", (function()
+		for _, one in flat do
+			if one.beast == prey_ then
+				return one.seconds <= 1.2
+			end
+		end
+		return false
+	end)())
+	local aside = last(ben, "Bounce")
+	check("a colleague is pushed aside and keeps everything", aside and aside.who == 2 and math.abs(aside.push.X) > 10 and aside.push.Z == 0)
+	check("whoever swung feels nothing of it", (function()
+		for _, event in events(ann) do
+			if event.what == "Bounce" and event.who == 1 then
+				return false
+			end
+		end
+		return true
+	end)())
+	boss()
+	move(ann, 0, 75)
+	inner = true
+	use(ann, "Item2", V.new(0, 3, 99))
+	step(0.6)
+	swing = last(ben, "Swing")
+	check("a wall is on its list", swing and #swing.cuts == 1 and swing.cuts[1].wall and math.abs(swing.cuts[1].far - 25) < 0.2 and swing.long > 40)
+	check("and still stands", #breached == 0)
+	step(0.6)
+	check("it comes apart when the blade is back in its sheath", #breached == 1 and breached[1].power == 3 and math.abs(breached[1].z - 100) < 0.2)
+	boss()
+	move(ann, 0, 75)
+	use(ann, "Item2", V.new(0, 3, 99))
+	step(1.5)
+	swing = last(ben, "Swing")
+	check("an outer wall ends it", swing and math.abs(swing.long - 25) < 0.2 and #swing.cuts == 0 and #breached == 0)
+	boss()
+	move(ann, 0, 75)
+	shelf = 100
+	use(ann, "Item2", V.new(0, 3, 99))
+	step(1.5)
+	check("furniture comes apart", #crushed == 1 and #breached == 0)
+	boss()
+	use(ann, "Item1", V.new(0, 0, 64))
+	step(1.5)
+	use(ann, "Item2", V.new(0, 3, 64))
+	step(1)
+	check("the boss does not like letter openers", #lies() == 0 and last(ben, "Bang") ~= nil)
+	boss()
+	move(ann, 0, 24)
+	use(ann, "Item2", V.new(0, 3, 0))
+	check("never towards the door", (last(ann, "No") or {}).why == "GearHome")
+	move(ann, 0, 50)
+	here.now += 1
+	use(ann, "Item2", V.new(0, 3, 99))
+	check("and a refused swing costs nothing", last(ann, "Cast") ~= nil and ann:GetAttribute("ItemLeft2") == Gear.grade("LetterOpener", 2).uses - 1)
+	boss()
+	move(ann, 0, 50)
+	use(ann, "Item2", V.new(0, 3, 0))
+	step(0.6)
+	swing = last(ben, "Swing")
+	check("and from afar it ends before it", swing and swing.long < 32 and swing.long > 24)
+	boss()
+	use(ann, "Item2", V.new(0, 3, 90))
+	Service.Drop(ann)
+	step(1)
+	check("whoever goes down does not swing any more", last(ben, "Off") ~= nil and last(ben, "Swing") == nil)
+	boss()
+	move(ann, 0, 75)
+	inner = true
+	use(ann, "Item2", V.new(0, 3, 99))
+	step(0.5)
+	Service.Rest()
+	step(1)
+	check("the end of the contract leaves every wall where it is", #breached == 0)
+	inner = false
 
 	-- The end, and the next contract ------------------------------------------------------------------------------------------------
 	fresh()

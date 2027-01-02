@@ -1085,6 +1085,38 @@ function CreatureService.Drift(animal: any, dx: number, dz: number)
 	Grid.tread(animal.world.floor, mind, mind.x + dx, mind.z + dz)
 end
 
+-- One that Hunters() gave leaves what it was doing and comes over, as near as said, and then looks at that spot. It thinks of nothing else
+-- meanwhile. Told again some times a second for as long as it should last, afterwards it goes on where it was. Gives whether it is there.
+-- nil: there is no way for it.
+local AGAIN = 1 -- seconds between two looks for a way
+function CreatureService.Call(hunter: any, x: number, z: number, near: number, dt: number): boolean?
+	local now = scene
+	if not now or not now.open then
+		return nil
+	end
+	local mind, goal = hunter.mind, { x = x, z = z }
+	local row = if type(mind.kind) == "table" then mind.kind else { body = Dinosaur.Body }
+	local there = Brain.away(mind, goal) <= near + row.body and Grid.sees(hunter.world.floor, mind, goal)
+	local new = (mind.calledTill or 0) < now.now
+	mind.calledTill = now.now + 0.3
+	if there then
+		Brain.stop(mind)
+		mind.face = math.atan2(x - mind.x, z - mind.z)
+	elseif new or (Brain.arrived(mind) and now.now >= (mind.calledAt or 0) + AGAIN) then
+		mind.calledAt = now.now
+		local id = Grid.nearest(hunter.world.floor, x, z)
+		local way = if id then Grid.path(hunter.world.floor, mind, Grid.at(hunter.world.floor, id)) else nil
+		if not way then
+			return nil
+		end
+		Brain.follow(mind, way, math.clamp(mind.want or 12, 11, 17))
+	end
+	mind.pinned = math.max(mind.pinned or 0, now.now + 0.3)
+	Brain.move(mind, dt)
+	show(now, hunter)
+	return there
+end
+
 -- One that Hunters() gave is stuck where it stands, such as in caramel.
 function CreatureService.Stick(hunter: any, seconds: number)
 	if scene then

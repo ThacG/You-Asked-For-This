@@ -27,7 +27,7 @@ local GearController = {}
 
 local me = Players.LocalPlayer
 local PADS = { Item1 = { Enum.KeyCode.ButtonL1, "L1" }, Item2 = { Enum.KeyCode.ButtonR1, "R1" }, Skill1 = { Enum.KeyCode.ButtonR2, "R2" }, Skill2 = { Enum.KeyCode.ButtonR3, "R3" } } :: { [string]: { any } }
-local SPREADS = { DeskFan = true, GlueBottle = true, Stamp = true } :: { [string]: boolean } -- these come down on a spot of the floor, so a ring shows how wide
+local SPREADS = { DeskFan = true, GlueBottle = true, InflatableBoss = true, Stamp = true } :: { [string]: boolean } -- these come down on a spot of the floor, so a ring shows how wide
 type Face = { base: Frame, key: TextLabel, count: TextLabel, shade: Frame, clock: TextLabel, button: TextButton }
 local faces: { [string]: Face } = {}
 local aiming: string?

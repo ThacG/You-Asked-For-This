@@ -24,6 +24,14 @@
   "Concept_Effect_GearSwap_A.png": [
    1280,
    720
+  ],
+  "Concept_Gear_Boss.png": [
+   1672,
+   941
+  ],
+  "Concept_Gear_Opener.png": [
+   1672,
+   941
   ]
  },
  "models": {
@@ -538,6 +546,201 @@
    ],
    "turn": 12,
    "picture": "Concept_Effect_GearSwap_A.png"
+  },
+  "GearBossBody": {
+   "class": "hero",
+   "most": 3000,
+   "px": [
+    68,
+    125,
+    525,
+    535
+   ],
+   "turn": 180,
+   "hangs": true,
+   "picture": "Concept_Gear_Boss.png"
+  },
+  "GearBossHead": {
+   "class": "hero",
+   "most": 2500,
+   "px": [
+    220,
+    28,
+    390,
+    140
+   ],
+   "turn": 180,
+   "hangs": true,
+   "picture": "Concept_Gear_Boss.png"
+  },
+  "GearBossArm": {
+   "class": "small",
+   "most": 700,
+   "px": [
+    430,
+    130,
+    568,
+    235
+   ],
+   "turn": 180,
+   "hangs": true,
+   "picture": "Concept_Gear_Boss.png"
+  },
+  "GearBossTie": {
+   "class": "small",
+   "most": 400,
+   "px": [
+    240,
+    130,
+    345,
+    385
+   ],
+   "turn": 180,
+   "hangs": true,
+   "picture": "Concept_Gear_Boss.png"
+  },
+  "GearBossTape": {
+   "class": "small",
+   "most": 200,
+   "px": [
+    375,
+    300,
+    460,
+    390
+   ],
+   "turn": 180,
+   "hangs": true,
+   "picture": "Concept_Gear_Boss.png"
+  },
+  "GearBossPlug": {
+   "class": "small",
+   "most": 700,
+   "px": [
+    930,
+    695,
+    1160,
+    855
+   ],
+   "turn": 110,
+   "hangs": true,
+   "picture": "Concept_Gear_Boss.png"
+  },
+  "GearBossPack": {
+   "class": "small",
+   "most": 3000,
+   "px": [
+    10,
+    635,
+    345,
+    895
+   ],
+   "turn": -25,
+   "hangs": true,
+   "picture": "Concept_Gear_Boss.png"
+  },
+  "GearBossRag": {
+   "class": "small",
+   "most": 800,
+   "px": [
+    355,
+    640,
+    630,
+    890
+   ],
+   "turn": 215,
+   "hangs": true,
+   "picture": "Concept_Gear_Boss.png"
+  },
+  "GearBossMoustache": {
+   "class": "small",
+   "most": 1400,
+   "px": [
+    645,
+    720,
+    900,
+    855
+   ],
+   "turn": 180,
+   "hangs": true,
+   "picture": "Concept_Gear_Boss.png"
+  },
+  "GearBossLimp": {
+   "class": "small",
+   "most": 3000,
+   "px": [
+    1250,
+    700,
+    1550,
+    850
+   ],
+   "turn": 180,
+   "hangs": true,
+   "picture": "Concept_Gear_Boss.png"
+  },
+  "GearOpenerBlade": {
+   "class": "small",
+   "most": 3000,
+   "px": [
+    80,
+    85,
+    595,
+    440
+   ],
+   "turn": -62,
+   "hangs": true,
+   "picture": "Concept_Gear_Opener.png"
+  },
+  "GearOpenerSheath": {
+   "class": "small",
+   "most": 3000,
+   "px": [
+    670,
+    100,
+    1045,
+    340
+   ],
+   "turn": -60,
+   "hangs": true,
+   "picture": "Concept_Gear_Opener.png"
+  },
+  "GearOpenerCrescent": {
+   "class": "small",
+   "most": 3000,
+   "px": [
+    30,
+    445,
+    595,
+    880
+   ],
+   "turn": 180,
+   "hangs": true,
+   "picture": "Concept_Gear_Opener.png"
+  },
+  "GearOpenerEdge": {
+   "class": "small",
+   "most": 400,
+   "px": [
+    30,
+    445,
+    595,
+    880
+   ],
+   "turn": 180,
+   "hangs": true,
+   "picture": "Concept_Gear_Opener.png"
+  },
+  "GearOpenerLetter": {
+   "class": "small",
+   "most": 400,
+   "px": [
+    645,
+    535,
+    985,
+    860
+   ],
+   "turn": 180,
+   "hangs": true,
+   "picture": "Concept_Gear_Opener.png"
   }
  }
 }

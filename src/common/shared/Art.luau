@@ -47,6 +47,8 @@ local UNTIL = {
 	ShipWarn = "TideHorn", ShipGlasses = "SurpriseChime", ShipLean = "CeilingCreak", ShipSafeRoll = "StatueScrape", ShipSafeStop = "SurpriseCrash", ShipSafeOpen = "ChestLoot", ShipHorn = "AirHorn", ShipDome = "DetectorBeep", ShipPorthole = "FlaskSmash", ShipSpray = "ProblemSplash",
 	ShipWheel = "LeverPull", ShipChandelier = "PassageWhoosh", ShipPump = "WadeStep", ShipDry = "ToiletFlush", ShipEncore = "WinnerFanfare", ShipBand = "Museum", ShipGuest = "LockerDoor", ClosingCruise = "AirHorn", RoomCruise = "RoomStation",
 	SwFlick = "PageFlip2", SwInk = "SlimeSquish", SwTear = "ErrorRip", SwPop = "NinjaSmoke", SwClick = "TypeBack",
+	BoSlap = "SlimeSquish", BoFill = "PassageWhoosh", BoCreak = "HouseTear", BoBang = "ClownPop", BoRasp = "SlimeBlorp", BoFlop = "SlimeSplat", BoTalk = "SlimeSquish",
+	LoDraw = "MirrorTurn", LoSwing = "FilmTear", LoClick = "SwitchOn", LoSlide = "HouseTear", LoCrash = "LootThud",
 } :: { [string]: string }
 
 -- Gives a player its sound, by name without an ending. Sounds that come with Roblox are named by their whole address.

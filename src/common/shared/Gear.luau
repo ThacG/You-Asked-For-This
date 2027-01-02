@@ -59,8 +59,18 @@ Gear.List = {
 		{ price = 3400, level = 22, uses = 3, wait = 1.5, words = "3 fans, 28 studs of wind", range = 12, begins = 0.6, lasts = 12, long = 28, wide = 20, push = 15, radius = 2 },
 		{ price = 6800, level = 34, uses = 3, wait = 1.5, words = "3 fans, stronger wind", range = 12, begins = 0.6, lasts = 14, long = 34, wide = 20, push = 19, radius = 2 },
 	}, true),
-	soon("Item", "InflatableBoss", "Inflatable boss", 18, 2300, { 1, 2, 2 }, "Monsters argue with him until he bursts.", { "1 boss", "2 bosses", "2 bosses, louder bang" }),
-	soon("Item", "LetterOpener", "Letter opener of legend", 20, 3000, { 1, 2, 3 }, "One swing, and a crescent of light flies through the room.", { "1 swing", "2 swings", "3 swings" }),
+	-- range: how far away he can stand. begins: seconds until he is full size. lasts: seconds until he bursts, less when many talk to him. hears: who comes over. push: how far the bang reaches. daze: seconds a small monster lies there
+	item("InflatableBoss", "Inflatable boss", "Monsters argue with him until he bursts.", "FF8A3C", {
+		{ price = 2300, level = 18, uses = 1, wait = 2, words = "1 boss, heard for 34 studs", range = 20, begins = 0.95, lasts = 7, hears = 34, push = 16, daze = 2, radius = 6 },
+		{ price = 4600, level = 26, uses = 2, wait = 2, words = "2 bosses, heard for 40 studs", range = 20, begins = 0.95, lasts = 7.5, hears = 40, push = 18, daze = 2.3, radius = 6 },
+		{ price = 9200, level = 38, uses = 2, wait = 2, words = "2 bosses, louder bang", range = 20, begins = 0.95, lasts = 8.5, hears = 46, push = 22, daze = 2.8, radius = 6 },
+	}, true),
+	-- begins: seconds from the press to the swing. flies: seconds for the whole way. long, wide: studs. daze: seconds a small monster lies there
+	item("LetterOpener", "Letter opener of legend", "One swing, and whatever is in its way opens like a letter.", "FFF1D2", {
+		{ price = 3000, level = 20, uses = 1, wait = 3, words = "1 swing, 40 studs", begins = 0.35, flies = 0.5, long = 40, wide = 12, daze = 2.5 },
+		{ price = 6000, level = 28, uses = 2, wait = 3, words = "2 swings, 44 studs", begins = 0.35, flies = 0.5, long = 44, wide = 12, daze = 2.5 },
+		{ price = 12000, level = 40, uses = 3, wait = 3, words = "3 swings, 50 studs", begins = 0.35, flies = 0.5, long = 50, wide = 13, daze = 3 },
+	}),
 	soon("Item", "EmergencySlide", "Emergency slide", 24, 3400, { 2, 3, 3 }, "A bridge, a ramp or a way down, 30 studs long.", { "2 slides", "3 slides", "3 longer slides" }),
 	soon("Item", "RevolvingDoors", "Revolving doors", 30, 5000, { 1, 2, 3 }, "In through one wall, out of the other. Monsters too.", { "1 pair", "2 pairs", "3 pairs" }),
 	soon("Item", "CompanyMagnet", "Company magnet", 40, 8000, { 1, 2, 3 }, "Calls all loot in the room, and every robot.", { "1 pull", "2 pulls", "3 pulls" }),

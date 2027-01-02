@@ -9,10 +9,12 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Client = script.Parent
 local Fx = require(Client:WaitForChild("GearFx"))
+local Boss = require(Client:WaitForChild("GearFxBoss"))
 local Fan = require(Client:WaitForChild("GearFxFan"))
 local Glue = require(Client:WaitForChild("GearFxGlue"))
 local Hands = require(Client:WaitForChild("Controllers"):WaitForChild("HandsController"))
 local Kit = require(Client:WaitForChild("Kit"))
+local Opener = require(Client:WaitForChild("GearFxOpener"))
 local Overtime = require(Client:WaitForChild("GearFxOvertime"))
 local Paper = require(Client:WaitForChild("GearFxPaper"))
 local Sfx = require(Client:WaitForChild("Sfx"))
@@ -52,12 +54,13 @@ Fan.Sound, Fan.Hand, Glue.Sound, Glue.Hand, Paper.Sound = sound, hand, sound, ha
 Overtime.Step = function(strength)
 	Hands.Jab(strength)
 end
-Swap.Sound = sound
+Swap.Sound, Boss.Sound, Boss.Hand, Opener.Sound = sound, sound, hand, sound
 Glue.Step, Paper.Step = Overtime.Step, Overtime.Step
 
 -- What lies in the hand for a moment. Everybody sees it, in the first person it lies in your own hand. Plain for as long as the model is not
 -- there ---------------------------------------------------------------------------------------------------------------------------------
-local MODELS = { BubbleWrap = "GearWrapRoll", DeskFan = "GearFanHand", GlueBottle = "GearGlueBottle", GrapplingStapler = "GearStapler", Overtime = "GearCard", PaperStorm = "GearPaperStack", Stamp = "GearStampHand", SwapShift = "GearSwapCards" } :: { [string]: string }
+local MODELS = { BubbleWrap = "GearWrapRoll", DeskFan = "GearFanHand", GlueBottle = "GearGlueBottle", GrapplingStapler = "GearStapler", InflatableBoss = "GearBossPack", LetterOpener = "GearOpenerBlade", Overtime = "GearCard", PaperStorm = "GearPaperStack", Stamp = "GearStampHand", SwapShift = "GearSwapCards" } :: { [string]: string }
+local TURNED = { LetterOpener = CFrame.new(0, -0.5, 0) * CFrame.Angles(-math.pi / 2, 0, 0) } :: { [string]: CFrame } -- a blade goes on where the arm ends
 local HANDS = {
 	BubbleWrap = function(base: Part)
 		base.Size, base.Color, base.Material = V(0.9, 1.1, 0.9), WRAP, Enum.Material.SmoothPlastic
@@ -71,6 +74,12 @@ local HANDS = {
 	end,
 	GrapplingStapler = function(base: Part)
 		base.Size, base.Color, base.Material = V(0.45, 0.5, 1.7), RUN, Enum.Material.Metal
+	end,
+	InflatableBoss = function(base: Part)
+		base.Size, base.Color, base.Material = V(1.1, 0.5, 0.9), Color3.fromHex("4B4147"), Enum.Material.SmoothPlastic
+	end,
+	LetterOpener = function(base: Part)
+		base.Size, base.Color, base.Material = V(0.3, 0.08, 3), Color3.fromHex("D9A441"), Enum.Material.Metal
 	end,
 	Overtime = function(base: Part)
 		base.Size, base.Color, base.Material = V(0.6, 0.9, 0.12), Kit.IVORY, Enum.Material.SmoothPlastic
@@ -105,7 +114,7 @@ function GearShow.Hand(player: Player, kind: string, seconds: number)
 		make(part)
 	end
 	part.CanCollide, part.CanTouch, part.CanQuery, part.Massless = false, false, false, true
-	part.CFrame = grip.CFrame * CFrame.new(0, -0.5, -0.5)
+	part.CFrame = grip.CFrame * (TURNED[kind] or CFrame.new(0, -0.5, -0.5))
 	local weld = Instance.new("WeldConstraint")
 	weld.Part0, weld.Part1, weld.Parent = grip, part, part
 	part.Parent = character
@@ -129,13 +138,15 @@ GearShow.List = {
 	DeskFan = { Cast = Fan.Cast, Push = Fan.Push, Over = Fan.Over, Flat = Fan.Flat, Off = Fan.Off },
 	GlueBottle = { Cast = Glue.Cast, Hold = Glue.Hold, Giant = Glue.Giant, Off = Glue.Off },
 	GrapplingStapler = { Pull = Stapler.Pull, Loot = Stapler.Loot, Snag = Stapler.Snag },
+	InflatableBoss = { Cast = Boss.Cast, Argue = Boss.Argue, Bang = Boss.Bang, Bounce = Boss.Bounce, Off = Boss.Off },
+	LetterOpener = { Cast = Opener.Cast, Swing = Opener.Swing, Blow = Opener.Blow, Bounce = Boss.Bounce, Off = Opener.Off },
 	Overtime = { Cast = Overtime.Cast, Off = Overtime.Off },
 	PaperStorm = { Cast = Paper.Cast, Torn = Paper.Torn, Off = Paper.Off },
 	Stamp = { Cast = Stamp.Cast, Bounce = Stamp.Bounce, Off = Stamp.Off },
 	SwapShift = { Cast = Swap.Cast, Swap = Swap.Swap, Off = Swap.Off },
 } :: { [string]: { [string]: (Event) -> () } }
 
-local HOLDS = { BubbleWrap = 1.1, DeskFan = 0.12, GlueBottle = 1, GrapplingStapler = 1, PaperStorm = 0.3, Stamp = 1.1, SwapShift = 0.9 } :: { [string]: number }
+local HOLDS = { BubbleWrap = 1.1, DeskFan = 0.12, GlueBottle = 1, GrapplingStapler = 1, InflatableBoss = 0.12, LetterOpener = 0.82, PaperStorm = 0.3, Stamp = 1.1, SwapShift = 0.9 } :: { [string]: number }
 
 function GearShow.Play(event: Event)
 	local act = GearShow.List[event.kind] and GearShow.List[event.kind][event.what]
@@ -171,6 +182,7 @@ function GearShow.Start()
 		end
 		Glue.Watch(clock)
 		Fan.Watch(clock)
+		Boss.Watch(clock)
 		local map = workspace:FindFirstChild("ContractMap")
 		for _, part in if map then map:GetChildren() else {} do
 			local till = part:GetAttribute("Flinch")

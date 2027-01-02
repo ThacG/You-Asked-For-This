@@ -14,7 +14,10 @@ tones.WANTED.update({name: (colour, like) for name, colour, like in [
     ("gcard", "F1D5B2", "paper"), ("gcore", "B47A45", "tan"), ("gglue", "F4D596", "cream"), ("gglueD", "C48F45", "tan"), ("gink", "22222A", "ink"),
     ("gform", "FFF3DA", "paper"), ("gfold", "FFEFD0", "paper"), ("gcarbon", "2D3E88", "ink"), ("gsoot", "3B3941", "ink"),
     ("gshine", "FFF6E2", "cream"), ("gair", "F3DDAE", "cream"), ("gamber", "B8701F", "tan"), ("gdust", "D8BE93", "tan"),
-    ("gswap", "8E42E6", "violet"), ("gswapD", "2B2634", "ink"), ("gswapL", "FFF0D2", "paper"), ("gswapC", "B79BD6", "violet")]})
+    ("gswap", "8E42E6", "violet"), ("gswapV", "6E2EBE", "violet"), ("gswapD", "2B2634", "ink"), ("gswapL", "FFF0D2", "paper"), ("gswapC", "B79BD6", "violet"),
+    ("gsuit", "3D3842", "ink"), ("gsuitI", "B9A98F", "tan"), ("gskin", "E9A47C", "tan"), ("ghair", "2E2124", "ink"), ("gtie", "E8701E", "orange"), ("gshirt", "EBDDC6", "cream"),
+    ("ghilt", "6A2A18", "brick"), ("groyal", "5A2A78", "violet"), ("gtassel", "7A35B4", "violet"), ("gedge", "FFF3D2", "cream"), ("genvl", "EED9B4", "paper"), ("gviolin", "7A3CC0", "violet"),
+    ("gtape", "E3C48C", "tan"), ("gtapeD", "D2AE74", "tan"), ("gmouth", "7A1D1A", "darkred"), ("gtongue", "D9473C", "red")]})
 F = looks.Finish
 FINISHES = {
     "lacquer": (F("dark_wood", 8, .9, (.12, .3), 0, .25, "B8743E", .45, True), None),
@@ -33,6 +36,10 @@ FINISHES = {
     "air": (F("leather_white", 3, 1, (.04, .1), 0, 0, "", .05), None),
     "dust": (F("white_plaster_02", 3, 1, (.8, .95), 0, 0, "", .05), None),
     "dried": (F("leather_white", 3, .98, (.3, .5), 0, 0, "", .05), None),
+    "hilt": (F("dark_wood", 8, .9, (.12, .3), 0, .25, "B8743E", .45, True), None),
+    "royal": (F("scuba_suede", 3, .99, (.6, .85), 0, .12, "B58AD0", .3), None),
+    "letter": (F("white_plaster_02", 3, .98, (.7, .9), 0, .1, "C9AE7C", .2), None),
+    "vinyl": (F("leather_white", 3, 1, (.2, .4), 0, 0, "", .05), None),
     "form": (F("white_plaster_02", 3, .97, (.7, .9), 0, .15, "C9AE7C", .2), None),
     "stroke": (F("white_plaster_02", 3, 1, (.8, .95), 0, 0, "", .05), None),
     "torn": (F("white_plaster_02", 3, 1, (.8, .95), 0, 0, "", .05), None),
@@ -320,6 +327,224 @@ def carbon(x, k=1.):
         inked(x, k, far)
 
 
+def hilt(x):
+    """A wooden handle that lies: the grain runs to the front, and hands have rubbed it pale in two places."""
+    c, p, n = x['c'], x['p'], x['n']
+    f = fbm(p * np.array([3.4, .5, 3.4]), 251, 3)
+    c[:] = rgb('7A3018')
+    mix(c, '431509', step(.48, .30, f) * .85)
+    mix(c, 'B0562C', step(.56, .74, f) * .8)
+    worn = step(.55, .66, fbm(p * np.array([1.5, .9, 1.5]), 253, 3) + .12 * np.cos(p[:, 1] * 2.2 - 2.9))
+    mix(c, 'D39A62', worn * .6)
+    mix(c, '2E0E07', step(-.1, -.95, n[:, 2]) * .5)
+    sheen(c, p, n, 'E58F5E', .45)
+    mix(c, 'FFE9D6', (spot(n, (-.5, -.1, .85), 60) + spot(n, (.6, .1, .75), 70)) * .8)
+
+
+def royal(x):
+    """Violet leather with a pattern pressed into it and two lines of stitches. The tassel is the same colour, in threads."""
+    c, p, n = x['c'], x['p'], x['n']
+    if x['key'] == 'gtassel':
+        c[:] = rgb('7B34B8')
+        mix(c, '3E1466', step(.3, -.6, n[:, 2]) * .6)
+        a = np.arctan2(p[:, 1] - 2.5, p[:, 0])
+        mix(c, '4A1A78', step(.5, .2, np.abs((a * 5.2) % 1 - .5) * 2) * .6)
+        mix(c, 'B678E8', step(.55, .95, n @ np.array([-.45, -.3, .84], 'f')) * .6)
+        return
+    c[:] = rgb('5E2A80')
+    c *= (.82 + .36 * fbm(p * 1.3, 231, 3))[:, None]
+    u, v = p[:, 0] * 1.15, -p[:, 1] * 1.15
+    w = np.abs(np.sin(u * 3.1 + .9 * np.sin(v * 3.1)) * np.sin(v * 3.1 + .9 * np.sin(u * 3.1)))      # leaves in rows
+    mix(c, '8A4CB4', step(.58, .78, w) * .38)
+    mix(c, '3A1456', step(.10, .03, np.abs(w - .5)) * .45)
+    broad = np.interp(-p[:, 1], [1.55, 5.6, 7.2, 8.3, 9.0, 9.45], [1.24, 1.40, 1.40, 1.2, .86, .5])
+    off = np.abs(p[:, 0]) - (broad - .26)
+    mix(c, '2F0F48', step(.10, .05, np.abs(off)) * .7)
+    mix(c, 'E8CFA0', step(.055, .03, np.abs(off)) * step(.40, .33, np.abs((-p[:, 1] * 1.9) % 1 - .5)))
+    mix(c, 'B98AD6', step(.05, .5, (broad - .04 - np.abs(p[:, 0]) < .09) * fbm(p * 2., 233, 3)) * .5)
+    sheen(c, p, n, 'B587DA', .45)
+    mix(c, '2C0E44', step(-.1, -.9, n[:, 2]) * .55)
+
+
+def letter(x):
+    c, p, n = x['c'], x['p'], x['n']
+    if x['key'] == 'gviolin':
+        c[:] = rgb('8A45DA')
+        mix(c, '4E1F92', step(1.2, .1, p[:, 2]) * .75)
+        mix(c, 'B583F2', step(1.35, 2.0, p[:, 2]) * .4)
+        return
+    c[:] = rgb('F2DFBB')
+    c *= (.95 + .1 * fbm(p * 1.3, 241, 3))[:, None]
+    mix(c, 'C39A62', step(.62, .78, fbm(p * 1.1, 243, 3)) * .35)
+    rim = np.maximum(np.abs(p[:, 0]) - 1.48, np.abs(p[:, 2]) - .98)
+    mix(c, 'B88B52', step(-.02, .12, rim) * step(1.12, 1.06, p[:, 2]) * .45)
+    mix(c, '8A6234', step(.3, .9, np.abs(n[:, 2])) * .5)
+    lower = np.abs(p[:, 0]) * .62 - .02 + p[:, 2]                                        # the shade under the folds
+    mix(c, '9C7444', step(.13, .0, np.abs(lower + .02)) * (p[:, 1] < -.03) * (p[:, 1] > -.105) * .6)
+    mix(c, 'FFF6E2', step(.35, .8, n @ np.array([-.3, -.8, .5], 'f')) * .25)
+
+
+def segment(x, z, a, b):
+    """How far points are from a stroke, and where along it, 0 to 1."""
+    ax, az = b[0] - a[0], b[1] - a[1]
+    t = np.clip(((x - a[0]) * ax + (z - a[1]) * az) / (ax * ax + az * az), 0, 1)
+    return np.hypot(x - a[0] - t * ax, z - a[1] - t * az), t
+
+
+def crease(c, x, z, a, b, w=.075, light='8D8690', dark='221E27', much=1.):
+    """A fold in rubber under tension: thick at its root, a light line and a dark one beside it."""
+    d, t = segment(x, z, a, b)
+    w = w * (1 - t) ** .8 + .008
+    up, _ = segment(x, z + .085, a, b)
+    mix(c, dark, step(w * 1.6, w * .5, up) * .6 * much)
+    mix(c, light, step(w * 1.25, w * .5, d) * .85 * much)
+
+
+SHIRTW = ([1.15, 1.9, 3.2, 4.8, 6.4, 8.2, 9.8, 11.0, 12], [0, .42, 1.12, 1.62, 1.82, 1.72, 1.5, 1.28, 1.2])
+LAPEL = [(1.36, 11.15), (2.55, 10.75), (2.28, 10.2), (3.25, 9.65), (1.78, 7.3)]
+# the strokes of his body, as they pull at what is tight: (from, to) in studs to the side and upwards
+PULLS = [((1.9, 9.0), (3.1, 8.35)), ((1.95, 8.4), (3.3, 7.5)), ((-1.95, 8.3), (-3.4, 7.3)), ((-1.95, 7.5), (-3.1, 6.7)), ((-1.85, 5.2), (-3.4, 4.9)), ((-1.8, 4.6), (-3.2, 4.1)), ((-1.6, 3.9), (-2.8, 3.2)),
+         ((1.9, 6.1), (2.6, 5.9)), ((1.75, 4.5), (2.7, 4.3)), ((1.5, 3.6), (2.6, 2.9)), ((1.2, 2.9), (2.1, 2.2)), ((-1.2, 2.8), (-2.2, 2.1))]
+
+
+def vinyl(x, name):
+    """Thick soft rubber of a blown up figure: a dark ground, a broad sheen, two windows that mirror in it, welded seams with stitches, and
+    folds that run away from everything that pulls. All of it is painted, because the game only shows the colour."""
+    c, p, n, key = x['c'], x['p'], x['n'], x['key']
+    limp = name == 'GearBossLimp'
+    flat = name in ('GearBossRag', 'GearBossMoustache', 'GearBossLimp', 'GearBossPack')
+    f = fbm(p * .8, 201, 3)
+    tones_ = {'gsuit': ('4B4147', '2A2329', '6E6067', 'E2C0A6'), 'gskin': ('EBA67D', 'B86C4C', 'F4BE97', 'FFE3CB'), 'ghair': ('352629', '1C1315', '55403F', '93766F'),
+              'gtie': ('E9731F', 'AE4710', 'F58C38', 'FFC68F'), 'gshirt': ('F0E4D0', 'AD9879', 'F7EEDC', 'FFFBF2'), 'gsuitI': ('CDBFA6', '85765F', 'D2C5AE', 'E9DFCC'),
+              'gtape': ('FFEBC4', 'E0BE86', 'FFF0D2', 'FFF6E2'), 'gtapeD': ('F6DCAE', 'D0AC72', 'FAE4BE', 'FFF0D2'), 'gmouth': ('6E1A18', '3A0C0E', '8A2A24', 'A04038'), 'gtongue': ('DB4B40', 'A8302B', 'EC6E5E', 'FFB0A0')}
+    base, low, high, lamp = tones_[key]
+    c[:] = rgb(base)
+    c *= (.95 + .10 * f)[:, None]
+    way = n @ np.array([-.25, -.35, .90], 'f')
+    thin = .25 if key in ('gtape', 'gtapeD', 'gsuitI', 'gtie') else 1.
+    mix(c, low, step(.05, -.85, way) * .8 * thin)
+    mix(c, high, step(.35, .95, way) * .75)
+    if key == 'gsuit' and name == 'GearBossBody':
+        front = step(.02, .12, -n[:, 1]) * (p[:, 1] < 0) * (p[:, 2] > 1.05)
+        X, Z = p[:, 0], p[:, 2]
+        on = (np.abs(X) < 6) & (front > 0)
+        w = np.interp(Z, *SHIRTW)
+        d = np.abs(X) - w
+        belly = Z > 1.3
+        for a, b in PULLS:                                                          # folds of the jacket
+            crease(c, X, Z, a, b, much=front * belly)
+        shirt = step(.03, -.03, d) * front * belly * (np.hypot(X, p[:, 1]) > 1.4)
+        tone = np.array(rgb('F0E4D0')) * (.93 + .12 * f)[:, None]
+        tone += (rgb('B7A487') - tone) * (step(.55, .1, Z / 9) * .45 + step(-.45, 0, d) * .35)[:, None]
+        c += (tone - c) * shirt[:, None]
+        for i in range(7):                                                           # and of the shirt, towards the tie
+            z0, s = 2.6 + i * 1.02, 1 if i % 2 else -1
+            crease(c, X, Z, (s * float(np.interp(z0, *SHIRTW)) * .98, z0), (s * .25, z0 + .28), .055, 'FFF9EC', 'A8926F', shirt)
+        mix(c, '19151C', step(.085, .045, np.abs(d)) * front * belly)
+        mix(c, '8C8590', step(.05, .02, np.abs(d - .13)) * front * belly * .8)
+        for s in (-1, 1):
+            for a, b in zip(LAPEL, LAPEL[1:]):
+                e, _ = segment(X * s, Z, a, b)
+                mix(c, '1E1A22', step(.17, .10, e) * front * .7)
+                mix(c, 'B8B0AE', step(.065, .035, e) * front)
+        a = np.degrees(np.arctan2(p[:, 0], -p[:, 1]))
+        r = np.maximum(np.hypot(p[:, 0], p[:, 1]), .3)
+        for s in (-58, 74, -122, 122, 180):                                               # four welded seams
+            e = np.radians((a - s + 180) % 360 - 180) * r
+            for z0 in (2.6, 3.7, 5.3, 6.9, 8.3, 9.2):                                    # and folds that run away from them
+                for k in (-1, 1):
+                    z1 = z0 + .35 * k + .2 * np.sin(z0 * 5 + s)
+                    crease(c, e, Z, (k * .2, z1), (k * (1.1 + .5 * np.sin(z0 * 3 + s)), z1 + .35 * np.sin(z0 + s)), .06, much=.75 * (Z > 1.6))
+            here = (Z > 1.6) * (Z < 10.3) * (r > 1.5)
+            mix(c, '1C1920', step(.075, .035, np.abs(e)) * here * .9)
+            mix(c, '77707C', step(.05, .02, np.abs(e - .1)) * here * .6)
+            dash = step(.42, .36, np.abs((Z * 1.6) % 1 - .5))
+            mix(c, 'BDB3A6', step(.04, .018, np.abs(np.abs(e) - .24)) * dash * here * .8)
+        q = np.array([5.95 * .83 * .96, -5.5 * .56, 3.95])                             # round the valve
+        e = np.linalg.norm(p - q, axis=1)
+        turn = np.degrees(np.arctan2(p[:, 2] - q[2], (p[:, 0] - q[0]) * .56 + (p[:, 1] - q[1]) * .83))
+        ray = np.abs((turn / 32 + .3) % 1 - .5)
+        mix(c, '918A95', step(.09, .03, ray * e) * step(1.9, .9, e) * step(.66, .76, e) * .8)
+        low_ = np.abs((np.degrees(np.arctan2(p[:, 0] - np.sign(p[:, 0]) * 2.5, -p[:, 1])) / 24) % 1 - .5)      # ankles
+        mix(c, '8D8690', step(.10, .03, low_) * step(.55, .2, np.abs(Z - 2.15)) * (np.abs(n[:, 2]) < .75) * .65)
+        mix(c, '8F7059', step(.24, .12, Z) * .8)                                     # the worn rim of his soles
+        mix(c, '211D25', step(.35, .29, np.abs(Z - .36)) * step(.05, .02, np.abs(Z - .36)))
+    elif key == 'gsuit':
+        u = p * np.array([1.7, .9, 1.7]) if name != 'GearBossPack' else p * np.array([.55, 1.7, 1.7])           # soft folds, as long as they are thin
+        e = fbm(np.column_stack([u[:, 0] + .8 * u[:, 2], u[:, 1], .28 * (u[:, 2] - .8 * u[:, 0])]), 203, 2)
+        much = .5 if flat else .3
+        mix(c, '262129', step(.44, .30, e) * much * .8)
+        mix(c, '8D8690', step(.58, .68, e) * much * .7)
+        mix(c, 'E0CFC4', step(.69, .76, e) * much * .8)
+        if name == 'GearBossRag':
+            e = p[:, 0] - .45 - .12 * np.sin(p[:, 2])
+            mix(c, '1C1920', step(.075, .035, np.abs(e)))
+            mix(c, 'D8CAB6', step(.045, .02, np.abs(np.abs(e) - .22)) * step(.42, .34, np.abs((p[:, 2] * 1.9) % 1 - .5)) * .9)
+        if name == 'GearBossArm':
+            turn = np.degrees(np.arctan2(p[:, 1], p[:, 2]))
+            for s in (0, 180):
+                e = np.radians((turn - s + 180) % 360 - 180) * 1.8
+                mix(c, '1C1920', step(.07, .03, np.abs(e)))
+                mix(c, '77707C', step(.045, .02, np.abs(e - .09)) * .6)
+            ray = np.abs((turn / 26 + .2 * noise(p * .6, 205)) % 1 - .5)
+            mix(c, '8D8690', step(.13, .04, ray) * step(1.7, .1, p[:, 0]) * .6)
+            mix(c, '8D8690', step(.10, .03, np.abs(ray - .25)) * step(2.1, 2.9, p[:, 0]) * .5)
+    if key == 'gskin' and name in ('GearBossHead', 'GearBossLimp'):
+        q = p * np.array([1, 1 / .34, 1]) - np.array([0, 0, .2]) if limp else p
+        X, Z, front = np.abs(q[:, 0]), q[:, 2], n[:, 1] < -.25
+        mix(c, 'D97A5A', step(.75, .1, np.hypot((X - 1.75) / 1.0, Z - 1.45)) * front * .7)        # red cheeks
+        for a, b in (((.50, 2.18), (1.45, 2.30)), ((.66, 1.92), (1.35, 2.28))):       # eyes shut tight
+            e, t = segment(X, Z, a, b)
+            mix(c, '23181A', step(.095, .055, e) * front)
+        for a, b in (((.16, 2.45), (.20, 2.85)),):
+            e, t = segment(X, Z, a, b)
+            mix(c, '9C5238', step(.055, .025, e) * front * .9)
+        mouth = np.maximum(np.abs(q[:, 0]) - np.interp(Z, [.10, .22, .95], [.62, .86, .55]), np.maximum(.10 - Z, Z - 1.15))      # wide open
+        mix(c, '4A1012', step(.07, .03, mouth) * front)
+        mix(c, 'D8473B', step(.0, -.05, mouth) * step(.72, .58, Z + .10 * np.cos(q[:, 0] * 2.2)) * front)
+        mix(c, 'F0796A', step(-.08, -.16, mouth) * np.exp(-((Z - .44) / .08) ** 2) * front * .7)
+        mix(c, '8A4630', step(.25, -.15, Z) * .5)
+    if key == 'ghair':
+        own = name in ('GearBossHead', 'GearBossLimp')
+        if own:                                                                      # combed back and to the side
+            top = step(.35, .75, np.abs(n[:, 2]))
+            lip = (p[:, 2] < 1.75) * (n[:, 1] < .2) * (np.abs(p[:, 0]) < 2.1) * (p[:, 1] < -1.75 if name == 'GearBossHead' else p[:, 1] < -.85)
+            comb = top * (p[:, 1] - .45 * p[:, 0]) + (1 - top) * np.where(np.abs(n[:, 0]) > .6, p[:, 2] + .35 * p[:, 1], p[:, 0] * 1.0 + .2 * p[:, 2])
+            comb = np.where(lip, p[:, 2] * .9 + np.abs(p[:, 0]) * .55, comb)
+        else:
+            comb = (p[:, 2] if name == 'GearBossMoustache' else p[:, 1]) * .9 + np.abs(p[:, 0]) * .35
+            comb = (p[:, 1] * 1.5 + np.abs(p[:, 0]) * .9) if name == 'GearBossMoustache' else comb
+        comb = comb + .10 * noise(p * 1.1, 219)
+        line = np.abs((comb * 1.15 + .5 * noise(p * .8, 223)) % 1 - .5)
+        mix(c, '150E10', step(.075, .0, line) * .6 * step(.25, .45, noise(p * np.array([1.5, 1.5, 1.5]), 225)))
+        mix(c, '7A5C56', step(.07, .01, np.abs(line - .16)) * .22)
+        mix(c, '8A675A', step(.28, .5, line) * step(.1, .8, n[:, 2]) * .45)
+    if key == 'gtie':
+        if name == 'GearBossPack':
+            mix(c, 'B04A12', step(.12, .03, np.abs((p[:, 1] * 5) % 1 - .5)) * (np.abs(np.abs(p[:, 0] - 1.05) - .36) > .04) * (p[:, 2] < 2.3) * .5)
+    if key in ('gtape', 'gtapeD'):
+        mix(c, 'F6E3BC', step(.5, .7, fbm(p * 2.2, 209, 3)) * .5)
+    if key == 'gsuitI':
+        mix(c, '9A8A70', step(.5, .35, fbm(p * 1.1, 213, 3)) * .4)
+    if key in ('gmouth',):
+        return
+    # a broad sheen, and the windows in which one reads that he is full of air
+    gloss = {'gsuit': .62, 'gskin': .4, 'ghair': .55, 'gtie': .45, 'gshirt': .2, 'gsuitI': .1, 'gtape': .12, 'gtapeD': .12, 'gtongue': .8}[key]
+    shape = .5 + .5 * step(.36, .58, noise(p * (.55 if not flat else 1.2), 217))
+    band = np.exp(-((n[:, 2] - .62) / .17) ** 2)
+    mix(c, lamp, band * shape * gloss * .55)
+    if name in ('GearBossBody', 'GearBossArm', 'GearBossHead') and key != 'gshirt':       # a large glow with a brushed edge round each window
+        brush = .55 + .9 * fbm(p * np.array([.5, .5, 2.6]), 221, 3)
+        for way_ in ((-.60, -.62, .50), (.62, -.60, .50), (.62, .60, .50), (-.62, .60, .50)):
+            mix(c, lamp, step(.25, .95, spot(n, way_, 11) * brush) * gloss * .75)
+    hard = 0
+    for way_, s, k in (((-.62, -.66, .42), 90, 1.), ((.66, -.60, .46), 90, 1.), ((.50, -.72, .48), 260, .8), ((.6, .68, .42), 90, 1.), ((-.66, .60, .46), 90, 1.), ((-.50, .72, .48), 260, .8)):
+        lit = spot(n, way_, s if not flat else s * .35)
+        hard = np.maximum(hard, step(.30, .52, lit) * k)
+        mix(c, lamp, step(.02, .5, lit) * gloss * .5)
+    mix(c, 'FFF6EA', hard * min(1, gloss * (1.45 if not flat else .8)) * (.9 if not flat else shape * .8))
+
+
 def dried(x, k=1.):
     c, p, n = x['c'], x['p'] * k, x['n']
     c *= (.74 + .5 * fbm(p * 1.2, 105, 3))[:, None]
@@ -438,7 +663,7 @@ def torn(x, k=1.):
         c[:] = rgb('FFF2D8')
         mix(c, 'E2C79A', step(.52, .72, f) * .6)
     else:
-        a, lo, hi = ('9B47F2', '7432CE', 'BF8EFF') if x['key'] == 'gswap' else ('2C2735', '1A1720', '4A4258')
+        a, lo, hi = ('9B47F2', '7432CE', 'BF8EFF') if x['key'] == 'gswap' else ('7A34CE', '55229A', 'A468F2') if x['key'] == 'gswapV' else ('2C2735', '1A1720', '4A4258')
         c[:] = rgb(a)
         mix(c, lo, step(.50, .34, f) * .8)
         mix(c, hi, step(.56, .72, f) * .7)

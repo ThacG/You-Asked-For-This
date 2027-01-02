@@ -29,7 +29,9 @@ FIT = {'GearStampGiant': (1, (0, 0, 0), None), 'GearStampHand': (5, (0, 0, 4.4),
        **{'GearGlue' + n: (1, (0, 0, 0), 'nose' if n in ('String', 'Torn', 'Mound') else None) for n in ('Mound', 'Blot', 'Core', 'Gleam', 'GleamB', 'Bubble', 'BubbleGleam', 'Note', 'String', 'Torn')},
        'GearPaperStack': (5, (0, -1.2, .8), None), **{'GearPaper' + n: (1, (0, 0, 0), 'nose' if n in ('Bird', 'Sheet') else None) for n in ('Bird', 'Sheet', 'Core', 'Coat', 'Flock', 'Dust', 'Litter')},
        'GearFan': (2, (0, 0, 0), 'nose'), 'GearFanBlades': (2, (0, 0, 0), 'nose'), 'GearFanHand': (6, (0, .2, 3.6), 'nose'), 'GearFanBurst': (1, (0, 0, 0), 'nose'), 'GearFanCurl': (1, (0, 0, 0), 'nose'),
-       'GearSwapCards': (5, (.3, 0, -2.6), None), 'GearSwapTwist': (1, (0, 0, 0), 'nose'), 'GearSwapFigure': (1, (0, 0, 0), None), 'GearSwapRag': (1, (0, 0, 0), None)}
+       'GearSwapCards': (5, (.3, 0, -2.6), None), 'GearSwapTwist': (1, (0, 0, 0), 'nose'), 'GearSwapFigure': (1, (0, 0, 0), None), 'GearSwapRag': (1, (0, 0, 0), None),
+       'GearBossPack': (5, (0, 0, .9), None), **{'GearBoss' + n: (1, (0, 0, 0), 'nose') for n in ('Body', 'Head', 'Arm', 'Tie', 'Tape', 'Plug', 'Rag', 'Moustache', 'Limp')},
+       'GearOpenerBlade': (4, (0, .9, 0), 'nose'), 'GearOpenerSheath': (4, (0, .9, 0), 'nose'), 'GearOpenerCrescent': (1, (0, 0, 0), 'nose'), 'GearOpenerEdge': (1, (0, 0, 0), 'nose'), 'GearOpenerLetter': (2, (0, 0, 0), 'nose')}
 TURN = {None: np.eye(3), 'nose': np.diag([-1., 1, -1]), 'down': np.array([[1., 0, 0], [0, 0, -1], [0, 1, 0]])}      # rows give x, y, z of Roblox
 bake.LOCAL = gate.LOCAL
 original = surface.paint
@@ -130,6 +132,14 @@ def paint(model, baked, out):
                     P.carbon(c, k)
             elif kind == 'stroke':
                 P.stroke(c, k)
+            elif kind == 'hilt':
+                P.hilt(c)
+            elif kind == 'royal':
+                P.royal(c)
+            elif kind == 'letter':
+                P.letter(c)
+            elif kind == 'vinyl':
+                P.vinyl(c, model.name)
             elif kind == 'torn':
                 P.torn(c, k)
             elif kind == 'stock':

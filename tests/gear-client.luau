@@ -419,6 +419,115 @@ return function(theatre: any, Shop: any): string
 	film(3)
 	check("and it ends as well", #folders() == 0 and table.find(sounds, "SwPop", before + 1) ~= nil)
 	calm = false
+	-- The rubber boss: he stands there for whoever comes later, and he only bursts when the server says so
+	before = #sounds
+	local world = here.workspace:FindFirstChild("GearWorld") or here.make("Folder", "GearWorld", here.workspace)
+	local spot, shouter = V.new(0, 0, 40), nil :: any
+	local function rubber(seconds: number): any
+		local part = here.make("Part", "Boss", world)
+		part.CFrame = CF.new(spot)
+		for key, value in { From = now() - 1, Begins = now() - 0.05, Until = now() + seconds, High = 15, By = 2, Level = 1 } do
+			part:SetAttribute(key, value)
+		end
+		return part
+	end
+	local function boss(what: string, more: { [string]: any }?)
+		local event: any = { kind = "InflatableBoss", what = what, by = 2, at = spot, when = now(), from = now(), stops = now() + 8, high = 15, wide = 16, level = 1 }
+		for key, value in more or {} do
+			event[key] = value
+		end
+		remote.OnClientEvent:Fire(event)
+	end
+	boss("Cast", { when = now() + 0.95 })
+	film(0.5)
+	check("the boss fills up", #folders() == 1 and table.find(sounds, "BoFill", before + 1) ~= nil)
+	boss("Off")
+	film(0.2)
+	check("one that is stopped while he is still flat is gone at once", #folders() == 0)
+	local stands = rubber(1)
+	film(0.5)
+	check("who comes later sees him stand there", #folders() == 1)
+	shouter = here.make("Model", "Shouter", here.workspace)
+	local chest = here.make("Part", "Root", shouter)
+	chest.Size, chest.CFrame, shouter.PrimaryPart = V.new(3, 4, 3), CF.new(9, 2, 40), chest
+	boss("Argue", { body = shouter })
+	film(0.15)
+	check("a monster that argues with him leans over", GearFx.Tugs[shouter] ~= nil)
+	film(1.6)
+	check("and stands still again", GearFx.Tugs[shouter] == nil)
+	check("he holds his breath until the server says that he has burst", table.find(sounds, "BoBang", before + 1) == nil and #folders() == 1)
+	stands:Destroy()
+	boss("Bang")
+	film(0.2)
+	local parts, grains = count("Part") + count("MeshPart"), count("Beam")
+	check(`he bursts once, {parts} parts`, table.find(sounds, "BoBang", before + 1) ~= nil and parts <= 16 and grains <= 4 and count("PointLight") <= 1)
+	film(4)
+	check("and nothing of him stays", #folders() == 0)
+	boss("Bang")
+	film(0.2)
+	check("a bang without its beginning is shown, too", #folders() == 1)
+	film(4)
+	stands = rubber(5)
+	film(0.4)
+	stands:Destroy()
+	film(0.8)
+	check("a new contract takes him away without a bang", #folders() == 0)
+	calm = true
+	flew = thrown
+	stands = rubber(0.6)
+	film(0.9)
+	stands:Destroy()
+	boss("Bang", { flat = true })
+	film(0.5)
+	check("with reduced effects he only sinks down", #folders() == 1 and thrown - flew <= 12)
+	film(4)
+	check("and is gone as well", #folders() == 0)
+	calm = false
+	before = #sounds
+	-- The letter opener: nobody sees a swing before the server says how far it gets
+	local function open(what: string, more: { [string]: any }?)
+		local event: any = { kind = "LetterOpener", what = what, by = 2, at = V.new(0, 3, 30), when = now(), from = now(), face = V.new(0, 0, 1), long = 40, wide = 12, flies = 0.5, full = 40, level = 1, cuts = { { at = V.new(0, 3, 44), far = 14, wall = true }, { at = V.new(0, 3, 55), far = 25, wall = false } } }
+		for key, value in more or {} do
+			event[key] = value
+		end
+		remote.OnClientEvent:Fire(event)
+	end
+	open("Cast", { when = now() + 0.35 })
+	film(0.3)
+	check("the blade is drawn", table.find(sounds, "LoDraw", before + 1) ~= nil and table.find(sounds, "LoSwing", before + 1) == nil)
+	open("Off")
+	film(0.1)
+	check("whoever goes down before it does not swing", #folders() == 0)
+	open("Cast", { when = now() + 0.35 })
+	film(3)
+	check("a word that never comes leaves nothing behind here either", #folders() == 0 and table.find(sounds, "LoSwing", before + 1) == nil)
+	open("Cast", { when = now() + 0.35 })
+	film(0.4)
+	open("Swing")
+	film(0.3)
+	parts = count("Part") + count("MeshPart")
+	check(`it flies, {parts} parts and {count("Beam")} beams`, table.find(sounds, "LoSwing", before + 1) ~= nil and table.find(sounds, "LoSlide", before + 1) == nil and parts <= 30 and count("Beam") <= 4 and count("PointLight") <= 1)
+	open("Blow", { body = shouter })
+	film(0.3)
+	check("its wind lifts a monster", GearFx.Tugs[shouter] ~= nil)
+	film(0.5)
+	check("only after the click of the sheath the wall slides", (table.find(sounds, "LoClick", before + 1) or 1e9) < (table.find(sounds, "LoSlide", before + 1) or 0))
+	film(3)
+	check("the monster stands on its feet again and nothing stays", GearFx.Tugs[shouter] == nil and #folders() == 0)
+	open("Blow", { body = shouter })
+	film(0.1)
+	shouter:Destroy()
+	film(2)
+	check("a monster that is taken away in the air does no harm", #folders() == 0)
+	calm = true
+	flew = thrown
+	open("Swing")
+	film(0.3)
+	check("with reduced effects it flies without paper and dust", #folders() == 1 and thrown == flew)
+	film(4)
+	check("and is over", #folders() == 0)
+	calm = false
+	calm = false
 	world:Destroy()
 	check("still no effect broke: " .. tostring(here.warned[1]), #here.warned == 0)
 	check("an event nobody knows does no harm", pcall(function()

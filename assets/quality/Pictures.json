@@ -3994,5 +3994,85 @@
    "clean": 9.1
   },
   "stamp": "f47c6c016ec1"
+ },
+ "Concept_Effect_GearBoss_A.png": {
+  "kind": "effect",
+  "by": "Claude Code",
+  "faults": [
+   "The wind comes out of the monster instead of a seam, and nothing shows that he is about to burst but the plug"
+  ],
+  "change": [
+   "Jets of air come out of his own seams in the effect"
+  ],
+  "on": "2027-01-02",
+  "marks": {
+   "recognise": 9.7,
+   "brief": 9.3,
+   "style": 9.5,
+   "design": 9.4,
+   "build": 8.6,
+   "clean": 9.2
+  },
+  "stamp": "27bf0de7ad97"
+ },
+ "Concept_Effect_GearOpener_A.png": {
+  "kind": "effect",
+  "by": "Claude Code",
+  "faults": [
+   "The walls are marked with a glowing line but have not slid apart yet"
+  ],
+  "change": [
+   ""
+  ],
+  "on": "2027-01-02",
+  "marks": {
+   "recognise": 9.5,
+   "brief": 9.1,
+   "style": 9.6,
+   "design": 9.5,
+   "build": 8.6,
+   "clean": 9.1
+  },
+  "stamp": "f1faceb559ca"
+ },
+ "Concept_Gear_Boss.png": {
+  "kind": "models",
+  "by": "Claude Code",
+  "faults": [
+   "The belly nearly hides the legs, so his height has to come from the head and body"
+  ],
+  "change": [
+   "Keep the legs short and give the body its pear shape of the key picture"
+  ],
+  "on": "2027-01-02",
+  "marks": {
+   "recognise": 9.6,
+   "brief": 9.4,
+   "style": 9.4,
+   "design": 9.5,
+   "build": 8.9,
+   "clean": 9.5
+  },
+  "stamp": "3154efeb0cdd"
+ },
+ "Concept_Gear_Opener.png": {
+  "kind": "models",
+  "by": "Claude Code",
+  "faults": [
+   "The lining of the envelope is beige, violet in the key picture"
+  ],
+  "change": [
+   "Line the envelope with violet paper"
+  ],
+  "on": "2027-01-02",
+  "marks": {
+   "recognise": 9.4,
+   "brief": 9.3,
+   "style": 9.3,
+   "design": 9.3,
+   "build": 9.0,
+   "clean": 9.5
+  },
+  "stamp": "34dc82a10c96"
  }
 }
