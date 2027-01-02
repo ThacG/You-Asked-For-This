@@ -132,6 +132,7 @@ function GearFxShock.Fly(event: any)
 	local way, flies = event.way :: Vector3, event.flies :: number
 	local axis = UP:Cross(way).Unit
 	local tall, heavy = root.Size.Y, event.heavy == true
+	local puff = event.puff or 1 -- smaller where a film stands close to it
 	local above = Fx.ray(root.Position, UP * 30)
 	local room = if above then (above.Position.Y - root.Position.Y) - tall * 0.6 else 30
 	local high = math.clamp(event.far * (if event.all then 0.16 else 0.3), 1.5, math.max(1.5, math.min(11, room)))
@@ -161,7 +162,7 @@ function GearFxShock.Fly(event: any)
 		for i = 1, 3 do
 			Fx.beat(cast, t, ({ flies, flies + 0.32, 0.05 })[i], `puff{i}`, function()
 				local at = Fx.spot(cast, CF(root.Position - UP * tall * 0.45 + UP * 0.4))
-				Fx.throw(at, "HugeDust", ({ 5, 2, 3 })[i], { Color = tint, EmissionDirection = Enum.NormalId.Top, Speed = N(6, 15), SpreadAngle = Vector2.new(85, 85), Drag = 4, Lifetime = N(0.5, 0.95), Size = Fx.swell(0.8, 2.2, 2.6, 0.3) })
+				Fx.throw(at, "HugeDust", if puff > 0 then ({ 5, 2, 3 })[i] else 0, { Color = tint, EmissionDirection = Enum.NormalId.Top, Speed = N(6, 15), SpreadAngle = Vector2.new(85, 85), Drag = 4, Lifetime = N(0.5, 0.95), Size = Fx.swell(0.8 * puff, 2.2 * puff, 2.6 * puff, 0.3) })
 				if i == 1 then
 					heard("SpThud", root.Position, 0.6, 60)
 				end

@@ -1,7 +1,6 @@
 """Pictures of the immortality clause, see BRIEF.md.
 
-ClauseRing is the line of embers that runs outwards over the floor when the wings open, ClauseAsh four scraps of paper that are still burning
-at one side (a sheet of two by two)."""
+ClauseRing is the golden circle on the floor under the wings, ClauseDown four white feathers (a sheet of two by two), ClauseSign the signature."""
 import pathlib
 import runpy
 
@@ -28,43 +27,59 @@ N = 1024
 yy, xx = np.mgrid[0:N, 0:N].astype(np.float32)
 x, y = (xx-N/2+.5)/(N/2), (yy-N/2+.5)/(N/2)
 r, a = np.hypot(x, y), np.arctan2(y, x)
-wob = sum(np.sin(a*k+s)*w for k, s, w in ((3, 1., .006), (7, 2., .005), (13, .4, .004), (29, 3., .003)))
-n1, n2 = noise(N, N, 60, 60, 1), noise(N, N, 170, 170, 2)
-d = r-(.86+wob)
-strong = .55+.45*np.sin(a*5+1)*np.sin(a*3)+.35*(n1-.5)
-core = smooth(np.abs(d), .010+.006*strong, .003)
-hot = smooth(np.abs(d), .024, .006)*smooth(n2, .30, .55)
-glow = np.exp(-np.abs(d)/np.where(d > 0, .028, .075))*.55*(r < .99)
-ash = smooth(d, -.16, -.01)*(d < 0)*smooth(n2, .52, .70)*.5
-c = np.broadcast_to(rgb("#ff7a18"), (N, N, 3)).copy()
-c = mixin(c, "#ffb640", hot)
-c = mixin(c, "#fff2c0", core)
-c = mixin(c, "#3a1a0c", ash*(1-hot)*.9)
-m = np.clip(np.maximum.reduce([core, hot*.95, glow*(.6+.6*strong), ash]), 0, 1)*smooth(r, .995, .97)
-save(np.dstack([c, m]), out/"ClauseRing.png", (512, 512))
+
+
+def line(d, w):
+    return smooth(np.abs(d), w+.0028, w-.0012)
+
+
+def petals(n, turn=0.):                                                              # -1 to 1 within one of n parts of the circle
+    return np.mod((a+turn)/(2*np.pi)*n, 1)*2-1
+
+
+gold = np.maximum.reduce([line(r-.955, .0045), line(r-.925, .0016), line(r-.70, .0032), line(r-.675, .0014)])
+t = petals(24)
+gold = np.maximum(gold, line(r-(.8125+.085*np.cos(t*np.pi)), .0028)*.95)               # two waves between the lines, woven into each other
+gold = np.maximum(gold, line(r-(.8125-.085*np.cos(t*np.pi)), .0028)*.95)
+for k, turn in ((24, 0.), (24, np.pi/24)):                                           # a leaf in every loop
+    t = petals(k, turn)*np.pi/k*.8125
+    leaf = np.hypot(t/.020, (r-.8125)/.038)
+    gold = np.maximum(gold, smooth(np.abs(leaf-1), .16, .04))
+    gold = np.maximum(gold, smooth(np.abs(t), .0022, .0008)*smooth(np.abs(r-.8125), .030, .026)*.9)
+t = petals(120)
+gold = np.maximum(gold, smooth(np.abs(t), .16, .08)*smooth(np.abs(r-.645), .016, .012)*.9) # the lines of a clock
+t = petals(12, np.pi/12)
+gold = np.maximum(gold, smooth(np.abs(t), .07, .03)*smooth(np.abs(r-.625), .036, .030))
+star = petals(8, np.pi/8)*np.pi/8                                                   # eight rays that grow out of the circle
+ray = np.abs(star)*r-.030*np.clip((r-.20)/.2, 0, 1)*np.clip((.60-r)/.25, 0, 1)
+gold = np.maximum(gold, smooth(np.abs(ray), .0042, .0015)*(r > .20)*(r < .60)*.8)
+gold = np.maximum(gold, line(r-.585, .0016)*.8)
+near = np.asarray(Image.fromarray((gold*255).astype(np.uint8)).resize((128, 128), Image.BOX).resize((N, N), Image.BICUBIC)).astype(np.float32)/255
+c = np.broadcast_to(rgb("#f0a83a"), (N, N, 3)).copy()
+c = mixin(c, "#ffdf8c", smooth(gold, .35, .8))
+c = mixin(c, "#fff7dc", smooth(gold, .8, 1.))
+m = np.clip(np.maximum(gold, near*.62)+.10*smooth(r, .97, .90)*smooth(r, .1, .8), 0, 1)*smooth(r, .995, .97)
+save(np.dstack([c, m]), out/"ClauseRing.png", (1024, 1024))
 
 S = 512
 yy, xx = np.mgrid[0:S, 0:S].astype(np.float32)
 tiles = []
-for i in range(4):
+for i, (turn, bend, wide) in enumerate(((.9, .55, .25), (-.7, -.5, .20), (2.3, .8, .29), (-2.2, .35, .15))): # four feathers of down, each bent its own way
     x, y = (xx-S/2)/(S/2), (yy-S/2)/(S/2)
-    t = i*1.7+.4
-    u, v = x*np.cos(t)-y*np.sin(t), x*np.sin(t)+y*np.cos(t)
-    n1, n2 = noise(S, S, 7, 7, 10+i), noise(S, S, 26, 26, 20+i)
-    u = u+.10*np.sin(v*3+i)
-    box = np.minimum(.52-np.abs(u), .40-np.abs(v)+.10*np.sin(u*4+i))
-    burnt = box+(n1-.5)*.16+(n2-.5)*.07
-    eat = (.30-u)+(n1-.5)*.42+(n2-.5)*.12            # the side where the fire is
-    k = np.minimum(burnt, eat)
-    c = np.broadcast_to(rgb("#f4deb0"), (S, S, 3)).copy()
-    c = mixin(c, "#cfa468", smooth(n1, .45, .75)*.6)
-    c = mixin(c, "#5a3a22", smooth(np.abs(np.mod(v*9, 1)-.5), .22, .14)*smooth(noise(S, S, 20, 9, 30+i), .38, .46)*.7)
-    c = mixin(c, "#7a3a12", smooth(eat, .20, .08))
-    c = mixin(c, "#1e0d06", smooth(eat, .10, .04))
-    c = mixin(c, "#ff7a18", smooth(eat, .045, .02)*(burnt > 0))
-    c = mixin(c, "#ffe08a", smooth(eat, .018, .0)*smooth(n2, .35, .6))
-    tiles.append(np.dstack([c, smooth(k, -.004, .006)]))
-save(np.vstack([np.hstack(tiles[:2]), np.hstack(tiles[2:])]), out/"ClauseAsh.png", (512, 512))
+    u, v = x*np.cos(turn)-y*np.sin(turn), x*np.sin(turn)+y*np.cos(turn)
+    q = (v+.80)/1.6                                                                 # from the quill to the tip
+    u = u-bend*((q-.5)**2-.12)
+    w = wide*np.interp(q, (0, .16, .2, .45, .8, .95, 1), (.05, .05, .5, 1, .78, .34, .03))
+    n = noise(S, S, 46, 7, 40+i)
+    split = smooth(np.abs(np.mod(q*3+i*.37+np.abs(u)*1.4, 1)-.5), .05, .02)*smooth(np.abs(u), wide*.4, wide*.75)
+    edge = w*(1+.10*(n-.5))-np.abs(u)-split*.07
+    c = np.broadcast_to(rgb("#f6f3fc"), (S, S, 3)).copy()
+    c = mixin(c, "#b3aedb", smooth(u/np.maximum(w, .01), .0, .9)*.7)
+    c = mixin(c, "#a49fd2", smooth(np.abs(np.mod(q*26-np.abs(u)*16, 1)-.5), .22, .08)*.28*smooth(np.abs(u), .01, .05))
+    c = mixin(c, "#ffffff", smooth(-u/np.maximum(w, .01), .2, .9)*.8)
+    c = mixin(c, "#ffe6ac", smooth(np.abs(u), .016, .008))
+    tiles.append(np.dstack([c, smooth(edge, -.003, .007)*(q > 0)*(q < 1)]))
+save(np.vstack([np.hstack(tiles[:2]), np.hstack(tiles[2:])]), out/"ClauseDown.png", (512, 512))
 
 # The signature. The pen in the game follows the same points, see SIGN in GearFxClause: from -1 to 1 across, and as high as it is there
 SIGN = [(-.92, -.16), (-.78, .10), (-.58, .34), (-.50, .22), (-.64, -.08), (-.70, -.24), (-.48, -.04), (-.34, .07), (-.36, -.12), (-.20, .05), (-.10, .08), (-.14, -.10), (.02, .05), (.12, .06), (.08, -.12), (.26, .0), (.44, .06), (.62, .0), (.94, .14)]
@@ -88,7 +103,7 @@ for (px, py), w in zip(line[::2], wide[::2]):
     x0, x1, y0, y1 = int(max(0, cx-70)), int(min(W, cx+70)), int(max(0, cy-70)), int(min(H, cy+70))
     near[y0:y1, x0:x1] = np.minimum(near[y0:y1, x0:x1], np.hypot(xx[y0:y1, x0:x1]-cx, yy[y0:y1, x0:x1]-cy)-w)
 core = smooth(near, 1.5, -1.5)
-c = np.broadcast_to(rgb("#ff8a1e"), (H, W, 3)).copy()
-c = mixin(c, "#ffd76a", smooth(near, 5, 0))
+c = np.broadcast_to(rgb("#f2a42c"), (H, W, 3)).copy()
+c = mixin(c, "#ffdd80", smooth(near, 5, 0))
 c = mixin(c, "#fff8dc", smooth(near, -1, -6))
 save(np.dstack([c, np.clip(core+np.exp(-np.maximum(near, 0)/11)*.6*smooth(near, 68, 40), 0, 1)]), out/"ClauseSign.png", (512, 224))

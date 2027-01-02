@@ -4,6 +4,7 @@ Add new entries at the top. To reverse one, add an entry that explains why.
 
 | Date | Decision | Reason |
 | --- | --- | --- |
+| 2027-01-02 | Abilities and items of players are not all made of paper, and none wears a red warning edge. Large shapes consist of very many slim, softly shaded parts. The paper wings of the Immortality clause were replaced by white feathers and gold. | Thac: the paper wings looked bad beside a good example, and my mark of 9.1 had been too generous |
 | 2027-01-02 | Quick shift uses the existing reserved-server ticket for mode and the existing desk, run phases and Encore. Small means a single floor on an outdoor grid of at most eight by eight cells. | The ticket is authoritative on returns. The smaller grid and measured route give a clock the crew can see before voting. |
 | 2027-01-02 | After a failed contract the crew writes one excuse together, once per run. A good one lets the run go on and only costs the pay of that contract. Hiring monsters is put aside. | Thac |
 | 2027-01-02 | Items and abilities are bought with game money from a certain level on and work in a run. Places stay open for everybody. | Thac wants levels to unlock something that matters |

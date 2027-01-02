@@ -117,15 +117,15 @@ function GearFilm.cut(name: string)
 end
 
 -- From where a picture of the film is taken: the first direction with enough room and nobody in front of the lens, or the one with the most.
--- turns: which directions, in radians from face.
-function GearFilm.side(from: Vector3, face: Vector3, far: number, high: number, turns: { number }?): Side
+-- turns: which directions, in radians from face. alone: the film moves whoever stands there out of the way itself.
+function GearFilm.side(from: Vector3, face: Vector3, far: number, high: number, turns: { number }?, alone: boolean?): Side
 	local best: Side = { way = face, far = 2 }
 	local map = workspace:FindFirstChild("ContractMap")
 	for _, turn in turns or AROUND do
 		local way = CFrame.Angles(0, turn, 0):VectorToWorldSpace(face)
 		local hit = Fx.ray(from, way * far + UP * high)
 		local free = if hit then math.max(2, hit.Distance - 2) else far
-		for _, body in if map then map:GetChildren() else {} do
+		for _, body in if map and not alone then map:GetChildren() else {} do
 			if body:IsA("Model") and body:GetAttribute("Creature") then
 				local gap = (body:GetPivot().Position - from) * FLAT
 				local along = gap:Dot(way)

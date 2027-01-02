@@ -6,7 +6,7 @@ local Reach = require(script.Parent.Reach)
 local Running = {}
 
 -- names: the attributes that say from when, until when, when it is paid back, how fast and how slow.
-function Running.of(id: string, names: { from: string, till: string, paid: string, fast: string, slow: string }): any
+function Running.of(id: string, names: { from: string, till: string, paid: string, fast: string, slow: string, safe: string? }): any
 	local act = {}
 	local on: { [Player]: { ends: number, level: number } } = {}
 
@@ -15,7 +15,7 @@ function Running.of(id: string, names: { from: string, till: string, paid: strin
 			Reach.tell(id, "Off", player, Vector3.zero, now, on[player].level, { who = player.UserId })
 		end
 		on[player] = nil
-		for _, name in names do
+		for _, name in names :: { [string]: string } do
 			player:SetAttribute(name, nil)
 		end
 	end

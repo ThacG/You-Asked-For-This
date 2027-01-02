@@ -8,7 +8,7 @@ Do not ask for an effect. Tell a short story and give every beat a time.
 
 1. **The story.** Two to four sentences: who does what, what it does to the world, how it ends. One idea only. Then the feelings in order.
 2. **Format.** Length, size next to an avatar, who sees it, who keeps the camera. In a run the player always keeps the camera and the controls.
-3. **Colour jobs.** Each colour means one thing. One colour is saved for the big moment and stays out of every earlier beat. The game's own colours keep their meaning: mint is safe, yellow is the objective, red is immediate danger, blue is information.
+3. **Colour jobs.** Each colour means one thing. One colour is saved for the big moment and stays out of every earlier beat. The game's own colours keep their meaning: mint is safe, yellow is the objective, red is immediate danger, blue is information. What a player does never wears a warning: no red edges on an ability or an item (Thac, 2 January 2027).
 4. **Beats with times.** An attack or another short effect, under about 4 seconds, uses the three beats marked "short". Anything longer uses all seven.
 
 | Beat | Short | What happens |
@@ -31,7 +31,7 @@ Draw the big moment, or a strip of the beats, from the story. Save it as assets/
 
 **What must be true.** The main object is the star and its surface changes while it lives: it lights up, cracks, burns or decays. It is never one picture that is moved, turned or faded. Openings and energy have real depth. Trails are twisted and frayed. Every spark, crack and speck of dust has a visible cause. The caster and every player stay findable. There are dark, empty areas around the bright parts.
 
-**Avoid.** Plain spheres, domes, perfect rings and evenly spaced copies. A flat circle as the main attraction. Default particles and generic lightning. A finished object that just hangs there spinning. Long white-outs and constant shake.
+**Avoid.** Paper where nothing in the story is paper. Large shapes cut out of a few wide sheets: a wing needs hundreds of slim feathers in layers, softly shaded. Plain spheres, domes, perfect rings and evenly spaced copies. A flat circle as the main attraction. Default particles and generic lightning. A finished object that just hangs there spinning. Long white-outs and constant shake.
 
 **Judging.** Watch a recording at normal speed, never only still frames. A note says first what to keep, then the one or two weakest things in plain words, with the moment they happen, and asks for one change that can be pointed at on screen. Flare's fresh-eyes critic rounds follow the same form.
 

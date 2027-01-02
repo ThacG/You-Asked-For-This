@@ -73,7 +73,7 @@ end
 -- The torch on its helmet shows where it looks. Warm while it searches, red once it is after somebody.
 local WARM, ANGRY = Color3.fromHex("FFE2A0"), Color3.fromHex("FF3B2A")
 local ATTACKS = { Notice = true, Chase = true, Snap = true, Windup = true, Charge = true, Miss = true, Rest = true, Won = true } :: { [string]: boolean }
-type Torch = { lens: BasePart, eyes: BasePart?, light: SpotLight, cone: Beam }
+type Torch = { lens: BasePart, eyes: BasePart?, light: SpotLight, cone: Beam, spill: PointLight }
 local function torch(pieces: { Piece }, lamp: any): Torch?
 	local lens: BasePart?, eyes: BasePart? = nil, nil
 	for _, piece in pieces do
@@ -100,14 +100,16 @@ local function torch(pieces: { Piece }, lamp: any): Torch?
 	cone.Parent = lens
 	local spill = Instance.new("PointLight") -- what falls back on its own face, or nobody would see it in the dark
 	spill.Range, spill.Brightness, spill.Color, spill.Shadows, spill.Parent = 15, 1.1, Color3.fromHex("FFB08A"), false, lens
-	return { lens = lens, eyes = eyes, light = light, cone = cone }
+	return { lens = lens, eyes = eyes, light = light, cone = cone, spill = spill }
 end
 
 local function shine(lamp: Torch, mode: string, clock: number, dt: number, rage: boolean)
 	local dizzy = mode == "Stunned" and math.noise(clock * 9, 3) > -0.1
 	local goal = if ATTACKS[mode] or rage then ANGRY elseif mode == "Scan" and clock % 0.24 < 0.12 then ANGRY else WARM -- not sure yet
 	local color = lamp.light.Color:Lerp(goal, 1 - math.exp(-12 * dt))
-	lamp.light.Color, lamp.light.Brightness, lamp.cone.Enabled = color, if dizzy then 0 else 5, not dizzy
+	local film = Players.LocalPlayer:GetAttribute("GearFilm") == true -- the film of an ability has its own light
+	lamp.light.Color, lamp.light.Brightness, lamp.cone.Enabled = color, if dizzy or film then 0 else 5, not dizzy and not film
+	lamp.spill.Enabled = not film
 	lamp.cone.Color, lamp.lens.Color = ColorSequence.new(color), if dizzy then Color3.fromHex("3A342A") else color
 	if lamp.eyes then
 		lamp.eyes.Color = color

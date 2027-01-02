@@ -101,7 +101,7 @@
    1280,
    720
   ],
-  "Concept_Effect_GearClause_A.png": [
+  "Concept_Effect_GearClause_B.png": [
    1280,
    720
   ],
@@ -3027,122 +3027,174 @@
    "hangs": true,
    "picture": "Concept_Effect_GearPromotion_A.png"
   },
-  "GearClauseFeather": {
-   "class": "small",
-   "most": 2000,
-   "px": [
-    55,
-    35,
-    510,
-    140
-   ],
-   "turn": 0,
-   "hangs": true,
-   "picture": "Concept_Effect_GearClause_A.png"
-  },
-  "GearClauseRim": {
-   "class": "small",
-   "most": 1000,
-   "px": [
-    55,
-    35,
-    510,
-    140
-   ],
-   "turn": 0,
-   "hangs": true,
-   "picture": "Concept_Effect_GearClause_A.png"
-  },
-  "GearClauseCover": {
+  "GearClauseWingArmR": {
    "class": "normal",
-   "most": 6000,
+   "most": 8000,
    "px": [
-    240,
-    80,
-    520,
-    300
+    690,
+    165,
+    960,
+    310
    ],
    "turn": 0,
    "hangs": true,
-   "picture": "Concept_Effect_GearClause_A.png"
+   "picture": "Concept_Effect_GearClause_B.png"
+  },
+  "GearClauseWingArmL": {
+   "class": "normal",
+   "most": 8000,
+   "px": [
+    330,
+    165,
+    600,
+    310
+   ],
+   "turn": 0,
+   "hangs": true,
+   "picture": "Concept_Effect_GearClause_B.png"
+  },
+  "GearClauseWingHandR": {
+   "class": "normal",
+   "most": 8000,
+   "px": [
+    820,
+    0,
+    1270,
+    290
+   ],
+   "turn": 0,
+   "hangs": true,
+   "picture": "Concept_Effect_GearClause_B.png"
+  },
+  "GearClauseWingHandL": {
+   "class": "normal",
+   "most": 8000,
+   "px": [
+    15,
+    0,
+    470,
+    290
+   ],
+   "turn": 0,
+   "hangs": true,
+   "picture": "Concept_Effect_GearClause_B.png"
+  },
+  "GearClauseTrimArmR": {
+   "class": "small",
+   "most": 3000,
+   "px": [
+    690,
+    165,
+    960,
+    310
+   ],
+   "turn": 0,
+   "hangs": true,
+   "picture": "Concept_Effect_GearClause_B.png"
+  },
+  "GearClauseTrimArmL": {
+   "class": "small",
+   "most": 3000,
+   "px": [
+    330,
+    165,
+    600,
+    310
+   ],
+   "turn": 0,
+   "hangs": true,
+   "picture": "Concept_Effect_GearClause_B.png"
+  },
+  "GearClauseTrimHandR": {
+   "class": "small",
+   "most": 3000,
+   "px": [
+    820,
+    0,
+    1270,
+    290
+   ],
+   "turn": 0,
+   "hangs": true,
+   "picture": "Concept_Effect_GearClause_B.png"
+  },
+  "GearClauseTrimHandL": {
+   "class": "small",
+   "most": 3000,
+   "px": [
+    15,
+    0,
+    470,
+    290
+   ],
+   "turn": 0,
+   "hangs": true,
+   "picture": "Concept_Effect_GearClause_B.png"
   },
   "GearClauseSeal": {
    "class": "normal",
    "most": 5000,
    "px": [
-    500,
-    70,
-    745,
-    320
+    600,
+    218,
+    682,
+    295
    ],
    "turn": 0,
    "hangs": true,
-   "picture": "Concept_Effect_GearClause_A.png"
-  },
-  "GearClauseRibbon": {
-   "class": "small",
-   "most": 1000,
-   "px": [
-    395,
-    230,
-    510,
-    355
-   ],
-   "turn": 0,
-   "hangs": true,
-   "picture": "Concept_Effect_GearClause_A.png"
+   "picture": "Concept_Effect_GearClause_B.png"
   },
   "GearClauseBand": {
    "class": "small",
-   "most": 1000,
-   "px": [
-    500,
-    340,
-    780,
-    560
-   ],
-   "turn": 0,
-   "hangs": true,
-   "picture": "Concept_Effect_GearClause_A.png"
-  },
-  "GearClauseRoll": {
-   "class": "small",
    "most": 1500,
    "px": [
-    480,
-    590,
-    720,
-    660
+    510,
+    455,
+    760,
+    530
    ],
    "turn": 0,
    "hangs": true,
-   "picture": "Concept_Effect_GearClause_A.png"
+   "picture": "Concept_Effect_GearClause_B.png"
+  },
+  "GearClauseRing": {
+   "class": "small",
+   "most": 3000,
+   "px": [
+    480,
+    55,
+    795,
+    245
+   ],
+   "turn": 0,
+   "hangs": true,
+   "picture": "Concept_Effect_GearClause_B.png"
   },
   "GearClausePen": {
    "class": "normal",
    "most": 3000,
    "px": [
-    885,
-    290,
-    1000,
-    400
+    510,
+    455,
+    760,
+    530
    ],
    "turn": 0,
    "hangs": true,
-   "picture": "Concept_Effect_GearClause_A.png"
+   "picture": "Concept_Effect_GearClause_B.png"
   },
   "GearClauseWorn": {
    "class": "normal",
    "most": 6000,
    "px": [
-    480,
-    70,
-    745,
-    360
+    600,
+    218,
+    682,
+    295
    ],
    "turn": 0,
    "hangs": true,
-   "picture": "Concept_Effect_GearClause_A.png"
+   "picture": "Concept_Effect_GearClause_B.png"
   },
   "GearNoticeBoard": {
    "class": "normal",

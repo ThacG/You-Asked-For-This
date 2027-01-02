@@ -126,7 +126,12 @@ Gear.List = {
 		{ price = 14000, level = 44, uses = 1, wait = 2, words = "1 door, 12 seconds", begins = 2, lasts = 12, daze = 1.6, after = 40 },
 		{ price = 28000, level = 56, uses = 2, wait = 2, words = "2 doors, 14 seconds", begins = 2, lasts = 14, daze = 2, after = 40 },
 	}),
-	soon("Item", "ImmortalityClause", "Immortality clause", 48, 14000, { 1, 1, 1 }, "Small print. When you go down, it puts you back up.", { "20 seconds of wings", "25 seconds of wings", "30 seconds of wings" }, { run = 1 }, { begins = 1, lasts = { 20, 25, 30 }, fast = 1.2, pants = 0, slow = 1, radius = 12 }),
+	-- works by itself. begins: seconds everything stands still. lasts: of the wings. radius: who stumbles back
+	item("ImmortalityClause", "Immortality clause", "Small print. When you go down, it puts you back up.", "FF8A1E", {
+		{ price = 14000, level = 48, uses = 1, run = 1, words = "20 seconds of wings", begins = 1, lasts = 20, pants = 0, fast = 1.2, slow = 1, radius = 12 },
+		{ price = 28000, level = 56, uses = 1, run = 1, words = "25 seconds of wings", begins = 1, lasts = 25, pants = 0, fast = 1.2, slow = 1, radius = 12 },
+		{ price = 56000, level = 68, uses = 1, run = 1, words = "30 seconds of wings", begins = 1, lasts = 30, pants = 0, fast = 1.2, slow = 1, radius = 12 },
+	}),
 	soon("Item", "Termination", "Notice of termination", 50, 16000, { 1, 1, 1 }, "Write a name on it. In 40 seconds somebody packs their desk.", { "1 letter in a run", "It takes 34 seconds", "It takes 28 seconds" }, { run = 1 }, { lasts = { 40, 34, 28 }, form = 15, pause = 3 }),
 
 	-- begins: seconds from the press until it starts. lasts, pants: seconds of running and of catching breath. fast, slow: what that does to every speed

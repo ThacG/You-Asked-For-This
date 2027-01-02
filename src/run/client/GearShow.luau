@@ -15,6 +15,7 @@ local Lift = require(Client:WaitForChild("GearFxLift"))
 local Espresso = require(Client:WaitForChild("GearFxEspresso"))
 local Fan = require(Client:WaitForChild("GearFxFan"))
 local Glue = require(Client:WaitForChild("GearFxGlue"))
+local Clause = require(Client:WaitForChild("GearFxClause"))
 local Deadline = require(Client:WaitForChild("GearFxDeadline"))
 local Hits = require(Client:WaitForChild("GearFxHits"))
 local Promotion = require(Client:WaitForChild("GearFxPromotion"))
@@ -76,7 +77,7 @@ Slide.Sound, Slide.Hand, Doors.Sound, Doors.Hand, Staff.Sound, Staff.Hand = soun
 Note.Sound, Note.Hand, Drill.Sound, Drill.Hand = sound, hand, sound, hand
 Glue.Step, Paper.Step, Espresso.Step = Overtime.Step, Overtime.Step, Overtime.Step
 Espresso.Sound, Undo.Sound, Magnet.Sound, Scroll.Sound = sound, sound, sound, sound
-Deadline.Sound, Promotion.Sound = sound, sound
+Clause.Sound, Deadline.Sound, Promotion.Sound = sound, sound, sound
 Hits.Sound, Lift.Sound, Lunch.Sound, Shake.Sound, Shock.Sound, Space.Sound = sound, sound, sound, sound, sound, sound
 
 -- What lies in the hand for a moment. Everybody sees it, in the first person it lies in your own hand. Plain for as long as the model is not
@@ -194,6 +195,7 @@ GearShow.List = {
 	GoingUp = { Cast = Lift.Cast, Fly = Shock.Fly, Shake = Lift.Shake, Down = Lift.Down, Off = Lift.Off },
 	GrapplingStapler = { Pull = Stapler.Pull, Loot = Stapler.Loot, Snag = Stapler.Snag },
 	HundredHits = { Cast = Hits.Cast, Arrive = Hits.Arrive, Off = Hits.Off },
+	ImmortalityClause = { Cast = Clause.Cast, Fly = Clause.Fly, Off = Clause.Off },
 	InflatableBoss = { Cast = Boss.Cast, Argue = Boss.Argue, Bang = Boss.Bang, Bounce = Boss.Bounce, Off = Boss.Off },
 	LetterOpener = { Cast = Opener.Cast, Swing = Opener.Swing, Blow = Opener.Blow, Bounce = Boss.Bounce, Off = Opener.Off },
 	LunchBreak = { Cast = Lunch.Cast, Off = Lunch.Off },
@@ -239,6 +241,7 @@ function GearShow.Start()
 		Espresso.Gone(player)
 		Paper.Gone(player)
 		Promotion.Gone(player)
+		Clause.Gone(player)
 	end)
 	task.spawn(Fx.ready)
 	while true do
@@ -249,6 +252,7 @@ function GearShow.Start()
 			Espresso.Watch(player, clock)
 			Paper.Watch(player, clock)
 			Promotion.Watch(player)
+			Clause.Watch(player, clock)
 		end
 		Glue.Watch(clock)
 		Fan.Watch(clock)

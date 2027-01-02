@@ -63,6 +63,7 @@ local UNTIL = {
 	NoSlap = "SlimeSquish", NoPeel = "PageFlip3", NoFold = "ScrollPaper1", NoRip = "ErrorRip", NoLand = "LootThud", NoFall = "PageFlip2",
 	EsGulp = "SnakeGulp", EsGo = "TornadoFling", EsSteam = "FuseHiss", EsStep = "SlimeSquish", EsDry = "PageFlip2", EsYawn = "ProblemYawn", EsPop = "OrbPop",
 	FdlCrumple = "ScrollPaper1", FdlStep = "StSlam", FdlSuck = "TornadoFling", FdlBeam = "SmashWall", FdlRoar = "ProblemLava", FdlAsh = "NinjaSmoke", FdlLate = "ContractStamp",
+	ClStop = "MirrorTurn", ClRoll = "ScrollPaper1", ClSign = "PencilTick1", ClSeal = "ContractStamp", ClWings = "TornadoFling", ClFlap = "PageFlip2", ClLand = "LootThud", ClEnd = "NinjaSmoke", ClBreak = "OrbPop",
 	PrLetter = "PageFlip3", PrGrow = "GlStretch", PrBoom = "ColossusStep", PrStep = "DinosaurStep2", PrButton = "ClownPop", PrShrink = "PassageWhoosh", PrTie = "LootThud",
 	HhCap = "TypeBack", HhDash = "NinjaSmoke", HhClick = "SwClick", HhBurst = "TornadoFling", HhRain = "SlimeSplat",
 	FdHand = "CallBell", FdPipe = "StatueScrape", FdDrop = "StTick", FdBell = "RaceBell", FdRain = "TideRush", FdUmbrella = "ClownPop", FdSlip = "SlimeSplat", FdSteam = "FuseHiss", FdLast = "GateBonk",

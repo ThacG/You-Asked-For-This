@@ -10,7 +10,7 @@ return function(t: any): boolean
 		t.fresh()
 		local row = gear.Rows[id]
 		if not enabled[id] then
-			check(id .. " starts disabled", not row.ready or id == "Promotion")
+			check(id .. " starts disabled", not row.ready or id == "Promotion" or id == "ImmortalityClause")
 			enabled[id] = true
 		end
 		row.ready = true
@@ -27,10 +27,15 @@ return function(t: any): boolean
 	local h = { Health = 10, MaxHealth = 100, TakeDamage = function(self: any, n: number) self.Health -= n end }
 	t.beast(0, 45)
 	service.Damage(a, h, 10)
-	check("saved before going down", h.Health == 100 and #t.flat == 1 and #t.flinched == 1 and a:GetAttribute("ItemLeft1") == 0)
+	check("saved before going down", h.Health == 100 and #t.flat == 1 and #t.flinched == 0 and a:GetAttribute("ItemLeft1") == 0 and a:GetAttribute("FormsStill"))
 	service.Damage(a, h, 50)
 	check("one second safe", h.Health == 100)
 	step(1.1)
+	check("who is near stumbles back when the wings open", #t.flinched == 1 and #t.flat == 2)
+	service.Damage(a, h, 50)
+	check("and safe until they stand again", h.Health == 100)
+	step(1.3)
+	check("then they can walk", not a:GetAttribute("FormsStill"))
 	service.Damage(a, h, 50)
 	check("half afterwards", h.Health == 75 and t.here.load("src/run/shared/GearRules.luau").legs(a, t.now()) == 1.2)
 	service.Drop(a)

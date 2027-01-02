@@ -285,17 +285,21 @@ GearNoticeMug small 3000 615 395 675 440 0
 '''
 NOTICE_ = 'Concept_Effect_GearNotice_A.png'
 CLAUSE = '''
-GearClauseFeather small 2000 55 35 510 140 0
-GearClauseRim small 1000 55 35 510 140 0
-GearClauseCover normal 6000 240 80 520 300 0
-GearClauseSeal normal 5000 500 70 745 320 0
-GearClauseRibbon small 1000 395 230 510 355 0
-GearClauseBand small 1000 500 340 780 560 0
-GearClauseRoll small 1500 480 590 720 660 0
-GearClausePen normal 3000 885 290 1000 400 0
-GearClauseWorn normal 6000 480 70 745 360 0
+GearClauseWingArmR normal 8000 690 165 960 310 0
+GearClauseWingArmL normal 8000 330 165 600 310 0
+GearClauseWingHandR normal 8000 820 0 1270 290 0
+GearClauseWingHandL normal 8000 15 0 470 290 0
+GearClauseTrimArmR small 3000 690 165 960 310 0
+GearClauseTrimArmL small 3000 330 165 600 310 0
+GearClauseTrimHandR small 3000 820 0 1270 290 0
+GearClauseTrimHandL small 3000 15 0 470 290 0
+GearClauseSeal normal 5000 600 218 682 295 0
+GearClauseBand small 1500 510 455 760 530 0
+GearClauseRing small 3000 480 55 795 245 0
+GearClausePen normal 3000 510 455 760 530 0
+GearClauseWorn normal 6000 600 218 682 295 0
 '''
-CLAUSE_ = 'Concept_Effect_GearClause_A.png'
+CLAUSE_ = 'Concept_Effect_GearClause_B.png'
 LATE = '''
 GearDeadlineBall normal 5000 165 320 325 490 0
 GearDeadlineInk normal 6000 320 235 760 470 0

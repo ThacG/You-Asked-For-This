@@ -33,7 +33,7 @@ tones.WANTED.update({name: (colour, like) for name, colour, like in [
     ("geye", "FFFDF6", "cream"), ("gsole", "8A6B4C", "tan"), ("gbean", "4A2412", "brick"), ("gbeanD", "2A130A", "brick"),
     ("gdlP", "F4E9CF", "paper"), ("gdlQ", "D9C2FF", "paper"), ("gdlS", "F4E9CF", "paper"), ("gdlK", "F4E9CF", "paper"), ("gdlI", "15131C", "ink"), ("gdlV", "A06BFF", "violet"), ("gdlC", "FFF6E0", "paper"), ("gdlA", "1C1612", "ink"), ("gdlE", "FF8A2A", "orange"), ("gdlF", "FFB03A", "orange"), ("gdlL", "3A3430", "charcoal"), ("gdlW", "DAD5CE", "paper"), ("gdlX", "8F8982", "charcoal"),
     ("gntB", "231F33", "ink"), ("gntF", "F6F0E6", "paper"), ("gntY", "F4CF5A", "paper"), ("gntP", "E88AA0", "paper"), ("gntM", "6FD0B8", "paper"), ("gntC", "8C8A96", "steel"), ("gntI", "7A2BE8", "violet"), ("gntK", "C68E58", "tan"), ("gntT", "E8D2A4", "paper"), ("gntL", "3E8E4A", "paper"), ("gntO", "C4592E", "orange"), ("gntE", "3A2418", "brick"), ("gntW", "F4ECDC", "cream"), ("gntS", "3E9C86", "paper"), ("gntR", "8A5630", "tan"), ("gntV", "7FC4E8", "paper"), ("gntG", "2E8A72", "paper"), ("gntU", "FFE9A0", "paper"), ("gntQ", "3A1E10", "brick"),
-    ("gclP", "FBEBC6", "paper"), ("gclC", "FBEBC6", "paper"), ("gclB", "FBEBC6", "paper"), ("gclQ", "FBEBC6", "paper"), ("gclU", "C99A58", "paper"), ("gclE", "FF8A1E", "red"), ("gclS", "E4521A", "red"), ("gclR", "D8401E", "red"), ("gclG", "F2B63A", "brass"), ("gclN", "E8C25A", "brass"), ("gclK", "1E1B24", "ink"),
+    ("gclP", "F4F2FA", "paper"), ("gclC", "F7F5FB", "paper"), ("gclB", "FBFAFC", "paper"), ("gclQ", "FBEBC6", "paper"), ("gclU", "C99A58", "paper"), ("gclS", "E8B23C", "brass"), ("gclR", "C9922E", "brass"), ("gclG", "F2B63A", "brass"), ("gclN", "E8C25A", "brass"), ("gclK", "1E1B24", "ink"),
     ("gprG", "E8B23C", "brass"), ("gprD", "B07A22", "brass"), ("gprT", "28305A", "ink"), ("gprP", "F6ECD6", "paper"), ("gprQ", "E6D9C0", "paper"), ("gprR", "C8322E", "red"), ("gprW", "D8452E", "red"), ("gprL", "4A3410", "ink"),
     ("ghtI", "15131C", "ink"), ("ghtE", "A06BFF", "violet"), ("ghtP", "F2E6CB", "paper"), ("ghtL", "201D27", "ink"), ("ghtW", "FFF8E8", "paper"), ("ghtG", "D69A35", "brass"), ("ghtK", "1B1920", "ink"), ("ghtD", "0E0D12", "ink"), ("ghtR", "FBF3DF", "paper"),
     ("gpetY", "FFC928", "orange"), ("gpetP", "FF7FB2", "cream"), ("gheart", "E8871A", "orange"), ("gdrop", "2FB4BE", "glazeL")]})
@@ -1493,69 +1493,49 @@ def promo(x, k=1.):
 
 
 def clause(x, k=1.):
-    """The immortality clause: small print that is warm at the root and burnt at the tip, hot wax, gold and the black of a pen."""
+    """The immortality clause: satin white feathers with lilac between the layers, soft gold, and the black of a pen."""
     c, p, n = x['c'], x['p'], x['n']
     key = x['key']
     lit = n @ np.array((-.40, -.45, .80), 'f')
-    if key in ('gclP', 'gclC', 'gclB', 'gclQ'):
-        old = fbm(p * 1.1, 701, 3)
-        c[:] = rgb('FBEBC6')
-        mix(c, 'E6C88E', step(.46, .74, old) * .6)
-        if key in ('gclP', 'gclC'):                                                    # lines across the feather, in two columns
-            long = 4. if key == 'gclP' else 2.9
-            r, a = np.hypot(p[:, 0], p[:, 2]), np.arctan2(p[:, 0], p[:, 2])
-            gap = .096 if key == 'gclP' else .105
-            row = np.floor(r / gap)
-            words = fbm(np.column_stack([p[:, 0] * 8.5, row * 5.3, p[:, 2] * .2 + row]), 703, 2)
-            ink = step(.33, .20, np.abs(np.mod(r / gap, 1.) - .5)) * step(.37, .44, words) * (np.mod(row, 9) > 0)
-            ink = ink * step(.16, .24, r / long)
-            thick = np.mod(row, 9) == 8
-            mix(c, '5A3A22', ink * np.where(thick, .95, .62))
-            mix(c, 'FFC04E', step(.42, .0, r / long) * .55)                          # the light of the seal
-            u = r / long + (fbm(p * 2.6, 705, 3) - .5) * .22
-            mix(c, 'D98A34', step(.66, .84, u) * .85)
-            mix(c, '8A4214', step(.80, .93, u) * .9)
-            mix(c, '2A1208', step(.90, .98, u) * .95)
-        elif key == 'gclB':
-            a = np.degrees(np.arctan2(p[:, 0], -p[:, 1])) / 45.
-            z = (p[:, 2] - .62 * a) / 1.15                                            # -0.5 to 0.5 across
-            row = np.floor(z * 15)
-            words = fbm(np.column_stack([a * 17., row * 5.3, row]), 707, 2)
-            ink = step(.34, .24, np.abs(np.mod(z * 15, 1.) - .5)) * step(.40, .47, words) * step(.43, .40, np.abs(z))
-            mix(c, '5A3A22', ink * .75)
-            mix(c, 'B98440', step(.43, .5, np.abs(z) + (old - .5) * .05) * .75)
-            mix(c, 'FFF6DC', step(.3, .9, lit) * .4)
-        else:
-            mix(c, '5A3A22', step(.34, .24, np.abs(np.mod(p[:, 0] * 10., 1.) - .5)) * step(.38, .46, fbm(np.column_stack([np.floor(p[:, 0] * 10.) * 4., p[:, 1] * 8., p[:, 2] * 8.]), 709, 2)) * .6)
-            mix(c, 'B07A3C', step(.0, -.9, lit) * .6)
+    if key in ('gclP', 'gclC', 'gclB'):
+        v, u = x['q'][:, 0], x['q'][:, 1]                                             # from the root to the tip, and across, -1 to 1 at its edges
+        long, tone = x['half'][:, 0] * 2, x['tone']
+        c[:] = rgb({'gclP': 'F3F1FB', 'gclC': 'FFFDFF', 'gclB': 'FFFEFC'}[key])
+        root = {'gclP': .74, 'gclC': .66, 'gclB': .5}[key]                            # so far the next layer lies on it
+        mix(c, '8F8BC4', step(root, root * .35, v) * (.7 if key == 'gclP' else .42))
+        mix(c, 'B9B4DE', step(root + .2, root * .6, v) * (.5 if key == 'gclP' else .3))
+        mix(c, 'CBC7EA', step(.15, 1., u) * (.5 if key == 'gclP' else .35))           # one half of every feather is turned away from the light
+        barbs = np.mod(v * long * 15 - np.abs(u) * 2.2 + tone * 3, 1.)
+        mix(c, 'A9A5D2', step(.30, .12, np.abs(barbs - .5)) * step(.10, .35, np.abs(u)) * .20)
+        part = np.mod(v * 2.3 + tone * 7.1, 1.)                                        # here and there the vane has come apart
+        mix(c, '8E8AC0', step(.035, .0, np.abs(part - .5 - np.abs(u) * .09)) * step(.45, .8, np.abs(u)) * step(.35, .5, v) * .7)
+        mix(c, 'FFFFFF', step(.62, .96, v) * .75)
+        mix(c, 'FFFFFF', step(-.55, -.9, u) * .6)
+        mix(c, '9C97CC', step(.86, 1.0, np.abs(u)) * step(.9, .6, v) * .45)              # a soft line where one ends and the next begins
+        mix(c, 'FFEBBC', step(*((.055, .025) if key == 'gclP' else (.085, .04)), np.abs(u)) * step(1., .8, v) * .9)             # the shaft
+        mix(c, 'A9A0C4', step(.045, .015, np.abs(u - .085)) * step(.85, .6, v) * .45)
+        mix(c, 'FFE9B8', step(.25, .0, v) * (.5 if key == 'gclB' else .2))              # the gold shines on it
+        return
+    if key == 'gclQ':
+        c[:] = rgb('FFF4D8')
+        mix(c, 'F0D8A4', step(.46, .74, fbm(p * 1.1, 701, 3)) * .55)
+        mix(c, '5A3A22', step(.34, .24, np.abs(np.mod(p[:, 0] * 10., 1.) - .5)) * step(.38, .46, fbm(np.column_stack([np.floor(p[:, 0] * 10.) * 4., p[:, 1] * 8., p[:, 2] * 8.]), 709, 2)) * .6)
+        mix(c, 'B07A3C', step(.0, -.9, lit) * .6)
         return
     if key == 'gclU':
         c[:] = rgb('C99A58')
         mix(c, '7A4E22', step(.1, -.6, lit) * .5)
         return
-    if key == 'gclE':                                                                  # embers: almost white inside, red where they go out
-        hot = fbm(p * 7., 711, 3)
-        c[:] = rgb('FF8A1E')
-        mix(c, 'FFD868', step(.50, .66, hot))
-        mix(c, 'E8420E', step(.46, .32, hot) * .9)
-        return
     if key == 'gclS':
         r = np.hypot(p[:, 0], p[:, 2])
-        c[:] = rgb('E4521A')
-        mix(c, 'A82A0C', step(.25, -.7, lit) * .85)
-        mix(c, 'FF8A3A', step(.25, .75, lit) * .9)
-        mix(c, 'FFD0A0', step(.80, .97, lit) * .9)
-        mix(c, 'FF9A34', step(.66, .30, r) * .55)                                      # still hot in the middle
-        mix(c, '8E200A', step(.035, .0, np.abs(r - .70)) * .6 + step(.03, .0, np.abs(r - .885)) * .7)
-        mix(c, 'C23A10', step(.55, .72, fbm(p * 4., 713, 3)) * .35)
+        c[:] = rgb('EDB440')
+        mix(c, 'A8701C', step(.30, -.6, lit) * .85)
+        mix(c, 'FFDA78', step(.25, .75, lit) * .9)
+        mix(c, 'FFF6D4', step(.80, .97, lit) * .9)
+        mix(c, '8A5814', step(.035, .0, np.abs(r - .70)) * .6 + step(.03, .0, np.abs(r - .885)) * .6)
+        mix(c, 'D2952C', step(.55, .72, fbm(p * 4., 713, 3)) * .35)
         return
-    if key == 'gclR':
-        c[:] = rgb('D8401E')
-        mix(c, '8E1E12', step(.15, -.7, lit) * .7)
-        mix(c, 'FF8456', step(.45, .9, lit) * .7)
-        mix(c, 'F2A23C', step(.03, .02, np.abs(np.abs(p[:, 0]) - (.13 + .15 * np.clip(-p[:, 2] / 2.5, 0, 1)))) * .9)
-        return
-    c[:] = rgb({'gclG': 'F2B63A', 'gclK': '1E1B24', 'gclN': 'E8C25A'}[key])
+    c[:] = rgb({'gclG': 'F2B63A', 'gclK': '1E1B24', 'gclN': 'E8C25A', 'gclR': 'D9A032'}[key])
     if key == 'gclK':
         mix(c, '5A5870', step(.45, .9, lit) * .9)
         mix(c, 'E8E6F4', step(.88, .98, lit) * .8)

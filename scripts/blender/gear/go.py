@@ -42,7 +42,7 @@ FIT = {'GearStampGiant': (1, (0, 0, 0), None), 'GearStampHand': (5, (0, 0, 4.4),
        **{'GearDrill' + n: (1, (0, 0, 0), 'nose') for n in ('Bell', 'Hammer', 'Strap', 'Pipe', 'Knee', 'Head', 'Umbrella', 'Man', 'Arc', 'Puddle')}, 'GearDrillHandbell': (5, (0, 0, -1.5), None), **{'GearHits' + n: (1, (0, 0, 0), 'nose') for n in ('Stroke', 'Torn', 'Edge', 'Drop', 'Receipt', 'ManA', 'ManB', 'ManC', 'ManD')}, **{'GearHits' + n: (5, (0, 0, 0), 'nose') for n in ('Pen', 'Cap')},
        **{'GearPromotion' + n: (1, (0, 0, 0), 'nose') for n in ('Badge', 'Tie', 'Tip', 'Knot', 'CloudA', 'CloudB', 'Button', 'Letter')},
        **{'GearNotice' + n: (1, (0, 0, 0), 'nose') for n in ('Board', 'Clock', 'Hand', 'Box', 'Mug')},
-       **{'GearClause' + n: (1, (0, 0, 0), 'nose') for n in ('Feather', 'Rim', 'Cover', 'Seal', 'Ribbon', 'Band', 'Roll', 'Pen', 'Worn')},
+       **{'GearClause' + n: (1, (0, 0, 0), 'nose') for n in ('WingArmR', 'WingArmL', 'WingHandR', 'WingHandL', 'TrimArmR', 'TrimArmL', 'TrimHandR', 'TrimHandL', 'Seal', 'Band', 'Ring', 'Pen', 'Worn')},
        **{'GearDeadline' + n: (1, (0, 0, 0), 'nose') for n in ('Ball', 'Ink', 'Vein', 'Core', 'InkMouth', 'VeinMouth', 'CoreMouth', 'SheetA', 'SheetB', 'Scrap', 'Corner', 'Ember')},
        **{'GearStaff' + n: (1, (0, 0, 0), 'nose') for n in ('Frame', 'Leaf', 'Handle', 'Lamp', 'Lens')},
        **{'GearScroll' + n: (1, (0, 0, 0), 'nose' if n in ('Shadow', 'Page') else None) for n in ('BandA', 'BandB', 'Roller', 'Sign', 'Ticks', 'Seal', 'Staple', 'Page', 'Shadow', 'Crack', 'Streaks')},
@@ -187,6 +187,8 @@ def paint(model, baked, out):
             elif kind == 'notice':
                 P.notice(c, k)
             elif kind == 'clause':
+                if key[0] in ('gclP', 'gclC', 'gclB'):
+                    c['q'], c['half'], c['tone'] = plumes(model, tri, put(model.points), at)
                 P.clause(c, k)
             elif kind == 'late':
                 P.late(c, k)
@@ -256,6 +258,35 @@ def local(model, tri, w, seen):
         q = full(np.einsum('ij,ijk->ik', w[here], model.points[tri[here]])) - foot
         out[here] = np.column_stack([q @ right / r, q @ up / r, np.zeros(here.sum()), q @ nn / tall])
     return out
+
+
+def plumes(model, tri, place, seen):
+    """Where a pixel lies on its own feather: from its root (0) to its tip (1), and across from edge (-1) to edge (1), although it is bent."""
+    piece = model.piece[tri]
+    q, half, tone = np.zeros((len(tri), 2), 'f'), np.zeros((len(tri), 2), 'f'), (piece * 7919 % 97 / 97.).astype('f')
+    for one in np.unique(piece):
+        if ('plume', one) not in seen:
+            pts = np.unique(model.points[model.piece == one].reshape(-1, 3).round(5), axis=0)
+            mid = pts.mean(0)
+            _, _, axes = np.linalg.svd(pts - mid, full_matrices=False)
+            s, a = (pts - mid) @ axes[0], (pts - mid) @ axes[1]
+            lo, hi = s.min(), s.max()
+            wide = lambda here: np.ptp(a[here]) if here.sum() > 1 else 0
+            if wide(s < lo + .03 * (hi - lo)) < wide(s > hi - .03 * (hi - lo)):               # the tip is the narrow end
+                axes[0], s, lo, hi = -axes[0], -s, -hi, -lo
+            line = np.polyfit(s, a, 2)
+            off = np.abs(a - np.polyval(line, s))
+            bins = np.linspace(lo, hi, 9)
+            top = np.array([max(off[np.abs(s - b) < .09 * (hi - lo)].max(initial=0), .01) for b in bins])
+            across = axes[1] * np.sign(axes[1][0] * axes[0][1] - axes[1][1] * axes[0][0] or 1) # the same side is in the shade everywhere
+            seen['plume', one] = mid, axes[0], axes[1], across @ axes[1], lo, hi, line, bins, top
+        mid, way, side, sign, lo, hi, line, bins, top = seen['plume', one]
+        here = piece == one
+        d = place[here] - mid
+        s = d @ way
+        q[here] = np.column_stack([(s - lo) / (hi - lo), np.clip(sign * (d @ side - np.polyval(line, s)) / np.interp(s, bins, top), -1, 1)])
+        half[here] = (hi - lo) / 2, top.max()
+    return q, half, tone
 
 
 surface.paint = paint

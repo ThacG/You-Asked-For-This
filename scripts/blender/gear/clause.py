@@ -1,73 +1,114 @@
-"""The immortality clause: a wax seal with a paragraph sign, feathers made of small print that burn at their tips, an eighth of a contract that
-winds upwards, the pen that signs it, and the roll that is carried on the back. Front -Y, Z up. A feather stands on the origin and is 4 long."""
+"""The immortality clause: three pairs of wings of long white feathers with gold along the arm, a golden seal with a paragraph sign, a line of
+a contract that is written in light, the ring of a clockwork, the pen that signs, and the roll that is carried on the back. Front -Y, Z up."""
 import numpy as np
 from gearkit import *  # noqa: F403
 
-PRINT, SHORT, BAND, ROLL, EMBER, WAX, GOLD, RIB, PENB, NIB, UNDER = (f"{n}:clause" for n in ("gclP", "gclC", "gclB", "gclQ", "gclE", "gclS", "gclG", "gclR", "gclK", "gclN", "gclU"))
-TURNS, RISE, WIDE = 45., .62, 1.15                                                  # one piece of the contract: how far round, how much higher at its end, how wide
+LONG, MIDDLE, SMALL, ROLL, WAX, GOLD, RIB, PENB, NIB, UNDER = (f"{n}:clause" for n in ("gclP", "gclC", "gclB", "gclQ", "gclS", "gclG", "gclR", "gclK", "gclN", "gclU"))
+TURNS, RISE = 45., .62                                                              # one piece of the contract: how far round, and how much higher at its end
 
 
-def half(v):
-    """How wide half a feather is at this share of its length."""
-    return float(np.interp(v, (0, .08, .25, .5, .75, .92, 1), (.13, .20, .42, .55, .56, .44, .25)))
+# The wings. One wing stands on the origin with its root and reaches 11 to the right. Its arm runs along ARM, and the hand, everything past
+# the wrist, is a model of its own that turns round the wrist, so that a wing can fold.
+ARM = [(0, 0), (1.0, .28), (2.2, 1.15), (3.3, 2.35), (4.4, 3.2), (5.5, 3.75)]
+WRIST = .56                                                                         # of the way along the arm
 
 
-def tip(seed):
-    """Where the fire has got to: how far the paper still goes, from -1 to 1 across."""
-    q = np.random.default_rng(seed)
-    bites = [(a + q.uniform(-.1, .1), q.uniform(.10, .20), q.uniform(.015, .055)) for a in (-.75, -.35, .1, .5, .85)]
-    lean = .07 if seed % 2 else -.07
-    return lambda u: 1 - .13 * u * u - lean * u - sum(d * math.exp(-((u - a) / w) ** 2) for a, w, d in bites)
+def arm(t):
+    """A place on the arm, 0 at the shoulder and 1 at the last feather, with its direction."""
+    pts = arm.pts = getattr(arm, 'pts', None) or [(p[0], p[2]) for p in curve([(x, 0, z) for x, z in ARM], 10)]
+    q = min(max(t, 0), 1) * (len(pts) - 1)
+    i = min(int(q), len(pts) - 2)
+    (x0, z0), (x1, z1) = pts[i], pts[i + 1]
+    return x0 + (x1 - x0) * (q - i), z0 + (z1 - z0) * (q - i), atan2(z1 - z0, x1 - x0)
 
 
-def shape(long, seed, wide=1., back=.30):
-    """One strip of paper, a little hollow, bent backwards."""
-    top = tip(seed)
-
-    def surf(u, v):
-        x = 2 * u - 1
-        z = long * (v ** .94) * (top(x) if v > .999 else 1 - (1 - top(x)) * v ** 3)
-        w = half(min(1, z / long)) * wide * long / 4
-        return x * w, -.05 * long / 4 + back * (z / long) ** 2 * long / 4 + .10 * x * x * (z / long) + .02 * sin(z * 5 + seed), z
-    return surf
+def put(rows, m, flip, back, off):
+    """A skin in the place of this model: mirrored for the left wing, turned over for the back."""
+    rows = [[((-1 if flip else 1) * (x - off[0]), y, z - off[1]) for x, y, z in r] for r in rows]
+    grid([r[::-1] for r in rows] if flip != back else rows, m, 80)
 
 
-def feather(long, seed, m, wide=1., nu=12, nv=8, back=.30):
-    """The rim that burns is a piece of its own where it has to glow."""
-    surf = shape(long, seed, wide, back)
-    sheet(surf, nu, nv, m, m, 70, .045)
-    return surf
+SLIM = ((0, .12, .32, .55, .76, .90, 1), (.30, .62, .92, 1, .84, .48, .02))
 
 
-def rim(surf, m, low, wide, seed, thick=.035):
-    """A line of embers round the upper end of a feather, uneven like a fire in paper."""
-    q = np.random.default_rng(seed + 50)
-    path = [(0., v) for v in np.linspace(low, 1, 12)] + [(u, 1.) for u in np.linspace(0, 1, 13)[1:-1]] + [(1., v) for v in np.linspace(1, low, 12)]
-    mid = Vector(surf(.5, .62))
-    far, near = [], []
-    for i, (u, v) in enumerate(path):
-        p = Vector(surf(u, v))
-        t = i / (len(path) - 1)
-        w = wide * (.45 + .9 * q.random()) * min(1, 6 * t, 6 * (1 - t)) + .012
-        side = (p - mid).normalized()
-        far.append(p + side * w * .55)
-        near.append(p - side * w)
-    for y, turn in ((-thick - .035, False), (thick + .06, True)):
-        rows = [[(p.x, p.y + y, p.z) for p in far], [(p.x, p.y + y * 1.15, p.z) for p in near]]
-        grid(rows[::-1] if turn else rows, m, 60)
+def plume(t, ang, long, wide, bend, y, m, flip, off, nv=8, back=False, both=False, lift=0.):
+    """One feather: a ridge in the middle, one edge before its neighbour, and a point at the end."""
+    x0, z0, _ = arm(t)
+    s = -1 if not back else 1
+    rows, x, z = [], x0, z0
+    for j in range(nv + 1):
+        v = (j / nv) ** .9
+        a = rad(ang + bend * v)
+        if j:
+            step_ = long * (v - ((j - 1) / nv) ** .9)
+            x, z = x + cos(a) * step_, z + sin(a) * step_
+        w = wide / 2 * float(np.interp(v, *SLIM))
+        mid = y + s * (.10 * wide + lift * v) - .0075 * x * x
+        rows.append([(x - sin(a) * w * k, mid + s * (.16 * k * w - .16 * abs(k) * w), z + cos(a) * w * k) for k in (1, 0, -1)])
+    put(rows, m, flip, back, off)
+    if both:
+        put([[(x, y_ + .018, z) for x, y_, z in r] for r in rows], m, flip, not back, off)
 
 
-def long_one():
-    feather(4., 3, PRINT)
+def along(s):
+    """Where a feather stands, where it points to, and how long the long ones are, from the body (0) to the tip of the wing (1)."""
+    return s ** .92, -74 + 112 * s ** 1.18, float(np.interp(s, (0, .15, .4, .62, .82, .93, 1), (2.3, 2.9, 4.2, 5.5, 6.5, 6.5, 5.5)))
 
 
-def cover():
-    """Seven short ones over the roots of the long ones."""
-    for i in range(7):
-        a = -51 + 17 * i
-        with at((0, -.05 - .055 * (i % 2) - .01 * i, 0), (0, a, 0)):
-            s = feather(2.75 + .25 * (i % 3), 11 + i, SHORT, 1.15, 8, 5, .16)
-            rim(s, EMBER, .70, .07, i)
+def wing(flip, hand):
+    """Five layers on either side of the arm. hand: the part past the wrist."""
+    off = arm(WRIST)[:2] if hand else (0, 0)
+    here = lambda s: (along(s)[0] >= WRIST) == hand
+    q = np.random.default_rng(5)
+    for i in range(27):
+        s = i / 26
+        d = q.uniform(-1, 1, 3)
+        if here(s):
+            t, a, long = along(s)
+            plume(t, a + 1.2 * d[0], long * (1 + .035 * d[1]), .78 if s > .5 else .70, 13, .012 * (i % 2), LONG, flip, off, 9, both=True)
+    for row, (n, share, wide, m) in enumerate(((25, .50, .62, MIDDLE), (25, .33, .52, MIDDLE), (27, .20, .42, SMALL), (29, .115, .33, SMALL))):
+        for i in range(n):
+            s = (i + .5 * (row % 2)) / (n - .5)
+            d = q.uniform(-1, 1, 3)
+            if not here(s):
+                continue
+            t, a, long = along(s)
+            a += 6 * (row + 1) * (s - .2) + 3 * d[0]
+            for back in (False, True):
+                y = (1 if back else -1) * (.06 + .055 * row)
+                plume(t, a, long * share * (1 + .08 * d[1]), wide, 9, y, m, flip, off, 5, back, lift=-.05 - .02 * row)
+    ends = np.linspace(*((WRIST, 1.) if hand else (0., WRIST)), 9)                    # the arm itself, under the smallest feathers
+    for back in (False, True):
+        rows = []
+        for t in ends:
+            x, z, a = arm(t)
+            r = .30 - .14 * t
+            rows.append([(x - sin(a) * r * sin(b), (1 if back else -1) * (.24 - .06 * t) * cos(b) - .0075 * x * x, z + cos(a) * r * sin(b)) for b in np.linspace(pi / 2, -pi / 2, 5)])
+        put(rows, SMALL, flip, back, off)
+
+
+def trim(flip, hand):
+    """Gold along the arm: two lines that cross each other, small leaves that curl away from them, and a stud where they cross."""
+    off = arm(WRIST)[:2] if hand else (0, 0)
+    sx = -1 if flip else 1
+    lo, hi = (WRIST, 1.) if hand else (.03, WRIST)
+    for back in (-1, 1):
+        def at_(t, up, out=0.):
+            x, z, a = arm(t)
+            return sx * (x - sin(a) * up + cos(a) * out - off[0]), back * (.37 - .11 * t) - .0075 * x * x, z + cos(a) * up + sin(a) * out - off[1]
+        ts = np.linspace(lo, hi, 21)
+        for k in (0, pi):
+            sweep([at_(t, .05 + .13 * sin(t * 9 * pi + k)) for t in ts], [.040 * min(1, 6 * (1.02 - t)) + .010 for t in ts], GOLD, k=5)
+        for i in range(10):
+            t = (i + .5) / 9
+            if lo + .02 < t < hi:                                                     # a leaf that curls, up and down in turn
+                e = 1 if i % 2 else -1
+                size = .42 - .16 * t
+                pts = [at_(t, .05 + e * size * (.25 + .75 * sin(b * .5)) * (1 - .22 * b / 5) if b else .05, size * (1.1 * b / 2.2 if b < 2.2 else 1.1 - .28 * (b - 2.2)) + .0) for b in np.linspace(0, 5, 9)]
+                sweep(pts, [.034 - .022 * j / 8 for j in range(9)], GOLD, k=4)
+            t = i / 9
+            if lo <= t <= hi:
+                ico(at_(t, .05), (.085 - .03 * t,) * 3, GOLD, 1)
 
 
 def seal():
@@ -99,13 +140,35 @@ def ribbon():
 
 
 def band():
-    """An eighth of the way round, one wide as the radius is three. Every next one is turned by 45 degrees and RISE higher."""
-    def surf(u, v):
+    """An eighth of the way round, three wide: a line of a contract that is written in light, between two thin lines. Every next one is turned
+    by 45 degrees and RISE higher."""
+    def spot(u, y, r=3.):
         a = rad(TURNS * u)
-        y = v - .5
-        r = 3. + .16 * (2 * y) ** 2 + .04 * sin(u * 2 * pi)
-        return r * sin(a), -r * cos(a), RISE * u + y * WIDE
-    sheet(surf, 9, 4, BAND, BAND, 60, .05)
+        return r * sin(a), -r * cos(a), RISE * u + y
+    for y in (-.36, .36):
+        sweep([spot(u, y) for u in np.linspace(0, 1, 9)], .016, GOLD, k=4, caps=False)
+    q = np.random.default_rng(8)
+    for u0, n in ((.02, 3), (.27, 2), (.47, 3), (.74, 3)):                            # words: waves that lean over, with a long stroke up or down here and there
+        pts = [(u0, -.10)]
+        for i in range(n):
+            tall = .33 if q.random() < .35 else q.uniform(.09, .15)
+            low = -.26 if q.random() < .25 else -.11
+            x = u0 + .058 * i
+            pts += [(x + .020, -.02), (x + .034 + .05 * tall, -.11 + tall), (x + .022 + .05 * tall, -.10 + tall), (x + .016, .0), (x + .026, low), (x + .040, low + .01)]
+        pts.append((u0 + .058 * n + .015, -.06))
+        line = np.array(curve([(u * 2.36, y, 0) for u, y in pts], 12))                 # in even steps, or the thin tube turns inside out where it is sharp
+        far = np.r_[0, np.cumsum(np.linalg.norm(np.diff(line, axis=0), axis=1))]
+        even = np.linspace(0, far[-1], max(6, int(far[-1] / .042)))
+        sweep([spot(float(np.interp(d, far, line[:, 0])) / 2.36, float(np.interp(d, far, line[:, 1]))) for d in even], .012, GOLD, k=3, angle=15)
+
+
+def ring():
+    """A thin ring of a clockwork, three wide, with sixty lines on it."""
+    sweep([(3 * cos(a), 3 * sin(a), 0) for a in np.linspace(0, 2 * pi, 73)[:-1]], .024, GOLD, k=4, closed=True)
+    for i in range(60):
+        a = 2 * pi * i / 60
+        long = .30 if i % 15 == 0 else .17 if i % 5 == 0 else .08
+        box(((3 - long / 2) * cos(a), (3 - long / 2) * sin(a), 0), (long, .022, .022), GOLD, 0, (0, 0, math.degrees(a)))
 
 
 def roll(half_=.62, r=.34, m=ROLL):
@@ -148,5 +211,5 @@ def worn():
             ribbon()
 
 
-MODELS = {'GearClauseFeather': long_one, 'GearClauseRim': lambda: rim(shape(4., 3), EMBER, .58, .10, 3), 'GearClauseCover': cover, 'GearClauseSeal': seal, 'GearClauseRibbon': ribbon,
-          'GearClauseBand': band, 'GearClauseRoll': roll, 'GearClausePen': pen, 'GearClauseWorn': worn}
+MODELS = {**{f'GearClause{part}{"Hand" if hand else "Arm"}{"L" if flip else "R"}': (lambda make=make, flip=flip, hand=hand: make(flip, hand)) for part, make in (('Wing', wing), ('Trim', trim)) for hand in (False, True) for flip in (False, True)},
+          'GearClauseSeal': seal, 'GearClauseBand': band, 'GearClauseRing': ring, 'GearClausePen': pen, 'GearClauseWorn': worn}

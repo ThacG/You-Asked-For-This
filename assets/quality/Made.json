@@ -1874,5 +1874,29 @@
    "clean": 8.9
   },
   "before": []
+ },
+ "effect/GearClause": {
+  "kind": "effect",
+  "by": "Claude Code",
+  "picture": "Concept_Effect_GearClause_B.png",
+  "faults": [
+   "The golden circle on the floor is pale on a light floor, and the seal hides behind long hair"
+  ],
+  "shots": [
+   "assets/previews/Effect_GearClause_1.jpg",
+   "assets/previews/Effect_GearClause_2.jpg",
+   "assets/previews/Effect_GearClause_3.jpg"
+  ],
+  "on": "2027-01-02",
+  "marks": {
+   "match": 9.2,
+   "story": 9.2,
+   "timing": 9.0,
+   "readable": 9.3,
+   "clean": 8.9
+  },
+  "before": [
+   9.1
+  ]
  }
 }

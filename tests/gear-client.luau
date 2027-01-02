@@ -1046,6 +1046,40 @@ return function(theatre: any, Shop: any): string
 	promoted("Off")
 	film(0.8)
 	check("nothing stays when it is called off", #folders() == 0)
+	-- The immortality clause: everything stops, the contract writes itself round somebody and is signed, and then wings that go pair by pair
+	before = #sounds
+	local function clause(what: string, more: { [string]: any }?)
+		local event: any = { kind = "ImmortalityClause", what = what, by = 2, who = 2, at = V.new(0, 3, 30), when = now(), level = 1 }
+		for key, value in more or {} do
+			event[key] = value
+		end
+		remote.OnClientEvent:Fire(event)
+	end
+	clause("Cast", { from = now(), when = now() + 1, stops = now() + 6, ends = now() + 6 })
+	film(0.8)
+	check("it winds itself up and is signed", #folders() == 1 and table.find(sounds, "ClStop", before + 1) ~= nil and table.find(sounds, "ClSign", before + 1) ~= nil and table.find(sounds, "ClSeal", before + 1) == nil)
+	film(0.5)
+	parts = count("Part") + count("MeshPart")
+	check(`then the wings open, {parts} parts`, table.find(sounds, "ClWings", before + 1) ~= nil and parts <= 90 and count("PointLight") <= 2)
+	film(4.5)
+	check("a beat of the wings is heard", table.find(sounds, "ClFlap", before + 1) ~= nil)
+	film(0.9)
+	check("at the end the seal falls off and breaks", #folders() == 1 and table.find(sounds, "ClEnd", before + 1) ~= nil and table.find(sounds, "ClBreak", before + 1) ~= nil)
+	film(1.5)
+	check("and nothing stays", #folders() == 0)
+	clause("Cast", { from = now(), when = now() + 1, stops = now() + 21 })
+	film(2)
+	clause("Off")
+	film(0.8)
+	check("nor when it is called off", #folders() == 0)
+	ben:SetAttribute("ClauseFrom", now() - 3)
+	ben:SetAttribute("ClauseTill", now() + 9)
+	film(0.5)
+	check("who comes later sees the wings too", #folders() == (if ben.Character:FindFirstChild("UpperTorso") or ben.Character:FindFirstChild("Torso") then 1 else 0))
+	ben:SetAttribute("ClauseFrom", nil)
+	ben:SetAttribute("ClauseTill", nil)
+	clause("Off")
+	film(0.8)
 	-- The staff entrance: the handle first, then the door, then it opens. At the end it locks itself and loses its handle
 	before = #sounds
 	local there2 = V.new(10, 0, 9)

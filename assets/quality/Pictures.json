@@ -4591,5 +4591,25 @@
    "clean": 9.1
   },
   "stamp": "640ec533ca94"
+ },
+ "Concept_Effect_GearClause_B.png": {
+  "kind": "effect",
+  "by": "Claude Code",
+  "faults": [
+   "Six wings of this size do not fit under a ceiling of 13 studs"
+  ],
+  "change": [
+   "Build the wings 12 studs long and let them fold a little indoors"
+  ],
+  "on": "2027-01-02",
+  "marks": {
+   "recognise": 9.5,
+   "brief": 9.4,
+   "style": 9.1,
+   "design": 9.4,
+   "build": 8.8,
+   "clean": 9.3
+  },
+  "stamp": "a3f34d6f3866"
  }
 }

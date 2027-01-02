@@ -132,14 +132,14 @@ end
 
 -- A hit is about to hurt somebody. True when something of theirs takes it.
 function GearService.Takes(player: Player, away: Vector3?): boolean
-	return player:GetAttribute("AwayTill") ~= nil or workspace:GetServerTimeNow() < (player:GetAttribute("ClauseFrom") or 0)
+	return player:GetAttribute("AwayTill") ~= nil or workspace:GetServerTimeNow() < (player:GetAttribute("ClauseSafe") or 0)
 		or player:GetAttribute("LunchBy") ~= nil or (open and BubbleWrap.pops(player, away))
 end
 
 -- Check before TakeDamage so the crew never sees a downed colleague.
 function GearService.Damage(player: Player, humanoid: Humanoid, amount: number)
 	local now = workspace:GetServerTimeNow()
-	if player:GetAttribute("AwayTill") or now < (player:GetAttribute("ClauseFrom") or 0) then return end
+	if player:GetAttribute("AwayTill") or now < (player:GetAttribute("ClauseSafe") or 0) then return end
 	if now < (player:GetAttribute("ClauseTill") or 0) then amount *= 0.5 end
 	local id, root = "ImmortalityClause", Body.root(player)
 	if open and amount >= humanoid.Health and humanoid.Health > 0 and root and not CapsuleService.Contains(root.Position) and Gear.Rows[id].ready then

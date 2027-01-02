@@ -19,13 +19,13 @@ Everything in the game with its rating, worst first. Written by `scripts/quality
 | --- | ---: | ---: | ---: | ---: | ---: |
 | [Places](#places) | 31 | 8.5 | 31 | 0 | 0 |
 | [Characters](#characters) | 127 | 8.3 | 127 | 0 | 0 |
-| [Models](#models) | 1726 | 8.3 | 1476 | 0 | 0 |
+| [Models](#models) | 1739 | 8.3 | 1489 | 0 | 0 |
 | [Screens](#screens) | 38 | 8.7 | 38 | 0 | 0 |
-| [Effects](#effects) | 51 | 8.8 | 51 | 0 | 0 |
+| [Effects](#effects) | 52 | 8.8 | 52 | 0 | 0 |
 | [Film](#film) | 1 | 8.0 | 1 | 0 | 0 |
 | [Sounds](#sounds) | 661 | 8.1 | 539 | 0 | 0 |
 | [Music](#music) | 27 | 8.0 | 26 | 0 | 0 |
-| [Concept art](#concept-art) | 247 | 9.0 | 247 | 0 | 0 |
+| [Concept art](#concept-art) | 248 | 9.0 | 248 | 0 | 0 |
 
 ## Make these again first
 
@@ -818,11 +818,11 @@ Average 8.6
 | **8.5** | Gear Glue Blob, Gear Swap Cards, Gear Opener Blade, Gear Opener Crescent, Gear Doors Pack, Gear Doors Whirl, Gear Lunch Sweep, Gear Lunch Wall, Gear Lunch Crown, Gear Lunch Clods, Gear Lunch Bolt, Gear Lunch Star, Gear Lunch Step, Gear Lift Lamp, Gear Lift Cable, Gear Note Streak, Gear Note Legs |
 | **8.6** | Gear Wrap Worn, Gear Glue Puddle, Gear Glue Crown, Gear Paper Sheet, Gear Paper Core, Gear Fan Blades, Gear Fan Hand, Gear Fan Curl, Gear Doors Shoe, Gear Lunch Long, Gear Lunch Short, Gear Lunch Glass A, Gear Lunch Glass B, Gear Lunch Glass C, Gear Lunch Glass D, Gear Shock Rays, Gear Space Sign, Gear Meet Row, Gear Meet Mud, Gear Meet Flower A, Gear Meet Flower B, Gear Meet Floe, Gear Meet Drop, Gear Lift Frame, Gear Espresso Wave, Gear Undo Board, Gear Drill Knee |
 | **8.7** | Gear Wrap Roll, Gear Slide Case, Gear Lunch Pane A, Gear Lunch Pane B, Gear Lunch Pane C, Gear Lunch Leads, Gear Lift Arrow, Gear Lift Button, Gear Note Leaf, Gear Note Top, Gear Undo Dots, Gear Undo Ball, Gear Magnet Tail, Gear Staff Lens, Gear Drill Strap, Gear Drill Man, Gear Drill Arc, Gear Drill Puddle, Gear Hits Edge, Gear Hits Drop, Gear Deadline Core, Gear Deadline Core Mouth, Gear Deadline Scrap, Gear Promotion Letter |
-| **8.8** | Gear Stapler, Gear Hook, Gear Glue Bottle, Gear Paper Stack, Gear Fan, Gear Lunch Wheel A, Gear Lunch Wheel B, Gear Lunch Floor A, Gear Lunch Floor B, Gear Lunch Floor C, Gear Lunch Hoop, Gear Meet Crust, Gear Lift Arm A, Gear Lift Arm B, Gear Lift Gate, Gear Lift Cabin, Gear Espresso Drop, Gear Espresso Eye, Gear Espresso Bean, Gear Undo Keys, Gear Undo Key A, Gear Undo Key B, Gear Undo Fall, Gear Magnet Tuft, Gear Magnet Spoon, Gear Magnet Pan, Gear Magnet Can, Gear Scroll Shadow, Gear Scroll Crack, Gear Scroll Streaks, Gear Staff Handle, Gear Drill Hammer, Gear Drill Pipe, Gear Deadline Ember, Gear Promotion Knot, Gear Promotion Cloud B |
-| **8.9** | Gear Clip, Gear Lunch Figures, Gear Lunch Watch, Gear Lunch Sandwich, Gear Lift Deck, Gear Note, Gear Note Pad, Gear Undo Run A, Gear Undo Run B, Gear Undo Stand, Gear Magnet Arch, Gear Magnet Lobe, Gear Magnet Furrow, Gear Magnet Fork, Gear Scroll Band A, Gear Scroll Band B, Gear Scroll Sign, Gear Scroll Ticks, Gear Scroll Seal, Gear Scroll Page, Gear Staff Lamp, Gear Drill Head, Gear Hits Torn, Gear Hits Receipt, Gear Hits Man C, Gear Hits Man D, Gear Deadline Vein, Gear Deadline Vein Mouth, Gear Deadline Corner, Gear Promotion Tie, Gear Promotion Tip, Gear Promotion Cloud A |
+| **8.8** | Gear Stapler, Gear Hook, Gear Glue Bottle, Gear Paper Stack, Gear Fan, Gear Lunch Wheel A, Gear Lunch Wheel B, Gear Lunch Floor A, Gear Lunch Floor B, Gear Lunch Floor C, Gear Lunch Hoop, Gear Meet Crust, Gear Lift Arm A, Gear Lift Arm B, Gear Lift Gate, Gear Lift Cabin, Gear Espresso Drop, Gear Espresso Eye, Gear Espresso Bean, Gear Undo Keys, Gear Undo Key A, Gear Undo Key B, Gear Undo Fall, Gear Magnet Tuft, Gear Magnet Spoon, Gear Magnet Pan, Gear Magnet Can, Gear Scroll Shadow, Gear Scroll Crack, Gear Scroll Streaks, Gear Staff Handle, Gear Drill Hammer, Gear Drill Pipe, Gear Deadline Ember, Gear Promotion Knot, Gear Promotion Cloud B, Gear Clause Band, Gear Clause Trim Arm R, Gear Clause Trim Arm L, Gear Clause Trim Hand R, Gear Clause Trim Hand L |
+| **8.9** | Gear Clip, Gear Lunch Figures, Gear Lunch Watch, Gear Lunch Sandwich, Gear Lift Deck, Gear Note, Gear Note Pad, Gear Undo Run A, Gear Undo Run B, Gear Undo Stand, Gear Magnet Arch, Gear Magnet Lobe, Gear Magnet Furrow, Gear Magnet Fork, Gear Scroll Band A, Gear Scroll Band B, Gear Scroll Sign, Gear Scroll Ticks, Gear Scroll Seal, Gear Scroll Page, Gear Staff Lamp, Gear Drill Head, Gear Hits Torn, Gear Hits Receipt, Gear Hits Man C, Gear Hits Man D, Gear Deadline Vein, Gear Deadline Vein Mouth, Gear Deadline Corner, Gear Promotion Tie, Gear Promotion Tip, Gear Promotion Cloud A, Gear Clause Worn, Gear Clause Ring |
 | **9** | Gear Stamp Hand, Gear Clock, Gear Boss Body, Gear Boss Head, Gear Espresso Cup, Gear Espresso Crown, Gear Magnet, Gear Scroll Roller, Gear Staff Frame, Gear Staff Leaf, Gear Drill Bell, Gear Drill Umbrella, Gear Drill Handbell, Gear Hits Cap, Gear Hits Man B, Gear Deadline Ball, Gear Deadline Ink, Gear Deadline Ink Mouth, Gear Deadline Sheet A, Gear Deadline Sheet B, Gear Promotion Badge, Gear Promotion Button |
-| **9.1** | Gear Stamp Giant, Gear Card, Gear Lunch Dial, Gear Scroll Staple, Gear Hits Pen, Gear Hits Man A |
-| **9.2** | Gear Hits Stroke |
+| **9.1** | Gear Stamp Giant, Gear Card, Gear Lunch Dial, Gear Scroll Staple, Gear Hits Pen, Gear Hits Man A, Gear Clause Seal, Gear Clause Pen |
+| **9.2** | Gear Hits Stroke, Gear Clause Wing Arm R, Gear Clause Wing Arm L, Gear Clause Wing Hand R, Gear Clause Wing Hand L |
 
 ### Beach
 
@@ -974,6 +974,7 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **9** | Gear Staff | the light on a wet floor is weaker than in the picture, the sounds are stand-ins | gate |
 | **9** | Huge Whale | one cloud of the sneeze can come close to the eyes | gate |
 | **9.1** | Gear Boss | In water the legs of the balloon are only an outline | gate |
+| **9.1** | Gear Clause | The golden circle on the floor is pale on a light floor, and the seal hides behind long hair | gate |
 | **9.1** | Gear Deadline | The core is one plain white band, and paper right under a lamp loses its lines | gate |
 | **9.1** | Gear Drill | Only one monster was in the hall, so no line of umbrellas was seen. Under a green lamp the water takes its colour | gate |
 | **9.1** | Gear Hits | Only the closest two or three monsters are in the last picture of the film, and the folded arms hide the mouth of the avatar | gate |
@@ -1868,6 +1869,7 @@ Pictures from before the gate are not listed. Every new one is rated before anyt
 | **9.2** | [City Models 1](../assets/previews/Concept_City_Models1.png) | House windows are many small panes, so they must be drawn on a texture and not modelled one by one | gate |
 | **9.2** | [Cruise A](../assets/previews/Concept_Cruise_A.png) | decks bend, in the game they stay level and only the things move; the cabin corridor is a ramp, in the game it is a floor of its own | gate |
 | **9.2** | [Effect Gear Away A](../assets/previews/Concept_Effect_GearAway_A.png) | The crate hangs from thin strings, and the hole points aside | gate |
+| **9.2** | [Effect Gear Clause B](../assets/previews/Concept_Effect_GearClause_B.png) | Six wings of this size do not fit under a ceiling of 13 studs | gate |
 | **9.2** | [Effect Gear Conflict A](../assets/previews/Concept_Effect_GearConflict_A.png) | The tunnel stands beside the ball and not behind it | gate |
 | **9.2** | [Effect Gear Deadline A](../assets/previews/Concept_Effect_GearDeadline_A.png) | The sheets close to the hands cover the start of the ribbons, and the furrow is high enough to hide the feet of whoever stands behind it | gate |
 | **9.2** | [Effect Gear Hits A](../assets/previews/Concept_Effect_GearHits_A.png) | One of the paper people holds the pen like a spear, and the pen in the hand is open in the middle | gate |

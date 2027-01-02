@@ -321,7 +321,7 @@ return function(theatre: any, Gear: any, suite: any?): string
 		Service.Use(ann, odd[1], odd[2], odd[3])
 	end
 	check("odd requests do nothing", ann:GetAttribute("Wrapped") == nil and #events(ann) == 0)
-	along[ann] = { Item1 = { id = "ImmortalityClause", grade = 1 } }
+	along[ann] = { Item1 = { id = "Termination", grade = 1 } }
 	use(ann, "Item1", ahead)
 	use(ann, "Item2", ahead)
 	check("what is not finished or not with them does nothing", #events(ann) == 0)

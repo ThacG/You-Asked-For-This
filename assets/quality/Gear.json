@@ -6966,121 +6966,229 @@
     }
    ]
   },
-  "GearClauseFeather": {
-   "picture": "Concept_Effect_GearClause_A.png",
-   "class": "small",
-   "most": 2000,
-   "turn": 0,
-   "hangs": true,
-   "box": [
-    0.04297,
-    0.04861,
-    0.39844,
-    0.19444
-   ]
-  },
-  "GearClauseRim": {
-   "picture": "Concept_Effect_GearClause_A.png",
-   "class": "small",
-   "most": 1000,
-   "turn": 0,
-   "hangs": true,
-   "box": [
-    0.04297,
-    0.04861,
-    0.39844,
-    0.19444
-   ]
-  },
-  "GearClauseCover": {
-   "picture": "Concept_Effect_GearClause_A.png",
-   "class": "normal",
-   "most": 6000,
-   "turn": 0,
-   "hangs": true,
-   "box": [
-    0.1875,
-    0.11111,
-    0.40625,
-    0.41667
-   ]
-  },
   "GearClauseSeal": {
-   "picture": "Concept_Effect_GearClause_A.png",
+   "picture": "Concept_Effect_GearClause_B.png",
    "class": "normal",
    "most": 5000,
    "turn": 0,
    "hangs": true,
    "box": [
-    0.39062,
-    0.09722,
-    0.58203,
-    0.44444
-   ]
-  },
-  "GearClauseRibbon": {
-   "picture": "Concept_Effect_GearClause_A.png",
-   "class": "small",
-   "most": 1000,
-   "turn": 0,
-   "hangs": true,
-   "box": [
-    0.30859,
-    0.31944,
-    0.39844,
-    0.49306
+    0.46875,
+    0.30278,
+    0.53281,
+    0.40972
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 9.0,
+      "detail": 9.0,
+      "surface": 9.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "The back is plain"
+     ],
+     "stamp": "02f6a792e49d"
+    },
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.4,
+      "match": 9.2,
+      "detail": 9.0,
+      "surface": 9.0,
+      "clean": 9.1
+     },
+     "faults": [
+      "The sign is flat from the side"
+     ],
+     "stamp": "a45202a105c5"
+    }
    ]
   },
   "GearClauseBand": {
-   "picture": "Concept_Effect_GearClause_A.png",
-   "class": "small",
-   "most": 1000,
-   "turn": 0,
-   "hangs": true,
-   "box": [
-    0.39062,
-    0.47222,
-    0.60938,
-    0.77778
-   ]
-  },
-  "GearClauseRoll": {
-   "picture": "Concept_Effect_GearClause_A.png",
+   "picture": "Concept_Effect_GearClause_B.png",
    "class": "small",
    "most": 1500,
    "turn": 0,
    "hangs": true,
    "box": [
-    0.375,
-    0.81944,
-    0.5625,
-    0.91667
+    0.39844,
+    0.63194,
+    0.59375,
+    0.73611
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 9.0,
+      "detail": 8.5,
+      "surface": 9.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "The print is coarse from close by"
+     ],
+     "stamp": "6fb8ad0953b9"
+    },
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.9,
+      "match": 8.6,
+      "detail": 8.9,
+      "surface": 8.7,
+      "clean": 8.9
+     },
+     "faults": [
+      "Every eighth has the same words"
+     ],
+     "stamp": "1ac911677914"
+    },
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.9,
+      "match": 8.6,
+      "detail": 8.9,
+      "surface": 8.7,
+      "clean": 8.9
+     },
+     "faults": [
+      "Every eighth has the same words"
+     ],
+     "stamp": "5e050f9b6aae"
+    },
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.9,
+      "match": 8.6,
+      "detail": 8.9,
+      "surface": 8.7,
+      "clean": 8.9
+     },
+     "faults": [
+      "Every eighth has the same words"
+     ],
+     "stamp": "17740b76c76b"
+    },
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.9,
+      "match": 8.6,
+      "detail": 8.9,
+      "surface": 8.7,
+      "clean": 8.9
+     },
+     "faults": [
+      "Every eighth has the same words"
+     ],
+     "stamp": "dac1e5d06fa4"
+    },
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.9,
+      "match": 8.6,
+      "detail": 8.9,
+      "surface": 8.7,
+      "clean": 8.9
+     },
+     "faults": [
+      "Every eighth has the same words"
+     ],
+     "stamp": "3911d85a31d6"
+    }
    ]
   },
   "GearClausePen": {
-   "picture": "Concept_Effect_GearClause_A.png",
+   "picture": "Concept_Effect_GearClause_B.png",
    "class": "normal",
    "most": 3000,
    "turn": 0,
    "hangs": true,
    "box": [
-    0.69141,
-    0.40278,
-    0.78125,
-    0.55556
+    0.39844,
+    0.63194,
+    0.59375,
+    0.73611
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 9.0,
+      "detail": 9.0,
+      "surface": 9.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "No maker's mark on the clip"
+     ],
+     "stamp": "e63a14750765"
+    }
    ]
   },
   "GearClauseWorn": {
-   "picture": "Concept_Effect_GearClause_A.png",
+   "picture": "Concept_Effect_GearClause_B.png",
    "class": "normal",
    "most": 6000,
    "turn": 0,
    "hangs": true,
    "box": [
-    0.375,
-    0.09722,
-    0.58203,
-    0.5
+    0.46875,
+    0.30278,
+    0.53281,
+    0.40972
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.5,
+      "detail": 8.5,
+      "surface": 9.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "The strap is simple"
+     ],
+     "stamp": "78fe08af652e"
+    },
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.2,
+      "match": 8.8,
+      "detail": 8.9,
+      "surface": 8.8,
+      "clean": 8.9
+     },
+     "faults": [
+      "The print on the roll is coarse"
+     ],
+     "stamp": "1de9e085fa07"
+    }
    ]
   },
   "GearNoticeBoard": {
@@ -7146,6 +7254,276 @@
     0.54861,
     0.52734,
     0.61111
+   ]
+  },
+  "GearClauseWingArmR": {
+   "picture": "Concept_Effect_GearClause_B.png",
+   "class": "normal",
+   "most": 8000,
+   "turn": 0,
+   "hangs": true,
+   "box": [
+    0.53906,
+    0.22917,
+    0.75,
+    0.43056
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 9.1,
+      "detail": 9.2,
+      "surface": 9.1,
+      "clean": 9.0
+     },
+     "faults": [
+      "The bare arm shows as a smooth strip along the upper edge"
+     ],
+     "stamp": "66aca4ab551b"
+    }
+   ]
+  },
+  "GearClauseWingArmL": {
+   "picture": "Concept_Effect_GearClause_B.png",
+   "class": "normal",
+   "most": 8000,
+   "turn": 0,
+   "hangs": true,
+   "box": [
+    0.25781,
+    0.22917,
+    0.46875,
+    0.43056
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 9.1,
+      "detail": 9.2,
+      "surface": 9.1,
+      "clean": 9.0
+     },
+     "faults": [
+      "The bare arm shows as a smooth strip along the upper edge"
+     ],
+     "stamp": "77e6588266c3"
+    }
+   ]
+  },
+  "GearClauseWingHandR": {
+   "picture": "Concept_Effect_GearClause_B.png",
+   "class": "normal",
+   "most": 8000,
+   "turn": 0,
+   "hangs": true,
+   "box": [
+    0.64062,
+    0.0,
+    0.99219,
+    0.40278
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 9.1,
+      "detail": 9.2,
+      "surface": 9.2,
+      "clean": 9.0
+     },
+     "faults": [
+      "The bare arm shows as a smooth strip along the upper edge"
+     ],
+     "stamp": "fbe0f189fa1f"
+    }
+   ]
+  },
+  "GearClauseWingHandL": {
+   "picture": "Concept_Effect_GearClause_B.png",
+   "class": "normal",
+   "most": 8000,
+   "turn": 0,
+   "hangs": true,
+   "box": [
+    0.01172,
+    0.0,
+    0.36719,
+    0.40278
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 9.1,
+      "detail": 9.2,
+      "surface": 9.2,
+      "clean": 9.0
+     },
+     "faults": [
+      "The bare arm shows as a smooth strip along the upper edge"
+     ],
+     "stamp": "03105309a076"
+    }
+   ]
+  },
+  "GearClauseTrimArmR": {
+   "picture": "Concept_Effect_GearClause_B.png",
+   "class": "small",
+   "most": 3000,
+   "turn": 0,
+   "hangs": true,
+   "box": [
+    0.53906,
+    0.22917,
+    0.75,
+    0.43056
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.8,
+      "match": 8.7,
+      "detail": 8.8,
+      "surface": 8.8,
+      "clean": 8.9
+     },
+     "faults": [
+      "The leaves are short, in the picture they curl further"
+     ],
+     "stamp": "10fd707d90a4"
+    }
+   ]
+  },
+  "GearClauseTrimArmL": {
+   "picture": "Concept_Effect_GearClause_B.png",
+   "class": "small",
+   "most": 3000,
+   "turn": 0,
+   "hangs": true,
+   "box": [
+    0.25781,
+    0.22917,
+    0.46875,
+    0.43056
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.8,
+      "match": 8.7,
+      "detail": 8.8,
+      "surface": 8.8,
+      "clean": 8.9
+     },
+     "faults": [
+      "The leaves are short, in the picture they curl further"
+     ],
+     "stamp": "379ca19d3a81"
+    }
+   ]
+  },
+  "GearClauseTrimHandR": {
+   "picture": "Concept_Effect_GearClause_B.png",
+   "class": "small",
+   "most": 3000,
+   "turn": 0,
+   "hangs": true,
+   "box": [
+    0.64062,
+    0.0,
+    0.99219,
+    0.40278
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.8,
+      "match": 8.7,
+      "detail": 8.8,
+      "surface": 8.8,
+      "clean": 8.9
+     },
+     "faults": [
+      "The leaves are short, in the picture they curl further"
+     ],
+     "stamp": "f8124cca95a4"
+    }
+   ]
+  },
+  "GearClauseTrimHandL": {
+   "picture": "Concept_Effect_GearClause_B.png",
+   "class": "small",
+   "most": 3000,
+   "turn": 0,
+   "hangs": true,
+   "box": [
+    0.01172,
+    0.0,
+    0.36719,
+    0.40278
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.8,
+      "match": 8.7,
+      "detail": 8.8,
+      "surface": 8.8,
+      "clean": 8.9
+     },
+     "faults": [
+      "The leaves are short, in the picture they curl further"
+     ],
+     "stamp": "b1c010dd9445"
+    }
+   ]
+  },
+  "GearClauseRing": {
+   "picture": "Concept_Effect_GearClause_B.png",
+   "class": "small",
+   "most": 3000,
+   "turn": 0,
+   "hangs": true,
+   "box": [
+    0.375,
+    0.07639,
+    0.62109,
+    0.34028
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 9.0,
+      "detail": 8.8,
+      "surface": 8.6,
+      "clean": 9.0
+     },
+     "faults": [
+      "From afar the smallest lines are lost"
+     ],
+     "stamp": "9deeac34edee"
+    }
    ]
   }
  }
