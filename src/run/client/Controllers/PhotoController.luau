@@ -185,6 +185,13 @@ local function rebuild(holder: Frame | SurfaceGui, eye: CFrame, at: Vector3, fie
 	return frame
 end
 
+local function empty() -- the scale of the card stays
+	local old = card:FindFirstChild("Paper")
+	if old then
+		old:Destroy()
+	end
+end
+
 -- The card slides out with whatever was really on it, also when that is a wall.
 local function develop(detail: any)
 	local now = taken
@@ -194,18 +201,18 @@ local function develop(detail: any)
 	end
 	local new = now :: Print
 	new.n = detail.n
-	card:ClearAllChildren()
-	local paper = Kit.box(card, 0, 0, 190, 196, Kit.PAPER, 5)
-	Ui.make("UIStroke", { Color = Hardware.INK, Thickness = 2.5 }, paper)
-	local well = Kit.box(paper, 10, 10, 170, 120, Hardware.INK)
+	empty()
+	local paper = Hardware.paper(card, 0, 0, 190, 196)
+	local well = Kit.box(paper, 10, 10, 170, 120, Hardware.INK, 4)
+	well.ZIndex = 4
 	well.ClipsDescendants = true
 	local label = Ui.make("ImageLabel", { Name = "Picture", Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1, ScaleType = Enum.ScaleType.Crop, Image = new.image or "", ZIndex = 2 }, well)
 	new.label, new.holder = label, well
 	local words = RunText.Photos[detail.v] or RunText.Photos.Good
 	local good = detail.v == "Good"
-	Kit.text(paper, words[1], 10, 134, 170, 26, 21, if good then Color3.fromHex("17694A") else Color3.fromHex("A32018"), Enum.TextXAlignment.Center)
+	Kit.text(paper, words[1], 10, 134, 170, 26, 21, if good then Color3.fromHex("17694A") else Color3.fromHex("A32018"), Enum.TextXAlignment.Center).ZIndex = 4
 	local small = Kit.text(paper, words[2], 10, 158, 170, 32, 14, Kit.SLATE, Enum.TextXAlignment.Center, Kit.BOLD)
-	small.TextWrapped = true
+	small.TextWrapped, small.ZIndex = true, 4
 	Sfx.play("PhotoPrint", 0.5)
 	card.Visible = false
 	Ui.show(card, UDim2.new(0, 14, 0.52, 0), true, Vector2.new(-60, 0))
@@ -217,7 +224,7 @@ local function develop(detail: any)
 	task.delay(SHOWN, function()
 		if label.Parent then -- no newer card came
 			card.Visible = false
-			card:ClearAllChildren()
+			empty()
 		end
 	end)
 end

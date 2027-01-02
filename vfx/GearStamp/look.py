@@ -257,7 +257,7 @@ class Shot:
             n = np.cross(side[i], along[i]); n = n / max(np.linalg.norm(n), 1e-6)
             k = float(t[i, 0])
             clear = np.interp(k, [0, .5, 1], one["clear"])
-            self.later.append((np.linalg.norm(p.mean(0) - self.at) - 1, 50, lambda p=p, uv=uv, n=n, clear=clear: self.quad(p, uv, n, (1, 1, 1), picture=one["art"], clear=clear, tint=np.array(one["color"]) if "colors" not in one else np.array([np.interp(k, [0, .25, .5, .75, 1], [c[j] for c in one["colors"]]) for j in range(3)]), write=False, two=True, push=.3, lit=one["lit"])))
+            self.later.append((np.linalg.norm(p.mean(0) - self.at) - 1, 50, lambda p=p, uv=uv, n=n, clear=clear, k=k: self.quad(p, uv, n, (1, 1, 1), picture=one["art"], clear=clear, tint=np.array(one["color"]) if "colors" not in one else np.array([np.interp(k, [0, .25, .5, .75, 1], [c[j] for c in one["colors"]]) for j in range(3)]), write=False, two=True, push=.3, lit=one["lit"])))
 
     def particle(self, one):
         if one["size"] < .01 or one["clear"] > .99:

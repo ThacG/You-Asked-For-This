@@ -132,8 +132,11 @@ def frame8():
     trestle(8, 2, False)
     for k in range(4):
         with at((0, 0, 0), (0, 0, 90 * k)):
-            for a, z in ((-1, .35), (1, 7.65)):
-                stud(a * 1.5, -1.96, z, .24, STD_, 4)
+            for a in SIDES:
+                for z in (.38, 7.62):                              # a block at every corner, with a bolt through it
+                    if a > 0:
+                        box((a * 1.56, -1.56, z), (.98, .98, .76), WB, .07, seg=1)
+                    stud(a * 1.56, -2.05, z, .2, STD_, 6)
 
 
 def skirt():
@@ -265,7 +268,7 @@ def station():
         sweep([(x, -3.4, 13.8), (x, -3.4, 11.1)], .07, IOT, 4, caps=False)
         lathe([(1.0, 10.2), (.95, 10.32), (.45, 10.75), (.2, 11.15), (0, 11.2)], T_, (x, -3.4, 0), n=12, angle=50)
         lathe([(.9, 10.28), (.3, 10.7)], CL_, (x, -3.4, 0), n=12, inside=True)
-        lathe([(0, 9.85), (.3, 10.0), (.34, 10.25), (.2, 10.6)], LAMPM, (x, -3.4, 0), n=8, angle=80)
+        lathe([(0, 9.85), (.3, 10.0), (.34, 10.25), (.2, 10.6)], [CORE, LAMPM, LAMPM], (x, -3.4, 0), n=8, angle=80)
     for a, b in ((-13.4, -4.6), (-4.6, 4.4), (4.4, 13.4)):    # a railing behind the track
         for z in (1.7, 3.3):
             sweep([(a, 8.5, z), (b, 8.5, z)], .16, R_, 6, caps=False)

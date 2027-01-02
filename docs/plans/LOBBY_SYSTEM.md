@@ -263,7 +263,7 @@ Take an ID out of `Shop.Waiting` once it can be seen or felt. Nothing in that li
 
 ### Keys
 
-Nothing names a key or a button in code. `src/common/client/Keys.luau` knows what each player has chosen: `Keys.attach(action, "KeyDrop")` for an InputAction, `Keys.code("PadDrop")` to compare, `Keys.name` and `Keys.sign` for labels, `Keys.follow(draw)` to draw them again. Prompts keep E, F and R and X, Y and B on the server, every client puts its own there. A setting of the kind Key is for keyboards, Pad for controllers and Spot for a thumb button, which `Thumbs.place` puts where it belongs and `ThumbView` moves. To add one: a line in `Settings.List`. A controller has 13 buttons to choose from and each has exactly one job, so a new action there has to share one.
+Nothing names a key or a button in code. `src/common/client/Keys.luau` knows what each player has chosen: `Keys.attach(action, "KeyDrop")` for an InputAction, `Keys.code("PadDrop")` to compare, `Keys.name` and `Keys.sign` for labels, `Keys.follow(draw)` to draw them again. Prompts keep E, F and R and X, Y and B on the server, every client puts its own there. A setting of the kind Key is for keyboards, Pad for controllers and Spot for a thumb button, which `Thumbs.place` puts where it belongs and `ThumbView` moves. Layout is where the other parts of the run screen lie, see [move the screen](../art/UI_STYLE.md#move-the-screen). To add one: a line in `Settings.List`. A controller has 13 buttons to choose from and each has exactly one job, so a new action there has to share one.
 
 Items and abilities: Z, B, V and H on a keyboard, held to aim and let go to use. On a controller the button that raises the camera is held (`PadAim`), and then L1, R1, R2 and R3 stand for the four slots. On a phone the slots themselves are pressed. `GearController` does all of it. In Studio the Workspace attribute `DevGear` fills the slots, such as `BubbleWrap,GrapplingStapler:3,Overtime,Stamp:2`.
 
@@ -287,6 +287,7 @@ Items and abilities: Z, B, V and H on a keyboard, held to aim and let go to use.
 | Text | lobby `Ui.fit` and `Kit.fit` (`scale.Scale` times `Settings.TextScale[...]`, but never wider than the screen) |
 | Compass | run `CompassController` draw() |
 | Hints | run `HudController`: the line with tips. Warnings and problems stay. |
+| ScreenTouch, ScreenKeys | run `Layer`, written by `ThumbView`. No rows of their own: one row in Comfort opens the editor |
 | Mouse | both: `UserInputService.MouseDeltaSensitivity = value / 100` |
 | Pad | run `CameraController` eyes(): turn the camera by the right stick times `(value - 100) / 100` on top of Roblox's own |
 | Sprint, Sneak | run `GaitController` bind(): with `Toggle`, `hold.Pressed` calls toggle(name) and `hold.Released` does nothing |

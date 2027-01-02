@@ -259,11 +259,11 @@ Graphics, Calm and No flashes in the settings change the effects at once. A save
 
 ## Adding something
 
-- **An item:** one row in `Items.General` with a value inside its rarity. Add its model to the list above.
-- **A place:** six rows in `Items.Places`, one per rarity, each with another trait: Fragile, Loud, Heavy, Roll, Glow and Treasure. The id is the place and the trait. tests/items.luau fails until all six are there. Its Treasure also needs a catch in Treasures.luau.
+- **An item:** one row in `Items.General` with a value inside its rarity. Add its model to the list above. It also needs a row in LootLife.luau, which says what it does, see [LOOT.md](LOOT.md).
+- **A place:** six rows in `Items.Places`, one per rarity, each with another trait: Fragile, Loud, Heavy, Roll, Glow and Treasure. The id is the place and the trait. tests/items.luau fails until all six are there. Its Treasure also needs a catch in Treasures.luau. Its epic one needs a row in LootLife.luau.
 - **A mutation:** one row in `Mutations.List`. A surface goes into `SKINS`, an effect into `FX` in MutationLook.luau. If it should be more likely somewhere, give it a tag from `Causes`.
 
-Then run `sh scripts/luau/test.sh items treasures ages`.
+Then run `sh scripts/luau/test.sh items treasures loot-life ages`.
 
 ## Looking at it in Studio
 

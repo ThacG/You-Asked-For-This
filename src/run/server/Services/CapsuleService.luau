@@ -3,6 +3,7 @@
 -- The capsule never moves in the run server. Contract maps are placed in front of its door.
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local CollectionService = game:GetService("CollectionService")
 local TweenService = game:GetService("TweenService")
 
 local Capsules = require(ReplicatedStorage.Common.Capsules)
@@ -74,7 +75,7 @@ local function label(on: BasePart, face: Enum.NormalId, text: string, color: Col
 	local words = Instance.new("TextLabel")
 	words.Name, words.Size, words.BackgroundTransparency = "Words", UDim2.fromScale(1, 1), 1
 	words.Text, words.TextColor3, words.TextScaled = text, color, true
-	words.FontFace = Font.new("rbxasset://fonts/families/BuilderSans.json", Enum.FontWeight.ExtraBold)
+	words.FontFace = Font.new("rbxasset://fonts/families/LuckiestGuy.json") -- as on the screen
 	words.Parent, gui.Parent = gui, on
 	local inset = Instance.new("UIPadding")
 	inset.PaddingLeft, inset.PaddingRight, inset.PaddingTop, inset.PaddingBottom = UDim.new(0.06, 0), UDim.new(0.06, 0), UDim.new(0.08, 0), UDim.new(0.08, 0)
@@ -131,6 +132,7 @@ local function doors(model: Model)
 		local shut = CFrame.new(x * door.X / 4, door.Y / 2, HALF.Z + WALL / 2)
 		local panel = part(model, "Door", Vector3.new(door.X / 2, door.Y, WALL * 0.6), shut, COLORS.metal, { Material = Enum.Material.Metal })
 		dress(model, "CapDoor", CFrame.new(x * door.X / 4, 0, HALF.Z + WALL / 2), panel)
+		CollectionService:AddTag(panel, "Glide")
 		table.insert(list, { part = panel, shut = ORIGIN * shut, open = ORIGIN * shut * CFrame.new(x * (door.X / 2 - 0.1), 0, 0) })
 	end
 	return list

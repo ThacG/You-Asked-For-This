@@ -986,7 +986,7 @@
  "QueueRibbon": {
   "size": [
    8.0,
-   0.2,
+   0.6,
    1.0
   ],
   "solid": [
@@ -995,7 +995,7 @@
     0,
     0.5,
     8.0,
-    0.2,
+    0.6,
     1.0
    ]
   ],
@@ -1115,6 +1115,90 @@
   "weight": "Firm",
   "material": "Wood",
   "colour": "3F8FB5",
+  "hides": false
+ },
+ "SignRide": {
+  "size": [
+   12.0,
+   1.0,
+   3.1
+  ],
+  "solid": [
+   [
+    0,
+    0,
+    1.55,
+    12.0,
+    1.0,
+    3.1
+   ]
+  ],
+  "weight": "Light",
+  "material": "Wood",
+  "colour": "6E1C1E",
+  "hides": false
+ },
+ "SignLong": {
+  "size": [
+   14.0,
+   1.0,
+   2.5
+  ],
+  "solid": [
+   [
+    0,
+    0,
+    1.25,
+    14.0,
+    1.0,
+    2.5
+   ]
+  ],
+  "weight": "Light",
+  "material": "Wood",
+  "colour": "6E1C1E",
+  "hides": false
+ },
+ "SignPrize": {
+  "size": [
+   18.0,
+   1.0,
+   3.0
+  ],
+  "solid": [
+   [
+    0,
+    0,
+    1.5,
+    18.0,
+    1.0,
+    3.0
+   ]
+  ],
+  "weight": "Light",
+  "material": "Wood",
+  "colour": "6E1C1E",
+  "hides": false
+ },
+ "BellLamp": {
+  "size": [
+   2.0,
+   2.0,
+   2.0
+  ],
+  "solid": [
+   [
+    0,
+    0,
+    1.0,
+    2.0,
+    2.0,
+    2.0
+   ]
+  ],
+  "weight": "Light",
+  "material": "Metal",
+  "colour": "D9A93A",
   "hides": false
  }
 }

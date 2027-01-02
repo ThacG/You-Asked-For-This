@@ -75,7 +75,7 @@ def hall():
             sweep([(x, y, 15.4), (x, y, 12.9)], .09, IOT, 4, caps=False)
             lathe([(1.35, 11.9), (1.28, 12.05), (.55, 12.6), (.22, 13.1), (0, 13.15)], R_, (x, y, 0), n=10, angle=50)
             lathe([(1.22, 12.0), (.4, 12.5)], CL_, (x, y, 0), n=10, inside=True)
-            lathe([(0, 11.5), (.4, 11.65), (.46, 12.0), (.28, 12.4)], LAMPM, (x, y, 0), n=8, angle=80)
+            lathe([(0, 11.5), (.4, 11.65), (.46, 12.0), (.28, 12.4)], [CORE, LAMPM, LAMPM], (x, y, 0), n=8, angle=80)
     # the kerb, red and cream blocks with rubber on top, open in the middle of every side
     def kerb(x0, x1, y, turn_):
         with at((0, 0, 0), (0, 0, turn_)):

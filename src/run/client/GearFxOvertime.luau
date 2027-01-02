@@ -1,32 +1,87 @@
 --!strict
--- Overtime, see vfx/GearOvertime/BRIEF.md. The punch of the card is an event. Running and panting hang on the attributes OverFrom, OverUntil
--- and PantUntil of the player, so that somebody who comes later sees the rest of it. Moment 0 is when the speed comes.
+-- Overtime, see vfx/GearOvertime/BRIEF.md: the midnight oil burns on the back of whoever works late. The punch of the card is an event.
+-- Running and panting hang on the attributes OverFrom, OverUntil and PantUntil of the player, so that somebody who comes later sees the rest
+-- of it. Moment 0 is when the speed comes. Every piece is made once and used again. Only looks.
+local Lighting: Lighting? = nil
+pcall(function() -- not on the pretend client of the tests
+	Lighting = game:GetService("Lighting")
+end)
 local Players = game:GetService("Players")
+local RunService = game:GetService("RunService")
 
 local Client = script.Parent
-local Common = game:GetService("ReplicatedStorage"):WaitForChild("Common")
-local Art = require(Common:WaitForChild("Art"))
 local Fx = require(Client:WaitForChild("GearFx"))
+local Poses = require(Client:WaitForChild("Poses"))
 
 local GearFxOvertime = {}
 
-local V = Vector3.new
-local UP = Vector3.yAxis
-local BRASS, IVORY = Color3.fromHex("C8952F"), Color3.fromHex("FFF1D2")
-local NODES, LONG = 4, 14 -- points of a tape besides the shoulder, and its length in studs at full speed
-local PANT = 4.2 -- seconds after the end until the last chad has gone
-local span, soft, out, over, keys = Fx.span, Fx.soft, Fx.out, Fx.over, Fx.keys
+local V, CF, A, N, S, K = Vector3.new, CFrame.new, CFrame.Angles, NumberRange.new, NumberSequence.new, NumberSequenceKeypoint.new
+local UP, FLAT, WHITE = Vector3.yAxis, Vector3.new(1, 0, 1), Color3.new(1, 1, 1)
+local BRASS, IVORY, GREY = Color3.fromHex("C8952F"), Color3.fromHex("FFF1D2"), Color3.fromHex("CFCBD8")
+local LONG = 15 -- studs, the longest lock in the last hour
+local STEP, COOLS = 4.5, 1.9 -- of one piece of the track, and the seconds until it is dark
+local LOCKS = { "OverLockA", "OverLockB", "OverLockC" }
+local span, soft, out, over, keys, roll = Fx.span, Fx.soft, Fx.out, Fx.over, Fx.keys, Fx.roll
 
 GearFxOvertime.Sound = function(_: string, _: Vector3, _: number, _: number) end -- set by GearShow
 GearFxOvertime.Step = function(_: number) end -- the hand of the own eyes pumps along, set by GearShow
 
-type Tape = { side: number, long: number, nodes: { Vector3 }, old: { Vector3 }, near: Beam, far: Beam, a: Attachment, b: Attachment, c: Attachment, cut: number }
+-- Thrown forward, arms back like the tail of a kite. And afterwards: hanging from the own shoulders
+local RUNS = { Root = A(-0.34, 0, 0), Waist = A(-0.2, 0, 0), Neck = A(0.42, 0, 0) } :: Poses.Pose
+local ARMS = { LeftShoulder = A(-1.15, 0, -0.34), RightShoulder = A(-1.15, 0, 0.34), LeftElbow = A(0.12, 0, 0), RightElbow = A(0.12, 0, 0) } :: Poses.Pose
+local PANTS = { Waist = A(-0.62, 0, 0), Neck = A(-0.12, 0, 0) } :: Poses.Pose
+local HANGS = { LeftShoulder = A(0.62, 0, 0.06), RightShoulder = A(0.62, 0, -0.06), LeftElbow = A(0.12, 0, 0), RightElbow = A(0.12, 0, 0) } :: Poses.Pose
+
+-- The colours ----------------------------------------------------------------------------------------------------------------------------------
+-- Of the three hours, from the root of a lock to its tip. night: the dark tongues behind the fire. heart: the short bright ones.
+local HOURS = {
+	fire = { { "FFE2A0", "FF8A32", "4A2A86" }, { "FFF3C4", "FFBE3C", "6A3A90" }, { "E6FAFF", "2E9CFF", "1E1C86" } },
+	night = { { "6A3A7A", "33237A", "140F3C" }, { "7C4A7E", "3C2A88", "171142" }, { "3C5CC8", "1E2A92", "0C0E3E" } },
+	heart = { { "FFF6DC", "FFC870", "FF8A32" }, { "FFFCEC", "FFE38C", "FFB83C" }, { "FFFFFF", "A8E6FF", "3AA4FF" } },
+} :: { [string]: { { any } } }
+for _, hours in HOURS do
+	for _, row in hours do
+		for i, hex in row do
+			row[i] = Color3.fromHex(hex)
+		end
+	end
+end
+local tones: { [string]: { [number]: ColorSequence } } = { fire = {}, night = {}, heart = {} }
+local function tone(kind: string, hour: number): ColorSequence -- hour: 0 to 2, in between it is mixed. Each mix is made once
+	local nth = math.floor(hour * 10 + 0.5)
+	local known = tones[kind][nth]
+	if not known then
+		local from = math.clamp(nth // 10, 0, 1)
+		local a, b, u = HOURS[kind][from + 1], HOURS[kind][from + 2], nth / 10 - from
+		local function mix(i: number): Color3
+			return a[i]:Lerp(b[i], u)
+		end
+		known = ColorSequence.new({ ColorSequenceKeypoint.new(0, mix(1)), ColorSequenceKeypoint.new(0.3, mix(2)), ColorSequenceKeypoint.new(1, mix(3)) })
+		tones[kind][nth] = known
+	end
+	return known
+end
+local clears: { [number]: NumberSequence } = {}
+local function clear(much: number): NumberSequence
+	local nth = math.floor(math.clamp(much, 0, 1) * 20 + 0.5)
+	clears[nth] = clears[nth] or S(nth / 20)
+	return clears[nth]
+end
 
 local function root(player: Player): BasePart?
 	return player.Character and player.Character:FindFirstChild("HumanoidRootPart") :: BasePart?
 end
 local function title(player: Player): string
 	return `Overtime {player.UserId}`
+end
+local SPARK = { LightInfluence = 0, LightEmission = 0.85, Brightness = 2, Orientation = Enum.ParticleOrientation.VelocityParallel, Rotation = N(90, 90) } :: { [string]: any }
+local function sparks(on: Instance, color: Color3, props: { [string]: any }): ParticleEmitter
+	local all = table.clone(SPARK)
+	all.Color = color
+	for key, value in props do
+		all[key] = value
+	end
+	return Fx.emitter(on, "ConflictSpark", all)
 end
 
 -- The clock that is not there -----------------------------------------------------------------------------------------------------------
@@ -39,7 +94,6 @@ function GearFxOvertime.Cast(event: any)
 	end
 	local pace = math.max(0.1, event.when - (event.from or event.when - 0.35)) / 0.35
 	local clock: Fx.Model, card: Fx.Model, scale: number
-	local held: { ParticleEmitter } = {}
 	local cast: Fx.Cast
 	local own = Fx.own(player)
 	cast = Fx.start(`Clock {player.UserId}`, event.when, 0.55, function(t)
@@ -58,306 +112,537 @@ function GearFxOvertime.Cast(event: any)
 			card = Fx.model(cast, "GearCard") or Fx.plain(cast, { { "Card", V(0.7, 1.1, 0.06), V(0, 0.55, 0), IVORY, nil } }, V(0.7, 1.1, 0.06))
 		end
 		-- In front of the chest, a little to the right, so that the own eyes see it too. It is knocked down, jumps and is gone
-		local base = now.CFrame * CFrame.new(if own then 1.5 else 1.2, if own then -0.7 else -0.3, -3.1) * CFrame.Angles(0, math.pi + 0.35, 0)
+		local base = now.CFrame * CF(if own then 1.5 else 1.2, if own then -0.7 else -0.3, -3.1) * A(0, math.pi + 0.35, 0)
 		local size = over(span(u, -0.35, -0.24), 1.6) * (1 - soft(span(u, 0.06, 0.26)))
 		local high = size * keys(u, { -0.21, 1, -0.18, 0.66, -0.11, 1.14, -0.06, 1 })
-		Fx.pose(clock, base * CFrame.Angles(0, 0, keys(u, { -0.21, 0, -0.18, 0.1, -0.1, -0.04, 0, 0, 0.1, 0.5 })) * CFrame.new(0, 2.2 * span(u, 0.04, 0.26) ^ 2, 0), math.max(size, 0.02) * scale, math.max(high, 0.02) * scale)
+		Fx.pose(clock, base * A(0, 0, keys(u, { -0.21, 0, -0.18, 0.1, -0.1, -0.04, 0, 0, 0.1, 0.5 })) * CF(0, 2.2 * span(u, 0.04, 0.26) ^ 2, 0), math.max(size, 0.02) * scale, math.max(high, 0.02) * scale)
 		local drop = span(u, -0.32, -0.21) ^ 2
-		Fx.pose(card, base * CFrame.new(0, (if own then 1.35 else 1.9) * (1 - drop) + (if own then 0.7 else 1), 0), if u < -0.16 then 0.8 else 0.01, if u < -0.16 then 0.8 else 0.01)
+		Fx.pose(card, base * CF(0, (if own then 1.35 else 1.9) * (1 - drop) + (if own then 0.7 else 1), 0), if u < -0.16 then 0.8 else 0.01, if u < -0.16 then 0.8 else 0.01)
 		Fx.beat(cast, u, -0.35, "punch", function()
 			GearFxOvertime.Sound("OtPunch", now.Position, 0.6, 40)
 		end)
-		Fx.beat(cast, u, -0.21, "chads", function() -- little round bits, all to one side
-			Fx.throw(Fx.spot(cast, base * CFrame.new(1, 1, 0) * CFrame.Angles(0, 0, -0.9)), "GearScrap", 10, { EmissionDirection = Enum.NormalId.Top, Speed = NumberRange.new(5, 15), SpreadAngle = Vector2.new(24, 24), Acceleration = UP * -45, Lifetime = NumberRange.new(0.35, 0.7), Size = NumberSequence.new(0.34, 0.22) })
+		Fx.beat(cast, u, -0.21, "sparks", function() -- all to one side
+			sparks(Fx.spot(cast, base * CF(0, 1.1, 0) * A(0, 0, -0.9)), HOURS.heart[1][2], { EmissionDirection = Enum.NormalId.Top, Speed = if own then N(3, 7) else N(7, 20), SpreadAngle = Vector2.new(26, 26), Acceleration = UP * -40, Lifetime = N(0.2, 0.5), Size = Fx.swell(0.3, 0.7, 0, 0.2) }):Emit(Fx.few(if own then 6 else 12))
 		end)
-		Fx.beat(cast, u, -0.20, "inhale", function() -- the floor draws a breath: scraps slide to the heels
+		Fx.beat(cast, u, -0.20, "inhale", function()
 			GearFxOvertime.Sound("OtInhale", now.Position, 0.4, 40)
-			local feet = now.Position - UP * 2.7
-			for i = 0, 5 do
-				local turn = i * math.pi / 3 + cast.seed
-				local way = V(math.sin(turn), 0, math.cos(turn))
-				table.insert(held, Fx.throw(Fx.spot(cast, CFrame.lookAlong(feet + way * 6.2, -way)), if i % 2 == 0 then "GearScrap" else "GearToner", 1, { Color = if i % 2 == 0 then Color3.new(1, 1, 1) else Color3.fromHex("8A8378"), EmissionDirection = Enum.NormalId.Front, Speed = NumberRange.new(24, 32), SpreadAngle = Vector2.new(8, 2), Lifetime = NumberRange.new(0.2, 0.24), Size = NumberSequence.new(0.5, 1) }))
-			end
 		end)
-		for _, item in held do -- and then it holds it
-			item.TimeScale = if u > -0.1 and u < 0 then 0 else 1
-		end
 	end)
 end
 
--- The run and what comes after -------------------------------------------------------------------------------------------------------------
+-- One lock of fire --------------------------------------------------------------------------------------------------------------------------
 
-local function tape(cast: Fx.Cast, side: number, long: number): Tape
-	local a, b, c = Fx.spot(cast, CFrame.new()), Fx.spot(cast, CFrame.new()), Fx.spot(cast, CFrame.new())
-	return {
-		side = side, long = long, nodes = {}, old = {}, a = a, b = b, c = c, cut = 0,
-		near = Fx.beam(cast, "GearTape", a, b, { FaceCamera = false, TextureMode = Enum.TextureMode.Wrap, TextureLength = 4.4, Width0 = 1.0, Width1 = 1.5, Segments = 14, LightInfluence = 0.35 }),
-		far = Fx.beam(cast, "GearTapeEnd", b, c, { FaceCamera = false, Width0 = 1.5, Width1 = 1.7, Segments = 14, LightInfluence = 0.35 }),
-	}
+type Lock = { beam: Beam, a: Attachment, b: Attachment, kind: string, home: Vector3, fan: Vector3, long: number, wide: number, phase: number, size: number, goal: number, due: number, nth: number, from: Vector3?, to: Vector3?, hour: ColorSequence?, fade: NumberSequence? }
+local LOOKS = {
+	fire = { LightInfluence = 0, LightEmission = 0.35, Brightness = 1.55, ZOffset = 0.1 },
+	night = { LightInfluence = 0.2, LightEmission = 0, Brightness = 1, ZOffset = -0.5 },
+	heart = { LightInfluence = 0, LightEmission = 0.7, Brightness = 1.7, ZOffset = 0.45 },
+} :: { [string]: { [string]: any } }
+local function lock(cast: Fx.Cast, kind: string, i: number, segments: number): Lock
+	local a, b = Fx.spot(cast, CF()), Fx.spot(cast, CF())
+	local beam = Fx.beam(cast, LOCKS[i % 3 + 1], a, b, LOOKS[kind])
+	beam.Segments, beam.Enabled, beam.Width0, beam.Width1 = segments, false, 0, 0
+	return { beam = beam, a = a, b = b, kind = kind, home = Vector3.zero, fan = Vector3.zero, long = 1, wide = 1, phase = i * 2.4, size = 1, goal = 1, due = 0, nth = i }
 end
-
--- A chain of points that follows the shoulder. Air takes their speed, and a wave runs along them, which is what makes paper of it.
-local function follow(one: Tape, from: Vector3, back: Vector3, speed: number, t: number, dt: number, long: number, falls: boolean)
-	local gap = math.max(0.2, long / NODES)
-	if #one.nodes == 0 then
-		for i = 0, NODES do
-			one.nodes[i + 1] = from + back * gap * i * 0.3
-			one.old[i + 1] = one.nodes[i + 1]
-		end
-	end
-	local steps = math.clamp(math.ceil(dt * 60), 1, 4)
-	local side = back:Cross(UP)
-	if t < 0.09 then -- the crack: out at once, as straight as a whip, with one bend that runs to the end
-		for i = 1, NODES + 1 do
-			local u = (i - 1) / NODES
-			local spot = from + back * gap * (i - 1) + (UP * (0.5 - u) + side * one.side * 0.6) * 2.2 * math.sin(u * 2.6 + t * 30) * u
-			one.nodes[i], one.old[i] = spot, spot - back * 0.1
-		end
+-- A lock from here to there. leaves, comes: which way it goes at its root and at its tip. cold: in the colours of the night.
+local function lay(one: Lock, from: Vector3, to: Vector3, leaves: Vector3, comes: Vector3, wide: number, hour: number, gone: number, flat: boolean?, cold: boolean?)
+	local beam, way = one.beam, to - from
+	local far = way.Magnitude
+	beam.Enabled = far > 0.06 and gone < 0.97 and wide > 0.01
+	if not beam.Enabled then
 		return
 	end
-	for _ = 1, steps do
-		for i = 2, NODES + 1 do
-			local at = one.nodes[i]
-			local wave = math.sin(t * 15 - i * 1.5 + one.side) * (0.10 + 0.05 * i)
-			local pull = if falls then UP * -0.016 + side * wave * 0.10 else back * (0.05 + speed * 0.0028) + UP * (0.055 * math.cos(t * 11 - i * 1.9 + one.side * 2) + 0.004) + side * (wave * 0.34 + 0.05 * one.side)
-			one.nodes[i] = at + (at - one.old[i]) * (if falls then 0.93 else 0.80) + pull
-			one.old[i] = at
-		end
-		one.nodes[1] = from
-		for _ = 1, 3 do
-			for i = 2, NODES + 1 do
-				local way = one.nodes[i] - one.nodes[i - 1]
-				local far = way.Magnitude
-				if far > gap then
-					one.nodes[i] = one.nodes[i - 1] + way * (gap / far)
-				end
-			end
+	local function turned(at: Vector3, look: Vector3): CFrame
+		look = if look.Magnitude > 0.01 then look.Unit else way.Unit
+		look = if math.abs(look.Y) > 0.995 then (look + V(0.08, 0, 0.05)).Unit else look
+		return CFrame.lookAlong(at, look) * A(0, math.pi / 2, 0) * (if flat then A(-math.pi / 2, 0, 0) else CFrame.identity)
+	end
+	one.a.WorldCFrame, one.b.WorldCFrame = turned(from, leaves), turned(to, comes)
+	beam.CurveSize0, beam.CurveSize1 = far * 0.34, far * 0.34
+	beam.Width0, beam.Width1 = wide * 0.8, wide * 1.25
+	local now, fade = tone(if cold then "night" else one.kind, hour), clear(gone)
+	if one.hour ~= now then
+		one.hour, beam.Color = now, now
+	end
+	if one.fade ~= fade then
+		one.fade, beam.Transparency = fade, fade
+	end
+end
+-- Flames do not grow smoothly. Each has its own moments to jump to another length, and every third time it is another drawing.
+local function flicker(one: Lock, t: number, dt: number, jumps: boolean): number
+	if not jumps then
+		return 1 + 0.09 * math.sin(t * 3 + one.phase)
+	end
+	if t >= one.due or t < one.due - 1 then
+		one.nth += 1
+		one.due = t + 0.085 + 0.05 * roll(one.nth, one.phase)
+		one.goal = 0.72 + 0.46 * roll(one.phase, one.nth)
+		if one.nth % 3 == 0 then
+			one.goal = 0.66
+			one.beam.Texture = Fx.art(LOCKS[(one.nth // 3 + math.floor(one.phase)) % 3 + 1])
 		end
 	end
+	one.size += (one.goal - one.size) * math.min(1, dt * 20)
+	return one.size
 end
 
--- Two beams along the chain, twisted, so that light and dark sides take turns.
-local function lay(one: Tape, t: number, flutter: number)
-	local n = one.nodes
-	local half = n[NODES // 2 + 1]
-	local way0, way1, way2 = (n[2] - n[1]), (n[NODES // 2 + 2] - n[NODES // 2]), (n[NODES + 1] - n[NODES])
-	local function hang(at: Vector3, way: Vector3, roll: number): CFrame
-		way = if way.Magnitude > 0.01 then way.Unit else V(0, 0, 1)
-		local side = way:Cross(UP)
-		side = if side.Magnitude > 0.1 then side.Unit else V(1, 0, 0)
-		local up = side:Cross(way)
-		return CFrame.fromMatrix(at, way, (up * math.cos(roll) + side * math.sin(roll)))
-	end
-	one.a.WorldCFrame = hang(n[1], way0, 0.2 * one.side)
-	one.b.WorldCFrame = hang(half, way1, (0.7 + 0.4 * math.sin(t * 9 + one.side)) * one.side * flutter)
-	one.c.WorldCFrame = hang(n[NODES + 1], way2, (1.3 + 0.7 * math.sin(t * 13 + one.side * 2)) * -one.side * flutter)
-	local first, second = (half - n[1]).Magnitude, (n[NODES + 1] - half).Magnitude
-	one.near.CurveSize0, one.near.CurveSize1, one.far.CurveSize0, one.far.CurveSize1 = first * 0.34, first * 0.34, second * 0.34, second * 0.34
-end
+-- Where on the body they grow, seen from behind it: head, shoulders, back, hips, heels
+local HOMES = { V(0, 1.9, 0.35), V(-0.95, 0.95, 0.3), V(0.95, 0.95, 0.3), V(0, 0.9, 0.55), V(-0.5, 0.2, 0.55), V(0.5, 0.3, 0.55), V(0, -0.5, 0.5), V(-0.5, -1.9, 0.3), V(0.5, -2.1, 0.3), V(0.35, 1.5, 0.4), V(-0.4, 1.4, 0.4) }
+local KINDS = { "fire", "night", "heart", "fire", "fire", "night", "fire", "heart", "fire", "night" }
+
+-- The run and what comes after -------------------------------------------------------------------------------------------------------------
 
 local function run(player: Player, from: number, till: number, pant: number)
 	local cast: Fx.Cast
-	local last = till - from
-	local tapes: { Tape } = {}
-	local prints: { { part: BasePart, mark: Texture, born: number } } = {}
-	local skid: BasePart, skids: Texture
-	local wake: ParticleEmitter, ash: ParticleEmitter, chads: ParticleEmitter, heels: Attachment, mouth: Attachment
+	local last, ends = till - from, pant - from
+	local second, third = last / 3, last - 2 -- when the next hour begins
+	local calm, heard = Fx.calm(), GearFxOvertime.Sound
+	local jumps = Fx.flashes()
+	local lite = calm or Fx.few(10) < 7
+	local built = false
+	local mane: { Lock }, crown: { Lock }, kicks: { Lock }, edge: { Lock }, rush: { Lock }, tiny: { Lock } = {}, {}, {}, {}, {}, {}
+	local bursts: { { born: number, at: Vector3, size: number, hour: number } } = {}
+	local kicked: { { born: number, at: Vector3, way: Vector3 } } = {}
+	local track: { { beam: Beam, a: Attachment, b: Attachment, born: number, hour: number, from: Vector3?, to: Vector3? } } = {}
+	local wisps: { { beam: Beam, a: Attachment, b: Attachment } } = {}
+	local now_ = 0 -- the piece of the track that grows right now
+	local heels: Attachment, mouth: Attachment, crest: Attachment
+	local chips: ParticleEmitter, embers: ParticleEmitter, breath: ParticleEmitter, grey: ParticleEmitter
 	local light: PointLight
-	local lines: ImageLabel?
-	local nose: BasePart?
-	local foot, stepped, next_, seen = 1, 0, 0, nil :: Vector3?
-	local torn, ticked, breath = 0, 0, 0
-	local tone: { [string]: Fx.Ground } = {}
-	local heard = GearFxOvertime.Sound
-	local calm = Fx.calm()
+	local grade: ColorCorrectionEffect?
+	local seen: Vector3? = nil
+	local slow: Vector3? = nil -- where the tips still think it goes
+	local foot, stepped, nthKick, ticked, breaths, breathed = 1, 0, 0, 0, 0, -9
+	local quick = 0
 
-	cast = Fx.start(title(player), from, last + PANT, function(t, dt)
+	local function build()
+		built = true
+		for i = 1, if lite or player == Players.LocalPlayer then 20 else 40 do -- the own eyes see theirs only when something else has the camera
+			local kind = KINDS[(i - 1) % 10 + 1]
+			local one = lock(cast, kind, i, if lite then 6 else 9)
+			local home = HOMES[(i - 1) % #HOMES + 1]
+			local r, q = roll(7, i) - 0.5, roll(8, i) - 0.5
+			one.home = home + V(r * 0.5, q * 0.5, 0)
+			one.fan = V(home.X * 0.2 + r * 0.42, home.Y * 0.05 + q * 0.26, 0) * (if kind == "night" then 0.95 elseif kind == "heart" then 0.6 else 1)
+			one.long = (if kind == "night" then 0.9 elseif kind == "heart" then 0.36 else 0.62) + 0.3 * roll(9, i) - (if home.Y < -1 then 0.25 else 0)
+			one.wide = (if kind == "night" then 3.3 elseif kind == "heart" then 1.5 else 2.3) * (0.8 + 0.5 * roll(10, i))
+			mane[i] = one
+		end
+		for i = 1, if calm then 0 elseif lite then 8 else 14 do
+			crown[i] = lock(cast, if i % 4 == 0 then "night" else "fire", i, 6)
+		end
+		for i = 1, if calm then 0 else 6 do
+			kicks[i] = lock(cast, "fire", i, 4)
+			kicked[i] = { born = -9, at = Vector3.zero, way = UP }
+		end
+		for i = 1, 3 do
+			tiny[i] = lock(cast, if i == 1 then "heart" else "fire", i, 4)
+		end
+		if player == Players.LocalPlayer then
+			for i = 1, if lite then 7 else 11 do
+				edge[i] = lock(cast, if i == 2 or i >= 10 then "heart" elseif i == 3 or i == 4 or i == 5 then "night" else "fire", i, 8)
+			end
+			for i = 1, if calm then 0 elseif lite then 7 else 14 do
+				rush[i] = lock(cast, "fire", i, 2)
+			end
+			if not calm and Lighting then
+				local new = Instance.new("ColorCorrectionEffect")
+				new.Name, new.Parent, grade = "GearOvertime", Lighting, new
+			end
+		end
+		for i = 1, if lite then 6 else 10 do
+			local a, b = Fx.spot(cast, CF()), Fx.spot(cast, CF())
+			local beam = Fx.beam(cast, "OverTrack", a, b, { Segments = 1, FaceCamera = false, Width0 = 2.5, Width1 = 2.5, LightInfluence = 0, LightEmission = 0.3, Brightness = 1.3, ZOffset = 0.05 })
+			beam.Enabled = false
+			track[i] = { beam = beam, a = a, b = b, born = -9, hour = 0, from = nil, to = nil }
+		end
+		for i = 1, if lite then 1 else 2 do
+			local a, b = Fx.spot(cast, CF()), Fx.spot(cast, CF())
+			local beam = Fx.beam(cast, "OverWisp", a, b, { Segments = 10, Width0 = 0.25, Width1 = 1.5, TextureMode = Enum.TextureMode.Wrap, TextureLength = 3.6, TextureSpeed = 0.5 + 0.2 * i, LightInfluence = 0.7, LightEmission = 0.1, Color = ColorSequence.new(GREY), Transparency = S({ K(0, 0.3), K(0.4, 0.45), K(1, 1) }) })
+			beam.Enabled = false
+			wisps[i] = { beam = beam, a = a, b = b }
+		end
+		heels, mouth, crest = Fx.spot(cast, CF()), Fx.spot(cast, CF()), Fx.spot(cast, CF())
+		chips = sparks(heels, HOURS.heart[1][2], { EmissionDirection = Enum.NormalId.Back, Speed = N(4, 15), SpreadAngle = Vector2.new(40, 40), Acceleration = UP * -22, Lifetime = N(0.3, 0.6), Size = Fx.swell(0.3, 0.6, 0, 0.2) })
+		embers = sparks(crest, HOURS.fire[1][2], { EmissionDirection = Enum.NormalId.Back, Speed = N(8, 24), SpreadAngle = Vector2.new(24, 24), Drag = 1.5, Acceleration = UP * 6, Lifetime = N(0.5, 1.1), Size = Fx.swell(0.3, 0.8, 0, 0.25) })
+		breath = Fx.emitter(mouth, "ConflictMist", { Color = Color3.fromHex("F2F0F6"), EmissionDirection = Enum.NormalId.Front, Speed = N(4, 7), Drag = 3, SpreadAngle = Vector2.new(9, 9), Acceleration = UP * 2, RotSpeed = N(-40, 40), Rotation = N(0, 360), Lifetime = N(0.7, 1), Size = Fx.swell(0.3, 1, 1.6, 0.15), Transparency = S({ K(0, 0.35), K(0.4, 0.5), K(1, 1) }) })
+		grey = Fx.emitter(crest, "ConflictMistB", { Color = Color3.fromHex("9C97AA"), EmissionDirection = Enum.NormalId.Top, Speed = N(2, 7), Drag = 2, SpreadAngle = Vector2.new(60, 60), Acceleration = UP * 5, RotSpeed = N(-50, 50), Rotation = N(0, 360), Lifetime = N(0.8, 1.5), Size = Fx.swell(0.7, 2.6, 4, 0.3), Transparency = S({ K(0, 0.25), K(0.35, 0.5), K(1, 1) }) })
+		light = Fx.light(cast, HOURS.fire[1][2], 20)
+	end
+
+	-- How much of the mane is there
+	local function grown(t: number): number
+		if calm then
+			return 0.85 * soft(span(t, 0, 0.5)) * (1 - 0.55 * soft(span(t, last - 0.8, last)))
+		end
+		local size = if t < 0 then 0.17 * over(span(t, -0.14, -0.06), 1.4) else keys(t, { 0, 0.17, 0.05, 1, 0.09, 1.5, 0.2, 0.84, 0.32, 1.07, 0.42, 1 })
+		for _, at in { second, third } do
+			size *= keys(t - at, { -0.14, 1, -0.02, 0.36, 0.06, 1.45, 0.17, 0.88, 0.29, 1.06, 0.4, 1 })
+		end
+		return size * keys(t - last, { -0.8, 1, -0.7, 0.5, -0.56, 1.1, -0.42, 0.38, -0.28, 0.85, -0.16, 0.24, -0.06, 0.55, 0, 0.5 })
+	end
+
+	cast = Fx.start(title(player), from, ends + 0.2, function(t, dt)
 		local body = root(player)
 		if not body or (player:GetAttribute("OverFrom") == nil and player:GetAttribute("PantUntil") == nil) then
 			Fx.stop(cast.name)
 			return
 		end
+		if not built then
+			build()
+		end
+		local camera = workspace.CurrentCamera
 		local own = Fx.own(player)
-		local at = body.CFrame
-		local moved = if seen then (body.Position - seen) * V(1, 0, 1) else Vector3.zero
-		seen = body.Position
-		local speed = if dt > 0 then math.min(60, moved.Magnitude / dt) else 0
-		local back = if moved.Magnitude > 0.02 then -moved.Unit else -at.LookVector
-		local feet = body.Position - UP * 2.95
 		local hidden = Fx.far(body.Position)
-		if #tapes == 0 then
-			tapes = { tape(cast, 1, LONG) }
-			if not calm then
-				table.insert(tapes, tape(cast, -1, LONG * 0.68)) -- never the same length
-			end
-			heels, mouth = Fx.spot(cast, at), Fx.spot(cast, at)
-			wake = Fx.emitter(heels, "GearToner", { Color = Color3.fromHex("5C544C"), Rate = 0, EmissionDirection = Enum.NormalId.Back, Speed = NumberRange.new(2, 6), SpreadAngle = Vector2.new(25, 12), Drag = 3, Lifetime = NumberRange.new(0.55, 0.95), Size = Fx.swell(0.7, 2.5, 3, 0.3) })
-			chads = Fx.emitter(heels, "GearScrap", { EmissionDirection = Enum.NormalId.Top, Speed = NumberRange.new(5, 11), SpreadAngle = Vector2.new(45, 45), Acceleration = UP * -30, Lifetime = NumberRange.new(0.5, 0.7), Size = 0.3 })
-			ash = Fx.emitter(mouth, "GearScrap", { Color = Color3.fromHex("3A322C"), Rate = 0, EmissionDirection = Enum.NormalId.Top, Speed = NumberRange.new(1, 4), SpreadAngle = Vector2.new(60, 60), Drag = 1, Acceleration = UP * 3, Lifetime = NumberRange.new(0.4, 0.8), Size = NumberSequence.new(0.34, 0.08) })
-			light = Fx.light(cast, Fx.ORANGE, 11)
-			for i = 1, 4 do
-				local part = Fx.part(cast, "Sole", V(1.5, 0.05, 2.3), Color3.new(1, 1, 1))
-				part.Transparency = 1
-				prints[i] = { part = part, mark = Fx.mark(part, "Sole", Enum.NormalId.Top, 1.5, 2.3), born = -9 }
-			end
-			skid = Fx.part(cast, "Skid", V(2.6, 0.05, 7.5), Color3.new(1, 1, 1))
-			skid.Transparency = 1
-			skids = Fx.mark(skid, "Skid", Enum.NormalId.Top, 7.5, 2.6)
-			skid.Size = V(7.5, 0.05, 2.6)
-			local home = player == Players.LocalPlayer and not calm and player:FindFirstChild("PlayerGui")
-			if home then
-				local gui, image = Instance.new("ScreenGui"), Instance.new("ImageLabel")
-				gui.Name, gui.IgnoreGuiInset, gui.DisplayOrder, gui.ResetOnSpawn = "GearLines", true, 1, false
-				image.BackgroundTransparency, image.Image, image.ImageTransparency, image.Size, image.Position, image.AnchorPoint = 1, Art.of("FxGearLines.png"), 1, UDim2.fromScale(1.12, 1.12), UDim2.fromScale(0.5, 0.5), Vector2.new(0.5, 0.5)
-				image.ImageRectSize, image.Parent, gui.Parent = Vector2.new(512, 512), gui, home
-				lines = image
-				table.insert(cast.undo, function()
-					gui:Destroy()
-				end)
+		local thin = camera ~= nil and (camera.CFrame.Position - body.Position).Magnitude > 60 -- from far away every second lock is enough
+		local at = body.CFrame
+		local moved = if seen then (body.Position - seen) * FLAT else Vector3.zero
+		seen = body.Position
+		if moved.Magnitude > 12 then -- carried off somewhere else: nothing may be drawn from there to here
+			moved = Vector3.zero
+			if track[now_] then
+				now_ = now_ % #track + 1
+				track[now_].from = nil
 			end
 		end
+		quick += ((if dt > 0 then math.min(60, moved.Magnitude / dt) else 0) - quick) * math.min(1, dt * 12)
+		local speed = quick
+		local back = if moved.Magnitude > 0.02 then -moved.Unit else -(at.LookVector * FLAT + V(0, 0, 1e-3)).Unit
+		local lagged = (slow or back):Lerp(back, math.min(1, dt * 7))
+		lagged = if lagged.Magnitude > 0.05 then lagged.Unit else back
+		slow = lagged
+		local side = back:Cross(UP)
+		local feet = body.Position - UP * 2.95
+		local runs, loose = t >= 0 and t < last, t - last
+		local hour = if calm then 2 * soft(span(t, second, third)) else span(t, second, second + 0.12) + span(t, third, third + 0.12)
+		local grows = grown(t)
+		local hot: Color3 = HOURS.fire[math.clamp(math.floor(hour + 1.5), 1, 3)][2]
 
-		local runs, left = t >= 0 and t < last, last - t
-		Fx.beat(cast, t, 0, "go", function()
-			heard("OtGo", body.Position, 0.6, 60)
-			local ground = Fx.ground(feet)
-			local way = at.LookVector * V(1, 0, 1)
-			skid.CFrame = CFrame.lookAlong(feet + UP * 0.06 - way * 3.2, way) * CFrame.Angles(0, math.pi / 2, 0) -- thick in front, and on a top side a picture begins at +X
-			-- A fan of toner, low and straight back
-			for i = -1, 1 do
-				Fx.throw(Fx.spot(cast, CFrame.lookAlong(feet + UP * 0.7, CFrame.Angles(0, i * 0.5, 0) * -way)), "GearToner", 4, { Color = (if i == 0 then Fx.CHAR else ground.color):Lerp(Color3.new(1, 1, 1), 0.28), EmissionDirection = Enum.NormalId.Front, Speed = NumberRange.new(9, 34), Drag = 4, SpreadAngle = Vector2.new(12, 9), Lifetime = NumberRange.new(0.5, 0.9), Size = Fx.swell(0.8, 2.6, 3, 0.3) })
-			end
-			Fx.throw(Fx.spot(cast, CFrame.lookAlong(feet + UP, -way)), "GearScrap", 8, { EmissionDirection = Enum.NormalId.Front, Speed = NumberRange.new(10, 30), Drag = 2, SpreadAngle = Vector2.new(35, 30), Acceleration = UP * -12, Lifetime = NumberRange.new(0.6, 1.1), Size = 0.55 })
-		end)
-		skids.Transparency = if cast.done.go and t < 3 and skid.CFrame.Position ~= Vector3.zero then soft(span(t, 1.6, 2.8)) else 1
-
-		-- Steps. Each prints a shoe, throws a chad and moves the card in the own fist
-		local touches = body.Parent ~= nil and (body :: any).AssemblyLinearVelocity ~= nil and math.abs((body :: any).AssemblyLinearVelocity.Y) < 8
-		stepped += moved.Magnitude
-		if runs and touches and speed > 6 and stepped > 4.6 and not hidden then
-			stepped, foot = 0, -foot
-			next_ = next_ % #prints + 1
-			local one = prints[next_]
-			local way = -back
-			one.born = t
-			one.part.CFrame = CFrame.lookAlong(feet + back:Cross(UP) * 0.5 * foot + UP * (0.07 + 0.004 * next_) - way * 0.4, -way) -- on a top side the upper edge of a picture is at +Z
-			if player == Players.LocalPlayer then
-				GearFxOvertime.Step(0.35)
-			end
-			wake:Emit(Fx.few(2))
-			chads:Emit(Fx.few(1))
-		end
-		heels.WorldCFrame = CFrame.lookAlong(feet + UP * 0.6, -back)
-		for _, one in prints do
-			local age = t - one.born
-			one.mark.Transparency = if age < 1.1 then 0.05 + 0.95 * soft(span(age, 0.45, 1.1)) else 1
-		end
-
-		-- The tapes: cracked out too far, back, a strip torn off every two seconds, burning from behind, and let go
-		local burns = soft(span(t, last - 2, last))
-		local loose = t - last
-		if runs and math.floor(t / 2) > torn then
-			torn = math.floor(t / 2)
-			local one = tapes[torn % #tapes + 1]
-			one.cut += 1
-			if #one.nodes > 0 then
-				Fx.throw(Fx.spot(cast, CFrame.lookAlong(one.nodes[NODES + 1], back)), "GearScrap", 3, { EmissionDirection = Enum.NormalId.Front, Speed = NumberRange.new(3, 12), Drag = 2, SpreadAngle = Vector2.new(50, 50), Acceleration = UP * -7, Lifetime = NumberRange.new(0.8, 1.3), Size = NumberSequence.new(1, 0.8) })
-			end
-		end
-		Fx.beat(cast, t, last - 2, "smoulder", function()
-			for _, one in tapes do
-				one.far.Texture = Art.of("FxGearTapeBurn.png")
-			end
-		end)
-		Fx.beat(cast, t, last, "rip", function()
-			heard("OtRip", body.Position, 0.6, 50)
-			for _, side in { 1, -1 } do
-				Fx.throw(Fx.spot(cast, at * CFrame.new(0.9 * side, 1, 0.5)), "GearScrap", 4, { EmissionDirection = Enum.NormalId.Back, Speed = NumberRange.new(4, 12), SpreadAngle = Vector2.new(50, 50), Drag = 2, Acceleration = UP * -14, Lifetime = NumberRange.new(0.6, 1), Size = 0.6 })
-			end
-		end)
-		for i, one in tapes do
-			local shown = t > 0 and loose < 1.1 and not hidden and not (own and not runs)
-			one.near.Enabled, one.far.Enabled = shown, shown
-			if shown then
-				local shoulder = (at * CFrame.new(0.85 * one.side, 0.9, 0.55)).Position
-				local grows = keys(t, { 0, 0.15, 0.06, 1.32, 0.16, 0.86, 0.26, 1.05, 0.36, 1 })
-				local long = one.long * grows * (0.35 + 0.65 * math.min(1, speed / 16)) * (1 - 0.07 * one.cut) * (1 - 0.32 * burns)
-				if loose < 0 then
-					follow(one, shoulder, back, speed, t, dt, long, false)
-				elseif loose > 0.12 then -- they stand in the air for a moment, and then they fall
-					local first = one.nodes[1]
-					follow(one, first - UP * 3.2 * dt * span(loose, 0.12, 0.5), back, 0, t, dt, one.long * 0.6, true)
-				end
-				lay(one, t, if loose > 0 then 0.5 else 1)
-				local clear = soft(span(loose, 0.75, 1.1))
-				one.near.Transparency, one.far.Transparency = NumberSequence.new(clear), NumberSequence.new(clear)
-				one.near.TextureSpeed = 0
-				if i == 1 and burns > 0 then
-					mouth.WorldCFrame = CFrame.new(one.nodes[NODES + 1])
-				end
-			end
-		end
-		wake.Enabled, wake.Rate = runs and speed > 6 and not hidden, Fx.few(12)
-		ash.Enabled, ash.Rate = burns > 0 and runs and not hidden, Fx.few(14)
-		Fx.knock(light, 1, { 0, 0 })
-		if burns > 0 and loose < 0.1 then -- it flickers slowly, and without flashes not at all
-			light.Brightness = (1.6 + (if Fx.flashes() then 0.5 * math.sin(t * 7) else 0)) * burns * (1 - span(loose, 0, 0.1))
-			light.Enabled = true
-			cast.anchor.CFrame = CFrame.new(feet + back * 2 + UP)
-			heels.WorldCFrame, mouth.WorldCFrame = CFrame.lookAlong(feet + UP * 0.6, -back), CFrame.new(if #tapes[1].nodes > 0 then tapes[1].nodes[NODES + 1] else feet)
-		end
-		if runs and left < 2 and math.floor(left * 4) ~= ticked then
-			ticked = math.floor(left * 4)
-			heard("OtTick", body.Position, 0.35, 25)
-		end
-
-		-- The own eyes: lines in the outer fifth, in twos, shorter when it runs out
-		if lines then
-			local strong = if runs then math.min(1, 0.35 + speed / 30) * (1 - 0.45 * burns) else 0
-			strong = math.max(strong * (1 - 0.35 * soft(span(t, 0.1, 0.5))), if t >= 0 and t < 0.06 and Fx.flashes() then 1 else 0)
-			lines.ImageTransparency = 1 - strong * 0.8
-			local which = if Fx.flashes() then math.floor(t * 11) % 4 else 0
-			lines.ImageRectOffset = Vector2.new(which % 2 * 512, which // 2 * 512)
-			local wide = 1.12 + 0.3 * burns + (if t < 0.15 then 0.25 * (1 - span(t, 0, 0.15)) else 0)
-			lines.Size = UDim2.fromScale(wide, wide)
-			if t > 0 and t < 0.45 then
-				Fx.push(4 * keys(t, { 0, 0, 0.06, 1, 0.45, 0 }), 0)
-			end
-		end
-
-		-- Panting: two puffs with every breath, and each breath takes longer
-		if t >= last and t < pant - from then
-			local since = t - last
-			local due = 0.35 + breath * 0.72 + breath * breath * 0.07
-			if since > due then
-				breath += 1
-				heard("OtPant", body.Position, 0.35, 35)
-				local head = player.Character and player.Character:FindFirstChild("Head") :: BasePart?
-				if head and not hidden then
-					local way = (if own then at.LookVector + V(0, -0.5, 0) else at.LookVector + V(0, 0.15, 0)).Unit
-					for i = 1, 2 do
-						local puff = Fx.emitter(Fx.spot(cast, CFrame.lookAlong((head.CFrame * CFrame.new(0, -0.3, -0.8)).Position, way)), "GearToner", { Color = Color3.fromHex("F4F1EA"), EmissionDirection = Enum.NormalId.Front, Speed = NumberRange.new(3 + i * 2), Drag = 3, SpreadAngle = Vector2.new(10, 10), Acceleration = UP * 2.5, Lifetime = NumberRange.new(0.7, 0.9), Size = Fx.swell(0.25, 0.75 + 0.2 * i, 1 + 0.2 * i, 0.1), Transparency = Fx.fade(0.15, 0.6) })
-						task.delay((i - 1) * 0.13, function()
-							if not cast.gone then
-								puff:Emit(1)
-							end
-						end)
+		-- Light out of the room, into the back. Afterwards the same locks are the crown
+		local draws = span(t, -0.22, -0.08)
+		for i, one in crown do
+			if t < 0 then
+				local turn = (i + 0.7 * roll(cast.seed, i)) / #crown * math.pi * 2
+				local reach = 5 + 4 * roll(cast.seed, i + 20)
+				local way = V(math.cos(turn), 0.15 + 0.75 * roll(cast.seed, i + 40), math.sin(turn)).Unit
+				local goal = body.Position + UP * 0.5 - at.LookVector * (if own then -1.5 else 0.6)
+				local near, far = reach * (1 - soft(span(draws, 0, 0.8))), reach * (1 - draws ^ 2) * 1.15
+				local round = way:Cross(UP)
+				lay(one, goal + way * near * 0.5, goal + way * far, (way + round * 0.9).Unit, (way - round * 0.6).Unit, if hidden or draws <= 0 then 0 else (if own then 0.3 else 0.5) * (1 - 0.5 * draws), 0, if own then 0.35 else 0.15)
+			else
+				local burst = bursts[1 + (i - 1) % math.max(1, #bursts)]
+				local u = if burst then t - burst.born else 9
+				local flat = i % 2 == 0
+				local gone = soft(span(u, if flat then 0.2 else 0.12, if flat then 0.62 else 0.4))
+				if not burst or gone >= 0.97 or hidden then
+					one.beam.Enabled = false
+				else
+					local seed = cast.seed + burst.born
+					local turn = (i + 0.9 * (roll(seed, i) - 0.5)) / #crown * math.pi * 2
+					local way = V(math.cos(turn), 0, math.sin(turn))
+					local long = burst.size * (5 + 5.5 * roll(seed, i + 20)) * (if own then 1.7 else 1) -- the own eyes only see the floor from six studs on
+					local far = long * keys(u, { 0, 0.05, 0.1, 1.1, 0.2, 1, 0.9, 1.15 })
+					local near = math.min(far * 0.96, 0.9 + long * 0.4 * soft(span(u, 0.1, if flat then 0.7 else 0.45))) -- its root runs after its tips
+					local slim = math.min(1, 0.15 + 1.1 * (far - near) / long) -- it gets thinner as it burns away, or a stump would stay
+					if flat then
+						one.beam.FaceCamera = false
+						lay(one, burst.at + way * near + UP * 0.1, burst.at + way * far + UP * (0.1 + 0.02 * i), way, (way + way:Cross(UP) * 0.5 * (roll(seed, i + 30) - 0.5)).Unit, 2.6 * burst.size * slim, burst.hour, gone, true, gone > 0.3)
+					else
+						one.beam.FaceCamera = true
+						lay(one, burst.at + way * near, burst.at + way * far * 0.72 + UP * far * 0.55, (way + UP * 0.1).Unit, (way * 0.25 + UP).Unit, 2.2 * burst.size * slim, burst.hour, gone, false, gone > 0.3)
 					end
 				end
 			end
 		end
-		-- The joke at the end: one last chad comes down and lands on the nose
-		local since = t - (pant - from) + 2.5
-		local head = player.Character and player.Character:FindFirstChild("Head") :: BasePart?
-		if since > 0 and since < 2.6 and head and not own then
-			if not nose then
-				nose = Fx.part(cast, "Chad", V(0.34, 0.06, 0.34), IVORY)
+		local function burst(size: number, hour_: number)
+			bursts[1] = { born = t, at = feet, size = size, hour = hour_ }
+			embers.Color, chips.Color = ColorSequence.new(hot), ColorSequence.new(HOURS.heart[hour_ + 1][2])
+			if not hidden then
+				embers:Emit(Fx.few(math.floor(18 * size)))
+				chips:Emit(Fx.few(math.floor(12 * size)))
 			end
-			local sits = (head.CFrame * CFrame.new(0, 0.12, -head.Size.Z / 2 - 0.05)) * CFrame.Angles(math.rad(-62), 0, 0)
-			local falls = 1 - span(since, 0, 1.15)
-			local sway = math.sin(since * 6.5) * falls
-			nose.CFrame = (sits + UP * 4.2 * falls + head.CFrame.RightVector * sway * 1.3) * CFrame.Angles(sway * 1.2, since * 3 * falls, sway)
-			nose.Transparency = span(since, 2.3, 2.48)
+		end
+
+		-- The mane
+		local trunk = player.Character and (player.Character:FindFirstChild("UpperTorso") or player.Character:FindFirstChild("Torso")) :: BasePart?
+		local chest = if trunk then trunk.CFrame * CF(0, if trunk.Name == "Torso" then 0 else -0.4, 0) else at -- it bends forward, and the fire with it
+		local lean = 0.3 + 0.66 * math.min(1, speed / 17)
+		local reach = LONG * (0.78 + 0.11 * hour) * grows * (0.5 + 0.5 * math.min(1, speed / 15))
+		local shown = not own and not hidden and t > -0.14 and loose < 0.55
+		for i, one in mane do
+			if not shown or (thin and i % 2 == 0) or (t < 0 and one.kind ~= "heart") then
+				one.beam.Enabled = false
+			elseif loose >= 0 then -- let go: it stays where it was and goes out from its root
+				local a, b = one.from, one.to
+				if a and b then
+					local late = 0.14 * roll(11, i)
+					local u = soft(span(loose, late, late + 0.38))
+					local rise = UP * 1.6 * loose
+					lay(one, a:Lerp(b, u * 0.9) + rise, b + rise * 1.6, b - a, b - a + UP * 2, one.wide * 0.7 * (1 - 0.5 * u), hour, u)
+				else
+					one.beam.Enabled = false
+				end
+			else
+				local long = reach * one.long * flicker(one, t, dt, jumps)
+				local start = (if one.home.Y < -1 then at else chest) * one.home
+				local wave, lift = math.sin(t * 10.5 + one.phase), math.cos(t * 8.3 + one.phase * 1.7)
+				local rise = UP * (1 - lean) + UP * 0.13
+				local fan = side * -one.fan.X + UP * one.fan.Y
+				local goes = (lagged * lean + rise + fan + side * wave * 0.10 + UP * lift * 0.07).Unit
+				local tip = start + goes * long
+				if tip.Y < feet.Y + 0.25 then
+					tip = V(tip.X, feet.Y + 0.25, tip.Z)
+				end
+				local wide = one.wide * math.clamp(0.2 + 0.85 * grows, 0.2, 1.25)
+				lay(one, start, tip, (back * lean + rise + fan * 2.2 - side * wave * 0.25), goes + side * lift * 0.55 + UP * (0.25 - wave * 0.3), wide, hour, if one.kind == "night" then 0.1 else 0)
+				one.from, one.to = start, tip
+			end
+		end
+
+		-- The own eyes: fire from the lower corners and the sides, and off the fist. The middle stays free
+		local inside = own and camera ~= nil and not hidden
+		local pump = math.abs(math.sin(stepped / 4.6 * math.pi * 0.5))
+		for i, one in edge do
+			if not inside or t < -0.14 or loose > 0.35 or not camera or (t < 0 and i > 3) then
+				one.beam.Enabled = false
+				continue
+			end
+			local view = camera.CFrame
+			local high = math.tan(math.rad(camera.FieldOfView) / 2) * 2.7
+			local wide = high * (if camera.ViewportSize.Y > 0 then camera.ViewportSize.X / camera.ViewportSize.Y else 1.78)
+			local size = grows * (0.82 + 0.12 * hour) * flicker(one, t, dt, jumps)
+			local sway = math.sin(t * 9 + one.phase)
+			local start, go: Vector3, bulk = Vector3.zero, UP, 0.9
+			if i <= 3 then -- the fist
+				start = V(1.34 + 0.07 * (i - 2), -1.16 + 0.12 * pump, -2.75)
+				go = V(0.34 + 0.24 * (i - 2) + 0.14 * sway, 0.75 - 0.10 * i, 0.35)
+				size *= 1.5
+				bulk = 0.42
+			else -- i 4 to 11: in turn left and right, out of the lower corners, the outer ones the highest. Their roots are below the view
+				local which = if i % 2 == 0 then -1 else 1
+				local inner = (i - 4) // 2
+				start = V(which * wide * (1.05 - 0.13 * inner), high * (-1.32 + 0.05 * pump), -2.7)
+				go = V(which * (0.05 - 0.05 * inner) + 0.06 * sway, 1, 0.08)
+				size *= (1.8 - 0.36 * inner) * high
+				bulk = (0.66 - 0.06 * inner) * high
+			end
+			local a, b = view * start, view * (start + go * size)
+			local away = if loose > 0 then soft(loose / 0.35) else 0
+			lay(one, a, b, view:VectorToWorldSpace(go + V(0.5 * sway, 0, 0)), view:VectorToWorldSpace(go + V(-0.7 * sway, 0.1, 0)), bulk * (if one.kind == "night" then 1.5 else 1) * math.min(1.2, 0.3 + grows), hour, 0.12 + 0.88 * away)
+		end
+		for i, one in rush do -- light that rushes by, each at its own distance
+			if not inside or not runs or speed < 7 or not camera then
+				one.beam.Enabled = false
+				continue
+			end
+			local turn = (i + 0.6 * roll(12, i)) / #rush * math.pi * 2
+			local far = 4.2 + 3.4 * roll(13, i)
+			local long = 3.5 + 4 * roll(14, i)
+			local place = (t * (30 + speed * 1.3 + 9 * hour) * (0.8 + 0.5 * roll(15, i)) + 26 * roll(16, i)) % 26
+			local high = math.max(-3.8, math.sin(turn) * far * 0.75)
+			local middle = camera.CFrame.Position + side * math.cos(turn) * far + UP * high + back * (place - 22)
+			lay(one, middle, middle + back * long, back, back, 0.36 * grows, hour, 1 - 0.75 * soft(place / 6))
+		end
+
+		-- Steps. Fire kicks up at each heel, and the card moves in the own fist
+		local fall = (body :: any).AssemblyLinearVelocity
+		local touches = fall ~= nil and math.abs(fall.Y) < 8
+		stepped += moved.Magnitude
+		heels.WorldCFrame = CFrame.lookAlong(feet + UP * 0.4, -back)
+		crest.WorldCFrame = CFrame.lookAlong((at * CF(0, 0.9, 0.5)).Position, -back)
+		if runs and touches and speed > 6 and stepped > 4.6 then
+			stepped, foot = 0, -foot
+			if player == Players.LocalPlayer then
+				GearFxOvertime.Step(0.35)
+			end
+			if not hidden then
+				chips:Emit(Fx.few(3))
+				for k = 1, if calm then 0 else 2 do
+					nthKick = nthKick % #kicked + 1
+					local one = kicked[nthKick]
+					one.born, one.at, one.way = t, feet + side * 0.5 * foot + UP * 0.1, (back * (1.1 - 0.45 * k) + UP * (0.25 + 0.4 * k) + side * foot * (0.5 * k - 0.6)).Unit
+				end
+			end
+		end
+		for i, one in kicks do
+			local kick = kicked[i]
+			local u = span(t - kick.born, 0, 0.34)
+			if u >= 1 or own or hidden then
+				one.beam.Enabled = false
+			else
+				local far = (2.3 + 0.5 * hour) * out(u * 2)
+				lay(one, kick.at + kick.way * far * soft(u) * 0.5, kick.at + kick.way * far + UP * 0.9 * u, back, kick.way + UP * 0.6, 1.5 * (1 - 0.5 * u), hour, soft(span(u, 0.45, 1)), false, u > 0.5)
+			end
+		end
+
+		-- The track that cools down
+		if runs and touches and speed > 5 and not hidden then
+			local one = track[math.max(1, now_)]
+			now_ = math.max(1, now_)
+			if one.from and one.to and (one.to - one.from).Magnitude >= STEP then
+				local goes = one.to
+				now_ = now_ % #track + 1
+				one = track[now_]
+				one.from = goes
+			elseif not one.from or t - one.born > 0.5 then
+				one.from = feet
+			end
+			one.to, one.born, one.hour = feet, t, hour
+		elseif track[now_] and not touches then
+			now_ = now_ % #track + 1
+			track[now_].from = nil
+		end
+		for _, one in track do
+			local a, b, age = one.from, one.to, t - one.born
+			local on = a ~= nil and b ~= nil and age < COOLS and not hidden and (b - a).Magnitude > 0.3
+			one.beam.Enabled = on
+			if on and a and b then
+				local way = (b - a).Unit
+				way = if math.abs(way.Y) > 0.9 then back else way
+				local lies = CFrame.lookAlong(Vector3.zero, way) * A(0, math.pi / 2, 0) * A(-math.pi / 2, 0, 0)
+				one.a.WorldCFrame, one.b.WorldCFrame = lies + (a + UP * 0.1), lies + (b + UP * 0.1)
+				local cold = span(age, 0.1, COOLS * 0.8)
+				local mix = math.floor(cold * 12) / 12
+				if (one :: any).mix ~= mix or (one :: any).hue ~= one.hour then
+					(one :: any).mix, (one :: any).hue = mix, one.hour
+					local nth = math.clamp(math.floor(one.hour + 1.5), 1, 3)
+					one.beam.Color = ColorSequence.new(HOURS.fire[nth][2]:Lerp(HOURS.night[nth][2], out(mix, 1.6)))
+				end
+				one.beam.Transparency = clear(0.08 + 0.92 * soft(span(age, COOLS * 0.4, COOLS)))
+			end
+		end
+
+		-- The moments
+		Fx.beat(cast, t, 0, "go", function()
+			heard("OtGo", body.Position, 0.6, 60)
+			burst(1, 0)
+		end)
+		for i, when in { second, third } do
+			Fx.beat(cast, t, when, `hour{i}`, function()
+				burst(if i == 1 then 0.72 else 1.12, i)
+			end)
+		end
+		Fx.beat(cast, t, last, "out", function()
+			heard("OtRip", body.Position, 0.6, 50)
+			if not hidden and not own then
+				grey:Emit(Fx.few(9))
+			end
+		end)
+		if runs and last - t < 2 and math.floor((last - t) * 4) ~= ticked then
+			ticked = math.floor((last - t) * 4)
+			heard("OtTick", body.Position, 0.35, 25)
+		end
+		embers.Enabled, embers.Rate = runs and speed > 6 and not own and not hidden, Fx.few(16)
+
+		-- One light, which the fire needs in a hall and hardly under the sun
+		local power = if loose >= 0 then 1 - span(loose, 0, 0.15) else math.min(1.3, grows)
+		if jumps then
+			power *= 1 + 0.14 * math.sin(t * 13) * math.sin(t * 7.7)
+			power += 1.5 * math.max(keys(t, { 0, 0, 0.02, 1, 0.16, 0 }), 0.7 * keys(t - second, { 0, 0, 0.02, 1, 0.16, 0 }), keys(t - third, { 0, 0, 0.02, 1, 0.16, 0 }))
+		end
+		light.Color, light.Brightness = hot, math.max(0, power) * 1.7 * Fx.dim() * (if own then 0.55 else 1)
+		light.Enabled = light.Brightness > 0.02 and not hidden
+		cast.anchor.CFrame = CF(body.Position + back * (if own then 0.5 else 2.5) + UP * 0.8)
+
+		-- Breath, slower each time, and the smoke of a wick
+		local head = player.Character and player.Character:FindFirstChild("Head") :: BasePart?
+		if loose >= 0 and t < ends - 0.3 and loose > 0.35 + breaths * 0.72 + breaths * breaths * 0.07 then
+			breaths += 1
+			breathed = t
+			heard("OtPant", body.Position, 0.35, 35)
+			if head and not hidden then
+				mouth.WorldCFrame = CFrame.lookAlong((head.CFrame * CF(0, -0.35, -0.8)).Position, (at.LookVector + UP * (if own then -0.5 else -0.1)).Unit)
+				breath:Emit(Fx.few(4))
+			end
+		end
+		local lit = ends - 1.5 -- the last little flame
+		local smokes = soft(span(loose, 0.1, 0.5)) * (1 - soft(span(t, lit - 0.4, lit)))
+		for i, one in wisps do
+			one.beam.Enabled = smokes > 0.02 and head ~= nil and not own and not hidden
+			if one.beam.Enabled and head then
+				local start = head.Position + UP * (head.Size.Y * 0.45) + side * 0.25 * (i - 1.5)
+				local drift = back * math.min(3, speed * 0.28) + side * 0.5 * math.sin(t * 1.3 + i * 2)
+				one.a.WorldCFrame = CFrame.lookAlong(start, (UP + drift * 0.1 + V(0.01, 0, 0)).Unit) * A(0, math.pi / 2, 0)
+				one.b.WorldCFrame = CFrame.lookAlong(start + UP * (3.1 + 0.9 * i) * smokes + drift, (UP + drift * 0.3 + V(0.01, 0, 0)).Unit) * A(0, math.pi / 2, 0)
+				one.beam.CurveSize0, one.beam.CurveSize1 = 1.2, 1.2
+				one.beam.Width0, one.beam.Width1 = 0.3 * smokes, 1.7 * smokes
+			end
+		end
+		local small = if t < lit then 0 else over(span(t, lit, lit + 0.16), 2.2) * keys(t - lit, { 0.4, 1, 0.5, 0.55, 0.62, 1.15, 0.74, 0.5, 0.82, 0.9, 0.9, 0 })
+		for i, one in tiny do
+			if small < 0.03 or hidden or not head or (own and not camera) then
+				one.beam.Enabled = false
+			else
+				local sway = math.sin(t * 8 + i * 2) * 0.16
+				local scale = (if own then 0.24 else 1.35) * small * (1 - 0.18 * i) * flicker(one, t, dt, jumps)
+				local start = if own and camera then camera.CFrame * V(0.02 * (i - 2), -0.62, -1.75) else head.Position + UP * head.Size.Y * 0.45 + side * 0.12 * (i - 2)
+				lay(one, start, start + (UP + side * (sway + 0.16 * (i - 2))) * scale, UP + side * 0.5 * (i - 2), UP - side * sway * 3, scale * 0.62, 0, 0)
+			end
+		end
+		Fx.beat(cast, t, lit + 0.9, "pff", function()
+			if head and not hidden then
+				if own and camera then
+					mouth.WorldCFrame = CFrame.lookAlong(camera.CFrame * V(0, -1.3, -4.5), (UP + V(0.01, 0, 0)).Unit)
+				else
+					mouth.WorldCFrame = CFrame.lookAlong(head.Position + UP * 0.9, (UP + V(0.01, 0, 0)).Unit)
+				end
+				breath:Emit(if own then 1 else Fx.few(3))
+			end
+		end)
+
+		-- What it does to the view
+		if player == Players.LocalPlayer and not calm then
+			local wide = keys(t, { -0.22, 0, -0.07, -5, 0, -5, 0.07, 6, 0.5, 2 }) * (1 - soft(span(loose, 0, 0.4)))
+			if runs and t > 0.5 then
+				wide += 1.1 * hour
+				for _, when in { second, third } do
+					wide += keys(t - when, { -0.14, 0, -0.02, -3.5, 0.06, 3, 0.45, 0 })
+				end
+			end
+			wide -= 1.8 * keys(t - breathed, { 0, 0, 0.22, 1, 0.7, 0 })
+			if own then
+				Fx.push(wide, 0)
+			end
+			if grade then
+				local dark = keys(t, { -0.22, 0, -0.08, 1, 0, 1, 0.05, 0 })
+				local tired = soft(span(loose, 0, 0.3)) * (1 - soft(span(t, lit - 0.5, lit + 0.5)))
+				local flash = if jumps then math.max(keys(t, { 0, 0, 0.02, 1, 0.1, 0 }), 0.6 * keys(t - third, { 0, 0, 0.02, 1, 0.1, 0 })) else 0
+				grade.Enabled = own
+				grade.Brightness, grade.Contrast = 0.10 * flash - 0.10 * dark, 0.10 * dark + (if runs then 0.05 else 0)
+				grade.Saturation = (if runs then 0.10 + 0.05 * hour else 0) * (1 - dark) - 0.28 * tired - 0.3 * dark
+				grade.TintColor = if runs then WHITE:Lerp(hot, 0.07) else WHITE
+			end
+		end
+	end)
+
+	-- The body: thrown forward, and then hanging. Full arms stay where they are
+	local poses = RunService.Stepped:Connect(function()
+		local character = player.Character
+		if not character or not character.Parent or not built or Fx.own(player) or calm then
+			return
+		end
+		local t = workspace:GetServerTimeNow() - from
+		local full = player:GetAttribute("Carrying") or player:GetAttribute("Bucket") or player:GetAttribute("TaskBag")
+		local share = soft(span(t, 0, 0.1)) * (1 - soft(span(t, last - 0.05, last + 0.2))) * math.min(1, quick / 14)
+		if share > 0.01 then
+			Poses.apply(character, RUNS, share)
+			if not full then
+				Poses.apply(character, ARMS, share * 0.9)
+			end
+		end
+		local tired = soft(span(t, last, last + 0.3)) * (1 - soft(span(t, ends - 0.7, ends - 0.1)))
+		if tired > 0.01 then
+			tired *= 0.86 + 0.14 * math.cos((t - breathed) * 4.4)
+			Poses.apply(character, PANTS, tired)
+			if not full then
+				Poses.apply(character, HANGS, tired * 0.8)
+			end
+		end
+	end)
+	table.insert(cast.undo, function()
+		poses:Disconnect()
+		if grade then
+			grade:Destroy()
 		end
 	end)
 end
@@ -371,7 +656,7 @@ function GearFxOvertime.Watch(player: Player, clock: number)
 		return
 	end
 	local pant = (player:GetAttribute("PantUntil") or till) :: number
-	if known[player] ~= from and clock < till + PANT - 0.5 and root(player) then
+	if known[player] ~= from and clock < pant and root(player) then
 		known[player] = from
 		run(player, from, till, pant)
 	end

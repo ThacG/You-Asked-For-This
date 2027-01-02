@@ -62,6 +62,8 @@ Check on a recording at normal speed, in a dark corridor and in the bright deser
 
 ### 1. Overtime · 10.3 s, attached, one avatar wide, trail 14 studs
 
+Built a second time on 2 January 2027 with another story, fire instead of paper. What follows is the old proposal, the [brief](../../vfx/GearOvertime/BRIEF.md) is right.
+
 You slam your time card into a clock that is not there. The day gets longer, and you run on receipts and spite. Then the clock wants it back.
 
 | Time | Beat | What happens | Sound slot |

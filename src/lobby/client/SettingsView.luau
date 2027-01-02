@@ -24,7 +24,7 @@ export type Data = {
 	change: (id: string, value: any) -> (), -- at once, at every step of a slider
 	send: (id: string, value: any) -> (), -- at most four times a second for each setting
 	close: () -> (),
-	thumbs: (() -> ())?, -- opens what moves the thumb buttons
+	arrange: (() -> ())?, -- opens what moves the parts of the screen, see ThumbView
 }
 export type View = { show: (boolean) -> (), draw: () -> (), pick: (string) -> (), panel: Frame }
 type Row = { base: Frame, draw: () -> () }
@@ -286,9 +286,32 @@ function SettingsView.new(gui: ScreenGui, data: Data): View
 			row.base:Destroy()
 		end
 		table.clear(rows)
+		-- A row with one button that leads somewhere else.
+		local function leads(name: string, words: string, go: string, label: string, act: () -> ())
+			local base = make("Frame", { Name = name, Position = UDim2.fromOffset(4, #rows * ROW), Size = UDim2.fromOffset(608, ROW), BackgroundTransparency = 1 }, roll)
+			Kit.text(base, words, 2, 2, LEFT - 16, ROW - 4, 20, CUT.Ink, nil, Kit.COMIC)
+			Kit.box(base, 0, ROW - 2, 604, 2, Color3.fromHex("9DB8C0")).BackgroundTransparency = 0.35
+			local press = Kit.press(base, go, LEFT, 7, 172, ROW - 16, CUT.Sun, CUT.Ink, 20, act)
+			press.key.Name = name .. "Go"
+			for _, signal in { press.key.MouseEnter, press.key.SelectionGained } :: { any } do
+				signal:Connect(function()
+					hint.Text = label
+				end)
+			end
+			table.insert(rows, { base = base, draw = function() end })
+			return base
+		end
+		local function arrange()
+			if data.arrange then
+				data.arrange()
+			end
+		end
+		if id == "Comfort" then -- beside the size of the words, where everybody looks for it, on every device
+			leads("Arrange", "MOVE THE SCREEN", "MOVE THINGS", "Clock, crew, pockets: each where you want it, and as large as you want it.", arrange)
+		end
 		if id == "Comfort" and data.place == "Lobby" and Players.LocalPlayer:GetAttribute("TutorialOpen") then -- see TutorialController
 			local words = TutorialText.Setting
-			local base = make("Frame", { Name = "Tour", Position = UDim2.fromOffset(4, 0), Size = UDim2.fromOffset(608, ROW), BackgroundTransparency = 1 }, roll)
+			local base = make("Frame", { Name = "Tour", Position = UDim2.fromOffset(4, #rows * ROW), Size = UDim2.fromOffset(608, ROW), BackgroundTransparency = 1 }, roll)
 			Kit.text(base, words.name:upper(), 2, 2, LEFT - 16, ROW - 4, Kit.size(words.name, LEFT - 16, 20), CUT.Ink, nil, Kit.COMIC)
 			Kit.box(base, 0, ROW - 2, 604, 2, Color3.fromHex("9DB8C0")).BackgroundTransparency = 0.35
 			local press = Kit.press(base, words.go, LEFT, 7, 172, ROW - 16, CUT.Sun, CUT.Ink, 18, function()
@@ -303,7 +326,7 @@ function SettingsView.new(gui: ScreenGui, data: Data): View
 			table.insert(rows, { base = base, draw = function() end })
 		end
 		for _, setting in Settings.List do
-			if setting.section ~= id or setting.kind == "Spot" or (id == "Keys" and setting.kind ~= kind) then
+			if setting.section ~= id or setting.kind == "Spot" or setting.kind == "Layout" or (id == "Keys" and setting.kind ~= kind) then
 				continue
 			end
 			local base = make("Frame", { Name = setting.id, Position = UDim2.fromOffset(4, #rows * ROW), Size = UDim2.fromOffset(608, ROW), BackgroundTransparency = 1 }, roll)
@@ -327,17 +350,9 @@ function SettingsView.new(gui: ScreenGui, data: Data): View
 			table.insert(rows, { base = base, draw = paint })
 		end
 		if id == "Keys" and kind == "Spot" then
-			local base = make("Frame", { Name = "Thumbs", Position = UDim2.fromOffset(4, 0), Size = UDim2.fromOffset(608, ROW), BackgroundTransparency = 1 }, roll)
-			Kit.text(base, "THUMB BUTTONS", 2, 2, LEFT - 16, ROW - 4, 20, CUT.Ink, nil, Kit.COMIC)
-			Kit.box(base, 0, ROW - 2, 604, 2, Color3.fromHex("9DB8C0")).BackgroundTransparency = 0.35
-			Kit.press(base, "MOVE THEM", LEFT, 7, 172, ROW - 16, CUT.Sun, CUT.Ink, 20, function()
-				if data.thumbs then
-					data.thumbs()
-				end
-			end).key.Name = "MoveThumbs"
+			local base = leads("Thumbs", "THUMB BUTTONS", "MOVE THEM", line, arrange)
 			local note = Kit.text(base, "Sprint, sneak, drop, torch and point. Move them anywhere and choose their size. Jump and the walking stick belong to Roblox.", 2, ROW + 8, 600, 70, 17, Kit.SLATE, nil, Kit.PLAIN)
 			note.TextWrapped, note.TextYAlignment, note.TextTruncate = true, Enum.TextYAlignment.Top, Enum.TextTruncate.None
-			table.insert(rows, { base = base, draw = function() end })
 		end
 		roll.CanvasSize, roll.CanvasPosition = UDim2.fromOffset(0, #rows * ROW), Vector2.zero
 		hint.Text = if id == "Keys" then line else LINES[id] or ""
@@ -442,7 +457,7 @@ function SettingsView.attach(place: "Lobby" | "Run", changed: ((boolean) -> ())?
 		end
 	end
 	local view: View
-	local away: (() -> ())? = nil -- while the thumb buttons are being moved
+	local away: (() -> ())? = nil -- while the parts of the screen are being moved
 	local function set(on: boolean)
 		if away then
 			away()
@@ -464,7 +479,7 @@ function SettingsView.attach(place: "Lobby" | "Run", changed: ((boolean) -> ())?
 		close = function()
 			set(false)
 		end,
-		thumbs = function()
+		arrange = function()
 			view.show(false)
 			away = ThumbView.open(screen, {
 				read = read, change = function(id, value)
@@ -487,7 +502,7 @@ function SettingsView.attach(place: "Lobby" | "Run", changed: ((boolean) -> ())?
 		end
 	end)
 	Ui.freeMouse("SettingsPointer", function()
-		return view.panel.Visible
+		return view.panel.Visible or away ~= nil
 	end)
 	return {
 		set = set,

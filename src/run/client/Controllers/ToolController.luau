@@ -7,8 +7,10 @@ local ProximityPromptService = game:GetService("ProximityPromptService")
 local RunService = game:GetService("RunService")
 local Input = game:GetService("UserInputService")
 local Run = game:GetService("ReplicatedStorage"):WaitForChild("Run")
+local LootLife = require(Run:WaitForChild("LootLife"))
 local Tools = require(Run:WaitForChild("Tools"))
 local Pieces = require(Run:WaitForChild("DepthPieces"))
+local RunText = require(Run:WaitForChild("RunText"))
 local HandsController = require(script.Parent:WaitForChild("HandsController"))
 local PhotoController = require(script.Parent:WaitForChild("PhotoController"))
 local State = require(script.Parent.Parent:WaitForChild("State"))
@@ -70,6 +72,34 @@ local function held(): Held?
 	return nil
 end
 
+-- Loot with a button of its own, see LootLife. The server says when it is ready, what is left and what a press costs.
+local sure = { id = 0, till = 0 } -- a dear one asks once more
+local function loot(): (any, LootLife.Use?)
+	if State.get("Phase") ~= "Contract" or not me:GetAttribute("LootReady") or me:GetAttribute("Watching") then
+		return nil, nil
+	end
+	for _, item in State.items("Hand") do
+		if item.slot == (me:GetAttribute("Slot") or 0) and item.kind == me:GetAttribute("Holding") then
+			local row = LootLife.Rows[item.kind]
+			return if row and row.use then item else nil, row and row.use
+		end
+	end
+	return nil, nil
+end
+
+local function spend(item: any, yaw: number)
+	local now = os.clock()
+	if (me:GetAttribute("LootReady") or 0) > workspace:GetServerTimeNow() then
+		return
+	elseif (me:GetAttribute("LootCost") or 0) >= LootLife.Dear and (sure.id ~= item.id or now > sure.till) then
+		sure = { id = item.id, till = now + 3 }
+		Controller.Draw()
+		return
+	end
+	sure = { id = 0, till = 0 }
+	State.ask("UseTool", item.id, yaw)
+end
+
 local function camera(tool: Held?): boolean
 	return tool ~= nil and tool.borrowed and tool.name == "Camera"
 end
@@ -80,10 +110,15 @@ end
 
 local function fire()
 	local tool, view = held(), workspace.CurrentCamera
-	if not tool or not view then
+	local thing = loot()
+	if not view or not (tool or thing) then
 		return
 	end
 	local look = view.CFrame.LookVector
+	if thing then
+		spend(thing, math.atan2(look.X, look.Z))
+		return
+	end
 	local yaw, field = math.atan2(look.X, look.Z), nil :: number?
 	if camera(tool) then
 		if not PhotoController.Raised() then
@@ -100,7 +135,7 @@ end
 -- The button on the screen also takes a tool from the belt.
 local function press()
 	local kit, out = Controller.Kit()
-	if kit and not out and not me:GetAttribute("Carrying") then
+	if kit and not out and not me:GetAttribute("Carrying") and not loot() then
 		local slot = me:GetAttribute("KitSlot") or 0
 		me:SetAttribute("Slot", slot) -- at once, the server follows
 		State.ask("Slot", slot)
@@ -148,7 +183,8 @@ local function thumb(words: string, left: number, idle: boolean?)
 end
 
 function Controller.Draw()
-	local tool = held()
+	local thing, act = loot()
+	local tool = if thing then nil else held()
 	local row = tool and Tools.List[tool.name]
 	local left = math.ceil(waits())
 	local uses = me:GetAttribute("ToolUses") or 0
@@ -158,16 +194,29 @@ function Controller.Draw()
 	local belt = kit ~= nil and not out and not me:GetAttribute("Carrying") and not me:GetAttribute("Watching") and State.get("Phase") == "Contract"
 	local base = use.Parent :: Frame
 	local touch = with == Enum.PreferredInput.Touch
-	base.Visible = (row ~= nil or belt) and not touch
-	useTouch.base.Visible = (row ~= nil or belt) and touch
-	aim.Visible = row ~= nil and (row.source == "Net" or row.source == "Slow" or row.source == "Horn")
-	aim.Text = if tool and tool.borrowed then "+" else "+\nAIM NET"
+	base.Visible = (row ~= nil or belt or thing ~= nil) and not touch
+	useTouch.base.Visible = (row ~= nil or belt or thing ~= nil) and touch
+	aim.Visible = row ~= nil and (row.source == "Net" or row.source == "Slow" or row.source == "Horn") or act ~= nil and (act.far or act.bowl or act.ahead or act.slick) ~= nil
+	aim.Text = if thing then "+" elseif tool and tool.borrowed then "+" else "+\nAIM NET"
 	local raised = camera(tool) and PhotoController.Raised()
 	for _, extra in { second, third } do
 		(extra.Parent :: Frame).Visible = camera(tool) and (raised or extra == second) and not touch
 	end
 	lowerTouch.base.Visible, zoomTouch.base.Visible = raised and touch, raised and touch
-	if tool and row then
+	if thing and act then
+		local key = if pad then "RT " elseif mouse then "CLICK: " else ""
+		local wait, many, cost = math.ceil((me:GetAttribute("LootReady") or 0) - workspace:GetServerTimeNow()), me:GetAttribute("LootUses") or 0, me:GetAttribute("LootCost") or 0
+		if wait > 0 then
+			use.Text = `Wait {wait}s`
+			thumb(`{wait}s`, many, true)
+		elseif sure.id == thing.id and os.clock() < sure.till then
+			use.Text = `SURE? −{RunText.money(cost)}`
+			thumb(`−{RunText.money(cost)}?`, many)
+		else
+			use.Text = key .. act.word .. (if many > 1 then ` ×{many}` else "") .. (if cost > 0 then `\n−{RunText.money(cost)}` else "")
+			thumb(act.word, many)
+		end
+	elseif tool and row then
 		local key = if pad then "RT " elseif mouse then "CLICK: " else ""
 		if tool.name == "Pen" then
 			use.Text = key .. "WRITE"
@@ -198,9 +247,9 @@ function Controller.Draw()
 end
 
 local function buildDial(gui: ScreenGui)
-	dial = Ui.make("Frame", { Name = "Detector", AnchorPoint = Vector2.new(1, 0.5), Position = UDim2.new(1, -12, 0.55, 0), Size = UDim2.fromOffset(116, 78), BackgroundColor3 = Kit.CHARCOAL, Visible = false, ClipsDescendants = true }, gui)
-	Ui.make("UICorner", { CornerRadius = UDim.new(0, 10) }, dial)
-	Ui.make("UIStroke", { Color = Kit.IVORY, Thickness = 2.5 }, dial)
+	dial = Ui.make("Frame", { Name = "Detector", AnchorPoint = Vector2.new(1, 0.5), Position = UDim2.new(1, -12, 0.55, 0), Size = UDim2.fromOffset(116, 78), Visible = false, ClipsDescendants = true }, gui)
+	Ui.make("UICorner", { CornerRadius = UDim.new(0, 14) }, dial)
+	Hardware.glass(dial)
 	for i, colour in { Kit.BLUE, Kit.YELLOW, Kit.MINT } do
 		Kit.box(dial, 10 + (i - 1) * 33, 8, 30, 6, colour, 3)
 	end
@@ -280,7 +329,7 @@ end
 
 function Controller.Attach(gui: ScreenGui)
 	local function key(words: string, y: number, act: () -> ()): TextButton
-		local button = Kit.button(gui, words, 0, 0, 124, 52, Kit.YELLOW, Kit.CHARCOAL, 16, act)
+		local button = Hardware.key(gui, words, 0, 0, 124, 52, 16, act)
 		local base = button.Parent :: Frame
 		base.AnchorPoint, base.Position, base.Visible = Vector2.new(1, 0.5), UDim2.new(1, -12, 0.55, y), false
 		return button

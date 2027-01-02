@@ -25,7 +25,7 @@ Everything in the game with its rating, worst first. Written by `scripts/quality
 | [Film](#film) | 1 | 8.0 | 1 | 0 | 0 |
 | [Sounds](#sounds) | 731 | 8.1 | 585 | 0 | 0 |
 | [Music](#music) | 27 | 8.0 | 26 | 0 | 0 |
-| [Concept art](#concept-art) | 255 | 9.0 | 255 | 0 | 0 |
+| [Concept art](#concept-art) | 256 | 9.0 | 256 | 0 | 0 |
 
 ## Make these again first
 
@@ -1863,6 +1863,7 @@ Pictures from before the gate are not listed. Every new one is rated before anyt
 | **8.8** | [Park Models 1](../assets/previews/Concept_Park_Models1.png) | the stand shows its A-frames at the ends of a cross axle, so the front view of the real one differs; the flume boat has three rows of seats, the game has two | gate |
 | **8.8** | [Party B Seats](../assets/previews/Concept_Party_B_Seats.jpg) | the door has to be drawn three times, and the cabin once for every kind of capsule | gate |
 | **8.8** | [Pool Diver](../assets/previews/Concept_PoolDiver.png) | Hair curls are finer than the model can show; build them as chunky balls | gate |
+| **8.8** | [Prompt Lens A](../assets/previews/Concept_Prompt_Lens_A.png) | Yellow object names on every prompt compete with the action a little | gate |
 | **8.8** | [Prompt Slots A](../assets/previews/Concept_Prompt_Slots_A.jpg) | The price tags are blank and the empty bay has a tag too. In the game the tags carry the price and an empty bay has none. | gate |
 | **8.8** | [Pyramid A](../assets/previews/Concept_Pyramid_A.png) | Inside and outside share one picture, so the size of the inside has to be guessed | gate |
 | **8.8** | [Shop C](../assets/previews/Concept_Shop_C.png) | shelves are four storeys high, the game keeps its low ceiling | gate |

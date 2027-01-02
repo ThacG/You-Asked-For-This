@@ -86,6 +86,9 @@ local function node(path: string): any
 				if path == "src/run/client" then -- both places share their screens' building blocks
 					return node(`src/lobby/client/{name}.luau`)
 				end
+				if path == "src/lobby/client" and known[`src/run/client/{name}.luau`] then
+					return node(`src/run/client/{name}.luau`)
+				end
 				if path == "src/common/shared" and name == "Client" then -- it hangs below Common in both places
 					return node("src/common/client")
 				end
@@ -598,7 +601,7 @@ local function theatre(studio: boolean): any
 		return item
 	end
 	local KINDS = { Part = { "BasePart", "PVInstance" }, Seat = { "BasePart", "PVInstance" }, TrussPart = { "BasePart", "PVInstance" }, Model = { "PVInstance" }, PointLight = { "Light" }, SurfaceLight = { "Light" } } :: { [string]: { string } }
-	local EVENTS = { "Changed$", "^Touched$", "^Died$", "^On", "Added$", "Removing$", "Finished$", "Failed$", "^Triggered$", "HoldBegan$", "HoldEnded$", "^Destroying$", "^Pressed$", "^Released$", "^MouseButton1", "^MouseLeave$", "^Activated$", "^Input%u%l+ed$", "^InputBegan$", "FocusReleased$", "^FocusLost$", "^TextBoxFocused$" }
+	local EVENTS = { "Changed$", "^Touched$", "^Died$", "^On", "Added$", "Removing$", "Finished$", "Failed$", "^Triggered$", "HoldBegan$", "HoldEnded$", "^Destroying$", "^Pressed$", "^Released$", "^MouseButton1", "^MouseEnter$", "^MouseLeave$", "^SelectionGained$", "^Activated$", "^Input%u%l+ed$", "^InputBegan$", "FocusReleased$", "^FocusLost$", "^TextBoxFocused$" }
 	local methods, meta = {}, {}
 	local function raw(item: any): any
 		return rawget(item, "_")
@@ -978,6 +981,16 @@ local function theatre(studio: boolean): any
 		end)(),
 		RunService = {
 			Heartbeat = signal(), PreSimulation = signal(), Stepped = signal(), PreRender = signal(), -- the last three for scripts of a client
+			Bound = {}, -- what runs at a place of its own in a frame, by name: where it stands, and the link that fires it with PreRender
+			BindToRenderStep = function(self: any, name: string, at: any, act: any)
+				self.Bound[name] = { at = at, link = self.PreRender:Connect(act) }
+			end,
+			UnbindFromRenderStep = function(self: any, name: string)
+				if self.Bound[name] then
+					self.Bound[name].link:Disconnect()
+					self.Bound[name] = nil
+				end
+			end,
 			IsStudio = function()
 				return studio
 			end,
@@ -1202,6 +1215,12 @@ later("invites", function(test)
 end)
 later("shopkeeper", function(test)
 	return test(theatre, load("src/common/shared/Shop.luau"), load("src/common/shared/Settings.luau"), load("src/common/shared/Passes.luau"), load("src/lobby/shared/OfficeText.luau"))
+end)
+later("layout", function(test) -- where everybody has put the parts of their screen: saving, edges, overlap and the ready layouts
+	return test(load("src/common/shared/Layout.luau"), load("src/common/shared/Settings.luau"))
+end)
+later("layout-client", function(test) -- the editor with mouse, controller and thumb, and the run that obeys it, on the pretend client
+	return test(theatre)
 end)
 later("gear", function(test) -- active items and abilities: catalogue, buying, what comes along, old profiles, and the rules of using them
 	return test(theatre, load("src/common/shared/Shop.luau"), load("src/common/shared/Gear.luau"), load("src/common/shared/Ladder.luau"), load(`{RUN}/GearRules.luau`), load(`{SERVER}/Creatures/Giant.luau`))
@@ -1482,6 +1501,12 @@ later("city", function(test)
 end)
 later("farm", function(test)
 	return test(node(RUN), node(SERVER), load(field), theatre)
+end)
+later("glide-parts", function(test) -- what the server moves a little at a time: doors, sinking platforms
+	return test(theatre)
+end)
+later("loot-life", function(test) -- what every kind of loot does, on the pretend server
+	return test(load(`{RUN}/LootLife.luau`), load("src/common/shared/Items.luau"), load(`{RUN}/Treasures.luau`), load("src/common/shared/Published.luau"), theatre)
 end)
 later("glide", function(test) -- loot that the server moves: drops, throws, the river
 	return test(load(`{RUN}/Glide.luau`), theatre, function(pretend: any): any -- the client's side, in a world of its own

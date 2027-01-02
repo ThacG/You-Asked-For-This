@@ -207,6 +207,11 @@ function Vines.build(parent: Instance, threshold: CFrame, feet: number, plan: an
 		body:SetAttribute("Nest", i)
 		body.Parent = parent
 		CollectionService:AddTag(body, "JungleNest")
+		for _, item in body:GetDescendants() do -- it sinks under whoever stands on it, and nobody may see the steps
+			if item:IsA("BasePart") then
+				CollectionService:AddTag(item, "Glide")
+			end
+		end
 		nests[i] = { body = body, home = body:GetPivot(), low = 0 }
 	end
 

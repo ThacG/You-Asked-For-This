@@ -38,15 +38,8 @@ local function home(): UDim2
 	return UDim2.new(0.5, 0, 0, 8 + 91 * (form:FindFirstChildOfClass("UIScale") :: UIScale).Scale)
 end
 
--- One sheet on a dark board with a clip, w x h.
 local function sheetOf(name: string, w: number, h: number): (Frame, Frame)
-	local base = make("Frame", { Name = name, AnchorPoint = Vector2.new(0.5, 0), Size = UDim2.fromOffset(w, h), BackgroundTransparency = 1, Visible = false }, gui)
-	Kit.fit(gui, base)
-	local under = make("Frame", { Position = UDim2.fromOffset(5, 6), Size = UDim2.new(1, -8, 1, -8), Rotation = 0.6, BackgroundColor3 = Kit.IVORY:Lerp(Hardware.INK, 0.14) }, base)
-	make("UIStroke", { Color = Hardware.INK, Thickness = 1.5 }, under)
-	local back = Hardware.paper(base, 4, 4, w - 8, h - 8)
-	Hardware.clip(back, (w - 8) / 2, 4, 92, Kit.RED)
-	return base, back
+	return Hardware.form(gui, name, w, h, 4, 4, Kit.RED)
 end
 
 type Row = { base: Frame, lead: TextLabel, word: TextLabel, strike: Frame }
@@ -154,8 +147,8 @@ local function buildForm()
 	for i, blank in Pen.Lines do
 		local row = rowOf(back, 38 + (i - 1) * LINE)
 		local press = make("TextButton", { Name = blank, Size = UDim2.new(1, 0, 1, -4), Position = UDim2.fromOffset(0, 2), BackgroundTransparency = 1, Text = "", ZIndex = 5 }, row.base)
-		make("UICorner", { CornerRadius = UDim.new(0, 6) }, press)
-		local ring = make("UIStroke", { Color = INK_RED, Thickness = 2, Transparency = 0.75, ApplyStrokeMode = Enum.ApplyStrokeMode.Border }, press)
+		make("UICorner", { CornerRadius = UDim.new(0, 10) }, press)
+		local ring = make("UIStroke", { Color = INK_RED, Thickness = 2.5, Transparency = 0.75, ApplyStrokeMode = Enum.ApplyStrokeMode.Border }, press)
 		local choice: Choice = { base = row.base, lead = row.lead, word = row.word, strike = row.strike, blank = blank, press = press, ring = ring }
 		choices[i] = choice
 		press.Activated:Connect(function()
@@ -171,12 +164,8 @@ local function buildForm()
 			end
 		end)
 	end
-	field = make("TextBox", {
-		Name = "Word", Size = UDim2.fromOffset(238, LINE - 2), BackgroundColor3 = Kit.WHITE, TextColor3 = INK_RED, PlaceholderText = "one word", PlaceholderColor3 = Kit.SLATE:Lerp(Kit.WHITE, 0.35),
-		Text = "", TextSize = 24, FontFace = Kit.HAND, ClearTextOnFocus = false, TextTruncate = Enum.TextTruncate.AtEnd, Visible = false, ZIndex = 8,
-	}, back)
-	make("UICorner", { CornerRadius = UDim.new(0, 4) }, field)
-	make("UIStroke", { Color = INK_RED, Thickness = 2.5, ApplyStrokeMode = Enum.ApplyStrokeMode.Border }, field)
+	field = Hardware.blank(back, "Word", 0, 0, 238, LINE - 2, 24, INK_RED, "one word", true)
+	field.Visible, field.ZIndex = false, 8
 	field:GetPropertyChangedSignal("Text"):Connect(function()
 		local typed = field.Text
 		local word = Blanks.clean(typed, if chosen then chosen.blank else nil)

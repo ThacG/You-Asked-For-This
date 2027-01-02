@@ -78,7 +78,7 @@ function DepthMap.new(layout: any, plan: any, loot: { Vector3 }, seed: number)
 		end
 	end
 	Random.new(seed + 812):Shuffle(spots)
-	return { spots = spots, free = table.clone(spots), floor = floor, used = {} :: { [number]: number }, taken = {} :: { any }, safe = safe, pool = plan and plan.pool }
+	return { spots = spots, free = table.clone(spots), floor = floor, reach = reach, used = {} :: { [number]: number }, taken = {} :: { any }, safe = safe, pool = plan and plan.pool }
 end
 
 -- The nearest wall or shelf of a place: which way to go, and how far the floor is free that way.
@@ -163,6 +163,25 @@ function DepthMap.far(s: any, where: number): any
 	end)
 	local pick = order[math.min(#order, math.floor(where * #order) + 1)]
 	return if pick then claim(s, pick.i) else nil
+end
+
+-- The same among the lockers to hide in, or nil where there are none. gadgets: of the map, see Gadgets.
+function DepthMap.locker(s: any, plan: any, gadgets: { any }?, where: number): any
+	local order = {}
+	for i, one in if s.floor then gadgets or {} else {} do
+		local at = one.at
+		local x, z = at.x + at.outX * 3, at.z + at.outZ * 3 -- where somebody stands in front of it
+		local id = if at.kind == "Locker" and not plan.rooms[at.room].locked then Grid.nearest(s.floor, x, z) else nil
+		local walk = if id then s.reach.cost[id] else nil
+		if walk and x ^ 2 + z ^ 2 >= (s.safe + 4) ^ 2 then
+			table.insert(order, { i = i, walk = walk, gadget = one })
+		end
+	end
+	table.sort(order, function(a, b)
+		return if a.walk == b.walk then a.i < b.i else a.walk > b.walk
+	end)
+	local pick = order[math.min(#order, math.floor(where * #order) + 1)]
+	return if pick then pick.gadget else nil
 end
 
 -- deep: for what stands against a wall, see settle.

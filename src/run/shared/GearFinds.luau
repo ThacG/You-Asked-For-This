@@ -14,6 +14,9 @@ Finds.Middle, Finds.Least, Finds.Most = 4.85, 0.02, 0.13
 Finds.Weights = { Common = { 40, 12 }, Uncommon = { 32, 24 }, Rare = { 20, 36 }, Epic = { 8, 28 } } :: { [string]: { number } }
 Finds.Order = { "Common", "Uncommon", "Rare", "Epic" }
 Finds.Far = { Common = 0.5, Uncommon = 0.4, Rare = 0.25, Epic = 0.1, Legendary = 0 } :: { [string]: number } -- among which part of the spots, counted from the farthest
+Finds.Stowed = 0.4 -- this many of them lie in a locker to hide in, on maps that have some. It changes the place and never how many there are
+-- Heard by everybody close by when somebody takes one. All of them are sounds the game has already.
+Finds.Sounds = { Common = "RewardPop1", Uncommon = "RewardPop2", Rare = "RewardPop3", Epic = "FindEpic", Legendary = "FindLegendary" } :: { [string]: string }
 Finds.Linger = 8 -- seconds a used copy stays in its slot, for what it is still doing
 
 function Finds.legendary(hard: number): number
@@ -32,12 +35,14 @@ function Finds.of(rarity: string): { string }
 	return list
 end
 
--- What lies in this contract, or nil, and how far down the list of spots it goes, from 0 for the farthest. The same for the same seed.
-function Finds.roll(seed: number, hard: number): (string?, number)
+-- What lies in this contract, or nil, and how far down the list of spots it goes, from 0 for the farthest, and whether
+-- it lies in a locker if there are any. The same for the same seed.
+function Finds.roll(seed: number, hard: number): (string?, number, boolean)
 	local dice = Random.new(seed + 3571)
 	local luck, kind, which, where = dice:NextNumber(), dice:NextNumber(), dice:NextNumber(), dice:NextNumber()
+	local stowed = dice:NextNumber() < Finds.Stowed
 	if luck >= Finds.Share then
-		return nil, 0
+		return nil, 0, false
 	end
 	local rarity = "Legendary"
 	if luck >= Finds.legendary(hard) then
@@ -59,7 +64,7 @@ function Finds.roll(seed: number, hard: number): (string?, number)
 		end
 	end
 	local list = Finds.of(rarity)
-	return list[math.min(#list, math.floor(which * #list) + 1)], where * Finds.Far[rarity]
+	return list[math.min(#list, math.floor(which * #list) + 1)], where * Finds.Far[rarity], stowed
 end
 
 -- Loans: what somebody has found, by slot. spent: when it was used.

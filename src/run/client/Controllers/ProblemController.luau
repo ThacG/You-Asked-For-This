@@ -593,12 +593,9 @@ end
 function ProblemController.Start()
 	local gui = Kit.gui("RunProblem", 6)
 	sign = Ui.make("Frame", { Name = "Sign", AnchorPoint = Vector2.new(0.5, 0), Size = UDim2.fromOffset(360, 64), BackgroundTransparency = 1, Visible = false }, gui)
-	local edge = Kit.box(sign, 0, 0, 360, 62, Kit.YELLOW, 10)
-	Hardware.hazard(edge, 15)
-	Ui.make("UIStroke", { Color = Hardware.INK, Thickness = 2.5 }, edge)
-	local plate = Kit.box(sign, 8, 8, 344, 46, Kit.WELL, 6)
-	words = Kit.text(plate, "", 0, 2, 344, 30, 25, Kit.YELLOW, Enum.TextXAlignment.Center)
-	bar = Kit.box(plate, 8, 34, 328, 7, Kit.YELLOW, 4)
+	local plate = Hardware.pane(sign, 8, 4, 344, 48, 14)
+	words = Sticker.loud(Kit.text(plate, "", 0, 2, 344, 30, 25, Kit.YELLOW, Enum.TextXAlignment.Center))
+	bar = Kit.box(plate, 8, 35, 328, 7, Kit.YELLOW, 4)
 	Kit.fit(gui, sign)
 	local scale = sign:FindFirstChildOfClass("UIScale") :: UIScale
 	local function below() -- the clock, the compass and a message

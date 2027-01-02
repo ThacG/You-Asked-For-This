@@ -113,12 +113,14 @@ local function draw(dt: number)
 		local at = camera.CFrame:PointToObjectSpace(Vector3.new(goal.x, goal.y, goal.z))
 		local seen, front = camera:WorldToScreenPoint(Vector3.new(goal.x, goal.y, goal.z)), at.Z < -0.5
 		local middle = room / 2
+		local big = mark.base.AbsoluteSize.Y / 58
+		local low = math.max(EDGE * 2.6, 134 * big) -- the pockets, with the bar and the name above them
 		local spot = Vector2.new(seen.X, seen.Y) - gui.AbsolutePosition -- both count from below the top bar
-		local inside = front and spot.X > EDGE and spot.X < room.X - EDGE and spot.Y > EDGE * 2 and spot.Y < room.Y - EDGE * 2.6
+		local inside = front and spot.X > EDGE and spot.X < room.X - EDGE and spot.Y > EDGE * 2 and spot.Y < room.Y - low
 		if not inside then
 			local way = Vector2.new(at.X, if front then -at.Y else math.abs(at.Z) * 0.6)
 			way = if way.Magnitude < 0.01 then Vector2.new(0, 1) else way.Unit
-			local reach = Vector2.new(middle.X - EDGE, middle.Y - EDGE * 2.6) -- free of the clock and of the belt
+			local reach = Vector2.new(middle.X - EDGE, middle.Y - low) -- free of the clock and of the belt
 			local grow = math.min(reach.X / math.max(math.abs(way.X), 1e-3), reach.Y / math.max(math.abs(way.Y), 1e-3))
 			spot = middle + way * grow
 			mark.arrow.Rotation = math.deg(math.atan2(way.Y, way.X))
@@ -138,7 +140,6 @@ local function draw(dt: number)
 		mark.words.base.Position = UDim2.fromOffset(0, if inside then -6 else 34) -- over the arrow, or under the diamond at the edge
 		local before = mark.at
 		local now = if before and (before - spot).Magnitude < 160 then before:Lerp(spot, 1 - math.exp(-22 * dt)) else spot
-		local big = mark.base.AbsoluteSize.Y / 58
 		now = Vector2.new(now.X, Ui.below(gui, now.X, 30 * big, now.Y + 30 * big, 50 * big) - 30 * big) -- not behind the clock
 		mark.at = now
 		mark.base.Position = UDim2.fromOffset(math.round(now.X), math.round(now.Y))

@@ -238,6 +238,94 @@ return function(theatre: any, shared: any, play: any): string
 		Gear.get("SwapShift").grades[1].run = nil
 		Gears.Fresh(nil)
 
+		-- In a locker -----------------------------------------------------------------------------------------------------------------------
+		local PlaceS, Smash = of("PlaceService"), of("SmashService")
+		local SCHOOL = { Target = "Cat", Place = "School", Monster = "Zombie", Twist = "Fog" }
+		local function school(id: string, depth: number, seed: number?): (any, any, number) -- the find, the locker it is in, and its number
+			here.workspace:SetAttribute("DevGearFind", id)
+			begin(SCHOOL, seed or 77, function(sheet: any)
+				sheet.depth = depth
+			end)
+			local one = lying()
+			local inside, at = nil, 0
+			for i, spot in PlaceS.Look().job.spots do
+				spot.part.CanCollide = true -- as Roblox makes every part
+				if one and ((spot.part.Position - one.Position) * here.Vector3.new(1, 0, 1)).Magnitude < 1.5 then
+					inside, at = spot, i
+				end
+			end
+			return one, inside, at
+		end
+		local function knock(player: any, spot: any) -- presses the button of a locker
+			spot.prompt.Triggered:Fire(player)
+			here.run(0.1)
+		end
+		local box: any, number: number
+		part, box, number = school("DeskFan:Locker", 1)
+		ok("it lies in a locker", part ~= nil and box ~= nil and box.at.kind == "Locker" and part:GetAttribute("Stowed") == true)
+		ok("one that is far away", (part.Position - world(0, 0)).Magnitude > 60)
+		ok("the button of the locker says what is in it", box.prompt.ObjectText == "Desk fan · Uncommon" and box.prompt.ActionText == "Hide")
+		ok("and there is no second button", part:FindFirstChild("ProximityPrompt") == nil)
+		put(ann, box.stand.Position + here.Vector3.new(40, 2, 0))
+		knock(ann, box)
+		ok("nobody gets into it from far away", has(ann, "Item1") == nil and lying() == part and ann:GetAttribute("Hidden") == nil)
+		home(ann)
+		box.part:SetAttribute("Taken", 1)
+		ok("nor by being written on it", has(ann, "Item1") == nil and lying() == part)
+		box.part:SetAttribute("Taken", nil)
+		put(bob, box.stand.Position + here.Vector3.new(0, 2, 0))
+		told(bob, "x")
+		knock(bob, box)
+		ok("somebody without room for it only hides", bob:GetAttribute("Hidden") == number and lying() == part and (told(bob, "GearTwin") or told(bob, "GearFull")))
+		put(ann, box.stand.Position + here.Vector3.new(0, 2, 0))
+		knock(ann, box)
+		ok("a locker with somebody in it gives nothing", has(ann, "Item1") == nil and lying() == part)
+		knock(bob, box)
+		home(bob)
+		t.pass(9)
+		put(ann, box.stand.Position + here.Vector3.new(0, 2, 0))
+		told(ann, "x")
+		knock(ann, box)
+		ok("whoever gets in has it", ann:GetAttribute("Hidden") == number and has(ann, "Item1") == "DeskFan" and has(ann, "ItemLeft1") == 1 and lying() == nil)
+		ok("and is told", told(ann, "Note") and box.prompt.ObjectText == "")
+		ok("its screens hear it", part:GetAttribute("By") == 1)
+		knock(ann, box)
+		ok("and gets out again", ann:GetAttribute("Hidden") == nil and box.prompt.ActionText == "Hide")
+		ok("there is no second one in this contract", school("DeskFan:Locker", 1) == nil)
+		Gears.Fresh(nil)
+		part, box, number = school("LunchBreak:Locker", 2)
+		ok("another one", box ~= nil)
+		Smash.Knock(box.at.thing, box.at.outX, box.at.outZ)
+		here.run(1)
+		box.part:GetPropertyChangedSignal("CanCollide"):Fire()
+		local fell = lying()
+		ok("a smashed locker drops it", not box.part.CanCollide and fell ~= nil and fell ~= part and part.Parent == nil and fell:GetAttribute("Stowed") == nil and fell:GetAttribute("Copy") == "LunchBreak")
+		ok("right in front of it", (fell.Position - box.stand.Position).Magnitude < 3 and box.prompt.ObjectText == "")
+		beside(ann, fell)
+		take(ann, fell)
+		ok("where anybody can take it", has(ann, "Skill1") == "LunchBreak" and lying() == nil)
+		Gears.Fresh(nil)
+		part = contract("DeskFan:Locker", 3)
+		ok("a place without lockers has it on the floor", part ~= nil and part:GetAttribute("Stowed") == nil and part:FindFirstChild("ProximityPrompt") ~= nil)
+		local stowed, all = 0, 0
+		for seed = 1, 20000 do
+			local id, _, inside = Finds.roll(seed, 5)
+			all += if id then 1 else 0
+			stowed += if inside then 1 else 0
+			assert(id or not inside, "nothing lies in a locker")
+		end
+		ok(`some of them are in a locker, not most: {stowed / all}`, math.abs(stowed / all - Finds.Stowed) < 0.02 and Finds.Stowed < 0.5)
+		local inside, outside = 0, 0
+		for seed = 1, 10 do
+			local id, _, want = Finds.roll(seed * 31, 5)
+			local one, spot = school("x", 10 + seed, seed * 31)
+			inside += if spot then 1 else 0
+			outside += if one and not spot then 1 else 0
+			ok("as many as anywhere else", (one ~= nil) == (id ~= nil) and (spot ~= nil) == want)
+		end
+		ok(`in a school they are in both: {inside} and {outside}`, inside > 0 and outside > 0)
+		Gears.Fresh(nil)
+
 		-- Two hands on the same thing --------------------------------------------------------------------------------------------------------
 		own({ User_3 = { xp = Ladder.at(3) } })
 		local cleo = t.here.join(3, "Cleo")
@@ -282,6 +370,14 @@ return function(theatre: any, shared: any, play: any): string
 			return item
 		end
 		here.players.LocalPlayer = ann
+		local heard = {}
+		here.stand(client .. "Sfx.luau", { at = function(_, file)
+			table.insert(heard, file)
+		end })
+		local Published = here.load("src/common/shared/Published.luau")
+		for _, name in { "Common", "Uncommon", "Rare", "Epic", "Legendary" } do
+			ok(`the sound for {name} is one the game has`, Published.Sounds[Finds.Sounds[name]] ~= nil)
+		end
 		here.stand(client .. "GearShow.luau", { Models = { DeskFan = "GearFanHand" } })
 		here.stand("src/lobby/client/Ui.luau", { calm = function()
 			return calm
@@ -315,13 +411,21 @@ return function(theatre: any, shared: any, play: any): string
 		local piece = part:FindFirstChild("Piece")
 		went:Fire(part)
 		ok("and goes with it", piece.Parent == nil and part:FindFirstChild("FindLamp") == nil)
+		ok("nothing is heard when it is only cleared away", #heard == 0)
 		part = contract("LunchBreak", 31)
 		came:Fire(part)
 		here.run(0.5)
 		ok("a card for what has no model", part:FindFirstChild("FindCard") ~= nil and part.FindCard.Plate:FindFirstChild("LunchBreak") ~= nil)
+		part:SetAttribute("By", 3)
+		went:Fire(part)
+		ok("taking it is heard, a rare one more than others", #heard == 1 and heard[1] == "FindLegendary")
+		part = school("DeskFan:Locker", 32)
+		came:Fire(part)
+		here.run(0.5)
+		ok("in a locker there is only its light", part:FindFirstChild("FindLamp") ~= nil and part:FindFirstChild("Piece") == nil and part:FindFirstChild("FindCard") == nil)
 		calm = true
 		here.run(0.5)
-		ok("one light for each", lights == 2)
+		ok("one light for each", lights == 3)
 		ok("no errors: " .. table.concat(here.errors, "\n"), #here.errors == 0)
 		ok("none that were caught: " .. tostring(Guard.Seen[1]), #Guard.Seen == 0)
 		return `{checks} checks, 0 failed`

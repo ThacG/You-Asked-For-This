@@ -14,6 +14,7 @@ local Drift = require(Client:WaitForChild("Drift"))
 local Kit = require(Client:WaitForChild("Kit"))
 local Props = require(Client:WaitForChild("Props"))
 local Sfx = require(Client:WaitForChild("Sfx"))
+local Sticker = require(Client:WaitForChild("Sticker"))
 local Ui = require(Client:WaitForChild("Ui"))
 
 local NEAR = 150 -- studs. nothing further away is moved
@@ -293,9 +294,8 @@ function CandyController.Start()
 	screen.Name, screen.ResetOnSpawn, screen.Enabled, screen.DisplayOrder = "Sugar", false, false, 4
 	local label = Instance.new("TextLabel")
 	label.AnchorPoint, label.Position, label.Size = Vector2.new(0.5, 0), UDim2.fromScale(0.5, 0.17), UDim2.fromOffset(230, 30)
-	label.BackgroundTransparency, label.TextScaled, label.Font = 1, true, Enum.Font.GothamBlack
-	local edge = Instance.new("UIStroke")
-	edge.Thickness, edge.Parent = 2, label
+	label.TextScaled = true
+	Sticker.plain(label, Kit.YELLOW)
 	label.Parent = screen
 	screen.Parent = player:WaitForChild("PlayerGui")
 	gui, sign = screen, label

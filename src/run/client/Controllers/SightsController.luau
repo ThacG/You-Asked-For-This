@@ -11,6 +11,8 @@ local RunService = game:GetService("RunService")
 local TweenService = game:GetService("TweenService")
 
 local Client = script.Parent.Parent
+local Hardware = require(Client:WaitForChild("Hardware"))
+local Sticker = require(Client:WaitForChild("Sticker"))
 local Kit = require(Client:WaitForChild("Kit"))
 local Ceiling = require(ReplicatedStorage:WaitForChild("Run"):WaitForChild("Ceiling"))
 local Fx = require(Client:WaitForChild("Fx"))
@@ -499,21 +501,20 @@ end
 -- How loud it is, in words, in teeth that light up one after the other, in colour, and in how far the bar is.
 type Meter = { gui: ScreenGui, word: TextLabel, fill: Frame, teeth: { TextLabel }, edge: UIStroke, base: Frame, stage: number, falls: number, shown: number }
 local meter: Meter?
-local TONES = { Kit.MINT, Kit.YELLOW, Color3.fromHex("FF6A5A") }
+local TONES, UNLIT = { Kit.MINT, Kit.YELLOW, Color3.fromHex("FF6A5A") }, Color3.fromHex("8A8FB0")
 
 local function hang(): Meter
 	local gui = Kit.gui("RunCeiling", 4)
 	local base = Ui.make("Frame", { Name = "Ceiling", AnchorPoint = Vector2.new(0, 0.5), Position = UDim2.new(0, 8, 0.63, 0), Size = UDim2.fromOffset(168, 62), BackgroundTransparency = 1 }, gui)
 	Kit.fit(gui, base)
-	local plate = Kit.box(base, 0, 0, 168, 62, Kit.WELL, 8)
-	local edge = Ui.make("UIStroke", { Color = Kit.MINT, Thickness = 2.5 }, plate)
-	local word = Kit.text(plate, "", 10, 4, 98, 22, 18, Kit.MINT)
-	Kit.text(plate, "CEILING", 10, 23, 98, 16, 13, Kit.IVORY, nil, Kit.BOLD)
+	local plate, edge = Hardware.pane(base, 0, 0, 168, 62)
+	local word = Sticker.loud(Kit.text(plate, "", 10, 4, 98, 22, 18, Kit.MINT))
+	Sticker.loud(Kit.text(plate, "CEILING", 10, 23, 98, 16, 13, Kit.IVORY, nil, Kit.BOLD), 1.5)
 	local teeth = {}
 	for i = 1, #Ceiling.Stages do -- stones that hang down, one more for every stage
-		teeth[i] = Kit.text(plate, "▼", 100 + (i - 1) * 21, 3, 21, 30, 16 + i * 3, Kit.SLATE, Enum.TextXAlignment.Center)
+		teeth[i] = Sticker.loud(Kit.text(plate, "▼", 100 + (i - 1) * 21, 3, 21, 30, 16 + i * 3, UNLIT, Enum.TextXAlignment.Center), 2)
 	end
-	local well = Kit.box(plate, 10, 43, 148, 11, Kit.CHARCOAL, 5)
+	local well = Kit.box(plate, 10, 43, 148, 10, Hardware.INK, 5)
 	local fill = Ui.make("Frame", { Size = UDim2.fromScale(0, 1), BackgroundColor3 = Kit.MINT }, well)
 	Ui.make("UICorner", { CornerRadius = UDim.new(0, 5) }, fill)
 	for i = 2, #Ceiling.Stages do
@@ -567,7 +568,7 @@ local function hearken(t: number, dt: number)
 		now.word.Text = Ceiling.Stages[stage].name
 		now.word.TextColor3, now.edge.Color, now.fill.BackgroundColor3 = TONES[stage], TONES[stage], TONES[stage]
 		for i, tooth in now.teeth do
-			tooth.TextColor3 = if i <= stage then TONES[stage] else Kit.SLATE
+			tooth.TextColor3 = if i <= stage then TONES[stage] else UNLIT
 		end
 	end
 	now.base.Rotation = if stage == 3 and not calm() then math.sin(t * 28) * 1.2 else 0

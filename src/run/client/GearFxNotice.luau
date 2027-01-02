@@ -239,7 +239,7 @@ local function start(event: any): Letter
 			local gui, line, rest, edge = Instance.new("BillboardGui"), Instance.new("TextLabel"), Instance.new("TextLabel"), Instance.new("UIStroke")
 			gui.Name, gui.Size, gui.AlwaysOnTop, gui.LightInfluence, gui.MaxDistance, gui.Enabled = "Notice", UDim2.fromOffset(150, 44), true, 0, 700, false
 			for i, label in { line, rest } do
-				label.BackgroundTransparency, label.TextColor3, label.FontFace = 1, if i == 1 then Color3.fromHex("E6D8FF") else WHITE, Font.new("rbxasset://fonts/families/FredokaOne.json")
+				label.BackgroundTransparency, label.TextColor3, label.FontFace = 1, if i == 1 then Color3.fromHex("E6D8FF") else WHITE, Font.new("rbxasset://fonts/families/LuckiestGuy.json")
 				label.Size, label.Position, label.TextScaled, label.Parent = UDim2.fromScale(1, if i == 1 then 0.42 else 0.58), UDim2.fromScale(0, if i == 1 then 0 else 0.42), true, gui
 				local stroke = if i == 1 then edge else edge:Clone()
 				stroke.Color, stroke.Thickness, stroke.Parent = Color3.fromHex("2A1060"), 2, label

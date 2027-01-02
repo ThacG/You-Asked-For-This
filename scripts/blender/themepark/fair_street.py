@@ -11,11 +11,14 @@ def queuepost():
 
 
 def queueribbon():
-    """Eight studs of velvet between two posts. The pivot is at its lower edge."""
-    line = [(-3.5 + 7 * i / 7, 0, .14 + .74 * (2 * i / 7 - 1) ** 2) for i in range(8)]
-    sweep(line, .135, RV, 4, caps=False, angle=100, section=[(-.72, -1), (.72, -1), (.72, 1), (-.72, 1)])
+    """Eight studs of velvet between two posts. The pivot is .9 below its ends, it sags lower than that."""
+    low = lambda x: -.35 + 1.22 * (math.cosh(x / 3.5 * 1.5) - 1) / (math.cosh(1.5) - 1)      # it hangs like a chain
+    sweep([(x, 0, low(x)) for x in between(-3.42, 3.42, 10)], .225, RV, 6, caps=False, angle=100)
     for s in SIDES:
-        sweep([(s * 3.36, 0, .82), (s * 3.74, 0, .93), (s * 4.0, 0, .93)], [.23, .15, .06], QB, 4, angle=40)
+        a, b = Vector((s * 3.3, 0, low(3.3))), Vector((s * 3.66, 0, low(3.66)))           # a brass cap, and the hook that holds it to the collar of the post
+        d = (b - a).normalized()
+        sweep([a, a + d * .1, a + d * .32, a + d * .44, a + d * .5], [.3, .27, .24, .14, .05], QB, 6, angle=40)
+        sweep([a + d * .44, (s * 3.84, 0, .98), (s * 3.96, 0, .93), (s * 3.9, 0, .8)], .05, QB, 3, angle=80)
 
 
 def ridelever():
@@ -57,11 +60,17 @@ def ridelever():
 
 def leverarm():
     """It turns around its lower end. The lower half is a fork, so that it can swing past the pole of the sign."""
-    sweep([(-.36, 0, 0), (-.36, 0, 1.6), (-.12, 0, 1.95), (.12, 0, 1.95), (.36, 0, 1.6), (.36, 0, 0)], .12, IO, 5, angle=50)
-    lathe([(.2, 1.8), (.17, 3.05), (.24, 3.08), (.24, 3.2)], [IO, QB, QB], n=8, angle=40)
-    lathe([(.24, 3.14)] + [(.44 * cos(rad(a)), 3.55 + .44 * sin(rad(a))) for a in (-50, -20, 12, 42, 70)] + [(0, 3.99)], "yba:zglossy", n=10, angle=80)
+    sweep(soft([(-.36, 0, -.1), (-.36, 0, 1.75), (.36, 0, 1.75), (.36, 0, -.1)], .34, 3), 1, IO, section=[(x * .14, y * .17) for x, y in ((-1, -.6), (-.6, -1), (.6, -1), (1, -.6), (1, .6), (.6, 1), (-.6, 1), (-1, .6))], angle=40)
+    lathe([(.3, 1.6), (.3, 1.98), (.21, 2.1), (.19, 2.9)], [IOL, IOL, IO], n=10, angle=35)                    # the bar sits in a sleeve
+    for s in SIDES:
+        with at((0, 0, 1.79), (0, 0, 0 if s < 0 else 180)):
+            stud(0, -.29, 0, .09, TIL, 6)
+    lathe([(.21, 2.86), (.29, 2.92), (.29, 3.02), (.22, 3.08), (.27, 3.16), (.27, 3.22)], QB, n=12, angle=40)
+    lathe([(.25, 3.2)] + [(.44 * cos(rad(a)), 3.55 + .44 * sin(rad(a))) for a in (-46, -26, -6, 14, 34, 54, 72)] + [(0, 3.99)], "yrd:ygloss", n=14, angle=80)
     with at((0, 0, 0), (0, 90, 0)):
-        cyl((0, 0, 0), .2, .9, IOL, b=0, n=6)
+        for s in SIDES:
+            cyl((0, 0, s * .36), .27, .24, IOL, b=0, n=10)
+        cyl((0, 0, 0), .12, 1.1, TI, b=0, n=6)
 
 
 def wagonwheel(x, y, z, r, s):
@@ -156,7 +165,8 @@ def bulblamp():
     for s in SIDES:                                                          # where the ladder leans
         sweep([(s * .3, 0, 9.6), (s * 1.0, 0, 9.6)], .07, G, 5, angle=70), ico((s * 1.05, 0, 9.6), .14, QB, 1)
     R, c = 1.5, 13.18
-    lathe([(R * cos(rad(a)), c + R * sin(rad(a))) for a in (-64, -42, -20, 2, 24, 46, 68)] + [(0, c + R)], "g_warm", n=16, angle=80)
+    lathe([(R * cos(rad(a)), c + R * sin(rad(a))) for a in (-64, -42, -20, 2, 24, 46, 68)] + [(0, c + R)], "g_shell", n=16, angle=80)
+    lathe([(.3, 11.84), (.34, 12.3), (.74, 12.62), (.9, 13.18), (.72, 13.72), (.36, 14.02), (0, 14.1)], "g_core", n=10, angle=85)
     lathe([(.3, 14.6), (.26, 14.74), (.1, 14.8), (.1, 14.9), (0, 15.0)], QB, n=8, angle=50)
 
 

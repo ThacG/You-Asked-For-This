@@ -140,6 +140,8 @@ function ZooBuild.build(parent: Folder, threshold: CFrame, feet: number, plan: a
 			for n = 1, 2 do
 				head[n] = seat(moving, "HeadSeat")
 				head[n].CFrame = within(yard, Zoo.Head.from[1], Zoo.Head.from[2], Zoo.Head.from[3])
+				head[n]:SetAttribute("Head", n)
+				CollectionService:AddTag(head[n], "ZooHead")
 			end
 		elseif yard.kind == "Flamingos" then
 			pool(yard, Zoo.Pond, "C98AA6") -- pink, like everything they eat

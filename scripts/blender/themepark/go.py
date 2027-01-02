@@ -3,7 +3,7 @@ python scripts/blender/themepark/go.py rate Name recognise match detail surface 
 
 Builds and bakes the models of the theme park. Without a flag it builds, bakes and looks. review/<Name>.jpg shows the picture beside the model from
 all sides. --audit measures sizes, limits, loose pieces and the free openings. Without names: the models of ride_sheet.py and stall_sheet.py.
-In the main folder everything lands in assets/.local/CapsuleRun/ThemePark, where stage.py looks. A worktree writes to its own assets/.cache/CapsuleRun/ThemePark,
+In the main folder everything lands in assets/.local/CapsuleRun/ThemePark, where stage.py looks. A worktree that has a copy of that folder uses the copy, any other one writes to its own assets/.cache/CapsuleRun/ThemePark,
 with sheets numbered from FIRST on, so that the outputs of two helpers can be copied together."""
 import json
 import os
@@ -14,7 +14,7 @@ sys.dont_write_bytecode = True
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 MAIN = Path(subprocess.run(['git', 'rev-parse', '--path-format=absolute', '--git-common-dir'], cwd=ROOT, capture_output=True, text=True, check=True).stdout.strip()).parent
-HOME = ROOT / ('assets/.local' if MAIN.resolve() == ROOT.resolve() else 'assets/.cache')
+HOME = ROOT / ('assets/.local' if MAIN.resolve() == ROOT.resolve() or (ROOT / 'assets/.local/CapsuleRun/ThemePark').exists() else 'assets/.cache')
 OUT = HOME / 'CapsuleRun/ThemePark'
 OUT.mkdir(parents=True, exist_ok=True)
 os.environ.update(QUALITY_PREVIEWS=str(ROOT / 'assets/previews'), QUALITY_MODELS=str(OUT))
@@ -48,7 +48,9 @@ def review(names, quick, size=640):
     import cv2
     import numpy as np
     import review as r
+    from milky import milky
     r.ROOT = ROOT
+    milky(r)
     (OUT / 'review').mkdir(exist_ok=True)
     for n in names:
         parts = r.load(OUT, n, quick)

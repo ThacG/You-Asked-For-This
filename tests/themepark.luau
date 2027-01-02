@@ -603,6 +603,8 @@ return function(run: any, Field: any, theatre: any): string
 		for i, player in team do
 			board(player, made.bumpers[i].PrimaryPart)
 			check(say(`car {i} has a driver`), made.bumpers[i]:GetAttribute("Driver") == player.UserId)
+			local vehicle, drives = Vehicles.of(player:GetAttribute("Ride"))
+			check(say(`the screen of player {i} gives them the wheel`), vehicle == "Bumper" and drives)
 		end
 		local victim = { name = "Dinosaur", scale = 1 }
 		local hx, hz = Rides.spot(hallAt, state.cars[1].x * 0, 0)

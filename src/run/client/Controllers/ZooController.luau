@@ -53,6 +53,7 @@ local arms: { [Instance]: Arm } = {}
 local yards: { [Instance]: Yard } = {}
 local cars: { [number]: BasePart } = {}
 local seats: { [number]: BasePart } = {}
+local crowns: { [number]: BasePart } = {} -- the seats on the head of the giraffe
 local sat: BasePart?, facing: number = nil, 0 -- the seat under this player, and where it looked
 local train: { Props.Prop } = {}
 local penguins: Yard? = nil
@@ -222,6 +223,25 @@ local function lookAhead()
 		camera.CFrame = CFrame.new(camera.CFrame.Position) * CFrame.Angles(0, now - facing, 0) * camera.CFrame.Rotation
 	end
 	sat, facing = seat, now
+end
+
+-- The head of the giraffe, with whoever stands on it. The server only says when it began to rise.
+local function heads()
+	local note: Instance?, yard = nil, nil :: any
+	for _, one in yards do
+		if one.yard.kind == "Giraffes" then
+			note, yard = one.note, one.yard
+		end
+	end
+	local rise = note and note:GetAttribute("Rise") :: number?
+	local share = if rise then Zoo.rises(workspace:GetServerTimeNow() - rise) else nil
+	if not share then
+		return
+	end
+	local u, v, y = Zoo.head(share)
+	for i, item in crowns do
+		item.CFrame = within(yard, u + (i - 1.5) * 1.8, v, y + 0.4) * CFrame.Angles(0, math.pi, 0)
+	end
 end
 
 local function ride(dt: number)
@@ -608,9 +628,17 @@ local function seat(part: Instance)
 	end
 end
 
-local WHAT = { ZooYard = pen, ZooLeaf = leaf, ZooArm = arm, ZooTrain = car, ZooSeat = seat, Find = talk } :: { [string]: (Instance) -> () }
+local function crown(part: Instance)
+	local number = part:GetAttribute("Head")
+	if number then
+		crowns[number] = part :: BasePart
+	end
+end
+
+local WHAT = { ZooHead = crown, ZooYard = pen, ZooLeaf = leaf, ZooArm = arm, ZooTrain = car, ZooSeat = seat, Find = talk } :: { [string]: (Instance) -> () }
 
 local function leave()
+	RunService:UnbindFromRenderStep("ZooRides")
 	for _, one in links do
 		one:Disconnect()
 	end
@@ -634,7 +662,7 @@ local function leave()
 		item:Destroy()
 	end
 	clear()
-	for _, list in { links, made, leaves, arms, yards, cars, seats, train, parrots, sprinklers } :: { any } do
+	for _, list in { links, made, leaves, arms, yards, cars, seats, crowns, train, parrots, sprinklers } :: { any } do
 		table.clear(list)
 	end
 	map, home, park, penguins = nil, nil, nil, nil
@@ -697,7 +725,7 @@ local function enter(new: Instance)
 			end
 		end)
 		link(CollectionService:GetInstanceRemovedSignal(tag), function(item) -- and what streams out
-			for _, list in { cars, seats } :: { any } do
+			for _, list in { cars, seats, crowns } :: { any } do
 				for number, part in list do
 					if part == item then
 						list[number] = nil
@@ -738,9 +766,12 @@ local function enter(new: Instance)
 	end)
 	link(((ReplicatedStorage:WaitForChild("RunState") :: Instance):WaitForChild("Zoo") :: RemoteEvent).OnClientEvent, view)
 	link(RunService.Stepped, pose)
+	RunService:BindToRenderStep("ZooRides", Enum.RenderPriority.Camera.Value - 5, function(dt) -- before the camera, or it follows where the server saw the seat
+		ride(dt)
+		heads()
+	end)
 	link(RunService.PreRender, function(dt)
 		local t, calm = os.clock(), Ui.calm()
-		ride(dt)
 		gates(dt)
 		for _, one in yards do
 			graze(one, t, dt, calm)

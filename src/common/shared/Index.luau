@@ -11,6 +11,7 @@ local Gear = require(script.Parent.Gear)
 local Items = require(script.Parent.Items)
 local Mutations = require(script.Parent.Mutations)
 local run = ReplicatedStorage.Run :: any
+local LootLife = require(run.LootLife)
 local Meets = require(run.Meets)
 local Difficulty = require(run.Difficulty) :: any
 local Finds = require(run.Finds) :: any
@@ -75,7 +76,8 @@ end
 
 local function item(add: any, kind: string)
 	if not held("Item", kind) then
-		add("I", kind, Items.Rows[kind].name, Items.rank(kind))
+		local life = LootLife.Rows[kind] -- what it does, in place of its joke
+		add("I", kind, Items.Rows[kind].name, Items.rank(kind), life and life.line)
 	end
 end
 

@@ -1,7 +1,10 @@
 --!strict
 -- Where the thumb buttons go on a touch screen, in the run and in the tutorial. Everybody may move them and change their size, see ThumbView.
 local Players = game:GetService("Players")
+local GuiService = game:GetService("GuiService")
+local UserInputService = game:GetService("UserInputService")
 local Common = game:GetService("ReplicatedStorage"):WaitForChild("Common")
+local Layout = require(Common:WaitForChild("Layout"))
 local Settings = require(Common:WaitForChild("Settings"))
 local Ui = require(script.Parent:WaitForChild("Ui")) :: any
 
@@ -28,12 +31,27 @@ function Thumbs.jump(gui: ScreenGui, found: ((GuiObject) -> ())?): (number, numb
 	return x, y, half
 end
 
+-- What Layout has to know about this screen, for the other parts of it. All of them lie in screens that measure the same.
+function Thumbs.screen(gui: ScreenGui): Layout.Env
+	local me, bar = Players.LocalPlayer, (GuiService :: any).TopbarInset :: Rect?
+	local left = gui.AbsolutePosition.X
+	return {
+		w = gui.AbsoluteSize.X, h = gui.AbsoluteSize.Y, base = Ui.hud(gui), touch = UserInputService.PreferredInput == Enum.PreferredInput.Touch, phone = Ui.phone(gui),
+		compass = ((me:GetAttribute("PerkCompass") or 0) :: number) > 0 and Settings.of(me, "Compass") == true,
+		bar = if bar and bar.Width > 0 then { from = bar.Min.X - left, to = bar.Max.X - left } else nil,
+	}
+end
+-- The setting that holds it: one for touch screens, one for everything else.
+function Thumbs.setting(): string
+	return if UserInputService.PreferredInput == Enum.PreferredInput.Touch then "ScreenTouch" else "ScreenKeys"
+end
+
 -- Where a button goes: its middle on the screen and its scale. saved: what its setting says. Usually the buttons lie around the jump button,
 -- so nothing hides behind anything. SPRINT above it, TORCH above that, SNEAK to its left, DROP over SNEAK, POINT over DROP and USE,
--- which works the tool in the hand, to the left of DROP.
-function Thumbs.where(gui: ScreenGui, name: string, saved: any, found: ((GuiObject) -> ())?): (Vector2, number)
+-- which works the tool in the hand, to the left of DROP. grow: how much larger all of them are in these usual places.
+function Thumbs.where(gui: ScreenGui, name: string, saved: any, found: ((GuiObject) -> ())?, grow: number?): (Vector2, number)
 	local view = gui.AbsoluteSize
-	local scale = math.max(0.4, math.min(view.X / 830, view.Y / 345, math.clamp(view.Y / 660, 1, 1.5) * Ui.text())) -- like the rest of the HUD
+	local scale = Ui.hud(gui) * (grow or 1) -- like the rest of the HUD
 	local own = Settings.spot(saved)
 	if own then
 		scale *= own.size / 100

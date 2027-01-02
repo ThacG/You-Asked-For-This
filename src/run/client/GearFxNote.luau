@@ -60,7 +60,7 @@ local function sign(cast: Fx.Cast, name: string): (BillboardGui, ImageLabel, Tex
 	gui.Name, gui.AlwaysOnTop, gui.Size, gui.LightInfluence, gui.MaxDistance = "NoteSign", true, UDim2.fromOffset(40, 56), 0, 400
 	image.BackgroundTransparency, image.Image, image.Size, image.Parent = 1, Art.of("FxNoteMark.png"), UDim2.fromOffset(40, 40), gui
 	far.BackgroundTransparency, far.Position, far.Size, far.TextColor3, far.TextSize, far.Text = 1, UDim2.fromOffset(-10, 38), UDim2.fromOffset(60, 18), YELLOW, 15, name
-	far.Font, far.Parent = Enum.Font.GothamBold, gui
+	far.FontFace, far.Parent = Font.new("rbxasset://fonts/families/LuckiestGuy.json"), gui
 	local stroke = Instance.new("UIStroke")
 	stroke.Thickness, stroke.Color, stroke.Parent = 2, Fx.INK, far
 	gui.Adornee, gui.Parent = Fx.spot(cast, CF(0, 0, 0)), cast.folder

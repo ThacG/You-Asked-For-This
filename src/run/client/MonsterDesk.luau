@@ -12,13 +12,12 @@ local Hardware = require(script.Parent:WaitForChild("Hardware"))
 local Icons = require(script.Parent:WaitForChild("Icons"))
 local Kit = require(script.Parent:WaitForChild("Kit"))
 local State = require(script.Parent:WaitForChild("State"))
+local Sticker = require(script.Parent:WaitForChild("Sticker"))
 local Ui = require(script.Parent:WaitForChild("Ui"))
 local Desk = {}
 local make = Ui.make
 local TEXT = RunText.Shift
 local CENTER, RIGHT = Enum.TextXAlignment.Center, Enum.TextXAlignment.Right
-local GOLD, WOOD = Color3.fromHex("E2A93B"), Color3.fromHex("5A3322")
-local TAPE = Color3.fromHex("F4D26A")
 local SWING = TweenInfo.new(0.28, Enum.EasingStyle.Back, Enum.EasingDirection.Out)
 local FAR = 120 -- studs that fit on the bar
 local AWARD = 7 -- seconds the plaque stays up at the very end
@@ -61,17 +60,11 @@ local function line(item: GuiObject, color: Color3, wide: number)
 	make("UIStroke", { Color = color, Thickness = wide, ApplyStrokeMode = Enum.ApplyStrokeMode.Border }, item)
 end
 
--- White letters with a dark edge, for steel.
-local function loud(label: TextLabel): TextLabel
-	make("UIStroke", { Color = Hardware.INK, Thickness = 2.5 }, label)
-	return label
-end
-
 local function group(gui: ScreenGui, name: string): Frame
 	return make("Frame", { Name = name, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), BackgroundTransparency = 1, Visible = false }, gui)
 end
 
--- A steel sign with words and a clock that gets a new size from put.
+-- A blue sign with words and a clock that gets a new size from put.
 type Sign = { base: Frame, words: TextLabel, time: TextLabel, lay: (number, number, number, number) -> () }
 local function signOf(parent: Instance, size: number): Sign
 	local base = make("Frame", { Name = "Sign", BackgroundTransparency = 1, ZIndex = 5 }, parent)
@@ -79,16 +72,15 @@ local function signOf(parent: Instance, size: number): Sign
 	item.lay = function(x: number, y: number, w: number, h: number)
 		put(base, x, y, w, h)
 		base:ClearAllChildren()
-		Hardware.chains(base, w, 54)
 		local steel = Hardware.steel(base, 0, 0, w, h, 10)
-		item.words = loud(Kit.text(steel, "", 24, 0, w - 136, h, size, Kit.WHITE))
+		item.words = Sticker.loud(Kit.text(steel, "", 24, 0, w - 136, h, size, Kit.WHITE))
 		item.time = Kit.text(Hardware.window(steel, w - 106, h / 2 - 19, 82, 38), "", 0, 0, 76, 32, 26, Kit.YELLOW, CENTER)
 	end
 	return item
 end
 
 -- Three files ---------------------------------------------------------------------------------------------------------------------------
-type File = { paper: Frame, torn: { GuiObject }, edge: Frame, tick: Frame, key: TextButton, name: TextLabel, rows: { Frame }, tag: Frame, move: TextLabel, icon: Frame?, head: GuiObject?, hook: Frame, kind: string?, home: UDim2 }
+type File = { paper: Frame, torn: { GuiObject }, edge: Frame, tick: Frame, key: TextButton, name: TextLabel, rows: { Frame }, tag: Frame, move: TextLabel, icon: GuiObject?, head: GuiObject?, kind: string?, home: UDim2 }
 
 local function fileOf(panel: Frame, i: number): File
 	local paper = Hardware.paper(panel, 0, 0, 214, 296, 12)
@@ -102,9 +94,6 @@ local function fileOf(panel: Frame, i: number): File
 	local edge = make("Frame", { Name = "Edge", Position = UDim2.fromOffset(-11, -11), Size = UDim2.new(1, 22, 1, 24), BackgroundColor3 = Kit.MINT, ZIndex = 0, Visible = false }, paper)
 	round(edge, 14)
 	line(edge, Hardware.INK, 3)
-	local hook = make("Frame", { Name = "Hook", AnchorPoint = Vector2.new(0.5, 0), Size = UDim2.fromOffset(20, 40), BackgroundColor3 = Hardware.STEEL_LIGHT, ZIndex = 1 }, paper)
-	round(hook, 5)
-	line(hook, Hardware.INK, 2)
 	local rows = {}
 	for row, words in TEXT.Traits do
 		local base = make("Frame", { Name = words, BackgroundTransparency = 1 }, face)
@@ -118,10 +107,8 @@ local function fileOf(panel: Frame, i: number): File
 		rows[row] = base
 	end
 	local tag = make("Frame", { Name = "Move", Rotation = 1.5 - i, BackgroundColor3 = Kit.YELLOW }, face)
-	round(tag, 3)
-	line(tag, Kit.INK, 2)
-	local tape = make("Frame", { Name = "Tape", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(20, 10), Size = UDim2.fromOffset(62, 17), Rotation = -32, BackgroundColor3 = TAPE, BackgroundTransparency = 0.12, ZIndex = 4 }, paper)
-	tape.Name = "Tape"
+	round(tag, 10)
+	line(tag, Kit.INK, 2.5)
 	local tick = Hardware.lamp(paper, UDim2.new(1, -4, 0, 4), 50, 9)
 	tick.set(Kit.MINT, "Tick")
 	tick.base.Visible = false
@@ -130,7 +117,7 @@ local function fileOf(panel: Frame, i: number): File
 		State.ask("Vote", i)
 	end)
 	return {
-		paper = paper, torn = torn, edge = edge, tick = tick.base, key = key, hook = hook, rows = rows, tag = tag, home = UDim2.new(),
+		paper = paper, torn = torn, edge = edge, tick = tick.base, key = key, rows = rows, tag = tag, home = UDim2.new(),
 		name = Kit.text(face, "", 0, 0, 10, 10, 30, Kit.INK, CENTER), move = Kit.text(tag, "", 46, 0, 10, 10, 22, Kit.INK),
 	}
 end
@@ -152,7 +139,7 @@ local function fill(file: File, kind: string)
 	end
 	local move = Shift.Moves[kind].move
 	file.move.Text = TEXT.Moves[move]
-	file.icon = Hardware.icon(file.tag, move, UDim2.new(0, 25, 0.5, 0), 25, Kit.INK)
+	file.icon = Hardware.picture(file.tag, move, UDim2.new(0, 25, 0.5, 0), 36, Kit.INK)
 	file.head = Icons.being(file.paper, kind, UDim2.fromOffset(0, 0), 10)
 	if file.head then
 		(file.head :: GuiObject).ZIndex = 6
@@ -165,45 +152,22 @@ type Plaque = { base: Frame, title: TextLabel, photo: ImageLabel, name: TextLabe
 
 local function plaqueOf(panel: Frame): Plaque
 	local base = make("Frame", { Name = "Plaque", Size = UDim2.fromOffset(330, 384), Rotation = -1.6, BackgroundTransparency = 1 }, panel)
-	for side = -1, 1, 2 do -- the string it hangs on
-		local string_ = make("Frame", { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(165 + side * 42, 6), Size = UDim2.fromOffset(96, 4), Rotation = side * 24, BackgroundColor3 = Hardware.STRING }, base)
-		line(string_, Hardware.INK, 1.5)
-	end
-	Hardware.screw(base, UDim2.fromOffset(165, -13), 15, 30, 3)
-	local wood = Kit.box(base, 10, 26, 310, 354, WOOD, 14)
-	line(wood, Hardware.INK, 4)
-	make("UIGradient", { Color = ColorSequence.new(Kit.WHITE, Color3.new(0.7, 0.7, 0.7)), Rotation = 90 }, wood)
-	local inner = make("Frame", { Position = UDim2.fromOffset(9, 9), Size = UDim2.new(1, -18, 1, -18), BackgroundTransparency = 1 }, wood)
-	round(inner, 9)
-	line(inner, GOLD, 2.5)
-	for side = -1, 1, 2 do -- laurel
-		for leaf = 0, 5 do
-			local bit = make("Frame", { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(165 + side * (126 - math.abs(leaf - 2.5) * 3.5), 238 - leaf * 21), Size = UDim2.fromOffset(11, 25), Rotation = side * (if leaf % 2 == 0 then 38 else -14), BackgroundColor3 = GOLD, ZIndex = 2 }, base)
-			round(bit, 12)
-			line(bit, Hardware.INK, 1.5)
-		end
-	end
-	local photo = Kit.box(base, 77, 86, 176, 168, Kit.PAPER, 3)
+	Sticker.plate(base, 10, 26, 310, 354, Sticker.ORANGE, 22, 3, 3.5)
+	local photo = Kit.box(base, 77, 86, 176, 168, Kit.PAPER, 10)
 	photo.Rotation, photo.ZIndex = 3, 3
-	line(photo, Hardware.INK, 2.5)
+	line(photo, Hardware.INK, 3)
 	local picture = make("ImageLabel", { Name = "Face", Position = UDim2.fromOffset(9, 9), Size = UDim2.new(1, -18, 1, -18), BackgroundColor3 = Kit.BLUE:Lerp(Hardware.INK, 0.45), ScaleType = Enum.ScaleType.Crop }, photo)
-	local head = Kit.box(base, -2, 34, 334, 54, GOLD, 8)
+	round(picture, 6)
+	local head = Kit.plate(base, 4, 34, 322, 54, Sticker.SUN)
 	head.Rotation, head.ZIndex = -2, 4
-	line(head, Hardware.INK, 3)
-	make("UIGradient", { Color = ColorSequence.new(Kit.WHITE, Color3.new(0.84, 0.84, 0.84)), Rotation = 90 }, head)
-	for side = 0, 1 do
-		Hardware.screw(head, UDim2.new(side, 14 - side * 28, 0.5, 0), 10, 40 + side * 60, 5)
-	end
-	local title = Kit.text(head, "", 26, 0, 282, 54, 24, Hardware.INK, CENTER)
+	local title = Kit.text(head, "", 20, 0, 282, 51, 24, Hardware.INK, CENTER)
 	title.TextTruncate = Enum.TextTruncate.None
-	local plate = Kit.box(base, 52, 262, 226, 40, GOLD, 6)
-	plate.ZIndex = 4
-	line(plate, Hardware.INK, 2.5)
-	local name = Kit.text(plate, "", 10, 0, 206, 40, 26, Hardware.INK, CENTER)
-	local well = Kit.box(base, 40, 310, 250, 54, Kit.WELL, 8)
+	local plate = Sticker.plate(base, 52, 262, 226, 38, Sticker.CREAM, 12, 0, 2.5)
+	;(plate.Parent :: Frame).ZIndex = 4
+	local name = Kit.text(plate, "", 10, 0, 206, 38, 26, Hardware.INK, CENTER)
+	local well = Kit.box(base, 40, 312, 250, 52, Kit.WELL, 14)
 	well.ZIndex = 4
-	line(well, GOLD, 3)
-	local points = Kit.text(well, "", 0, 0, 250, 54, 36, Kit.YELLOW, CENTER)
+	local points = Kit.text(well, "", 0, 0, 250, 52, 36, Kit.YELLOW, CENTER)
 	points.RichText = true
 	return { base = base, title = title, photo = picture, name = name, points = points }
 end
@@ -231,6 +195,7 @@ local function buttonOf(parent: Frame, name: string, icon: string, size: number,
 	local push = Hardware.round(parent, name, icon, size, act)
 	push.base.Position = UDim2.fromOffset(x, y)
 	push.tint(color)
+	push.label.ZIndex = 9 -- stays readable above the shade that waits
 	local sweep = make("Frame", { Name = "Sweep", Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1, ZIndex = 8, Visible = false }, push.face)
 	local halves = {}
 	for side = 0, 1 do -- the right half first, then the left one
@@ -244,7 +209,7 @@ local function buttonOf(parent: Frame, name: string, icon: string, size: number,
 	round(badge, 18)
 	line(badge, Hardware.STEEL_LIGHT, 2.5)
 	local key = Kit.text(push.base, "", 0, 0, 46, 26, 17, Hardware.INK, CENTER)
-	key.Name, key.AnchorPoint, key.Position, key.ZIndex, key.BackgroundTransparency, key.BackgroundColor3 = "Key", Vector2.new(0.5, 0.5), UDim2.new(0.5, 0, 1, -3), 9, 0, Kit.IVORY
+	key.Name, key.AnchorPoint, key.Position, key.ZIndex, key.BackgroundTransparency, key.BackgroundColor3 = "Key", Vector2.new(0.5, 0.5), UDim2.fromOffset(8, 8), 9, 0, Kit.IVORY
 	round(key, 6)
 	line(key, Hardware.INK, 2)
 	return { push = push, size = size, icon = icon, sweep = sweep, halves = halves, badge = badge, key = key, color = color }
@@ -257,7 +222,7 @@ local function show(button: Button, icon: string, words: string, left: number, a
 			old:Destroy()
 		end
 		button.icon = icon
-		Hardware.icon(button.push.face, icon, UDim2.fromScale(0.5, 0.38), button.size * 0.36, Hardware.INK)
+		Hardware.picture(button.push.face, icon, UDim2.fromScale(0.5, 0.45), button.size * 0.62, Kit.WHITE)
 	end
 	button.push.label.Text, button.push.label.TextSize = words, Kit.size(words, button.size * 0.62, 17)
 	local gone = math.clamp(1 - left / math.max(all, 0.1), 0, 1)
@@ -275,16 +240,13 @@ function Desk.new(gui: ScreenGui, press: (string) -> ()): Screens
 	local picker = group(gui, "Picker")
 	local pickerScale = make("UIScale", {}, picker)
 	local pickSign = signOf(picker, 32)
-	local rail = Kit.box(picker, 20, 88, 760, 13, Hardware.STEEL_LIGHT, 6)
-	line(rail, Hardware.INK, 2.5)
-	make("UIGradient", { Color = ColorSequence.new(Kit.WHITE, Color3.new(0.55, 0.55, 0.55)), Rotation = 90 }, rail)
 	local files: { File } = {}
 	for i = 1, 3 do
 		files[i] = fileOf(picker, i)
 	end
 	local tip = make("Frame", { Name = "Tip", BackgroundColor3 = Kit.YELLOW, Rotation = -0.5, ZIndex = 9 }, picker)
-	round(tip, 3)
-	line(tip, Hardware.INK, 2)
+	round(tip, 10)
+	line(tip, Hardware.INK, 2.5)
 	local tipLine = Kit.text(tip, "", 0, 0, 10, 10, 17, Hardware.INK, CENTER)
 	tipLine.Size = UDim2.fromScale(1, 1)
 	-- The points
@@ -299,7 +261,7 @@ function Desk.new(gui: ScreenGui, press: (string) -> ()): Screens
 		local photo = make("ImageLabel", { Name = "Face", Position = UDim2.fromOffset(0, 8), Size = UDim2.fromOffset(50, 50), BackgroundColor3 = Kit.BLUE:Lerp(Hardware.INK, 0.45) }, base)
 		round(photo, 25)
 		line(photo, Hardware.INK, 2)
-		local chip = Kit.box(base, 276, 14, 110, 38, Kit.WELL, 7)
+		local chip = Kit.box(base, 276, 14, 110, 38, Kit.WELL, 12)
 		local points = Kit.text(chip, "", 0, 0, 100, 38, 23, Kit.YELLOW, RIGHT)
 		points.RichText = true
 		if i < 4 then
@@ -311,24 +273,18 @@ function Desk.new(gui: ScreenGui, press: (string) -> ()): Screens
 	local top = make("Frame", { Name = "Hunt", AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.new(0.5, 0, 0, 8), Size = UDim2.fromOffset(500, 104), BackgroundTransparency = 1, Visible = false }, gui)
 	top:AddTag("HudBoard")
 	local topScale = make("UIScale", {}, top)
-	local clock = Kit.text(Hardware.window(Hardware.steel(top, 2, 2, 124, 54, 10, true), 9, 8, 106, 38), "", 0, 0, 100, 32, 28, Kit.YELLOW, CENTER)
+	local clock = Kit.text(Hardware.pane(top, 14, 6, 112, 42), "", 0, 0, 112, 42, 28, Kit.YELLOW, CENTER)
 	local job = Hardware.paper(top, 140, 6, 220, 42)
 	local jobLine = Kit.text(job, "", 8, 0, 204, 42, 19, Hardware.INK, CENTER)
 	jobLine.ZIndex, jobLine.TextWrapped, jobLine.TextTruncate = 4, true, Enum.TextTruncate.None
-	for side = 0, 1 do
-		local tape = make("Frame", { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(side, side), Size = UDim2.fromOffset(38, 13), Rotation = -32, BackgroundColor3 = TAPE, BackgroundTransparency = 0.1, ZIndex = 5 }, job)
-		tape.Name = "Tape"
-	end
-	local score = Kit.text(Hardware.window(Hardware.steel(top, 374, 2, 124, 54, 10, true), 9, 8, 106, 38), "", 0, 0, 100, 32, 24, Kit.YELLOW, CENTER)
+	local score = Kit.text(Hardware.pane(top, 374, 6, 112, 42), "", 0, 0, 112, 42, 24, Kit.YELLOW, CENTER)
 	score.RichText = true
-	local bar = Hardware.steel(top, 2, 68, 496, 30, 9, true)
-	local exit = Kit.box(bar, 6, 4, 30, 22, Kit.MINT, 4)
-	line(exit, Hardware.INK, 2)
-	Hardware.icon(exit, "House", UDim2.fromScale(0.5, 0.48), 16, Hardware.INK)
-	local track = Kit.box(bar, 44, 8, 442, 14, Kit.MINT, 5)
+	local bar = Hardware.pane(top, 2, 62, 496, 30, 15)
+	Hardware.picture(bar, "House", UDim2.new(0, 23, 0.5, 0), 28, Kit.MINT)
+	local track = Kit.box(bar, 42, 8, 442, 14, Kit.MINT, 7)
 	line(track, Hardware.INK, 2)
 	local red = make("Frame", { Name = "Keep", Size = UDim2.fromScale(Shift.Door / FAR, 1) }, track)
-	round(red, 5)
+	round(red, 7)
 	red.BackgroundColor3, red.ClipsDescendants = Kit.RED, true
 	for i = 0, 6 do
 		make("Frame", { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.new(0, i * 18 + 4, 0.5, 0), Size = UDim2.fromOffset(6, 30), Rotation = 30, BackgroundColor3 = Hardware.INK }, red)
@@ -382,7 +338,6 @@ function Desk.new(gui: ScreenGui, press: (string) -> ()): Screens
 		picker.Size = UDim2.fromOffset(w, h)
 		pickerScale.Scale = math.min(1.5, (size.X - 12) / w, (size.Y - 10) / h)
 		pickSign.lay(if tall then 8 else 130, 10, if tall then 424 else 540, 58)
-		rail.Visible = not tall
 		for i, file in files do
 			local wide, high = if tall then 408 else 214, if tall then 150 else 290
 			file.home = if tall then UDim2.fromOffset(16, 92 + (i - 1) * 176) else UDim2.fromOffset(33 + (i - 1) * 260, 108)
@@ -390,7 +345,6 @@ function Desk.new(gui: ScreenGui, press: (string) -> ()): Screens
 			for _, tooth in file.torn do
 				tooth.Size = UDim2.fromOffset(wide / 12 * 0.7, wide / 12 * 0.7)
 			end
-			file.hook.Visible, file.hook.Position = not tall, UDim2.fromOffset(107, -30)
 			put(file.name, if tall then 152 else 6, if tall then 4 else 138, if tall then 246 else 202, 34)
 			for row, base in file.rows do
 				put(base, if tall then 160 else 20, (if tall then 12 else 148) + row * 25, if tall then 230 else 174, 24)
@@ -423,6 +377,7 @@ function Desk.new(gui: ScreenGui, press: (string) -> ()): Screens
 	local filled = ""
 	local function drawBoard(s: any, final: boolean, left: number?)
 		boardSign.words.Text = TEXT.Round:format(s.turn, s.count) .. "  ·  " .. (if s.won then TEXT.Home else TEXT.Late)
+		boardSign.words.TextSize = Kit.size(boardSign.words.Text, boardSign.words.Size.X.Offset, 24)
 		boardSign.time.Text = if left then tostring(left) else ""
 		;((boardSign.time.Parent :: GuiObject).Parent :: GuiObject).Visible = left ~= nil and not final
 		local crew = State.list("Crew") or {}

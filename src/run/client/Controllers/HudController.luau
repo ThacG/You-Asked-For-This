@@ -15,6 +15,7 @@ local Hardware = require(Client:WaitForChild("Hardware"))
 local Icons = require(Client:WaitForChild("Icons"))
 local Shop = require(ReplicatedStorage:WaitForChild("Common"):WaitForChild("Shop"))
 local Kit = require(Client:WaitForChild("Kit"))
+local Layer = require(Client:WaitForChild("Layer"))
 local Breath = require(ReplicatedStorage:WaitForChild("Run"):WaitForChild("Breath"))
 local Ballot = require(Client:WaitForChild("Ballot"))
 local Mutations = require(ReplicatedStorage:WaitForChild("Common"):WaitForChild("Mutations"))
@@ -41,7 +42,6 @@ local Settings = require(game:GetService("ReplicatedStorage"):WaitForChild("Comm
 local HudController = {}
 HudController.ShelfOpen = false -- the shelf panel needs the same space as the dock
 
-Kit.HEAVY = Kit.COMIC -- every headline of a run
 local make, box, text, plate, button = Ui.make, Kit.box, Kit.text, Kit.plate, Kit.button
 local INK_RED = Color3.fromHex("A62222")
 local CENTER, RIGHT = Enum.TextXAlignment.Center, Enum.TextXAlignment.Right
@@ -51,9 +51,15 @@ local function round_(item: GuiObject, px: number)
 	make("UICorner", { CornerRadius = UDim.new(0, px) }, item)
 end
 
-local function group(name: string, w: number, h: number, anchor: Vector2, at: UDim2): Frame
-	local item = make("Frame", { Name = name, AnchorPoint = anchor, Position = at, Size = UDim2.fromOffset(w, h), BackgroundTransparency = 1, Visible = false }, gui)
-	Kit.fit(gui, item)
+-- at: where it lies, or its name in Layout when every player may move it.
+local function group(name: string, w: number, h: number, anchor: Vector2, at: UDim2 | string): Frame
+	local item = make("Frame", { Name = name, AnchorPoint = anchor, Size = UDim2.fromOffset(w, h), BackgroundTransparency = 1, Visible = false }, gui)
+	if type(at) == "string" then
+		Layer.add(gui, item, at)
+	else
+		item.Position = at
+		Kit.fit(gui, item)
+	end
 	return item
 end
 
@@ -80,7 +86,7 @@ end
 
 -- A phone: thumbs at the bottom, and no room to spare. Everything that can wait is hidden there, see docs/art/UI_STYLE.md.
 local function small(): boolean
-	return UserInputService.PreferredInput == Enum.PreferredInput.Touch and math.min(gui.AbsoluteSize.X, gui.AbsoluteSize.Y) < 500
+	return Ui.phone(gui)
 end
 
 -- Top: a red punch clock that peeks in from above, the goal on the ticket it has just printed, nothing else.
@@ -91,7 +97,7 @@ local FRESH = 7 -- seconds that a phone shows the line below the goal
 local news = { title = "", till = 0 }
 
 local function buildStrip()
-	strip = group("Strip", 480, 70, Vector2.new(0.5, 0), UDim2.new(0.5, 0, 0, 6))
+	strip = group("Strip", 480, 70, Vector2.new(0.5, 0), "Clock")
 	strip:AddTag("HudBoard") -- tags of things in the world stay below it
 	local ticket = Sticker.art(strip, "Ticket", 0, 0, 1, 1, 1)
 	local clock = Sticker.art(strip, "Clock", 0, 0, 1, 1, 3) -- its upper half is in the bar of Roblox
@@ -120,7 +126,6 @@ local function buildStrip()
 		local k = if phone then 0.7 else 0.86
 		local high = if phone then (if words then 62 else 48) else 62
 		strip.Size = UDim2.fromOffset(480, high + 6)
-		strip.Position = UDim2.new(0.5, 0, 0, if phone then -14 else 6) -- a phone has a strip of free space beside the buttons of Roblox
 		ticket.Position, ticket.Size = UDim2.fromOffset(240 - 188 * k, 0), UDim2.fromOffset(376 * k, high)
 		clock.Position, clock.Size, time_.TextSize = UDim2.fromOffset(240 - 97 * k, -71 * k), UDim2.fromOffset(194 * k, 92.6 * k), 31 * k
 		local from = 22 * k -- the clock covers as much
@@ -255,7 +260,7 @@ local function goalText(phase: string, sheet: any): (string, string)
 			twist = if turn % 4 == 1 then RunText.Twists[sheet.twists[1 + turn // 4 % math.max(1, #sheet.twists)]] else nil
 			tip = if count % 2 == 0 then where[1 + count // 2 % #where] else danger[1 + count // 2 % #danger] -- how to catch it does not help here
 		end
-		if not Settings.of(Players.LocalPlayer, "Hints") then
+		if not Settings.of(Players.LocalPlayer, "Hints") or Layer.hidden("Tips") then
 			tip = "" -- warnings and problems stay
 		end
 		return title,
@@ -290,7 +295,7 @@ type Row = { base: Frame, face: ImageLabel, ring: Frame, name: Sticker.Words, pi
 local rows: { Row } = {}
 local HEAD, STRAPS = 36, { Sticker.TEAL, Sticker.ORANGE, Sticker.RED, Sticker.SKY }
 local function buildCrew()
-	crewList = group("Crew", 158, 188, Vector2.new(0, 0), UDim2.fromOffset(10, 10))
+	crewList = group("Crew", 158, 188, Vector2.new(0, 0), "Crew")
 	for i = 1, RunConfig.MaxCrew do
 		local base = make("Frame", { Name = "Mate", Position = UDim2.fromOffset(0, (i - 1) * 49), Size = UDim2.fromOffset(158, 44), BackgroundTransparency = 1 }, crewList)
 		local strap = box(base, 0, 0, 220, 7, STRAPS[i])
@@ -339,14 +344,14 @@ local function showNames(phase: string)
 	local phone = small()
 	for i, row in rows do
 		local words = not phone or phase ~= "Contract" or os.clock() < row.till
-		row.name.base.Visible, ((row.pill.Parent :: Instance) :: Frame).Visible, row.strap.Visible = words, words, not phone
+		row.name.base.Visible, ((row.pill.Parent :: Instance) :: Frame).Visible, row.strap.Visible = words, words, not phone and not Layer.touched("Crew") -- it hangs from the corner
 		row.base.Position = UDim2.fromOffset(0, (i - 1) * (if phone then 43 else 47))
 	end
 end
 
 local function drawCrew(phase: string)
 	local crew = State.list("Crew") or {}
-	crewList.Visible = #crew > 1 and (phase ~= "Ended" or State.list("After") ~= nil) and phase ~= "Reveal" and phase ~= "Ballot" and phase ~= "Pick" and phase ~= "Break" and not HudController.ShelfOpen
+	crewList.Visible = #crew > 1 and (phase ~= "Ended" or State.list("After") ~= nil) and phase ~= "Reveal" and phase ~= "Ballot" and phase ~= "Pick" and phase ~= "Break" and not HudController.ShelfOpen and not Layer.hidden("Crew")
 	for i, row in rows do
 		local mate = crew[i]
 		row.base.Visible = mate ~= nil
@@ -525,7 +530,7 @@ local function drawBreath()
 end
 
 local function buildCarry()
-	hands = group("Hands", WIDE, TOP + BAY + 12, Vector2.new(0.5, 1), UDim2.new(0.5, 0, 1, -4))
+	hands = group("Hands", WIDE, TOP + BAY + 12, Vector2.new(0.5, 1), "Pockets")
 	held = text(hands, "", 0, 2, WIDE, 20, 15, Kit.WHITE, CENTER, Kit.PLAIN)
 	held.RichText = true
 	make("UIStroke", { Color = Sticker.NAVY, Thickness = 2.5 }, held)
@@ -571,8 +576,7 @@ local function drawCarry(phase: string)
 	GaitController.Cover(HudController.ShelfOpen or watching)
 	hands.Visible = not HudController.ShelfOpen and not watching and (phase == "Contract" or (any and phase == "Vote"))
 	local keys = UserInputService.PreferredInput
-	local low = if keys == Enum.PreferredInput.Touch then 6 else -4 -- a thumb needs no room for keys below them
-	hands.Position = UDim2.new(0.5, 0, 1, if phase == "Contract" then low else -4 - 163 * (hands:FindFirstChildOfClass("UIScale") or { Scale = 1 } :: any).Scale)
+	Layer.home("Pockets", if phase == "Contract" then nil else UDim2.new(0.5, 0, 1, -4 - 163 * Ui.hud(gui))) -- above the desk of the vote
 	both.Visible = burden ~= nil and phase == "Contract"
 	local count = pockets()
 	for i, slot in slots do
@@ -610,62 +614,47 @@ local function drawCarry(phase: string)
 	dropTouch.base.Visible = (loose or tool ~= nil) and not watching and not HudController.ShelfOpen and not both.Visible and not player:GetAttribute("Zoom") and keys == Enum.PreferredInput.Touch
 end
 
--- Bottom: the control desk with END RUN and GO DEEPER. A lamp over each button for everyone who chose it.
-type Choice = { face: TextButton, lip: Frame, tick: Frame, rail: Frame, lamps: { Hardware.Lamp }, color: Color3 }
+-- Bottom: END RUN and GO DEEPER on one pane of glass. What a choice means stands right above it, and a small face for everybody who is here.
+type Choice = { face: TextButton, tick: Frame, lamps: { Hardware.Lamp }, color: Color3 }
 local voteDock: Frame, keep: TextLabel, risk: TextLabel, bonus: TextLabel, harder: { TextLabel }, choices: { [string]: Choice }
 
-local function buildChoice(desk: Frame, x: number, name: string, icon: string, color: Color3, ink: Color3): Choice
-	local lamps = {}
-	local rail = box(desk, x + 129, 63, 96, 21, Hardware.INK, 7) -- one lamp for everybody who is here, see drawVote
-	rail.AnchorPoint, rail.ZIndex = Vector2.new(0.5, 0), 3
-	for i = 1, RunConfig.MaxCrew do
-		lamps[i] = Hardware.lamp(rail, UDim2.fromOffset(12 + (i - 1) * 24, 10.5), 15)
-	end
-	local collar = box(desk, x, 76, 258, 76, Hardware.STEEL_LIGHT, 38)
-	make("UIStroke", { Color = Hardware.INK, Thickness = 2.5 }, collar)
-	if name == "Deeper" then
-		Hardware.hazard(collar)
-	end
-	local lip = box(collar, 11, 13, 236, 56, color:Lerp(Hardware.INK, 0.55), 28)
-	make("UIStroke", { Color = Hardware.INK, Thickness = 2 }, lip)
-	local face = make("TextButton", { Name = name, Position = UDim2.fromOffset(11, 8), Size = UDim2.fromOffset(236, 55), BackgroundColor3 = color, Text = "", AutoButtonColor = true }, collar)
-	make("UICorner", { CornerRadius = UDim.new(0, 28) }, face)
-	make("UIGradient", { Color = ColorSequence.new(Kit.WHITE, Color3.new(0.84, 0.84, 0.84)), Rotation = 90 }, face)
-	Hardware.picture(face, icon, UDim2.new(0, 38, 0.5, 0), 44, ink)
-	local words = Sticker.words(face, if name == "Return" then "END RUN" else "GO DEEPER", 64, 2, 150, 55, 27, Kit.WHITE, nil, 2.5, 0)
-	words.base.ZIndex = 2
-	local tick = Hardware.lamp(face, UDim2.new(1, -28, 0.5, 0), 30) -- your own choice
+local function buildChoice(desk: Frame, x: number, name: string, icon: string, color: Color3): Choice
+	local base = Sticker.plate(desk, x, 82, 258, 62, Hardware.INK, 16)
+	local face = make("TextButton", { Name = name, Size = UDim2.fromOffset(258, 57), BackgroundColor3 = color, Text = "", AutoButtonColor = true }, base)
+	round_(face, 16)
+	Hardware.picture(face, icon, UDim2.new(0, 38, 0.5, 0), 44, Kit.WHITE)
+	Sticker.words(face, if name == "Return" then "END RUN" else "GO DEEPER", 64, 2, 150, 55, 27, Kit.WHITE, nil, 2.5, 0).base.ZIndex = 2
+	local tick = Hardware.lamp(face, UDim2.new(1, -28, 0.5, 4), 30) -- your own choice
 	tick.set(Kit.IVORY, "Tick")
+	local lamps = {}
+	for i = 1, RunConfig.MaxCrew do -- on the upper edge of the button, see drawVote
+		lamps[i] = Hardware.lamp(base, UDim2.fromOffset(244 - (i - 1) * 25, -3), 20, 6)
+	end
 	face.Activated:Connect(function()
 		State.ask("Vote", name)
 	end)
-	return { face = face, lip = lip, tick = tick.base, rail = rail, lamps = lamps, color = color }
+	return { face = face, tick = tick.base, lamps = lamps, color = color }
 end
 
 local function buildVote()
 	voteDock = group("Vote", 570, 164, Vector2.new(0.5, 1), UDim2.new(0.5, 0, 1, -8))
-	local desk = Hardware.steel(voteDock, 0, 0, 570, 160)
-	local function window(x: number, w: number, words: string): TextLabel
-		local well = Hardware.window(desk, x, 7, w, 53)
-		text(well, words, 0, 0, w - 6, 18, 15, Kit.IVORY, CENTER)
-		local money = text(well, "", 2, 17, w - 10, 28, 27, Kit.YELLOW, CENTER)
+	local desk = Hardware.pane(voteDock, 0, 0, 570, 160, 20)
+	local function value(x: number, w: number, words: string, color: Color3): TextLabel
+		Sticker.loud(text(desk, words, x, 8, w, 18, 14, Kit.WHITE), 2)
+		local money = Sticker.loud(text(desk, "", x, 26, w, 34, 30, color))
 		money.TextScaled = true
-		limit(money, 27)
+		limit(money, 30)
 		return money
 	end
 	-- What is yours whatever happens, the money and the things aboard, and what the next one pays.
-	keep, risk, bonus = window(20, 98, "YOUR PAY"), window(124, 98, "YOUR LOOT"), window(228, 98, "NEXT PAY")
-	keep.TextColor3, risk.TextColor3 = Kit.MINT, Kit.MINT
-	local tag = Hardware.tag(desk, 332, 6, 214, 55, 12, 3, 2)
-	Hardware.string(tag, 12)
+	keep, risk, bonus = value(24, 118, "YOUR PAY", Kit.MINT), value(150, 118, "YOUR LOOT", Kit.MINT), value(300, 72, "NEXT PAY", Kit.YELLOW)
 	harder = {}
 	for i = 1, 3 do
-		harder[i] = text(tag, "", 28, i * 17 - 16, 182, 19, 15, INK_RED, nil, Kit.BOLD)
-		harder[i].ZIndex = 5
+		harder[i] = Sticker.loud(text(desk, "", 374, i * 18 - 11, 192, 18, 15, Color3.fromHex("FFD0C8"), nil, Kit.BOLD), 1.5)
 	end
 	choices = {
-		Return = buildChoice(desk, 18, "Return", "House", Sticker.MINT, Hardware.INK),
-		Deeper = buildChoice(desk, 294, "Deeper", if Sticker.known("Arrow") then "Arrow" else "Down", Kit.RED, Kit.WHITE),
+		Return = buildChoice(desk, 16, "Return", "House", Sticker.MINT),
+		Deeper = buildChoice(desk, 296, "Deeper", if Sticker.known("Arrow") then "Arrow" else "Down", Kit.RED),
 	}
 end
 
@@ -701,65 +690,44 @@ local function drawVote(phase: string)
 	for choice, item in choices do
 		local count = votes(choice)
 		item.tick.Visible = mine == choice
-		item.face.Position = UDim2.fromOffset(11, if mine == choice then 12 else 8) -- your own choice stays pressed in
-		item.face.BackgroundColor3 = item.color
-		item.lip.BackgroundColor3 = item.face.BackgroundColor3:Lerp(Hardware.INK, 0.55)
-		item.rail.Visible = here > 1 -- alone there is nobody to wait for
-		item.rail.Size = UDim2.fromOffset(here * 24, 21)
+		item.face.Position = UDim2.fromOffset(0, if mine == choice then 4 else 0) -- your own choice stays pressed in
 		for i, lamp in item.lamps do
-			lamp.base.Visible = i <= here
-			lamp.set(if i <= count then item.color else Hardware.STEEL_DARK, "Person")
+			lamp.base.Visible = here > 1 and i <= here -- alone there is nobody to wait for
+			lamp.set(if i <= count then Kit.YELLOW else Hardware.STEEL_LIGHT, if i <= count then "Person" else nil) -- empty for who has not chosen
 		end
 	end
 end
 
--- Middle: a pay slip from the machine, with how it ended stamped on it
+-- Middle: a pay slip under a clip, with how it ended stamped on it
 local another: TextButton, again: TextLabel, toLobby: TextButton, chosen: { Hardware.Lamp }
 local ending: Frame, stamp: Frame, stampLine: UIStroke, endTitle: TextLabel, endLine: TextLabel, endPay: { TextLabel }, endNext: TextLabel
 local function buildEnding()
 	ending = group("Ending", 580, 342, Vector2.new(0.5, 0.5), UDim2.fromScale(0.5, 0.5))
-	Hardware.steel(ending, 0, 18, 580, 190, 12)
-	local machine = Hardware.steel(ending, 26, 0, 528, 62)
-	for side = 0, 1 do
-		for i = 0, 2 do
-			box(machine, 24 + side * 452 + i * 10, 20, 5, 26, Hardware.INK, 3)
-		end
-	end
-	local rail = box(machine, 62, 34, 404, 20, Kit.IVORY:Lerp(Hardware.INK, 0.15), 10)
-	make("UIStroke", { Color = Hardware.INK, Thickness = 2 }, rail)
-	box(rail, 8, 8, 388, 12, Hardware.INK, 5)
-	local slip = Hardware.paper(ending, 70, 50, 440, 220, 26, true)
+	local slip = Hardware.paper(ending, 26, 32, 528, 228)
+	Hardware.clip(slip, 264, 4, 92, Kit.YELLOW)
 	slip.ZIndex = 3
-	stamp = make("Frame", { Name = "Stamp", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(100, 62), Size = UDim2.fromOffset(142, 78), Rotation = -9, BackgroundTransparency = 1, ZIndex = 6 }, slip)
-	round_(stamp, 8)
+	stamp = make("Frame", { Name = "Stamp", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(106, 74), Size = UDim2.fromOffset(160, 84), Rotation = -9, BackgroundTransparency = 1, ZIndex = 6 }, slip)
+	round_(stamp, 14)
 	stampLine = make("UIStroke", { Thickness = 5 }, stamp)
-	endTitle = text(stamp, "", 8, 6, 126, 66, 30, Kit.CHARCOAL, CENTER)
+	endTitle = text(stamp, "", 9, 7, 142, 70, 30, Hardware.INK, CENTER)
 	endTitle.TextWrapped, endTitle.TextScaled = true, true
 	limit(endTitle, 36)
 	endPay = {}
 	for i, words in { "Goods to sell in the lobby", "Share of cargo and pay", "BANKED" } do
-		local y = if i == 3 then 82 else i * 30 - 14
-		local row = box(slip, 184, y, 234, if i == 3 then 36 else 26, if i == 3 then Kit.YELLOW else Kit.IVORY, if i == 3 then 6 else nil)
+		local total = i == 3
+		local high = if total then 44 else 28
+		local row = box(slip, 216, if total then 86 else i * 30 - 8, 292, high, if total then Kit.YELLOW else Kit.IVORY, if total then 10 else nil)
 		row.ZIndex = 4
-		if i == 3 then
-			make("UIStroke", { Color = Hardware.INK, Thickness = 2 }, row)
-		else -- a dotted leader from the words to the money
-			for dot = 0, 37 do
-				box(row, dot * 6 + 4, 19, 2, 2, Kit.SLATE)
-			end
+		if total then
+			make("UIStroke", { Color = Hardware.INK, Thickness = 2.5 }, row)
 		end
-		for side, item in { text(row, words, if i == 3 then 10 else 0, 0, 0, if i == 3 then 36 else 26, if i == 3 then 24 else 14, Hardware.INK, nil, if i == 3 then Kit.COMIC else Kit.PLAIN), text(row, "", 0, 0, 0, if i == 3 then 36 else 26, if i == 3 then 27 else 19, Hardware.INK, RIGHT) } do
-			item.AutomaticSize, item.TextTruncate, item.ZIndex = Enum.AutomaticSize.X, Enum.TextTruncate.None, 2
-			item.BackgroundColor3, item.BackgroundTransparency = Kit.IVORY, if i == 3 then 1 else 0
-			if side == 2 then
-				item.AnchorPoint, item.Position = Vector2.new(1, 0), UDim2.new(1, if i == 3 then -10 else 0, 0, 0)
-				endPay[i] = item
-			end
-		end
+		local side = if total then 12 else 0
+		text(row, words, side, 0, 190, high, if total then 25 else 14, Hardware.INK, nil, if total then Kit.COMIC else Kit.PLAIN)
+		endPay[i] = text(row, "", 292 - side - 150, 0, 150, high, if total then 30 else 20, Hardware.INK, RIGHT)
 	end
-	endLine = text(slip, "", 24, 128, 392, 40, 16, Kit.SLATE, nil, Kit.BOLD)
+	endLine = text(slip, "", 22, 144, 486, 40, 16, Kit.SLATE, nil, Kit.BOLD)
 	endLine.TextWrapped, endLine.TextYAlignment, endLine.ZIndex = true, Enum.TextYAlignment.Top, 4
-	endNext = text(slip, "", 24, 180, 300, 24, 15, Kit.SLATE, nil, Kit.BOLD)
+	endNext = text(slip, "", 22, 192, 486, 24, 16, Hardware.INK, nil, Kit.BOLD)
 	endNext.ZIndex = 4
 	-- Nobody is sent home: another run with whoever wants to, or the lobby.
 	toLobby = button(ending, RunText.After.Lobby, 26, 276, 176, 60, Sticker.NAVY, Kit.WHITE, 23, function()
@@ -774,9 +742,6 @@ local function buildEnding()
 	end
 	again = text(another, RunText.After.Again, 18, 0, 200, 60, 27, Hardware.INK, CENTER) -- beside the lamps and never under them
 	another.Text = ""
-	for i, wide in { 3, 1, 2, 4, 1, 1, 3, 2, 1, 4, 2, 1, 3, 1, 2, 3 } do -- a bar code that says nothing
-		box(slip, 332 + i * 5, 180, wide, 24, Hardware.INK).ZIndex = 4
-	end
 end
 
 local GREEN = Color3.fromHex("17694A")
@@ -787,6 +752,7 @@ local function drawEnding(phase: string)
 	if not ending.Visible then
 		return
 	end
+	ending.Position = UDim2.new(0.5, if small() then 30 else 0, 0.5, 0) -- beside the crew on a phone
 	local words = RunText.Endings[result.kind]
 	local pay = result.pay[tostring(Players.LocalPlayer.UserId)] or { own = 0, share = 0, total = 0 }
 	local color = if result.kind == "Returned" or result.kind == "Closed" then GREEN else INK_RED
@@ -826,26 +792,27 @@ local function drawEnding(phase: string)
 	end
 	for i, lamp in chosen do
 		lamp.base.Visible = choice ~= nil and choice.here > 1 and i <= choice.here
-		lamp.set(if i <= going then Kit.YELLOW else Hardware.STEEL_DARK, "Person")
+		lamp.set(if i <= going then Kit.YELLOW else Hardware.STEEL_LIGHT, if i <= going then "Person" else nil) -- empty for who has not chosen
 	end
 end
 
 -- Under the clock hang the compass, the trouble level, the plate of the closing doors and the toast. Each one moves down by what is above it.
 local function below(): number
-	local top = strip.AbsoluteSize.Y * 1.08 + 4 + strip.Position.Y.Offset
+	local top, least = Layer.under()
 	CompassController.Step(top)
 	top += CompassController.Takes()
 	top += JobController.Hang(top + 2)
-	return math.max(top + 3, strip.AbsoluteSize.Y + 18 + strip.Position.Y.Offset)
+	return math.max(top + 3, least)
 end
 
 -- Under the strip: one short message at a time
-local toast: Frame, toastSign: Frame?, toastTitle: TextLabel, toastLine: TextLabel
+local toast: Frame, toastSign: Frame?, toastTitle: TextLabel, toastLine: TextLabel, toastSize: UIScale
 local toastTurn = 0
 local function buildToast()
-	toast = group("Toast", 420, 58, Vector2.new(0.5, 0), UDim2.new(0.5, 0, 0, 98))
+	toast = group("Toast", 420, 58, Vector2.new(0.5, 0), "Messages")
 	toast:AddTag("HudBoard")
 	local memo = Hardware.paper(toast, 0, 0, 420, 54, 24)
+	toastSize = make("UIScale", {}, memo)
 	local tape = box(memo, 178, -8, 64, 15, Kit.YELLOW)
 	tape.Rotation, tape.ZIndex = -2, 6
 	make("UIStroke", { Color = Hardware.INK, Thickness = 1.5 }, tape)
@@ -854,6 +821,11 @@ local function buildToast()
 	toastLine.TextScaled = true -- long ones get smaller and are never cut off
 	make("UITextSizeConstraint", { MaxTextSize = toastLine.TextSize, MinTextSize = 10 }, toastLine)
 	toastTitle.ZIndex, toastLine.ZIndex = 4, 4
+end
+
+-- Below everything that hangs under the clock, unless the player has given messages a place of their own.
+local function toastHome(): UDim2
+	return Layer.spot("Messages") or UDim2.new(Layer.across(toast), UDim.new(0, below() + ClosingController.Takes()))
 end
 
 -- One red pulse when something hurts. It fades within half a second and never repeats on its own.
@@ -908,18 +880,20 @@ local function notify(reason: string, value: any)
 	if toastSign then
 		toastSign:Destroy()
 	end
+	toastSize.Scale = if small() then 0.76 else 1 -- a small screen needs its middle
+	toast.Size = UDim2.fromOffset(420 * toastSize.Scale, 58 * toastSize.Scale)
 	toastSign = Hardware.sign(toast:FindFirstChild("Paper") :: Frame, UDim2.fromOffset(34, 27), 40, words[3])
 	toast.Visible = false
-	local at = below() + ClosingController.Takes()
-	Ui.show(toast, UDim2.new(0.5, 0, 0, at), true, Vector2.new(0, -14))
+	local at = toastHome()
+	Ui.show(toast, at, true, Vector2.new(0, -14))
 	task.spawn(function()
 		local ends = os.clock() + 3.2
 		while toastTurn == turn and os.clock() < ends do
 			task.wait(0.1)
-			local now = below() + ClosingController.Takes()
-			if toastTurn == turn and math.abs(now - at) > 1 then -- the strip above it has only just appeared
+			local now = toastHome()
+			if toastTurn == turn and (now.X ~= at.X or now.Y.Scale ~= at.Y.Scale or math.abs(now.Y.Offset - at.Y.Offset) > 1) then -- the strip above it has only just appeared
 				at = now
-				TweenService:Create(toast, TweenInfo.new(0.15), { Position = UDim2.new(0.5, 0, 0, at) }):Play()
+				TweenService:Create(toast, TweenInfo.new(0.15), { Position = at }):Play()
 			end
 		end
 		if toastTurn == turn then
@@ -1048,6 +1022,7 @@ function HudController.Start()
 		Players.LocalPlayer:GetAttributeChangedSignal(name):Connect(draw)
 	end
 	Keys.follow(draw)
+	Layer.follow(draw)
 	State.Notice.OnClientEvent:Connect(notify)
 	task.spawn(function() -- the first doors wait for this
 		local me = Players.LocalPlayer

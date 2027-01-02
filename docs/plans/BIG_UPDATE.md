@@ -47,11 +47,11 @@ Thac's list of 2 January 2027, after playing the newest version. It replaces the
 | 29 | [Places and problems that clash](#29-places-and-problems-that-clash) | Asked by Thac on 2 January, designed by Claude Code. Two problems that spoil each other are never picked together, but a place and a problem are not compared: flood lays one flat sheet of water over the whole crater of the volcano | Built and tested: all 1,044 pairs reviewed, 28 have rules of their own, each has a line on the contract, a difficulty and an entry in the index. Own models and effects, rated 8.6 and 8.8. Seen with one player: volcano, moon, desert, sea and Arctic with their clashes. Not seen: snow in the shade of desert and beach, two players, a phone |
 | 30 | [Rarity, limits, quests and finds](#30-rarity-limits-quests-and-finds) | Asked by Thac on 2 January, designed by Claude Code. Levels alone unlock items and abilities, and the strongest have no limit that fits their strength | Rarity, limits and the index page built, tested and seen in the lobby with one player. Quests and finds to come |
 | **Added on 2 January, late evening, from players** | | | |
-| 31 | The screen during a run looks too basic. Redesign it | It is the old steel look from 29 December. The lobby already has the newer one: stickers, paper, thick outlines. Starts with a picture and the vault note about interface art | In work |
-| 32 | The tutorial is too long, boring and hardly like the real game | Replaced by [the training](../GAME_RULES.md#the-training): one real contract of about two minutes in the code of the run, with at most six short hints, a real monster and SKIP at any time. The six cardboard rooms are gone | Built and tested without Studio. Not seen in Studio. The place Tutorial needs a new file, made from the one of Capsule Run, see [tester release](../TESTER_RELEASE.md#the-file-of-the-tutorial) |
-| 33 | The words that float over monsters and things, such as the nerves, are plain text on grey | Every floating sign draws its own box in code. They get one shared look | In work |
-| 34 | The prompts to press a key have to be translucent, like Roblox's own | They are solid ivory tags | In work |
-| 20 | [New words](#20-new-words-without-an-end) | When nothing else is open, until `/stop` | Zoo finished, map 8.7. Cruise ship finished, map 8.8. Both held back, they wait for their uploads and were played by one player. Theme park: rules, map and rides built and tested without Studio, its 39 models come next |
+| 31 | The screen during a run looks too basic. Redesign it | It is the old steel look from 29 December. The lobby already has the newer one: stickers, paper, thick outlines. Starts with a picture and the vault note about interface art | Built: clock, goal, crew, pockets, gear, stamina bar with breathing, all seen on five devices. The forms get the same look now, then the rating |
+| 32 | The tutorial is too long, boring and hardly like the real game | Replaced by [the training](../GAME_RULES.md#the-training): one real contract of about two minutes in the code of the run, with at most six short hints, a real monster and SKIP at any time. The six cardboard rooms are gone | Done, played through in Studio with one player. Phone and controller not tried. The place Tutorial needs a new file, made from the one of Capsule Run |
+| 33 | The words that float over monsters and things, such as the nerves, are plain text on grey | Every floating sign draws its own box in code. They get one shared look | Built with one shared look (Sticker). Not rated yet |
+| 34 | The prompts to press a key have to be translucent, like Roblox's own | They are solid ivory tags | Done: a see-through lens with ticks that light up while holding, after assets/previews/Concept_Prompt_Lens_A.png (8.8). Seen with keyboard, phone and the controller layout |
+| 20 | [New words](#20-new-words-without-an-end) | When nothing else is open, until `/stop`. After the theme park only while Thac is away (Thac, 2 January, 23:30) | Zoo finished, map 8.7. Cruise ship finished, map 8.8. Both held back, they wait for their uploads and were played by one player. Theme park: rules, map and rides built and tested without Studio, its 39 models come next |
 
 ## 14. The red pen
 
@@ -187,11 +187,13 @@ Everything here works in a run, on monsters, loot, the map and colleagues. Frien
 | 22 | Going up | A lift shoots out of the floor under you and carries whoever stands on it |
 | 28 | Fire drill | Built. Bells and sprinklers. Every monster around leaves the building, and the floor is wet |
 | 36 | Ctrl+Z | Built. You are back where you were five to eight seconds ago, with the health you had then |
-| 32 | Hundred-hit shift (anime) | Built. You blink from monster to monster with afterimages, and all the hits land at once at the end |
+| 32 | Hundred-hit shift (anime) | Done, played through in Studio with one player. Phone and controller not tried. The place Tutorial needs a new file, made from the one of Capsule Run |
 | Quest | Final deadline (anime) | Built. Charge a ball of crumpled forms between your hands, the longer the bigger, and let go: a beam that goes through walls, at the best grade through the whole map |
 | Quest | Lunch break (anime) | Wished for by Thac. Time stands still within 45 studs for 4 to 6 seconds, everything turns steel blue and ivory, and only you move |
 | 26 | Personal space (anime) | A shove in all directions. Everything around you flies away, colleagues too |
-| 34 | Sticky note (anime) | Built. Stick up to three notes on walls, loot or colleagues, and be there in a blink |
+| 34 | Sticky note (anime) | Done: a see-through lens with ticks that light up while holding, after assets/previews/Concept_Prompt_Lens_A.png (8.8). Seen with keyboard, phone and the controller layout |
+| 35 | Players on a computer or console can move and size the parts of the screen, as phone players can with their buttons | Only the thumb buttons can be moved today, and the size of text be chosen | Built: MOVE THE SCREEN in the settings, for touch, mouse and controller. Moving, size, see-through and DONE seen in Studio with the mouse, its look on a phone and with a controller too |
+| 36 | Loot with interactions of its own, general loot and loot of a place, after a study of R.E.P.O., Lethal Company and Deadly Delivery | Loot of a place has one habit, the best piece of each place a catch of its own. General loot has nothing | In work, see [loot](LOOT.md) |
 | 38 | Firm handshake (anime) | One punch. It blows a tunnel of wind through the whole street |
 | 44 | Out of office (anime) | You are not really there: through walls and through monsters. One thing can be filed away and taken out again later |
 | Quest | Conflict of interest (anime) | Orange power in one hand and blue in the other are pressed together. What the violet ball touches is gone, expensive loot too |
@@ -348,8 +350,8 @@ Counted for a whole run: only Immortality clause and Notice of termination, once
 
 **Finds, built on 2 January 2027:** one copy in three of four contracts, a Legendary in about one of fifteen, never a Mythic, see [found copies](../GAME_RULES.md#found-copies). GearFinds has the rules, GearFindService lays it down, GearService lends it out, GearFindController draws it. Tested without Studio, **not seen in Studio yet**: where it lies, the model or the card with its light, the button and the slip. To look at one, set the Workspace attribute DevGearFind to its id, such as `LunchBreak`, or `Off`.
 
-- They lie on the floor in the far part of a map. **Lockers are open**: none lies in one yet.
-- A find has no sound of its own yet.
+- They lie on the floor in the far part of a map. In the school two of five lie in a locker (`Finds.Stowed`): whoever gets in has it, and a smashed locker drops it. Tested without Studio. To look at one, set DevGearFind to `LunchBreak:Locker` and write SCHOOL.
+- Taking one is heard, with sounds the game had already: RewardPop1 to 3, FindEpic, FindLegendary.
 
 Order: limits, rarity, the page of the index, quests and finds are done. All of it still has to be seen in Studio.
 

@@ -103,16 +103,14 @@ local function freeze(player: Player)
 	end
 end
 
-local function hint(): ScreenGui -- a company tag, like the ones for things to press
+local function hint(): ScreenGui -- how to get out again
 	local gui, label = Kit.gui("Wriggle", 3), Instance.new("TextLabel")
 	local pad = Kit.box(gui, 0, 0, 230, 60, Kit.CHARCOAL)
 	pad.BackgroundTransparency, pad.AnchorPoint, pad.Position = 1, Vector2.new(0.5, 1), UDim2.fromScale(0.5, 0.79)
-	local tag = Hardware.tag(pad, 4, 2, 222, 52, 18, 5, 2)
-	Hardware.string(tag, 18)
-	Hardware.screw(tag, UDim2.new(1, -11, 0, 11), 9, 35)
-	Hardware.screw(tag, UDim2.new(1, -11, 1, -11), 9, -20)
-	label.Name, label.Position, label.Size, label.BackgroundTransparency, label.TextColor3, label.ZIndex = "Words", UDim2.fromOffset(24, 0), UDim2.new(1, -40, 1, 0), 1, Hardware.INK, 5
-	label.FontFace, label.TextSize, label.Parent = Kit.BOLD, 24, tag
+	local pane = Hardware.pane(pad, 4, 4, 222, 52, 26)
+	label.Name, label.Position, label.Size, label.BackgroundTransparency, label.TextColor3, label.ZIndex = "Words", UDim2.fromOffset(12, 0), UDim2.new(1, -24, 1, 0), 1, Kit.WHITE, 5
+	label.FontFace, label.TextSize, label.Parent = Kit.COMIC, 26, pane
+	Sticker.loud(label)
 	Kit.fit(gui, pad)
 	return gui
 end

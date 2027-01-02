@@ -9,6 +9,8 @@ local RunService = game:GetService("RunService")
 local Client = script.Parent.Parent
 local Art = require(ReplicatedStorage:WaitForChild("Common"):WaitForChild("Art"))
 local Cold = require(ReplicatedStorage:WaitForChild("Run"):WaitForChild("Cold"))
+local Hardware = require(Client:WaitForChild("Hardware"))
+local Sticker = require(Client:WaitForChild("Sticker"))
 local Kit = require(Client:WaitForChild("Kit"))
 local Props = require(Client:WaitForChild("Props"))
 local Sfx = require(Client:WaitForChild("Sfx"))
@@ -197,12 +199,11 @@ local function hang(): Screen
 		Ui.make("UIGradient", { Rotation = side[5], Transparency = NumberSequence.new({ NumberSequenceKeypoint.new(0, 0), NumberSequenceKeypoint.new(1, 1) }) }, frame)
 		rim[i] = frame
 	end
-	local base = Ui.make("Frame", { Name = "Warmth", AnchorPoint = Vector2.new(0, 0.5), Position = UDim2.new(0, 8, 0.63, 0), Size = UDim2.fromOffset(168, 54), BackgroundTransparency = 1 }, gui)
+	local base = Ui.make("Frame", { Name = "Warmth", AnchorPoint = Vector2.new(0, 0.5), Position = UDim2.new(0, 8, 0.63, 0), Size = UDim2.fromOffset(168, 50), BackgroundTransparency = 1 }, gui)
 	Kit.fit(gui, base)
-	local plate = Kit.box(base, 0, 0, 168, 54, Kit.WELL, 8)
-	local edge = Ui.make("UIStroke", { Color = Kit.MINT, Thickness = 2.5 }, plate)
-	local word = Kit.text(plate, "", 10, 4, 148, 22, 18, Kit.MINT)
-	local well = Kit.box(plate, 10, 33, 148, 11, Kit.CHARCOAL, 5)
+	local plate, edge = Hardware.pane(base, 0, 0, 168, 50)
+	local word = Sticker.loud(Kit.text(plate, "", 12, 5, 146, 22, 18, Kit.MINT)) -- readable on snow too
+	local well = Kit.box(plate, 12, 31, 144, 10, Hardware.INK, 5)
 	local fill = Ui.make("Frame", { Size = UDim2.fromScale(1, 1), BackgroundColor3 = Kit.MINT }, well)
 	Ui.make("UICorner", { CornerRadius = UDim.new(0, 5) }, fill)
 	Ui.make("Frame", { Position = UDim2.fromScale(Cold.Low / Cold.Full, 0), Size = UDim2.new(0, 2, 1, 0), BackgroundColor3 = Kit.IVORY, ZIndex = 3 }, well)

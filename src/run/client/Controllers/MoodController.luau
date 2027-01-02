@@ -15,6 +15,7 @@ local GaitController = require(script.Parent:WaitForChild("GaitController"))
 local Hardware = require(Client:WaitForChild("Hardware"))
 local Keys = require(game:GetService("ReplicatedStorage"):WaitForChild("Common"):WaitForChild("Client"):WaitForChild("Keys"))
 local Kit = require(Client:WaitForChild("Kit"))
+local Layer = require(Client:WaitForChild("Layer"))
 local Pool = require(game:GetService("ReplicatedStorage"):WaitForChild("Run"):WaitForChild("Pool"))
 local RunConfig = require(game:GetService("ReplicatedStorage"):WaitForChild("Run"):WaitForChild("RunConfig"))
 local Sfx = require(Client:WaitForChild("Sfx"))
@@ -419,12 +420,12 @@ local function buildTorch()
 	local gui = Kit.gui("RunTorch", 4)
 	local touch, key = Hardware.round(gui, "Torch", "Torch", 56, MoodController.Torch), Hardware.round(gui, "Torch", "Torch", 46, MoodController.Torch)
 	GaitController.Place(gui, touch.base, "Torch")
-	key.base.Name, key.base.AnchorPoint, key.base.Position = "TorchKey", Vector2.new(1, 1), UDim2.new(1, -16, 1, -16)
-	Kit.fit(gui, key.base)
+	key.base.Name, key.base.AnchorPoint = "TorchKey", Vector2.new(1, 1)
+	Layer.add(gui, key.base, "TorchKey")
 	local function draw()
 		local input = UserInputService.PreferredInput
 		local on = State.get("Phase") == "Contract" and (State.list("MonsterShift") or {}).owner ~= Players.LocalPlayer.UserId and (lit or burning()) -- monsters see well enough, and by day nobody needs it
-		touch.base.Visible, key.base.Visible = on and input == Enum.PreferredInput.Touch, on and input ~= Enum.PreferredInput.Touch
+		touch.base.Visible, key.base.Visible = on and input == Enum.PreferredInput.Touch, on and input ~= Enum.PreferredInput.Touch and not Layer.hidden("TorchKey")
 		key.label.Text = if input == Enum.PreferredInput.Gamepad then `TORCH {Keys.sign("PadTorch")}` else `TORCH {Keys.name("KeyTorch")}`
 		key.label.TextSize = 12
 		for _, button in { touch, key } do
@@ -436,6 +437,7 @@ local function buildTorch()
 	Players.LocalPlayer:GetAttributeChangedSignal("TorchOff"):Connect(draw)
 	UserInputService:GetPropertyChangedSignal("PreferredInput"):Connect(draw)
 	Keys.follow(draw)
+	Layer.follow(draw)
 end
 
 -- A heavy step nearby. strength is 0 to 1.

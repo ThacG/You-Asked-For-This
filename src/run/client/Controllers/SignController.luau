@@ -43,7 +43,6 @@ local function build(): any
 	local head = Kit.text(paper, "YOU ARE", 22, 5, WIDE - 34, 15, 13, Kit.SLATE, nil, Kit.BOLD)
 	local word = Kit.text(paper, "", 22, 18, WIDE - 34, 32, 28, Kit.CHARCOAL)
 	head.ZIndex, word.ZIndex = 5, 5
-	Hardware.screw(paper, UDim2.new(1, -10, 0, 10), 8, 35, 5)
 	return { gui = gui, board = board, word = word, stripe = stripe, rest = rest }
 end
 

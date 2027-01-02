@@ -1,36 +1,43 @@
 # Overtime
 
-Ability 1 of the [effect plan](../../docs/plans/ABILITY_EFFECTS.md). Picture: assets/previews/Concept_Effect_GearOvertime_A.png.
+Ability 1 of the [effect plan](../../docs/plans/ABILITY_EFFECTS.md). Second version, 2 January 2027. The first one, two punched paper tapes, was the oldest effect and the weakest at 8.9. Its picture (Concept_Effect_GearOvertime_A.png) shows the old story. **A new picture is still missing:** no picture tool was free on that day.
 
-**Story.** You slam your time card into a clock that is not there. The day gets longer, and you run on receipts and spite with two punched tapes cracking behind your shoulders. Then the clock wants it back.
+**Story.** The clock says five. You punch in anyway, and the midnight oil catches fire on your back. You run on it, and it burns like a working night does: warm at first, then golden, and the last hour burns blue, because the last hour always burns hottest. Then the oil is gone, and you are a candle that somebody blew out.
 
-**Feelings.** A deep breath, a kick in the back, joy, a smell of burning, and a very long sigh.
+**Feelings.** A deep breath, a kick in the back, joy, more joy, far too much, and a very long sigh.
 
-**Format.** 10.3 s in the first grade, attached to one avatar. Tapes up to 14 studs long and never the same length. The runner keeps camera and controls.
+**Format.** 0.35 s, then 6 to 8 s of running and 3 to 4 s of panting, attached to one avatar. The mane is up to 15 studs long, three times the runner. The runner keeps camera and controls.
 
-**Colour jobs.** Ivory is paper. Charcoal is toner: footprints, speed lines, skid marks. Orange (FF8A3C) is time running out, so it is not seen before the last two seconds. No red, nobody is in danger.
+**Colour jobs.** Amber is the oil that burns. Midnight indigo is the night it eats: the dark tongues behind the fire, the cooling track, the sky at the tips. **Blue is saved for the last hour** and is seen nowhere before. Pale grey is what is left: breath and the smoke of the wick. White only at the roots. No red, nobody is warned.
+
+Seconds from the moment the speed comes. `end` is when it goes.
 
 | Seconds | Beat | What happens |
 | --- | --- | --- |
-| 0 | Trigger | The card goes into a brass punch clock. It is knocked shut, chads spray to one side. |
-| 0.15 | Buildup | Scraps on the floor slide towards the heels. |
-| 0.25 | Held breath | Everything stands still, the scraps too. |
-| 0.35 HIT | The break | Speed on. Both tapes crack out behind the shoulders in 0.06 s, longer than they will stay, and whip back. Two skid marks and a fan of toner behind the heels. One ink frame of speed lines. |
-| to the end less 2 s | It runs | Every step prints a smoky shoe of toner and throws chads. The tapes flutter, and every two seconds a strip tears off their ends. |
-| last 2 s | It burns | The tapes smoulder from the ends forward, orange edges and ash. A weak orange light at the heels. The lines get short and rough. |
-| end | Back | Speed off. The tapes rip off the shoulders, stand in the air for a moment and fall. |
-| end to +4 s | Panting | Two puffs of steam with every breath, slower each time. One last chad comes down and lands on your nose. |
+| −0.35 | Trigger | The card goes into a brass punch clock, which is knocked shut. Sparks to one side. |
+| −0.20 | Buildup | Light is drawn out of the room in curved threads, into the back. The view is drawn in and gets darker. |
+| −0.08 | Held breath | Nothing moves. Between the shoulders stands one small flame, like on a candle. |
+| 0 HIT | The break | The mane is there in 0.09 s and far too long, and whips back. A crown of uneven flames bursts out round the feet, some flat over the floor and some standing up. One short light. The body throws itself forward. |
+| 0 to a third | First hour, amber | About 40 locks of flame stream from head, shoulders, back and heels, each of a dozen slim tongues. At every step fire kicks up at the heel. A burning track cools down behind, from amber to night. |
+| a third | Second hour, gold | Everything draws in for 0.12 s, then jumps. A smaller crown. The mane is longer and golden. |
+| end − 2 | Last hour, BLUE | The same once more, and the strongest. The saved colour, the longest mane. |
+| end − 0.8 | It sputters | The mane gasps: short, long, shorter, nearly out, once more. |
+| end | Blown out | The locks let go of the back, stay where they were and go out from their tips. A cloud of grey. |
+| end to pant | The wick | The body hangs forward. Smoke winds up from the head, and steam comes with every breath, slower each time. |
+| pant − 1.5 to − 0.6 | One last flame | On top of the head a tiny amber flame lights again. It thinks about it. Pff. |
 
-**What you see of yourself.** The card pumping in your fist with each step, speed lines only in the outer fifth of the view. **What others see.** A runner with two long, unequal ribbons and a low dark wake.
+**What you see of yourself.** The card pumps in your fist, and fire streams off it. Flames lick in from the lower corners and the sides. Streaks of light rush by at real distances, so that they get faster the nearer they are. The crown runs out on the floor in front of you. The last little flame sits on the tip of your nose. The middle of the view always stays free. **What others see.** A dark runner, bent forward, in front of a burning mane, with a track behind that says where they ran.
+
+**How the fire is made.** No flat sheet and no model: each lock is a Beam with two ends and a bend of its own, and a picture of 9 to 16 slim tongues. There are three kinds, and a lock takes the next one when it is shortest, twelve times a second at most, as if it were drawn by hand. Colour comes from the Beam, so that it can change while it burns. Tips follow later than roots, so the mane bends when the runner turns, and it stands up when they slow down.
 
 **Somebody comes later.** Everything hangs on the attributes OverFrom, OverUntil and PantUntil, so the effect starts in the middle.
 
-**Reduced.** Less motion: no speed lines, one tape, half the particles. Fewer flashes: the lines do not flicker. Phones: half the particles.
+**Reduced.** Less motion: half the locks, no crown, no streaks, no push of the view, no darkness. The fire sways instead of flickering, and the colours change softly. Fewer flashes: no light that jumps, no flicker. Weak devices: half the locks and streaks.
 
-**Ends early.** The attributes go, and the folder goes with them. Light and view are given back.
+**Ends early.** The attributes go, and the folder goes with them. View, colours and poses are given back.
 
-**Budget.** Clock and card, four soles, one skid mark, one chad, 60 particles, 4 beams, 1 light.
+**Budget.** Everything is made once at the start and used again. Others see at most 40 locks, 14 of the crown, 6 at the heels, 10 pieces of track and 2 of smoke, and from 60 studs on every second lock. The runner sees 11 locks and 14 streaks instead of the mane. One light, about 55 particles. Not measured on a device yet.
 
-**Sounds.** OtPunch 0, OtInhale 0.15, OtGo 0.35, OtTick every 0.25 s in the last two seconds, OtRip at the end, OtPant with every breath.
+**Sounds.** OtPunch −0.35, OtInhale −0.20, OtGo 0, OtTick every 0.25 s in the last two seconds, OtRip at the end, OtPant with every breath. OtRip was made for paper. Wanted: OtSurge for both jumps, a second one a little higher, and OtSnuff, a flame that is blown out, for the end and the last little flame.
 
-**Looking at it without Studio.** `lune run vfx/GearStamp/film overtime-side out.json [calm] [dark]` plays the real scripts in a small pretend world, and `python vfx/GearStamp/look.py out.json out.png` draws the moments. That shows place, size and timing, not the light and finish of Studio.
+**Looking at it without Studio.** `lune run vfx/GearStamp/film overtime-side out.json [calm] [dark]` plays the real scripts in a small pretend world, and `python vfx/GearStamp/look.py out.json out.png` draws the moments. That shows place, size and timing, not the light and finish of Studio. `overtime-own` is what the runner sees.

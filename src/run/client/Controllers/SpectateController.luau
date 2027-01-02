@@ -2,7 +2,7 @@
 -- Whoever is down watches the others until the doors shut, so that nobody has to stare at the floor (Thac, 1 January 2027). < NAME > at the
 -- bottom of the screen: the arrows, A and D or the shoulder buttons go to the next one who is still up.
 -- The arrow keys turn the camera, as everywhere in Roblox.
--- After assets/previews/Concept_Prompt_Slots_A.jpg, with the pieces of Hardware.
+-- The name and the state look like in the crew list, and nothing lies behind them.
 local GuiService = game:GetService("GuiService")
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -15,6 +15,7 @@ local Hardware = require(Client:WaitForChild("Hardware"))
 local Kit = require(Client:WaitForChild("Kit"))
 local Sfx = require(Client:WaitForChild("Sfx"))
 local State = require(Client:WaitForChild("State"))
+local Sticker = require(Client:WaitForChild("Sticker"))
 local Ui = require(Client:WaitForChild("Ui"))
 local Watch = require(ReplicatedStorage:WaitForChild("Run"):WaitForChild("Watch"))
 
@@ -25,7 +26,7 @@ local ASK = 1 -- the server is asked again this often while somebody is too far 
 local CLICK = "rbxasset://sounds/volume_slider.ogg" -- comes with Roblox
 
 local me = Players.LocalPlayer
-local gui: ScreenGui, bar: Frame, name: TextLabel, line: TextLabel, lamp: Hardware.Lamp
+local gui: ScreenGui, bar: Frame, name: Sticker.Words, line: TextLabel, pill: Frame
 local arrows: { Hardware.Push } = {}
 local context = Instance.new("InputContext")
 local watched: number? -- the UserId, nil while nobody is watched
@@ -128,9 +129,13 @@ local function draw()
 		State.ask("Watch", mate.id)
 	end
 	bar.Visible, context.Enabled = true, not me:GetAttribute("SettingsOpen")
-	name.Text = mate.name
+	name.set(mate.name)
+	name.size(Kit.size(mate.name, WIDE - 160, 26)) -- long names get smaller and are never cut off
 	line.Text = if not humanoid then "LOOKING FOR THEM" elseif mate.aboard then "WATCHING · ABOARD" else "WATCHING · OUTSIDE"
-	lamp.set(if mate.aboard then Kit.MINT else Kit.YELLOW, if mate.aboard then "Tick" else "Go")
+	pill.BackgroundColor3 = if mate.aboard then Sticker.MINT else Sticker.SUN
+	local wide = #line.Text * 8.4 + 18
+	local all = pill.Parent :: Frame
+	all.Size, all.Position = UDim2.fromOffset(wide, 18), UDim2.fromOffset((WIDE - wide) / 2, 52)
 	local many = Watch.count(crew, me.UserId) > 1
 	local keys = UserInputService.PreferredInput
 	for i, arrow in arrows do
@@ -145,18 +150,10 @@ local function build()
 	gui = Kit.gui("RunWatch", 6)
 	bar = Ui.make("Frame", { Name = "Watch", AnchorPoint = Vector2.new(0.5, 1), Position = UDim2.new(0.5, 0, 1, -10), Size = UDim2.fromOffset(WIDE, HIGH), BackgroundTransparency = 1, Visible = false }, gui)
 	Kit.fit(gui, bar)
-	Hardware.steel(bar, 34, 8, WIDE - 68, HIGH - 16, 14)
-	local paper = Hardware.paper(bar, 84, 14, WIDE - 168, HIGH - 28)
-	paper.ZIndex = 2
-	for _, x in { 8, WIDE - 176 } do
-		Hardware.screw(paper, UDim2.fromOffset(x, 8), 7, x * 7, 5)
-	end
-	lamp = Hardware.lamp(paper, UDim2.new(0, 26, 0.5, 0), 28)
-	name = Kit.text(paper, "", 48, 4, WIDE - 168 - 62, 30, 24, Hardware.INK)
-	line = Kit.text(paper, "", 48, 33, WIDE - 168 - 62, 18, 15, Kit.SLATE, nil, Kit.BOLD)
-	name.ZIndex, line.ZIndex = 4, 4
-	name.TextScaled = true -- long names get smaller and are never cut off
-	Ui.make("UITextSizeConstraint", { MaxTextSize = 24 }, name)
+	name = Sticker.words(bar, "", 80, 12, WIDE - 160, 34, 26, Kit.WHITE, Enum.TextXAlignment.Center)
+	pill = Sticker.plate(bar, 0, 52, 10, 18, Sticker.MINT, 9, 2, 2)
+	line = Kit.text(pill, "", 0, 0, 0, 0, 14, Hardware.INK, Enum.TextXAlignment.Center)
+	line.Size, line.TextTruncate = UDim2.fromScale(1, 1), Enum.TextTruncate.None
 	for i, icon in { "Before", "After" } do
 		local arrow = Hardware.round(bar, icon, icon, 72, function()
 			step(if i == 1 then -1 else 1)

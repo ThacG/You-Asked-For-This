@@ -134,6 +134,8 @@ return function(_: any, Field: any, theatre: any): string
 				end
 			end
 			pass(1.2)
+			local bound = here.services.RunService.Bound.ZooRides
+			check("the train moves before the camera does", bound ~= nil and bound.at < here.Enum.RenderPriority.Camera.Value)
 					check(now_("something is drawn"), #art:GetChildren() > 60)
 			local function kind(name: string): any
 				for _, note in made.yards do

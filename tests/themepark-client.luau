@@ -143,6 +143,8 @@ return function(_: any, Field: any, theatre: any): string
 				return (a.CFrame.Position - b.Position).Magnitude
 			end
 			pass(1.2)
+			local bound = here.services.RunService.Bound.Rides
+			check("rides move before the camera does", bound ~= nil and bound.at < here.Enum.RenderPriority.Camera.Value)
 			check(now_("something is drawn"), #art:GetChildren() > 60)
 
 			-- Everything that moves is where the server has it.
