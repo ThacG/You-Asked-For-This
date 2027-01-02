@@ -85,6 +85,10 @@
    1280,
    720
   ],
+  "Concept_Effect_GearStaff_A.png": [
+   1280,
+   720
+  ],
   "Concept_Effect_GearEspresso_A.png": [
    1280,
    720
@@ -2387,6 +2391,71 @@
    "turn": 0,
    "hangs": true,
    "picture": "Concept_Effect_GearScroll_A.png"
+  },
+  "GearStaffFrame": {
+   "class": "normal",
+   "most": 8000,
+   "px": [
+    365,
+    65,
+    675,
+    510
+   ],
+   "turn": -14,
+   "hangs": true,
+   "picture": "Concept_Effect_GearStaff_A.png"
+  },
+  "GearStaffLeaf": {
+   "class": "normal",
+   "most": 8000,
+   "px": [
+    195,
+    50,
+    400,
+    550
+   ],
+   "turn": 156,
+   "hangs": true,
+   "picture": "Concept_Effect_GearStaff_A.png"
+  },
+  "GearStaffHandle": {
+   "class": "small",
+   "most": 3000,
+   "px": [
+    205,
+    290,
+    265,
+    410
+   ],
+   "turn": 0,
+   "hangs": true,
+   "picture": "Concept_Effect_GearStaff_A.png"
+  },
+  "GearStaffLamp": {
+   "class": "small",
+   "most": 3000,
+   "px": [
+    465,
+    30,
+    595,
+    105
+   ],
+   "turn": -14,
+   "hangs": true,
+   "picture": "Concept_Effect_GearStaff_A.png"
+  },
+  "GearStaffLens": {
+   "class": "small",
+   "most": 3000,
+   "px": [
+    465,
+    30,
+    595,
+    105
+   ],
+   "turn": -14,
+   "hangs": true,
+   "picture": "Concept_Effect_GearStaff_A.png"
   }
  }
 }

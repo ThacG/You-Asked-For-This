@@ -5,9 +5,9 @@ sys.dont_write_bytecode = True
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE)]
 from gearkit import *  # noqa: F403,E402
-import boss, doors, espresso, fan, glue, lift, lunch, magnet, meet, note, opener, paper, scroll, shock, slide, stamps, swap, tools, undo, wraps  # noqa: E401,E402
+import boss, doors, espresso, fan, glue, lift, lunch, magnet, meet, note, opener, paper, scroll, shock, slide, staff, stamps, swap, tools, undo, wraps  # noqa: E401,E402
 
-MODELS = {**stamps.MODELS, **tools.MODELS, **wraps.MODELS, **glue.MODELS, **paper.MODELS, **fan.MODELS, **swap.MODELS, **boss.MODELS, **opener.MODELS, **slide.MODELS, **doors.MODELS, **lunch.MODELS, **lift.MODELS, **shock.MODELS, **meet.MODELS, **note.MODELS, **espresso.MODELS, **undo.MODELS, **magnet.MODELS, **scroll.MODELS}
+MODELS = {**stamps.MODELS, **tools.MODELS, **wraps.MODELS, **glue.MODELS, **paper.MODELS, **fan.MODELS, **swap.MODELS, **boss.MODELS, **opener.MODELS, **slide.MODELS, **doors.MODELS, **lunch.MODELS, **lift.MODELS, **shock.MODELS, **meet.MODELS, **note.MODELS, **espresso.MODELS, **undo.MODELS, **magnet.MODELS, **scroll.MODELS, **staff.MODELS}
 kit.shade = lambda tris, ground, reach: [(*t, [1, 1, 1]) for t in tris]
 args = sys.argv[sys.argv.index('--') + 1:]
 for name in args[1:]:

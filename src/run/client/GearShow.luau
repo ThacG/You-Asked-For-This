@@ -32,6 +32,7 @@ local Stapler = require(Client:WaitForChild("GearFxStapler"))
 local Swap = require(Client:WaitForChild("GearFxSwap"))
 local Magnet = require(Client:WaitForChild("GearFxMagnet"))
 local Scroll = require(Client:WaitForChild("GearFxScroll"))
+local Staff = require(Client:WaitForChild("GearFxStaff"))
 local Undo = require(Client:WaitForChild("GearFxUndo"))
 local Wrap = require(Client:WaitForChild("GearFxWrap"))
 
@@ -67,7 +68,7 @@ Overtime.Step = function(strength)
 	Hands.Jab(strength)
 end
 Swap.Sound, Boss.Sound, Boss.Hand, Opener.Sound = sound, sound, hand, sound
-Slide.Sound, Slide.Hand, Doors.Sound, Doors.Hand = sound, hand, sound, hand
+Slide.Sound, Slide.Hand, Doors.Sound, Doors.Hand, Staff.Sound, Staff.Hand = sound, hand, sound, hand, sound, hand
 Note.Sound, Note.Hand = sound, hand
 Glue.Step, Paper.Step, Espresso.Step = Overtime.Step, Overtime.Step, Overtime.Step
 Espresso.Sound, Undo.Sound, Magnet.Sound, Scroll.Sound = sound, sound, sound, sound
@@ -75,7 +76,7 @@ Lift.Sound, Lunch.Sound, Shake.Sound, Shock.Sound, Space.Sound = sound, sound, s
 
 -- What lies in the hand for a moment. Everybody sees it, in the first person it lies in your own hand. Plain for as long as the model is not
 -- there ---------------------------------------------------------------------------------------------------------------------------------
-local MODELS = { BubbleWrap = "GearWrapRoll", DeskFan = "GearFanHand", EmergencySlide = "GearSlideCase", GlueBottle = "GearGlueBottle", GrapplingStapler = "GearStapler", InflatableBoss = "GearBossPack", LetterOpener = "GearOpenerBlade", LunchBreak = "GearLunchWatch", LunchSandwich = "GearLunchSandwich", Overtime = "GearCard", PaperStorm = "GearPaperStack", RevolvingDoors = "GearDoorsPack", Stamp = "GearStampHand", StickyNote = "GearNotePad", SwapShift = "GearSwapCards" } :: { [string]: string }
+local MODELS = { BubbleWrap = "GearWrapRoll", DeskFan = "GearFanHand", EmergencySlide = "GearSlideCase", GlueBottle = "GearGlueBottle", GrapplingStapler = "GearStapler", InflatableBoss = "GearBossPack", LetterOpener = "GearOpenerBlade", LunchBreak = "GearLunchWatch", LunchSandwich = "GearLunchSandwich", Overtime = "GearCard", PaperStorm = "GearPaperStack", RevolvingDoors = "GearDoorsPack", StaffEntrance = "GearStaffHandle", Stamp = "GearStampHand", StickyNote = "GearNotePad", SwapShift = "GearSwapCards" } :: { [string]: string }
 local TURNED = { -- a blade goes on where the arm ends, and a watch looks at whoever holds it
 	LetterOpener = CFrame.new(0, -0.5, 0) * CFrame.Angles(-math.pi / 2, 0, 0), LunchBreak = CFrame.new(0, -0.5, -0.5) * CFrame.Angles(0, math.pi, 0),
 } :: { [string]: CFrame }
@@ -116,6 +117,9 @@ local HANDS = {
 	end,
 	RevolvingDoors = function(base: Part)
 		base.Size, base.Color, base.Material = V(1.2, 0.4, 0.5), Color3.fromHex("C9953A"), Enum.Material.Metal
+	end,
+	StaffEntrance = function(base: Part)
+		base.Size, base.Color, base.Material = V(1.2, 0.35, 0.4), Color3.fromHex("A8A29A"), Enum.Material.Metal
 	end,
 	Stamp = function(base: Part)
 		base.Size, base.Color, base.Material = V(0.7, 1, 0.7), INK, Enum.Material.Wood
@@ -173,6 +177,7 @@ end
 
 GearShow.List = {
 	BubbleWrap = { Cast = Wrap.Cast, Pop = Wrap.Pop, Off = Wrap.Off },
+	StaffEntrance = { Cast = Staff.Cast, Through = Staff.Through, Off = Staff.Off },
 	StaplerScroll = { Cast = Scroll.Cast, Nail = Scroll.Nail, Off = Scroll.Off },
 	CompanyMagnet = { Cast = Magnet.Cast, Pull = Magnet.Pull, Drag = Magnet.Drag, Bounce = Boss.Bounce, Off = Magnet.Off },
 	DeskFan = { Cast = Fan.Cast, Push = Fan.Push, Over = Fan.Over, Flat = Fan.Flat, Off = Fan.Off },
@@ -195,7 +200,7 @@ GearShow.List = {
 	CtrlZ = { Cast = Undo.Cast, Undo = Undo.Undo, Off = Undo.Off },
 } :: { [string]: { [string]: (Event) -> () } }
 
-local HOLDS = { BubbleWrap = 1.1, DeskFan = 0.12, EmergencySlide = 0.12, GlueBottle = 1, GrapplingStapler = 1, InflatableBoss = 0.12, LetterOpener = 0.82, PaperStorm = 0.3, RevolvingDoors = 0.15, Stamp = 1.1, StickyNote = 0.7, SwapShift = 0.9 } :: { [string]: number }
+local HOLDS = { BubbleWrap = 1.1, DeskFan = 0.12, EmergencySlide = 0.12, GlueBottle = 1, GrapplingStapler = 1, InflatableBoss = 0.12, LetterOpener = 0.82, PaperStorm = 0.3, RevolvingDoors = 0.15, StaffEntrance = 0.12, Stamp = 1.1, StickyNote = 0.7, SwapShift = 0.9 } :: { [string]: number }
 
 function GearShow.Play(event: Event)
 	local act = GearShow.List[event.kind] and GearShow.List[event.kind][event.what]
@@ -239,6 +244,7 @@ function GearShow.Start()
 		Boss.Watch(clock)
 		Slide.Watch(clock)
 		Doors.Watch(clock)
+		Staff.Watch(clock)
 		Lift.Watch(clock)
 		Note.Watch(clock)
 		Lunch.Watch(clock)

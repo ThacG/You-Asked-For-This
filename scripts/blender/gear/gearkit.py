@@ -87,7 +87,7 @@ def lid(a, r, z, m, up=True, n=5, mid=(-.33, .33), y=1.):
     face(pts if up else pts[::-1], m)
 
 
-def letters(s, c, size, m, depth, turn=0., bevel=.05, fine=2, spacing=1.04):
+def letters(s, c, size, m, depth, turn=0., bevel=.05, fine=2, spacing=1.04, mirror=True):
     """Raised letters on the underside of a stamp. What it prints can be read from above, so the letters themselves are mirrored."""
     cu = bpy.data.curves.new("t", "FONT")
     cu.body, cu.size, cu.extrude, cu.resolution_u, cu.align_x, cu.align_y, cu.space_character = s, size, depth / 2, fine, "CENTER", "CENTER", spacing
@@ -104,7 +104,7 @@ def letters(s, c, size, m, depth, turn=0., bevel=.05, fine=2, spacing=1.04):
     bmesh.ops.dissolve_degenerate(bm, edges=bm.edges, dist=.012 * size)                # slivers between two bevels
     bmesh.ops.triangulate(bm, faces=bm.faces)
     bmesh.ops.delete(bm, geom=[f for f in bm.faces if f.normal.z < -.9], context="FACES")
-    with at(c, (0, 0, turn), (1, 1, -1)):
+    with at(c, (0, 0, turn), (1, 1, -1 if mirror else 1)):
         emit(bm, m, 24)
 
 

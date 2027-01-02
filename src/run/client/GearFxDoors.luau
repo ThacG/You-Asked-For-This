@@ -450,6 +450,11 @@ end
 -- Somebody goes through --------------------------------------------------------------------------------------------------------------------------------
 
 function GearFxDoors.Through(event: any)
+	GearFxDoors.Pass(event, "DoGo", "DoOut")
+end
+
+-- Also for the staff entrance, which has sounds of its own.
+function GearFxDoors.Pass(event: any, goes: string, comes: string)
 	local from, to = event.at :: Vector3, event.to :: Vector3?
 	if not to or Fx.far(from) and Fx.far(to) then
 		return
@@ -461,8 +466,8 @@ function GearFxDoors.Through(event: any)
 		door.fast = math.max(door.fast, 19)
 	end
 	local heard = GearFxDoors.Sound
-	heard("DoGo", from, 0.9, 70)
-	heard("DoOut", to, 0.9, 70)
+	heard(goes, from, 0.9, 70)
+	heard(comes, to, 0.9, 70)
 	local body = event.body :: Model?
 	local root = body and body.Parent and (body.PrimaryPart or body:FindFirstChildWhichIsA("BasePart")) :: BasePart?
 	local me = Players.LocalPlayer
@@ -471,7 +476,7 @@ function GearFxDoors.Through(event: any)
 	local cut: Fx.Model?
 	local covers = nil :: ((number) -> ())?
 	local cast: Fx.Cast
-	cast = Fx.start(`Through {if event.who then event.who elseif body then Fx.id(body) else 0}`, event.when, 1.2, function(t)
+	cast = Fx.start(`Through {if event.who then event.who elseif body then Fx.id(body) else `thing {event.thing or 0}`}`, event.when, 1.2, function(t)
 		if covers then
 			covers(t)
 		end
@@ -496,16 +501,16 @@ function GearFxDoors.Through(event: any)
 	if calm then
 		return
 	end
-	if not mine then
+	if not mine and not event.thing then
 		cut = Fx.plain(cast, { -- a shadow of somebody, in blocks like everybody here
 			{ "Head", V(1.2, 1.2, 1.2), V(0, 4.6, 0), SHADOW }, { "Body", V(2, 2, 1), V(0, 3, 0), SHADOW },
 			{ "Arm", V(0.9, 2, 0.9), V(-1.45, 4.4, 0), SHADOW }, { "Arm", V(0.9, 2, 0.9), V(1.45, 4.4, 0), SHADOW },
 			{ "Leg", V(0.95, 2, 0.95), V(-0.5, 1, 0), SHADOW }, { "Leg", V(0.95, 2, 0.95), V(0.5, 1, 0), SHADOW },
 		}, V(3.8, 5.2, 1))
 	end
-	local lite = Fx.few(10) < 7
+	local lite = Fx.few(10) < 7 or event.thing ~= nil
 	sucks(cast, { stands = enters } :: any, if lite then 2 else 6)
-	spits(cast, { stands = leaves } :: any, if lite then 3 else 8)
+	spits(cast, { stands = leaves } :: any, if mine then 2 elseif lite then 3 else 8) -- not all of it into the own eyes
 	for side = -1, 1, 2 do
 		strokes(cast, leaves * CF(2.4 * side, 4, -3) * A(0, -0.5 * side, 0), 2, "SlideBend", N(10, 16), 16, 3)
 	end

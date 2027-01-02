@@ -62,6 +62,7 @@ local UNTIL = {
 	CzKeys = "SwClick", CzTrail = "PageFlip1", CzSnap = "PassageWhoosh", CzIn = "ScrollPaper1", CzMint = "OfferChime", CzCrumple = "PageFlip3",
 	NoSlap = "SlimeSquish", NoPeel = "PageFlip3", NoFold = "ScrollPaper1", NoRip = "ErrorRip", NoLand = "LootThud", NoFall = "PageFlip2",
 	EsGulp = "SnakeGulp", EsGo = "TornadoFling", EsSteam = "FuseHiss", EsStep = "SlimeSquish", EsDry = "PageFlip2", EsYawn = "ProblemYawn", EsPop = "OrbPop",
+	SfToss = "NinjaSmoke", SfStop = "StTick", SfSlam = "StSlam", SfShake = "GateBonk", SfLamp = "SwitchOn", SfOpen = "TornadoFling", SfBlink = "StTick", SfShut = "StSlam", SfLock = "LeverPull", SfTing = "OfferChime", SfFall = "StatueScrape", SfGo = "PassageWhoosh", SfOut = "NinjaSmoke",
 	DoClink = "TypeBack", DoBuild = "LeverPull", DoOpen = "TornadoFling", DoGo = "PassageWhoosh", DoOut = "NinjaSmoke", DoSlow = "CeilingCreak", DoFold = "StatueScrape", DoSpit = "OrbPop", DoShoe = "LootThud",
 } :: { [string]: string }
 

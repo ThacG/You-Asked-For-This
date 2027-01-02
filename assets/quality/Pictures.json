@@ -4411,5 +4411,25 @@
    "clean": 9.3
   },
   "stamp": "347f743f05f7"
+ },
+ "Concept_Effect_GearStaff_A.png": {
+  "kind": "effect",
+  "by": "Claude Code",
+  "faults": [
+   "The far statues and the dinosaur belong to one place only"
+  ],
+  "change": [
+   "Door in front stays as drawn, a second one stands beside the capsule"
+  ],
+  "on": "2027-01-02",
+  "marks": {
+   "recognise": 9.6,
+   "brief": 9.5,
+   "style": 9.4,
+   "design": 9.3,
+   "build": 9.0,
+   "clean": 9.0
+  },
+  "stamp": "6fe039c1a5a6"
  }
 }

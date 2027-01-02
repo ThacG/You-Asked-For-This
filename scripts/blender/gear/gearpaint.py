@@ -26,7 +26,7 @@ tones.WANTED.update({name: (colour, like) for name, colour, like in [
     ("grock", "D9D4CD", "cream"), ("grockD", "9C958E", "steel"), ("gpuff", "F1ECE4", "cream"), ("ggust", "F7F4EE", "cream"), ("ggustR", "F7F4EE", "cream"), ("grockT", "CFC9C1", "cream"), ("ggustD", "3A3D4A", "ink"), ("gsafe", "F4B62A", "orange"), ("gcloud", "E9E6E6", "cream"), ("gcloth", "EFE2C8", "cream"), ("gclothD", "BFA988", "tan"),
     ("gbas", "3B3744", "charcoal"), ("gbasD", "2A2732", "ink"), ("gmud", "6B4023", "brick"), ("gmudW", "5A341C", "brick"), ("gice", "9AD0EC", "glazeL"), ("gsnow", "E9F6FD", "cream"), ("gleaf", "4FA53A", "glazeL"),
     ("gnot", "FFD21C", "orange"), ("gnotD", "F2B60E", "orange"), ("gnotL", "FFF5D2", "paper"), ("gman", "F0E4CC", "paper"), ("gmanD", "DCCBAA", "paper"), ("gmanH", "5A5048", "ink"), ("gpen", "3A2C22", "ink"),
-    ("gscA", "EFD9A8", "paper"), ("gscB", "EFD9A8", "paper"), ("gscR", "EFD9A8", "paper"), ("gscF", "EFD9A8", "paper"), ("gscU", "C9A870", "paper"), ("gscS", "8C919C", "steel"), ("gscW", "7A4A26", "tan"), ("gscP", "B08A4A", "tan"), ("gscT", "0D0C13", "ink"), ("gscC", "16131A", "ink"), ("gscK", "5E6478", "steel"), ("gscH", "FF9A2E", "orange"), ("gscI", "FF7A1A", "orange"), ("gscL", "FFE2A8", "paper"),
+    ("gstf", "BDB6AC", "steel"), ("gstd", "5E5C60", "steel"), ("gstg", "5CFF9A", "orange"), ("gscA", "EFD9A8", "paper"), ("gscB", "EFD9A8", "paper"), ("gscR", "EFD9A8", "paper"), ("gscF", "EFD9A8", "paper"), ("gscU", "C9A870", "paper"), ("gscS", "8C919C", "steel"), ("gscW", "7A4A26", "tan"), ("gscP", "B08A4A", "tan"), ("gscT", "0D0C13", "ink"), ("gscC", "16131A", "ink"), ("gscK", "5E6478", "steel"), ("gscH", "FF9A2E", "orange"), ("gscI", "FF7A1A", "orange"), ("gscL", "FFE2A8", "paper"),
     ("gmred", "D8261C", "red"), ("gmste", "A8A39C", "steel"), ("gmsteL", "C4C6CA", "steel"), ("gfil", "24232A", "ink"), ("gfilL", "9AA0AA", "steel"), ("gfilE", "E8501E", "orange"), ("gfilD", "15141A", "ink"), ("gkey", "F2ECDD", "paper"), ("gkeyD", "CFC7B4", "paper"), ("gnav", "1E2C55", "ink"), ("ghal", "B4D2F6", "paper"), ("ghalD", "6E9FE0", "paper"), ("ghalW", "F4F9FF", "paper"), ("gdash", "8FD2FF", "paper"), ("gcrum", "D5E6FA", "paper"), ("gplan", "B47A45", "tan"), ("gplanD", "E0B27C", "tan"),
     ("gcof", "3E1E0E", "brick"), ("gcofA", "C8741E", "orange"), ("gcofF", "F6DDB0", "cream"), ("gcup", "F6EAD4", "paper"), ("gcupD", "CDB896", "paper"), ("gstri", "E2572B", "orange"), ("gwarn", "F7B51E", "orange"), ("gblak", "231C1E", "ink"), ("gtrou", "C7AE88", "tan"),
     ("geye", "FFFDF6", "cream"), ("gsole", "8A6B4C", "tan"), ("gbean", "4A2412", "brick"), ("gbeanD", "2A130A", "brick"),
@@ -993,7 +993,7 @@ def enamel(x, k=1.):
     """Paint with chips along its edges and a few scratches."""
     c, p, n = x['c'], x['p'] * k, x['n']
     kind = x['key'][:4]
-    chip, under, much = {'gred': ('CDAE92', '4A120E', .5), 'gora': ('F2B27A', '8A3A10', .3), 'givo': ('B58A52', '8A6234', .42), 'gsoo': ('B59A78', '1B1A1E', .6), 'gyel': ('7A5A2C', '8A4E12', .5), 'gblk': ('8E7A62', '17161A', .5), 'gwor': ('7A4426', '8E5530', .95)}[kind]
+    chip, under, much = {'gred': ('CDAE92', '4A120E', .5), 'gora': ('F2B27A', '8A3A10', .3), 'givo': ('B58A52', '8A6234', .42), 'gsoo': ('B59A78', '1B1A1E', .6), 'gyel': ('7A5A2C', '8A4E12', .5), 'gblk': ('8E7A62', '17161A', .5), 'gwor': ('7A4426', '8E5530', .95), 'gstf': ('5A4A40', '6A6462', .8), 'gstd': ('8E8A88', '2E2C32', .6)}[kind]
     c *= (.84 + .32 * fbm(p * .9, 31))[:, None]
     mix(c, under, step(.58, .8, fbm(p * .55, 35, 3)) * (.22 if kind != 'givo' else .1))                            # old and a little uneven
     if x['edge'] is not None:
@@ -1002,15 +1002,24 @@ def enamel(x, k=1.):
         e = x['edge'] * (.62 + .38 * place) + (rough - .6) * 1.3
         mix(c, under, step(.28, .5, e) * .7)
         mix(c, chip, step(.5, .72, e) * (.5 + much * .9))
-        mix(c, {'gred': 'DE5A46', 'gora': 'FFB374', 'givo': 'FFF3DC', 'gsoo': '8C8680', 'gyel': 'FFD060', 'gblk': '8C8680', 'gwor': 'C98E5C'}[kind], x['edge'] * .32)
+        mix(c, {'gred': 'DE5A46', 'gora': 'FFB374', 'givo': 'FFF3DC', 'gsoo': '8C8680', 'gyel': 'FFD060', 'gblk': '8C8680', 'gwor': 'C98E5C', 'gstf': 'D4D0CA', 'gstd': '8C8A8C'}[kind], x['edge'] * .32)
     if kind == 'gwor':                                                                # flakes right down to the rust, each with a dark rim
         f = fbm(p * 4.5, 43, 4) * .6 + fbm(p * 1.1, 44, 2) * .4 + (0 if x['edge'] is None else x['edge'] * .07)
         mix(c, '5E331F', step(.605, .62, f))
         mix(c, '96542C', step(.625, .66, f) * .9)
         mix(c, 'B98A5E', step(.45, .6, fbm(np.column_stack([p[:, :2] * 1.6, p[:, 2] * .3]), 45, 3)) * .35)      # streaks run down
+    if kind == 'gstf':                                                                # years of boots, trolleys and rain
+        for i, (a, b) in enumerate(((.9, .5), (.7, -.9), (.25, 1.))):                 # long scratches, each with a bright lip
+            u, v = p[:, 0] * a + p[:, 2] * b, p[:, 0] * -b + p[:, 2] * a
+            d = noise(np.column_stack([u * .35, v * 2.6, p[:, 1] * .2]), 301 + i) - .5
+            there = step(.48, .58, noise(np.column_stack([u * .8, v * .5, p[:, 1] * .2]), 311 + i))
+            mix(c, '35302E', step(.020, .008, np.abs(d)) * there * .95)
+            mix(c, 'E0DCD4', step(.012, .004, np.abs(d - .026)) * there * .7)
+        mix(c, '7A4A2C', step(.60, .70, fbm(np.column_stack([p[:, 0] * 2.2, p[:, 1] * 2.2, p[:, 2] * .45]), 305, 3)) * .5)     # rust runs down
+        mix(c, '54504E', step(1.1, .1, p[:, 2] + 1.2 * fbm(p * 1.3, 306, 3) - .6) * .55)                                      # wet at its foot
     line = np.abs(noise(np.column_stack([p[:, 0] * .8 + p[:, 2] * .5, p[:, 1] * .7, p[:, 2] * 3.2]), 37) - .5)
     mix(c, chip, step(.01, .002, line) * step(.6, .75, noise(p * .6, 39)) * much)
-    sheen(c, p, n, {'gred': 'E8705A', 'gora': 'FFC08A', 'givo': 'FFF6E2', 'gsoo': '8E8A92', 'gyel': 'FFCF66', 'gblk': '6E6A72', 'gwor': 'FFF0D0'}[kind], .4)
+    sheen(c, p, n, {'gred': 'E8705A', 'gora': 'FFC08A', 'givo': 'FFF6E2', 'gsoo': '8E8A92', 'gyel': 'FFCF66', 'gblk': '6E6A72', 'gwor': 'FFF0D0', 'gstf': 'EDE8E0', 'gstd': '8C8A90'}[kind], .4)
     lit = spot(n, (-.5, -.6, .65), 40) + .7 * spot(n, (.55, .6, .6), 44)
     mix(c, 'FFF1E2', lit * .5)
 

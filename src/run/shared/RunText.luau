@@ -203,6 +203,7 @@ RunText.Notices = {
 	GearSteep = { "TOO STEEP", "Further away it works.", "info" },
 	GearLate = { "TOO LATE", "Lunch ends before the doors close.", "warn" },
 	GearLunch = { "ALREADY AT LUNCH", "One break at a time.", "warn" },
+	GearLocked = { "LOCKED", "The staff entrance closes early today.", "warn" },
 	GearHome = { "NOT THERE", "The way home stays free.", "warn" },
 	GearBig = { "TOO BIG", "It did not even notice the staple.", "warn" },
 	Clipped = { "CLIPPED", "An attention test. A friend can open it.", "warn" },

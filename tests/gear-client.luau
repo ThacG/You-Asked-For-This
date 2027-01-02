@@ -898,6 +898,42 @@ return function(theatre: any, Shop: any): string
 		check("and then nothing is left", #folders() == 0)
 		runner.CFrame = was
 	end
+	-- The staff entrance: the handle first, then the door, then it opens. At the end it locks itself and loses its handle
+	before = #sounds
+	local there2 = V.new(10, 0, 9)
+	local function staff(what: string, more: { [string]: any }?)
+		local event: any = { kind = "StaffEntrance", what = what, by = 2, at = V.new(0, 0, 50), to = there2, face = V.new(0, 0, -1), turn = V.new(-1, 0, 0), when = now(), from = now(), stops = now() + 10, level = 1 }
+		for key, value in more or {} do
+			event[key] = value
+		end
+		remote.OnClientEvent:Fire(event)
+	end
+	staff("Cast", { when = now() + 2, stops = now() + 5 })
+	film(0.7)
+	check("a handle hangs in the air", #folders() == 1 and table.find(sounds, "SfStop", before + 1) ~= nil and table.find(sounds, "SfSlam", before + 1) == nil)
+	film(0.6)
+	check("and then the door is there", table.find(sounds, "SfSlam", before + 1) ~= nil and count("SurfaceGui") == 4 and table.find(sounds, "SfOpen", before + 1) == nil)
+	film(0.9)
+	local views, open_ = 0, 0
+	for _, thing in folders()[1]:GetDescendants() do
+		if thing:IsA("SurfaceGui") and thing.Name ~= "Light" then
+			views += if thing.Enabled then 1 else 0
+			open_ += if thing:FindFirstChildWhichIsA("ImageLabel").Size ~= nil then 1 else 0
+		end
+	end
+	parts = count("Part") + count("MeshPart")
+	check(`it bursts open and one sees the other side, {parts} parts`, views == 2 and open_ >= 1 and table.find(sounds, "SfOpen", before + 1) ~= nil and parts <= 110 and count("PointLight") <= 2)
+	staff("Through", { thing = 7 })
+	staff("Through", { who = 2 })
+	film(0.4)
+	check("who goes through is heard on both sides", table.find(sounds, "SfGo", before + 1) ~= nil and table.find(sounds, "SfOut", before + 1) ~= nil)
+	film(2)
+	check("red before it shuts", table.find(sounds, "SfBlink", before + 1) ~= nil)
+	staff("Off")
+	film(1.2)
+	check("it locks itself, and the handle comes off", table.find(sounds, "SfLock", before + 1) ~= nil and table.find(sounds, "SfTing", before + 1) ~= nil and #folders() == 1)
+	film(1.8)
+	check("and then nothing is left of it", #folders() == 0)
 	-- The revolving doors: both at once, whoever goes through, and the way out
 	before = #sounds
 	local here1, there1 = V.new(0, 0, 50), V.new(20, 0, 62)

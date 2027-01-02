@@ -292,7 +292,7 @@ return function(theatre: any, Gear: any): string
 		Service.Use(ann, odd[1], odd[2], odd[3])
 	end
 	check("odd requests do nothing", ann:GetAttribute("Wrapped") == nil and #events(ann) == 0)
-	along[ann] = { Item1 = { id = "StaffEntrance", grade = 1 } }
+	along[ann] = { Item1 = { id = "ImmortalityClause", grade = 1 } }
 	use(ann, "Item1", ahead)
 	use(ann, "Item2", ahead)
 	check("what is not finished or not with them does nothing", #events(ann) == 0)
@@ -1414,9 +1414,76 @@ return function(theatre: any, Gear: any): string
 	step(0.5)
 	check("whoever cannot come out does not go in", math.abs(feet(ben).Z - 96) < 0.1 and last(ann, "Through") == nil)
 	pair()
+	step(1)
+	loot[61], loot[62], loot[63] = { at = V.new(0.5, 0.5, 96.5) }, { at = V.new(-0.5, 0.5, 96), weight = true }, { at = V.new(0, 0.5, 80) }
+	step(0.2)
+	check("loot that is blown in comes out", (loot[61].at - side_).Magnitude < 12 and loot[62].at.Z == 96 and loot[63].at.Z == 80)
+	loot[61], loot[62], loot[63] = nil, nil, nil
+	pair()
 	Service.Rest()
 	step(1)
 	check("the end of the contract takes them", #marks("Doors") == 0)
+
+	-- The staff entrance: one door in front of somebody, the other one beside the capsule
+	local function staff(far: number?): any
+		gone()
+		giants, left = false, 300
+		along[ann] = { Item1 = { id = "StaffEntrance", grade = 1 } }
+		move(ann, 0, far or 60)
+		move(ben, 80, 40)
+		step(0.3)
+		use(ann, "Item1", V.new(0, 4, 90))
+		return last(ben, "Cast")
+	end
+	cast = staff()
+	check("the staff entrance falls down in front of whoever calls it", cast and (cast.at - V.new(0, 0, 68.5)).Magnitude < 0.2 and cast.face.Z < -0.99 and #marks("Staff") == 1)
+	check("and right beside the capsule, turned towards the way in", cast and math.abs(cast.to.X) >= 8 and cast.to.Z <= 15 and cast.turn.X * cast.to.X < 0)
+	local way_ = cast.to + cast.turn * 4
+	move(ben, 0, 68)
+	step(1.5)
+	check("it is shut until the lamp is green", math.abs(feet(ben).Z - 68) < 0.1)
+	step(0.7)
+	check("then it leads to the capsule", (feet(ben) - way_ - UP * 3).Magnitude < 0.3 and last(ann, "Through").who == 2)
+	step(1.5)
+	move(ben, cast.to.X + cast.turn.X, cast.to.Z + cast.turn.Z)
+	step(0.3)
+	check("and back again", math.abs(feet(ben).Z - 64.5) < 0.3)
+	local thief = beast(0, 68, { power = 1 })
+	thief.world = { floor = {} }
+	step(0.2)
+	check("staff only, and monsters", z(thief) < 20 and #marks("Staff") == 1)
+	gone()
+	staff()
+	step(2.2)
+	local caught = beast(0, 68, { prey = true })
+	caught.world = { floor = {} }
+	step(0.2)
+	check("the target may go through, and then it is locked", z(caught) < 20 and #marks("Staff") == 0 and last(ben, "Off") ~= nil)
+	staff()
+	step(Gear.grade("StaffEntrance", 1).lasts + 1.8)
+	check("open as long as it says", #marks("Staff") == 1)
+	step(0.5)
+	check("and then it locks itself", #marks("Staff") == 0)
+	staff(20)
+	check("not where the capsule can be seen from", (last(ann, "No") or {}).why == "GearHome")
+	gone()
+	along[ann] = { Item1 = { id = "StaffEntrance", grade = 1 } }
+	move(ann, 0, 60)
+	left = 19
+	step(0.3)
+	use(ann, "Item1", V.new(0, 4, 90))
+	check("not in the last seconds", (last(ann, "No") or {}).why == "GearLocked" and ann:GetAttribute("ItemLeft1") == 1)
+	gone()
+	along[ann] = { Item1 = { id = "StaffEntrance", grade = 1 } }
+	move(ann, 0, 60)
+	left = 24
+	step(0.3)
+	use(ann, "Item1", V.new(0, 4, 90))
+	cast = last(ben, "Cast")
+	check("late ones shut before the capsule does", cast and cast.stops - cast.from <= 24 - 4.9 and cast.stops > cast.when)
+	left = 300
+	gone()
+	along[ann] = FULL
 
 	do
 		local function lunch()

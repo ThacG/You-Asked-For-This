@@ -5555,6 +5555,156 @@
      "stamp": "1edc0bdbd8a5"
     }
    ]
+  },
+  "GearStaffFrame": {
+   "picture": "Concept_Effect_GearStaff_A.png",
+   "class": "normal",
+   "most": 8000,
+   "turn": -14,
+   "hangs": true,
+   "box": [
+    0.28516,
+    0.09028,
+    0.52734,
+    0.70833
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 9.0,
+      "detail": 9.0,
+      "surface": 9.0,
+      "clean": 8.8
+     },
+     "faults": [
+      "the cracks in the paint are a little large for steel"
+     ],
+     "stamp": "f24ec5863c47"
+    }
+   ]
+  },
+  "GearStaffLeaf": {
+   "picture": "Concept_Effect_GearStaff_A.png",
+   "class": "normal",
+   "most": 8000,
+   "turn": 156,
+   "hangs": true,
+   "box": [
+    0.15234,
+    0.06944,
+    0.3125,
+    0.76389
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.2,
+      "match": 9.0,
+      "detail": 9.0,
+      "surface": 9.0,
+      "clean": 8.8
+     },
+     "faults": [
+      "dent looks soft in strong light"
+     ],
+     "stamp": "a14bd63622f8"
+    }
+   ]
+  },
+  "GearStaffHandle": {
+   "picture": "Concept_Effect_GearStaff_A.png",
+   "class": "small",
+   "most": 3000,
+   "turn": 0,
+   "hangs": true,
+   "box": [
+    0.16016,
+    0.40278,
+    0.20703,
+    0.56944
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.8,
+      "match": 8.6,
+      "detail": 8.6,
+      "surface": 8.8,
+      "clean": 9.0
+     },
+     "faults": [
+      "grip turns pale orange in warm light"
+     ],
+     "stamp": "1b323b145a53"
+    }
+   ]
+  },
+  "GearStaffLamp": {
+   "picture": "Concept_Effect_GearStaff_A.png",
+   "class": "small",
+   "most": 3000,
+   "turn": -14,
+   "hangs": true,
+   "box": [
+    0.36328,
+    0.04167,
+    0.46484,
+    0.14583
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.8,
+      "match": 9.0,
+      "detail": 8.8,
+      "surface": 8.8,
+      "clean": 9.0
+     },
+     "faults": [
+      "hidden behind the top edge of the view when one stands close"
+     ],
+     "stamp": "29af5a048f2f"
+    }
+   ]
+  },
+  "GearStaffLens": {
+   "picture": "Concept_Effect_GearStaff_A.png",
+   "class": "small",
+   "most": 3000,
+   "turn": -14,
+   "hangs": true,
+   "box": [
+    0.36328,
+    0.04167,
+    0.46484,
+    0.14583
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.6,
+      "match": 8.8,
+      "detail": 8.5,
+      "surface": 8.8,
+      "clean": 9.0
+     },
+     "faults": [
+      "plain neon without glass"
+     ],
+     "stamp": "26931b32580b"
+    }
+   ]
   }
  }
 }

@@ -29,7 +29,7 @@ GearFx.Pictures = { "GearPrint", "GearPrintDry", "GearFrame", "GearShade", "Gear
 	"GlueString", "GlueTorn", "GlueDrops", "GlueRing", "GlueShade", "GluePrint", "GlueEdge",
 	"PaperTurn", "PaperPuff", "PaperWind", "PaperOrbit", "PaperShadow", "PaperDoodle", "PaperEdge",
 	"FanLine", "FanBlur", "FanSweep", "FanLeaf", "SwapStrip", "SwapStripDark", "SwapMarks", "SwapDent", "SwapPaws", "SwapPunch", "SwapWipe",
-	"BossWords", "BossJet", "BossRing", "BossBang", "BossPuff", "OpenSeam", "OpenCut", "OpenSliver", "OpenSwing", "OpenLetter", "SlidePuff", "SlideStroke", "SlideBend", "SlideOh", "DoorsSpin", "DoorsDizzy", "LiftLight", "NoteStrip", "NoteWipe", "NoteMark", "NoteScrap", "EspFlow", "EspStain", "UndoPath", "UndoWipe", "UndoRing", "MagnetField",
+	"BossWords", "BossJet", "BossRing", "BossBang", "BossPuff", "OpenSeam", "OpenCut", "OpenSliver", "OpenSwing", "OpenLetter", "SlidePuff", "SlideStroke", "SlideBend", "SlideOh", "DoorsSpin", "DoorsDizzy", "LiftLight", "StaffHome", "StaffHall", "StaffLight", "NoteStrip", "NoteWipe", "NoteMark", "NoteScrap", "EspFlow", "EspStain", "UndoPath", "UndoWipe", "UndoRing", "MagnetField",
 	"HugeJet", "HugeJetL", "HugePour", "HugeClods", "HugeHole", "HugeDust", "HugeDustB", "HugeStreak", "HugeOuch", "HugeStar", "HugeLeaf", "HugeCloud", "HugeCurl", "HugeRing", "HugeHit",
 	"HugeBird", "HugeBirdL", "HugeMoss", "HugeFlower", "HugeShine", "HugeFly", "HugePollen", "HugePetal",
 	"HugeScrawl", "HugeRain", "HugeDrop", "HugeSnort", "HugeBurst", "HugeBolt", "HugeCrown", "HugeHalo", "HugeGlint", "HugeScorch", "HugeShoes", "HugeShoeBox", "HugeWink", "HugeTied", "HugeLava", "HugeLavaL", "HugeErupt", "HugeGlob", "HugeSplash", "HugeEmber", "HugeWind", "HugeAchoo", "HugePoof", "HugeHic" }
