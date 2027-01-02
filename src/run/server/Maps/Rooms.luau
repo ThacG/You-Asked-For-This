@@ -37,6 +37,7 @@ local Rooms = {}
 local DOCK = 26 -- walls around the capsule
 local FLOAT = 24 -- the lowest ceiling when a whole contract has low gravity: people jump 15 studs, see RunConfig.LowGravityJump
 local INK, PAPER, MINT = Color3.fromHex("2A2A22"), Color3.fromHex("F3EBC8"), Color3.fromHex("4FD6A0")
+local FLIGHTS = { Cavern = "Mine", Cruise = "Hotel", Airport = "Station", Pool = "Hospital" } :: { [string]: string } -- whose stairs a place uses, where it has none of its own
 local FRAME = Color3.fromHex("2F8F68") -- neon burns brighter than its colour
 local FONT = Font.new("rbxasset://fonts/families/BuilderSans.json", Enum.FontWeight.ExtraBold)
 local GONE = Color3.fromHex("17170F") -- a lamp nobody replaced
@@ -120,6 +121,7 @@ function Rooms.Build(threshold: CFrame, seed: number, options: Options?, id: str
 	local style, theme = Styles.List[id], Themes.List[id]
 	-- Where people float, the rooms go on above the lamps. A second row of the wall's picture starts behind a beam.
 	local LAMPS, OPEN, GLOW = style.high, style.open, Color3.fromHex(style.glow)
+	local BULB = Color3.fromHex(style.bulb or style.glow)
 	local ROOF = math.max(LAMPS, style.space or 0, if want.sealed then FLOAT else 0)
 	local HIGH = if style.tops then LAMPS else ROOF
 	local DOCK = math.max(DOCK, ROOF + 6)
@@ -233,6 +235,14 @@ function Rooms.Build(threshold: CFrame, seed: number, options: Options?, id: str
 		end
 		return style
 	end
+	local function lid(part: BasePart)
+		local low = ship and style.below and threshold:PointToObjectSpace(part.Position).Y < 0
+		local ceiling = low and (style.below :: any).ceiling or style.ceiling
+		if low then
+			part.Color = Color3.fromHex(ceiling.color)
+		end
+		cover(part, ceiling, ceiling.high or ceiling.wide, { Enum.NormalId.Bottom })
+	end
 	local function paper(part: BasePart, alongX: boolean, tall: number?)
 		if style.matt then -- plaster and paper do not shine, so lamps leave no white spots on the walls
 			part.Material = Enum.Material.Plaster
@@ -316,7 +326,7 @@ function Rooms.Build(threshold: CFrame, seed: number, options: Options?, id: str
 		if ship and room.kind == "Gallery" then
 			continue -- its ceiling is the one of the ballroom
 		elseif back and ship then
-			hall = ShipHall.Build(home, ship, HIGH, { place = place, block = block, paper = paper }, { edge = EDGE, trim = TRIM, glow = GLOW, ceiling = CEILING })
+			hall = ShipHall.Build(home, ship, HIGH, { place = place, block = block, paper = paper }, { edge = EDGE, trim = TRIM, glow = GLOW, ceiling = CEILING, bulb = BULB })
 			cover(hall.ceiling, style.ceiling, style.ceiling.high or style.ceiling.wide, { Enum.NormalId.Bottom })
 			table.insert(roofs, hall.ceiling)
 			if ship.upper then
@@ -353,7 +363,7 @@ function Rooms.Build(threshold: CFrame, seed: number, options: Options?, id: str
 		if wells then
 			around(box, if Storeys.of(box.z) == 0 then wells.roof else {}, function(rect)
 				local part = block(home, "Ceiling", Vector3.new(rect.w, 1, rect.d), Vector3.new(rect.x, ROOF + 0.4, rect.z), CEILING, { CastShadow = false })
-				cover(part, style.ceiling, style.ceiling.high or style.ceiling.wide, { Enum.NormalId.Bottom })
+				lid(part)
 				table.insert(roofs, part)
 				roofAt[part] = rect
 				return part
@@ -363,7 +373,7 @@ function Rooms.Build(threshold: CFrame, seed: number, options: Options?, id: str
 		if ship and room.kind == "Hold" then
 			around(box, ShipHall.hatch(ship, ship.lower), function(rect)
 				local part = block(home, "Ceiling", Vector3.new(rect.w, 1, rect.d), Vector3.new(rect.x, ROOF + 0.4, rect.z), CEILING, { CastShadow = false })
-				cover(part, style.ceiling, style.ceiling.high or style.ceiling.wide, { Enum.NormalId.Bottom })
+				lid(part)
 				return part
 			end)
 		end
@@ -373,13 +383,13 @@ function Rooms.Build(threshold: CFrame, seed: number, options: Options?, id: str
 		elseif style.tops or open then -- nobody sees it, but nobody jumps over the trees
 			ceiling.Transparency, ceiling.CanQuery = 1, false
 		else
-			cover(ceiling, style.ceiling, style.ceiling.high or style.ceiling.wide, { Enum.NormalId.Bottom })
+			lid(ceiling)
 			if base[Storeys.of(box.z) + 1] >= 0 then -- on every storey. Where a floor lies on top it stays whole, see over.
 				table.insert(roofs, ceiling)
 				roofAt[ceiling] = { x = box.x, z = box.z, w = box.w, d = box.d }
 			end
 		end
-		local rug = if style.rugs then style.rugs[room.kind] else nil
+		local rug = if style.rugs and not (ship and Storeys.of(box.z) ~= 0) then style.rugs[room.kind] else nil
 		if rug then
 			local wide, deep = box.w - 7, box.d - 7
 			block(home, "RugEdge", Vector3.new(wide + 0.7, 0.06, deep + 0.7), Vector3.new(box.x, -0.08, box.z), Color3.fromHex("A9803F"), { Material = Enum.Material.Metal, CanCollide = false, CanQuery = false, CastShadow = false })
@@ -420,7 +430,7 @@ function Rooms.Build(threshold: CFrame, seed: number, options: Options?, id: str
 						block(home, "Wire", Vector3.new(Maze.Cell, 0.12, 0.12), Vector3.new(left + Maze.Cell / 2, HIGH - 1.75, top + spot[2]), GONE, LOOSE)
 					end
 					local faint = i ~= pick and style.panels ~= nil and state ~= "Dead" and lit:NextNumber() < style.panels * working
-					local panel = block(home, if i == pick then "Lamp" else "DeadLamp", style.lamp, at, if i == pick or faint then GLOW else DEAD, { Material = if i == pick or faint then Enum.Material.Neon else Enum.Material.SmoothPlastic, CanCollide = false, CanQuery = false, CastShadow = false, Shape = if style.round then Enum.PartType.Ball else nil })
+					local panel = block(home, if i == pick then "Lamp" else "DeadLamp", style.lamp, at, if i == pick or faint then BULB else DEAD, { Material = if i == pick or faint then Enum.Material.Neon else Enum.Material.SmoothPlastic, CanCollide = false, CanQuery = false, CastShadow = false, Shape = if style.round then Enum.PartType.Ball else nil })
 					if style.brass then
 						block(home, "LampCap", style.lamp + Vector3.new(0.9, 0, 0.9), at + Vector3.yAxis * 0.12, TRIM, { Material = Enum.Material.Metal, CanCollide = false, CanQuery = false, CastShadow = false })
 					end
@@ -615,7 +625,7 @@ function Rooms.Build(threshold: CFrame, seed: number, options: Options?, id: str
 		for _, one in { { -18, from }, { 18, to } } do
 			ground(put("Floor", WIDE, 1, 4, 0, one[2] - 0.6, one[1], FLOOR))
 		end
-		local flight = `Flight{if id == "Cavern" then "Mine" else id}`
+		local flight = `Flight{FLIGHTS[id] or id}`
 		local ready = ShopDress.Has(flight)
 		local ramp = put("Ramp", WIDE, 1, math.sqrt(32 ^ 2 + (to - from) ^ 2) + 0.6, 0, (from + to) / 2, 0, if ready then EDGE else TRIM, { Transparency = if ready then 1 else 0, CastShadow = not ready })
 		ramp.CFrame *= if alongX then CFrame.Angles(-math.atan2(to - from, 32) * stair.dz, 0, 0) else CFrame.Angles(0, 0, -math.atan2(to - from, 32) * stair.dx)
@@ -625,7 +635,7 @@ function Rooms.Build(threshold: CFrame, seed: number, options: Options?, id: str
 			ShopDress.Put(home, flight, threshold * CFrame.new(-stair.x, low - 0.1, z0) * CFrame.Angles(0, math.atan2(-stair.dx * way, stair.dz * way), 0), Vector3.new(1, math.abs(to - from) / 18, 1))
 		end
 		for _, one in { { -8, from + math.max(0, to - from) * 0.25 + LAMPS * 0.8 }, { 12, to + math.max(0, from - to) * 0.2 + LAMPS * 0.8 } } do
-			local lamp = put("Lamp", 1.2, 0.5, 4, 0, math.min(one[2], top - 0.4), one[1], GLOW, { Material = Enum.Material.Neon, CanCollide = false, CanQuery = false, CastShadow = false })
+			local lamp = put("Lamp", 1.2, 0.5, 4, 0, math.min(one[2], top - 0.4), one[1], BULB, { Material = Enum.Material.Neon, CanCollide = false, CanQuery = false, CastShadow = false })
 			put("Rod", 0.18, top - lamp.Position.Y + threshold.Y, 0.18, 0, (top + lamp.Position.Y - threshold.Y) / 2, one[1], GONE, LOOSE)
 			local light = Instance.new("PointLight")
 			light.Range, light.Brightness, light.Color, light.Shadows, light.Parent = 24, 1.1, GLOW, false, lamp
@@ -781,7 +791,7 @@ function Rooms.Build(threshold: CFrame, seed: number, options: Options?, id: str
 		hall.height = BaggageHall.Height(net)
 	end
 
-	local fitted = if ship then ShipHall.Fit(folder, plan, homes, hall, { place = place, block = block }, { edge = EDGE, trim = TRIM, glow = GLOW, ceiling = CEILING }) else nil
+	local fitted = if ship then ShipHall.Fit(folder, plan, homes, hall, { place = place, block = block }, { edge = EDGE, trim = TRIM, glow = GLOW, ceiling = CEILING, bulb = BULB }) else nil
 	local bath = if pool then PoolHall.Water(folder, plan, homes, { place = place, block = block, ground = ground, sign = sign }, { edge = EDGE, trim = TRIM, glow = GLOW }) else nil
 	if bath and hall then
 		hall.height = bath.height
@@ -879,6 +889,14 @@ function Rooms.Build(threshold: CFrame, seed: number, options: Options?, id: str
 		if rect.z > 1 and not (rect :: any).well and not (window and rect == window.wall) and math.max(rect.w, rect.d) >= 20 and random:NextNumber() < (style.full or if theme then 0.4 else 0.22) then
 			local alongX, side = rect.w > rect.d, if random:NextInteger(0, 1) == 1 then 1 else -1
 			local name = style.hang[random:NextInteger(1, #style.hang)]
+			if sky(rect.z) then -- the open deck: nothing hangs over a low wall, and nobody hangs pictures in the rain
+				if ShipHall.wall(rect, inside, UPPER) < ShipHall.Bulkhead then
+					continue
+				end
+				name = if string.find(name, "^Painting") or name == "WallClock" then "LifeRing" else name
+			elseif ship and Storeys.of(rect.z) ~= 0 and string.find(name, "^Painting") then
+				name = "BrassWallLamp"
+			end
 			local off = random:NextNumber(-0.3, 0.3) * math.max(rect.w, rect.d)
 			local into = if alongX then Vector3.new(0, 0, side) else Vector3.new(side, 0, 0)
 			local at = Vector3.new(rect.x + (if alongX then off else 0), style.at[name], rect.z + (if alongX then 0 else off)) + into * 0.51
@@ -897,7 +915,7 @@ function Rooms.Build(threshold: CFrame, seed: number, options: Options?, id: str
 				Great.Paint(shell, name, face * CFrame.new(0, 0, 0.25), random)
 			elseif name == "BrassWallLamp" then
 				ShopDress.Put(shell, name, face * CFrame.new(0, 0, 1.45), nil, true)
-				local bulb = block(shell, "Bulb", Vector3.new(0.9, 1.2, 0.9), at + into * 1.5 + Vector3.yAxis * 1.4, GLOW, { Material = Enum.Material.Neon, CanCollide = false, CanQuery = false, CastShadow = false })
+				local bulb = block(shell, "Bulb", Vector3.one * 0.9, at + into * 2.2 + Vector3.yAxis * 0.45, BULB, { Shape = Enum.PartType.Ball, Material = Enum.Material.Neon, CanCollide = false, CanQuery = false, CastShadow = false })
 				local light = Instance.new("PointLight")
 				light.Range, light.Brightness, light.Color, light.Shadows, light.Parent = 22, 0.8, GLOW, false, bulb
 			elseif name == "FabricLamp" then

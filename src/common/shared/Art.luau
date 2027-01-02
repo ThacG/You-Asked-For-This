@@ -44,6 +44,8 @@ local UNTIL = {
 	PenOpen = "PageFlip1", PenCross = "ErrorRip", PenWord = "ContractStamp", PenStamp = "ContractStamp", CheerPop = "RewardPop1", CheerFirework = "ClownPop",
 	PsThrow = "PageFlip1", PsFold = "ScrollPaper1", PsWrap = "PassageWhoosh", PsFlock = "BatsSwarm", PsDrop = "PageFlip3",
 	DfThud = "LootThud", DfClick = "SwitchOn", DfGust = "ProblemGust", DfBlow = "ProblemGust", DfStop = "SwitchOff", DfCrash = "ErrorRip",
+	ShipWarn = "TideHorn", ShipGlasses = "SurpriseChime", ShipLean = "CeilingCreak", ShipSafeRoll = "StatueScrape", ShipSafeStop = "SurpriseCrash", ShipSafeOpen = "ChestLoot", ShipHorn = "AirHorn", ShipDome = "DetectorBeep", ShipPorthole = "FlaskSmash", ShipSpray = "ProblemSplash",
+	ShipWheel = "LeverPull", ShipChandelier = "PassageWhoosh", ShipPump = "WadeStep", ShipDry = "ToiletFlush", ShipEncore = "WinnerFanfare", ShipBand = "Museum", ShipGuest = "LockerDoor", ClosingCruise = "AirHorn", RoomCruise = "RoomStation",
 	SwFlick = "PageFlip2", SwInk = "SlimeSquish", SwTear = "ErrorRip", SwPop = "NinjaSmoke", SwClick = "TypeBack",
 } :: { [string]: string }
 

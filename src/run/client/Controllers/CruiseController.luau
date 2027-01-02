@@ -21,13 +21,12 @@ local Props = require(Client:WaitForChild("Props"))
 local Sfx = require(Client:WaitForChild("Sfx"))
 local Ui = require(Client:WaitForChild("Ui"))
 
--- Stand-ins until the ship has sounds of its own. The names it will get are in docs/plans/MORE_WORDS.
 local SOUNDS = {
-	Warn = "TideHorn", Glasses = "SurpriseChime", Lean = "CeilingCreak", Roll = "StatueScrape", Stop = "SurpriseCrash", Click = "ChestLoot", Horn = "AirHorn",
-	Dome = "DetectorBeep", Glass = "FlaskSmash", Spray = "ProblemSplash", Lift = "LiftBell", Wheel = "LeverPull", Grab = "LootThud", Swing = "PassageWhoosh",
-	Pump = "WadeStep", Dry = "ToiletFlush", Band = "WinnerFanfare", Door = "LockerDoor",
+	Warn = "ShipWarn", Glasses = "ShipGlasses", Lean = "ShipLean", Roll = "ShipSafeRoll", Stop = "ShipSafeStop", Click = "ShipSafeOpen", Horn = "ShipHorn",
+	Dome = "ShipDome", Glass = "ShipPorthole", Spray = "ShipSpray", Lift = "LiftBell", Wheel = "ShipWheel", Grab = "LootThud", Swing = "ShipChandelier",
+	Pump = "ShipPump", Dry = "ShipDry", Band = "ShipEncore", Door = "ShipGuest",
 }
-local WATER, SEA, FOAM, GOLD, BRASS, STEEL = Color3.fromHex("4E8C8A"), Color3.fromHex("0E2A3C"), Color3.fromHex("DDF3F2"), Color3.fromHex("FFCA38"), Color3.fromHex("C99B3A"), Color3.fromHex("DDE3E8")
+local WATER, SEA, FOAM, GOLD, BRASS, STEEL = Color3.fromHex("4E8C8A"), Color3.fromHex("101C34"), Color3.fromHex("DDF3F2"), Color3.fromHex("FFCA38"), Color3.fromHex("C99B3A"), Color3.fromHex("DDE3E8")
 local AGAIN, OFTEN, ANSWER = 0.15, 0.2, 2 -- as on the slides of the pool
 local FAR = 160 -- studs. Further away nothing is moved
 local OPEN = 15 -- studs over the floor of the capsule: from here on one sees the sea
@@ -286,17 +285,15 @@ local function mood(t: number, eye: Vector3)
 	phase = what
 	local hall = world(net.hall.x, 20, net.hall.z)
 	if what == "Warn" then
-		Sfx.at(hall, SOUNDS.Warn, 0.8, 500, 0.8)
-		for i = 0, 2 do
-			task.delay(0.6 + i * 0.5, function()
-				if home then
-					Sfx.at(eye, SOUNDS.Glasses, 0.25, 60, 1.6 + i * 0.15)
-				end
-			end)
-		end
+		Sfx.at(hall, SOUNDS.Warn, 0.8, 500)
+		task.delay(0.6, function()
+			if home then
+				Sfx.at(eye, SOUNDS.Glasses, 0.4, 60)
+			end
+		end)
 	elseif what == "Lean" then
-		Sfx.at(eye + base:VectorToWorldSpace(Vector3.new(-side(round) * 10, 0, 0)), SOUNDS.Lean, 1, 200, 0.7)
-		Sfx.at(hall, SOUNDS.Swing, 0.7, 160, 0.6)
+		Sfx.at(eye + base:VectorToWorldSpace(Vector3.new(-side(round) * 10, 0, 0)), SOUNDS.Lean, 1, 200)
+		Sfx.at(hall, SOUNDS.Swing, 0.7, 160)
 	end
 end
 
@@ -414,7 +411,7 @@ local function rolling(dt: number)
 			end
 		end
 		if rolls ~= one.rolls then
-			Sfx.at(one.pivot.Position, if rolls then SOUNDS.Roll else SOUNDS.Stop, 0.9, 150, if rolls then 0.7 else 0.9)
+			Sfx.at(one.pivot.Position, if rolls then SOUNDS.Roll else SOUNDS.Stop, 0.9, 150)
 			if not rolls then
 				Fx.Step(one.pivot.Position - Vector3.yAxis * 4, 1)
 			end
@@ -448,7 +445,7 @@ local function dome(model: Instance)
 	domes[model] = { model = model, parts = parts, up = 0 } -- whoever comes later sees it lift at once
 	link(model:GetAttributeChangedSignal("Lifted"), function()
 		if model:GetAttribute("Lifted") then
-			Sfx.at(pivot.Position, SOUNDS.Dome, 0.6, 60, 1.4)
+			Sfx.at(pivot.Position, SOUNDS.Dome, 0.6, 60)
 			Props.burst(pivot.Position + Vector3.yAxis * 2, FOAM, if Ui.calm() then 2 else 6, 1.5)
 		end
 	end)
@@ -501,7 +498,7 @@ local function spraying(t: number, eye: Vector3, calm: boolean)
 		if one.open and t > one.drops and (one.part.Position - eye).Magnitude < 70 then
 			one.drops = t + (if calm then 2.5 else 0.9)
 			Fx.Splash(one.part.Position + one.part.CFrame.LookVector * -2 - Vector3.yAxis * 3)
-			Sfx.at(one.part.Position, SOUNDS.Spray, 0.25, 45, 1.4)
+			Sfx.at(one.part.Position, SOUNDS.Spray, 0.3, 45)
 		end
 	end
 end
@@ -634,7 +631,7 @@ end
 -- The camera tips a little with the ship. Never with reduced effects.
 local function tilt()
 	local camera = workspace.CurrentCamera
-	if not home or not camera or Ui.calm() then
+	if not home or not camera or camera.CameraType == Enum.CameraType.Scriptable or Ui.calm() then -- in a film nobody sets the camera back, the tilt would add up
 		return
 	end
 	local t = since()
@@ -662,13 +659,13 @@ local WHAT = {
 			table.insert(made, glow)
 		end
 		link(part:GetAttributeChangedSignal("Opens"), function()
-			Sfx.at(part.Position, SOUNDS.Door, 0.9, 80, 0.8)
+			Sfx.at(part.Position, SOUNDS.Door, 0.9, 80)
 			Props.burst(part.Position, GOLD, if Ui.calm() then 4 else 10, 3)
 		end)
 	end,
 	ShipWheelUse = function(item: Instance)
 		link(item:GetAttributeChangedSignal("Turned"), function()
-			Sfx.at((item :: BasePart).Position, SOUNDS.Wheel, 0.8, 90, 0.8)
+			Sfx.at((item :: BasePart).Position, SOUNDS.Wheel, 0.8, 90)
 		end)
 	end,
 	ShipStage = function(item: Instance)
@@ -679,7 +676,7 @@ local WHAT = {
 	ShipPumpUse = function(item: Instance)
 		link(item:GetAttributeChangedSignal("Pumps"), function()
 			if item:GetAttribute("Pumps") then
-				Sfx.at((item :: BasePart).Position, SOUNDS.Pump, 0.8, 80, 0.7)
+				Sfx.at((item :: BasePart).Position, SOUNDS.Pump, 0.8, 80)
 			end
 		end)
 	end,
@@ -763,18 +760,18 @@ local function enter(new: Instance)
 	end
 	link(new.DescendantAdded, machine)
 	water, layer = sheet(Vector3.new(360, 1, 360), WATER)
-	sea = sheet(Vector3.new(2000, 1, 2000), SEA)
+	sea = sheet(Vector3.new(900, 1, 900), SEA) -- the water beside the ship. Farther out it is painted, see vfx/ShipSky
 	if sea then
 		sea.Reflectance = 0.06
 	end
 	link(middle:GetAttributeChangedSignal("Horn"), function()
 		for _, item in CollectionService:GetTagged("ShipHorn") do
-			Sfx.at((item :: BasePart).Position, SOUNDS.Horn, 1, 900, 0.5)
+			Sfx.at((item :: BasePart).Position, SOUNDS.Horn, 1, 900)
 		end
 	end)
 	link(middle:GetAttributeChangedSignal("Pumped"), function()
 		if middle:GetAttribute("Pumped") then
-			Sfx.at(world(net.hall.x, -Cruise.Lift, net.hall.z), SOUNDS.Dry, 1, 300, 0.6)
+			Sfx.at(world(net.hall.x, -Cruise.Lift, net.hall.z), SOUNDS.Dry, 1, 300)
 		end
 	end)
 	link(middle:GetAttributeChangedSignal("Waiter"), function()

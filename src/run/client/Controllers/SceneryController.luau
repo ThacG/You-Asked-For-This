@@ -51,6 +51,7 @@ local glow = 0.8
 local lot: Model
 local shown: string? -- a view, or the same with Parked behind it
 local open = false -- a place with a sky of its own is outside
+local night: Sky? = nil -- a building with an open roof brings its sky along
 local white, rush = 1, 0
 local dip, nextDip = 0, 0
 local random = Random.new()
@@ -181,7 +182,7 @@ local function show(name: string)
 	local plain = string.gsub(name, "Parked", "")
 	local view = VIEWS[plain]
 	for key, sky in skies do
-		sky.Parent = if key == name and not open then Lighting else nil
+		sky.Parent = if key == name and not open and not night then Lighting else nil
 	end
 	near = if before == plain then 1 else 0.05 -- it leaves the planet behind, or comes out somewhere new
 	picture.Image = Art.of(`Planet{view.planet}.png`)
@@ -215,6 +216,28 @@ function SceneryController.Open(new: boolean)
 		if shown then
 			show(shown)
 		end
+	end
+end
+
+-- The sky over a building that has an open deck. name: a painted one, see Weather.
+function SceneryController.Night(name: string?)
+	if (if night then night.Name else nil) == name then
+		return
+	end
+	if night then
+		night:Destroy()
+		night = nil
+	end
+	if name then
+		local new = make("Sky", { Name = name, CelestialBodiesShown = false })
+		for _, face in { "Ft", "Bk", "Lf", "Rt", "Up", "Dn" } do
+			new[`Skybox{face}`] = Art.of(`Sky{name}{face}.png`)
+		end
+		new.Parent = Lighting
+		night = new
+	end
+	if shown then
+		show(shown)
 	end
 end
 

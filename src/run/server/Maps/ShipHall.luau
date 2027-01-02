@@ -13,10 +13,11 @@ local ShopDress = require(script.Parent.ShopDress)
 local ShipHall = {}
 
 type Rect = Cruise.Rect
-type Colors = { edge: Color3, trim: Color3, glow: Color3, ceiling: Color3 }
+type Colors = { edge: Color3, trim: Color3, glow: Color3, ceiling: Color3, bulb: Color3? }
 
 local BRASS, MAHOGANY, RED, STEEL = Color3.fromHex("C99B3A"), Color3.fromHex("6B3A26"), Color3.fromHex("8E2F33"), Color3.fromHex("8A949C")
 local LINEN, INK, NIGHT = Color3.fromHex("F7F4EA"), Color3.fromHex("23252B"), Color3.fromHex("1C3A52")
+local WARM = Color3.fromHex("FFD79A") -- see GLOW in scripts/blender/capsule/stage.py
 local LOOSE = { CanCollide = false, CanQuery = false, CanTouch = false, CastShadow = false }
 local WAYS = { [0] = { 0, 1 }, { 1, 0 }, { 0, -1 }, { -1, 0 } }
 ShipHall.Rail = 3.6 -- how high the railing of the gallery is
@@ -168,7 +169,7 @@ function ShipHall.Build(home: Instance, net: Cruise.Net, low: number, tools: any
 	-- Round lamps under the gallery and under the ceiling.
 	local function lamp(u: number, high: number, v: number, range: number, bright: number)
 		local x, z = ShipHall.at(net, u, v)
-		local bulb = block(home, "Lamp", Vector3.one * 2, Vector3.new(x, high, z), colors.glow, { Shape = Enum.PartType.Ball, Material = Enum.Material.Neon, CanCollide = false, CanQuery = false, CastShadow = false })
+		local bulb = block(home, "Lamp", Vector3.one * 2, Vector3.new(x, high, z), colors.bulb or colors.glow, { Shape = Enum.PartType.Ball, Material = Enum.Material.Neon, CanCollide = false, CanQuery = false, CastShadow = false })
 		local light = Instance.new("PointLight")
 		light.Range, light.Brightness, light.Color, light.Shadows, light.Parent = range, bright, colors.glow, false, bulb
 		bulb:SetAttribute("State", "On")
@@ -206,8 +207,27 @@ function ShipHall.Build(home: Instance, net: Cruise.Net, low: number, tools: any
 			candle.CFrame = place(Vector3.new(box.x, ring + 5, box.z)) * turn * CFrame.new(5, 0, 0)
 		end
 	end
-	local shine = Instance.new("PointLight")
-	shine.Range, shine.Brightness, shine.Color, shine.Shadows, shine.Parent = 46, 1, colors.glow, false, rope
+	local function shine(range: number, bright: number, from: Instance)
+		local one = Instance.new("PointLight")
+		one.Range, one.Brightness, one.Color, one.Shadows, one.Parent = range, bright, colors.glow, false, from
+	end
+	shine(46, 1, rope)
+	for _, part in light:GetChildren() do
+		if not part:IsA("MeshPart") then
+			continue
+		elseif part.Material == Enum.Material.Neon then
+			part.Color = colors.bulb or colors.glow
+			shine(40, 2.2, part)
+		else -- cut glass: light from inside shines through, and four small ones around it light the faces that one sees
+			part.Transparency = 0.12
+			shine(14, 1.5, part)
+			for i = 0, 3 do
+				local around = Instance.new("Attachment")
+				around.Position, around.Parent = Vector3.new(math.cos(i * math.pi / 2 + 0.8) * 14.5, -3, math.sin(i * math.pi / 2 + 0.8) * 14.5), part
+				shine(13, 1.6, around)
+			end
+		end
+	end
 	CollectionService:AddTag(light, "HangingWhale") -- clients let it fall, see SightsController
 	CollectionService:AddTag(light, "ShipChandelier")
 	light:SetAttribute("Hangs", hang) -- where it is fixed, for clients
@@ -358,10 +378,15 @@ function ShipHall.Fit(folder: Instance, plan: any, homes: { Folder }, hall: any,
 			end
 		end
 		for _, side in { -1, 1 } do
-			lay("Rail", side * (half + 0.3), (hatch.from + hatch.to) / 2, Cruise.Lift / 2 + 1.6, Vector3.new(0.5, ShipHall.Rail, long), slope, BRASS, { Transparency = 0.35, CastShadow = false })
+			lay("Rail", side * (half + 0.3), (hatch.from + hatch.to) / 2, Cruise.Lift / 2 + 1.6, Vector3.new(0.5, ShipHall.Rail, long), slope, BRASS, { Transparency = if ShopDress.Has("ShipStairs") then 1 else 0.35, CastShadow = false })
 		end
 	end
 
+	for _, part in if colors.bulb then folder:GetDescendants() else {} do -- lamps that belong to a model
+		if part:IsA("MeshPart") and part.Material == Enum.Material.Neon and part.Color == WARM then
+			part.Color = colors.bulb
+		end
+	end
 	local pumps, waiters, swans = {}, {}, {}
 	for i, one in net.pumps do
 		pumps[i] = spot("ShipPumpUse", one, 4, i)

@@ -819,7 +819,7 @@ Different from this text:
 | ShipChandelier | 2 s | Crystal swish with a creaking chain | PassageWhoosh |
 | ShipPump, ShipDry | 8 s, 3 s | Hand pump with gurgling water, then the last gulp | WadeStep, ToiletFlush |
 | ShipWaiter | 1 s | Small polite bell of a lift | LiftBell |
-| ShipBand, ShipEncore | 20 s loop, 6 s | Sleepy ballroom trio, slightly out of tune, then a grand finish | nothing plays yet, WinnerFanfare |
+| ShipBand, ShipEncore | 20 s loop, 6 s | Sleepy ballroom trio, slightly out of tune, then a grand finish | made, waits for the sound pack |
 | ShipGuest | 2 s | A cabin door opens, a pleased hum | LockerDoor |
 | RoomCruise | 60 s loop | Engines far below, distant music, soft creaking | RoomStation |
 | ClosingCruise | 4 s | All ashore: three blasts of the whistle | AirHorn |

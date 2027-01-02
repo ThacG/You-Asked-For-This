@@ -6,7 +6,7 @@ import math
 from joints7 import mul, shift, turn
 
 PI = math.pi
-GROWN = {"Sandworm": 4.4, "Cyclops": 4.45, "HauntedHouse": 3.6, "Sandworm_Mound": 2.6, "Colossus": 4, "Flytrap": 4, "FlytrapVine": 4, "Hydra": 2, "Jellyfish": 2, "Centipede": 2}      # the hill is smaller than the worm in it, or nobody could walk around it
+GROWN = {"Sandworm": 4.4, "Cyclops": 4.45, "HauntedHouse": 3.6, "Sandworm_Mound": 2.6, "Colossus": 4, "Flytrap": 4, "FlytrapVine": 4, "Hydra": 2, "Jellyfish": 2, "Centipede": 2, "WalkingVolcano": 2}      # the hill is smaller than the worm in it, or nobody could walk around it
 DOWN = {"HauntedHouse": 4.51, "Colossus": 5.25}                                                     # this height is 0 in the game: a house that sits has its floor on the ground
 WAKE = 1.25                                                                      # how far the lid of the cyclops opens
 
@@ -45,6 +45,8 @@ def half(places):
 HEADS, NECKS, THREADS, RIBBONS, CHAINS = range(1, 6), "ABCDE", range(1, 7), "ABCDE", range(1, 7)
 SHELLS = range(1, 17)
 JOINTS = {
+    "WalkingVolcano": half({"Body": (0, 17, 0), "Crater": (0, 46, 0), "Smoke": (0, 52, 0), "Brows": (0, 40.9, 11), "Mouth": (0, 32.4, 14.9), "MouthOpen": (0, 32.4, 14.9), "Hut": (-15, 33, 6), "Woods": (0, 34, 0),
+                            **{k + n: (s * x, h, z) for k, (x, h, z) in {"Eye": (3.2, 37.8, 11.4), "Cheek": (6.6, 33.2, 12.6), "Arm": (16.8, 28.6, 1.4), "Hand": (18.6, 21.3, 15), "Leg": (8, 17, 0), "Shin": (8, 9, 0)}.items() for n, s in (("L", 1), ("R", -1))}}),
     "Centipede": half({"Head": (0, 8, 0), "FeelerL": (1.8, 14, 2), "FeelerR": (-1.8, 14, 2), "PincerL": (3.6, 4.6, 5.4), "PincerR": (-3.6, 4.6, 5.4), "Glasses": (0, 8.6, 7.2), "Tail": (0, 7, -121),
                        **{f"Seg{i}": (0, 7, -2 - 7 * i) for i in SHELLS}, **{f"Shoe{n}{i}": (s * 4.84, 5, -2 - 7 * i) for i in SHELLS for n, s in (("L", 1), ("R", -1))},
                        **{f"Lace{i}": (0, 0, 0) for i in range(1, 4)}, **{f"LaceTied{i}": (0, 0, 0) for i in range(1, 4)}}),
@@ -69,6 +71,7 @@ SOLE = 2.9                                                                      
 # How the worm bends for the gate: one collar hangs on the next, at its front edge. In the game they follow each other along a line.
 BEND = {"Sandworm": {f"Seg{i + 1}": (0, AXIS, front(i)) for i in range(10)}}
 UP = {
+    "WalkingVolcano": {**{k: "Body" for k in ("Crater", "Brows", "Mouth", "MouthOpen", "Hut", "Woods", "EyeL", "EyeR", "CheekL", "CheekR")}, "Smoke": "Crater", **{f"{a}{s}": b + (s if b != "Body" else "") for s in "LR" for a, b in (("Arm", "Body"), ("Hand", "Arm"), ("Leg", "Body"), ("Shin", "Leg"))}},
     "Centipede": {**{k: "Head" for k in ("FeelerL", "FeelerR", "PincerL", "PincerR", "Glasses")}, **{f"Shoe{n}{i}": f"Seg{i}" for i in SHELLS for n in "LR"}},
     "Hydra": {"Tail": "Body", "TailTip": "Tail", **{f"Leg{k}": "Body" for k in ("FL", "FR", "BL", "BR")}, **{f"Jaw{i}": f"Head{i}" for i in HEADS}},
     "Jellyfish": {"Rim": "Bell", "Lamp": "Bell", "LampOff": "Bell"},
@@ -257,6 +260,7 @@ def crawl():
 
 
 POSE = {
+    "WalkingVolcano": {"MouthOpen": shrunk()},
     "Centipede": crawl(),
     "Jellyfish": jelly(),
     "Hydra": hydra(),
