@@ -40,6 +40,6 @@ Seconds from the moment the speed comes. `end` is when it goes.
 
 **Budget.** Everything is made once at the start and used again. Others see at most 24 locks, 14 of the crown, 10 torn tips, 6 at the heels, 9 low flames, 10 pieces of track and 2 of smoke, never more than 85 beams at once, and from 60 studs on every second lock. The runner sees 11 locks and 14 streaks instead of the mane. One light, about 55 particles. Not measured on a device yet.
 
-**Sounds.** OtPunch −0.35, OtInhale −0.20, OtGo 0, OtTick every 0.25 s in the last two seconds, OtRip at the end, OtPant with every breath. OtRip was made for paper. Wanted: OtSurge for both jumps, a second one a little higher, and OtSnuff, a flame that is blown out, for the end and the last little flame.
+**Sounds.** OtPunch −0.35, OtInhale −0.20, OtGo 0, OtSurge (8.7) at both jumps, the second one a little higher and louder, OtTick every 0.25 s in the last two seconds, OtSnuff (8.2), a flame that is blown out, at the end and, small and high, for the last little flame, OtPant with every breath. OtRip was made for paper and is no longer used. OtSurge and OtSnuff wait in Pack18 for their upload, until then FireLight and OtRip stand in.
 
 **Looking at it without Studio.** `lune run vfx/GearStamp/film overtime-side out.json [calm] [dark]` plays the real scripts in a small pretend world, and `python vfx/GearStamp/look.py out.json out.png` draws the moments. That shows place, size and timing, not the light and finish of Studio. `overtime-own` is what the runner sees.

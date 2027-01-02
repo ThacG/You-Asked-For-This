@@ -36,11 +36,11 @@ export type Row = {
 	hint: string?, -- on the prompt, for whatever has a habit without a button
 	use: Use?,
 	squeak: { every: number, loud: number, sound: string }?, -- with every few steps, unless you sneak
-	warm: { most: number, after: number }?, -- shines further the longer somebody holds it
+	warm: { most: number, after: number, every: number, sound: string }?, -- shines further the longer somebody holds it, and bubbles quietly
 	ages: { every: number, share: number, loud: number }?, -- worth more the longer somebody carries it, and it smells
 	near: { reach: number, every: number, sound: string }?, -- says when something hunts nearby
-	rings: { reach: number, share: number, loud: number }?, -- worth more for everything that is picked up near it
-	follows: { after: number, far: number, most: number }?, -- left behind, it comes after you
+	rings: { reach: number, share: number, loud: number, sound: string }?, -- worth more for everything that is picked up near it
+	follows: { after: number, far: number, most: number, sound: string }?, -- left behind, it comes after you
 	gains: { when: string, every: number, share: number }?, -- worth more for every so many seconds of this in your hand
 	tells: number?, -- its light turns red while something hunts within so many studs
 	light: { when: string, range: number }?, -- shines this far meanwhile
@@ -48,6 +48,7 @@ export type Row = {
 	cheers: { reach: number, energy: number }?, -- and for everybody near
 	hush: number?, soft: boolean?, warms: boolean?, -- steps are heard this share as far, leave no prints, and the cold comes slowly
 	pace: number?, glides: boolean?, wade: boolean?, anchor: boolean?, -- what it does to your legs
+	opens: { sound: string }?, -- heard when it starts to slow a fall
 	rest: { reach: number, energy: number }?, -- put down: colleagues get their breath back beside it
 	guard: { reach: number, lasts: number, again: number, most: number, held: boolean? }?, -- put down: whatever hunts stops in front of it. held: in your hand instead
 	stumble: { reach: number, lasts: number, again: number, most: number }?, -- put down: whatever hunts falls over it
@@ -61,36 +62,36 @@ LootLife.Dear = 25 -- a press that costs this much asks once more, see ToolContr
 LootLife.Rows = {
 	-- Found anywhere
 	Coupons = { line = "Throw them, and nobody finds you.", use = { word = "SCATTER", uses = 1, wait = 1, cost = 1, gone = true, lose = true, loud = 40, sound = "PageFlip1", show = "Confetti" } },
-	Stapler = { line = "Leave it behind. It hops after you.", hint = "Pick up, it gets attached", follows = { after = 6, far = 12, most = 3 } },
+	Stapler = { line = "Leave it behind. It hops after you.", hint = "Pick up, it gets attached", follows = { after = 6, far = 12, most = 3, sound = "LtHop" } },
 	Beans = { line = "Lunch now. Burp later, loudly.", use = { word = "EAT", uses = 1, wait = 1, cost = 1, gone = true, energy = 1, later = { after = 6, loud = 90, sound = "PeakBurp" }, sound = "SnackCrunch" } },
 	Mug = { line = "Three sips. Every sip costs.", use = { word = "SIP", uses = 3, wait = 2, cost = 0.25, energy = 0.5, sound = "WhaleSlurp" } },
 	Fish = { line = "Throw it. Hungry things follow.", use = { word = "THROW", uses = 3, wait = 1, cost = 0.15, far = 24, bait = true, loud = 60, sound = "SlimeSplat" } },
 	Pizza = { line = "Four slices, for everybody near.", use = { word = "SHARE", uses = 4, wait = 2, cost = 0.2, energy = 0.4, reach = 8, sound = "SnackCrunch" } },
 	Plant = { line = "Stand still and be a plant.", use = { word = "HIDE", uses = 3, wait = 12, cost = 0.1, lose = true, hide = 6, sound = "PlantGrow" } },
 	Cheese = { line = "Older is better. And smellier.", hint = "Pick up, it ripens", ages = { every = 12, share = 0.05, loud = 40 } },
-	WetSign = { line = "Now the floor is wet, too.", use = { word = "PUT UP", uses = 3, wait = 2, cost = 0.1, far = 4, slick = { far = 4, radius = 5, lasts = 20 }, sound = "ProblemSplash" } },
-	Plush = { line = "A hug helps. It squeaks.", use = { word = "HUG", uses = 3, wait = 4, cost = 0.1, heal = 10, loud = 70, sound = "RabbitSqueak", show = "Heal" } },
+	WetSign = { line = "Now the floor is wet, too.", use = { word = "PUT UP", uses = 3, wait = 2, cost = 0.1, far = 4, slick = { far = 4, radius = 5, lasts = 20 }, sound = "LtSign" } },
+	Plush = { line = "A hug helps. It squeaks.", use = { word = "HUG", uses = 3, wait = 4, cost = 0.1, heal = 10, loud = 70, sound = "LtHug", show = "Heal" } },
 	Poster = { line = "Hold it up. Colleagues run again.", use = { word = "INSPIRE", uses = 3, wait = 6, cost = 0.1, energy = 1, self = 0.5, reach = 20, loud = 50, sound = "CheerPop", show = "Sparkle" } },
-	LavaLamp = { line = "Shines further the longer you hold it.", hint = "Pick up and warm up", warm = { most = 26, after = 30 } },
-	Pineapple = { line = "Nine pins, one monster.", use = { word = "BOWL", uses = 3, wait = 1, cost = 0.2, far = 24, bowl = 24, loud = 60, sound = "SnowRoll" } },
+	LavaLamp = { line = "Shines further the longer you hold it.", hint = "Pick up and warm up", warm = { most = 26, after = 30, every = 7, sound = "LtLava" } },
+	Pineapple = { line = "Nine pins, one monster.", use = { word = "BOWL", uses = 3, wait = 1, cost = 0.2, far = 24, bowl = 24, loud = 60, sound = "LtPine" } },
 	ReplyAll = { line = "It rings over there. Then here.", use = { word = "PRESS", uses = 4, wait = 8, cost = 0.1, loud = 135, ahead = 45, later = { after = 5, loud = 110, sound = "OfferChime" }, sound = "OfferChime" } },
 	Cake = { line = "Four pieces. Good for bruises.", use = { word = "SHARE", uses = 4, wait = 2, cost = 0.2, heal = 15, reach = 8, sound = "SnackCrunch", show = "Heal" } },
 	Briefcase = { line = "Only quiet when you sneak.", hint = "Pick up, it squeaks", squeak = { every = 3, loud = 45, sound = "RabbitSqueak" } },
 	Suggestions = { line = "One note says where the good stuff is.", use = { word = "READ", uses = 3, wait = 5, cost = 0.1, shows = 70, sound = "PageFlip2" } },
 	Meat = { line = "Growls when something is near.", hint = "Lift, it may growl", near = { reach = 45, every = 6, sound = "DogWhine" } },
-	Register = { line = "Cha-ching for every find beside it.", hint = "Lift, it likes company", rings = { reach = 14, share = 0.04, loud = 60 } },
+	Register = { line = "Cha-ching for every find beside it.", hint = "Lift, it likes company", rings = { reach = 14, share = 0.04, loud = 60, sound = "LtTill" } },
 	Coffee = { line = "A round for everybody. Smells far.", use = { word = "POUR", uses = 0, wait = 25, cost = 0, energy = 1, reach = 10, loud = 60, sound = "PeakSteam" } },
-	Parachute = { line = "Hold it and fall slowly.", hint = "Pick up, fall slowly", glides = true },
+	Parachute = { line = "Hold it and fall slowly.", hint = "Pick up, fall slowly", glides = true, opens = { sound = "LtChute" } },
 	Parking = { line = "Put it down. Monsters read the sign.", hint = "Lift, or park it", guard = { reach = 7, lasts = 2.5, again = 8, most = 4 } },
 	Printer = { line = "Prints money. Everybody hears it.", use = { word = "PRINT", uses = 10, wait = 3, cost = 0, grows = 0.03, loud = 110, sound = "PhotoPrint" } },
 	Weekend = { line = "Open it, and monsters take time off.", use = { word = "OPEN", uses = 1, wait = 1, cost = 0.5, lull = { reach = 30, lasts = 6 }, sound = "WhaleAhh", show = "Confetti" } },
 
 	-- The epic one of each place
-	SupermarketHeavy = { line = "Roll a tin down the aisle.", use = { word = "ROLL", uses = 4, wait = 2, cost = 0.08, bowl = 26, loud = 70, sound = "SmashCans" } },
+	SupermarketHeavy = { line = "Roll a tin down the aisle.", use = { word = "ROLL", uses = 4, wait = 2, cost = 0.08, bowl = 26, loud = 70, sound = "LtTin" } },
 	BackroomsHeavy = { line = "Copies noises. Be gone by then.", use = { word = "COPY", uses = 4, wait = 8, cost = 0.05, later = { after = 6, loud = 135, stays = true, sound = "PhotoPrint" }, sound = "PhotoPrint" } },
 	SchoolHeavy = { line = "Slam it, and the class is quiet.", use = { word = "QUIET", uses = 3, wait = 10, cost = 0.1, lull = { reach = 16, lasts = 2.5 }, loud = 120, sound = "StSlam" } },
 	HospitalHeavy = { line = "Shows loot and monsters through walls.", use = { word = "X-RAY", uses = 0, wait = 18, cost = 0, shows = 60, hunters = true, loud = 50, sound = "RobotScan" } },
-	PrisonHeavy = { line = "Rolls fast. Rattles faster.", hint = "Push, it rattles", pace = 1.33, squeak = { every = 2.5, loud = 80, sound = "SkeletonRattle" } },
+	PrisonHeavy = { line = "Rolls fast. Rattles faster.", hint = "Push, it rattles", pace = 1.33, squeak = { every = 2.5, loud = 80, sound = "LtTrolley" } },
 	MansionHeavy = { line = "Coughs politely when monsters come.", hint = "Lift, he keeps a lookout", near = { reach = 50, every = 6, sound = "GuestCough" } },
 	StationHeavy = { line = "Open it, and the air pushes them off.", use = { word = "OPEN", uses = 3, wait = 6, cost = 0.1, push = 16, loud = 80, sound = "PassageWhoosh", show = "Punch" } },
 	ForestHeavy = { line = "Put it down and take a break.", hint = "Lift, or have a picnic", rest = { reach = 8, energy = 0.1 } },
@@ -99,16 +100,16 @@ LootLife.Rows = {
 	MuseumHeavy = { line = "It lists the best loot around.", use = { word = "READ", uses = 3, wait = 6, cost = 0.05, shows = 70, sound = "StatueScrape" } },
 	HotelHeavy = { line = "Put it down. Its fans come running.", hint = "Lift, or leave it to its fans", decoy = { loud = 120, every = 4, lasts = 20, again = 45, sound = "CameraShutter" } },
 	AirportHeavy = { line = "Unpack a little, walk faster.", use = { word = "UNPACK", uses = 4, wait = 2, cost = 0.1, lighter = 0.09, sound = "ParcelOpen" } },
-	CircusLoud = { line = "Applause! Everybody runs again.", use = { word = "CLAP", uses = 4, wait = 8, cost = 0.05, energy = 1, reach = 24, loud = 150, sound = "WinnerFanfare", show = "Confetti" } },
+	CircusLoud = { line = "Applause! Everybody runs again.", use = { word = "CLAP", uses = 4, wait = 8, cost = 0.05, energy = 1, reach = 24, loud = 150, sound = "LtApplause", show = "Confetti" } },
 	VolcanoHeavy = { line = "Stomp it, and the ground shakes.", use = { word = "STOMP", uses = 3, wait = 6, cost = 0.1, trip = 9, loud = 110, sound = "BoulderLand", show = "Punch" } },
 	UnderwaterHeavy = { line = "Somebody locked some air in there.", use = { word = "BREATHE", uses = 3, wait = 4, cost = 0.1, air = 20, sound = "WhaleBubble" } },
 	MoonHeavy = { line = "Heavy on the label only.", hint = "Lift with one finger", pace = 1.33 },
 	JungleHeavy = { line = "Put it down. Monsters stub their toes.", hint = "Lift, or leave it in the way", stumble = { reach = 4, lasts = 2, again = 15, most = 3 } },
 	PoolHeavy = { line = "Slides over tiles and leaves them wet.", use = { word = "SLIDE", uses = 4, wait = 1, cost = 0.05, far = 26, bowl = 26, slick = { far = 26, radius = 4, lasts = 12 }, loud = 80, sound = "GateBonk" } },
-	ArcticHeavy = { line = "Curling, with a fish.", use = { word = "PUSH", uses = 5, wait = 1, cost = 0.04, far = 34, bowl = 34, loud = 50, sound = "SnowRoll" } },
+	ArcticHeavy = { line = "Curling, with a fish.", use = { word = "PUSH", uses = 5, wait = 1, cost = 0.04, far = 34, bowl = 34, loud = 50, sound = "LtCurl" } },
 	CandylandHeavy = { line = "Bite off a piece. Share the rest.", use = { word = "BITE", uses = 4, wait = 2, cost = 0.1, energy = 1, reach = 6, sound = "SnackCrunch" } },
-	CastleHeavy = { line = "Winds loose loot over to you.", use = { word = "WIND UP", uses = 4, wait = 6, cost = 0.04, reel = { reach = 30, count = 3 }, loud = 90, sound = "WrenchTurn" } },
-	DesertHeavy = { line = "It spits. Mind the puddle.", use = { word = "SPIT", uses = 3, wait = 4, cost = 0.08, slick = { far = 10, radius = 5, lasts = 15 }, sound = "WhaleSpit" } },
+	CastleHeavy = { line = "Winds loose loot over to you.", use = { word = "WIND UP", uses = 4, wait = 6, cost = 0.04, reel = { reach = 30, count = 3 }, loud = 90, sound = "LtWinch" } },
+	DesertHeavy = { line = "It spits. Mind the puddle.", use = { word = "SPIT", uses = 3, wait = 4, cost = 0.08, slick = { far = 10, radius = 5, lasts = 15 }, sound = "LtCamel" } },
 	FarmHeavy = { line = "Stand still, and you are hay.", use = { word = "HIDE", uses = 4, wait = 12, cost = 0.05, lose = true, hide = 8, sound = "PlantGrow" } },
 	CavernHeavy = { line = "There is still lunch in it.", use = { word = "LUNCH", uses = 3, wait = 3, cost = 0.1, heal = 20, reach = 8, sound = "SnackCrunch", show = "Heal" } },
 	GraveyardHeavy = { line = "Put it down. Monsters stop and stare.", hint = "Lift, or let it stand guard", guard = { reach = 7, lasts = 2.5, again = 8, most = 4 } },
@@ -124,8 +125,8 @@ LootLife.Rows = {
 	BackroomsFragile = { line = "Wring it out. Mind the puddle.", use = { word = "WRING", uses = 3, wait = 2, cost = 0.1, slick = { far = 4, radius = 4, lasts = 15 }, sound = "ProblemSplash" } },
 	BackroomsLoud = { line = "Buzzes when you are not alone.", hint = "Pick up, loudly. It buzzes", near = { reach = 45, every = 6, sound = "BeesBuzz" } },
 	BackroomsGlow = { line = "It says EXIT, and it means it.", use = { word = "WHERE?", uses = 0, wait = 15, cost = 0, home = true, sound = "SurpriseChime" } },
-	BackroomsRoll = { line = "Tape them down. There is more tape.", use = { word = "TAPE", uses = 5, wait = 4, cost = 0.04, stick = { reach = 12, lasts = 3 }, sound = "NetThrow" } },
-	SchoolGlow = { line = "A cloud of chalk. Class dismissed.", use = { word = "DUST", uses = 2, wait = 5, cost = 0.2, lose = true, sound = "NinjaSmoke", show = "Smell" } },
+	BackroomsRoll = { line = "Tape them down. There is more tape.", use = { word = "TAPE", uses = 5, wait = 4, cost = 0.04, stick = { reach = 12, lasts = 3 }, sound = "LtTape" } },
+	SchoolGlow = { line = "A cloud of chalk. Class dismissed.", use = { word = "DUST", uses = 2, wait = 5, cost = 0.2, lose = true, sound = "LtChalk", show = "Smell" } },
 	SchoolLoud = { line = "Recess! Everybody runs again.", use = { word = "RECESS", uses = 3, wait = 8, cost = 0.12, energy = 1, reach = 20, loud = 150, sound = "AirHorn", show = "Confetti" } },
 	SchoolRoll = { line = "Spin it. Your finger lands on loot.", use = { word = "SPIN", uses = 3, wait = 5, cost = 0.08, shows = 70, sound = "RobotRoll" } },
 	SchoolFragile = { line = "Worth more while you walk, not run.", hint = "Gently! No running with it", gains = { when = "Walks", every = 12, share = 0.05 } },
@@ -138,7 +139,7 @@ LootLife.Rows = {
 	PrisonFragile = { line = "For quiet work. Your steps agree.", hint = "Gently! Quiet steps with it", hush = 0.5 },
 	PrisonLoud = { line = "Rattle it. Monsters step back.", use = { word = "ORDER", uses = 4, wait = 5, cost = 0.06, push = 14, loud = 140, sound = "SkeletonRattle", show = "Punch" } },
 	MansionRoll = { line = "Through the hoop, or through a ghost.", use = { word = "STRIKE", uses = 3, wait = 1, cost = 0.15, far = 26, bowl = 26, loud = 70, sound = "CarBump" } },
-	MansionLoud = { line = "Dinner in 5 seconds. Do not attend.", use = { word = "GONG", uses = 3, wait = 8, cost = 0.1, later = { after = 5, loud = 150, stays = true, sound = "LbGong" }, sound = "LbGong" } },
+	MansionLoud = { line = "Dinner in 5 seconds. Do not attend.", use = { word = "GONG", uses = 3, wait = 8, cost = 0.1, later = { after = 5, loud = 150, stays = true, sound = "LtGongHouse" }, sound = "LtGongHouse" } },
 	MansionGlow = { line = "Burns red when you have company.", hint = "Pick up, watch the flame", tells = 50 },
 	MansionFragile = { line = "Nobody knows you with that on.", use = { word = "WEAR", uses = 3, wait = 15, cost = 0.08, lose = true, hide = 8, walks = true, sound = "GuestCough" } },
 	StationGlow = { line = "Two bites. Tastes of electricity.", use = { word = "BITE", uses = 2, wait = 2, cost = 0.25, energy = 1, sound = "SnackCrunch" } },
@@ -172,7 +173,7 @@ LootLife.Rows = {
 	CircusGlow = { line = "Twirl it. The audience is spellbound.", use = { word = "TWIRL", uses = 3, wait = 8, cost = 0.1, lull = { reach = 12, lasts = 2.5 }, sound = "MutationSparkle", show = "Sparkle" } },
 	CircusHeavy = { line = "Put it down. Somebody always trips.", hint = "Lift, or leave it in the ring", stumble = { reach = 4, lasts = 2, again = 15, most = 3 } },
 	CircusFragile = { line = "A nose for expensive things.", use = { word = "SNIFF", uses = 4, wait = 6, cost = 0.05, shows = 80, sound = "WolfSniff" } },
-	VolcanoRoll = { line = "Left alone it hops after you.", hint = "Stop it, if it lets you", follows = { after = 5, far = 12, most = 4 } },
+	VolcanoRoll = { line = "Left alone it hops after you.", hint = "Stop it, if it lets you", follows = { after = 5, far = 12, most = 4, sound = "StoneFall" } },
 	VolcanoLoud = { line = "Small bell, large tremor.", use = { word = "QUAKE", uses = 2, wait = 8, cost = 0.15, trip = 8, loud = 140, sound = "GraveBell", show = "Punch" } },
 	VolcanoGlow = { line = "Glows up near the lava. Not in it.", hint = "Pick up, it likes it hot", gains = { when = "Hot", every = 5, share = 0.05 } },
 	VolcanoFragile = { line = "Monsters see themselves and step back.", use = { word = "HOLD UP", uses = 4, wait = 6, cost = 0.05, push = 13, sound = "MutationSparkle", show = "Sparkle" } },
@@ -213,7 +214,7 @@ LootLife.Rows = {
 	FarmRoll = { line = "It grows. It has always grown.", hint = "Stop it, it is still growing", ages = { every = 15, share = 0.04, loud = 20 } },
 	FarmGlow = { line = "Grows at midnight, or on tiptoe.", hint = "Pick up, sneak and it grows", gains = { when = "Sneaks", every = 6, share = 0.05 } },
 	CavernRoll = { line = "A pebble falls. Somebody goes to look.", use = { word = "TOSS", uses = 5, wait = 1, cost = 0.08, loud = 90, ahead = 32, sound = "StoneFall" } },
-	CavernLoud = { line = "The canary sings when it is time to go.", hint = "Pick up, loudly. It warns", near = { reach = 50, every = 6, sound = "RabbitSqueak" } },
+	CavernLoud = { line = "The canary sings when it is time to go.", hint = "Pick up, loudly. It warns", near = { reach = 50, every = 6, sound = "LtCanary" } },
 	CavernGlow = { line = "Soft as moss. So are your steps.", hint = "Pick up, steps like on moss", hush = 0.5 },
 	CavernFragile = { line = "It hums. Everybody near breathes again.", hint = "Gently! Its song refreshes", cheers = { reach = 14, energy = 0.08 } },
 	GraveyardRoll = { line = "It looks around for you. All around.", use = { word = "LOOK", uses = 3, wait = 6, cost = 0.1, hears = 50, sound = "SlimeBlorp" } },
@@ -221,15 +222,15 @@ LootLife.Rows = {
 	GraveyardGlow = { line = "Put it down. Lost souls follow it.", hint = "Pick up, or let it mislead", decoy = { loud = 100, every = 4, lasts = 20, again = 45, sound = "MutationSparkle" } },
 	GraveyardFragile = { line = "Hold it up. You are one of them now.", use = { word = "GRIN", uses = 3, wait = 15, cost = 0.08, lose = true, hide = 8, walks = true, sound = "SkeletonRattle" } },
 	ZooRoll = { line = "Says who is hungry, and where.", use = { word = "READ", uses = 3, wait = 6, cost = 0.1, hears = 60, sound = "PageFlip1" } },
-	ZooLoud = { line = "A peacock, somewhere else, offended.", use = { word = "PLAY", uses = 4, wait = 6, cost = 0.08, loud = 140, ahead = 42, sound = "ElephantTrumpet" } },
+	ZooLoud = { line = "A peacock, somewhere else, offended.", use = { word = "PLAY", uses = 4, wait = 6, cost = 0.08, loud = 140, ahead = 42, sound = "LtPeacock" } },
 	ZooGlow = { line = "They glow red when something prowls.", hint = "Pick up, watch the fireflies", tells = 50 },
 	ZooFragile = { line = "Take it on the train. It hatches ideas.", hint = "Gently! Loves the little train", gains = { when = "Rides", every = 3, share = 0.05 } },
 	ThemeParkRoll = { line = "Today it falls. On somebody.", use = { word = "THROW", uses = 4, wait = 1, cost = 0.12, far = 24, bowl = 24, loud = 70, sound = "CarBump" } },
-	ThemeParkLoud = { line = "One tune, and monsters sway along.", use = { word = "PLAY", uses = 3, wait = 12, cost = 0.1, lull = { reach = 16, lasts = 3 }, loud = 130, sound = "WinnerFanfare" } },
+	ThemeParkLoud = { line = "One tune, and monsters sway along.", use = { word = "PLAY", uses = 3, wait = 12, cost = 0.1, lull = { reach = 16, lasts = 3 }, loud = 130, sound = "LtOrgan" } },
 	ThemeParkGlow = { line = "Shines up with every ride you take.", hint = "Pick up, take it on a ride", gains = { when = "Rides", every = 3, share = 0.06 } },
 	ThemeParkFragile = { line = "Spin it, and they only walk in circles.", use = { word = "SPIN", uses = 4, wait = 8, cost = 0.05, stick = { reach = 14, lasts = 3 }, sound = "MutationSparkle", show = "Sparkle" } },
 	CruiseRoll = { line = "Stand still and be folded.", use = { word = "FOLD", uses = 2, wait = 12, cost = 0.2, lose = true, hide = 7, sound = "PageFlip2" } },
-	CruiseLoud = { line = "Dinner is served where you just were.", use = { word = "GONG", uses = 3, wait = 8, cost = 0.1, later = { after = 5, loud = 150, stays = true, sound = "LbGong" }, sound = "LbGong" } },
+	CruiseLoud = { line = "Dinner is served where you just were.", use = { word = "GONG", uses = 3, wait = 8, cost = 0.1, later = { after = 5, loud = 150, stays = true, sound = "LtGongShip" }, sound = "LtGongShip" } },
 	CruiseGlow = { line = "The light that leads you home.", use = { word = "HOME", uses = 0, wait = 15, cost = 0, home = true, sound = "LiftBell" } },
 	CruiseFragile = { line = "Needs a swell. Hold on and hold it.", hint = "Gently! It loves a swell", gains = { when = "Leans", every = 1.5, share = 0.05 } },
 } :: { [string]: Row }

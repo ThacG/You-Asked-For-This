@@ -21,6 +21,7 @@ return function(theatre: any, Shop: any): string
 		end
 	end
 	local calm, sounds, asked, hands = false, {} :: { string }, {} :: { any }, 0
+	local speeds: { [number]: number } = {}
 	local thrown, calmFlash = 0, false
 	local arms: any = nil
 	local meta: any = getmetatable(here.workspace) -- particles know how to be thrown in here
@@ -39,8 +40,9 @@ return function(theatre: any, Shop: any): string
 	here.stand("src/common/shared/Settings.luau", { of = function(_, name)
 		return name == "NoFlash" and calmFlash
 	end })
-	here.stand(client .. "Sfx.luau", { at = function(_, file)
+	here.stand(client .. "Sfx.luau", { at = function(_, file, _, _, speed)
 		table.insert(sounds, file)
+		speeds[#sounds] = speed or 1
 	end, play = none })
 	here.stand(client .. "Props.luau", { plain = function(size, color)
 		local part = here.make("Part", "Plain", here.workspace)
@@ -210,8 +212,29 @@ return function(theatre: any, Shop: any): string
 	check("and throws something", thrown > 100)
 	check("no effect broke: " .. tostring(here.warned[1]), #here.warned == 0)
 
-	-- The stamp: its clock, its end, and what it gives back
+	-- Overtime: both jumps surge, the second one higher, and it ends with a flame that is blown out
 	calm = false
+	local first = #sounds
+	ben:SetAttribute("PantUntil", now() + 8.5)
+	ben:SetAttribute("OverUntil", now() + 6.5)
+	ben:SetAttribute("OverFrom", now() + 0.5)
+	film(10)
+	local surges: { number }, snuffs, torn = {}, 0, false
+	for i = first + 1, #sounds do
+		if sounds[i] == "OtSurge" then
+			table.insert(surges, speeds[i])
+		end
+		snuffs += if sounds[i] == "OtSnuff" then 1 else 0
+		torn = torn or sounds[i] == "OtRip"
+	end
+	check(`overtime surges twice, the second time higher, {#surges}`, #surges == 2 and surges[2] > surges[1])
+	check(`and is blown out, {snuffs}`, snuffs >= 1 and not torn)
+	for _, name in { "OverFrom", "OverUntil", "PantUntil" } do
+		ben:SetAttribute(name, nil)
+	end
+	check("nothing of it stays", #folders() == 0)
+
+	-- The stamp: its clock, its end, and what it gives back
 	local function stamp(when: number, more: { [string]: any }?)
 		local event: any = { kind = "Stamp", what = "Cast", by = 1, at = V.new(0, 0, 80), when = when, from = when - 0.9, level = 1, radius = 7, high = 30 }
 		for name, value in more or {} do

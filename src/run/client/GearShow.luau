@@ -54,8 +54,8 @@ local function now(): number
 	return workspace:GetServerTimeNow()
 end
 
-local function sound(name: string, at: Vector3, volume: number, far: number)
-	Sfx.at(at, name, volume, far)
+local function sound(name: string, at: Vector3, volume: number, far: number, speed: number?)
+	Sfx.at(at, name, volume, far, speed)
 end
 
 local function body(id: number): (BasePart?, Model?)

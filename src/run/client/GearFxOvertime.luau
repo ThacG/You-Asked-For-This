@@ -26,7 +26,7 @@ local OUTSIDE = { mane = true, core = true, dusk = true } :: { [string]: boolean
 local LOWS, GAP = 9, 0.85 -- low flames on the fresh track, and the studs between two of them
 local span, soft, out, over, keys, roll = Fx.span, Fx.soft, Fx.out, Fx.over, Fx.keys, Fx.roll
 
-GearFxOvertime.Sound = function(_: string, _: Vector3, _: number, _: number) end -- set by GearShow
+GearFxOvertime.Sound = function(_: string, _: Vector3, _: number, _: number, _: number?) end -- set by GearShow
 GearFxOvertime.Step = function(_: number) end -- the hand of the own eyes pumps along, set by GearShow
 
 -- Thrown forward, arms back like the tail of a kite. And afterwards: hanging from the own shoulders
@@ -628,11 +628,12 @@ local function run(player: Player, from: number, till: number, pant: number)
 		end)
 		for i, when in { second, third } do
 			Fx.beat(cast, t, when, `hour{i}`, function()
+				heard("OtSurge", body.Position, 0.5 + 0.1 * i, 60, if i == 1 then 1 else 1.12)
 				burst(if i == 1 then 0.72 else 1.12, i)
 			end)
 		end
 		Fx.beat(cast, t, last, "out", function()
-			heard("OtRip", body.Position, 0.6, 50)
+			heard("OtSnuff", body.Position, 0.6, 50)
 			if not hidden and not own then
 				grey:Emit(Fx.few(9))
 			end
@@ -690,6 +691,7 @@ local function run(player: Player, from: number, till: number, pant: number)
 			end
 		end
 		Fx.beat(cast, t, lit + 0.9, "pff", function()
+			heard("OtSnuff", body.Position, 0.15, 20, 1.6)
 			if head and not hidden then
 				if own and camera then
 					mouth.WorldCFrame = CFrame.lookAlong(camera.CFrame * V(0, -1.3, -4.5), (UP + V(0.01, 0, 0)).Unit)

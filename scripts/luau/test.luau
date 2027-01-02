@@ -1523,7 +1523,11 @@ later("carried", function(test) -- whoever is carried, and the camera that follo
 	return test(theatre, load(`{RUN}/Trip.luau`))
 end)
 later("loot-life", function(test) -- what every kind of loot does, on the pretend server
-	return test(load(`{RUN}/LootLife.luau`), load("src/common/shared/Items.luau"), load(`{RUN}/Treasures.luau`), load("src/common/shared/Published.luau"), theatre)
+	local published = load("src/common/shared/Published.luau")
+	local art = fs.readFile("src/common/shared/Art.luau")
+	return test(load(`{RUN}/LootLife.luau`), load("src/common/shared/Items.luau"), load(`{RUN}/Treasures.luau`), function(name: string): boolean -- uploaded, or it has a stand-in that is
+		return published.Sounds[name] ~= nil or published.Sounds[string.match(art, `[%s]{name} = "([^"]+)"`) or ""] ~= nil
+	end, theatre)
 end)
 later("loot-beasts", function(test) -- the same against a real monster with its real brain
 	return test(theatre, node("src/shared"))

@@ -10,6 +10,7 @@ local CapsuleService = require(script.Parent.CapsuleService)
 local CreatureService = require(script.Parent.CreatureService)
 local GaitService = require(script.Parent.GaitService)
 local Ledger = require(script.Parent.Parent.Ledger)
+local Lifting = require(ReplicatedStorage.Run.Lifting)
 local LootLife = require(ReplicatedStorage.Run.LootLife)
 local RunConfig = require(ReplicatedStorage.Run.RunConfig)
 local RunText = require(ReplicatedStorage.Run.RunText)
@@ -543,6 +544,16 @@ local function carried(player: Player, root: BasePart, item: Ledger.Item, life: 
 	if row.guard and row.guard.held then
 		stops(life, row, at, now)
 	end
+	if row.opens and root.AssemblyLinearVelocity.Y < -0.8 * Lifting.Fall then
+		if now >= life.beat then -- once for each fall
+			tell(at, { sound = row.opens.sound, quiet = true })
+		end
+		life.beat = now + 1
+	end
+	if row.warm and now >= life.beat then
+		life.beat = now + row.warm.every
+		tell(at, { sound = row.warm.sound, quiet = true })
+	end
 	if row.warm then
 		shine(player, item, math.floor(row.warm.most * math.min(1, life.held / row.warm.after) / 2) * 2, false)
 	elseif row.tells then
@@ -590,7 +601,7 @@ local function lying(item: Ledger.Item, life: Life, row: LootLife.Row, at: Vecto
 				life.count += 1
 				StorageService.Return(item.id, spot)
 				StorageService.Hop(item.id)
-				tell(spot, { sound = "RabbitSqueak" })
+				tell(spot, { sound = follow.sound })
 			end
 		end
 	end
@@ -707,7 +718,7 @@ local function found(player: Player, item: Ledger.Item, at: Vector3)
 		local spot = if other then StorageService.Where(other) else nil
 		if rings and other and spot and (spot - at).Magnitude < rings.reach and grow(other, life, rings.share) then
 			noise(spot, rings.loud)
-			tell(spot, { sound = "CoinJingle", show = "Sparkle" })
+			tell(spot, { sound = rings.sound, show = "Sparkle" })
 			StateService.Tell(player, "Treasure", `Cha-ching! The register is worth {RunText.money(other.value)} now.`)
 		end
 	end
