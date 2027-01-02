@@ -1784,6 +1784,227 @@
      "stamp": "5bd56c1129c9"
     }
    ]
+  },
+  "GearDoorsCanopy": {
+   "picture": "Concept_Gear_Doors.png",
+   "class": "normal",
+   "most": 3000,
+   "turn": 0,
+   "hangs": true,
+   "box": [
+    0.67883,
+    0.02125,
+    0.97488,
+    0.22317
+   ]
+  },
+  "GearDoorsFoot": {
+   "picture": "Concept_Gear_Doors.png",
+   "class": "normal",
+   "most": 1500,
+   "turn": 0,
+   "hangs": true,
+   "box": [
+    0.67883,
+    0.44102,
+    0.97189,
+    0.57917
+   ]
+  },
+  "GearDoorsHub": {
+   "picture": "Concept_Gear_Doors.png",
+   "class": "small",
+   "most": 1500,
+   "turn": 0,
+   "hangs": true,
+   "box": [
+    0.19438,
+    0.72795,
+    0.28708,
+    0.89798
+   ]
+  },
+  "GearDoorsPack": {
+   "picture": "Concept_Gear_Doors.png",
+   "class": "small",
+   "most": 3000,
+   "turn": 0,
+   "hangs": true,
+   "box": [
+    0.32895,
+    0.73326,
+    0.55024,
+    0.88735
+   ]
+  },
+  "GearDoorsPane": {
+   "picture": "Concept_Gear_Doors.png",
+   "class": "small",
+   "most": 200,
+   "turn": 30,
+   "hangs": true,
+   "box": [
+    0.92404,
+    0.19129,
+    0.95993,
+    0.41977
+   ]
+  },
+  "GearDoorsSeam": {
+   "picture": "Concept_Gear_Doors.png",
+   "class": "small",
+   "most": 800,
+   "turn": 0,
+   "hangs": true,
+   "box": [
+    0.67883,
+    0.1169,
+    0.97488,
+    0.54198
+   ]
+  },
+  "GearDoorsShoe": {
+   "picture": "Concept_Gear_Doors.png",
+   "class": "small",
+   "most": 3000,
+   "turn": 62,
+   "hangs": true,
+   "box": [
+    0.58014,
+    0.68544,
+    0.7805,
+    0.9458
+   ]
+  },
+  "GearDoorsSide": {
+   "picture": "Concept_Gear_Doors.png",
+   "class": "normal",
+   "most": 1500,
+   "turn": 30,
+   "hangs": true,
+   "box": [
+    0.9061,
+    0.1594,
+    0.97189,
+    0.5526
+   ]
+  },
+  "GearDoorsWhirl": {
+   "picture": "Concept_Effect_GearDoors_A.png",
+   "class": "normal",
+   "most": 3000,
+   "turn": 0,
+   "hangs": true,
+   "box": [
+    0.11663,
+    0.2763,
+    0.46053,
+    0.7864
+   ]
+  },
+  "GearDoorsWings": {
+   "picture": "Concept_Gear_Doors.png",
+   "class": "normal",
+   "most": 3000,
+   "turn": 40,
+   "hangs": true,
+   "box": [
+    0.38577,
+    0.12752,
+    0.61603,
+    0.57386
+   ]
+  },
+  "GearSlideBox": {
+   "picture": "Concept_Gear_Slide.png",
+   "class": "small",
+   "most": 3000,
+   "turn": -24,
+   "hangs": true,
+   "box": [
+    0.52333,
+    0.73326,
+    0.74462,
+    0.92986
+   ]
+  },
+  "GearSlideCase": {
+   "picture": "Concept_Gear_Slide.png",
+   "class": "small",
+   "most": 3000,
+   "turn": -24,
+   "hangs": true,
+   "box": [
+    0.27213,
+    0.62168,
+    0.47847,
+    0.92986
+   ]
+  },
+  "GearSlideEnd": {
+   "picture": "Concept_Gear_Slide.png",
+   "class": "normal",
+   "most": 3000,
+   "turn": 38,
+   "hangs": true,
+   "box": [
+    0.34988,
+    0.06376,
+    0.66089,
+    0.48884
+   ]
+  },
+  "GearSlideFlat": {
+   "picture": "Concept_Gear_Slide.png",
+   "class": "small",
+   "most": 1600,
+   "turn": 38,
+   "hangs": true,
+   "box": [
+    0.66089,
+    0.13284,
+    0.99282,
+    0.48884
+   ]
+  },
+  "GearSlideLid": {
+   "picture": "Concept_Gear_Slide.png",
+   "class": "small",
+   "most": 3000,
+   "turn": -24,
+   "hangs": true,
+   "box": [
+    0.53828,
+    0.53135,
+    0.71471,
+    0.7492
+   ]
+  },
+  "GearSlideRoll": {
+   "picture": "Concept_Gear_Slide.png",
+   "class": "normal",
+   "most": 3000,
+   "turn": -52,
+   "hangs": true,
+   "box": [
+    0.01794,
+    0.60574,
+    0.24522,
+    0.93518
+   ]
+  },
+  "GearSlideSegment": {
+   "picture": "Concept_Gear_Slide.png",
+   "class": "normal",
+   "most": 3000,
+   "turn": 38,
+   "hangs": true,
+   "box": [
+    0.01495,
+    0.04782,
+    0.35287,
+    0.48353
+   ]
   }
  }
 }

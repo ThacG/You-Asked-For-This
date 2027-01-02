@@ -17,7 +17,10 @@ tones.WANTED.update({name: (colour, like) for name, colour, like in [
     ("gswap", "8E42E6", "violet"), ("gswapV", "6E2EBE", "violet"), ("gswapD", "2B2634", "ink"), ("gswapL", "FFF0D2", "paper"), ("gswapC", "B79BD6", "violet"),
     ("gsuit", "3D3842", "ink"), ("gsuitI", "B9A98F", "tan"), ("gskin", "E9A47C", "tan"), ("ghair", "2E2124", "ink"), ("gtie", "E8701E", "orange"), ("gshirt", "EBDDC6", "cream"),
     ("ghilt", "6A2A18", "brick"), ("groyal", "5A2A78", "violet"), ("gtassel", "7A35B4", "violet"), ("gedge", "FFF3D2", "cream"), ("genvl", "EED9B4", "paper"), ("gviolin", "7A3CC0", "violet"),
-    ("gtape", "E3C48C", "tan"), ("gtapeD", "D2AE74", "tan"), ("gmouth", "7A1D1A", "darkred"), ("gtongue", "D9473C", "red")]})
+    ("gtape", "E3C48C", "tan"), ("gtapeD", "D2AE74", "tan"), ("gmouth", "7A1D1A", "darkred"), ("gtongue", "D9473C", "red"),
+    ("graft", "E8701E", "orange"), ("graftI", "E6D6BC", "cream"), ("graftG", "DE5A1C", "orange"), ("graftP", "EBD3A4", "tan"), ("glace", "CFA873", "tan"),
+    ("gcase", "5A3226", "brick"), ("gcaseD", "7A4630", "brick"), ("gcaseI", "3A211C", "brick"), ("gshoe", "56332A", "brick"), ("gshoeD", "4A281D", "brick"), ("gsteelB", "9AA0A6", "steel"),
+    ("gwal", "6E3220", "brick"), ("gwalD", "562519", "brick"), ("ginlay", "3E8FE0", "blue"), ("gfrost", "BFD3C6", "glazeL")]})
 F = looks.Finish
 FINISHES = {
     "lacquer": (F("dark_wood", 8, .9, (.12, .3), 0, .25, "B8743E", .45, True), None),
@@ -40,6 +43,10 @@ FINISHES = {
     "royal": (F("scuba_suede", 3, .99, (.6, .85), 0, .12, "B58AD0", .3), None),
     "letter": (F("white_plaster_02", 3, .98, (.7, .9), 0, .1, "C9AE7C", .2), None),
     "vinyl": (F("leather_white", 3, 1, (.2, .4), 0, 0, "", .05), None),
+    "raft": (F("leather_white", 3, 1, (.2, .4), 0, 0, "", .05), None),
+    "walnut": (F("dark_wood", 8, .9, (.12, .3), 0, .25, "B8743E", .45, True), None),
+    "leather": (F("brown_leather", 2.2, .97, (.5, .75), 0, .2, "8A6A56", .4), None),
+    "inlay": (F("leather_white", 3, 1, (.04, .1), 0, 0, "", .05), None),
     "form": (F("white_plaster_02", 3, .97, (.7, .9), 0, .15, "C9AE7C", .2), None),
     "stroke": (F("white_plaster_02", 3, 1, (.8, .95), 0, 0, "", .05), None),
     "torn": (F("white_plaster_02", 3, 1, (.8, .95), 0, 0, "", .05), None),
@@ -543,6 +550,147 @@ def vinyl(x, name):
         hard = np.maximum(hard, step(.30, .52, lit) * k)
         mix(c, lamp, step(.02, .5, lit) * gloss * .5)
     mix(c, 'FFF6EA', hard * min(1, gloss * (1.45 if not flat else .8)) * (.9 if not flat else shape * .8))
+
+
+def raft(x, name):
+    """Thick glossy rubber of a rescue slide, scuffed by many shoes: seams with stitches along each tube, folds at the seams, two lights."""
+    c, p, n, key = x['c'], x['p'], x['n'], x['key']
+    limp, rolled = name == 'GearSlideFlat', name == 'GearSlideRoll'
+    base, low, high, lamp = {'graft': ('E8641A', 'A23A0C', 'F27A28', 'FFC392'), 'graftI': ('E9DBC2', 'A3917A', 'F6ECDA', 'FFFBF2'), 'graftG': ('E0601A', '9C3A0C', 'F07E2C', 'FFBE84'),
+                             'graftP': ('F7E0B2', 'D2B27C', 'FFF0CE', 'FFF8E6'), 'glace': ('D2AA74', '8A6438', 'EBCB98', 'FFE9C4')}[key]
+    c[:] = rgb(base)
+    c *= (.94 + .12 * fbm(p * .9, 301, 3))[:, None]
+    way = n @ np.array([-.25, -.25, .93], 'f')
+    mix(c, low, step(.10, -.85, way) * (.85 if key != 'graftP' else .3))
+    mix(c, high, step(.35, .95, way) * .7)
+    if key == 'graft':
+        y = -p[:, 1]
+        if rolled:
+            a = np.arctan2(p[:, 2], p[:, 1])
+            r = np.hypot(p[:, 1], p[:, 2])
+            skin_ = (np.abs(p[:, 0]) < 3.78) & (r > 1.5)
+            for s in (-3.2, 3.2):
+                e = np.abs(p[:, 0] - s)
+                mix(c, '8E3A10', step(.07, .03, e) * skin_ * .8)
+                mix(c, 'FFD9AC', step(.05, .025, np.abs(e - .2)) * skin_ * step(.40, .32, np.abs((a * 7) % 1 - .5)))
+            wave = fbm(np.column_stack([p[:, 0] * .5, a * 3.2, r * 0]), 303, 3)
+            mix(c, 'B24A10', step(.46, .34, wave) * skin_ * .5)
+            mix(c, 'FF9E4E', step(.56, .68, wave) * skin_ * .5)
+            mix(c, 'A8420D', step(.25, .0, np.abs(np.abs(p[:, 0]) - 3.77)) * .5)
+        else:
+            if name == 'GearSlideEnd':                                                     # its angle round the bend stands for the length
+                bend = np.maximum(0, y - 2.3)
+                t = np.where(y < 2.3, y, 2.3 + np.arctan2(bend, np.abs(p[:, 0])) * 2.9)
+                off = np.where(y < 2.3, np.abs(p[:, 0]) - 2.95, np.hypot(p[:, 0], bend * 1.15) - 2.95)
+            else:
+                t, off = y, np.abs(p[:, 0]) - 2.95
+            turn = np.arctan2(p[:, 2] - .34, off)                                           # 0 outside, 90 on top
+            for at_ in ((.32, 2.5) if name == 'GearSlideSegment' else (.32, 2.3, 6.85) if name == 'GearSlideEnd' else (2.5,)):
+                e = t - at_
+                mix(c, '8E3A10', step(.09, .04, np.abs(e)) * .85)
+                mix(c, 'FFB778', step(.05, .02, np.abs(e - .11)) * .8)
+                ray = np.abs((turn / .30 + .35 * noise(p * .9, 305)) % 1 - .5)                # folds that run away from the weld
+                mix(c, 'A8420D', step(.16, .05, ray) * step(.75 + .5 * noise(p * .7, 306), .05, np.abs(e)) * .65)
+                mix(c, 'FFC48C', step(.10, .02, np.abs(ray - .22)) * step(.65, .1, np.abs(e)) * .5)
+            for a in (.25, 2.75):                                                          # the long seams
+                e = (turn - a) * .95
+                mix(c, '9C3F10', step(.06, .025, np.abs(e)) * .8)
+                mix(c, 'FFE0B8', step(.045, .02, np.abs(e - .13)) * step(.40, .32, np.abs((t * 2.2) % 1 - .5)) * .95)
+            if limp:
+                fold = fbm(np.column_stack([p[:, 0] * .5, y * 1.5, p[:, 2] * 2]), 307, 3)
+                mix(c, '96390C', step(.47, .32, fold) * .75)
+                mix(c, 'FFB06C', step(.56, .72, fold) * .65)
+        scuff = step(.62, .74, fbm(p * np.array([1.2, .8, 1.2]), 309, 4))
+        mix(c, 'F7C495', scuff * .45)
+        gash = np.abs(noise(np.column_stack([p[:, 0] * 1.1 + p[:, 2], p[:, 1] * .8, p[:, 2] * 2.4]), 311) - .5)
+        mix(c, 'FFD3A2', step(.016, .004, gash) * step(.56, .7, noise(p * .7, 313)) * .8)
+    if key == 'graftI':
+        fold = fbm(np.column_stack([p[:, 0] * .55 + p[:, 1] * .35, p[:, 1] * .9 - p[:, 0] * .3, p[:, 2] * 1.]), 315, 4)
+        much = 1. if not limp else 1.7
+        mix(c, 'AE9C84', step(.47, .33, fold) * .45 * much)
+        mix(c, 'FFFAEE', step(.55, .70, fold) * .55)
+        rub = step(.60, .74, fbm(np.column_stack([p[:, 0] * 2.0, p[:, 1] * .45, p[:, 2]]), 317, 3)) * step(2.3, 1.2, np.abs(p[:, 0]))      # where everybody slid
+        mix(c, 'A08D78', rub * .45)
+        if name != 'GearSlideRoll':
+            e = np.abs(np.abs(p[:, 0]) - 2.2)
+            mix(c, '9C8A72', step(.05, .02, e) * .6 * (n[:, 2] > .5))
+            mix(c, 'B58A58', step(.045, .02, np.abs(e - .1)) * step(.40, .32, np.abs((p[:, 1] * 2.2) % 1 - .5)) * .7 * (n[:, 2] > .5))
+            mix(c, '9C6A44', step(.55, .05, 2.5 - np.abs(p[:, 0])) * .4 * (n[:, 2] > .4))         # the shade beside the tubes
+    gloss = {'graft': .8, 'graftI': .28, 'graftG': .6, 'graftP': .1, 'glace': .25}[key]
+    brush = .5 + .9 * fbm(p * np.array([1.6, .55, 1.6]), 319, 3)
+    for way_ in ((-.55, -.15, .80), (.55, -.15, .80)):
+        mix(c, lamp, step(.35, .95, spot(n, way_, 9) * brush) * gloss * .85)
+    hard = 0
+    for way_, s in (((-.50, -.05, .84), 110), ((.50, .05, .84), 110), ((-.80, -.1, .42), 200), ((.80, -.1, .42), 200)):
+        hard = np.maximum(hard, step(.35, .55, spot(n * (1, .25, 1) / np.maximum(np.linalg.norm(n * (1, .25, 1), axis=1, keepdims=True), 1e-5) if not (limp or rolled) else n, way_, s if not (limp or rolled) else 60)))
+    if key in ('graft', 'graftG'):
+        pieces = step(.36, .42, noise(np.column_stack([p[:, 1] * 1.1, p[:, 0] * .5, p[:, 2] * .5]), 321)) if not rolled else step(.52, .6, noise(p * np.array([.6, 1.2, 1.2]), 321))
+        mix(c, 'FFF3E2', hard * pieces * .85)
+
+
+def walnut(x):
+    """Dark, varnished wood of an old hotel, its edges rubbed down to the bright wood."""
+    c, p, n = x['c'], x['p'], x['n']
+    f = fbm(p * np.array([3.6, 3.6, .45]), 331, 4)
+    lies = step(.55, .85, np.abs(n[:, 2]))
+    f = f * (1 - lies) + fbm(p * np.array([.7, 3.0, 2.]), 333, 4) * lies
+    dark = x['key'] == 'gwalD'
+    c[:] = rgb('7A3A26' if not dark else '5E2A1C')
+    mix(c, '43190F', step(.50, .34, f) * .8)
+    mix(c, '9E5232' if not dark else '7C3B26', step(.54, .72, f) * .75)
+    if x['edge'] is not None:
+        rough = fbm(p * 2.4, 335, 4)
+        mix(c, 'C4733E', step(.78, 1.05, x['edge'] + (rough - .5) * .7) * .8)
+        mix(c, 'F0B070', step(.95, 1.15, x['edge'] + (rough - .5) * .9) * .6)
+    gash = np.abs(noise(np.column_stack([p[:, 0] * 1.4 + p[:, 1], p[:, 1] * 1.2, p[:, 2] * 2.2]), 337) - .5)
+    mix(c, 'D08A52', step(.016, .003, gash) * step(.58, .72, noise(p * .8, 339)) * .8)
+    mix(c, '2C0F09', step(-.1, -.95, n[:, 2]) * .55)
+    sheen(c, p, n, 'D98C66', .42)
+    mix(c, 'FFE0C8', (spot(n, (-.5, -.5, .75), 26) + .7 * spot(n, (.6, .5, .7), 30)) * .45)
+
+
+def leather(x, name):
+    c, p, n, key = x['c'], x['p'], x['n'], x['key']
+    base, low, high = {'gcase': ('6E4033', '4A2A20', '86523F'), 'gcaseD': ('8A4E36', '5A3022', 'B0704E'), 'gcaseI': ('3C231E', '20110E', '54332B'), 'gshoe': ('5C372E', '2E1813', '8C5A49'), 'gshoeD': ('6A3A28', '33190F', 'A8683F')}[key]
+    c[:] = rgb(base)
+    f = fbm(p * 1.7, 341, 4)
+    mix(c, low, step(.48, .32, f) * .4)
+    mix(c, high, step(.55, .74, f) * .4)
+    grain = np.abs(fbm(p * 3.2, 343, 3) - .5)
+    mix(c, low, step(.045, .01, grain) * .5)
+    if key == 'gcase':
+        lid = p[:, 2] > 2.33
+        side_ = np.abs(n[:, 2]) < .5
+        across = np.where(np.abs(n[:, 0]) > np.abs(n[:, 1]), p[:, 1], p[:, 0])
+        wide = np.where(np.abs(n[:, 0]) > np.abs(n[:, 1]), 1.6, 2.5)
+        for z in (.34, 2.06, 2.62, 3.30):
+            mix(c, 'E2A765', step(.045, .025, np.abs(p[:, 2] - z)) * step(.36, .28, np.abs((across * 3.6) % 1 - .5)) * side_ * (np.abs(across) < wide - .3))
+        zz = p[:, 2] * 3.6
+        mix(c, 'E2A765', step(.045, .025, np.abs(np.abs(across) - wide + .32)) * step(.36, .28, np.abs(zz % 1 - .5)) * side_ * ((p[:, 2] < 2.06) & (p[:, 2] > .34) | (p[:, 2] > 2.62) & (p[:, 2] < 3.3)))
+        top = (n[:, 2] > .7) & lid
+        e = np.maximum(np.abs(p[:, 0]) - 2.15, np.abs(p[:, 1]) - 1.25)
+        mix(c, 'E2A765', step(.045, .025, np.abs(e)) * step(.36, .28, np.abs(((p[:, 0] + p[:, 1]) * 3.6) % 1 - .5)) * top)
+    if key == 'gshoe':                                                                 # a polished toe with scratches, and its seams
+        e = p[:, 1] + 1.25 + .18 * np.cos(p[:, 0] * 1.5)
+        mix(c, low, step(.07, .03, np.abs(e)) * (p[:, 2] > .3) * .8)
+        mix(c, 'D8A070', step(.045, .02, np.abs(e + .12)) * step(.38, .3, np.abs((p[:, 0] * 3) % 1 - .5)) * (p[:, 2] > .3) * .8)
+        mix(c, 'C98A68', step(.55, .72, fbm(p * 2.1, 345, 4)) * step(-1.2, -2.2, p[:, 1]) * .6)
+    if x['edge'] is not None:
+        mix(c, 'C58A5C', step(.5, .95, x['edge'] + (fbm(p * 2.4, 347, 3) - .55) * 1.1) * .6)
+    sheen(c, p, n, 'C08E74', .4 if key != 'gshoe' else .6)
+    mix(c, 'FFE6D4', (spot(n, (-.5, -.6, .65), 20 if key != 'gshoe' else 30) + .6 * spot(n, (.6, -.3, .7), 26)) * (.3 if key != 'gshoe' else .55))
+
+
+def inlay(x):
+    """What is lit in the game: even, with no light of its own painted on."""
+    c, p = x['c'], x['p']
+    if x['key'] == 'gfrost':
+        c[:] = rgb('C4D8CC')
+        mix(c, 'F2FBF4', step(.52, .70, fbm(p * np.array([1.5, 1.5, 1.1]), 351, 4)) * .6)
+        mix(c, '9DB8AC', step(.48, .34, fbm(p * 2.2, 353, 4)) * .5)
+    else:
+        c[:] = rgb('3F9CF0')
+        mix(c, '2A6BB8', step(.5, .35, fbm(p * 2, 355, 3)) * .4)
 
 
 def dried(x, k=1.):

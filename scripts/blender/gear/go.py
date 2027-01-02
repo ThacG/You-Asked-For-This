@@ -31,7 +31,9 @@ FIT = {'GearStampGiant': (1, (0, 0, 0), None), 'GearStampHand': (5, (0, 0, 4.4),
        'GearFan': (2, (0, 0, 0), 'nose'), 'GearFanBlades': (2, (0, 0, 0), 'nose'), 'GearFanHand': (6, (0, .2, 3.6), 'nose'), 'GearFanBurst': (1, (0, 0, 0), 'nose'), 'GearFanCurl': (1, (0, 0, 0), 'nose'),
        'GearSwapCards': (5, (.3, 0, -2.6), None), 'GearSwapTwist': (1, (0, 0, 0), 'nose'), 'GearSwapFigure': (1, (0, 0, 0), None), 'GearSwapRag': (1, (0, 0, 0), None),
        'GearBossPack': (5, (0, 0, .9), None), **{'GearBoss' + n: (1, (0, 0, 0), 'nose') for n in ('Body', 'Head', 'Arm', 'Tie', 'Tape', 'Plug', 'Rag', 'Moustache', 'Limp')},
-       'GearOpenerBlade': (4, (0, .9, 0), 'nose'), 'GearOpenerSheath': (4, (0, .9, 0), 'nose'), 'GearOpenerCrescent': (1, (0, 0, 0), 'nose'), 'GearOpenerEdge': (1, (0, 0, 0), 'nose'), 'GearOpenerLetter': (2, (0, 0, 0), 'nose')}
+       'GearOpenerBlade': (4, (0, .9, 0), 'nose'), 'GearOpenerSheath': (4, (0, .9, 0), 'nose'), 'GearOpenerCrescent': (1, (0, 0, 0), 'nose'), 'GearOpenerEdge': (1, (0, 0, 0), 'nose'), 'GearOpenerLetter': (2, (0, 0, 0), 'nose'),
+       **{'GearSlide' + n: (1, (0, 0, 0), 'nose') for n in ('Segment', 'End', 'Flat', 'Roll')}, 'GearSlideCase': (5, (0, 0, 4.2), 'nose'), 'GearSlideBox': (1.6, (0, 0, 0), 'nose'), 'GearSlideLid': (1.6, (0, 1.65, 2.33), 'nose'),
+       **{'GearDoors' + n: (1, (0, 0, 0), 'nose') for n in ('Foot', 'Canopy', 'Side', 'Pane', 'Wings', 'Seam', 'Whirl')}, 'GearDoorsHub': (3, (0, 0, 0), 'nose'), 'GearDoorsPack': (5, (0, 0, 1.2), 'nose'), 'GearDoorsShoe': (3, (0, 0, -.47), 'nose')}
 TURN = {None: np.eye(3), 'nose': np.diag([-1., 1, -1]), 'down': np.array([[1., 0, 0], [0, 0, -1], [0, 1, 0]])}      # rows give x, y, z of Roblox
 bake.LOCAL = gate.LOCAL
 original = surface.paint
@@ -138,6 +140,14 @@ def paint(model, baked, out):
                 P.royal(c)
             elif kind == 'letter':
                 P.letter(c)
+            elif kind == 'raft':
+                P.raft(c, model.name)
+            elif kind == 'walnut':
+                P.walnut(c)
+            elif kind == 'leather':
+                P.leather(c, model.name)
+            elif kind == 'inlay':
+                P.inlay(c)
             elif kind == 'vinyl':
                 P.vinyl(c, model.name)
             elif kind == 'torn':

@@ -55,5 +55,22 @@
  "GearOpenerSheath": {"size": [0.75, 2.3, 0.4], "material": "Metal", "limit": 3000},
  "GearOpenerCrescent": {"size": [12.4, 7.6, 1.1], "material": "Concrete", "limit": 3000},
  "GearOpenerEdge": {"size": [12.4, 7.0, 0.4], "material": "Concrete", "limit": 400},
- "GearOpenerLetter": {"size": [1.6, 0.12, 1.6], "material": "Concrete", "limit": 400}
+ "GearOpenerLetter": {"size": [1.6, 0.12, 1.6], "material": "Concrete", "limit": 400},
+ "GearSlideSegment": {"size": [7.89, 5.00, 2.27], "material": "SmoothPlastic", "limit": 3000},
+ "GearSlideEnd": {"size": [7.89, 5.47, 2.24], "material": "SmoothPlastic", "limit": 3000},
+ "GearSlideFlat": {"size": [9.12, 5.00, 0.62], "material": "SmoothPlastic", "limit": 1600},
+ "GearSlideRoll": {"size": [8.06, 4.16, 4.15], "material": "SmoothPlastic", "limit": 3000},
+ "GearSlideCase": {"size": [1.30, 0.76, 0.95], "material": "Fabric", "limit": 3000},
+ "GearSlideBox": {"size": [4.08, 2.27, 2.25], "material": "Fabric", "limit": 3000},
+ "GearSlideLid": {"size": [3.31, 2.34, 1.74], "material": "Fabric", "limit": 3000},
+ "GearDoorsFoot": {"size": [7.68, 7.64, 0.42], "material": "Metal", "limit": 1500},
+ "GearDoorsCanopy": {"size": [8.12, 8.08, 2.94], "material": "Wood", "limit": 3000},
+ "GearDoorsSide": {"size": [1.63, 5.66, 7.04], "material": "Wood", "limit": 1500},
+ "GearDoorsPane": {"size": [1.01, 4.88, 4.55], "material": "SmoothPlastic", "limit": 200},
+ "GearDoorsWings": {"size": [6.28, 1.16, 7.04], "material": "Wood", "limit": 3000},
+ "GearDoorsSeam": {"size": [7.58, 7.54, 7.68], "material": "Neon", "limit": 800},
+ "GearDoorsWhirl": {"size": [5.94, 1.71, 6.63], "material": "Concrete", "limit": 3000},
+ "GearDoorsHub": {"size": [2.00, 1.99, 1.29], "material": "Metal", "limit": 1500},
+ "GearDoorsPack": {"size": [1.28, 0.56, 0.41], "material": "Metal", "limit": 3000},
+ "GearDoorsShoe": {"size": [1.30, 2.08, 1.00], "material": "Fabric", "limit": 3000}
 }
