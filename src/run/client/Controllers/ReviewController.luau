@@ -44,7 +44,7 @@ end
 -- A message of the HUD lies in the same spot and goes first.
 local function busy(): boolean
 	local hud = (Players.LocalPlayer :: any).PlayerGui:FindFirstChild("RunHud")
-	local toast = hud and hud:FindFirstChild("Toast")
+	local toast = hud and hud:FindFirstChild("Toast", true)
 	return toast ~= nil and toast.Visible == true
 end
 

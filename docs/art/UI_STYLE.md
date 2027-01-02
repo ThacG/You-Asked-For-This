@@ -71,6 +71,29 @@ Colour never works alone. Pair every state with a word and an icon or shape.
 - Everything works with touch, mouse and gamepad. A panel that opens with a gamepad in use selects its main button.
 - Check a phone, a tablet and a desktop size, and the longest allowed player name.
 
+## Move the screen
+
+Every player can arrange the run screen, on every device: settings, COMFORT, first row, in the lobby and in a run. The editor is `src/lobby/client/ThumbView.luau`, its rules are in `src/common/shared/Layout.luau`, and `src/run/client/Layer.luau` puts the real parts there.
+
+| Part | May be hidden | Usual place |
+| --- | --- | --- |
+| Clock and goal | no | Top middle. Compass, trouble level, closing doors and messages hang under it and follow it. When it lies low, they hang at the top of the screen. |
+| Tips (the line under the goal) | yes | On the ticket of the clock, always. Warnings stay. |
+| Messages | no | Under the clock, until somebody gives them a place of their own |
+| Crew | yes | Top left |
+| Pockets with items, abilities and the breath bar | no | Bottom middle |
+| Settings button | no | Top right |
+| Torch key | yes | Bottom right, not on a touch screen |
+| Thumb buttons | no | Touch only. 70 to 160 %, never see-through |
+
+- **Size 60 to 160 %, see-through up to 60 % in steps of 20.** Smaller or fainter could not be read.
+- **Parts snap** to the edges, the middle and their usual place. None may cover another one, the jump button or the middle of the view. Around the clock there has to be room for what hangs there.
+- **Three ready layouts.** STANDARD is the usual screen, thumb buttons included. SMALL is 80 % without tips, and thumb buttons keep their size, because a thumb does not shrink. LARGE is 125 %, or less where there is no room. AS BEFORE is how it was when the editor was opened.
+- **Input.** Mouse: drag, and the wheel for the size. Controller: L1 and R1 choose, the left stick moves, L2 and R2 size, X see-through, Y hide, the cross for the ready layouts and AS BEFORE, B done. Every button on the paper shows its sign. Touch: drag, and the buttons.
+- **Saved** as two short texts, `ScreenTouch` and `ScreenKeys`, so a phone and a computer have a layout each. Places are shares of the free room, so an edge stays an edge on every screen.
+- **It counts during a contract only.** The forms between two contracts need the whole screen.
+- **A new part of the run screen** that stays for longer gets a line in `Layout.List`, `Layout.start` and `Layout.reach`, a picture in `DRAW` of ThumbView, and `Layer.add` instead of `Kit.fit`.
+
 ## Motion
 
 Panels arrive in 0.2 seconds. Buttons sink onto their lip when pressed. Move only when something changes, and show the final state at once when reduced motion is on. No constant pulsing or flashing.

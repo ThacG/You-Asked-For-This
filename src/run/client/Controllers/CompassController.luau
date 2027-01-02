@@ -11,6 +11,7 @@ local Client = script.Parent.Parent
 local Compass = require(ReplicatedStorage:WaitForChild("Run"):WaitForChild("Compass"))
 local Hardware = require(Client:WaitForChild("Hardware"))
 local Kit = require(Client:WaitForChild("Kit"))
+local Layer = require(Client:WaitForChild("Layer"))
 local Settings = require(ReplicatedStorage:WaitForChild("Common"):WaitForChild("Settings"))
 local Shop = require(ReplicatedStorage:WaitForChild("Common"):WaitForChild("Shop"))
 local State = require(Client:WaitForChild("State"))
@@ -277,7 +278,7 @@ end
 
 -- Called by the HUD. top: the lower edge of the clock, in pixels.
 function CompassController.Step(top: number)
-	local at = UDim2.new(0.5, 0, 0, top)
+	local at = UDim2.new(Layer.across(board), UDim.new(0, top))
 	if board.Position ~= at then
 		board.Position = at
 	end

@@ -6,6 +6,7 @@ local RunService = game:GetService("RunService")
 local Jobs = require(game:GetService("ReplicatedStorage").Run:WaitForChild("Jobs"))
 local Keys = require(game:GetService("ReplicatedStorage"):WaitForChild("Common"):WaitForChild("Client"):WaitForChild("Keys"))
 local Kit = require(script.Parent.Parent:WaitForChild("Kit"))
+local Layer = require(script.Parent.Parent:WaitForChild("Layer"))
 local State = require(script.Parent.Parent:WaitForChild("State"))
 local Sfx = require(script.Parent.Parent:WaitForChild("Sfx"))
 local Controller = {}
@@ -248,7 +249,7 @@ function Controller.Hang(top: number): number
 	if not alarm or not alarm.Visible then
 		return 0
 	end
-	alarm.Position = UDim2.new(0.5, 0, 0, top)
+	alarm.Position = UDim2.new(Layer.across(alarm), UDim.new(0, top))
 	return alarm.AbsoluteSize.Y * 1.3
 end
 

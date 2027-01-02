@@ -15,6 +15,7 @@ local Hardware = require(Client:WaitForChild("Hardware"))
 local Icons = require(Client:WaitForChild("Icons"))
 local Shop = require(ReplicatedStorage:WaitForChild("Common"):WaitForChild("Shop"))
 local Kit = require(Client:WaitForChild("Kit"))
+local Layer = require(Client:WaitForChild("Layer"))
 local Breath = require(ReplicatedStorage:WaitForChild("Run"):WaitForChild("Breath"))
 local Ballot = require(Client:WaitForChild("Ballot"))
 local Mutations = require(ReplicatedStorage:WaitForChild("Common"):WaitForChild("Mutations"))
@@ -51,9 +52,15 @@ local function round_(item: GuiObject, px: number)
 	make("UICorner", { CornerRadius = UDim.new(0, px) }, item)
 end
 
-local function group(name: string, w: number, h: number, anchor: Vector2, at: UDim2): Frame
-	local item = make("Frame", { Name = name, AnchorPoint = anchor, Position = at, Size = UDim2.fromOffset(w, h), BackgroundTransparency = 1, Visible = false }, gui)
-	Kit.fit(gui, item)
+-- at: where it lies, or its name in Layout when every player may move it.
+local function group(name: string, w: number, h: number, anchor: Vector2, at: UDim2 | string): Frame
+	local item = make("Frame", { Name = name, AnchorPoint = anchor, Size = UDim2.fromOffset(w, h), BackgroundTransparency = 1, Visible = false }, gui)
+	if type(at) == "string" then
+		Layer.add(gui, item, at)
+	else
+		item.Position = at
+		Kit.fit(gui, item)
+	end
 	return item
 end
 
@@ -80,7 +87,7 @@ end
 
 -- A phone: thumbs at the bottom, and no room to spare. Everything that can wait is hidden there, see docs/art/UI_STYLE.md.
 local function small(): boolean
-	return UserInputService.PreferredInput == Enum.PreferredInput.Touch and math.min(gui.AbsoluteSize.X, gui.AbsoluteSize.Y) < 500
+	return Ui.phone(gui)
 end
 
 -- Top: a red punch clock that peeks in from above, the goal on the ticket it has just printed, nothing else.
@@ -91,7 +98,7 @@ local FRESH = 7 -- seconds that a phone shows the line below the goal
 local news = { title = "", till = 0 }
 
 local function buildStrip()
-	strip = group("Strip", 480, 70, Vector2.new(0.5, 0), UDim2.new(0.5, 0, 0, 6))
+	strip = group("Strip", 480, 70, Vector2.new(0.5, 0), "Clock")
 	strip:AddTag("HudBoard") -- tags of things in the world stay below it
 	local ticket = Sticker.art(strip, "Ticket", 0, 0, 1, 1, 1)
 	local clock = Sticker.art(strip, "Clock", 0, 0, 1, 1, 3) -- its upper half is in the bar of Roblox
@@ -120,7 +127,6 @@ local function buildStrip()
 		local k = if phone then 0.7 else 0.86
 		local high = if phone then (if words then 62 else 48) else 62
 		strip.Size = UDim2.fromOffset(480, high + 6)
-		strip.Position = UDim2.new(0.5, 0, 0, if phone then -14 else 6) -- a phone has a strip of free space beside the buttons of Roblox
 		ticket.Position, ticket.Size = UDim2.fromOffset(240 - 188 * k, 0), UDim2.fromOffset(376 * k, high)
 		clock.Position, clock.Size, time_.TextSize = UDim2.fromOffset(240 - 97 * k, -71 * k), UDim2.fromOffset(194 * k, 92.6 * k), 31 * k
 		local from = 22 * k -- the clock covers as much
@@ -255,7 +261,7 @@ local function goalText(phase: string, sheet: any): (string, string)
 			twist = if turn % 4 == 1 then RunText.Twists[sheet.twists[1 + turn // 4 % math.max(1, #sheet.twists)]] else nil
 			tip = if count % 2 == 0 then where[1 + count // 2 % #where] else danger[1 + count // 2 % #danger] -- how to catch it does not help here
 		end
-		if not Settings.of(Players.LocalPlayer, "Hints") then
+		if not Settings.of(Players.LocalPlayer, "Hints") or Layer.hidden("Tips") then
 			tip = "" -- warnings and problems stay
 		end
 		return title,
@@ -290,7 +296,7 @@ type Row = { base: Frame, face: ImageLabel, ring: Frame, name: Sticker.Words, pi
 local rows: { Row } = {}
 local HEAD, STRAPS = 36, { Sticker.TEAL, Sticker.ORANGE, Sticker.RED, Sticker.SKY }
 local function buildCrew()
-	crewList = group("Crew", 158, 188, Vector2.new(0, 0), UDim2.fromOffset(10, 10))
+	crewList = group("Crew", 158, 188, Vector2.new(0, 0), "Crew")
 	for i = 1, RunConfig.MaxCrew do
 		local base = make("Frame", { Name = "Mate", Position = UDim2.fromOffset(0, (i - 1) * 49), Size = UDim2.fromOffset(158, 44), BackgroundTransparency = 1 }, crewList)
 		local strap = box(base, 0, 0, 220, 7, STRAPS[i])
@@ -339,14 +345,14 @@ local function showNames(phase: string)
 	local phone = small()
 	for i, row in rows do
 		local words = not phone or phase ~= "Contract" or os.clock() < row.till
-		row.name.base.Visible, ((row.pill.Parent :: Instance) :: Frame).Visible, row.strap.Visible = words, words, not phone
+		row.name.base.Visible, ((row.pill.Parent :: Instance) :: Frame).Visible, row.strap.Visible = words, words, not phone and not Layer.touched("Crew") -- it hangs from the corner
 		row.base.Position = UDim2.fromOffset(0, (i - 1) * (if phone then 43 else 47))
 	end
 end
 
 local function drawCrew(phase: string)
 	local crew = State.list("Crew") or {}
-	crewList.Visible = #crew > 1 and (phase ~= "Ended" or State.list("After") ~= nil) and phase ~= "Reveal" and phase ~= "Ballot" and phase ~= "Pick" and phase ~= "Break" and not HudController.ShelfOpen
+	crewList.Visible = #crew > 1 and (phase ~= "Ended" or State.list("After") ~= nil) and phase ~= "Reveal" and phase ~= "Ballot" and phase ~= "Pick" and phase ~= "Break" and not HudController.ShelfOpen and not Layer.hidden("Crew")
 	for i, row in rows do
 		local mate = crew[i]
 		row.base.Visible = mate ~= nil
@@ -525,7 +531,7 @@ local function drawBreath()
 end
 
 local function buildCarry()
-	hands = group("Hands", WIDE, TOP + BAY + 12, Vector2.new(0.5, 1), UDim2.new(0.5, 0, 1, -4))
+	hands = group("Hands", WIDE, TOP + BAY + 12, Vector2.new(0.5, 1), "Pockets")
 	held = text(hands, "", 0, 2, WIDE, 20, 15, Kit.WHITE, CENTER, Kit.PLAIN)
 	held.RichText = true
 	make("UIStroke", { Color = Sticker.NAVY, Thickness = 2.5 }, held)
@@ -571,8 +577,7 @@ local function drawCarry(phase: string)
 	GaitController.Cover(HudController.ShelfOpen or watching)
 	hands.Visible = not HudController.ShelfOpen and not watching and (phase == "Contract" or (any and phase == "Vote"))
 	local keys = UserInputService.PreferredInput
-	local low = if keys == Enum.PreferredInput.Touch then 6 else -4 -- a thumb needs no room for keys below them
-	hands.Position = UDim2.new(0.5, 0, 1, if phase == "Contract" then low else -4 - 163 * (hands:FindFirstChildOfClass("UIScale") or { Scale = 1 } :: any).Scale)
+	Layer.home("Pockets", if phase == "Contract" then nil else UDim2.new(0.5, 0, 1, -4 - 163 * Ui.hud(gui))) -- above the desk of the vote
 	both.Visible = burden ~= nil and phase == "Contract"
 	local count = pockets()
 	for i, slot in slots do
@@ -832,18 +837,18 @@ end
 
 -- Under the clock hang the compass, the trouble level, the plate of the closing doors and the toast. Each one moves down by what is above it.
 local function below(): number
-	local top = strip.AbsoluteSize.Y * 1.08 + 4 + strip.Position.Y.Offset
+	local top, least = Layer.under()
 	CompassController.Step(top)
 	top += CompassController.Takes()
 	top += JobController.Hang(top + 2)
-	return math.max(top + 3, strip.AbsoluteSize.Y + 18 + strip.Position.Y.Offset)
+	return math.max(top + 3, least)
 end
 
 -- Under the strip: one short message at a time
 local toast: Frame, toastSign: Frame?, toastTitle: TextLabel, toastLine: TextLabel
 local toastTurn = 0
 local function buildToast()
-	toast = group("Toast", 420, 58, Vector2.new(0.5, 0), UDim2.new(0.5, 0, 0, 98))
+	toast = group("Toast", 420, 58, Vector2.new(0.5, 0), "Messages")
 	toast:AddTag("HudBoard")
 	local memo = Hardware.paper(toast, 0, 0, 420, 54, 24)
 	local tape = box(memo, 178, -8, 64, 15, Kit.YELLOW)
@@ -854,6 +859,11 @@ local function buildToast()
 	toastLine.TextScaled = true -- long ones get smaller and are never cut off
 	make("UITextSizeConstraint", { MaxTextSize = toastLine.TextSize, MinTextSize = 10 }, toastLine)
 	toastTitle.ZIndex, toastLine.ZIndex = 4, 4
+end
+
+-- Below everything that hangs under the clock, unless the player has given messages a place of their own.
+local function toastHome(): UDim2
+	return Layer.spot("Messages") or UDim2.new(Layer.across(toast), UDim.new(0, below() + ClosingController.Takes()))
 end
 
 -- One red pulse when something hurts. It fades within half a second and never repeats on its own.
@@ -910,16 +920,16 @@ local function notify(reason: string, value: any)
 	end
 	toastSign = Hardware.sign(toast:FindFirstChild("Paper") :: Frame, UDim2.fromOffset(34, 27), 40, words[3])
 	toast.Visible = false
-	local at = below() + ClosingController.Takes()
-	Ui.show(toast, UDim2.new(0.5, 0, 0, at), true, Vector2.new(0, -14))
+	local at = toastHome()
+	Ui.show(toast, at, true, Vector2.new(0, -14))
 	task.spawn(function()
 		local ends = os.clock() + 3.2
 		while toastTurn == turn and os.clock() < ends do
 			task.wait(0.1)
-			local now = below() + ClosingController.Takes()
-			if toastTurn == turn and math.abs(now - at) > 1 then -- the strip above it has only just appeared
+			local now = toastHome()
+			if toastTurn == turn and (now.X ~= at.X or now.Y.Scale ~= at.Y.Scale or math.abs(now.Y.Offset - at.Y.Offset) > 1) then -- the strip above it has only just appeared
 				at = now
-				TweenService:Create(toast, TweenInfo.new(0.15), { Position = UDim2.new(0.5, 0, 0, at) }):Play()
+				TweenService:Create(toast, TweenInfo.new(0.15), { Position = at }):Play()
 			end
 		end
 		if toastTurn == turn then
@@ -1048,6 +1058,7 @@ function HudController.Start()
 		Players.LocalPlayer:GetAttributeChangedSignal(name):Connect(draw)
 	end
 	Keys.follow(draw)
+	Layer.follow(draw)
 	State.Notice.OnClientEvent:Connect(notify)
 	task.spawn(function() -- the first doors wait for this
 		local me = Players.LocalPlayer

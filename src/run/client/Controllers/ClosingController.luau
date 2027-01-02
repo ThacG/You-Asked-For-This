@@ -9,6 +9,7 @@ local TweenService = game:GetService("TweenService")
 local Client = script.Parent.Parent
 local Hardware = require(Client:WaitForChild("Hardware"))
 local Kit = require(Client:WaitForChild("Kit"))
+local Layer = require(Client:WaitForChild("Layer"))
 local RunText = require(game:GetService("ReplicatedStorage"):WaitForChild("Run"):WaitForChild("RunText"))
 local Sfx = require(Client:WaitForChild("Sfx"))
 local State = require(Client:WaitForChild("State"))
@@ -63,7 +64,7 @@ end
 local function show(on: boolean, top: number)
 	if on ~= up then
 		up = on
-		Ui.show(plate, UDim2.new(0.5, 0, 0, top), on, Vector2.new(0, -60))
+		Ui.show(plate, UDim2.new(Layer.across(plate), UDim.new(0, top)), on, Vector2.new(0, -60))
 	end
 end
 
