@@ -207,7 +207,7 @@ local function heave(now: any, lands: number)
 			clouds = {}
 			for i = 1, #CLOUDS do
 				clouds[i] = HugeFx.sign(cast, "HugeCloud", 2)
-				clouds[i].image.ImageColor3, clouds[i].gui.LightInfluence = SMOKE[1]:Lerp(SMOKE[2], 0.3 + i * 0.15), 0.4
+				clouds[i].image.ImageColor3, clouds[i].gui.LightInfluence = SMOKE[1]:Lerp(hex("FFD9B8"), 0.35 - i * 0.08), 0.1 -- lit from below
 			end
 			local rock: HugeFx.Soil = { top = hex("FF8A2A"), material = Enum.Material.Neon, pictures = {}, light = hex("7A625A"), mid = hex("6B5148"), dark = hex("3F302F"), dust = PALE, loose = Enum.Material.Slate }
 			stones = HugeFx.clods(cast, rock, if calm then 4 else 7, at, 3 * scale, 26 * scale, 30, 4 * scale)
@@ -245,7 +245,7 @@ local function heave(now: any, lands: number)
 		GearFx.beat(cast, t, 2, "Gone", function() -- it breaks up and drifts off
 			for i, head in heads do
 				if not GearFx.far(head) then
-					GearFx.throw(GearFx.spot(cast, NEW(head)), "HugeCloud", if i == 3 then 2 else 1, { Speed = N(3, 6), Drag = 0.6, Acceleration = V(1.2, 1.4, 0.4), Lifetime = N(1.7, 2.4), RotSpeed = N(-10, 10), Size = S({ K(0, 22 * scale, 4), K(0.5, 20 * scale, 4), K(1, 0) }), Color = ColorSequence.new(SMOKE[2]:Lerp(SMOKE[1], 0.5)), LightInfluence = 0.5 })
+					GearFx.throw(GearFx.spot(cast, NEW(head)), "HugeCloud", if i == 3 then 2 else 1, { Speed = N(3, 6), Drag = 0.6, Acceleration = V(1.2, 1.4, 0.4), Lifetime = N(1.7, 2.4), RotSpeed = N(-10, 10), Size = S({ K(0, 22 * scale, 4), K(0.5, 20 * scale, 4), K(1, 0) }), Color = ColorSequence.new(SMOKE[1]), LightInfluence = 0.15 })
 				end
 			end
 		end)

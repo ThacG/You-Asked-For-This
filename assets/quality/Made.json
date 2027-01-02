@@ -1225,5 +1225,49 @@
    "clean": 8.6
   },
   "before": []
+ },
+ "effect/HugeHydra": {
+  "kind": "effect",
+  "by": "Claude Code",
+  "picture": "Concept_Effect_HugeHydra_A.png",
+  "faults": [
+   "the torn halves are two whole small sheds instead of one house in two pieces"
+  ],
+  "shots": [
+   "assets/previews/Effect_HugeHydra_1.jpg",
+   "assets/previews/Effect_HugeHydra_2.jpg",
+   "assets/previews/Effect_HugeHydra_3.jpg"
+  ],
+  "on": "2027-01-02",
+  "marks": {
+   "match": 9.0,
+   "story": 9.2,
+   "timing": 9.0,
+   "readable": 8.8,
+   "clean": 8.6
+  },
+  "before": []
+ },
+ "effect/HugePlant": {
+  "kind": "effect",
+  "by": "Claude Code",
+  "picture": "Concept_Effect_HugePlant_A.png",
+  "faults": [
+   "the crack that runs to the place where a vine comes up is hidden by high grass"
+  ],
+  "shots": [
+   "assets/previews/Effect_HugePlant_1.jpg",
+   "assets/previews/Effect_HugePlant_2.jpg",
+   "assets/previews/Effect_HugePlant_3.jpg"
+  ],
+  "on": "2027-01-02",
+  "marks": {
+   "match": 8.8,
+   "story": 9.0,
+   "timing": 8.8,
+   "readable": 8.8,
+   "clean": 8.6
+  },
+  "before": []
  }
 }

@@ -31,7 +31,7 @@ end
 
 -- top: what one walks on. light, mid, dark: what is under it, when it flies. dust: what stays in the air.
 -- material: of what one walks on. Sand on a part has wavy lines like wood, so a piece of sand is made of fine concrete.
-export type Soil = { top: Color3, material: Enum.Material, pictures: { Texture }, light: Color3, mid: Color3, dark: Color3, dust: Color3, loose: Enum.Material }
+export type Soil = { top: Color3, material: Enum.Material, pictures: { Texture }, light: Color3, mid: Color3, dark: Color3, dust: Color3, loose: Enum.Material, runs: boolean? } -- runs: dry sand, which pours like water. Anything else breaks off in lumps
 local EARTH, PLASTER, SNOW, WOOD = Color3.fromHex("A96C38"), Color3.fromHex("D9CCB4"), Color3.fromHex("F2F8FF"), Color3.fromHex("B98A58")
 local CREAM = Color3.fromHex("FFF3DC")
 local KINDS: { [string]: string } = {
@@ -96,7 +96,7 @@ function HugeFx.soil(at: Vector3): Soil
 	end
 	return {
 		top = top, material = if material == Enum.Material.Glass then Enum.Material.SmoothPlastic elseif material == Enum.Material.Sand or material == Enum.Material.Sandstone then Enum.Material.Concrete else material, pictures = pictures,
-		light = mid:Lerp(if sand then Color3.fromHex("FFDFA0") else CREAM, if sand then 0.5 else 0.38), mid = mid, dark = dark, dust = mid:Lerp(CREAM, if sand then 0.58 else 0.42), loose = Enum.Material.SmoothPlastic,
+		light = mid:Lerp(if sand then Color3.fromHex("FFDFA0") else CREAM, if sand then 0.5 else 0.38), mid = mid, dark = dark, dust = mid:Lerp(CREAM, if sand then 0.58 else 0.42), loose = Enum.Material.SmoothPlastic, runs = sand,
 	}
 end
 
@@ -276,14 +276,31 @@ function HugeFx.spout(jet: Jet, middle: CFrame, t: number)
 	beam.Enabled = true
 end
 
+local FALL = 62 -- how fast lumps get faster, in studs
 -- Earth that pours off something: from one place down to another, and it runs. share: how much is left of it, 1 to 0.
-export type Pour = { beam: Beam, top: Attachment, foot: Attachment, wide: number }
+export type Pour = { beam: Beam?, lumps: { ParticleEmitter }, top: Attachment, foot: Attachment, wide: number, far: number }
 function HugeFx.pour(cast: Cast, soil: Soil, wide: number): Pour
 	local top, foot = GearFx.spot(cast, CFrame.identity), GearFx.spot(cast, CFrame.identity)
-	return { top = top, foot = foot, wide = wide, beam = GearFx.beam(cast, "HugePour", top, foot, { Width0 = wide, Width1 = wide, Segments = 6, TextureMode = Enum.TextureMode.Static, TextureLength = wide * 2.4, TextureSpeed = -0.1, LightInfluence = 0.45, Color = ColorSequence.new(soil.light, soil.mid), Enabled = false }) }
+	if not soil.runs then -- earth, snow and stones come down in lumps and crumbs, the drawn stream would look like bark
+		local lumps = {}
+		for i, row in { { wide * 0.16, wide * 0.3, 9, soil.mid }, { wide * 0.07, wide * 0.14, 22, soil.light } } do
+			lumps[i] = GearFx.emitter(top, "HugeClods", { EmissionDirection = Enum.NormalId.Top, SpreadAngle = Vector2.new(180, 180), Speed = N(wide * 0.3, wide * 0.9), Drag = 0.4, Acceleration = UP * -FALL, Rotation = N(0, 360), RotSpeed = N(-220, 220), LightInfluence = 0.6, ZOffset = 1, Color = ColorSequence.new(row[4]), Size = S({ K(0, row[1], 0), K(0.1, (row[1] + row[2]) / 2, (row[2] - row[1]) / 2), K(0.92, (row[1] + row[2]) / 2, (row[2] - row[1]) / 2), K(1, 0) }), Rate = GearFx.few(row[3]) })
+		end
+		return { top = top, foot = foot, wide = wide, lumps = lumps, far = 0 }
+	end
+	return { top = top, foot = foot, wide = wide, lumps = {}, far = 0, beam = GearFx.beam(cast, "HugePour", top, foot, { Width0 = wide, Width1 = wide, Segments = 6, TextureMode = Enum.TextureMode.Static, TextureLength = wide * 2.4, TextureSpeed = -0.1, LightInfluence = 0.45, Color = ColorSequence.new(soil.light, soil.mid), Enabled = false }) }
 end
 function HugeFx.run(pour: Pour, top: Vector3, foot: Vector3, share: number, drift: Vector3?)
 	local beam, long = pour.beam, (top - foot).Magnitude
+	if not beam then
+		pour.top.WorldCFrame, pour.far = CFrame.new(top), math.max(pour.far, long)
+		local lasts = math.sqrt(2 * math.max(2, pour.far) / FALL) * 1.05
+		for i, item in pour.lumps do
+			item.Enabled = share > (if i == 1 then 0.25 else 0.02) and not GearFx.far(top)
+			item.Lifetime = N(lasts * 0.94, lasts)
+		end
+		return
+	end
 	beam.Enabled = share > 0.02 and long > 0.5
 	if beam.Enabled then
 		pour.top.WorldCFrame = CFrame.fromMatrix(top, -UP, Vector3.xAxis)
