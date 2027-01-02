@@ -3,9 +3,11 @@
 -- Profile, and Perks turns the result into what the game can see. Robux go through PassDesk, GiftDesk
 -- and Roblox's own window.
 local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local ServerScriptService = game:GetService("ServerScriptService")
 
 local GiftDesk = require(ServerScriptService.Common.GiftDesk)
+local Index = require(ReplicatedStorage.Common.Index)
 local PassDesk = require(ServerScriptService.Common.PassDesk)
 local Perks = require(ServerScriptService.Common.Perks)
 local Profile = require(ServerScriptService.Common.Profile)
@@ -43,6 +45,9 @@ local WISHES: { [string]: (Player, any, any) -> (string?, { [string]: any }?) } 
 		Perks.update(player, profile, coins)
 		if not reason then
 			Watcher.money(player, -(profile.spent - before), Perks.view(player).cash, "Shop", if type(id) == "string" then id else "Other")
+			if Index.gear(id) then -- its card in the index opened, and that may have brought a level
+				Perks.tell(player)
+			end
 		end
 		return reason
 	end,

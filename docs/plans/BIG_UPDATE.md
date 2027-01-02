@@ -45,7 +45,7 @@ Thac's list of 2 January 2027, after playing the newest version. It replaces the
 | 19 | [Huge monsters](#19-huge-monsters) | Asked for by Thac: the kaiju is nearly alone | All ten have rules, tests, models (9.0 or 9.1) and effects (8.8 to 9.0). Held back until the models are uploaded. Frame rate on a phone, two players and indoors still have to be measured |
 | 27 | [More modes](#27-more-modes): Quick shift, Monster shift and Story | Picked by Thac on 2 January, designed by Claude Code | Quick shift and Monster shift done with one player, both need two. Story: all ten chapters built and played by one player, not rated yet |
 | 29 | [Places and problems that clash](#29-places-and-problems-that-clash) | Asked by Thac on 2 January, designed by Claude Code. Two problems that spoil each other are never picked together, but a place and a problem are not compared: flood lays one flat sheet of water over the whole crater of the volcano | Built and tested: all 1,044 pairs reviewed, 28 have rules of their own, each has a line on the contract, a difficulty and an entry in the index. Own models and effects, rated 8.6 and 8.8. Seen with one player: volcano, moon, desert, sea and Arctic with their clashes. Not seen: snow in the shade of desert and beach, two players, a phone |
-| 30 | [Rarity, limits, quests and finds](#30-rarity-limits-quests-and-finds) | Asked by Thac on 2 January, designed by Claude Code. Levels alone unlock items and abilities, and the strongest have no limit that fits their strength | Rarity and limits built and tested, not seen in the lobby yet. Index page, quests and finds to come |
+| 30 | [Rarity, limits, quests and finds](#30-rarity-limits-quests-and-finds) | Asked by Thac on 2 January, designed by Claude Code. Levels alone unlock items and abilities, and the strongest have no limit that fits their strength | Rarity, limits and the index page built, tested and seen in the lobby with one player. Quests and finds to come |
 | 20 | [New words](#20-new-words-without-an-end) | When nothing else is open, until `/stop` | Zoo finished, map 8.7. Cruise ship finished, map 8.8. Both held back, they wait for their uploads and were played by one player. Theme park: rules, map and rides built and tested without Studio, its 39 models come next |
 
 ## 14. The red pen
@@ -336,7 +336,7 @@ Counted for a whole run: only Immortality clause and Notice of termination, once
 - **Index (Thac, 2 January 2027: everything new is in it):** items and abilities get a page of their own, filled by owning, finding or using one. Places and problems that clash (point 29) get entries too, once seen. Places, monsters, catches, objectives, problems, secrets and strange pairs are in it already, new ones come by themselves.
 - The server counts uses, finds and quests. Coming back into a run does not fill them up again.
 
-Order: limits and rarity are done. Next the page of the index, then quests, then finds.
+Order: limits, rarity and the page of the index are done. Next quests, then finds.
 
 ## Ideas, waiting for Thac's choice
 

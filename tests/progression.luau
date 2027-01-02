@@ -3,7 +3,7 @@
 return function(run: any, common: any): string
 	local Levels, Index, Stats, Awards, Daily = require(common.shared.Levels), require(common.shared.Index), require(common.shared.Stats), require(common.shared.Awards), require(common.shared.Daily)
 	local Items, Mutations, Shop = require(common.shared.Items), require(common.shared.Mutations), require(common.shared.Shop)
-	local TimeCard = require(common.shared.TimeCard)
+	local TimeCard, Gear = require(common.shared.TimeCard), require(common.shared.Gear)
 	local Difficulty, Fit, Unfinished, Blanks = require(run.Difficulty), require(run.Fit), require(run.Unfinished), require(run.Blanks)
 	local passed = 0
 	local function eq(got: any, want: any, what: string)
@@ -125,6 +125,14 @@ return function(run: any, common: any): string
 		eq(Index.page(place), nil, `{place} is closed`)
 	end
 	eq(Index.item("ToolNet"), nil, "tools are not collected")
+	local gears = 0
+	for _, row in Gear.List do
+		gears += if row.ready then 1 else 0
+		eq(Index.gear(row.id), if row.ready then "G" .. row.id else nil, `{row.id} has a card once it is ready`)
+		ok(not row.ready or Index.Rows["G" .. row.id].rarity == row.rarity, `{row.id} is as rare on its card`)
+	end
+	eq(#Index.page("Gear").entries, gears, "one card for each")
+	eq(Index.gear("Trainers"), nil, "and none for the rest of the shop")
 	local book = {}
 	eq(Index.add(book, "Inonsense", 1, 1, 1), false, "no such thing")
 	eq(next(book), nil, "and nothing is written")

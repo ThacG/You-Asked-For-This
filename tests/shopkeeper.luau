@@ -311,6 +311,26 @@ return function(theatre: any, Shop: any, Settings: any, Passes: any, OfficeText:
 		eq(here.stores.Players.User_1.coins, 500); eq(saved(here, 1).spent, 120)
 		quiet(here)
 	end)
+	test("an item or an ability opens its card in the index, once, and older ones are caught up on", function()
+		local here = server()
+		rich(here, 1, 5000)
+		local first = 0
+		here.play(function()
+			local _, level = here.Profile.buy(1, "BubbleWrap", 0, "t0")
+			eq(level.index.GBubbleWrap, nil) -- refused, so nothing is written
+			here.stores.Profiles = { User_1 = { xp = 3000 } }
+			local why, now = here.Profile.buy(1, "BubbleWrap", 0, "t1")
+			eq(why, nil); eq(now.index.GBubbleWrap[1], 1); eq(table.find(now.fresh.entries, "GBubbleWrap") ~= nil, true)
+			first = now.extra
+			why, now = here.Profile.buy(1, "BubbleWrap", 0, "t1")
+			eq(now.index.GBubbleWrap[1], 1); eq(now.extra, first) -- the same press again
+			now = here.Profile.welcome(1, {}, now)
+			eq(now.index.GBubbleWrap[1], 1); eq(now.extra, first)
+			here.Profile.finish(1, "r2", { depth = 1, contracts = 1, objectives = 1, value = 0, won = true, career = { n = {}, xp = 0, won = 1, lost = 0, places = {}, index = { GBubbleWrap = { 3, 0 } }, home = 0 } })
+			now = here.Profile.read(1)
+			eq(now.index.GBubbleWrap[1], 4) -- owned, and used three times
+		end)
+	end)
 	test("the published servers of today cannot undo a purchase", function()
 		local here = server()
 		rich(here, 1, 500)

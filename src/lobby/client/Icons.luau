@@ -223,13 +223,13 @@ function Icons.rarity(parent: Instance, id: string, x: number, y: number): Frame
 		return nil
 	end
 	local wide = 74
-	local tag = Kit.box(parent, x, y, wide, 26, Kit.CUT.Ink, 4)
+	local tag = Kit.box(parent, x, y, wide, 29, Kit.CUT.Ink, 4)
 	tag.Name, tag.Rotation, tag.ZIndex = "Rarity", -2, 3
-	local face = Kit.box(tag, 2, 2, wide - 4, 22, row.color, 3)
-	local word = Kit.text(face, id:upper(), 0, -1, wide - 4, 15, 12, Kit.CUT.Ink, Enum.TextXAlignment.Center, Kit.COMIC)
+	local face = Kit.box(tag, 2, 2, wide - 4, 25, row.color, 3)
+	local word = Kit.text(face, id:upper(), 0, 2, wide - 4, 14, 12, Kit.CUT.Ink, Enum.TextXAlignment.Center, Kit.COMIC)
 	word.TextSize = Kit.size(word.Text, wide - 8, 12)
 	for i = 1, row.rank do
-		Kit.box(face, (wide - 4) / 2 + (i - (row.rank + 1) / 2) * 9 - 2.5, 15, 5, 5, Kit.CUT.Ink).Rotation = 45
+		Kit.box(face, (wide - 4) / 2 + (i - (row.rank + 1) / 2) * 9 - 2.5, 17, 5, 5, Kit.CUT.Ink).Rotation = 45
 	end
 	return tag
 end

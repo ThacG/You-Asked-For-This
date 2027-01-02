@@ -15,6 +15,7 @@ local Perks = require(ServerScriptService.Common.Perks)
 local Reach = require(Gears.Reach)
 local Rules = require(ReplicatedStorage.Run.GearRules)
 local StateService = require(script.Parent.StateService)
+local Tally = require(script.Parent.Parent.Tally)
 
 local GearService = {}
 
@@ -170,6 +171,7 @@ function GearService.Use(player: Player, slot: any, yaw: any, pitch: any)
 		return
 	end
 	Rules.spend(hand, one.id, one.grade, now)
+	Tally.open(player, "G" .. one.id)
 	show(player)
 end
 

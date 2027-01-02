@@ -86,7 +86,8 @@ function ShopView.new(gui: ScreenGui, act: Act): View
 	local text = Kit.text(panel, "", X + 4, 241, W - 8, 74, 15, CUT.Ink, CENTER, Kit.PLAIN)
 	text.TextWrapped, text.TextTruncate, text.TextYAlignment = true, Enum.TextTruncate.None, Enum.TextYAlignment.Top
 	local dots = make("Frame", { Name = "Levels", Position = UDim2.fromOffset(X, 292), Size = UDim2.fromOffset(W, 18), BackgroundTransparency = 1 }, panel)
-	local fact = Kit.text(panel, "", X, 314, W, 22, 16, CUT.Pine, CENTER, Kit.COMIC)
+	local fact = Kit.text(panel, "", X, 309, W, 32, 16, CUT.Pine, CENTER, Kit.COMIC)
+	fact.TextWrapped, fact.TextTruncate = true, Enum.TextTruncate.None
 	Kit.coupon(panel, X - 2, 340, W + 4, 86)
 	local scissors = Kit.art(panel, "Scissors", 408, 388, 66, 61)
 	local main: Kit.Press
@@ -236,6 +237,7 @@ function ShopView.new(gui: ScreenGui, act: Act): View
 			fact.Text = if price then `Next: {what.levels[have + 1]}` else `All of it: {what.levels[#what.levels]}`
 		end
 		fact.Text = fact.Text:upper()
+		fact.TextSize = Kit.size(fact.Text, W - 8, 16, if #fact.Text > 24 then 2 else 1)
 		fact.TextColor3 = if why == "Locked" or why == "Level" then CUT.Red else CUT.Pine
 		local words, large = "", false
 		if why == "Soon" then

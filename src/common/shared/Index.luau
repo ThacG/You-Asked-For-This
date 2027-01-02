@@ -4,9 +4,10 @@
 -- (see Unfinished) is left out and not counted. Pure rules, shared by runs and the lobby. docs/plans/PROGRESSION.md has the numbers.
 -- A book is what one player has: entry id -> { how many, best value, the day of the first one }. It is saved exactly like that.
 --   S strange pair, see Index.Strange
---   I item  M mutation  B monster  O objective  P problem  X clash  F special find  T trophy
+--   I thing to take home  M mutation  B monster  O objective  P problem  X clash  F special find  T trophy  G active item or ability, see Index.gear
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
+local Gear = require(script.Parent.Gear)
 local Items = require(script.Parent.Items)
 local Mutations = require(script.Parent.Mutations)
 local run = ReplicatedStorage.Run :: any
@@ -143,6 +144,16 @@ for _, row in Finds.List do
 		add("F", row.id, sentence(row.name), lucky(row.chance), row.tip)
 	end
 end
+add = page("Gear", "Items & abilities", "Items")
+local ranks = {}
+for rank, rarity in Items.Rarities do
+	ranks[rarity.id] = rank
+end
+for _, row in Gear.List do
+	if row.ready then
+		add("G", row.id, row.name, ranks[row.rarity], row.text)
+	end
+end
 if RunConfig.DepthOn then -- without the tools nothing leaves a trophy
 	add = page("Trophies", "Trophies", "Items")
 	for id, row in Nerve.List do
@@ -163,7 +174,7 @@ for number = 1, Index.Strange.count do
 	Index.Rows[id] = { id = id, page = Index.Strange.id, kind = "S", of = tostring(number), name = "Strange pair", rank = Index.Strange.rank, rarity = Items.Rarities[Index.Strange.rank].id, line = Index.Strange.line }
 end
 
-for _, id in { "General", "Special", "Trophies", "@", "Mutations", "Monsters", "Catches", "Objectives", "Problems", "Clashes", "Finds" } do
+for _, id in { "General", "Special", "Trophies", "@", "Mutations", "Monsters", "Catches", "Objectives", "Problems", "Clashes", "Finds", "Gear" } do
 	for _, one in if id == "@" then places else { id } do
 		local new = pageOf[one]
 		if new and #new.entries > 0 then
@@ -185,6 +196,12 @@ end
 function Index.item(kind: string): string?
 	local id = if string.sub(kind, 1, 6) == "Trophy" then "T" .. string.sub(kind, 7) else "I" .. kind
 	return if Index.Rows[id] then id else nil
+end
+
+-- The entry of an active item or ability. It opens when somebody owns one or uses one, and its count is 1 for that and 1 for every use.
+function Index.gear(id: any): string?
+	local entry = if type(id) == "string" then "G" .. id else ""
+	return if Index.Rows[entry] then entry else nil
 end
 
 function Index.day(time: number): number

@@ -303,6 +303,12 @@ function Profile.welcome(userId: number, stash: { Bank.Kept }, known: Shop.Profi
 			end
 		end
 	end
+	for id, grade in known.owned do
+		local entry = if grade > 0 then Index.gear(id) else nil
+		if entry then
+			seen[entry] = { 1, 0 }
+		end
+	end
 	local any = known.xp == nil and Levels.start(known.stats) > 0 -- somebody new has nothing to catch up on
 	for id in seen do
 		any = any or known.index[id] == nil
@@ -429,6 +435,11 @@ function Profile.buy(userId: number, id: any, have: any, ticket: string): (strin
 			return false
 		end
 		now.last = ticket
+		local entry = Index.gear(id)
+		if entry and not now.index[entry] then
+			wake(now)
+			learn(now, { [entry] = { 1, 0 } }, true)
+		end
 		return true
 	end)
 	return reason, profile, coins
