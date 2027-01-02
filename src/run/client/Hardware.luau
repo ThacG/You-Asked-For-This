@@ -18,9 +18,8 @@ local Hardware = {}
 local make = Ui.make
 
 Hardware.INK = Sticker.NAVY -- outlines
-Hardware.STEEL, Hardware.STEEL_LIGHT, Hardware.STEEL_DARK = Color3.fromHex("5566B4"), Color3.fromHex("AEB9E6"), Color3.fromHex("232C63")
+Hardware.STEEL_LIGHT, Hardware.STEEL_DARK = Color3.fromHex("AEB9E6"), Color3.fromHex("232C63")
 local PAPER = Sticker.CREAM
-Hardware.STRING = Color3.fromHex("A58B62")
 
 local function round(item: GuiObject, px: number)
 	make("UICorner", { CornerRadius = UDim.new(0, px) }, item)
@@ -52,15 +51,6 @@ function Hardware.tag(parent: Instance, x: number, y: number, w: number, h: numb
 	local hole = make("Frame", { Name = "Hole", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.new(0, cut * 0.95, 0.5, 0), Size = UDim2.fromOffset(cut * 0.75, cut * 0.75), BackgroundColor3 = Hardware.INK, ZIndex = 4 }, tag)
 	round(hole, 20)
 	return tag
-end
-
--- Two loose ends of string through the hole of a tag.
-function Hardware.string(tag: Frame, cut: number)
-	for _, end_ in { { long = 22, turn = -24, y = 6 }, { long = 19, turn = -52, y = 9 }, { long = 14, turn = 8, y = 0 } } do
-		local bit = make("Frame", { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.new(0, cut - end_.long * 0.5, 0.5, end_.y), Size = UDim2.fromOffset(end_.long, 3), Rotation = end_.turn, BackgroundColor3 = Hardware.STRING, ZIndex = 5 }, tag)
-		round(bit, 2)
-		make("UIStroke", { Color = Hardware.INK, Thickness = 1, Transparency = 0.35 }, bit)
-	end
 end
 
 -- An open hand, stencilled on the back of an empty slot. One colour without transparency, so its pieces do not show.
@@ -121,7 +111,7 @@ local function shade(item: GuiObject, top: number, low: number)
 end
 
 -- A plate in blue enamel with a navy outline and a cream edge.
-function Hardware.steel(parent: Instance, x: number, y: number, w: number, h: number, px: number?, _bare: boolean?): Frame
+function Hardware.steel(parent: Instance, x: number, y: number, w: number, h: number, px: number?): Frame
 	local r = (px or 10) + 2
 	Kit.box(parent, x - 5, y - 5, w + 10, h + 11, Sticker.EDGE, r + 5).Name = "Edge"
 	Kit.box(parent, x - 2.5, y - 2.5, w + 5, h + 6, Hardware.INK, r + 2.5).Name = "Line"
@@ -138,8 +128,8 @@ function Hardware.window(parent: Instance, x: number, y: number, w: number, h: n
 	return Kit.box(Kit.box(parent, x, y, w, h, Hardware.STEEL_DARK, 11), 2.5, 2.5, w - 5, h - 5, Hardware.INK, 9)
 end
 
--- A sheet of company paper. torn is how many teeth the lower edge has. holes punches both sides.
-function Hardware.paper(parent: Instance, x: number, y: number, w: number, h: number, torn: number?, holes: boolean?): Frame
+-- A sheet of company paper. torn is how many teeth the lower edge has.
+function Hardware.paper(parent: Instance, x: number, y: number, w: number, h: number, torn: number?): Frame
 	local all = make("Frame", { Name = "Paper", Position = UDim2.fromOffset(x, y), Size = UDim2.fromOffset(w, h), BackgroundTransparency = 1 }, parent)
 	if not torn then
 		round(make("Frame", { Name = "Edge", Position = UDim2.fromOffset(-4.5, -4.5), Size = UDim2.new(1, 9, 1, 10), BackgroundColor3 = Sticker.EDGE, ZIndex = 0 }, all), 10)
@@ -156,14 +146,6 @@ function Hardware.paper(parent: Instance, x: number, y: number, w: number, h: nu
 	round(face, if torn then 4 else 6)
 	if not torn then
 		shade(face, 1, 0.95)
-	end
-	if holes then
-		for i = 1, math.floor(h / 24) do
-			for side = 0, 1 do
-				local hole = make("Frame", { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.new(side, 9 - side * 18, 0, i * 24 - 10), Size = UDim2.fromOffset(7, 7), BackgroundColor3 = Hardware.INK, ZIndex = 4 }, all)
-				round(hole, 4)
-			end
-		end
 	end
 	return all
 end
@@ -279,18 +261,6 @@ function Hardware.round(parent: Instance, name: string, icon: string, size: numb
 			draw()
 		end,
 	}
-end
-
--- Yellow and black stripes for the edge of something dangerous.
-function Hardware.hazard(item: GuiObject, turn: number?)
-	local keys = {}
-	for i = 0, 8 do
-		local color = if i % 2 == 0 then Kit.YELLOW else Hardware.INK
-		table.insert(keys, ColorSequenceKeypoint.new(i / 9, color))
-		table.insert(keys, ColorSequenceKeypoint.new(if i == 8 then 1 else (i + 1) / 9 - 0.002, color))
-	end
-	item.BackgroundColor3 = Kit.WHITE
-	make("UIGradient", { Color = ColorSequence.new(keys), Rotation = turn or 20 }, item)
 end
 
 -- A warning triangle with rounded corners, or a round sign, depending on what the message is.

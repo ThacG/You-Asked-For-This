@@ -594,7 +594,7 @@ function ProblemController.Start()
 	local gui = Kit.gui("RunProblem", 6)
 	sign = Ui.make("Frame", { Name = "Sign", AnchorPoint = Vector2.new(0.5, 0), Size = UDim2.fromOffset(360, 64), BackgroundTransparency = 1, Visible = false }, gui)
 	local plate = Hardware.pane(sign, 8, 4, 344, 48, 14)
-	words = Kit.text(plate, "", 0, 2, 344, 30, 25, Kit.YELLOW, Enum.TextXAlignment.Center)
+	words = Sticker.loud(Kit.text(plate, "", 0, 2, 344, 30, 25, Kit.YELLOW, Enum.TextXAlignment.Center))
 	bar = Kit.box(plate, 8, 35, 328, 7, Kit.YELLOW, 4)
 	Kit.fit(gui, sign)
 	local scale = sign:FindFirstChildOfClass("UIScale") :: UIScale
