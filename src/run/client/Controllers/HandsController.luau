@@ -14,6 +14,7 @@ local MutationLook = require(Common:WaitForChild("Client"):WaitForChild("Mutatio
 local Mutations = require(Common:WaitForChild("Mutations")) :: any
 local Settings = require(game:GetService("ReplicatedStorage"):WaitForChild("Common"):WaitForChild("Settings"))
 local Ui = require(script.Parent.Parent:WaitForChild("Ui"))
+local Breath = require(ReplicatedStorage:WaitForChild("Run"):WaitForChild("Breath"))
 
 local HandsController = {}
 local V = Vector3.new
@@ -35,6 +36,7 @@ type Item = {
 }
 
 local player = Players.LocalPlayer
+local winded = 0 -- how far into a breath
 local own = false
 local rig: Model?
 local arms: { Arm } = {}
@@ -392,7 +394,9 @@ local function draw(dt: number)
 		stride += ((if Settings.of(Players.LocalPlayer, "Bob") then math.min(speed / 16, 1.3) else 0) - stride) * (1 - math.exp(-9 * dt))
 		step += dt * (4 + speed * 0.42)
 	end
-	local breath = if calm then 0 else math.sin(os.clock() * 1.7) * 0.012
+	local tired = if calm then 0 else Breath.tired((Players.LocalPlayer:GetAttribute("Energy") or 1) :: number, Players.LocalPlayer:GetAttribute("Spent") == true)
+	winded += ((if calm then 0 else 1.7 + 5.5 * tired) * dt) -- the faster somebody breathes, the faster the hands go up and down
+	local breath = if calm then 0 else math.sin(winded) * (0.012 + 0.03 * tired)
 	local shift = V(sway.X + math.sin(step) * 0.05 * stride, sway.Y + breath - math.abs(math.cos(step)) * 0.06 * stride - (1 - rise) * 1.3, 0)
 	local since = os.clock() - jabAt
 	local out = if since < 0.07 then since / 0.07 elseif since < 0.4 then (1 - (since - 0.07) / 0.33) ^ 2 else 0

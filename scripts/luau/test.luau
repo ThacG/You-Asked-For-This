@@ -1256,6 +1256,9 @@ end)
 later("career", function(test) -- the same on the pretend server: saving, counting, outages and old servers
 	return test(theatre, node(RUN), node(SERVER), node("src/common"), load("src/lobby/server/Party.luau"), load("src/lobby/shared/RoomConfig.luau"))
 end)
+later("breath", function(test) -- what being out of breath sounds like
+	return test(load("src/run/shared/Breath.luau"))
+end)
 later("bosstalk", function(test) -- how the boss types and what keys are called
 	return test(theatre, node("src/common"))
 end)

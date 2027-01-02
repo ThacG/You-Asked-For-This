@@ -72,6 +72,7 @@ local lookedAt = 0 -- when it was last written down where everybody is
 local score: { [number]: { day: number, score: number } } = {} -- the contract of the day, by user ID
 local writes = 0 -- saves on their way to Roblox
 local watched: { [Player]: boolean } = {} -- has loaded and seen the film
+local lessonAt = 0 -- when the last training began
 local holdUntil: number? -- the first contract waits for those who have not
 local greeted: { [Player]: Run.Run } = {} -- which run each player was last brought into
 local met: { [number]: boolean } = {} -- who has been aboard in this run, by user ID
@@ -896,7 +897,11 @@ local function step()
 	Guard.run("Watch", look, now)
 	if training() and current.phase == "Write" and current.endsAt then
 		for _, player in crew() do
-			TrainingService.Paper(player, 0.1, wrote(current, player.UserId))
+			if watched[player] then
+				TrainingService.Paper(player, 0.1, wrote(current, player.UserId))
+			elseif now - lessonAt < Training.Load then -- the form waits for somebody who is still loading
+				current.endsAt = math.max(current.endsAt :: number, now + Training.Write)
+			end
 		end
 	end
 	if current.phase == "Contract" then
@@ -1191,6 +1196,7 @@ local function lesson()
 	until #ids > 0
 	settled = {}
 	TrainingService.Begin()
+	lessonAt = clock()
 	board(Run.new(RunConfig, desk, `training-{HttpService:GenerateGUID(false)}`, workspace:GetAttribute("DevCapsule") or "Stapler", ids, 1, clock(), nil, "Training"), {}, nil, nil)
 end
 

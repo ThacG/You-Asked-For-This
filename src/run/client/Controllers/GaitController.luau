@@ -21,6 +21,7 @@ local Settings = require(game:GetService("ReplicatedStorage"):WaitForChild("Comm
 local GaitController = {}
 
 GaitController.Place = Thumbs.place
+GaitController.Refused = nil :: (() -> ())? -- somebody wants to sprint and has no breath left, see BreathController
 
 local player = Players.LocalPlayer
 local want = "Walk"
@@ -32,6 +33,12 @@ local function set(new: string, hold: boolean?)
 		return
 	end
 	held = hold == true
+	if new == "Sprint" and player:GetAttribute("Spent") then
+		player:SetAttribute("Puffed", os.clock()) -- shakes the bar, see HudController
+		if GaitController.Refused then
+			GaitController.Refused()
+		end
+	end
 	if want ~= new then
 		want = new
 		State.ask("Gait", new)

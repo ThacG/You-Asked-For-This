@@ -15,6 +15,7 @@ local Hardware = require(Client:WaitForChild("Hardware"))
 local Icons = require(Client:WaitForChild("Icons"))
 local Shop = require(ReplicatedStorage:WaitForChild("Common"):WaitForChild("Shop"))
 local Kit = require(Client:WaitForChild("Kit"))
+local Breath = require(ReplicatedStorage:WaitForChild("Run"):WaitForChild("Breath"))
 local Ballot = require(Client:WaitForChild("Ballot"))
 local Mutations = require(ReplicatedStorage:WaitForChild("Common"):WaitForChild("Mutations"))
 local MoodController = require(script.Parent:WaitForChild("MoodController"))
@@ -82,11 +83,10 @@ local function small(): boolean
 	return UserInputService.PreferredInput == Enum.PreferredInput.Touch and math.min(gui.AbsoluteSize.X, gui.AbsoluteSize.Y) < 500
 end
 
--- Top: a red punch clock that peeks in from above, the goal on the ticket it has just printed, and your breath below while it is not full.
-local strip: Frame, goal: TextLabel, detail: TextLabel, breath: Frame, breathBar: Frame
+-- Top: a red punch clock that peeks in from above, the goal on the ticket it has just printed, nothing else.
+local strip: Frame, goal: TextLabel, detail: TextLabel
 local setClock: (string, Color3) -> ()
 local layStrip: () -> ()
-local BREATH = 180
 local FRESH = 7 -- seconds that a phone shows the line below the goal
 local news = { title = "", till = 0 }
 
@@ -108,10 +108,6 @@ local function buildStrip()
 	goal.ZIndex, detail.ZIndex = 4, 4
 	goal.TextScaled, detail.TextScaled = true, true -- some tasks and things have long names
 	local goalSize, detailSize = limit(goal, 20), limit(detail, 13)
-	breathBar = make("Frame", { Name = "Breath", Size = UDim2.fromOffset(BREATH, 8), BackgroundTransparency = 1, ZIndex = 4 }, strip)
-	local well = Sticker.plate(breathBar, 0, 0, BREATH, 8, Sticker.NAVY, 4, 0, 2)
-	breath = box(well, 0, 0, BREATH, 8, Sticker.MINT, 4)
-	Sticker.art(breathBar, "Shoe", -34, -9, 40, 22, 5)
 	local shown = ""
 	layStrip = function()
 		local phone = small()
@@ -132,7 +128,6 @@ local function buildStrip()
 		detail.Visible, detail.Position, detail.Size = words, UDim2.fromOffset(240 - 168 * k, from + 20), UDim2.fromOffset(336 * k, 16)
 		goalSize(if phone then 18 else 20)
 		detailSize(13)
-		breathBar.Position = UDim2.fromOffset(240 - BREATH / 2 + 12, high + 4)
 	end
 end
 
@@ -144,15 +139,6 @@ local function say(title: string, line: string)
 	end
 	goal.Text, detail.Text = title, line
 	layStrip()
-end
-
-local function drawBreath()
-	local me = Players.LocalPlayer
-	local energy = me:GetAttribute("Energy") or 1
-	breathBar.Visible = State.get("Phase") == "Contract" and energy < 0.995
-	breath.Visible = energy > 0.01
-	breath.Size = UDim2.fromOffset(math.floor(BREATH * energy), 8)
-	breath.BackgroundColor3 = if me:GetAttribute("Spent") then Sticker.RED elseif energy < 0.35 then Sticker.SUN else Sticker.MINT
 end
 
 -- What head office is up to right now. It goes before tips, and takes turns with the offer of a bonus.
@@ -389,7 +375,7 @@ end
 -- Bottom: four plain pockets in the middle, items to their left and abilities to their right, on every device. Nothing around them.
 -- The crew leaves with the lever in the capsule. Using the pocket in use once more empties your hands.
 type Slot = { bay: Hardware.Bay }
-local WIDE, BAY, STEP, TOP = 480, 48, 53, 36 -- of the whole group, one pocket, pocket to pocket, and where they start
+local WIDE, BAY, STEP, TOP = 480, 48, 53, 46 -- of the whole group, one pocket, pocket to pocket, and where they start
 local BOTH = 236 -- the plate for something in both arms
 local MOST = RunConfig.HandSlots + 1 -- with the extra pocket from the shop
 local function pockets(): number
@@ -509,15 +495,45 @@ local function drawGear()
 	end
 end
 
+-- Your breath: a thin bar right above the pockets, where the eyes are while running. It is only there while it is not full, pulses when little
+-- is left, and shakes when somebody wants to run without any. What it sounds like is in BreathController.
+local WIND = 164
+local breathBar: Frame, breath: Frame, breathShoe: ImageLabel
+local function buildBreath()
+	breathBar = make("Frame", { Name = "Breath", Position = UDim2.fromOffset((WIDE - WIND) / 2 + 10, TOP - 16), Size = UDim2.fromOffset(WIND, 7), BackgroundTransparency = 1, ZIndex = 4, Visible = false }, hands)
+	local well = Sticker.plate(breathBar, 0, 0, WIND, 7, Sticker.NAVY, 4, 0, 2)
+	breath = box(well, 0, 0, WIND, 7, Sticker.MINT, 4)
+	breathShoe = Sticker.art(breathBar, "Shoe", -32, -8, 38, 20.7, 5)
+end
+
+local function drawBreath()
+	local me = Players.LocalPlayer
+	local energy, spent = me:GetAttribute("Energy") or 1, me:GetAttribute("Spent") == true
+	breathBar.Visible = State.get("Phase") == "Contract" and energy < 0.995
+	if not breathBar.Visible then
+		return
+	end
+	local now = os.clock()
+	local puffed = now - (me:GetAttribute("Puffed") or -9)
+	local shake = if puffed < 0.35 and not Ui.calm() then math.sin(puffed * 55) * 5 * (1 - puffed / 0.35) else 0
+	breathBar.Position = UDim2.fromOffset((WIDE - WIND) / 2 + 10 + shake, TOP - 16)
+	breath.Visible = energy > 0.01
+	breath.Size = UDim2.fromOffset(math.floor(WIND * energy), 7)
+	local pulse = if (spent or energy < Breath.Low) and not Ui.calm() then 0.5 + 0.5 * math.sin(now * (if spent then 8 else 11)) else 0
+	breath.BackgroundColor3 = (if spent then Sticker.RED elseif energy < Breath.Low then Sticker.SUN else Sticker.MINT):Lerp(Kit.WHITE, pulse * 0.45)
+	breathShoe.Rotation = if spent then -14 else 0
+end
+
 local function buildCarry()
 	hands = group("Hands", WIDE, TOP + BAY + 12, Vector2.new(0.5, 1), UDim2.new(0.5, 0, 1, -4))
-	held = text(hands, "", 0, 4, WIDE, 20, 15, Kit.WHITE, CENTER, Kit.PLAIN)
+	held = text(hands, "", 0, 2, WIDE, 20, 15, Kit.WHITE, CENTER, Kit.PLAIN)
 	held.RichText = true
 	make("UIStroke", { Color = Sticker.NAVY, Thickness = 2.5 }, held)
 	slots = {}
 	for i = 1, MOST do
 		slots[i] = buildBay(i)
 	end
+	buildBreath()
 	gear = {}
 	for i = 1, Shop.Fits.Items + #Shop.Fits.Skills do
 		gear[i] = buildGear(i)

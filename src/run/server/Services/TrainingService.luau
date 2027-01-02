@@ -137,6 +137,12 @@ local function enter(now: Live, x: number, z: number)
 				table.insert(close, room)
 			end
 		end
+		for _, spot in now.map.loot do -- large places have few rooms this close, and nobody is afraid of a monster that stands still
+			local id = Grid.nearest(world.floor, spot.X, spot.Z)
+			if id and spot.X ^ 2 + spot.Z ^ 2 > 34 ^ 2 then
+				table.insert(close, Grid.at(world.floor, id))
+			end
+		end
 		world.rooms = if #close > 0 then close else world.rooms
 	end
 end

@@ -48,6 +48,7 @@ Training.Down = 3 -- seconds until they stand in the capsule again
 Training.Seconds = 240 -- on the clock. It gets more before it could run out
 Training.Spare, Training.More = 50, 60
 Training.Write = 45 -- seconds for the form
+Training.Load = 90 -- and for loading the place before it, at most
 Training.Late = 40 -- the monster comes after this at the latest
 Training.Lonely = 20 -- and when it has not found anybody by then, it is told where to look
 Training.Fear = { { 0, 0.55 }, { 20, 0.3 }, { 45, 0 } } -- how wary the target is, after so many seconds of trying to catch it
