@@ -38,7 +38,8 @@ Update the section below before stopping and after each milestone, since a limit
 | Swimming pool | Finished with 8.4, online. Waves, slides and duck not tested with two players |
 | Zoo | Rules, map, server and screen merged and tested without Studio, held back. Its six items pass and are not uploaded. **Models unfinished:** 8 of 32 are built (the animals, scripts/blender/zoo/animals.py), none is rated. Hippo, meerkat, lion and lion's head break the strict size or triangle check of `go.py --audit`. The last bake of the helper was blocked by auto mode because it had loosened that check just before. The check is strict again, and baking needs Thac's yes. Some triangle limits in solids.py were raised, look at them first. 24 pieces are not begun. No test walks the stairs of the lookout yet |
 | Cruise ship | Pictures pass, the six items are built and pass (8.2 to 8.5), not uploaded. No rules, no map, no models. The building plan is in [more words](../plans/MORE_WORDS.md#cruise-ship-in-detail), untried |
-| Theme park, western town | Only an idea and one picture each (9.2 and 9.1). Thac has not seen them |
+| Theme park | Rules, map, server and screen written on 2 January 2027 and tested without Studio, held back. No models, items or sounds. Not seen in Studio. Lists in [more words](../plans/MORE_WORDS.md#theme-park-in-detail) |
+| Western town | Only an idea and one picture (9.1). Thac has not seen it |
 | Wave 7 | Finished, uploaded, no longer held back |
 | Sounds | Finished. 399 of 402 pass, SnowRoll 7.8, RobotRoll 7.5 and StatueScrape 7.7 are used at their limit, see the [quality gate](../QUALITY_GATE.md). scripts/publish/silent.py finds names without a sound. First takes for the zoo are in pool_zoo, nobody has heard them |
 | Extras (20 to 26) | Built. Their content is not in Git, on purpose. It is in assets/.local/Lore on Thac's computer, has no backup, and must never get into code, docs, commit messages or file names |
