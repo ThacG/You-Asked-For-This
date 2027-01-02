@@ -3,10 +3,12 @@
 -- The server checks and saves (src/common/server/Perks), a client may show its own choice at once. Which file obeys which setting stands
 -- in docs/plans/LOBBY_SYSTEM.md.
 export type Setting = {
-	id: string, section: string, kind: "Percent" | "Number" | "Switch" | "Choice" | "Key" | "Pad" | "Spot", name: string, text: string, default: any, place: "Both" | "Run" | "Lobby",
+	id: string, section: string, kind: "Percent" | "Number" | "Switch" | "Choice" | "Key" | "Pad" | "Spot" | "Layout", name: string, text: string, default: any, place: "Both" | "Run" | "Lobby",
 	min: number?, max: number?, step: number?, -- Percent and Number
 	options: { { id: string, name: string } }?, -- Choice
 }
+
+local Layout = require(script.Parent:WaitForChild("Layout"))
 
 local Settings = {}
 
@@ -42,6 +44,11 @@ local function spot(id: string, name: string): Setting
 	return { id = id, section = "Keys", kind = "Spot", name = name, text = "A thumb button. Yours to move.", default = "", place = "Run" }
 end
 Settings.Least, Settings.Most = 70, 160 -- percent
+-- Where the parts of the run screen lie, as Layout writes it. "" for the usual places. One for touch screens and one for everything else,
+-- because many people play on both.
+local function layout(id: string, name: string): Setting
+	return { id = id, section = "Comfort", kind = "Layout", name = name, text = "Where the clock, the crew and the pockets lie.", default = "", place = "Run" }
+end
 
 Settings.Digits = { One = "1", Two = "2", Three = "3", Four = "4", Five = "5", Six = "6", Seven = "7", Eight = "8", Nine = "9", Zero = "0" } :: { [string]: string }
 -- Every key that may be chosen. Missing on purpose, because Roblox uses them itself: W A S D, arrows, Space, I and O (zoom), Escape, Tab,
@@ -88,6 +95,9 @@ Settings.List = {
 	choice("Text", "Comfort", "Text size", "Makes the panels and their words larger.", "Both", { { "Normal", "Normal" }, { "Large", "Large" }, { "Largest", "Largest" } }),
 	switch("Compass", "Comfort", "Compass", "The strip below the clock, if you bought one in the shop.", true, "Run"),
 	switch("Hints", "Comfort", "Tips", "Advice from head office while you work.", true, "Run"),
+
+	layout("ScreenKeys", "Your screen"),
+	layout("ScreenTouch", "Your touch screen"),
 
 	{ id = "Pace", section = "Controls", kind = "Number", name = "Lobby speed", text = "How fast you walk in the lobby and the offices. Runs stay the same.", default = 24, place = "Lobby", min = 10, max = 50, step = 2 },
 	percent("Mouse", "Controls", "Mouse speed", "How fast the mouse turns your head.", "Both", 20, 300),
@@ -201,6 +211,8 @@ function Settings.clean(id: any, value: any): any
 	elseif setting.kind == "Spot" then
 		local at = Settings.spot(value)
 		return if at then `{at.x},{at.y},{at.size}` elseif value == "" then "" else nil
+	elseif setting.kind == "Layout" then
+		return Layout.clean(value)
 	elseif setting.kind == "Choice" then
 		for _, option in setting.options :: { any } do
 			if option.id == value then

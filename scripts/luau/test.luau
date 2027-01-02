@@ -86,6 +86,9 @@ local function node(path: string): any
 				if path == "src/run/client" then -- both places share their screens' building blocks
 					return node(`src/lobby/client/{name}.luau`)
 				end
+				if path == "src/lobby/client" and known[`src/run/client/{name}.luau`] then
+					return node(`src/run/client/{name}.luau`)
+				end
 				if path == "src/common/shared" and name == "Client" then -- it hangs below Common in both places
 					return node("src/common/client")
 				end
@@ -598,7 +601,7 @@ local function theatre(studio: boolean): any
 		return item
 	end
 	local KINDS = { Part = { "BasePart", "PVInstance" }, Seat = { "BasePart", "PVInstance" }, TrussPart = { "BasePart", "PVInstance" }, Model = { "PVInstance" }, PointLight = { "Light" }, SurfaceLight = { "Light" } } :: { [string]: { string } }
-	local EVENTS = { "Changed$", "^Touched$", "^Died$", "^On", "Added$", "Removing$", "Finished$", "Failed$", "^Triggered$", "HoldBegan$", "HoldEnded$", "^Destroying$", "^Pressed$", "^Released$", "^MouseButton1", "^MouseLeave$", "^Activated$", "^Input%u%l+ed$", "^InputBegan$", "FocusReleased$", "^FocusLost$", "^TextBoxFocused$" }
+	local EVENTS = { "Changed$", "^Touched$", "^Died$", "^On", "Added$", "Removing$", "Finished$", "Failed$", "^Triggered$", "HoldBegan$", "HoldEnded$", "^Destroying$", "^Pressed$", "^Released$", "^MouseButton1", "^MouseEnter$", "^MouseLeave$", "^SelectionGained$", "^Activated$", "^Input%u%l+ed$", "^InputBegan$", "FocusReleased$", "^FocusLost$", "^TextBoxFocused$" }
 	local methods, meta = {}, {}
 	local function raw(item: any): any
 		return rawget(item, "_")
@@ -1202,6 +1205,12 @@ later("invites", function(test)
 end)
 later("shopkeeper", function(test)
 	return test(theatre, load("src/common/shared/Shop.luau"), load("src/common/shared/Settings.luau"), load("src/common/shared/Passes.luau"), load("src/lobby/shared/OfficeText.luau"))
+end)
+later("layout", function(test) -- where everybody has put the parts of their screen: saving, edges, overlap and the ready layouts
+	return test(load("src/common/shared/Layout.luau"), load("src/common/shared/Settings.luau"))
+end)
+later("layout-client", function(test) -- the editor with mouse, controller and thumb, and the run that obeys it, on the pretend client
+	return test(theatre)
 end)
 later("gear", function(test) -- active items and abilities: catalogue, buying, what comes along, old profiles, and the rules of using them
 	return test(theatre, load("src/common/shared/Shop.luau"), load("src/common/shared/Gear.luau"), load("src/common/shared/Ladder.luau"), load(`{RUN}/GearRules.luau`), load(`{SERVER}/Creatures/Giant.luau`))

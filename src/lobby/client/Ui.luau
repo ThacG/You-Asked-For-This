@@ -53,6 +53,17 @@ function Ui.text(): number
 	return if me then Settings.TextScale[Settings.of(me, "Text")] or 1 else 1
 end
 
+-- How large everything on the screen of a run is before anybody changes it: a design of 830 x 345 has to fit.
+function Ui.hud(gui: ScreenGui): number
+	local room = gui.AbsoluteSize
+	return math.max(0.4, math.min(room.X / 830, room.Y / 345, math.clamp(room.Y / 660, 1, 1.5) * Ui.text()))
+end
+
+-- A phone: thumbs at the bottom, and no room to spare.
+function Ui.phone(gui: ScreenGui): boolean
+	return UserInputService.PreferredInput == Enum.PreferredInput.Touch and math.min(gui.AbsoluteSize.X, gui.AbsoluteSize.Y) < 500
+end
+
 -- Calls update now, when the screen changes its size and when the player picks another text size.
 function Ui.sized(gui: ScreenGui, update: () -> ())
 	gui:GetPropertyChangedSignal("AbsoluteSize"):Connect(update)
