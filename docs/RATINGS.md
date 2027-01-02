@@ -23,7 +23,7 @@ Everything in the game with its rating, worst first. Written by `scripts/quality
 | [Screens](#screens) | 38 | 8.7 | 38 | 0 | 0 |
 | [Effects](#effects) | 20 | 8.5 | 20 | 0 | 0 |
 | [Film](#film) | 1 | 8.0 | 1 | 0 | 0 |
-| [Sounds](#sounds) | 525 | 8.2 | 447 | 0 | 18 |
+| [Sounds](#sounds) | 525 | 8.2 | 447 | 0 | 19 |
 | [Music](#music) | 27 | 8.1 | 26 | 0 | 1 |
 | [Concept art](#concept-art) | 212 | 8.9 | 212 | 0 | 0 |
 
@@ -953,7 +953,6 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **6.6** | St Grind | Astra: separate two rotational scrapes with a clear stop | Astra |
 | **6.8** | House Step | Astra: reduce metallic clang, layer grounded wooden knocks | Astra |
 | **6.9** | Ps Drop | Astra: precede broad flat slap with suspended flutter | Astra |
-| **6.9** | Whale Spit | Astra: separate lip pop from a longer projectile whoosh | Astra |
 | **7** | Bw Wrap | Astra: reduce squelch and establish circular rhythm | Astra |
 | **7** | Rover Motor | Astra: soften sharp ticks and warm the whine | Astra |
 | **7.1** | Colossus Wake | Astra: sustain grinding strain before a relaxed release | Astra |
@@ -1026,6 +1025,7 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **–** | Ship Spray | nobody has judged it yet | computer |
 | **–** | Ship Warn | nobody has judged it yet | computer |
 | **–** | Ship Wheel | nobody has judged it yet | computer |
+| **–** | Whale Spit | not heard yet | computer |
 
 <details><summary>447 sounds that are good enough</summary>
 

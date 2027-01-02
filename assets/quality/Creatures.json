@@ -3715,6 +3715,65 @@
      "stamp": "604c90eb34c5"
     }
    ]
+  },
+  "Jellyfish": {
+   "class": "hero",
+   "picture": "Concept_Huge_Jellyfish_Sheet.png",
+   "box": [
+    0.03,
+    0,
+    0.57,
+    0.62
+   ],
+   "turn": 12,
+   "height": 1,
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 8.7,
+      "detail": 9.0,
+      "surface": 9.1,
+      "clean": 8.7
+     },
+     "faults": [
+      "The ribbons bend in corners between their five pieces where the sheet has soft waves, and the petticoats only glow once the light of the bulb is there"
+     ],
+     "stamp": "47d75a5b9585"
+    },
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 8.7,
+      "detail": 9.0,
+      "surface": 9.1,
+      "clean": 8.7
+     },
+     "faults": [
+      "The ribbons bend in corners between their five pieces where the sheet has soft waves, and the petticoats only glow once the light of the bulb is there"
+     ],
+     "stamp": "91f5ba790279"
+    },
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 8.7,
+      "detail": 9.0,
+      "surface": 9.1,
+      "clean": 8.7
+     },
+     "faults": [
+      "The ribbons bend in corners between their five pieces where the sheet has soft waves, and the petticoats only glow once the light of the bulb is there"
+     ],
+     "stamp": "2a9d46f67d7b"
+    }
+   ]
   }
  }
 }

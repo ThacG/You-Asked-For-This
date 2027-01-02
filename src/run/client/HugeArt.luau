@@ -171,6 +171,14 @@ function HugeArt.hang(rig: Rig, name: string, bend: CFrame?): CFrame
 	joint.frame = above * HugeArt.rest(rig, name) * (bend or CFrame.identity)
 	return joint.frame
 end
+-- A frame for a piece that lies along a way: +Z goes there, and its top is where back points while it stands upright. It turns evenly, without a jump when the way
+-- passes straight up.
+function HugeArt.lay(at: Vector3, way: Vector3, back: Vector3): CFrame
+	local w = if way.Magnitude > 1e-3 then way.Unit else Vector3.yAxis
+	local axis = Vector3.yAxis:Cross(w)
+	local up = if axis.Magnitude < 1e-3 then back else CFrame.fromAxisAngle(axis.Unit, math.acos(math.clamp(w.Y, -1, 1))):VectorToWorldSpace(back)
+	return CFrame.lookAlong(at, w, up) * CFrame.Angles(0, math.pi, 0)
+end
 -- Makes the pieces of a joint longer along its +Z, for a neck or a thread that reaches. Small changes are left out.
 function HugeArt.stretch(rig: Rig, name: string, longer: number)
 	local joint = rig.joints[name]

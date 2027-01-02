@@ -46,8 +46,29 @@ local function hydra(): any
 	return kind(order, joints)
 end
 
+-- The jellyfish of the sky: what hangs from it is only a few models, over and over.
+local function jellyfish(): any
+	local order = { "Bell", "Rim", "Lamp", "LampOff" }
+	local joints: { [string]: { any } } = { Bell = { V(0, 52, 0) }, Rim = { V(0, 48, 0), "Bell" }, Lamp = { V(0, 50, 0), "Bell" }, LampOff = { V(0, 50, 0), "Bell" } }
+	local function add(name: string, like: string)
+		table.insert(order, name)
+		joints[name] = { V(0, 0, 0), nil, if name ~= like then like else nil }
+	end
+	for i = 1, 6 do
+		for _, piece in { "A", "B", "C", "D", "E" } do -- each begins at its joint and goes to the front
+			add("Thread" .. i .. piece, "Thread1A")
+		end
+		add("Hook" .. i, "Hook1") -- its joint is in the middle of the grip
+	end
+	for i = 1, 5 do
+		add("Cord" .. i, "Cord1")
+	end
+	add("Cord6", "Cord6") -- the ball at the end of the chain
+	return kind(order, joints)
+end
+
 return {
-	Hydra = hydra(),
+	Hydra = hydra(), Jellyfish = jellyfish(),
 	Sandworm = kind( -- every collar is centred on itself, so that it can follow the one before it along a line
 		{ "Head", "Petal1", "Petal2", "Petal3", "Petal4", "Petal5", "Seg1", "Seg2", "Seg3", "Seg4", "Seg5", "Seg6", "Seg7", "Seg8", "Seg9", "Seg10", "Mound" },
 		{

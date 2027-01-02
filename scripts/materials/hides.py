@@ -4,20 +4,34 @@ They are finishes of their own, made known to the bake by add(), like the dough 
 model, which is half as big as the game: x to the side, y up, z to the front."""
 import numpy as np
 
-VERSION = 17
-NAMES = ("hide", "face", "rear", "paw", "belly", "throat", "muzzle", "quill", "shade", "frill", "ribbon", "yarn", "bulb")
+VERSION = 20
+NAMES = ("hide", "face", "rear", "paw", "belly", "throat", "muzzle", "quill", "shade", "frill", "ribbon", "plait", "yarn", "bulb")
 WANTED = {  # as in petals.py: what it should look like, and the field of the plain palette it borrows
     "sea": ("4A9492", "teal"), "seaD": ("3B7F80", "teal"), "buff": ("E6CDA2", "cream"), "buffD": ("CDAE80", "tan"), "maw": ("8E2F38", "darkred"), "lick": ("DB7078", "pink"),
     "combR": ("C9413B", "red"), "combO": ("EA7D22", "orange"), "combY": ("F1BE22", "yellow"), "combB": ("2F66C4", "blue"), "combP": ("8443B6", "violet"),
     "night": ("5577CC", "blue"), "wool": ("DCE2F0", "snow"), "pane": ("2B2434", "charcoal"), "rimgold": ("DDAA3C", "yellow"), "air": ("CFE9F4", "snow"),
-    "lampP": ("F08FA8", "pink"), "lampO": ("F7A56A", "orange"), "lilac2": ("B48AD0", "lilac"), "braid": ("D9A02A", "yellow"), "greyglass": ("A7A3AB", "stone"), "grip": ("8A4A32", "brick"), "sleep": ("4A2430", "darkred")}
+    "lampP": ("F08FA8", "pink"), "lampO": ("F7A56A", "orange"), "lilac2": ("B48AD0", "lilac"), "brassL": ("F2BE50", "yellow"), "braid": ("EDB235", "yellow"), "greyglass": ("A7A3AB", "stone"), "grip": ("8A4A32", "brick"), "sleep": ("4A2430", "darkred")}
 # Where the hydra is cream, in studs: its snout around the joint of a head (drawn at BIG), the underside of its tail, and its toes. The pieces are cut from the same numbers.
 BIG, HEAD = 1.2, (9, 36, 12)
 SNOUT = [((0, .35, 5.4), (2.75, 1.95, 3.1)), *[((s*1.75, -.1, 3.9), (1.9, 1.75, 2.6)) for s in (-1, 1)], *[((s*.95, 1.35, 7.2), (.85, .75, .95)) for s in (-1, 1)]]
 TOES = {}                                                                            # left side: front and back
 for who, z, big in (("F", 6, 1), ("B", -7, 1.1)):
     TOES[who] = [((11.8+3.5*big*np.sin(np.radians(-40+36*k)), 1.15, z+1.6+4*big*np.cos(np.radians(-40+36*k))), (1.25, 1.4, 1.4)) for k in range(4)]
-TOP, LOW, LOBES = 31.2, 23.3, 12                                                     # the shade of the lamp, in units of the model
+TOP, LOW, LOBES = 30.8, 23.3, 12                                                     # the shade of the lamp, in units of the model
+
+
+ROPE = .62                                                                           # how thick its braid is
+
+
+def lobe(a):
+    """1 in the middle of a lobe, 0 at the seam to the next."""
+    return np.abs(np.cos(np.asarray(a)*LOBES/2))**.62
+
+
+def edge(a):
+    """The edge of the shade at this angle from the front, in studs: how far out, and how high."""
+    s = lobe(a)
+    return 17.4*(.925+.075*s), 49-2.4*s
 
 
 def C(hexa):
@@ -113,8 +127,8 @@ def paint(colour, pos, family):
         t = np.clip((y-LOW)/(TOP-LOW), 0, 1)
         u = (a/(2*np.pi)*LOBES+.5) % 1-.5                                            # 0 in the middle of a lobe
         side = np.abs(u)*2
-        colour[:] = ramp(t, (0, "FFB25E"), (.16, "FFB774"), (.36, "FF9F8C"), (.58, "F583B4"), (.8, "DD6CCB"), (1, "C463D6"))
-        blend(colour, "FFE3A0", .62*np.exp(-((u/.27)**2+((t-.2)/.17)**2)))               # the lamp shines through
+        colour[:] = ramp(t, (0, "FFA26A"), (.18, "FFAC7C"), (.4, "FF9690"), (.62, "F47FB2"), (.82, "DF70CE"), (1, "C868DA"))
+        blend(colour, "FFDDA4", .5*np.exp(-((u/.27)**2+((t-.2)/.17)**2)))               # the lamp shines through
         blend(colour, "D9558F", .42*soft((side-.72)/.28)*np.clip(1.15-t, 0, 1))           # seams
         blend(colour, "FFD9C4", .3*np.exp(-((side-.9)/.05)**2)*np.clip(1.1-t, 0, 1))
         turn = np.cos(a-.6)*.5+.5
@@ -125,22 +139,37 @@ def paint(colour, pos, family):
         blend(colour, "FFF4DA", np.clip(spark*9-7.6, 0, 1)*.35)
     elif family == "frill":                                                          # its petticoats, seen from below: brightest beside the lamp
         r = np.hypot(x, z)
-        t = np.clip(r/8, 0, 1)
-        colour[:] = ramp(t, (0, "FFE9A4"), (.25, "FFD07E"), (.5, "FFAE62"), (.75, "F98E68"), (1, "EE7C86"))
+        t = np.clip(r/8.7, 0, 1)
+        colour[:] = ramp(t, (0, "FFE39A"), (.25, "FFCB78"), (.5, "FFAE62"), (.75, "FB9468"), (1, "F5868A"))
         pleat = pastry.noise(a*26/np.pi*3, r*.35, 6, 0)*.6+pastry.noise(a*60/np.pi*3, r*.5, 7, 0)*.4
         colour *= (.86+.27*pleat)[:, None]
-        f = (r/8*3.02) % 1                                                           # the shadow of the frill below
-        colour *= (1-.2*soft((f-.72)/.28))[:, None]
+        wave = .2*np.abs(np.sin(6*a))
+        for lip, wide in ((6.35+2*wave, .5), (4.4+1.5*wave, .45), (2.4, .3)):                          # the shadow under every petticoat
+            colour *= (1-.3*np.exp(-((r-lip)/wide)**2)*(r > lip-.06))[:, None]
+            colour += (255-colour)*(.35*np.exp(-((r-lip+.16)/.1)**2)*(r < lip))[:, None]
     elif family == "ribbon":
         weave = np.sin(x*62)*np.sin(z*62)
         colour *= (1+.075*weave)[:, None]
-        side = np.abs(np.abs(x)-.56)
-        stitch = (side < .035)*(np.sin(z*16) > -.35)
+        side = np.abs(np.abs(x)-.44)
+        stitch = (side < .03)*(np.sin(z*16) > -.35)
         blend(colour, "EBDCF6", stitch*.85)
         colour *= 1-.2*((side < .09) & ~(stitch > 0))[:, None]
     elif family == "yarn":
-        t = pastry.noise(np.arctan2(x-np.round(x/2)*2, z-np.round(z/2)*2)*7+x*19+z*17, y*1.2, 8)
-        colour *= (.74+.46*t)[:, None]
+        k = np.round(a/np.radians(15))*np.radians(15)                                # 24 tassels, each with its own threads
+        out, high = edge(k)
+        x, z, y = x-out/2*np.sin(k), z-out/2*np.cos(k), y-high/2
+        turn = np.arctan2(x, z)
+        t = .65*pastry.noise(np.cos(turn)*9+k*7, np.sin(turn)*9+y*.35, 8)+.35*pastry.noise(np.cos(turn)*17, np.sin(turn)*17+k*5, 3)
+        colour *= (.74+.5*t)[:, None]
+        colour *= (1-.35*np.exp(-((y+.8)/.07)**2))[:, None]
+    elif family == "plait":                                                          # strands that cross, drawn along the edge
+        out, high = edge(a)
+        up = np.arctan2(y-high/2, np.hypot(x, z)-out/2)
+        f = a*75/(2*np.pi)+.45*np.abs(up)/np.pi*2
+        d = np.abs(f-np.round(f))
+        colour *= (1-.42*np.exp(-(d/.09)**2))[:, None]
+        colour += (255-colour)*(.16*np.exp(-((d-.33)/.12)**2))[:, None]
+        colour *= (.9+.2*pastry.noise(f*9, up*2, 5))[:, None]
     elif family == "bulb":
         d = np.column_stack([x, y-y.mean(), z])
         d /= np.maximum(np.linalg.norm(d, axis=1), 1e-6)[:, None]

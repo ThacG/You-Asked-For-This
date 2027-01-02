@@ -67,12 +67,6 @@ local function along(at: Vector3, way: Vector3): CFrame -- a frame whose +Z look
 	local up = if math.abs(way.Unit.Y) > 0.98 then Vector3.xAxis else Vector3.yAxis
 	return CFrame.lookAlong(at, way, up) * CFrame.Angles(0, math.pi, 0)
 end
-local function laid(at: Vector3, way: Vector3, back: Vector3): CFrame -- a neck piece: +Z along the way, and its top where the back is once it stands upright. Turns evenly, without a jump when it passes straight up
-	local w = way.Unit
-	local axis = Vector3.yAxis:Cross(w)
-	local up = if axis.Magnitude < 1e-3 then back else CFrame.fromAxisAngle(axis.Unit, math.acos(math.clamp(w.Y, -1, 1))):VectorToWorldSpace(back)
-	return CFrame.lookAlong(at, w, up) * CFrame.Angles(0, math.pi, 0)
-end
 local function thump(at: Vector3, strength: number, far: number)
 	MoodController.Thump(math.clamp(strength * (1 - (workspace.CurrentCamera.CFrame.Position - at).Magnitude / far), 0, 1))
 end
@@ -227,7 +221,7 @@ function Hydra.draw(now: any, time: number, dt: number)
 		end
 		-- How far the neck has to turn on its way, so that its back ends at the back of the head.
 		local back = root:VectorToWorldSpace(-Vector3.zAxis)
-		local straight = laid(Vector3.zero, into, back)
+		local straight = HugeArt.lay(Vector3.zero, into, back)
 		local wants = straight:VectorToObjectSpace(top * 0.3 - front * 0.9)
 		local twist = head.twist or 0
 		twist += wrap(math.atan2(-wants.X, wants.Y) - twist) * (1 - math.exp(-6 * dt))
@@ -236,7 +230,7 @@ function Hydra.draw(now: any, time: number, dt: number)
 			local p, q = at((n - 1) / PIECES), at(n / PIECES)
 			local name = `Neck{i}{string.char(64 + n)}`
 			HugeArt.stretch(rig, name, (q - p).Magnitude / (NECK * scale))
-			HugeArt.set(rig, name, laid(p, if (q - p).Magnitude > 0.05 then q - p else Vector3.yAxis, back) * CFrame.Angles(0, 0, head.twist * (n - 0.5) / PIECES))
+			HugeArt.set(rig, name, HugeArt.lay(p, if (q - p).Magnitude > 0.05 then q - p else Vector3.yAxis, back) * CFrame.Angles(0, 0, head.twist * (n - 0.5) / PIECES))
 		end
 		if i == 4 then
 			if sleepsBlue and not ask and not knot and not sulks then

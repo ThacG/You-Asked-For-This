@@ -183,7 +183,49 @@ def hydra():
     return out
 
 
+RIBBON, BEADS = 6.5, 8.8                                                            # how long a piece of ribbon and a piece of chain is
+
+
+def strand(names, on, back, full, least=1):
+    """Pieces along a line from its lower end upwards. What is left over is shorter, and goes up into the bell. The rest is away."""
+    long = sum(math.dist(on(k / 20), on(k / 20 + .05)) for k in range(20))
+    each, out = max(full * least, long / len(names)), {}
+    for n, name in enumerate(names):
+        if n * each < long - .3:
+            p, q = on(1 - n * each / long), on(1 - min(1, (n + 1) * each / long))
+            out[name] = piece("Jellyfish", name, p, lay([b - a for a, b in zip(p, q)], back, math.dist(p, q) / full))
+        else:
+            out[name] = piece("Jellyfish", name, (4.5, 50.3, 0), shrunk())
+    return out
+
+
+def shrunk():
+    return [[.01, 0, 0, 0], [0, .01, 0, 0], [0, 0, .01, 0], [0, 0, 0, 1]]
+
+
+def jelly(high=(25, 26, 27, 26, 27, 26), ring=21):
+    """The jellyfish as src/run/client/HugeBodies/Jellyfish.luau draws it, with its handles pulled up a bit, and all of it set down on the lowest of them."""
+    out = {}
+    for i in THREADS:
+        a = -(i - .5) * math.pi / 3                                                     # its face looks out between two ribbons
+        o, s = (math.sin(a), 0, math.cos(a)), (math.cos(a), 0, -math.sin(a))
+        top, bar = [v * 13.4 + (49.2 if k == 1 else 0) for k, v in enumerate(o)], [v * ring + (high[i - 1] if k == 1 else 0) for k, v in enumerate(o)]
+        end = [bar[0], bar[1] + 3.85, bar[2]]
+        span = math.dist(top, end)
+        w = .12 * (1 if i in (1, 2, 3) else -1)
+        on = bent(top, [t + span * ((-.4 if k == 1 else 0) - .14 * o[k] + w * s[k]) for k, t in enumerate(top)], [t + span * ((.4 if k == 1 else 0) + .26 * o[k] - w * s[k]) for k, t in enumerate(end)], end)
+        out.update(strand([f"Thread{i}{n}" for n in RIBBONS], on, o, RIBBON, .7))
+        out[f"Hook{i}"] = piece("Jellyfish", f"Hook{i}", bar, turn(0, a, 0))
+    low = lambda t: [0, 50 - 15 * t, 4.3]
+    out.update(strand([f"Cord{i}" for i in range(1, 6)], low, [0, 0, 1], BEADS))
+    out["Cord6"] = piece("Jellyfish", "Cord6", low(1.05), turn(0, 0, 0))
+    out["LampOff"] = piece("Jellyfish", "LampOff", (4.5, 50.3, 0), shrunk())                                                         # it is lit
+    sink = [[1, 0, 0, 0], [0, 1, 0, -(min(high) - .45) / GROWN["Jellyfish"]], [0, 0, 1, 0], [0, 0, 0, 1]]
+    return {"Bell": sink, **{k: v if k == "LampOff" else mul(sink, v) for k, v in out.items()}}
+
+
 POSE = {
+    "Jellyfish": jelly(),
     "Hydra": hydra(),
     "Flytrap": stems(),
     "FlytrapVine": {"VineA": (0, PI / 2, 0, -3, .45, 0), "VineB": (0, PI / 2, 0, 0, .45, -3), "Flower": (0, 0, 0, -1.2, 1.5, -5.3), "Bud": (PI, 0, 0, 1.5, 1.4, -5.3)},
