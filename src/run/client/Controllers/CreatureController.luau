@@ -34,7 +34,7 @@ local CreatureController = {}
 type Piece = { part: BasePart, joint: string, offset: CFrame, size: Vector3 }
 type Pose = { [string]: number } -- angles in radians, distances in studs
 type Reach = { low: Vector3, size: Vector3, trunk: number, turn: CFrame }
-type Animal = { gold: { [BasePart]: Color3 }?, trace: Model?, over: number?, dim: boolean?, wide: number?,
+type Animal = { climb: boolean?, gold: { [BasePart]: Color3 }?, trace: Model?, over: number?, dim: boolean?, wide: number?,
 	scale: number, rage: boolean, model: Model, body: BasePart, kind: string, art: any, shimmer: number?, warning: BasePart?, torch: Torch?, stars: Fx.Stars?, steps: number, breath: number, pieces: { Piece }, at: CFrame, phase: number, clock: number, pose: Pose, since: number, mode: string, say: number, feather: Vector3, voice: AudioEmitter,
 	seed: number, near: number, freeze: number, heldAt: number, rig: Rigs.Rig?, tall: number, first: number, fade: number, -- for the rigs
 	run: AudioPlayer?, -- a long sound that stops when it stops
@@ -650,7 +650,10 @@ local function live(animal: Animal, before: string, feet: CFrame, speed: number)
 		animal.steps = steps
 		if speed > 1 and mode ~= "Air" then
 			local size = if animal.model:GetAttribute("Size") then animal.scale else 1 -- how big it is can be heard from afar
-			speak(animal, "Step", (if mode == "Chase" then 1 else 0.6) * math.clamp(size, 0.7, 1.6))
+			speak(animal, "Step", (if mode == "Chase" then 1 else 0.6) * math.clamp(size, 0.7, 1.6) * (if animal.climb then 1.6 else 1))
+			if animal.climb then -- on the stairs everybody hears it coming, also whoever else walks without a sound
+				Sfx.at(feet.Position, "ZombieStep", 0.5, 70, 0.8, "Creatures")
+			end
 			local heavy = (animal.art.heavy or (if size > 1.2 then 0.35 else 0)) * math.clamp(size, 0.5, 1.6)
 			if heavy > 0 then -- you feel it before you see it
 				MoodController.Thump(math.clamp(1 - (workspace.CurrentCamera.CFrame.Position - feet.Position).Magnitude / (45 * math.max(1, size)), 0, 1) * heavy)
@@ -868,6 +871,7 @@ local function draw(animal: Animal, dt: number)
 	local gone = animal.at.Position - before.Position
 	local speed = if mode == "Carried" or riding then 0 else (if rig then Vector3.new(gone.X, 0, gone.Z) else gone).Magnitude / math.max(dt, 1e-3)
 	animal.phase += if mode == "Carried" then dt * 13 else speed * dt * animal.art.pace / (if animal.model:GetAttribute("Size") then animal.scale else 1) -- long legs take slow steps
+	animal.climb = math.abs(gone.Y) > math.max(2 * dt, Vector3.new(gone.X, 0, gone.Z).Magnitude * 0.2) and mode ~= "Air" and mode ~= "Carried" and not riding
 	local pose = animal.pose
 	local ease = 1 - math.exp(-(if mode == "Startle" or mode == "Snap" then 40 elseif rig and (mode == "Windup" or mode == "Air" or mode == "Pop") then 26 else 16) * dt)
 	if not still or next(pose) == nil then -- a statue that arrives while somebody looks still needs its first pose

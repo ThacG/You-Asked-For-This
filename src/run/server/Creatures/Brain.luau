@@ -2,12 +2,13 @@
 -- What every creature shares: see and hear, remember, pick the best option and stay with it for a moment, walk.
 -- A creature only ever acts on what is in its memory, never on where players really are. Pure rules in map space.
 local Grid = require(script.Parent.Grid)
+local Upstairs = require(script.Parent.Parent.Upstairs)
 local Stimuli = require(script.Parent.Stimuli)
 
 local Brain = {}
 
-export type Person = { id: any, x: number, z: number, speed: number, crouched: boolean, unlit: boolean?, sprints: boolean?, quiet: number?, big: number?, it: boolean?, laced: boolean?, high: number?, lookX: number?, lookZ: number?, holds: boolean?, load: number?, hush: number? } -- hush: feet in water are heard no further than this, unless they run. speed is measured, not claimed. big: a huge head shows further, unless they duck. unlit: no torch, in the dark. quiet: how far their steps carry, 1 or less
-export type Known = { id: any, x: number, z: number, at: number, seen: boolean, gait: string, look: number?, holds: boolean? } -- the last thing noticed about someone. look: 1 when they look straight at it, -1 with their back to it
+export type Person = { id: any, x: number, z: number, speed: number, crouched: boolean, unlit: boolean?, sprints: boolean?, quiet: number?, big: number?, it: boolean?, laced: boolean?, high: number?, lookX: number?, lookZ: number?, holds: boolean?, load: number?, hush: number?, up: number? } -- up: how high the stairs or the floor are that they stand on, see Upstairs. hush: feet in water are heard no further than this, unless they run. speed is measured, not claimed. big: a huge head shows further, unless they duck. unlit: no torch, in the dark. quiet: how far their steps carry, 1 or less
+export type Known = { id: any, x: number, z: number, at: number, seen: boolean, gait: string, look: number?, holds: boolean?, up: number? } -- the last thing noticed about someone. look: 1 when they look straight at it, -1 with their back to it
 export type World = {
 	floor: Grid.Floor, now: number, people: { Person }, noises: Stimuli.List, crew: number,
 	food: { Grid.Point }, hides: { Grid.Point }, spots: { Grid.Point },
@@ -67,12 +68,19 @@ function Brain.footsteps(world: World)
 	for _, person in world.people do
 		local loud = Brain.Loud[Brain.gait(person)]
 		if loud then
-			Stimuli.add(world.noises, world.now, "Steps", person.x, person.z, if loud == Brain.Loud.Sprint then loud * (person.quiet or 1) else math.min(person.hush or math.huge, loud * (person.quiet or 1)), person.id, loud == Brain.Loud.Sprint)
+			Stimuli.add(world.noises, world.now, "Steps", person.x, person.z, if loud == Brain.Loud.Sprint then loud * (person.quiet or 1) else math.min(person.hush or math.huge, loud * (person.quiet or 1)), person.id, loud == Brain.Loud.Sprint, person.up)
 		end
 	end
 end
 
 function Brain.away(a: { x: number, z: number, [any]: any }, b: { x: number, z: number, [any]: any }): number
+	local up, other = a.up, b.up
+	if up or other then -- somebody a floor higher is out of reach, however close they are on the ground plan
+		local rise = math.abs((up or 0) - (other or 0))
+		if rise > Upstairs.Apart * math.max(1, a.size or 1, b.size or 1) then
+			return math.sqrt((a.x - b.x) ^ 2 + (a.z - b.z) ^ 2 + (rise * 2) ^ 2)
+		end
+	end
 	return math.sqrt((a.x - b.x) ^ 2 + (a.z - b.z) ^ 2)
 end
 
@@ -88,7 +96,11 @@ function Brain.sense(mind: Mind, world: World, senses: Senses): { Stimuli.Noise 
 	local others = {}
 	for _, noise in heard do
 		if noise.kind == "Steps" then
-			mind.known[noise.by] = { id = noise.by, x = noise.x, z = noise.z, at = world.now, seen = false, gait = if noise.sprint then "Sprint" else "Walk" }
+			local gone = mind.gone -- it gave up on them, see Siege
+			if gone and world.now < (gone[noise.by] or 0) then
+				continue
+			end
+			mind.known[noise.by] = { id = noise.by, x = noise.x, z = noise.z, up = noise.up, at = world.now, seen = false, gait = if noise.sprint then "Sprint" else "Walk" }
 		elseif noise.by ~= mind then
 			table.insert(others, noise)
 		end
@@ -98,7 +110,7 @@ function Brain.sense(mind: Mind, world: World, senses: Senses): { Stimuli.Noise 
 		-- On another storey somebody is as far away as they would be in one building, and only seen through the stairs.
 		local apart = Grid.Storey(person.z) - Grid.Storey(mind.z)
 		local dx, dz = person.x - mind.x, person.z - mind.z - apart * 400
-		local far = math.sqrt(dx * dx + dz * dz)
+		local far = if apart == 0 then Brain.away(mind, person) else math.sqrt(dx * dx + dz * dz)
 		-- Something that is after you and this close does not lose you because you duck or it turns its head.
 		local hot = mind.mode == "Chase" and mind.target == person.id and far < 14
 		local ducked = person.crouched and not hot
@@ -108,7 +120,7 @@ function Brain.sense(mind: Mind, world: World, senses: Senses): { Stimuli.Noise 
 		end
 		local inView = hot or far < 0.1 or (dx * lookX + dz * lookZ) / far >= senses.view
 		if (inView and Grid.sees(world.floor, mind, person, ducked)) or (apart == 0 and far <= senses.close and not Grid.hidden(world.floor, mind, person)) then
-			mind.known[person.id] = { id = person.id, x = person.x, z = person.z, at = world.now, seen = true, gait = Brain.gait(person), holds = person.holds, look = if person.lookX and person.lookZ then -(dx * person.lookX + dz * person.lookZ) / math.max(far, 0.1) else nil }
+			mind.known[person.id] = { id = person.id, x = person.x, z = person.z, up = person.up, at = world.now, seen = true, gait = Brain.gait(person), holds = person.holds, look = if person.lookX and person.lookZ then -(dx * person.lookX + dz * person.lookZ) / math.max(far, 0.1) else nil }
 		end
 	end
 	return others
@@ -169,6 +181,10 @@ function Brain.move(mind: Mind, dt: number)
 		local apart = Grid.Storey(goal.z) - Grid.Storey(mind.z)
 		local dx, dz = goal.x - mind.x, goal.z - mind.z - apart * 400
 		local far = math.sqrt(dx * dx + dz * dz)
+		local up, rise = mind.up or 0, (goal.up or 0) - (mind.up or 0)
+		if math.abs(rise) > far * 0.25 and math.abs(rise) > 0.3 then -- up or down some stairs, a little slower
+			left = math.min(left, mind.speed * dt * Upstairs.Pace)
+		end
 		if apart ~= 0 and far - 8 <= left then -- through the opening at the end of the stairs: from here on it is the next storey
 			local step = math.max(far - 8, 0)
 			mind.x += dx / math.max(far, 0.01) * step
@@ -180,13 +196,17 @@ function Brain.move(mind: Mind, dt: number)
 			mind.yaw = turn(mind.yaw, math.atan2(dx, dz), (mind.twist or 12) * dt)
 		end
 		if far <= left then
-			mind.x, mind.z = goal.x, goal.z
+			mind.x, mind.z, mind.up = goal.x, goal.z, goal.up
 			left -= far
 			mind.step += 1
 			goal = mind.way[mind.step]
 		else
 			mind.x += dx / far * left
 			mind.z += dz / far * left
+			if rise ~= 0 then
+				up += rise * left / far
+				mind.up = if up > 0.02 or goal.up then up else nil
+			end
 			left = 0
 		end
 	end

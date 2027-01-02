@@ -209,6 +209,15 @@ end
 SUITES.decks = function()
 	return load("tests/decks.luau")(load(`{SERVER}/Shop/Decks.luau`), load(`{RUN}/Furniture.luau`), load(`{SERVER}/Open/Field.luau`), load(layout), load("tests/walker.luau"))
 end
+for _, id in { "Supermarket", "Backrooms", "School", "Hospital", "Prison", "Mansion", "Station", "Hotel", "Museum", "Cavern", "Airport", "Pool", "Beach", "Forest", "Desert", "Graveyard", "Farm", "Castle", "City", "Circus", "Arctic", "Candyland", "Underwater", "Volcano", "Moon", "Jungle", "Zoo" } do -- does every hunter find a way to people upstairs, on roofs and in corners
+	SUITES[`routes-{string.lower(id)}`] = function()
+		local map = if id == "Supermarket" then load(layout) elseif load(`{SERVER}/Open/Lands.luau`).List[id] then load(`{SERVER}/Open/Field.luau`).of(id) else load(maze).of(id)
+		return load("tests/routes.luau")(load, map, id, 2)
+	end
+end
+SUITES.upstairs = function() -- hunters on stairs, upper floors and roofs: down again, broken houses, how many come up, and who cannot get there
+	return load("tests/upstairs.luau")(load)
+end
 SUITES.solid = function()
 	return load("tests/solid.luau")(load(`{SERVER}/Shop/Decks.luau`), load(`{RUN}/Furniture.luau`), load(`{SERVER}/Open/Field.luau`), load(`{SERVER}/Open/Lands.luau`), load("tests/walker.luau"))
 end
@@ -1219,6 +1228,9 @@ later("pen", function(test) -- the red pen: which words fit, what they pay, and 
 	return test(theatre)
 end)
 later("pairs", function(test) -- two words that change each other, with a made-up module in the place of the real one
+	return test(theatre, node("src/shared"))
+end)
+later("upstairs-server", function(test) -- the real CreatureService with people upstairs
 	return test(theatre, node("src/shared"))
 end)
 later("pairs-client", function(test)

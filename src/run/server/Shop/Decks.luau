@@ -1,6 +1,6 @@
 --!strict
 -- Floors above the ground inside one building: the keep of the castle, the two houses of the town people can enter, and the staff loft of
--- the supermarket. Hunters are planned on the ground and stay there, see docs/plans/DECKS.md. Pure rules, apart from Decks.fall.
+-- the supermarket. How hunters get up there is in Upstairs, see docs/plans/DECKS.md. Pure rules, apart from Decks.fall.
 -- A row is in the space of its model: the middle of its foot, looking along +Z. The solids themselves are in shared/OpenPieces.
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
@@ -89,7 +89,7 @@ function Decks.houses(plan: any): { Place }
 	return list
 end
 
--- Nothing on the ground lies under the steps or in a counter of a house. The planner only knows its walls.
+-- Nothing on the ground lies under the steps or in a counter of a house. The planner of the map only knows its walls.
 function Decks.clear(plan: any)
 	local all = places(plan)
 	for _, at in Decks.houses(plan) do

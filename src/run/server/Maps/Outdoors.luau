@@ -20,6 +20,7 @@ local Secrets = require(script.Parent.Parent.Backrooms.Secrets)
 local ShopDress = require(script.Parent.ShopDress)
 local SignBoard = require(script.Parent.SignBoard)
 local Signs = require(script.Parent.Parent.Signs)
+local Upstairs = require(script.Parent.Parent.Upstairs)
 local Soils = require(script.Parent.Parent.Open.Soils)
 local Streets = require(script.Parent.Streets)
 local Tomb = require(script.Parent.Tomb)
@@ -312,6 +313,12 @@ function Outdoors.Build(threshold: CFrame, seed: number, options: Options?, id: 
 		ShopDress.Put(home, kind, at)
 		if ready and DECKS[kind] then
 			block(home, "Deck", Vector3.new(0.3, DECKS[kind] * 2, DECKS[kind] * 2), at * CFrame.new(0, -0.05, 0) * CFrame.Angles(0, 0, math.pi / 2), Color3.fromHex("5C6270"), { Shape = Enum.PartType.Cylinder, Material = Enum.Material.DiamondPlate, CanCollide = false, CanQuery = false, CastShadow = false })
+		end
+		if row.h >= 4 then -- nothing walks on its stairs any more, see Upstairs
+			local middle = threshold:PointToObjectSpace(at.Position)
+			home:GetAttributeChangedSignal("Broken"):Once(function()
+				Upstairs.fall(plan, -middle.X, middle.Z)
+			end)
 		end
 		local upstairs = Decks.Rows[kind]
 		for _, lamp in if upstairs then upstairs.lamps else {} do

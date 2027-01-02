@@ -62,13 +62,16 @@ local function ground(mind: Mind, world: World): Grid.Floor
 end
 
 -- Its own floor: only what it can really reach from where it starts, so a staff room it cannot enter does not exist for it.
-function Dinosaur.floor(Layout: any, plan: any): Grid.Floor
+function Dinosaur.floor(Layout: any, plan: any, tall: number?): Grid.Floor
 	local floor = Grid.new(Layout, plan, Dinosaur.Body)
 	local found = Grid.search(floor, plan.hunter, math.huge)
 	for id = 1, #floor.blocked do
 		if not found.cost[id] then
 			floor.blocked[id] = true
 		end
+	end
+	if tall then -- it knows what a floor and a roof hide, but no stairs are wide enough
+		Grid.raise(floor, plan, Dinosaur.Body, tall)
 	end
 	return floor
 end
@@ -164,7 +167,7 @@ end
 local function search(mind: Mind, world: World, at: Grid.Point, seconds: number)
 	Brain.become(mind, world.now, "Search")
 	mind.until_ = world.now + seconds * Dinosaur.Natures[mind.nature].search
-	mind.checks = { { x = at.x, z = at.z } }
+	mind.checks = { { x = at.x, z = at.z, up = at.up } }
 	mind.hunger = math.max(mind.hunger, 0.35)
 	local near = {}
 	for _, list in { world.hides, world.spots } do -- hiding places first
@@ -299,7 +302,7 @@ function Dinosaur.think(mind: Mind, world: World)
 			if mode ~= "Stalk" then
 				mind.target, mind.chasing, mind.stuck, mind.stare = id, now, 0, 0
 			end
-			mind.lost = { x = (target :: Brain.Known).x, z = (target :: Brain.Known).z, at = now, dx = 0, dz = 0 }
+			mind.lost = { x = (target :: Brain.Known).x, z = (target :: Brain.Known).z, up = (target :: Brain.Known).up, at = now, dx = 0, dz = 0 }
 			mind.stare += if seen then 0.2 else 0
 			local sneaks = gap > Dinosaur.Pounce and (target :: Brain.Known).gait ~= "Sprint" and mind.stare < Dinosaur.Stare
 			if sneaks and (mode ~= "Stalk" or since < 16) then
@@ -335,7 +338,7 @@ function Dinosaur.think(mind: Mind, world: World)
 			if old and gone > 0.05 and gone < 1 and Grid.Storey(old.z) == Grid.Storey(z) then
 				dx, dz = old.dx * 0.5 + (x - old.x) / gone * 0.5, old.dz * 0.5 + (z - old.z) / gone * 0.5
 			end
-			mind.lost = { x = x, z = z, at = now, dx = dx, dz = dz }
+			mind.lost = { x = x, z = z, up = (target :: Brain.Known).up, at = now, dx = dx, dz = dz }
 		end
 		local far = gap
 		-- Standing on a crate or in a corner is no safe place: as close as it can get, it stretches its neck.
@@ -414,7 +417,7 @@ function Dinosaur.think(mind: Mind, world: World)
 			local new = mode ~= "Investigate"
 			if new or now >= mind.planAt then
 				mind.planAt = now + 0.8
-				mind.sound = { x = sound.x, z = sound.z }
+				mind.sound = { x = sound.x, z = sound.z, up = sound.up }
 				go(mind, world, mind.sound, eager(mind, world))
 				if new then
 					Brain.become(mind, now, "Investigate")
@@ -598,7 +601,7 @@ function Dinosaur.move(mind: Mind, world: World, dt: number)
 		else
 			mind.vx, mind.vz = 0, 0
 		end
-		mind.track = { id = prey.id, x = prey.x, z = prey.z }
+		mind.track = { id = prey.id, x = prey.x, z = prey.z, up = prey.up }
 	else
 		mind.track, mind.vx, mind.vz = nil, 0, 0
 	end

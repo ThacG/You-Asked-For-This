@@ -10,6 +10,7 @@ local Moves = require(script.Parent.Moves)
 local Loaf = require(script.Parent.Loaf)
 local Snow = require(script.Parent.Snow)
 local Tease = require(script.Parent.Tease)
+local Upstairs = require(script.Parent.Parent.Upstairs)
 local OWN = { Ginger = require(script.Parent.Ginger), Gnome = require(script.Parent.Gnome), Whirl = require(script.Parent.Whirl),
 	Octopus = require(script.Parent.Octopus), Frog = require(script.Parent.Frog), Granny = require(script.Parent.Granny),
 	Croc = require(script.Parent.Croc), Santa = require(script.Parent.Santa), Rat = require(script.Parent.Rat), Baby = require(script.Parent.Baby),
@@ -37,6 +38,30 @@ local function kind(mind: Mind): Kinds.Kind
 end
 local function free(mind: Mind): boolean -- needs no path
 	return mind.kind.walls or mind.kind.under or false
+end
+
+-- Up on some stairs, on an upper floor or in a small house there is no room to leap, charge or shoot, and a mark on the ground would be on the wrong floor.
+-- So whoever is up there only reaches out, like a zombie does.
+Hunter.Indoors = { way = "Swipe", reach = 4.6, warn = 0.7, jaw = 5, rest = 2.6, step = 4 }
+local HANDS = { Swipe = true, Flurry = true } :: { [string]: boolean }
+local function indoors(mind: Mind, world: World)
+	local up, row = (mind.up or 0) > Upstairs.High or mind.up ~= nil and not Grid.open(world.floor, mind.x, mind.z), mind.kind
+	if up and not mind.below and row.attack and not HANDS[row.attack.way] then
+		local new, attack = table.clone(row), table.clone(Hunter.Indoors) :: any
+		attack.why = row.attack.why
+		new.attack, new.keeps = attack, nil
+		mind.below, mind.kind = { row = row, here = new }, new
+	elseif not up and mind.below then
+		local below = mind.below
+		if row == below.here then
+			mind.kind = below.row
+		else -- somebody made it angry up there
+			local new = table.clone(row)
+			new.attack, new.keeps = below.row.attack, below.row.keeps
+			mind.kind = new
+		end
+		mind.below = nil
+	end
 end
 
 local function deep(world: World): number
@@ -86,13 +111,17 @@ function Hunter.anger(mind: Mind, warn: number, pace: number)
 end
 
 -- Its own floor: only what it can reach from where hunters start.
-function Hunter.floor(Layout: any, plan: any, body: number): Grid.Floor
+-- tall: how high it is. With that it also uses the stairs and roofs of single buildings, as far as it fits.
+function Hunter.floor(Layout: any, plan: any, body: number, tall: number?): Grid.Floor
 	local floor = Grid.new(Layout, plan, body)
 	local found = Grid.search(floor, plan.hunter, math.huge)
 	for id = 1, #floor.blocked do
 		if not found.cost[id] then
 			floor.blocked[id] = true
 		end
+	end
+	if tall then
+		Grid.raise(floor, plan, body, tall)
 	end
 	return floor
 end
@@ -112,10 +141,13 @@ local function outside(to: Grid.Point): Grid.Point
 end
 
 local function go(mind: Mind, world: World, to: Grid.Point, pace: number)
+	if mind.kind.under and to.up then
+		to = { x = to.x, z = to.z }
+	end
 	local path: { Grid.Point } = if free(mind) then { outside(to) } else Grid.path(world.floor, mind, outside(to)) or {}
 	for i = 1, #path - 1 do -- a corner of the way may not lie at the door either
 		local aside = outside(path[i])
-		if aside ~= path[i] and Grid.open(world.floor, aside.x, aside.z) then
+		if aside ~= path[i] and not path[i].up and Grid.open(world.floor, aside.x, aside.z) then
 			path[i] = aside
 		end
 	end
@@ -286,7 +318,7 @@ local function tattle(mind: Mind, world: World, noises: any)
 			end
 			if who then
 				mind.naughty[who.id] = now
-				mind.known[who.id] = { id = who.id, x = who.x, z = who.z, at = now, seen = false, gait = "Sprint" }
+				mind.known[who.id] = { id = who.id, x = who.x, z = who.z, up = who.up, at = now, seen = false, gait = "Sprint" }
 			end
 		end
 	end
@@ -331,7 +363,7 @@ local function notice(mind: Mind, world: World): (any, number)
 		local gap = Brain.away(mind, person)
 		local through = row.walls and gap < (if person.crouched then row.crouched else row.sight) * (world.sight or 1) -- walls do not stop its eyes either
 		if through or (row.knows and mind.mode == "Chase" and mind.target == person.id) then
-			known = { id = person.id, x = person.x, z = person.z, at = now, seen = true, gait = Brain.gait(person) }
+			known = { id = person.id, x = person.x, z = person.z, up = person.up, at = now, seen = true, gait = Brain.gait(person) }
 			mind.known[person.id] = known
 		end
 		if not known or now - known.at > 0.45 or now < (mind.bored[person.id] or 0) or (world.taken and world.taken[person.id] and not row.horde) then
@@ -441,6 +473,8 @@ function Hunter.think(mind: Mind, world: World)
 	if busy(mind, now) then
 		return
 	end
+	indoors(mind, world)
+	row = kind(mind)
 	if row.toyed and Tease.think(mind, world, function(short: number?)
 		leave(mind, world, short)
 	end) then
@@ -489,8 +523,8 @@ function Hunter.think(mind: Mind, world: World)
 		for _, person in world.people do
 			local gap = Brain.away(mind, person)
 			if gap < (if person.crouched then Hunter.Wake * 0.4 else Hunter.Wake) and Grid.sees(world.floor, mind, person) and Brain.away(person, CAPSULE) > Hunter.Stop + 4 then
-				mind.known[person.id] = { id = person.id, x = person.x, z = person.z, at = now, seen = true, gait = "Walk" }
-				mind.target, mind.lost = person.id, { x = person.x, z = person.z, at = now, dx = 0, dz = 0 }
+				mind.known[person.id] = { id = person.id, x = person.x, z = person.z, up = person.up, at = now, seen = true, gait = "Walk" }
+				mind.target, mind.lost = person.id, { x = person.x, z = person.z, up = person.up, at = now, dx = 0, dz = 0 }
 				face(mind, person)
 				Brain.become(mind, now, "Notice")
 				Brain.say(mind, "Spot", 60, world)
@@ -541,7 +575,7 @@ function Hunter.think(mind: Mind, world: World)
 		if row.pops then
 			vanish(mind, world)
 			return
-		elseif mode == "Won" and not row.horde and not row.splits then
+		elseif mode == "Won" and (not row.horde and not row.splits or (mind.up or 0) > Upstairs.High) then -- up there is no way round it, so one catch is enough
 			leave(mind, world)
 			return
 		end
@@ -573,7 +607,7 @@ function Hunter.think(mind: Mind, world: World)
 		if mode == "Track" then -- there you are
 			Brain.become(mind, now, "Chase")
 		elseif mode ~= "Chase" and mode ~= "Notice" then
-			mind.target, mind.lost = id, { x = target.x, z = target.z, at = now, dx = 0, dz = 0 }
+			mind.target, mind.lost = id, { x = target.x, z = target.z, up = target.up, at = now, dx = 0, dz = 0 }
 			if row.scans then -- it has to be sure first
 				Brain.stop(mind)
 				face(mind, target)
@@ -611,7 +645,7 @@ function Hunter.think(mind: Mind, world: World)
 			if old and gone > 0.05 and gone < 1 and Grid.Storey(old.z) == Grid.Storey(target.z) then -- going through to another storey is no leap
 				dx, dz = old.dx * 0.5 + (target.x - old.x) / gone * 0.5, old.dz * 0.5 + (target.z - old.z) / gone * 0.5
 			end
-			mind.target, mind.lost = id, { x = target.x, z = target.z, at = now, dx = dx, dz = dz }
+			mind.target, mind.lost = id, { x = target.x, z = target.z, up = target.up, at = now, dx = dx, dz = dz }
 		end
 		local attack = row.attack
 		local clear = free(mind) or Grid.sees(world.floor, mind, target)
@@ -625,7 +659,7 @@ function Hunter.think(mind: Mind, world: World)
 			end
 			return
 		end
-		if now - mind.chasing > row.patience * (if world.rage then 1.3 else 1) / (world.ease or 1) then
+		if now - mind.chasing > row.patience * (if (mind.up or 0) > Upstairs.High then 0.7 else 1) * (if world.rage then 1.3 else 1) / (world.ease or 1) then
 			mind.bored[id] = now + 8
 			if row.pops then
 				vanish(mind, world)
@@ -637,7 +671,7 @@ function Hunter.think(mind: Mind, world: World)
 		if now >= mind.planAt or Brain.arrived(mind) then
 			mind.planAt = now + 0.35
 			local close = KEEPS[attack.way] or row.keeps ~= nil
-			local fits = free(mind) or Grid.open(world.floor, mind.x, mind.z) -- it never waits halfway round a corner, half in the wall
+			local fits = free(mind) or mind.up ~= nil or Grid.open(world.floor, mind.x, mind.z) -- it never waits halfway round a corner, half in the wall
 			if close and fits and gap < (row.keeps or attack.near or 14) and clear then
 				Brain.stop(mind) -- near enough, it waits for its next turn
 			else
@@ -663,7 +697,7 @@ function Hunter.think(mind: Mind, world: World)
 				if Brain.away({ x = lost.x + lost.dx * 1.5, z = lost.z + lost.dz * 1.5 }, CAPSULE) < 24 then -- home, probably
 					lost.dx, lost.dz = 0, 0
 				end
-				local id = Grid.nearest(world.floor, lost.x + lost.dx * 1.5, lost.z + lost.dz * 1.5)
+				local id = Grid.nearest(world.floor, lost.x + lost.dx * 1.5, lost.z + lost.dz * 1.5, lost.up)
 				local guess = if id and not free(mind) then Grid.at(world.floor, id) else { x = lost.x + lost.dx * 1.5, z = lost.z + lost.dz * 1.5 }
 				Brain.become(mind, now, "Search")
 				mind.until_, mind.checks = now + 9 + 2 * deep(world), 2
@@ -684,7 +718,7 @@ function Hunter.think(mind: Mind, world: World)
 				table.remove(scent, 1)
 			end
 			local to = table.remove(scent, 1)
-			local id = Grid.nearest(world.floor, to.x, to.z)
+			local id = Grid.nearest(world.floor, to.x, to.z, to.up)
 			if Brain.away(to, CAPSULE) < Hunter.Door then
 				table.clear(scent)
 			elseif id then
@@ -713,7 +747,7 @@ function Hunter.think(mind: Mind, world: World)
 		if sound and Brain.away(sound, CAPSULE) >= 26 then
 			if mode ~= "Investigate" or now >= mind.planAt then
 				mind.planAt = now + 0.8
-				go(mind, world, { x = sound.x, z = sound.z }, mind.kind.roam * 1.6)
+				go(mind, world, { x = sound.x, z = sound.z, up = sound.up }, mind.kind.roam * 1.6)
 				if mode ~= "Investigate" then
 					Brain.become(mind, now, "Investigate")
 					Brain.say(mind, "Sniff", 30, world)
@@ -738,7 +772,7 @@ function Hunter.think(mind: Mind, world: World)
 			if mind.checks > 0 and now - mind.since > 2 then -- and a look round the next corner
 				mind.checks -= 1
 				local turn, off = mind.random:NextNumber(0, 6.28), mind.random:NextNumber(10, 26)
-				local id = Grid.nearest(world.floor, mind.x + math.sin(turn) * off, mind.z + math.cos(turn) * off)
+				local id = Grid.nearest(world.floor, mind.x + math.sin(turn) * off, mind.z + math.cos(turn) * off, mind.up)
 				if id then
 					go(mind, world, Grid.at(world.floor, id), mind.kind.roam * 1.4)
 				end
@@ -794,12 +828,10 @@ end
 
 local function creep(mind: Mind, world: World, pace: number, dt: number)
 	local x, z = mind.x + math.sin(mind.yaw) * pace * dt, mind.z + math.cos(mind.yaw) * pace * dt
-	if free(mind) or Grid.open(world.floor, x, z) then
+	if free(mind) then
 		mind.x, mind.z = x, z
-	elseif Grid.open(world.floor, x, mind.z) then
-		mind.x = x
-	elseif Grid.open(world.floor, mind.x, z) then
-		mind.z = z
+	elseif not Grid.tread(world.floor, mind, x, z) and not Grid.tread(world.floor, mind, x, mind.z) then
+		Grid.tread(world.floor, mind, mind.x, z)
 	end
 	mind.speed = pace
 end
@@ -1017,7 +1049,7 @@ function Hunter.move(mind: Mind, world: World, dt: number)
 		mind.scent = scent
 		local near = scent[#scent]
 		if not prey.crouched and (not near or Brain.away(near, prey) > 5) then
-			table.insert(scent, { x = prey.x, z = prey.z })
+			table.insert(scent, { x = prey.x, z = prey.z, up = prey.up })
 			if #scent > 40 then
 				table.remove(scent, 1)
 			end
@@ -1056,7 +1088,7 @@ function Hunter.move(mind: Mind, world: World, dt: number)
 			mind.high, mind.chasing, mind.planAt = 0, world.now, 0
 			mind.lost = { x = mind.x, z = mind.z, at = world.now, dx = 0, dz = 0 }
 			if prey then
-				mind.known[prey.id] = { id = prey.id, x = prey.x, z = prey.z, at = world.now, seen = true, gait = "Walk" }
+				mind.known[prey.id] = { id = prey.id, x = prey.x, z = prey.z, up = prey.up, at = world.now, seen = true, gait = "Walk" }
 			end
 			Brain.become(mind, world.now, "Chase")
 		end

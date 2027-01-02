@@ -189,6 +189,8 @@ A map can have more than one floor, upwards or downwards. How many is decided fo
 
 - The halls of the prison, station, school, hospital, mansion and hotel also have a gallery you can climb to.
 - Wide staircases join the floors. The signs say UPSTAIRS and DOWNSTAIRS. Monsters use them too, except the ones that stay outside.
+- Monsters of a person's size or a little more also use the doors, stairs and roofs of single buildings: the keep, the houses of the city, the loft, towers and huts. Two at most come up at once, slower than on the flat, and you hear every step. After a catch they leave.
+- Monsters that are too big for the door or the stairs wait a few steps away from it, or walk round the building. After 8 to 15 seconds they lose interest, and come back later. Nobody is bitten through a floor.
 - Loot, traps, special finds and jobs lie on every floor. What you have to fetch is on another floor in about one of three contracts for each extra floor.
 - When a giant or another very strong monster is written, the place has only its ground floor, because giants knock holes in roofs.
 - The clock starts with the way to the farthest corner and back, with slack: 240 to 360 seconds. Every extra floor adds 12%.

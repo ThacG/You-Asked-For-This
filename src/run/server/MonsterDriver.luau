@@ -5,6 +5,7 @@ local Shift = require(game:GetService("ReplicatedStorage").Run.MonsterShift)
 local GearRules = require(game:GetService("ReplicatedStorage").Run.GearRules)
 local Grid = require(script.Parent.Creatures.Grid)
 local Hunter = require(script.Parent.Creatures.Hunter)
+local Siege = require(script.Parent.Creatures.Siege)
 local Stimuli = require(script.Parent.Creatures.Stimuli)
 local Floor = require(script.Parent.Floor)
 local Body = require(script.Parent.Body)
@@ -59,7 +60,7 @@ local function protect(a: any, now: number)
 			if far > 85 then break end
 		end
 	end
-	if best then m.x, m.z = best.x, best.z end
+	if best then m.x, m.z, m.up = best.x, best.z, nil end
 	card.input, card.near, card.active, button = nil, nil, 0, nil
 end
 
@@ -69,9 +70,9 @@ local function strike(a: any, owner: Player, special: boolean)
 	for _, p in Players:GetPlayers() do
 		local root = Body.root(p)
 		if p == owner or not root or Capsule.Contains(root.Position) then continue end
-		local visible = false
+		local visible, up = false, nil
 		for _, person in a.world.people do
-			if person.id == p.UserId then visible = true break end
+			if person.id == p.UserId then visible, up = true, person.up break end
 		end
 		local papered = not visible and GearRules.papered(p, workspace:GetServerTimeNow()) -- a player sees the flock and may strike at it
 		if not visible and not papered then continue end
@@ -81,7 +82,8 @@ local function strike(a: any, owner: Player, special: boolean)
 		local facing = (dx * math.sin(m.yaw) + dz * math.cos(m.yaw)) / math.max(d, 0.01)
 		local reach = if special then (if card.kind == "Clown" then 10 else 24) else move.reach
 		local ping = if special then 0 else owner:GetNetworkPing()
-		local point = { x = x, z = z, id = p.UserId }
+		local point = { x = x, z = z, up = up, id = p.UserId }
+		if not Siege.touches(a.world.floor, m, point, a.scale) then continue end -- not through the floor of a house
 		if not Shift.hit(d, reach, ping, gap(x,z), Grid.sees(a.world.floor, m, point), if special then 1 else facing) then continue end
 		if not special and m.kind and not Hunter.contact(m, a.world.floor, point, reach + Shift.allowance(ping)) then continue end
 		if papered then -- it flies apart, and that was this blow
