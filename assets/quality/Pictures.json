@@ -4651,5 +4651,45 @@
    "clean": 8.8
   },
   "stamp": "8e841c3b7ff6"
+ },
+ "Concept_RunHUD_B.png": {
+  "kind": "screen",
+  "by": "Claude Code",
+  "faults": [
+   "The clock and ticket take a lot of the top on a phone"
+  ],
+  "change": [
+   "Smaller ticket in the real screen"
+  ],
+  "on": "2027-01-02",
+  "marks": {
+   "recognise": 9.0,
+   "brief": 9.0,
+   "style": 9.0,
+   "design": 9.0,
+   "build": 8.5,
+   "clean": 9.0
+  },
+  "stamp": "ee07bc648ede"
+ },
+ "Concept_RunTags_A.png": {
+  "kind": "screen",
+  "by": "Claude Code",
+  "faults": [
+   "The clock and ticket take a lot of the top on a phone"
+  ],
+  "change": [
+   "Smaller ticket in the real screen"
+  ],
+  "on": "2027-01-02",
+  "marks": {
+   "recognise": 9.0,
+   "brief": 9.0,
+   "style": 9.0,
+   "design": 9.0,
+   "build": 8.5,
+   "clean": 9.0
+  },
+  "stamp": "a3472557df18"
  }
 }

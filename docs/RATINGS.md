@@ -25,7 +25,7 @@ Everything in the game with its rating, worst first. Written by `scripts/quality
 | [Film](#film) | 1 | 8.0 | 1 | 0 | 0 |
 | [Sounds](#sounds) | 661 | 8.1 | 539 | 0 | 0 |
 | [Music](#music) | 27 | 8.0 | 26 | 0 | 0 |
-| [Concept art](#concept-art) | 250 | 9.0 | 250 | 0 | 0 |
+| [Concept art](#concept-art) | 252 | 9.0 | 252 | 0 | 0 |
 
 ## Make these again first
 
@@ -1801,6 +1801,8 @@ Pictures from before the gate are not listed. Every new one is rated before anyt
 | **8.9** | [Items Candyland](../assets/previews/Concept_Items_Candyland.png) | loose bubbles beside the bottle float and are left out | gate |
 | **8.9** | [Meet Places A](../assets/previews/Concept_Meet_Places_A.png) | The moon ball is a blob instead of a round ball | gate |
 | **8.9** | [Monster Shift A](../assets/previews/Concept_MonsterShift_A.png) | the red zone sits at the wrong end of the bar, in the game it is next to the door; the key on the red button says E, in the game it is the left mouse button | gate |
+| **8.9** | [Run HUD B](../assets/previews/Concept_RunHUD_B.png) | The clock and ticket take a lot of the top on a phone | gate |
+| **8.9** | [Run Tags A](../assets/previews/Concept_RunTags_A.png) | The clock and ticket take a lot of the top on a phone | gate |
 | **9** | [Airport A](../assets/previews/Concept_Airport_A.png) | the belts curve in free bends, in the game they are straight pieces and quarter turns; the workers are as tall as the belts, in the game a person is 5 studs | gate |
 | **9** | [Beach A](../assets/previews/Concept_Beach_A.png) | the lifeguard door sits above stairs, houses in the game need a door at ground level | gate |
 | **9** | [Cavern A](../assets/previews/Concept_Cavern_A.png) | tunnels have cut stone arches, natural mouths would look more like a cave | gate |

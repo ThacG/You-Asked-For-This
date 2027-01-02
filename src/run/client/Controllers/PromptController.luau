@@ -1,7 +1,8 @@
 --!strict
--- Every prompt in a run as a company tag with a keycap, after assets/previews/Concept_Prompt_Slots_A.jpg.
+-- Every prompt in a run as a pill of dark glass with a round key, translucent like Roblox's own (Thac, 2 January 2027). Holding fills the
+-- ring around the key. After assets/previews/Concept_RunTags_A.png.
 -- It only draws. The engine still decides which prompt shows and when it counts, and the server checks what it does.
--- The tags are on the screen and not in the world, so they stay sharp, never leave the screen and never lie on top of each other.
+-- The pills are on the screen and not in the world, so they stay sharp, never leave the screen and never lie on top of each other.
 local CollectionService = game:GetService("CollectionService")
 local Players = game:GetService("Players")
 local ProximityPromptService = game:GetService("ProximityPromptService")
@@ -23,11 +24,13 @@ local RunConfig = require(game:GetService("ReplicatedStorage"):WaitForChild("Run
 
 local PromptController = {}
 
-local HIGH, KEY, LEFT = 60, 42, 84 -- height of the tag, size of the key, where the words start
-local ACTION, OBJECT = 21, 14.5
+local HIGH, KEY, LEFT = 58, 40, 62 -- height of the pill, size of the key, where the words start
+local ACTION, OBJECT = 23, 14.5
+local GLASS, CLEAR = Color3.fromHex("0B1122"), 0.45 -- how much of the world shows through
 local GAP = 8 -- between tags of one thing
 
-type Card = { frame: Frame, scale: UIScale, wide: number, key: Hardware.Keycap, look: () -> (), stop: () -> () }
+type Key = { base: Frame, face: Frame, fill: (number) -> (), press: (boolean) -> () }
+type Card = { frame: Frame, scale: UIScale, wide: number, key: Key, look: () -> (), stop: () -> () }
 local gui: ScreenGui
 local cards: { [ProximityPrompt]: Card } = {}
 
@@ -46,18 +49,16 @@ end
 -- Letter, controller button or finger, whatever this player uses right now.
 local function label(face: Frame, prompt: ProximityPrompt)
 	face:ClearAllChildren()
-	Ui.make("UICorner", { CornerRadius = UDim.new(0, 6) }, face)
-	Ui.make("UIGradient", { Color = ColorSequence.new(Color3.new(1, 1, 1), Color3.new(0.72, 0.72, 0.72)), Rotation = 90 }, face)
 	local with = UserInputService.PreferredInput
 	local picture = if with == Enum.PreferredInput.Touch then "rbxasset://textures/ui/Controls/TouchTapIcon.png"
 		elseif with == Enum.PreferredInput.Gamepad then UserInputService:GetImageForKeyCode(prompt.GamepadKeyCode)
 		else ""
 	if picture ~= "" then
-		Ui.make("ImageLabel", { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromOffset(26, 28), BackgroundTransparency = 1, Image = picture, ImageColor3 = Kit.IVORY, ScaleType = Enum.ScaleType.Fit, ZIndex = 9 }, face)
+		Ui.make("ImageLabel", { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromOffset(25, 27), BackgroundTransparency = 1, Image = picture, ImageColor3 = Kit.WHITE, ScaleType = Enum.ScaleType.Fit, ZIndex = 9 }, face)
 		return
 	end
 	local letter = Keys.word(prompt.KeyboardKeyCode)
-	Ui.make("TextLabel", { Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1, Text = letter:upper(), TextSize = if #letter > 5 then 10 elseif #letter > 2 then 13 elseif #letter > 1 then 18 else 25, TextColor3 = Kit.IVORY, FontFace = Kit.HEAVY, ZIndex = 9, AutoLocalize = false }, face)
+	Ui.make("TextLabel", { Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1, Text = letter:upper(), TextSize = if #letter > 5 then 8 elseif #letter > 2 then 11 elseif #letter > 1 then 16 else 23, TextColor3 = Kit.WHITE, FontFace = Kit.COMIC, ZIndex = 9, AutoLocalize = false }, face)
 end
 
 -- Loot has its name in the colour of its rarity. Everything else stays as it is written.
@@ -74,7 +75,7 @@ local function colours(prompt: ProximityPrompt): (string?, any)
 		return nil, nil
 	end
 	local rest = prompt.ObjectText:sub(#plain + 1):gsub("[&<>]", { ["&"] = "&amp;", ["<"] = "&lt;", [">"] = "&gt;" })
-	return Mutations.rich(look.name, kind, list, true) .. rest, Items.rarity(kind)
+	return Mutations.rich(look.name, kind, list) .. rest, Items.rarity(kind)
 end
 
 local function anchor(prompt: ProximityPrompt): Vector3?
@@ -92,17 +93,48 @@ local function anchor(prompt: ProximityPrompt): Vector3?
 	return nil
 end
 
+-- A round key. The ring around it fills clockwise from the top while the key is held.
+local function round_(parent: Instance): Key
+	local base = Ui.make("Frame", { Name = "Key", Position = UDim2.fromOffset(11, 9), Size = UDim2.fromOffset(KEY, KEY), BackgroundTransparency = 1, ZIndex = 5 }, parent)
+	local face = Ui.make("Frame", { Name = "Face", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromScale(1, 1), BackgroundColor3 = Kit.WHITE, BackgroundTransparency = 0.88, ZIndex = 5 }, base)
+	Ui.make("UICorner", { CornerRadius = UDim.new(0.5, 0) }, face)
+	local track = Ui.make("Frame", { Name = "Track", Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1, ZIndex = 5 }, base)
+	Ui.make("UICorner", { CornerRadius = UDim.new(0.5, 0) }, track)
+	Ui.make("UIStroke", { Color = Kit.WHITE, Thickness = 2.5, Transparency = 0.35 }, track)
+	local halves = {}
+	for side = 0, 1 do -- the right half first, then the left one
+		local window = Ui.make("Frame", { Name = "Half", AnchorPoint = Vector2.new(side, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromOffset(KEY / 2 + 6, KEY + 12), BackgroundTransparency = 1, ClipsDescendants = true, Visible = false, ZIndex = 6 }, base)
+		local ring = Ui.make("Frame", { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(side, 0.5), Size = UDim2.fromOffset(KEY, KEY), BackgroundTransparency = 1, ZIndex = 6 }, window)
+		Ui.make("UICorner", { CornerRadius = UDim.new(0.5, 0) }, ring)
+		local line = Ui.make("UIStroke", { Color = Kit.MINT, Thickness = 4.5 }, ring)
+		halves[side] = Ui.make("UIGradient", { Transparency = NumberSequence.new({ NumberSequenceKeypoint.new(0, 0), NumberSequenceKeypoint.new(0.499, 0), NumberSequenceKeypoint.new(0.5, 1), NumberSequenceKeypoint.new(1, 1) }), Rotation = side * 180 }, line)
+	end
+	return {
+		base = base, face = face,
+		fill = function(share: number)
+			for side = 0, 1 do
+				halves[side].Parent.Parent.Parent.Visible = share > 0
+				halves[side].Rotation = math.clamp(share * 360, side * 180, side * 180 + 180)
+			end
+		end,
+		press = function(down: boolean)
+			face.Size = UDim2.fromScale(if down then 0.86 else 1, if down then 0.86 else 1)
+			face.BackgroundTransparency = if down then 0.6 else 0.88
+		end,
+	}
+end
+
 local function build(prompt: ProximityPrompt)
 	local frame = Ui.make("Frame", { Name = "Prompt", AnchorPoint = Vector2.new(0.5, 1), BackgroundTransparency = 1, Visible = false }, gui)
 	local scale = Ui.make("UIScale", {}, frame)
-	local tag = Hardware.tag(frame, 0, 0, 0, HIGH, 15, 5, 2)
-	tag.Size = UDim2.fromScale(1, 1)
-	Hardware.string(tag, 15)
-	Hardware.screw(tag, UDim2.new(1, -9, 0, 9), 8, 35)
-	Hardware.screw(tag, UDim2.new(1, -9, 1, -9), 8, -50)
-	local key = Hardware.keycap(tag, 29, 9, KEY, 5)
-	local action = Kit.text(tag, "", LEFT, 8, 0, 26, ACTION, Kit.CHARCOAL)
-	local object = Kit.text(tag, "", LEFT, 33, 0, 18, OBJECT, Kit.SLATE, nil, Kit.BOLD)
+	local tag = Ui.make("Frame", { Name = "Glass", Size = UDim2.fromScale(1, 1), BackgroundColor3 = GLASS, BackgroundTransparency = CLEAR }, frame)
+	Ui.make("UICorner", { CornerRadius = UDim.new(0, 17) }, tag)
+	local key = round_(tag)
+	local action = Kit.text(tag, "", LEFT, 24, 0, 27, ACTION, Kit.WHITE, nil, Kit.COMIC)
+	local object = Kit.text(tag, "", LEFT, 7, 0, 18, OBJECT, Color3.fromHex("DCE3EE"), nil, Kit.PLAIN)
+	for _, words in { action, object } do -- readable in front of a bright wall too
+		Ui.make("UIStroke", { Color = GLASS, Thickness = 1.5, Transparency = 0.35 }, words)
+	end
 	action.ZIndex, object.ZIndex = 5, 5
 	local pips = Ui.make("Frame", { Name = "Rarity", BackgroundTransparency = 1, ZIndex = 5 }, tag)
 
@@ -114,8 +146,8 @@ local function build(prompt: ProximityPrompt)
 		turn += 1
 		local mine = turn
 		local rich, rarity = colours(prompt)
-		local start = wide(first, Kit.HEAVY, ACTION)
-		local room = math.max(start + (if rarity then 14 + rarity.rank * 11 else 0), wide(second, Kit.BOLD, OBJECT), 60) -- waits the first time
+		local start = wide(second, Kit.PLAIN, OBJECT)
+		local room = math.max(start + (if rarity then 14 + rarity.rank * 11 else 0), wide(first, Kit.COMIC, ACTION), 50) -- waits the first time
 		if stopped or mine ~= turn then
 			return
 		end
@@ -123,11 +155,11 @@ local function build(prompt: ProximityPrompt)
 		action.Text, object.Text = first, rich or second
 		pips:ClearAllChildren()
 		if rarity then
-			Hardware.pips(pips, LEFT + start + 11, 21, rarity.rank, Items.ink(rarity.color), 7)
+			Hardware.pips(pips, LEFT + start + 11, 16, rarity.rank, rarity.color, 7)
 		end
-		action.Size, object.Size = UDim2.fromOffset(room + 6, 26), UDim2.fromOffset(room + 6, 18)
-		action.Position = UDim2.fromOffset(LEFT, if second == "" then 17 else 8)
-		card.wide = LEFT + room + 26
+		action.Size, object.Size = UDim2.fromOffset(room + 6, 27), UDim2.fromOffset(room + 6, 18)
+		action.Position = UDim2.fromOffset(LEFT, if second == "" then 16 else 24)
+		card.wide = LEFT + room + 18
 		frame.Size = UDim2.fromOffset(card.wide, HIGH)
 	end
 
@@ -247,8 +279,8 @@ local function place()
 				table.insert(list, row)
 			end
 			if fresh and not Ui.calm() then
-				card.key.base.Position = UDim2.fromOffset(29, 1) -- the key drops into its place
-				TweenService:Create(card.key.base, TweenInfo.new(0.2, Enum.EasingStyle.Back, Enum.EasingDirection.Out), { Position = UDim2.fromOffset(29, 9) }):Play()
+				card.key.base.Position = UDim2.fromOffset(11, 1) -- the key drops into its place
+				TweenService:Create(card.key.base, TweenInfo.new(0.2, Enum.EasingStyle.Back, Enum.EasingDirection.Out), { Position = UDim2.fromOffset(11, 9) }):Play()
 			end
 		end
 	end
