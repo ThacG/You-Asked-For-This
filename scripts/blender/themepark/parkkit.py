@@ -25,7 +25,7 @@ RB, RBD, RBL = tone3("prd", "pboard")         # red paint on boards
 CB, CBD, CBL = tone3("pcr", "pboard")
 YB, YBD, YBL = tone3("pye", "pboard")
 TB, TBD, TBL = tone3("pte", "pboard")
-WB, WBD, WBL = tone3("pwh", "pboard")         # the white posts of the coaster
+WB, WBD, WBL = tone3("pwh", "pwhite")         # the white posts of the coaster
 RT, RTD, RTL = tone3("prd", "ptin")           # roofs of tin
 CT, CTD, CTL = tone3("pcr", "ptin")
 RC_, RCD_, RCL_ = tone3("prd", "qcanvas")     # striped canvas
@@ -46,7 +46,7 @@ HID, HIDD, HIDL = tone3("prd", "phide")       # red leather
 DK = "pdk:piron"
 GOLD, GOLDD, GOLDL = QB, QBD, QBL             # brass
 GIF, GIFD, GIFL = GI, GID, GIL                # thin brass
-LAMPM = "g_warm"
+LAMPM, CORE, SHELL = "g_warm", "g_core", "g_shell"          # a bulb is pale in the middle and orange around it. SHELL is milky glass around a core
 FRONT = Vector((0, -1, 0))
 
 
@@ -73,7 +73,7 @@ def lampq(p, r=.34, look=(0, -1, 0), n=6, cup=None):
     e = [math.degrees(v) for v in Vector(look).to_track_quat("Z", "Y").to_euler()]
     if cup:
         lathe([(r * 1.5, -.02), (r * 1.4, r * .28), (r * .9, r * .28)], cup, p, e, n=n, angle=50)
-    lathe([(r * .82, 0), (r, r * .62), (r * .6, r * 1.28), (0, r * 1.5)] if n > 6 else [(r, 0), (r * .92, r * .8), (0, r * 1.4)], LAMPM, p, e, n=n, angle=85)
+    lathe([(r * .82, 0), (r, r * .5), (r * .66, r * 1.12), (0, r * 1.5)] if n > 6 else [(r, 0), (r * .68, r * .95), (0, r * 1.4)], [LAMPM, LAMPM, CORE][-3 if n > 6 else -2:], p, e, n=n, angle=85)
 
 
 def lamps(a, b, n, r=.34, look=(0, -1, 0), cup=None, ends=True):
@@ -299,7 +299,7 @@ def headlamp(r=.45, deep=.3, rim=GOLD, n=12):
     """A round lamp at the origin that looks to the front."""
     with at((0, 0, 0), (90, 0, 0)):
         lathe([(r * .7, -deep * 1.4), (r * 1.18, -.05), (r * 1.22, deep * .45), (r * 1.08, deep * .75), (r * .95, deep * .55)], rim, n=n, angle=40)
-        lathe([(r * .97, deep * .5), (r * .8, deep * .9), (r * .4, deep * 1.25), (0, deep * 1.35)], LAMPM, n=n, angle=80)
+        lathe([(r * .97, deep * .5), (r * .8, deep * .9), (r * .4, deep * 1.25), (0, deep * 1.35)], [LAMPM, CORE, CORE], n=n, angle=80)
 
 
 def star5(r, m=GOLD, thick=.14, inner=.42, rot=0):
@@ -342,7 +342,8 @@ def lampglobe(p, r, foot=GOLD, neck=.5):
     """A big round lamp on a brass foot."""
     x, y, z = p
     lathe([(r * .95, 0), (r * .95, neck * .25), (r * .5, neck * .45), (r * .42, neck * .8), (r * .62, neck)], foot, p, n=12, angle=40)
-    lathe([(r * .5, neck), (r * .88, neck + r * .42), (r, neck + r * .95), (r * .84, neck + r * 1.45), (r * .45, neck + r * 1.82), (0, neck + r * 1.93)], LAMPM, p, n=14, angle=85)
+    lathe([(r * .5, neck), (r * .88, neck + r * .42), (r, neck + r * .95), (r * .84, neck + r * 1.45), (r * .45, neck + r * 1.82), (0, neck + r * 1.93)], SHELL, p, n=14, angle=85)
+    lathe([(r * .2, neck), (r * .5, neck + r * .62), (r * .58, neck + r * .98), (r * .44, neck + r * 1.3), (0, neck + r * 1.5)], CORE, p, n=8, angle=85)
 
 
 def fern(p, L=1.6, n=6, a0=0, arc=360):

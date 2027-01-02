@@ -28,6 +28,21 @@
       "angular edge of the cockpit, less chipped than in the picture"
      ],
      "stamp": "68808a35d491"
+    },
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 8.8,
+      "detail": 9.0,
+      "surface": 8.6,
+      "clean": 8.5
+     },
+     "faults": [
+      "angular edge of the cockpit, less chipped than in the picture"
+     ],
+     "stamp": "809d7f76cf94"
     }
    ]
   },
@@ -55,6 +70,21 @@
      },
      "faults": [
       "the grain on the white beams below is coarse, bolts are small"
+     ],
+     "stamp": "6d7af69c69b4"
+    },
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.2,
+      "match": 8.5,
+      "detail": 8.1,
+      "surface": 8.5,
+      "clean": 8.5
+     },
+     "faults": [
+      "bolts are small, the beams below are not in the picture"
      ],
      "stamp": "6d7af69c69b4"
     }
@@ -86,13 +116,28 @@
       "tapers less than in the picture, grain a little coarse"
      ],
      "stamp": "34e2b915e9e4"
+    },
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.1,
+      "match": 8.5,
+      "detail": 8.3,
+      "surface": 8.5,
+      "clean": 8.6
+     },
+     "faults": [
+      "tapers less than in the picture, no moss at the feet"
+     ],
+     "stamp": "34e2b915e9e4"
     }
    ]
   },
   "CoasterFrame": {
    "picture": "Concept_Park_Models1.png",
    "class": "small",
-   "most": 400,
+   "most": 760,
    "turn": -14,
    "box": [
     0.48438,
@@ -115,6 +160,21 @@
       "a tower of four sides where the picture shows one frame, grain a little coarse"
      ],
      "stamp": "a94508ae0a6c"
+    },
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.9,
+      "match": 8.4,
+      "detail": 8.4,
+      "surface": 8.6,
+      "clean": 8.7
+     },
+     "faults": [
+      "a tower of four sides where the picture shows one frame, chips in the paint are missing"
+     ],
+     "stamp": "8cf93eb7a454"
     }
    ]
   },
@@ -144,6 +204,21 @@
       "plain, without bolts"
      ],
      "stamp": "7f3cf2ac2fcb"
+    },
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.8,
+      "match": 8.6,
+      "detail": 8.0,
+      "surface": 8.5,
+      "clean": 8.4
+     },
+     "faults": [
+      "plain, without bolts"
+     ],
+     "stamp": "7f3cf2ac2fcb"
     }
    ]
   },
@@ -152,7 +227,7 @@
    "class": "normal",
    "most": 3000,
    "turn": -10,
-   "over": 0.6,
+   "over": 2.2,
    "box": [
     0.79688,
     0.28889,
@@ -160,6 +235,21 @@
     0.525
    ],
    "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.5,
+      "detail": 8.6,
+      "surface": 8.5,
+      "clean": 8.4
+     },
+     "faults": [
+      "the lamps hang beside the beam instead of over it, bare poles until the sign of the game is on them"
+     ],
+     "stamp": "405d2ee75bf8"
+    },
     {
      "on": "2027-01-02",
      "by": "Claude Code",
@@ -203,6 +293,21 @@
       "only a flat deck instead of a raised one, the canvas stains repeat"
      ],
      "stamp": "bb4933f45113"
+    },
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.2,
+      "detail": 8.6,
+      "surface": 8.5,
+      "clean": 8.5
+     },
+     "faults": [
+      "only a flat deck instead of a raised one, the canvas stains repeat"
+     ],
+     "stamp": "18837e291f58"
     }
    ]
   },
@@ -232,6 +337,21 @@
       "the red disc sits outside on the heads instead of in the middle of the axle, the steel is less rusty than in the picture"
      ],
      "stamp": "a02842c5cf0b"
+    },
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 8.9,
+      "detail": 9.4,
+      "surface": 9.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "the red disc sits outside on the heads instead of in the middle of the axle, the steel is less rusty than in the picture"
+     ],
+     "stamp": "1b451fec7335"
     }
    ]
   },
@@ -264,6 +384,21 @@
       "bulbs are hexagons close up, two rims instead of one so that cabins hang between them"
      ],
      "stamp": "c5865b6e16bd"
+    },
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.6,
+      "match": 8.9,
+      "detail": 8.8,
+      "surface": 8.6,
+      "clean": 8.6
+     },
+     "faults": [
+      "bulbs are hexagons close up, two rims instead of one so that cabins hang between them"
+     ],
+     "stamp": "ac3b3e76472b"
     }
    ]
   },
@@ -324,8 +459,24 @@
       "the roof is flatter than in the picture, tin stains repeat"
      ],
      "stamp": "03d3f825b617"
+    },
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.4,
+      "detail": 8.6,
+      "surface": 8.3,
+      "clean": 8.5
+     },
+     "faults": [
+      "the roof is flatter than in the picture, tin stains repeat"
+     ],
+     "stamp": "75e4d2dbfb2b"
     }
-   ]
+   ],
+   "over": 2.7
   },
   "BumperCar": {
    "picture": "Concept_Park_Models1.png",
@@ -354,6 +505,21 @@
       "fewer chips in the enamel than in the picture, lamps stand out further"
      ],
      "stamp": "b626766ff15f"
+    },
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.7,
+      "match": 9.0,
+      "detail": 9.2,
+      "surface": 8.8,
+      "clean": 8.9
+     },
+     "faults": [
+      "fewer chips in the enamel than in the picture, lamps stand out further"
+     ],
+     "stamp": "c7508258d179"
     }
    ]
   },
@@ -383,6 +549,21 @@
       "wider and flatter than in the picture because of the passage, turnstiles look small"
      ],
      "stamp": "bbce5b43b730"
+    },
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.3,
+      "match": 8.6,
+      "detail": 8.8,
+      "surface": 8.7,
+      "clean": 8.6
+     },
+     "faults": [
+      "wider and flatter than in the picture because of the passage, turnstiles look small"
+     ],
+     "stamp": "09723390b94a"
     }
    ]
   },
@@ -449,7 +630,7 @@
   "FlumeBase": {
    "picture": "Concept_Park_Models1.png",
    "class": "small",
-   "most": 400,
+   "most": 1400,
    "turn": -22,
    "box": [
     0.4375,
@@ -472,6 +653,21 @@
       "much lower than the trestle in the picture, as the height of 3 demands, and little detail within 400 triangles"
      ],
      "stamp": "27cf60206e26"
+    },
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.6,
+      "match": 8.2,
+      "detail": 8.5,
+      "surface": 8.6,
+      "clean": 8.6
+     },
+     "faults": [
+      "much lower than the trestle in the picture, because the trough is only 3 high there, and the wood is less orange"
+     ],
+     "stamp": "3a3cc9af7c7f"
     }
    ]
   },
@@ -531,6 +727,21 @@
       "the spout has ridges, the edge is thin while the plate is missing"
      ],
      "stamp": "3079ce8fe096"
+    },
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 8.5,
+      "detail": 8.6,
+      "surface": 8.4,
+      "clean": 8.5
+     },
+     "faults": [
+      "the spout has ridges, the edge is thin while the plate is missing"
+     ],
+     "stamp": "2c95dfb8f8be"
     }
    ]
   },
@@ -649,6 +860,21 @@
       "fewer chips in the enamel than in the picture, lamps stand out further"
      ],
      "stamp": "974fe48bc7c1"
+    },
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.7,
+      "match": 9.0,
+      "detail": 9.2,
+      "surface": 8.8,
+      "clean": 8.9
+     },
+     "faults": [
+      "fewer chips in the enamel than in the picture, lamps stand out further"
+     ],
+     "stamp": "42eb4fce430e"
     }
    ]
   },
@@ -679,6 +905,21 @@
       "fewer chips in the enamel than in the picture, lamps stand out further"
      ],
      "stamp": "90627089a377"
+    },
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.7,
+      "match": 9.0,
+      "detail": 9.2,
+      "surface": 8.8,
+      "clean": 8.9
+     },
+     "faults": [
+      "fewer chips in the enamel than in the picture, lamps stand out further"
+     ],
+     "stamp": "f493be255712"
     }
    ]
   },
@@ -709,6 +950,21 @@
       "fewer chips in the enamel than in the picture, lamps stand out further"
      ],
      "stamp": "aedaa3e053a6"
+    },
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.7,
+      "match": 9.0,
+      "detail": 9.2,
+      "surface": 8.8,
+      "clean": 8.9
+     },
+     "faults": [
+      "fewer chips in the enamel than in the picture, lamps stand out further"
+     ],
+     "stamp": "0fbeb39449ed"
     }
    ]
   },
@@ -739,6 +995,21 @@
       "fewer chips in the enamel than in the picture, lamps stand out further"
      ],
      "stamp": "92fadc1874fc"
+    },
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.7,
+      "match": 9.0,
+      "detail": 9.2,
+      "surface": 8.8,
+      "clean": 8.9
+     },
+     "faults": [
+      "fewer chips in the enamel than in the picture, lamps stand out further"
+     ],
+     "stamp": "fb24e0867724"
     }
    ]
   },
@@ -769,6 +1040,21 @@
       "fewer chips in the enamel than in the picture, lamps stand out further"
      ],
      "stamp": "c857c56b7413"
+    },
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.7,
+      "match": 9.0,
+      "detail": 9.2,
+      "surface": 8.8,
+      "clean": 8.9
+     },
+     "faults": [
+      "fewer chips in the enamel than in the picture, lamps stand out further"
+     ],
+     "stamp": "ecbcf6ec58e2"
     }
    ]
   },
@@ -799,13 +1085,28 @@
       "Wider and lower than the picture, because both openings have to be 15 wide. The tower is small, the curls are thin, the back is plain."
      ],
      "stamp": "ea1a5606f20c"
+    },
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.6,
+      "match": 8.6,
+      "detail": 9.1,
+      "surface": 8.9,
+      "clean": 9.0
+     },
+     "faults": [
+      "wider and lower than the picture, because both openings have to be 15 wide. The tower is small, the back is plain"
+     ],
+     "stamp": "b1e6a4447c3c"
     }
    ]
   },
   "GhostHall": {
    "picture": "Concept_Park_Models2.png",
    "class": "normal",
-   "most": 3000,
+   "most": 8000,
    "turn": 22,
    "box": [
     0.20156,
@@ -828,8 +1129,24 @@
       "The roof is flat, only 18 high over 40 deep, and the back is a plain wall of boards."
      ],
      "stamp": "3099bd7f72c4"
+    },
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.9,
+      "match": 8.4,
+      "detail": 8.8,
+      "surface": 8.6,
+      "clean": 8.7
+     },
+     "faults": [
+      "the roof is flat, only 18 high over 40 deep, and the painted ghosts are not in the picture of this model"
+     ],
+     "stamp": "f2df4fe05cec"
     }
-   ]
+   ],
+   "over": 1.15
   },
   "GhostCar": {
    "picture": "Concept_Park_Models2.png",
@@ -857,6 +1174,21 @@
       "The rust sits in round blotches, and the lamps are faceted."
      ],
      "stamp": "51bff6dcdfb6"
+    },
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.2,
+      "match": 8.8,
+      "detail": 8.7,
+      "surface": 8.5,
+      "clean": 8.5
+     },
+     "faults": [
+      "the rust sits in round blotches"
+     ],
+     "stamp": "d8ee7a165a4b"
     }
    ]
   },
@@ -915,6 +1247,21 @@
       "Far wider than in the picture, and the cloth of the roof has little wear."
      ],
      "stamp": "d88857b1546c"
+    },
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.2,
+      "match": 8.6,
+      "detail": 8.9,
+      "surface": 8.6,
+      "clean": 8.6
+     },
+     "faults": [
+      "far wider than in the picture, and the cloth of the roof has little wear"
+     ],
+     "stamp": "ef6a3257f061"
     }
    ]
   },
@@ -944,6 +1291,21 @@
       "The star is smaller than in the picture, and the cloth of the roof has little wear."
      ],
      "stamp": "66b6f908c9a3"
+    },
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.2,
+      "match": 8.6,
+      "detail": 8.9,
+      "surface": 8.6,
+      "clean": 8.6
+     },
+     "faults": [
+      "the star is smaller than in the picture, and the cloth of the roof has little wear"
+     ],
+     "stamp": "e58bc5fa07b7"
     }
    ]
   },
@@ -973,13 +1335,28 @@
       "The bell stands on top instead of hanging in the arch, and the hammer is small."
      ],
      "stamp": "9518a13b4d91"
+    },
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.8,
+      "match": 8.1,
+      "detail": 8.5,
+      "surface": 8.5,
+      "clean": 8.6
+     },
+     "faults": [
+      "the bell stands on top instead of hanging in the arch, and the hammer is small"
+     ],
+     "stamp": "d70a2979a4c5"
     }
    ]
   },
   "TinPyramid": {
    "picture": "Concept_Park_Models2.png",
    "class": "small",
-   "most": 800,
+   "most": 2100,
    "turn": 8,
    "box": [
     0.17344,
@@ -1002,6 +1379,21 @@
       "The tins have ten sides and show it, and the rust is blurred."
      ],
      "stamp": "2290d122a6c8"
+    },
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.2,
+      "match": 8.6,
+      "detail": 8.5,
+      "surface": 8.1,
+      "clean": 8.5
+     },
+     "faults": [
+      "greyer than the picture, the labels are hardly torn, and the ribs are soft"
+     ],
+     "stamp": "96901265f231"
     }
    ]
   },
@@ -1061,8 +1453,24 @@
       "Plain red without the shine and the wear of the picture."
      ],
      "stamp": "5980ad39f99e"
+    },
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.2,
+      "match": 8.5,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.6
+     },
+     "faults": [
+      "plain red without the shine and the wear of the picture"
+     ],
+     "stamp": "5980ad39f99e"
     }
-   ]
+   ],
+   "swims": true
   },
   "HeightBear": {
    "picture": "Concept_Park_Models2.png",
@@ -1125,7 +1533,7 @@
   "QueueRibbon": {
    "picture": "Concept_Park_Models2.png",
    "class": "small",
-   "most": 100,
+   "most": 300,
    "turn": 0,
    "hangs": true,
    "box": [
@@ -1149,8 +1557,24 @@
       "Three sides only and a flat sag, as the limit is 100 triangles."
      ],
      "stamp": "b2c75928f7f7"
+    },
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.1,
+      "match": 8.5,
+      "detail": 8.2,
+      "surface": 8.4,
+      "clean": 8.5
+     },
+     "faults": [
+      "sags less than in the picture because the posts stand 8 apart, and the velvet is plain"
+     ],
+     "stamp": "130b8ea6aa27"
     }
-   ]
+   ],
+   "swims": true
   },
   "RideLever": {
    "picture": "Concept_Park_Models2.png",
@@ -1178,13 +1602,28 @@
       "Lower and wider than the picture, with blotches of wear."
      ],
      "stamp": "35ea6d98f2ab"
+    },
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.6,
+      "match": 8.2,
+      "detail": 8.5,
+      "surface": 8.2,
+      "clean": 8.4
+     },
+     "faults": [
+      "lower and wider than the picture, with blotches of wear"
+     ],
+     "stamp": "35ea6d98f2ab"
     }
    ]
   },
   "RideLeverArm": {
    "picture": "Concept_Park_Models2.png",
    "class": "small",
-   "most": 300,
+   "most": 750,
    "turn": 60,
    "hangs": true,
    "box": [
@@ -1208,8 +1647,24 @@
       "A fork instead of the plain bar, so that it passes the sign pole."
      ],
      "stamp": "f9087ac91d2c"
+    },
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.7,
+      "match": 8.1,
+      "detail": 8.3,
+      "surface": 8.4,
+      "clean": 8.6
+     },
+     "faults": [
+      "a fork instead of the plain bar, so that it passes the sign pole"
+     ],
+     "stamp": "cc72ce77afd1"
     }
-   ]
+   ],
+   "swims": true
   },
   "SnackCart": {
    "picture": "Concept_Park_Models2.png",
@@ -1237,6 +1692,21 @@
       "The popcorn is coarse, and the brass is pale."
      ],
      "stamp": "d9acb09e9940"
+    },
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.3,
+      "match": 8.9,
+      "detail": 8.9,
+      "surface": 8.5,
+      "clean": 8.5
+     },
+     "faults": [
+      "the popcorn is coarse, and the brass is pale"
+     ],
+     "stamp": "ebf3996835a1"
     }
    ]
   },
@@ -1266,6 +1736,21 @@
       "Slimmer than in the picture, and the paint is hardly worn."
      ],
      "stamp": "90e5816f1646"
+    },
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.3,
+      "match": 8.8,
+      "detail": 8.5,
+      "surface": 8.6,
+      "clean": 8.6
+     },
+     "faults": [
+      "slimmer than in the picture, and the paint is hardly worn"
+     ],
+     "stamp": "cbfddd02fa38"
     }
    ]
   },
@@ -1295,6 +1780,145 @@
       "The blue is stronger than in the picture, and its grain is busy."
      ],
      "stamp": "49b3b49de8a8"
+    },
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.1,
+      "match": 8.8,
+      "detail": 8.8,
+      "surface": 8.5,
+      "clean": 8.6
+     },
+     "faults": [
+      "the blue is stronger than in the picture, and its grain is busy"
+     ],
+     "stamp": "c75200f27613"
+    }
+   ]
+  },
+  "SignRide": {
+   "picture": "Concept_Park_Models2.png",
+   "class": "small",
+   "most": 2400,
+   "turn": 16,
+   "hangs": true,
+   "swims": true,
+   "box": [
+    0.8625,
+    0.12778,
+    0.95,
+    0.24444
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.5,
+      "surface": 8.5,
+      "clean": 8.6
+     },
+     "faults": [
+      "a straight frame with bulbs where the picture has carved curls, and the sides are plain"
+     ],
+     "stamp": "b9715d376c85"
+    }
+   ]
+  },
+  "SignLong": {
+   "picture": "Concept_Park_Models2.png",
+   "class": "small",
+   "most": 1500,
+   "turn": 16,
+   "hangs": true,
+   "swims": true,
+   "box": [
+    0.8625,
+    0.12778,
+    0.95,
+    0.24444
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.4,
+      "surface": 8.5,
+      "clean": 8.6
+     },
+     "faults": [
+      "a straight frame with bulbs where the picture has carved curls, and the back is plain"
+     ],
+     "stamp": "59f5d862acd2"
+    }
+   ]
+  },
+  "SignPrize": {
+   "picture": "Concept_Park_Models2.png",
+   "class": "small",
+   "most": 1700,
+   "turn": 16,
+   "hangs": true,
+   "swims": true,
+   "box": [
+    0.8625,
+    0.12778,
+    0.95,
+    0.24444
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.4,
+      "surface": 8.5,
+      "clean": 8.6
+     },
+     "faults": [
+      "a straight frame with bulbs where the picture has carved curls, and the corners are small for its length"
+     ],
+     "stamp": "d305fe222186"
+    }
+   ]
+  },
+  "BellLamp": {
+   "picture": "Concept_Park_Models2.png",
+   "class": "small",
+   "most": 700,
+   "turn": 24,
+   "hangs": true,
+   "swims": true,
+   "box": [
+    0.70937,
+    0.675,
+    0.76562,
+    0.77778
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.8,
+      "match": 8.1,
+      "detail": 8.3,
+      "surface": 8.4,
+      "clean": 8.5
+     },
+     "faults": [
+      "the glass has corners close up, and the picture shows the globe of a street lamp instead of a lamp on a wall"
+     ],
+     "stamp": "5f8a795838ff"
     }
    ]
   }

@@ -116,7 +116,7 @@
   },
   "CoasterFrame": {
    "class": "small",
-   "most": 400,
+   "most": 760,
    "picture": "Concept_Park_Models1.png",
    "px": [
     620,
@@ -205,7 +205,7 @@
   },
   "FlumeBase": {
    "class": "small",
-   "most": 400,
+   "most": 1400,
    "picture": "Concept_Park_Models1.png",
    "px": [
     560,
@@ -283,7 +283,7 @@
   },
   "GhostHall": {
    "class": "normal",
-   "most": 3000
+   "most": 8000
   },
   "GhostCar": {
    "class": "small",
@@ -307,7 +307,7 @@
   },
   "TinPyramid": {
    "class": "small",
-   "most": 800
+   "most": 2100
   },
   "PlushBear": {
    "class": "small",
@@ -327,7 +327,7 @@
   },
   "QueueRibbon": {
    "class": "small",
-   "most": 100
+   "most": 300
   },
   "RideLever": {
    "class": "small",
@@ -335,7 +335,7 @@
   },
   "RideLeverArm": {
    "class": "small",
-   "most": 300
+   "most": 750
   },
   "SnackCart": {
    "class": "small",
@@ -348,6 +348,22 @@
   "InfoDesk": {
    "class": "normal",
    "most": 3000
+  },
+  "SignRide": {
+   "class": "small",
+   "most": 2400
+  },
+  "SignLong": {
+   "class": "small",
+   "most": 1500
+  },
+  "SignPrize": {
+   "class": "small",
+   "most": 1700
+  },
+  "BellLamp": {
+   "class": "small",
+   "most": 700
   },
   "BumperCar1": {
    "class": "hero",

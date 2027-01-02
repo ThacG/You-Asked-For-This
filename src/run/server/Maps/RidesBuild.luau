@@ -10,11 +10,18 @@ local Rides = require(ReplicatedStorage.Run.Rides)
 local ShopDress = require(script.Parent.ShopDress)
 local Vehicles = require(ReplicatedStorage.Run.Vehicles)
 
-local YELLOW, INK, WATER, CREAM, BULB = Color3.fromHex("F2B92C"), Color3.fromHex("1B2433"), Color3.fromHex("3E8FA0"), Color3.fromHex("FFF1D2"), Color3.fromHex("FFC86E")
+local YELLOW, BOARD, WATER, CREAM, BULB = Color3.fromHex("F2B92C"), Color3.fromHex("6E1C1E"), Color3.fromHex("3E8FA0"), Color3.fromHex("FFF1D2"), Color3.fromHex("FFB257")
+local GREEN = Color3.fromHex("24523F") -- cast iron, like the lamp posts
 local LOOSE = { CanCollide = false, CanTouch = false, CanQuery = false, CastShadow = false }
 local HIDDEN = { CanCollide = false, CanTouch = false, CanQuery = false, CastShadow = false, Transparency = 1 }
 local IRON, TIE = Color3.fromHex("6C6561"), Color3.fromHex("5F3F28") -- the rails of the ghost train
 local RAIL, TROUGH = 6.14, 12.23 -- how long the models of the track and of the trough are
+-- The golden frames around the words: which model, how big the whole is, and how much room it leaves for the words. Built by fair_signs.py.
+local FRAMES = {
+	Ride = { kind = "SignRide", wide = 12, high = 3.1, inner = { 10.9, 2.15 }, plain = { 11, 2.4 } },
+	Long = { kind = "SignLong", wide = 14, high = 2.45, inner = { 13, 1.68 }, plain = { 14, 2.4 } },
+	Prize = { kind = "SignPrize", wide = 18, high = 3, inner = { 16.9, 2.05 }, plain = { 18, 3 } },
+}
 local CARS = { "C9483E", "3F8FB5", "E8B24A", "5FA35A", "8C5CA8", "E07B39" }
 
 local RidesBuild = {}
@@ -57,14 +64,20 @@ function RidesBuild.build(parent: Folder, threshold: CFrame, feet: number, plan:
 		local light = Instance.new("PointLight")
 		light.Color, light.Range, light.Brightness, light.Shadows, light.Parent = BULB, range, bright or 1.2, false, bulb
 	end
-	local function sign(home: Instance, cf: CFrame, words: string, wide: number, high: number) -- can be read from both sides
-		local board = block(home, "RideSign", Vector3.new(wide, high, 0.4), cf, INK, LOOSE)
+	-- cf is the middle of the board. The words stay text, and can be read from both sides. Frames look along +Z.
+	local function sign(home: Instance, cf: CFrame, words: string, frame: { kind: string, wide: number, high: number, inner: { number }, plain: { number } })
+		local framed = ShopDress.Has(frame.kind)
+		local room = if framed then frame.inner else frame.plain
+		local board = block(home, "RideSign", Vector3.new(room[1], room[2], if framed then 0.3 else 0.4), cf, BOARD, if framed then HIDDEN else LOOSE)
+		if framed then
+			ShopDress.Put(home, frame.kind, cf * CFrame.new(0, -frame.high / 2, 0), nil, true)
+		end
 		for _, face in { Enum.NormalId.Front, Enum.NormalId.Back } do
 			local gui = Instance.new("SurfaceGui")
 			gui.Name, gui.Face, gui.PixelsPerStud, gui.SizingMode = "Sign", face, 30, Enum.SurfaceGuiSizingMode.PixelsPerStud
 			gui.LightInfluence, gui.MaxDistance, gui.Parent = 0, 170, board
 			local label = Instance.new("TextLabel")
-			label.Size, label.Position, label.BackgroundTransparency = UDim2.fromScale(0.9, 0.8), UDim2.fromScale(0.05, 0.1), 1
+			label.Size, label.Position, label.BackgroundTransparency = if framed then UDim2.fromScale(0.98, 0.96) else UDim2.fromScale(0.9, 0.8), if framed then UDim2.fromScale(0.01, 0.02) else UDim2.fromScale(0.05, 0.1), 1
 			label.Text, label.TextColor3, label.TextScaled, label.Parent = words, CREAM, true, gui
 			label.FontFace = Font.new("rbxasset://fonts/families/Bangers.json")
 		end
@@ -123,7 +136,7 @@ function RidesBuild.build(parent: Folder, threshold: CFrame, feet: number, plan:
 	for half = 0, 1 do
 		local cf = Rides.rails(base, track, half * track.long / 2 + Rides.Arch[1])
 		show(rails, "LowArch", cf * CFrame.new(0, -2.4, 0), { Transparency = 0.4 })
-		sign(rails, cf * CFrame.new(0, 10.5, -1.9), "HEADS DOWN", 14, 2.6)
+		sign(rails, cf * CFrame.new(0, 10.5, -1.66) * CFrame.Angles(0, math.pi, 0), "HEADS DOWN", FRAMES.Long) -- it looks at the train that comes
 	end
 	local train = folder("Train")
 	local cars = {}
@@ -263,7 +276,7 @@ function RidesBuild.build(parent: Folder, threshold: CFrame, feet: number, plan:
 					if n < count then
 						local mu, mv = one[1] + (one[3] - one[1]) * (n + 0.5) / count, one[2] + (one[4] - one[2]) * (n + 0.5) / count
 						local turned = if one[1] == one[3] then math.pi / 2 else 0
-						local cf = within(ride, queue[1] + mu, queue[2] + mv, 2.6) * CFrame.Angles(0, turned, 0)
+						local cf = within(ride, queue[1] + mu, queue[2] + mv, if ShopDress.Has("QueueRibbon") then 1.93 else 2.6) * CFrame.Angles(0, turned, 0)
 						for _, part in show(ribbons, "QueueRibbon", cf) do
 							if not ShopDress.Has("QueueRibbon") then
 								part.Size = Vector3.new(far / count, 0.7, 0.2)
@@ -275,8 +288,8 @@ function RidesBuild.build(parent: Folder, threshold: CFrame, feet: number, plan:
 			queues[i] = ribbons
 		end
 		local lever = ride.lever
-		sign(parent, within(ride, lever[1], lever[2] - 0.5, 9.5), Rides.Names[ride.kind], 11, 2.4)
-		block(parent, "SignPole", Vector3.new(0.5, 8.4, 0.5), within(ride, lever[1], lever[2] - 0.5, 4.2), INK, LOOSE)
+		sign(parent, within(ride, lever[1], lever[2] - 0.5, 9.5), Rides.Names[ride.kind], FRAMES.Ride)
+		block(parent, "SignPole", Vector3.new(0.5, 8.3, 0.5), within(ride, lever[1], lever[2] - 0.5, 4.15), GREEN, LOOSE)
 		lamp(parent, within(ride, lever[1], lever[2] + 2, 9), 24)
 	end
 	lamp(parent, within(wheel, 0, 9, 16), 46, 1.6)
@@ -289,10 +302,10 @@ function RidesBuild.build(parent: Folder, threshold: CFrame, feet: number, plan:
 		stand:SetAttribute("Stall", i)
 		stand:SetAttribute("Zero", within(stall, 0, 5.4, 4))
 		CollectionService:AddTag(stand, "RideTins")
-		sign(parent, within(stall, 0, 5.7, 13.5), if stall.prize == "Bear" then "WIN A BEAR" elseif stall.prize == "Balloon" then "WIN A BALLOON" else "WIN A SNACK", 14, 2.4)
+		sign(parent, within(stall, 0, 5.7, 13.5), if stall.prize == "Bear" then "WIN A BEAR" elseif stall.prize == "Balloon" then "WIN A BALLOON" else "WIN A SNACK", FRAMES.Long)
 		tins[i] = stand
 	end
-	sign(parent, within(park.vault, 0, 6.6, 15.5), "MAIN PRIZE", 18, 3)
+	sign(parent, within(park.vault, 0, 6.6, 15.5), "MAIN PRIZE", FRAMES.Prize)
 
 	return {
 		folder = parent, base = base, at = at, within = within, train = trainSeats, cars = cars, cabins = cabins, gondola = gondola, log = log, logs = logs, cups = cupSeats,

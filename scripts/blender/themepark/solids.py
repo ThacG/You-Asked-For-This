@@ -19,40 +19,44 @@ RideStation 30 18 15 8000 Fixed Wood B5342C
 CoasterTrain 7 11 6 8000 Fixed Metal C9483E
 CoasterTrack 8 6 3 400 Fixed Metal C9483E
 CoasterPost 4 4 14 800 Fixed Metal E8E2D2
-CoasterFrame 4 4 8 400 Fixed Metal E8E2D2
+CoasterFrame 4 4 8 760 Fixed Metal E8E2D2
 CoasterSkirt 8 10 3 400 Fixed Wood 7A4B34
 LowArch 16 3 12 3000 Fixed Wood E8B24A
 BumperHall 56 44 18 8000 Fixed Metal 2F6E7A
 BumperCar 6 8 6 5000 Firm Metal E8B24A
 FlumeLog 6 13 5 3000 Firm Wood 8A5A34
 FlumeTrough 8 12 5 800 Fixed Wood 7A4B34
-FlumeBase 10 12 3 400 Fixed Wood 6B4630
+FlumeBase 10 12 3 1400 Fixed Wood 6B4630
 FlumeRock 10 24 14 3000 Fixed Stone 7D7A74
 FlumePool 18 24 3 3000 Fixed Stone 8E8C88
 TeacupRide 34 34 9 8000 Fixed Wood E6C9A8
 TeaCup 6 6 4 1500 Firm Wood F1E6D2
 CupPlate 33 33 .3 800 Fixed Wood D98C6A
 GhostFront 40 10 26 8000 Fixed Wood 4A3E5C
-GhostHall 40 40 18 3000 Fixed Wood 33303E
+GhostHall 40 40 18 8000 Fixed Wood 33303E
 GhostCar 6 8 5 3000 Firm Metal 5E4B7A
 CardboardGhost 6 1 9 800 Light Wood F1EEE4
 PrizeStall 18 12 15 8000 Firm Wood C9483E
 GrandStall 26 14 18 8000 Fixed Wood C9483E
 PrizeBell 6 5 20 3000 Fixed Wood E8B24A
-TinPyramid 4 2 4 800 Light Metal B9C2C6
+TinPyramid 4 2 4 2100 Light Metal B9C2C6
 PlushBear 8 6 10 3000 Light Cloth B97A4A
 PrizeBalloon 3 3 7 500 Light Cloth D9503F
 HeightBear 4 2 8 1500 Firm Wood 9A6238
 QueuePost 1 1 4 500 Light Metal D9A93A
-QueueRibbon 8 .2 1 100 Light Cloth B5342C
+QueueRibbon 8 .6 1 300 Light Cloth B5342C
 RideLever 4 3 6 1500 Fixed Metal F2B92C
-RideLeverArm 1 1 4 300 Light Metal F2B92C
+RideLeverArm 1 1 4 750 Light Metal F2B92C
 SnackCart 9 6 11 3000 Firm Wood E8B24A
 BulbLamp 3 3 15 1500 Tall Metal 2F4A44
 InfoDesk 9 6 11 3000 Firm Wood 3F8FB5
+SignRide 12 1 3.1 2400 Light Wood 6E1C1E
+SignLong 14 1 2.5 1500 Light Wood 6E1C1E
+SignPrize 18 1 3 1700 Light Wood 6E1C1E
+BellLamp 2 2 2 700 Light Metal D9A93A
 """
 SMALL = {"WheelCabin", "CoasterTrack", "CoasterPost", "CoasterFrame", "CoasterSkirt", "FlumeLog", "FlumeTrough", "FlumeBase", "FlumeRock", "TeaCup", "GhostCar", "CardboardGhost",
-         "TinPyramid", "PlushBear", "PrizeBalloon", "HeightBear", "QueuePost", "QueueRibbon", "RideLever", "RideLeverArm", "SnackCart", "BulbLamp"}
+         "TinPyramid", "PlushBear", "PrizeBalloon", "HeightBear", "QueuePost", "QueueRibbon", "RideLever", "RideLeverArm", "SnackCart", "BulbLamp", "SignRide", "SignLong", "SignPrize", "BellLamp"}
 
 
 def box(u, v, low, high, w, d):
