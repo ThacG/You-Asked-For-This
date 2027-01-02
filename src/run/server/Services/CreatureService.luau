@@ -148,6 +148,7 @@ local function makeBody(name: string, tall: number, scale: number): (Model, any)
 	words.FontFace = Font.new("rbxasset://fonts/families/BuilderSans.json", Enum.FontWeight.ExtraBold)
 	local corner = Instance.new("UICorner")
 	corner.CornerRadius, corner.Parent = UDim.new(0.3, 0), words
+	bubble:AddTag("Speech") -- its look is made on the screen, see Sticker
 	words.Parent, bubble.Parent = bubble, body
 	return model, bubble
 end

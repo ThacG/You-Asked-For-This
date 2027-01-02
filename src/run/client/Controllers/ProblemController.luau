@@ -23,6 +23,7 @@ local Ui = require(Client:WaitForChild("Ui"))
 local State = require(Client:WaitForChild("State"))
 local Obey = require(script.Parent.Parent:WaitForChild("Obey"))
 local StormController = require(script.Parent:WaitForChild("StormController"))
+local Sticker = require(script.Parent.Parent:WaitForChild("Sticker"))
 
 local ProblemController = {}
 
@@ -147,6 +148,7 @@ local function bonds()
 				local label = Instance.new("TextLabel")
 				label.Size, label.TextScaled, label.Text = UDim2.fromScale(1, 1), true, "IT!"
 				label.BackgroundColor3, label.TextColor3, label.FontFace = Kit.YELLOW, Hardware.INK, Font.new("rbxasset://fonts/families/BuilderSans.json", Enum.FontWeight.ExtraBold)
+				Sticker.plain(label, Sticker.SUN)
 				label.Parent, gui.Parent, signs[who] = gui, root, gui
 			end
 		elseif sign then

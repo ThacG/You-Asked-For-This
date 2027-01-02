@@ -171,8 +171,9 @@ function Hardware.steel(parent: Instance, x: number, y: number, w: number, h: nu
 	Kit.box(parent, x - 2.5, y - 2.5, w + 5, h + 6, Hardware.INK, r + 2.5).Name = "Line"
 	local body = Kit.box(parent, x, y, w, h, Color3.fromHex("3B4AA0"), r)
 	shade(body, 1, 0.86)
-	local gleam = Kit.box(body, r, 3, math.min(54, w * 0.2), 4, Kit.WHITE, 2)
-	gleam.BackgroundTransparency = 0.45
+	if h > 40 then
+		Kit.box(body, r, 3, math.min(54, w * 0.2), 4, Kit.WHITE, 2).BackgroundTransparency = 0.45
+	end
 	return body
 end
 
@@ -391,7 +392,8 @@ function Hardware.bay(parent: Instance, name: string, size: number, act: () -> (
 	local hand = Hardware.hand(face, UDim2.fromScale(0.5, 0.52), math.min(size, tall) * 0.5, Color3.fromHex("3E9C88"))
 	local view = make("ViewportFrame", { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.new(1, -4, 1, -12), BackgroundTransparency = 1, Ambient = Color3.fromHex("C8C8C8"), LightColor = Kit.WHITE, LightDirection = Vector3.new(-1, -1.4, -0.8) }, face)
 	local marks = make("Frame", { Name = "Marks", Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1, ZIndex = 6 }, face)
-	local tag = Hardware.tag(base, if high then size - 48 else size / 2 - 22, if high then tall - 16 else size - 9, 46, 18, 6, 0, 1.5)
+	local tag = Hardware.tag(base, size - 45, tall - 17, 46, 18, 6, 0, 1.5)
+	tag.Rotation, tag.ZIndex = -6, 7
 	local price = Kit.text(tag, "", 9, 0, 35, 18, 14, Color3.fromHex("17694A"), Enum.TextXAlignment.Center)
 	price.ZIndex, price.TextTruncate = 5, Enum.TextTruncate.None
 	tag.Visible = false

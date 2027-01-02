@@ -53,8 +53,24 @@ return function(theatre: any, Shop: any): string
 	local white = { Lerp = function(a)
 		return a
 	end }
-	here.stand("src/lobby/client/Kit.luau", { MINT = "mint", YELLOW = "yellow", IVORY = white, gui = class("ScreenGui"), text = class("TextLabel") })
+	here.stand("src/lobby/client/Kit.luau", { MINT = "mint", YELLOW = "yellow", IVORY = white, gui = class("ScreenGui"), text = function(parent)
+		local words = class("TextLabel")()
+		words.Parent = parent
+		return words
+	end })
 	here.stand(client .. "Hardware.luau", { INK = white })
+	local function plate(parent: any): any
+		local all = class("Frame")()
+		all.Parent = parent
+		local face = class("Frame")()
+		face.Parent = all
+		return face
+	end
+	here.stand(client .. "Sticker.luau", { plate = plate, key = function(parent)
+		local words = class("TextLabel")()
+		words.Parent = plate(parent)
+		return words
+	end })
 	local Hands: any = { Jab = function()
 		hands += 1
 	end, Home = function(place)

@@ -121,6 +121,12 @@ function Sticker.sign(on: Instance, name: string, high: number, reach: number, w
 	return gui, line
 end
 
+-- Gives a label in the world chunky letters with a navy outline instead of a box.
+function Sticker.plain(label: TextLabel, color: Color3)
+	label.BackgroundTransparency, label.TextColor3, label.FontFace, label.TextStrokeTransparency = 1, color, Kit.COMIC, 1
+	make("UIStroke", { Color = NAVY, Thickness = 2.5, LineJoinMode = Enum.LineJoinMode.Round }, label)
+end
+
 -- Turns a plain label into a speech bubble: paper with a navy line around it and a point at the bottom. It may fill its whole board.
 function Sticker.bubble(label: TextLabel, color: Color3?)
 	if label:GetAttribute("Bubble") then
@@ -147,6 +153,29 @@ function Sticker.bubble(label: TextLabel, color: Color3?)
 	label.ZIndex = 2
 	tail(0.3, 0.73, NAVY, 1)
 	tail(0.24, 0.71, paper, 3)
+end
+
+-- Signs and bubbles that the server hangs on things.
+function Sticker.Start()
+	local Tags = game:GetService("CollectionService")
+	local function follow(tag: string, act: (TextLabel) -> ())
+		local function dress(board: Instance)
+			local label = board:FindFirstChildOfClass("TextLabel") or board:WaitForChild("Words", 10)
+			if label and label:IsA("TextLabel") then
+				act(label)
+			end
+		end
+		Tags:GetInstanceAddedSignal(tag):Connect(dress)
+		for _, board in Tags:GetTagged(tag) do
+			task.spawn(dress, board)
+		end
+	end
+	follow("Speech", function(label)
+		Sticker.bubble(label)
+	end)
+	follow("Signpost", function(label)
+		Sticker.plain(label, Sticker.SUN)
+	end)
 end
 
 return Sticker

@@ -21,6 +21,7 @@ local Poses = require(Client:WaitForChild("Poses"))
 local Props = require(Client:WaitForChild("Props"))
 local Sfx = require(Client:WaitForChild("Sfx"))
 local Ui = require(Client:WaitForChild("Ui"))
+local Sticker = require(script.Parent.Parent:WaitForChild("Sticker"))
 
 local WATER, FOAM, WET, GOLD = Color3.fromHex("5CC6C8"), Color3.fromHex("E4FBF7"), Color3.fromHex("2F5F5C"), Color3.fromHex("FFCA38")
 local AGAIN = 0.15 -- seconds without a jump until the next one counts as a new press
@@ -604,6 +605,7 @@ local function diver(part: Instance)
 	Ui.make("UICorner", { CornerRadius = UDim.new(0, 10) }, words)
 	Ui.make("UITextSizeConstraint", { MaxTextSize = math.floor(20 * Ui.text()) }, words)
 	Ui.make("UIPadding", { PaddingLeft = UDim.new(0, 10), PaddingRight = UDim.new(0, 10), PaddingTop = UDim.new(0, 6), PaddingBottom = UDim.new(0, 6) }, words)
+	Sticker.bubble(words)
 	gui.Adornee, gui.Parent = part, part
 	table.insert(made, gui)
 	divers[part] = { part = part, words = words, gui = gui, bubble = 0 }

@@ -72,6 +72,7 @@ return function(_: any, Field: any, theatre: any): string
 			here.stand(`{if name == "Ui" then "src/lobby/client/" else client}{name}.luau`, value)
 		end
 		local shown = here.make("Folder", "Marks", here.workspace)
+		here.stand(client .. "Sticker.luau", { bubble = function() end })
 		here.stand(client .. "Controllers/FindController.luau", { Mark = function(kind, at)
 			local part = here.make("Part", "Mark", shown)
 			part.Position = at

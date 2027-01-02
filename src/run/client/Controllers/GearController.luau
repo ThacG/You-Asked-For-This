@@ -14,6 +14,7 @@ local Gear = require(Common:WaitForChild("Gear"))
 local GearShow = require(Client:WaitForChild("GearShow"))
 local HandsController = require(script.Parent:WaitForChild("HandsController"))
 local Hardware = require(Client:WaitForChild("Hardware"))
+local Sticker = require(Client:WaitForChild("Sticker"))
 local HudController = require(script.Parent:WaitForChild("HudController"))
 local Keys = require(Common:WaitForChild("Client"):WaitForChild("Keys"))
 local Kit = require(Client:WaitForChild("Kit"))
@@ -29,7 +30,7 @@ local GearController = {}
 local me = Players.LocalPlayer
 local PADS = { Item1 = { Enum.KeyCode.ButtonL1, "L1" }, Item2 = { Enum.KeyCode.ButtonR1, "R1" }, Skill1 = { Enum.KeyCode.ButtonR2, "R2" }, Skill2 = { Enum.KeyCode.ButtonR3, "R3" } } :: { [string]: { any } }
 local SPREADS = { DeskFan = true, GlueBottle = true, InflatableBoss = true, Stamp = true } :: { [string]: boolean } -- these come down on a spot of the floor, so a ring shows how wide
-type Face = { base: Frame, key: TextLabel, count: TextLabel, shade: Frame, clock: TextLabel, button: TextButton }
+type Face = { base: Frame, key: TextLabel, count: TextLabel, shade: Frame, level: UIGradient, clock: TextLabel, button: TextButton }
 local faces: { [string]: Face } = {}
 local aiming: string?
 local asked: { [string]: number } = {} -- pressed here, no answer yet: until when the slot looks busy
@@ -346,7 +347,7 @@ end
 -- The slots -----------------------------------------------------------------------------------------------------------------------------
 
 local function label(parent: Instance, x: number, y: number, w: number, h: number, size: number, color: Color3): TextLabel
-	local item = Kit.text(parent, "", x, y, w, h, size, color, Enum.TextXAlignment.Center)
+	local item = Kit.text(parent, "", x, y, w, h, size, color, Enum.TextXAlignment.Center, Kit.COMIC)
 	item.ZIndex = 8
 	local stroke = Instance.new("UIStroke")
 	stroke.Color, stroke.Thickness, stroke.Parent = Hardware.INK, 2, item
@@ -355,9 +356,13 @@ end
 
 local function dress(slot: string, base: Frame): Face
 	local size = base.Size.X.Offset
-	local shade = Instance.new("Frame")
-	shade.Name, shade.AnchorPoint, shade.Position, shade.Size = "Wait", Vector2.new(0.5, 1), UDim2.new(0.5, 0, 1, -4), UDim2.fromOffset(size - 8, 0)
-	shade.BackgroundColor3, shade.BackgroundTransparency, shade.BorderSizePixel, shade.ZIndex, shade.Parent = Hardware.INK, 0.3, 0, 7, base
+	local round = slot:sub(1, 5) == "Skill"
+	local shade = Instance.new("Frame") -- it covers the whole sticker, and its gradient leaves open what has come back
+	shade.Name, shade.Size, shade.BackgroundColor3, shade.BorderSizePixel, shade.ZIndex, shade.Visible = "Wait", UDim2.fromScale(1, 1), Hardware.INK, 0, 7, false
+	local corner, level = Instance.new("UICorner"), Instance.new("UIGradient")
+	corner.CornerRadius, corner.Parent = UDim.new(0, if round then size / 2 else 9), shade
+	level.Name, level.Rotation, level.Parent = "Level", 90, shade
+	shade.Parent = base
 	local button = Instance.new("TextButton")
 	button.Name, button.Size, button.BackgroundTransparency, button.Text, button.ZIndex, button.Selectable, button.Parent = "Use", UDim2.fromScale(1, 1), 1, "", 9, false, base
 	button.InputBegan:Connect(function(input)
@@ -372,7 +377,15 @@ local function dress(slot: string, base: Frame): Face
 			end)
 		end
 	end)
-	return { base = base, shade = shade, button = button, key = label(base, -6, size - 12, size + 12, 15, 13, Kit.YELLOW), count = label(base, size - 20, -4, 24, 18, 15, Kit.IVORY), clock = label(base, 0, 0, size, size, 20, Kit.IVORY) }
+	local cap = Sticker.key(base, "", size / 2 - 9, size - 6, 18)
+	cap.ZIndex = 8
+	local dot = Sticker.plate(base, size - 13, -6, 19, 19, Hardware.INK, 10, 2, 0)
+	local count = label(dot, 0, 0, 19, 19, 14, Kit.WHITE)
+	for i, item in { cap, count } do
+		local holder = (item.Parent :: GuiObject).Parent :: GuiObject
+		holder.ZIndex = 7 + i
+	end
+	return { base = base, shade = shade, level = level, button = button, key = cap, count = count, clock = label(base, 0, 0, size, size - 4, 24, Kit.WHITE) }
 end
 
 local function draw()
@@ -390,11 +403,17 @@ local function draw()
 		local wait_, left = waits(slot), me:GetAttribute(Rules.leftName(slot))
 		local full = if row and grade then Gear.wait(row.id, me:GetAttribute((string.gsub(slot, "%d", "Grade%0"))) or 1) else 1
 		local share = if row then math.clamp(wait_ / math.max(full, 0.6), 0, 1) else 0
-		face.shade.Size = UDim2.new(0, face.shade.Size.X.Offset, 0, (base.Size.Y.Offset - 8) * share)
+		face.shade.Visible = share > 0.01
+		local open = math.clamp(1 - share, 0.001, 0.997)
+		face.level.Transparency = NumberSequence.new({ NumberSequenceKeypoint.new(0, 1), NumberSequenceKeypoint.new(open, 1), NumberSequenceKeypoint.new(open + 0.002, 0.3), NumberSequenceKeypoint.new(1, 0.3) })
 		face.clock.Text = if row and wait_ > 1 then tostring(math.ceil(wait_)) else ""
 		face.count.Text = if row and left then `{left}` else ""
+		;((face.count.Parent :: GuiObject).Parent :: GuiObject).Visible = face.count.Text ~= ""
 		local input = UserInputService.PreferredInput
 		face.key.Text = if not row or input == Enum.PreferredInput.Touch then "" elseif input == Enum.PreferredInput.Gamepad then `L2 {PADS[slot][2]}` else Keys.name("Key" .. slot)
+		local cap = (face.key.Parent :: GuiObject).Parent :: GuiObject -- as wide as its words
+		local wide = math.max(18, #face.key.Text * 9 + 8)
+		cap.Visible, cap.Size, cap.Position = face.key.Text ~= "", UDim2.fromOffset(wide, 18), UDim2.fromOffset((base.Size.X.Offset - wide) / 2, base.Size.Y.Offset - 6)
 		face.button.Visible = row ~= nil
 	end
 end

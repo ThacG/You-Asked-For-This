@@ -1,4 +1,5 @@
 --!strict
+local Http = game:GetService("HttpService")
 local Input = game:GetService("UserInputService")
 local Players = game:GetService("Players")
 local RunService = game:GetService("RunService")
@@ -11,12 +12,16 @@ local Controller = {}
 local folded = false
 local Run = game:GetService("ReplicatedStorage"):WaitForChild("Run")
 local RunConfig = require(Run:WaitForChild("RunConfig"))
+local RunText = require(Run:WaitForChild("RunText"))
 local Hardware = require(script.Parent.Parent:WaitForChild("Hardware"))
 local Ui = require(script.Parent.Parent:WaitForChild("Ui"))
+local Sticker = require(script.Parent.Parent:WaitForChild("Sticker"))
 local WIDE, ROW = 196, 24 -- of the small print at the side
 
 local bars: { BillboardGui } = {}
 
+-- The name of a monster and five bolts for its nerves, once it has lost some.
+local BOLTS = 5
 local function meter(model: Model)
 	local root = model.PrimaryPart or model:FindFirstChild("Body")
 	if not root or not root:IsA("BasePart") then
@@ -25,10 +30,22 @@ local function meter(model: Model)
 	local bar = Instance.new("BillboardGui")
 	local bubble = root:FindFirstChild("Bubble") -- what it says hangs over its head, and this right below
 	local high = if bubble and bubble:IsA("BillboardGui") then math.max(3.5, bubble.StudsOffset.Y - 1.3) else 3.5
-	bar.Name, bar.Size, bar.MaxDistance, bar.StudsOffset = "Nerve", UDim2.fromOffset(148, 22), 48, Vector3.yAxis * high
-	local words = Instance.new("TextLabel")
-	words.Size, words.TextSize, words.Font = UDim2.fromScale(1, 1), 13, Enum.Font.GothamBold
-	words.BackgroundColor3, words.TextColor3, words.Parent = Kit.CHARCOAL, Kit.YELLOW, bar
+	bar.Name, bar.Size, bar.MaxDistance, bar.StudsOffset = "Nerve", UDim2.fromOffset(200, 52), 60, Vector3.yAxis * high
+	bar.LightInfluence = 0
+	local name = RunText.name(model:GetAttribute("Creature") or model.Name):upper()
+	local words = Sticker.words(bar, name, 0, 0, 200, 26, 21, Sticker.RED, Enum.TextXAlignment.Center)
+	words.base.Rotation = -2
+	if bubble and bubble:IsA("BillboardGui") then -- while it talks there is only room for the bolts
+		local function room()
+			words.base.Visible = not bubble.Enabled
+		end
+		bubble:GetPropertyChangedSignal("Enabled"):Connect(room)
+		room()
+	end
+	local bolts = {}
+	for i = 1, BOLTS do
+		bolts[i] = { full = Sticker.icon(bar, "Bolt", UDim2.fromOffset(100 + (i - (BOLTS + 1) / 2) * 23, 38), 27), gone = Sticker.icon(bar, "Empty", UDim2.fromOffset(100 + (i - (BOLTS + 1) / 2) * 23, 38), 27) }
+	end
 	local function refresh()
 		local left, total = model:GetAttribute("Nerve"), model:GetAttribute("MaxNerve")
 		local down = model:GetAttribute("DownUntil")
@@ -36,7 +53,11 @@ local function meter(model: Model)
 		if not bar.Enabled then
 			return
 		end
-		words.Text = if down then "▼ OFF DUTY" elseif model:GetAttribute("Exposed") then `×2 NERVE {left}` else `NERVE {left}/{math.ceil(total)}`
+		words.set(if down then "OFF DUTY" elseif model:GetAttribute("Exposed") then "WIDE OPEN  ×2" else name, if down then Sticker.MINT elseif model:GetAttribute("Exposed") then Sticker.SUN else Sticker.RED)
+		local lit = math.ceil(math.clamp(left / math.max(total, 1), 0, 1) * BOLTS - 0.01)
+		for i, bolt in bolts do
+			bolt.full.Visible, bolt.gone.Visible = i <= lit, i > lit
+		end
 	end
 	for _, key in { "Nerve", "MaxNerve", "Exposed", "DownUntil" } do
 		model:GetAttributeChangedSignal(key):Connect(refresh)
@@ -124,6 +145,17 @@ local function walk(part: BasePart)
 	end)
 end
 
+-- Does the marker of the task point at this thing already? Then its own sign only shows close by, where the marker is gone.
+local function pointed(at: Vector3): boolean
+	local text = Players.LocalPlayer:GetAttribute("TaskGoals")
+	for _, goal in if type(text) == "string" then Http:JSONDecode(text) else {} do
+		if (Vector3.new(goal.x, goal.y, goal.z) - at).Magnitude < 7 then
+			return true
+		end
+	end
+	return false
+end
+
 local function mark(part: Instance)
 	if part:IsA("Model") and part:GetAttribute("Hunter") then
 		meter(part)
@@ -132,28 +164,32 @@ local function mark(part: Instance)
 	if not part:IsA("BasePart") or not part:GetAttribute("DepthLabel") then
 		return
 	end
-	local tag = Instance.new("BillboardGui")
-	tag.Name, tag.Size, tag.StudsOffset, tag.LightInfluence, tag.MaxDistance = "WorkTag", UDim2.fromOffset(135, 24), Vector3.yAxis * (part.Size.Y / 2 + 1.4), 0, RunConfig.LabelReach.Work
-	local label = Instance.new("TextLabel")
-	label.Size, label.Font, label.TextSize = UDim2.fromScale(1, 1), Enum.Font.GothamBold, 13
-	label.BackgroundColor3, label.TextColor3, label.Parent = Hardware.INK, Kit.YELLOW, tag
-	label.AutomaticSize, label.AnchorPoint, label.Position, label.Size = Enum.AutomaticSize.X, Vector2.new(0.5, 0), UDim2.fromScale(0.5, 0), UDim2.fromScale(0, 1)
-	Ui.make("UICorner", { CornerRadius = UDim.new(0, 6) }, label)
-	Ui.make("UIPadding", { PaddingLeft = UDim.new(0, 9), PaddingRight = UDim.new(0, 9) }, label)
+	local tag, line = Sticker.sign(part, "WorkTag", part.Size.Y / 2 + 1.6, RunConfig.LabelReach.Work, "", Sticker.SUN, 17)
+	local pinging = false
+	local function reach()
+		tag.AlwaysOnTop, tag.MaxDistance = pinging, if pinging then 2000 elseif pointed(part.Position) then 9 else RunConfig.LabelReach.Work
+	end
+	local link = Players.LocalPlayer:GetAttributeChangedSignal("TaskGoals"):Connect(reach)
+	tag.Destroying:Connect(function()
+		link:Disconnect()
+	end)
 	local function update()
 		local title = part:GetAttribute("DepthLabel")
 		tag.Enabled = title ~= nil
-		label.Text = "◆ " .. (title or "")
+		line.set(title or "")
 	end
 	update()
+	reach()
 	part:GetAttributeChangedSignal("DepthLabel"):Connect(update)
 	local function ping() -- for a moment it can be seen from everywhere, through walls too
 		local left = ((part:GetAttribute("Ping") or 0) :: number) - workspace:GetServerTimeNow()
 		if left > 0 then
-			tag.AlwaysOnTop, tag.MaxDistance = true, 2000
+			pinging = true
+			reach()
 			task.delay(left, function()
 				if ((part:GetAttribute("Ping") or 0) :: number) <= workspace:GetServerTimeNow() then
-					tag.AlwaysOnTop, tag.MaxDistance = false, RunConfig.LabelReach.Work
+					pinging = false
+					reach()
 				end
 			end)
 		end
@@ -167,7 +203,6 @@ local function mark(part: Instance)
 			Sfx.at(part.Position, "DuckQuack", 0.7, 125)
 		end)
 	end
-	tag.Parent = part
 end
 
 -- As large as the rest of the HUD on this screen, and as far down. Tags of things in the world stay clear of it, see PromptController.
@@ -175,7 +210,7 @@ end
 if Players.LocalPlayer then
 	Players.LocalPlayer:GetAttributeChangedSignal("GearFilm"):Connect(function()
 		for _, bar in bars do
-			bar.MaxDistance = if Players.LocalPlayer:GetAttribute("GearFilm") then 0.1 else 48
+			bar.MaxDistance = if Players.LocalPlayer:GetAttribute("GearFilm") then 0.1 else 60
 		end
 	end)
 end

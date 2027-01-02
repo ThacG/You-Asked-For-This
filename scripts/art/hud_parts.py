@@ -53,7 +53,7 @@ def pieces():
         yield name, cv2.resize(bleed(cut), (wide, round(h * wide / w)), interpolation=cv2.INTER_AREA)
 
 
-def ticket(w=300, h=56, k=3):
+def ticket(w=360, h=56, k=3):
     """The ticket under the clock, drawn here so that its teeth stay round at this size. k: pixels for one of the screen's. 8 of border all around."""
     big, pad = k * 4, 8
     W, H = (w + pad * 2) * big, (h + pad * 2) * big

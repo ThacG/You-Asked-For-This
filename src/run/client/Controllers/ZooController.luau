@@ -18,6 +18,7 @@ local Props = require(Client:WaitForChild("Props"))
 local Sfx = require(Client:WaitForChild("Sfx"))
 local Ui = require(Client:WaitForChild("Ui"))
 local Zoo = require(ReplicatedStorage.Run:WaitForChild("Zoo"))
+local Sticker = require(script.Parent.Parent:WaitForChild("Sticker"))
 
 local FAR = 230 -- studs. no animal moves further away than this
 local YELLOW, WATER, DUST, WET = Color3.fromHex("FFC933"), Color3.fromHex("8FD8E8"), Color3.fromHex("B9A57E"), Color3.fromHex("26343A")
@@ -529,6 +530,7 @@ local function talk(part: Instance)
 	Ui.make("UICorner", { CornerRadius = UDim.new(0, 10) }, words)
 	Ui.make("UITextSizeConstraint", { MaxTextSize = 20 }, words)
 	Ui.make("UIPadding", { PaddingLeft = UDim.new(0, 10), PaddingRight = UDim.new(0, 10), PaddingTop = UDim.new(0, 6), PaddingBottom = UDim.new(0, 6) }, words)
+	Sticker.bubble(words)
 	gui.Adornee, gui.Parent = part, part
 	table.insert(made, gui)
 	local function say()

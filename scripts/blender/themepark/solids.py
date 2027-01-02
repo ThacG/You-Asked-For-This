@@ -95,5 +95,11 @@ for line in rows.strip().splitlines():
 for name in ("BigWheel", "GhostHall", "BumperHall"):
     pieces[name]["square"] = True
 json.dump(pieces, open(HERE / "themepark.json", "w", encoding="utf-8", newline="\n"), indent=1)
-json.dump({"picture": PICTURE, "models": sheet}, open(HERE / "sheet.json", "w", encoding="utf-8", newline="\n"), indent=1)
+pixels = {PICTURE: [1280, 720]}
+for half in ("ride_sheet", "stall_sheet"):                   # the two halves of the park know which picture each model is built after
+    if (HERE / f"{half}.py").exists():
+        half = __import__(half)
+        sheet.update(half.models(sheet))
+        pixels[half.SHEET] = [1280, 720]
+json.dump({"picture": PICTURE, "pixels": pixels, "models": sheet}, open(HERE / "sheet.json", "w", encoding="utf-8", newline="\n"), indent=1)
 print(len(pieces), "pieces")

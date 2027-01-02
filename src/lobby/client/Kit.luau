@@ -36,38 +36,23 @@ function Kit.text(parent: Instance, words: string, x: number, y: number, w: numb
 	}, parent)
 end
 
-local function rivets(parent: Instance, inset: number, size: number)
-	for i, at in { { 0, 0 }, { 1, 0 }, { 0, 1 }, { 1, 1 } } do
-		local head = make("Frame", { Name = "Rivet", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.new(at[1], inset - at[1] * inset * 2, at[2], inset - at[2] * inset * 2), Size = UDim2.fromOffset(size, size), BackgroundColor3 = hex("8B959D") }, parent)
-		make("UICorner", { CornerRadius = UDim.new(0.5, 0) }, head)
-		make("UIStroke", { Color = Kit.INK, Thickness = 1 }, head)
-		make("Frame", { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.new(1, -2, 0, 1.5), Rotation = i * 40, BackgroundColor3 = Kit.INK }, head)
-	end
-end
-
--- A plate on a thick darker lip, with a dark outline and a screw in each corner. After assets/previews/Concept_Prompt_Slots_A.jpg.
+-- A plate on a thick darker lip, with a dark outline.
 function Kit.plate(parent: Instance, x: number, y: number, w: number, h: number, color: Color3): Frame
 	local base = Kit.box(parent, x, y, w, h, color:Lerp(Color3.new(), 0.55), 10)
 	local top = Kit.box(base, 0, 0, w, h - 6, color, 10)
 	top.Name = "Face"
 	make("UIStroke", { Color = Kit.INK, Thickness = 2.5 }, base)
 	make("UIGradient", { Color = ColorSequence.new(Kit.WHITE, Color3.new(0.93, 0.93, 0.93)), Rotation = 90 }, top)
-	if h >= 60 then
-		rivets(top, 10, 8)
-	end
 	return base
 end
 
 function Kit.button(parent: Instance, words: string, x: number, y: number, w: number, h: number, color: Color3, ink: Color3, size: number, act: () -> ()): TextButton
-	local base = Kit.box(parent, x, y, w, h, color:Lerp(Color3.new(), 0.5), 8)
+	local base = Kit.box(parent, x, y, w, h, color:Lerp(Color3.new(), 0.5), 12)
 	base.Name = if words == "" then "Button" else words
 	local face = make("TextButton", { Name = "Face", Size = UDim2.new(1, 0, 1, -6), BackgroundColor3 = color, Text = words, TextSize = size, TextColor3 = ink, FontFace = Kit.HEAVY, AutoButtonColor = true, TextTruncate = Enum.TextTruncate.AtEnd }, base)
-	make("UICorner", { CornerRadius = UDim.new(0, 8) }, face)
-	make("UIStroke", { Color = Kit.INK, Thickness = 2 }, base)
+	make("UICorner", { CornerRadius = UDim.new(0, 12) }, face)
+	make("UIStroke", { Color = Kit.INK, Thickness = 2.5 }, base)
 	make("UIGradient", { Color = ColorSequence.new(Kit.WHITE, Color3.new(0.88, 0.88, 0.88)), Rotation = 90 }, face)
-	if w >= 130 and h >= 48 then
-		rivets(face, 9, 7)
-	end
 	local function up()
 		face.Position = UDim2.new()
 	end

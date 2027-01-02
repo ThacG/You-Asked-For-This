@@ -21,6 +21,7 @@ local Sfx = require(Client:WaitForChild("Sfx"))
 local SnowCover = require(Client:WaitForChild("SnowCover"))
 local State = require(Client:WaitForChild("State"))
 local Ui = require(Client:WaitForChild("Ui"))
+local Sticker = require(script.Parent.Parent:WaitForChild("Sticker"))
 
 local BotherController = {}
 
@@ -46,6 +47,7 @@ local function label(on: BasePart, name: string, high: number, size: UDim2): Tex
 	words.Name, words.Size, words.TextScaled, words.FontFace, words.BackgroundColor3, words.TextColor3 = "Words", UDim2.fromScale(1, 1), true, FONT, PAPER, INK
 	round.CornerRadius, round.Parent = UDim.new(0.25, 0), words
 	words.Parent, board.Parent = board, on
+	Sticker.bubble(words)
 	return words
 end
 

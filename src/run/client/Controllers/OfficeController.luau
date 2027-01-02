@@ -7,11 +7,12 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local UserInputService = game:GetService("UserInputService")
 
 local Client = script.Parent.Parent
-local Icons = require(Client:WaitForChild("Icons"))
+local Hardware = require(Client:WaitForChild("Hardware"))
 local Keys = require(game:GetService("ReplicatedStorage"):WaitForChild("Common"):WaitForChild("Client"):WaitForChild("Keys"))
 local Kit = require(Client:WaitForChild("Kit"))
 local Obey = require(Client:WaitForChild("Obey"))
 local SettingsView = require(Client:WaitForChild("SettingsView"))
+local Sticker = require(Client:WaitForChild("Sticker"))
 local Ui = require(Client:WaitForChild("Ui"))
 local Shop = require(ReplicatedStorage:WaitForChild("Common"):WaitForChild("Shop"))
 
@@ -47,18 +48,19 @@ function OfficeController.Start()
 	local gui = Kit.gui("RunOffice", 6)
 	local holder = Ui.make("Frame", { Name = "Gear", AnchorPoint = Vector2.new(1, 0), Position = UDim2.new(1, -10, 0, 10), Size = UDim2.fromOffset(44, 44), BackgroundTransparency = 1 }, gui)
 	Ui.fit(gui, holder, 830, 345, 0, 0)
-	local press = Kit.press(holder, "", 0, 0, 44, 44, Kit.CUT.Lilac, Kit.CUT.Ink, 15, handle.toggle)
-	press.key.Name = "Settings"
-	press.key.Selectable = false
-	Icons.sign(press.face, "Gear", UDim2.fromScale(0.5, 0.5), 25, Kit.CUT.Ink)
+	local plate = Sticker.plate(holder, 3, 3, 38, 38, Color3.fromHex("C9B6F2"), 11, 3, 2.5)
+	Hardware.picture(plate, "Gear", UDim2.fromScale(0.5, 0.5), 32, Kit.CUT.Ink)
+	local key = Ui.make("TextButton", { Name = "Settings", Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1, Text = "", ZIndex = 8, Selectable = false }, holder)
+	key.Activated:Connect(handle.toggle)
 
 	-- The mouse belongs to the eyes in here, so the button says which key opens it. O would zoom Roblox's own camera.
-	local tag = Ui.make("TextLabel", { Name = "Key", AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.new(0.5, 0, 1, 3), Size = UDim2.fromOffset(22, 18), BackgroundColor3 = Kit.CUT.Ink, TextColor3 = Kit.CUT.White, Text = "P", TextSize = 13, FontFace = Kit.PLAIN }, holder)
-	Ui.make("UICorner", { CornerRadius = UDim.new(0, 5) }, tag)
+	local tag = Sticker.key(holder, "P", 13, 40, 18)
+	local cap = (tag.Parent :: GuiObject).Parent :: GuiObject
 	local function input()
 		local kind = UserInputService.PreferredInput
-		tag.Visible, tag.Text = kind ~= Enum.PreferredInput.Touch, if kind == Enum.PreferredInput.Gamepad then Keys.sign("PadMain") else Keys.name("KeySettings")
-		tag.Size, tag.TextSize = UDim2.fromOffset(if #tag.Text > 2 then 44 else 22, 18), if #tag.Text > 5 then 10 else 13
+		cap.Visible, tag.Text = kind ~= Enum.PreferredInput.Touch, if kind == Enum.PreferredInput.Gamepad then Keys.sign("PadMain") else Keys.name("KeySettings")
+		local wide = if #tag.Text > 2 then 44 else 18
+		cap.Size, cap.Position, tag.TextSize = UDim2.fromOffset(wide, 18), UDim2.fromOffset(22 - wide / 2, 40), if #tag.Text > 5 then 10 else 15
 	end
 	UserInputService:GetPropertyChangedSignal("PreferredInput"):Connect(input)
 	Keys.follow(input)

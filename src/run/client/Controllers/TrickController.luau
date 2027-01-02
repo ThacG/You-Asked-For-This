@@ -18,6 +18,7 @@ local Sfx = require(Client:WaitForChild("Sfx"))
 local Tricks = require(ReplicatedStorage:WaitForChild("Run"):WaitForChild("Tricks"))
 local Settings = require(game:GetService("ReplicatedStorage"):WaitForChild("Common"):WaitForChild("Settings"))
 local Ui = require(script.Parent.Parent:WaitForChild("Ui"))
+local Sticker = require(script.Parent.Parent:WaitForChild("Sticker"))
 
 local TrickController = {}
 
@@ -95,6 +96,7 @@ function looks.Echo(zone) -- a duck that is not there
 	words.FontFace = Font.new("rbxasset://fonts/families/BuilderSans.json", Enum.FontWeight.ExtraBold)
 	corner.CornerRadius, corner.Parent = UDim.new(0.3, 0), words
 	words.Parent, bubble.Parent = bubble, zone
+	Sticker.bubble(words)
 end
 
 function looks.Puff(zone)
