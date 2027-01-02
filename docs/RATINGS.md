@@ -19,11 +19,11 @@ Everything in the game with its rating, worst first. Written by `scripts/quality
 | --- | ---: | ---: | ---: | ---: | ---: |
 | [Places](#places) | 31 | 8.5 | 31 | 0 | 0 |
 | [Characters](#characters) | 127 | 8.3 | 127 | 0 | 0 |
-| [Models](#models) | 1794 | 8.3 | 1544 | 0 | 0 |
+| [Models](#models) | 1602 | 8.4 | 1437 | 0 | 0 |
 | [Screens](#screens) | 38 | 8.7 | 38 | 0 | 0 |
 | [Effects](#effects) | 55 | 8.8 | 55 | 0 | 0 |
 | [Film](#film) | 1 | 8.0 | 1 | 0 | 0 |
-| [Sounds](#sounds) | 700 | 8.1 | 566 | 0 | 0 |
+| [Sounds](#sounds) | 731 | 8.1 | 585 | 0 | 0 |
 | [Music](#music) | 27 | 8.0 | 26 | 0 | 0 |
 | [Concept art](#concept-art) | 256 | 9.0 | 256 | 0 | 0 |
 
@@ -210,31 +210,41 @@ One table for each place. Models with the same mark share a row.
 
 ### Smash
 
-Average 7.0 · [picture](../assets/previews/sheets/Smash.jpg). Loose goods and wrecks with worn surfaces, looked at in Studio; the outline stays simple because hundreds of them can lie around
+Average 7.2 · [picture](../assets/previews/sheets/Smash.jpg). Loose goods and wrecks with worn surfaces, looked at in Studio; the outline stays simple because hundreds of them can lie around
 
 | Mark | Models |
 | ---: | --- |
-| **7** | Chunk Beam, Chunk Board, Chunk Box, Chunk Crate, Chunk Glass, Chunk Panel, Chunk Plank, Chunk Post, Chunk Screen, Chunk Sheet, Chunk Tile, Chunk Wall A, Chunk Wall B, Chunk Wall C, One Bottle, One Bread, One Cabbage, One Can, One Can 2, One Chair, One Duck, One Fish, One Jar, One Milk, One Roll, One Soap, One Trolley, Wreck Counter, Wreck Crate, Wreck Desk, Wreck Display, Wreck Freezer, Wreck Fridge, Wreck Locker, Wreck Pallet, Wreck Rack, Wreck Rubble, Wreck Shelf, Wreck Shelf Low, Wreck Till |
+| **7** | One Cabbage, One Chair, One Fish, One Trolley |
 | **7.5** | One Apple, One Bag, One Cereal, One Cereal 2 |
+
+### Office
+
+Average 7.4 · [picture](../assets/previews/sheets/Office.jpg). Wood, worn metal and paper, right proportions. Looked at again on 31 December with worn surfaces
+
+| Mark | Models |
+| ---: | --- |
+| **7** | One Binder, One Folder, One Paper, Wreck Office Counter, Wreck Office Desk, Wreck Table |
+| **8** | Office Chair, Water Cooler |
+| **8.1** | Copier |
+| **8.2** | Office Desk |
 
 ### Loot
 
-Average 7.5 · [picture](../assets/previews/sheets/Loot.jpg). Clear at a glance
+Average 7.7 · [picture](../assets/previews/sheets/Loot.jpg). Clear at a glance
 
 | Mark | Models |
 | ---: | --- |
-| **7** | Beans, Cat Idol, Cheese, Egg, Meat, Mug, Pizza |
+| **7** | Meat, Pizza |
 | **7.5** | Fish |
 | **8** | Briefcase, Cash, Parcel, Pineapple, Plush, Register |
 
 ### Shop
 
-Average 7.7 · [picture](../assets/previews/sheets/Shop.jpg). Looked at again on 31 December with worn surfaces: every shelf and fitting is clear at a glance, the goods stay simple from close by
+Average 7.8 · [picture](../assets/previews/sheets/Shop.jpg). Looked at again on 31 December with worn surfaces: every shelf and fitting is clear at a glance, the goods stay simple from close by
 
 | Mark | Models |
 | ---: | --- |
 | **7** | Drain, Edge Roof, Edge Wall, Floor Line, Footprint, Litter, Sign Frame, Trash Bags, Tray, Truss, Wall Grille, Wall Trim |
-| **7.4** | Arrow, Banner Fresh, Banner Run, Banner Sale, Basket, Baskets, Bin, Bunting, Can Spill, Cartons, Cone, Display Boxes, Duct, Goods Bottles A, Goods Bottles B, Goods Bottles C, Goods Bread, Goods Ducks, Goods Jars A, Goods Jars B, Goods Milk B, Goods Rolls, Goods Soap A, Goods Soap B, Hang Meat, Icon Aisles, Icon Bakery, Icon Butcher, Icon Checkouts, Icon Dock, Icon Freezers, Icon Produce, Icon Warehouse, Lamp Case, Siren, Wall Camera, Wall Clock, Wall Extinguisher, Wall Fuses, Wall Hose, Wall Pipes, Wall Thermo, Wall Tools, Wet Sign |
 | **7.5** | Bones, Goods Cans A, Goods Cans B, Goods Gap, Goods Mess, Goods Milk A, Lost Trolley, Mop |
 | **7.7** | Glass Bits, Goods Bags A, Goods Bags B, Goods Cereal A, Goods Cereal B, Goods Cereal C, Spill |
 | **7.9** | Exit Wide, Freezer Peas, Freezer Pizza, Load Wrap, Pallet Wrap |
@@ -243,17 +253,6 @@ Average 7.7 · [picture](../assets/previews/sheets/Shop.jpg). Looked at again on
 | **8.2** | Feed, Frame Door, Fridge Meat, Rack, Server Rack |
 | **8.3** | Desk Manager, Generator |
 | **8.4** | Desk Security, Fridge Drinks |
-
-### Office
-
-Average 7.8 · [picture](../assets/previews/sheets/Office.jpg). Wood, worn metal and paper, right proportions. Looked at again on 31 December with worn surfaces
-
-| Mark | Models |
-| ---: | --- |
-| **7** | One Binder, One Folder, One Paper, Wreck Office Counter, Wreck Office Desk, Wreck Table |
-| **8** | Cubicle Wall, File Boxes, Filing Cabinet, Filing Row, Meeting Table, Office Chair, Office Counter, Office Desk Bare, Office Plant, Office Rack, One Keyboard, One Mug, One Stapler, Waiting Chair, Wall Clock, Wall Notice, Wall Phone, Wall Socket, Wall Vent, Water Cooler, Wet Spot Sign, Wreck Boxes, Wreck Cabinet, Wreck Copier, Wreck Cubicle, Wreck Filing, Wreck Rack IT |
-| **8.1** | Copier |
-| **8.2** | Office Desk |
 
 ### Candy
 
@@ -275,12 +274,12 @@ Average 7.9
 
 ### Capsule
 
-Average 8.0 · [picture](../assets/previews/sheets/Capsule.jpg). Worn paint and metal since 31 December, inside and outside
+Average 7.9 · [picture](../assets/previews/sheets/Capsule.jpg). Worn paint and metal since 31 December, inside and outside
 
 | Mark | Models |
 | ---: | --- |
 | **7.5** | Cap Ceiling, Cap Floor |
-| **8** | Cap Back, Cap Cargo, Cap Console, Cap Door, Cap Front, Cap Locker, Cap Seat, Cap Side L, Cap Side R, Hull Clock, Hull Door, Hull Globe, Hull Lunchbox, Hull Stapler, Hull Tape, Top Clock, Top Globe, Top Lunchbox, Top Stapler, Top Tape |
+| **8** | Cap Front, Cap Seat, Hull Clock, Hull Globe, Hull Lunchbox, Hull Stapler, Hull Tape, Top Clock, Top Stapler |
 
 ### Hospital
 
@@ -288,7 +287,23 @@ Average 8.0 · [picture](../assets/previews/sheets/Hospital.jpg). Clean and frie
 
 | Mark | Models |
 | ---: | --- |
-| **8** | Call Button, Clinic Counter, Clinic Desk, Clinic Poster, Drip Stand, Eye Chart, Glove Boxes, Instrument Cart, Med Cabinet, Med Shelf, Plant Cast, Scanner, Soap Box, Surgery Lamp, Surgery Table, Waiting Bench, Wall Monitor, Ward Bed, Ward Curtain, Wheelchair |
+| **8** | Clinic Poster, Eye Chart, Glove Boxes, Instrument Cart, Scanner, Soap Box, Wall Monitor, Ward Bed, Wheelchair |
+
+### Prison
+
+Average 8.0 · [picture](../assets/previews/sheets/Prison.jpg). Worn steel, wooden crates, good small jokes. Looked at again on 31 December with worn surfaces
+
+| Mark | Models |
+| ---: | --- |
+| **8** | Cell Toilet, Height Chart, Laundry Machine, Rules Board, Tally Marks, Weight Bench |
+
+### School
+
+Average 8.0 · [picture](../assets/previews/sheets/School.jpg). Wood grain, scuffed lockers, clear and friendly. Looked at again on 31 December with worn surfaces
+
+| Mark | Models |
+| ---: | --- |
+| **8** | Coat Hooks, Hall Poster, School Clock, School Lockers, Skeleton, Trophy Case |
 
 ### Station
 
@@ -296,7 +311,7 @@ Average 8.0 · [picture](../assets/previews/sheets/Station.jpg). One style, scuf
 
 | Mark | Models |
 | ---: | --- |
-| **8** | Cargo Crate, Cryo Pod, Galley Unit, Holo Table, Lab Tank, Pipe Bank, Plant Rack, Reactor, Sleep Pod, Station Console, Station Kit, Station Port, Station Screen, Station Sign, Station Stool, Station Vent, Suit Locker |
+| **8** | Holo Table, Lab Tank, Reactor, Station Console, Station Screen, Station Sign, Station Vent, Suit Locker |
 
 ### Items
 
@@ -317,15 +332,6 @@ Average 8.0
 | **8.6** | Moon Loud, Pool Treasure, Theme Park Treasure |
 | **8.7** | Airport Heavy, Tool Pen, Theme Park Glow |
 | **8.8** | Theme Park Loud |
-
-### School
-
-Average 8.1 · [picture](../assets/previews/sheets/School.jpg). Wood grain, scuffed lockers, clear and friendly. Looked at again on 31 December with worn surfaces
-
-| Mark | Models |
-| ---: | --- |
-| **8** | Coat Hooks, Hall Poster, School Clock, School Lockers, Skeleton, Trophy Case |
-| **8.2** | Ball Cart, Book Shelf, Canteen Counter, Canteen Table, Chalk Board, Fire Alarm, Globe, Lab Table, Paper Stars, Pupil Desk, School Bell, School Chair, School Locker, Teacher Desk |
 
 ### Volcano
 
@@ -392,15 +398,6 @@ Average 8.2
 | **8.6** | Fabric Lamp |
 | **8.7** | Night Table |
 | **9** | Brass Lift |
-
-### Prison
-
-Average 8.2 · [picture](../assets/previews/sheets/Prison.jpg). Worn steel, wooden crates, good small jokes. Looked at again on 31 December with worn surfaces
-
-| Mark | Models |
-| ---: | --- |
-| **8** | Cell Toilet, Height Chart, Laundry Machine, Rules Board, Tally Marks, Weight Bench |
-| **8.3** | Barrier, Bunk Bed, Cell Lever, Guard Desk, Laundry Cart, Mess Counter, Mess Table, Prison Locker, Prison Lockers, Search Light, Siren Light, Stool Bolted, Visit Booth, Wall Camera, Warehouse Crates |
 
 ### Cavern
 
@@ -515,14 +512,6 @@ Average 8.4
 | Mark | Models |
 | ---: | --- |
 | **8.4** | Boss |
-
-### Mansion
-
-Average 8.4 · [picture](../assets/previews/sheets/Mansion.jpg). Rich shapes, wood grain, velvet and leather. Looked at again on 31 December with worn surfaces
-
-| Mark | Models |
-| ---: | --- |
-| **8.4** | Antlers, Armchair, Armour, Bookcase, Candle Stand, Coffer, Fern Stand, Fireplace, Folding Screen, Four Poster, Grandfather, Great Bookcase, Long Table, Oval Mirror, Piano Grand, Portrait, Secret Painting, Side Table, Tapestry, Velvet Sofa, Wall Candle, Wine Rack |
 
 ### Graveyard
 
@@ -1014,6 +1003,7 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | Mark | What | What is weak | Judged by |
 | ---: | --- | --- | --- |
 | **6.1** | Lb Crack | Astra: remove falling fragments and build sustained tension | Astra |
+| **6.2** | Bumper Hum | Astra: add motor load fluctuations and rolling vibration | Astra |
 | **6.2** | Lo Slide | Astra: lose metallic chatter, deepen rumble, add granular stone drag | Astra |
 | **6.2** | Sd Ride | Astra: sustain rubber friction through overlap, soften pronounced pulse | Astra |
 | **6.4** | Colossus Scratch | Astra: soften aggression, add gritty texture and leisurely rhythm | Astra |
@@ -1031,6 +1021,7 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **7** | Bw Wrap | Astra: reduce squelch and establish circular rhythm | Astra |
 | **7** | Cz Trail | Astra: separate eight flicks, reverse apparent approach | Astra |
 | **7** | Room Cruise | Astra: soften ominous turbulence, add distinct wooden creaks | Astra |
+| **7** | Room Theme Park | Astra: push organ farther away, soften menace, add bulb hum | Astra |
 | **7** | Rover Motor | Astra: soften sharp ticks and warm the whine | Astra |
 | **7** | Sd Unroll | Astra: add rubber flapping and continuous inflation airflow | Astra |
 | **7.1** | Colossus Wake | Astra: sustain grinding strain before a relaxed release | Astra |
@@ -1052,6 +1043,8 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **7.2** | Sd Wind | Astra: connect impacts with rolling rubber friction | Astra |
 | **7.2** | Ship Spray | Astra: favour windborne mist over conspicuous underwater bubbles | Astra |
 | **7.2** | Whale Pop | Astra: connect gestures, make soot cough sputter naturally | Astra |
+| **7.3** | Bear Sorry | Astra: warmer nasal hum, clearer timber | Astra |
+| **7.3** | Bumper Hit | Astra: add elastic rebound and distinct chassis rattle | Astra |
 | **7.3** | Cl Seal | Astra: separate physical stamp from brighter golden bloom | Astra |
 | **7.3** | Colossus Hum | Astra: deepen resonance, add subtle stone vibration | Astra |
 | **7.3** | Hydra Shuffle | Astra: emphasize flat slaps and finer feather rustles | Astra |
@@ -1061,6 +1054,7 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **7.3** | Ps Fold | Astra: add distinct crease snaps after each sweep | Astra |
 | **7.3** | Sf Out | Astra: add fluttering papers and breathier propulsion | Astra |
 | **7.3** | Worm Dive | Astra: replace repeated impacts with continuous descending friction | Astra |
+| **7.4** | Balloon Up | Astra: soften and extend the lift | Astra |
 | **7.4** | Df Blow | Astra: expose a strained motor note beneath the broadband roar | Astra |
 | **7.4** | Do Clink | Astra: sustain the spinning wobble beyond the collision | Astra |
 | **7.4** | Fdl Roar | Astra: reduce explosive onset, reveal burning paper flickers | Astra |
@@ -1071,19 +1065,23 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **7.4** | Worm Dig | Astra: break mechanical regularity, layer cascading sand | Astra |
 | **7.5** | Cheer Pop | Astra: scatter individual confetti sounds across the tail | Astra |
 | **7.5** | Fdl Step | Astra: round out bass pulse, introduce papery friction | Astra |
+| **7.5** | Ghost Fold | Astra: introduce corrugated flex before impact to distinguish cardboard from wood | Astra |
 | **7.5** | Gu Tile | Astra: sharpen stone attack, add a tiny uneven rattle | Astra |
 | **7.5** | Long Tap | Astra: sharpen the toe strike, add a leather creak | Astra |
 | **7.5** | Ns Still | Astra: thin the cheerful bell tone | Astra |
 | **7.5** | Ns Unroll | Astra: add rolling bass and successive paper flaps | Astra |
 | **7.5** | Peak Burp | Astra: add molten spit, vary more than pitch across repetitions | Astra |
 | **7.5** | Plant Spit | Astra: sharpen the spit consonant and add airborne saliva | Astra |
+| **7.5** | Queue Tear | Astra: deepen post impact and sustain brass ring | Astra |
 | **7.5** | Robot Roll | Astra: remove conspicuous clunk, smooth rotational fluctuations | Astra |
+| **7.5** | Stall Miss | Astra: reduce airy rumble, add subtle cloth tension | Astra |
 | **7.5** | Whale Ahh | Astra: deepen and broaden the voice for whale scale | Astra |
 | **7.5** | Whale Hic | Astra: add a deeper involuntary throat catch for whale scale | Astra |
 | **7.6** | Aw Open | Astra: reduce nasal buzz, introduce circular water movement | Astra |
 | **7.6** | Bw Tug | Astra: emphasize elastic stretching before release | Astra |
 | **7.6** | Cl Roll | Astra: sustain upward movement, soften the final knock | Astra |
 | **7.6** | Colossus Step | Astra: introduce foot contact before the boom | Astra |
+| **7.6** | Flume Run | Astra: distinct wooden hull vibration beneath the spray | Astra |
 | **7.6** | Gl Snap | Astra: extend recoil slightly, reduce impact weight | Astra |
 | **7.6** | Jelly Charge | Astra: sustain irregular electrical crackles throughout | Astra |
 | **7.6** | Mg Drag | Astra: add loose armour rattling | Astra |
@@ -1092,8 +1090,10 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **7.6** | Ship Dome | Astra: soften squeal and deepen hollow resonance | Astra |
 | **7.6** | Sk Plough | Astra: add gritty concrete fractures and sharper lifting cracks | Astra |
 | **7.6** | Sp Sink | Astra: make scrape less growly and more granular | Astra |
+| **7.6** | Wheel Creak | Astra: establish slower rotational rhythm and clearer metallic squeal | Astra |
 | **7.7** | Bo Flop | Astra: give the trailing fold more rubbery bounce | Astra |
 | **7.7** | Cl End | Astra: distinguish individual feathers and clarify the descending interval | Astra |
+| **7.7** | Coaster Lift | Astra: distinguish individual chain links more clearly | Astra |
 | **7.7** | Cz Snap | Astra: layer reversing paper flutter and a harder closure | Astra |
 | **7.7** | Df Stop | Astra: blend hiss into decaying motor | Astra |
 | **7.7** | Df Thud | Astra: add a brief metallic housing rattle | Astra |
@@ -1108,6 +1108,7 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **7.7** | Ship Chandelier | Astra: give the suspension a heavier metallic strain | Astra |
 | **7.7** | Statue Scrape | Astra: reduce mechanical resonance and add crumbling grit | Astra |
 | **7.7** | Whale Suck | Astra: add swirling suction and soften the menacing vocal edge | Astra |
+| **7.8** | Cup Spin | Astra: clearer circular movement and periodic floor strain | Astra |
 | **7.8** | Do Fold | Astra: tame metallic chatter between clacks | Astra |
 | **7.8** | Do Out | Astra: add distinct double flap and loose paper | Astra |
 | **7.8** | Gu Stop | Astra: exaggerate spring bounce and gate chatter | Astra |
@@ -1148,7 +1149,7 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **7.9** | St Peel | Astra: sustain elastic tension before a stronger suction release | Astra |
 | **7.9** | Whale Mill | Astra: add warmer wooden friction | Astra |
 
-<details><summary>566 sounds that are good enough</summary>
+<details><summary>585 sounds that are good enough</summary>
 
 | Mark | What | What is weak | Judged by |
 | ---: | --- | --- | --- |
@@ -1192,6 +1193,8 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **8** | Find Legendary | Astra: proud melodic cadence | Astra |
 | **8** | Frog Ribbit | Astra: amusing throaty trill | Astra |
 | **8** | Gate Bonk | Astra: convincing secondary rattle | Astra |
+| **8** | Ghost Gift | Astra: tender melodic resolution | Astra |
+| **8** | Ghost Hello | Astra: charming vocal pitch bend | Astra |
 | **8** | Ghost Moan | Astra: convincing eerie distance | Astra |
 | **8** | Globe | Astra: charming rusty rhythm | Astra |
 | **8** | Gorilla Roar | Astra: clear performance and comic timing | Astra |
@@ -1344,6 +1347,7 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **8.1** | Nut Crack | Astra: satisfying splintering double crack | Astra |
 | **8.1** | Orb Pop | Astra: satisfying rupture and sparkle | Astra |
 | **8.1** | Ot Punch | Astra: satisfying two-stage punch | Astra |
+| **8.1** | Park Voice | Astra: intelligible speech, convincing distance | Astra |
 | **8.1** | Peak Snore | Astra: convincing sleepy rasp | Astra |
 | **8.1** | Peak Steam | Astra: convincing granular cooling | Astra |
 | **8.1** | Pencil Tick 1 | Astra: textured strokes with clear contact | Astra |
@@ -1356,6 +1360,7 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **8.1** | Problem Flip | Astra: excellent comic landing | Astra |
 | **8.1** | Problem Swap | Astra: comical pitch reversal | Astra |
 | **8.1** | Ps Wrap | Astra: lively layered collision | Astra |
+| **8.1** | Ride Out Of Order | Astra: excellent comic timing | Astra |
 | **8.1** | Robot Beep | Astra: wonderfully inquisitive phrasing | Astra |
 | **8.1** | Room | Astra: restrained natural ticking | Astra |
 | **8.1** | Room Castle | Astra: layered depth and turbulent gusts | Astra |
@@ -1395,6 +1400,7 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **8.1** | Wizard Cast | Astra: forceful rushing discharge | Astra |
 | **8.1** | Zombie Grab | Astra: sharp aggressive surge | Astra |
 | **8.1** | Zombie Spot | Astra: expressive rising howl and ragged release | Astra |
+| **8.2** | Bell Ring | Astra: immediate brilliant attack | Astra |
 | **8.2** | Blast | Astra: powerful ignition and receding exhaust | Astra |
 | **8.2** | Boss Angry 1 | Astra: convincing vocal aggression | Astra |
 | **8.2** | Boss Angry 2 | Astra: punchy gravelly delivery | Astra |
@@ -1417,8 +1423,11 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **8.2** | Closing Circus | Astra: lively phrasing and comic punctuation | Astra |
 | **8.2** | Closing City | Astra: spacious solemn resonance | Astra |
 | **8.2** | Closing Station | Astra: Excellent hall perspective | Astra |
+| **8.2** | Closing Theme Park | Astra: convincing PA echo and diction | Astra |
 | **8.2** | Clown Jingle | Astra: unsettling intervals and mechanical ticks | Astra |
 | **8.2** | Clown Pop | Astra: exuberant celebratory cascade | Astra |
+| **8.2** | Coaster Brake | Astra: convincing mechanical sequence | Astra |
+| **8.2** | Coaster Flash | Astra: excellent mechanical timing | Astra |
 | **8.2** | Cyclops Grunt | Astra: rounded chest resonance | Astra |
 | **8.2** | Dinosaur Breath | Astra: immense rumble and saliva detail | Astra |
 | **8.2** | Dinosaur Grunt 2 | Astra: excellent descending guttural resonance | Astra |
@@ -1465,6 +1474,7 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **8.2** | Pr Boom | Astra: convincing scale and rolling decay | Astra |
 | **8.2** | Problem Meteor | Astra: excellent anticipation and debris | Astra |
 | **8.2** | Quiz Right | Astra: energetic swell and convincing finish | Astra |
+| **8.2** | Ride Music | Astra: charming crooked rhythm | Astra |
 | **8.2** | Room Beach | Astra: convincing swells and receding foam | Astra |
 | **8.2** | Rv Print | Astra: immediately readable rhythm | Astra |
 | **8.2** | Scroll Paper 3 | Astra: natural friction contour | Astra |
@@ -1478,6 +1488,8 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **8.2** | Smash Wood | Astra: convincing splintery cascade | Astra |
 | **8.2** | Spider Land | Astra: complete dramatic sequence | Astra |
 | **8.2** | St Up | Astra: tightly connected lift and swing | Astra |
+| **8.2** | Stall Throw | Astra: immediate sense of speed | Astra |
+| **8.2** | Stall Win | Astra: memorable celebratory cadence | Astra |
 | **8.2** | Stapler | Astra: satisfying mechanical rebound | Astra |
 | **8.2** | Stone Gate Open | Astra: sustained resistance and decisive stop | Astra |
 | **8.2** | Switch Off | Astra: satisfying low mechanical impact | Astra |
@@ -1512,6 +1524,7 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **8.3** | Fd Hand | Astra: lively overlapping metallic rings | Astra |
 | **8.3** | Fd Steam | Astra: convincing steam decay | Astra |
 | **8.3** | Find Mythic | Astra: satisfying harmonic lift | Astra |
+| **8.3** | Flume Splash | Astra: weighty impact and distinct returning droplets | Astra |
 | **8.3** | Fuse Hiss | Astra: convincing continuous burn | Astra |
 | **8.3** | Gl Fly | Astra: lovely rounded pitch scoop | Astra |
 | **8.3** | Gl Step | Astra: convincing slap and suction | Astra |
@@ -1539,6 +1552,7 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **8.3** | Pr Grow | Astra: Excellent comic punctuation | Astra |
 | **8.3** | Pr Letter | Astra: delightful metallic punctuation | Astra |
 | **8.3** | Problem Splash | Astra: delightful trailing droplet | Astra |
+| **8.3** | Ride Lever | Astra: convincing travel and decisive stop | Astra |
 | **8.3** | Room Graveyard | Astra: peaceful mystery and convincing owl | Astra |
 | **8.3** | Room Mansion | Astra: excellent wind movement and mechanical detail | Astra |
 | **8.3** | Saucer Hum | Astra: unmistakable playful pitch modulation | Astra |
@@ -1566,6 +1580,7 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **8.4** | Ci Touch | Astra: convincing sudden vacuum | Astra |
 | **8.4** | Cl Stop | Astra: excellent inhale and hollow resonance | Astra |
 | **8.4** | Closing Hospital | Astra: urgent alarm cadence | Astra |
+| **8.4** | Coaster Rush | Astra: convincing approach and recession | Astra |
 | **8.4** | Dinosaur Munch 2 | Astra: convincing wet bites and guttural exertion | Astra |
 | **8.4** | Dog Whine | Astra: expressive pitch breaks | Astra |
 | **8.4** | Ex No | Astra: beautifully readable sequence | Astra |
@@ -1628,12 +1643,16 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **8.5** | Peak Splat | Astra: excellent impact-to-sizzle transition | Astra |
 | **8.5** | Pirate Arr | Astra: sustained gravelly vowel with character | Astra |
 | **8.5** | Problem Whistle | Astra: authentic piercing flutter and decisive cutoff | Astra |
+| **8.5** | Queue Sigh | Astra: convincing breath and fatigue | Astra |
 | **8.5** | Reward Pop 1 | Astra: rounded playful pitch sweep | Astra |
+| **8.5** | Ride Start | Astra: cheerful unmistakable startup | Astra |
+| **8.5** | Ride Stop | Astra: convincing descending motor inertia | Astra |
 | **8.5** | Room Forest | Astra: layered calls create depth | Astra |
 | **8.5** | Ship Glasses | Astra: convincing cascading collisions | Astra |
 | **8.5** | Ship Horn | Astra: expansive echo and authority | Astra |
 | **8.5** | Shop Closing | Astra: deadpan delivery and believable loudspeaker | Astra |
 | **8.5** | St Tick | Astra: immediate positive feedback | Astra |
+| **8.5** | Stall Tins | Astra: distinct tumbling pitches | Astra |
 | **8.5** | Tide Horn | Astra: resonant sustained warning and spacious decay | Astra |
 | **8.5** | Tide Loop | Astra: convincing crest and foamy retreat | Astra |
 | **8.5** | Toilet Flush | Astra: unmistakable swirling suction | Astra |
@@ -1646,6 +1665,7 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **8.6** | Car Pass | Astra: convincing engine pitch transition | Astra |
 | **8.6** | Closing Beach | Astra: unmistakable sequence | Astra |
 | **8.6** | Clown Step | Astra: delightful weight-to-squeak contrast | Astra |
+| **8.6** | Coaster Cheer | Astra: lively overlapping voices | Astra |
 | **8.6** | Deeper Lift | Astra: clear arrival sequence | Astra |
 | **8.6** | Df Click | Astra: decisive sprung clack | Astra |
 | **8.6** | Dinosaur Grunt | Astra: expressive nostrils and guttural vibration | Astra |

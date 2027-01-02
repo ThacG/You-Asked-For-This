@@ -13,6 +13,8 @@ import sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 HOME = ROOT / "assets/.local/Tools/ears"
+if not HOME.exists():                                               # a worktree has no assets/.local, the model is in the main folder
+    HOME = pathlib.Path(subprocess.run(["git", "rev-parse", "--path-format=absolute", "--git-common-dir"], cwd=ROOT, capture_output=True, text=True, check=True).stdout.strip()).parent / "assets/.local/Tools/ears"
 PYTHON = HOME / "venv/Scripts/python.exe"
 MODEL = "Xenova/larger_clap_general"
 RATE = 48000

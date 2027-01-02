@@ -69,32 +69,32 @@ All sounds are made with ElevenLabs or by our own scripts, except that these als
 
 ### Sounds of 2 January 2027
 
-94 sounds of the big update contain recordings from these collections, all from archive.org. The data of each collection names CC0 1.0 as its licence. Which recording is in which sound stands in `credits.json` of each assets/.local/SoundRound_2027-01-02 folder on Thac's computer. All other sounds of that day are made with ElevenLabs or by our own scripts.
+110 sounds of the big update contain recordings from these collections, all from archive.org. The data of each collection names CC0 1.0 as its licence. Which recording is in which sound stands in `credits.json` of each assets/.local/SoundRound_2027-01-02 folder and of SoundRound_2027-01-03a on Thac's computer. All other sounds of that day are made with ElevenLabs or by our own scripts.
 
 | Collection | Author | In |
 | --- | --- | --- |
 | [Designer's Choice, Air](https://archive.org/details/Designers-Choice-Collection-Air) | Nicholas A. Judy | ClosingCruise |
-| [Designer's Choice, Cartoon](https://archive.org/details/Designers-Choice-Collection-Cartoon) | Nicholas A. Judy | BoRasp, CheerPop, GlCreep, GlDry, GlSnap, GlSplat, GlSquirt, GlStep, HydraPeck, HydraQuarrel, JellyHoist, JellyLift, JellyOut, LongWiggle, PeakHic, PlantShut, PlantSnap, PlantSpit, ShipDry, ShipPump, SwFlick, SwInk, SwPop, WhaleAchoo, WhaleHic, WhaleSlurp, WhaleSpout |
-| [Designer's Choice, Cloth](https://archive.org/details/Designers-Choice-Collection-Cloth) | Nicholas A. Judy | PsThrow |
-| [Designer's Choice, Doors](https://archive.org/details/Designers-Choice-Collection-Doors) | Nicholas A. Judy | HouseThrow |
+| [Designer's Choice, Cartoon](https://archive.org/details/Designers-Choice-Collection-Cartoon) | Nicholas A. Judy | BoRasp, CheerPop, GlCreep, GlDry, GlSnap, GlSplat, GlSquirt, GlStep, HydraPeck, HydraQuarrel, JellyHoist, JellyLift, JellyOut, LongWiggle, PeakHic, PlantShut, PlantSnap, PlantSpit, RideOutOfOrder, ShipDry, ShipPump, SwFlick, SwInk, SwPop, WhaleAchoo, WhaleHic, WhaleSlurp, WhaleSpout |
+| [Designer's Choice, Cloth](https://archive.org/details/Designers-Choice-Collection-Cloth) | Nicholas A. Judy | BumperHit, GhostFold, PsThrow, StallMiss |
+| [Designer's Choice, Doors](https://archive.org/details/Designers-Choice-Collection-Doors) | Nicholas A. Judy | CoasterBrake, HouseThrow |
 | [Designer's Choice, Electricity](https://archive.org/details/Designers-Choice-Collection-Electricity) | Nicholas A. Judy | JellyCharge, JellyShock |
 | [Designer's Choice, Fireworks](https://archive.org/details/Designers-Choice-Collection-Fireworks) | Nicholas A. Judy | CheerFirework |
-| [Designer's Choice, Glass](https://archive.org/details/Designers-Choice-Collection-Glass) | Nicholas A. Judy | ShipChandelier, ShipGlasses |
-| [Designer's Choice, Human](https://archive.org/details/Designers-Choice-Collection-Human) | Nicholas A. Judy | HouseSnore, HydraSulk, LongPuff, PeakBurp, PeakHeave, PeakRumble, PlantSpit, ShipDry, ShipPump, WhaleSpit, WhaleSuck, WormBurst, WormSpit |
-| [Designer's Choice, Mechanical](https://archive.org/details/Designers-Choice-Collection-Mechanical) | Nicholas A. Judy | WhaleMill |
-| [Designer's Choice, Metal](https://archive.org/details/Designers-Choice-Collection-Metal) | Nicholas A. Judy | ShipDome |
-| [Designer's Choice, Objects](https://archive.org/details/Designers-Choice-Collection-Objects) | Nicholas A. Judy | CheerPop, PenCross, PenOpen, PenStamp, PsDrop, PsFlock, PsThrow, PsWrap, SwClick, SwFlick |
-| [Designer's Choice, Paper](https://archive.org/details/Designers-Choice-Collection-Paper) | Nicholas A. Judy | GlStep, LoSwing, PenStamp, PlantSnap, PsDrop, SwTear |
-| [Designer's Choice, Rubber](https://archive.org/details/Designers-Choice-Collection-Rubber) | Nicholas A. Judy | BoCreak, BoFill, BoRasp, LongStop, PlantSqueeze |
+| [Designer's Choice, Glass](https://archive.org/details/Designers-Choice-Collection-Glass) | Nicholas A. Judy | RideOutOfOrder, ShipChandelier, ShipGlasses |
+| [Designer's Choice, Human](https://archive.org/details/Designers-Choice-Collection-Human) | Nicholas A. Judy | HouseSnore, HydraSulk, LongPuff, PeakBurp, PeakHeave, PeakRumble, PlantSpit, QueueSigh, ShipDry, ShipPump, WhaleSpit, WhaleSuck, WormBurst, WormSpit |
+| [Designer's Choice, Mechanical](https://archive.org/details/Designers-Choice-Collection-Mechanical) | Nicholas A. Judy | CoasterFlash, RideLever, RideStop, WhaleMill |
+| [Designer's Choice, Metal](https://archive.org/details/Designers-Choice-Collection-Metal) | Nicholas A. Judy | QueueTear, ShipDome |
+| [Designer's Choice, Objects](https://archive.org/details/Designers-Choice-Collection-Objects) | Nicholas A. Judy | CheerPop, CupSpin, GhostFold, PenCross, PenOpen, PenStamp, PsDrop, PsFlock, PsThrow, PsWrap, SwClick, SwFlick |
+| [Designer's Choice, Paper](https://archive.org/details/Designers-Choice-Collection-Paper) | Nicholas A. Judy | GlStep, LoSwing, PenStamp, PlantSnap, PsDrop, QueueTear, SwTear |
+| [Designer's Choice, Rubber](https://archive.org/details/Designers-Choice-Collection-Rubber) | Nicholas A. Judy | BalloonUp, BoCreak, BoFill, BoRasp, LongStop, PlantSqueeze |
 | [Designer's Choice, Vegetation](https://archive.org/details/Designers-Choice-Collection-Vegetation) | Nicholas A. Judy | CyclopsPick, PlantGrow, PlantShut, PlantWhip |
 | [Designer's Choice, Wood](https://archive.org/details/Designers-Choice-Collection-Wood) | Nicholas A. Judy | HouseSit, HouseSnore, HouseStep, HydraPeck, HydraQuarrel, HydraRip, HydraTear, PeakSteam, ShipChandelier, ShipWheel |
 | [Red Library, Crashes](https://archive.org/details/Red_Library_Crashes) | Red Library on archive.org | ShipPorthole |
 | [Red Library, Creaks](https://archive.org/details/Red_Library_Creaks) | Red Library on archive.org | HouseRise, HouseSit, HydraRip, HydraTear, JellyHoist, PlantGrow, PlantSqueeze, ShipGuest, ShipLean, ShipPump, WhaleMill |
 | [Red Library, Doors](https://archive.org/details/Red_Library_Doors) | Red Library on archive.org | HouseKnock, HouseThrow, HydraPeck, ShipSafeOpen, WormDive |
-| [Red Library, Foley Props 1](https://archive.org/details/Red_Library_Foley_Props_1) | Red Library on archive.org | ColossusScratch, HouseRise, PenOpen, PenWord |
-| [Red Library, Foley Props 2](https://archive.org/details/Red_Library_Foley_Props_2) | Red Library on archive.org | CheerPop, GlDry, PenOpen, PlantSpit, PlantWhip, PlantYawn, PsDrop |
+| [Red Library, Foley Props 1](https://archive.org/details/Red_Library_Foley_Props_1) | Red Library on archive.org | ColossusScratch, CupSpin, HouseRise, PenOpen, PenWord, RideStart |
+| [Red Library, Foley Props 2](https://archive.org/details/Red_Library_Foley_Props_2) | Red Library on archive.org | CheerPop, CupSpin, FlumeRun, GlDry, PenOpen, PlantSpit, PlantWhip, PlantYawn, PsDrop |
 | [Red Library, Foley Props 3](https://archive.org/details/Red_Library_Foley_Props_3) | Red Library on archive.org | BoBang, GlSnap, LoSwing, LongTrip, PlantGrow, PlantSnap, PsWrap |
-| [Red Library, Foley Props 4](https://archive.org/details/Red_Library_Foley_Props_4) | Red Library on archive.org | BoBang, HydraTear, PlantSqueeze, PlantWhip, ShipChandelier, WhaleMill |
+| [Red Library, Foley Props 4](https://archive.org/details/Red_Library_Foley_Props_4) | Red Library on archive.org | BellRing, BoBang, HydraTear, PlantSqueeze, PlantWhip, ShipChandelier, StallTins, WhaleMill |
 | [Red Library, Foley Props 5](https://archive.org/details/Red_Library_Foley_Props_5) | Red Library on archive.org | HydraShuffle, WhalePop |
 | [Red Library, Footsteps 1](https://archive.org/details/Red_Library_Footsteps_1) | Red Library on archive.org | HydraShuffle, PeakStep |
 | [Red Library, Footsteps 4](https://archive.org/details/Red_Library_Footsteps_4) | Red Library on archive.org | LongShoes |
@@ -108,6 +108,7 @@ All sounds are made with ElevenLabs or by our own scripts, except that these als
 | [SSE Library, Natural disaster](https://archive.org/details/SSE_Library_NATURAL_DISASTER) | SSE Library on archive.org | ColossusStep, PeakFall, WormBurst, WormDive |
 | [SSE Library, Rocks](https://archive.org/details/SSE_Library_ROCKS) | SSE Library on archive.org | BoulderLand, ColossusRock, ColossusStep, LoCrash, PeakFall, PeakSteam, PeakStep, WhaleCrumb |
 | [SSE Library, Wood](https://archive.org/details/SSE_Library_WOOD) | SSE Library on archive.org | HouseRise, HouseSit, HouseStep, HydraBonk, PenStamp |
+| [Red Library, Voices, Men 1](https://archive.org/details/Red_Library_Voices_Men_1) | Red Library on archive.org | QueueSigh |
 
 ## Effects of items and abilities
 
