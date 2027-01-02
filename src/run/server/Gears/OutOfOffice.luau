@@ -85,9 +85,9 @@ end
 
 function Away.drop(p: Player, now: number)
 	local c = casts[p]
-	casts[p] = nil
-	p:SetAttribute("AwayTill", nil)
 	if not c then return end
+	casts[p] = nil
+	if c.active then p:SetAttribute("AwayTill", nil) end -- before that it belongs to something else, such as a promotion
 	local root = Body.root(p)
 	local to = if root and c.active and Reach.inside(root.Position) and not Capsule.Contains(root.Position) then nearest(root.Position, c.good) else c.good
 	if root and c.active then Reach.put(p, to) end

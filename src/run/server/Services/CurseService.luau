@@ -514,7 +514,7 @@ end
 function CurseService.Struck(player: Player, why: string)
 	local now = workspace:GetServerTimeNow()
 	local root = Body.root(player)
-	if not map or not root or CurseService.Spares(player, why) then
+	if not map or not root or CurseService.Spares(player, why) or now < (player:GetAttribute("ClauseSafe") or 0) then -- the clause has just saved them from it
 		return
 	elseif why == "Frogged" then
 		player:SetAttribute("Frog", now + Kinds.Frog.lasts)

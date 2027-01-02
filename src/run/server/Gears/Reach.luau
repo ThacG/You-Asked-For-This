@@ -127,7 +127,8 @@ function Reach.edge(at: Vector3): (number, number)
 	local x = Floor.map(at)
 	if not sheet then return 0, 80 end
 	local side = math.max(0, sheet.half - 6)
-	local across, back = if x < 0 then side else -side, ((sheet.rows or sheet.side) - 1) * sheet.step - 6
+	local rows = if sheet.gates then sheet.side else sheet.rows or sheet.side -- with stairs the other storeys lie behind the ground floor
+	local across, back = if x < 0 then side else -side, (rows - 1) * sheet.step - 6
 	for i = 0, 20 do
 		local u, v = across * (1 - i / 25), back * (1 - i / 25)
 		local id = Grid.nearest(sheet, u, v)

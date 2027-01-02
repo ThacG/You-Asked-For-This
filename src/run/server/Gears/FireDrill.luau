@@ -65,7 +65,9 @@ local function exit(one: Drill, beast: any, try: number): (number?, number?)
 	-- Where the map ends before that, the edge of it will do, as long as it is outside
 	local cx, cz = Floor.map(one.at)
 	local far = math.sqrt((spot.x - cx) ^ 2 + (spot.z - cz) ^ 2)
-	if (spot.x - x) ^ 2 + (spot.z - z) ^ 2 > STRAY ^ 2 and far < one.grade.radius * 0.8 then
+	if Grid.Storey(spot.z) ~= Grid.Storey(cz) then -- behind the last wall of one storey the next one begins on the map
+		return nil, nil
+	elseif (spot.x - x) ^ 2 + (spot.z - z) ^ 2 > STRAY ^ 2 and far < one.grade.radius * 0.8 then
 		return nil, nil
 	end
 	return spot.x, spot.z

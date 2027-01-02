@@ -16,7 +16,9 @@ function Running.of(id: string, names: { from: string, till: string, paid: strin
 		end
 		on[player] = nil
 		for _, name in names :: { [string]: string } do
-			player:SetAttribute(name, nil)
+			if name ~= names.safe or workspace:GetServerTimeNow() >= (player:GetAttribute(name) or 0) then -- something else may have made them safe since
+				player:SetAttribute(name, nil)
+			end
 		end
 	end
 
