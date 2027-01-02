@@ -157,11 +157,16 @@ local function capsule(calm: () -> boolean)
 end
 
 -- The lobby ------------------------------------------------------------------------------------------------------------------------------
--- The handle lies in the left hand, the cup hangs in front of it and looks to the outside.
+-- The handle lies in the left hand, the cup stands in front of it and looks to the outside. The arm holds it up whatever the rest of the body
+-- does: many ways to run keep the arms behind the back, where nobody would see it.
+local ARM = { LeftShoulder = CFrame.Angles(0.45, 0, -0.1), LeftElbow = CFrame.Angles(1.25, 0, 0), LeftWrist = CFrame.identity } :: { [string]: CFrame }
 local GRIP = CFrame.new(0, -0.15, 0) * CFrame.Angles(0, -math.pi / 2, 0) * CFrame.new(-0.52, -0.4, 0)
+local LEVEL = CFrame.Angles(-1.7, 0, 0) -- the shoulder and the elbow together, so that nothing is spilled
+local arms: { [Player]: { root: BasePart, chest: BasePart, joints: { any } } } = {}
 
 local function carry(player: Player)
 	local character = player.Character
+	arms[player] = nil
 	local old = character and character:FindFirstChild("Mug")
 	if old and old:GetAttribute("Decor") then
 		old:Destroy()
@@ -172,7 +177,7 @@ local function carry(player: Player)
 	if not hand or not row or row.spot ~= "Hand" then
 		return
 	end
-	local at = hand.CFrame * (if hand.Name == "LeftHand" then CFrame.identity else CFrame.new(0, -1, 0)) * GRIP
+	local at = hand.CFrame * (if hand.Name == "LeftHand" then LEVEL else CFrame.new(0, -1, 0)) * GRIP
 	local thing = DecorShow.build(id :: any, at, character :: Instance)
 	if not thing then
 		return
@@ -185,6 +190,16 @@ local function carry(player: Player)
 			weld.Part0, weld.Part1, weld.Parent = hand, part, part
 			part.Massless, part.Anchored = true, false
 		end
+	end
+	local joints = {}
+	for _, joint in (character :: Instance):GetDescendants() do
+		if ARM[joint.Name] and (joint:IsA("Motor6D") or joint:IsA("AnimationConstraint")) then
+			table.insert(joints, joint)
+		end
+	end
+	local root, chest = (character :: Instance):FindFirstChild("HumanoidRootPart"), (character :: Instance):FindFirstChild("UpperTorso")
+	if root and chest then
+		arms[player] = { root = root :: BasePart, chest = chest :: BasePart, joints = joints }
 	end
 end
 
@@ -204,6 +219,17 @@ local function lobby()
 		end
 	end
 	Players.PlayerAdded:Connect(meet)
+	Players.PlayerRemoving:Connect(function(player)
+		arms[player] = nil
+	end)
+	RunService.Stepped:Connect(function() -- after the animations
+		for _, arm in arms do
+			local lean = arm.chest.CFrame.Rotation:Inverse() * arm.root.CFrame.Rotation -- some people stand and run bent forward
+			for _, joint in arm.joints do
+				joint.Transform = if joint.Name == "LeftShoulder" then lean * ARM.LeftShoulder else ARM[joint.Name]
+			end
+		end
+	end)
 	for _, player in Players:GetPlayers() do
 		meet(player)
 	end
