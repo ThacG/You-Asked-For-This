@@ -25,7 +25,7 @@ Everything in the game with its rating, worst first. Written by `scripts/quality
 | [Film](#film) | 1 | 8.0 | 1 | 0 | 0 |
 | [Sounds](#sounds) | 547 | 8.1 | 472 | 0 | 0 |
 | [Music](#music) | 27 | 8.0 | 26 | 0 | 0 |
-| [Concept art](#concept-art) | 228 | 9.0 | 228 | 0 | 0 |
+| [Concept art](#concept-art) | 232 | 9.0 | 232 | 0 | 0 |
 
 ## Make these again first
 
@@ -1775,14 +1775,18 @@ Pictures from before the gate are not listed. Every new one is rated before anyt
 | **9.3** | [Effect Gear Boss A](../assets/previews/Concept_Effect_GearBoss_A.png) | The wind comes out of the monster instead of a seam, and nothing shows that he is about to burst but the plug | gate |
 | **9.3** | [Effect Gear Doors A](../assets/previews/Concept_Effect_GearDoors_A.png) | whoever goes in is still almost whole | gate |
 | **9.3** | [Effect Gear Fan A](../assets/previews/Concept_Effect_GearFan_A.png) | The wind lines end in curls that are all alike | gate |
+| **9.3** | [Effect Gear Lift A](../assets/previews/Concept_Effect_GearLift_A.png) | a steel helmet in place of our round one, and two gates in place of one | gate |
 | **9.3** | [Effect Gear Lunch A](../assets/previews/Concept_Effect_GearLunch_A.png) | floor ring and standing dial both want to be the star, in the game the floor stays quieter | gate |
+| **9.3** | [Effect Gear Shake A](../assets/previews/Concept_Effect_GearShake_A.png) | the torn sleeve and bent lamps are hard to build on every map | gate |
 | **9.3** | [Effect Gear Slide A](../assets/previews/Concept_Effect_GearSlide_A.png) | the ribs under it are hardly seen | gate |
+| **9.3** | [Effect Gear Space A](../assets/previews/Concept_Effect_GearSpace_A.png) | the suit differs a little from our crew | gate |
 | **9.3** | [Gear Opener](../assets/previews/Concept_Gear_Opener.png) | The lining of the envelope is beige, violet in the key picture | gate |
 | **9.3** | [Gear Slide](../assets/previews/Concept_Gear_Slide.png) | the piece without air keeps too much shape | gate |
 | **9.3** | [Hotel A](../assets/previews/Concept_Hotel_A.png) | The revolving door is seen from above and hides how it is entered. Take the door from the model sheet. The dial's marks must stay without digits | gate |
 | **9.3** | [Hotel Models 1](../assets/previews/Concept_Hotel_Models1.png) | The quilt hangs to the floor, so nobody sees that there is room under the bed. Lift it on both long sides | gate |
 | **9.3** | [Items Zoo Cruise](../assets/previews/Concept_Items_ZooCruise.png) | the ship in the bottle is fine work that has to be simplified | gate |
 | **9.3** | [Loading Shop](../assets/previews/Concept_Loading_Shop.jpg) |  | gate |
+| **9.3** | [Meet Flood Volcano A](../assets/previews/Concept_Meet_FloodVolcano_A.png) | the terraces fall towards the viewer, in the game they fall towards the lake | gate |
 | **9.3** | [Monsters 5 A](../assets/previews/Concept_Monsters5_A.png) | The wind of the tornado cannot be built as thin see-through rings. Six solid rings that turn at different speeds, and Flare for the dust. The gnome holds the laces in his fist, so the model has them in his left hand | gate |
 | **9.3** | [ui/Awards A](../assets/previews/ui/Concept_Awards_A.png) | four certificates side by side are narrow on a phone | gate |
 | **9.4** | [Arctic Models 1](../assets/previews/Concept_Arctic_Models1.png) | the mammoth fills its block, so the ice needs a clear part of its own in the game | gate |

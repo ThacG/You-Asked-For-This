@@ -4211,5 +4211,85 @@
    "clean": 9.0
   },
   "stamp": "5212e9fff7d7"
+ },
+ "Concept_Effect_GearSpace_A.png": {
+  "kind": "effect",
+  "by": "Claude Code",
+  "faults": [
+   "the suit differs a little from our crew"
+  ],
+  "change": [
+   "Use the own avatar, the shell thinner"
+  ],
+  "on": "2027-01-02",
+  "marks": {
+   "recognise": 9.5,
+   "brief": 9.4,
+   "style": 9.4,
+   "design": 9.4,
+   "build": 9.0,
+   "clean": 9.4
+  },
+  "stamp": "5aa2bdfb3f61"
+ },
+ "Concept_Effect_GearShake_A.png": {
+  "kind": "effect",
+  "by": "Claude Code",
+  "faults": [
+   "the torn sleeve and bent lamps are hard to build on every map"
+  ],
+  "change": [
+   "Sleeve as ribbons on the arm, lamps only where the map has loose things"
+  ],
+  "on": "2027-01-02",
+  "marks": {
+   "recognise": 9.6,
+   "brief": 9.6,
+   "style": 9.3,
+   "design": 9.7,
+   "build": 8.3,
+   "clean": 9.3
+  },
+  "stamp": "142955534625"
+ },
+ "Concept_Effect_GearLift_A.png": {
+  "kind": "effect",
+  "by": "Claude Code",
+  "faults": [
+   "a steel helmet in place of our round one, and two gates in place of one"
+  ],
+  "change": [
+   "Own avatar, one gate"
+  ],
+  "on": "2027-01-02",
+  "marks": {
+   "recognise": 9.5,
+   "brief": 9.3,
+   "style": 9.5,
+   "design": 9.3,
+   "build": 8.9,
+   "clean": 9.2
+  },
+  "stamp": "57175e63f42c"
+ },
+ "Concept_Meet_FloodVolcano_A.png": {
+  "kind": "effect",
+  "by": "Claude Code",
+  "faults": [
+   "the terraces fall towards the viewer, in the game they fall towards the lake"
+  ],
+  "change": [
+   "Falls at the three rims, steam where the streams pass"
+  ],
+  "on": "2027-01-02",
+  "marks": {
+   "recognise": 9.6,
+   "brief": 9.4,
+   "style": 9.5,
+   "design": 9.5,
+   "build": 8.4,
+   "clean": 9.2
+  },
+  "stamp": "fbf861c0ef24"
  }
 }
