@@ -1,12 +1,34 @@
-# Current state · 1 January 2027
+# Current state · 2 January 2027
+
+## The big update, 2 January 2027
+
+Everything here is merged into feature/doubleg-development-pipeline and not online. The state of every point stands in the [list](../plans/BIG_UPDATE.md). No two real players, no real phone and no real controller have tried any of it.
+
+| Area | Rule tested | Seen in Studio, one player | Rated |
+| --- | --- | --- | --- |
+| Bugs and changes of the playtest (1 to 12, 21, 22, 24) | Yes | Yes, except the plate for LEAVE with a name, currents under water and the marker of the generators through walls | Tornado |
+| Compass in four levels, signs, light over the capsule | Yes | Signs and light | – |
+| Red pen, excuse form, review | Yes | Yes | Model of the pen |
+| Word pairs (content private) | Yes | No | – |
+| Bubble wrap, stapler, Overtime, stamp | Yes | Yes | 8.6, 8.7, 8.9, 9.1 |
+| Glue bottle, desk fan, paper storm, swap shift, inflatable boss, letter opener | Yes | Not rated yet, so not confirmed | Models and pictures only |
+| Ten huge monsters | Yes | Yes, for the rated effects. Frame rate not measured | Models 9.0 and 9.1, nine effects 8.6 to 9.0 |
+| Monsters on stairs, upper floors and roofs | Yes, `routes-<place>` in every place, `upstairs`, `pace-city`, `pace-castle` | One zombie, up the stairs and onto a roof | – |
+| Zoo, cruise ship | Yes | Yes | 8.7 and 8.8 |
+| Quick shift, Monster shift | Yes | Yes | – |
+| 40 looks, ten decorations | Yes | No | Models |
+
+**Checked on 2 January for houses:** on the grid of the 13 open places a zombie can walk into the surf shack, lifeguard station, log cabin, ranger hut, trading post, keeper's shed, feed store, farmhouse, castle kitchen, caravans, big igloo and sea dome. `routes-city` and `routes-castle` show hunters reaching people on upper floors. The gorilla and the dinosaur find no room on their ground floors.
+
+**Sounds:** pack 13 is uploaded and booked. No sound failed, 76 are at their limit and used with their real mark (`python scripts/quality/sounds.py`). Those of rounds 2 to 5 wait for pack 14.
 
 ## Story, 2 January 2027
 
-The machinery is implemented and tested without Studio: Chapters in src/common/server (what a chapter is, who has opened which one), Story and StoryService in src/run/server (time, pay, checkpoints, the stage a chapter plays on), hooks in RunDirector and ContractService, and the choice of a chapter on the party panel. Chapters come from an optional private module. Suites: story-rules, story-solo and story-crew with two dummy chapters, and tests/story-stage.luau plays any chapter with one to four pretend players. In those tests the monsters really hunt. A chapter may also hang signs on players, decide whom hunters see, and keep the rules of its place (field lives, such as the air under water). Nothing was seen in Studio yet, and no two real players have tried it.
+The machinery: Chapters in src/common/server (what a chapter is, who has opened which one), Story and StoryService in src/run/server (time, pay, checkpoints, the stage a chapter plays on), hooks in RunDirector and ContractService, and the choice of a chapter on the party panel. Chapters come from an optional private module. Suites: story-rules, story-solo and story-crew with two dummy chapters, and tests/story-stage.luau plays any chapter with one to four pretend players, with monsters that really hunt. All ten chapters were played by one player. They are not rated, and no two real players have tried them.
 
 ## Quick shift, 2 January 2027
 
-Implemented the mode catalogue, host choice, saved ticket, Quick ballot, one-contract settlement and another shift. See GAME_RULES for map selection and timings. Lune measured 200 trios for each crew size. All 2,400 offers across eight places printed 300 seconds. The quick suite reuses route measurements for identical place and seed pairs across crew sizes. The modes, run, party, ages and objectives suites passed, including 1,620 objective rounds. The compiler accepted 445 scripts. No Studio, upload or production verification in this worktree.
+Implemented the mode catalogue, host choice, saved ticket, Quick ballot, one-contract settlement and another shift. See GAME_RULES for map selection and timings. Lune measured 200 trios for each crew size. All 2,400 offers across eight places printed 300 seconds. The quick suite reuses route measurements for identical place and seed pairs across crew sizes. The modes, run, party, ages and objectives suites passed, including 1,620 objective rounds. The compiler accepted 445 scripts. Tried in Studio with one player since then.
 
 ## Current playable
 
@@ -19,14 +41,14 @@ The **capsule run** is the new direction: launch, contract, storage, vote and de
 | Contract catalogue and round rules | Tested outside Roblox, 16 configurations |
 | Server round loop, prompts, hazard and extraction | Implemented and synced to the cloud place. One client tested catching, extraction, reset, respawning and falling. No multiplayer test. |
 | HUD | Implemented as one status label. Touch layout untested. |
-| **The big update, 1 January 2027** | Tutorial place, sixteen offices, endless inventory, index, levels, profiles, daily and playtime rewards, contract of the day, crew awards, side jobs, locks, trouble, working tools, tornado, moon and underwater, six more monsters and nine more targets. Runtime tested in Studio with one player from the release files. **Waits for Thac to publish.** Not tested: two real players, the trips between the places, a real phone or controller, purchases. Its list was replaced on 2 January by a [new one](../plans/BIG_UPDATE.md) that has not been started. |
+| **The update of 1 January 2027** | Tutorial place, sixteen offices, endless inventory, index, levels, profiles, daily and playtime rewards, contract of the day, crew awards, side jobs, locks, trouble, working tools, tornado, moon and underwater, six more monsters and nine more targets. Runtime tested in Studio with one player from the release files. Published by Thac on 1 January at 20:39 (Tutorial, Capsule Run version 12, Lobby version 20), with the airport, the jungle, the swimming pool and wave 7. Three newer files of 23:25 wait for Thac's word that they are published. Not tested: two real players, the trips between the places, a real phone or controller, purchases. |
 | **The holiday run of 31 December** | Finished and stopped. It is part of the version published on 1 January 2027. |
-| Quality gate | All concept pictures, characters, items, places, screens and effects pass. **Sounds do not:** heard three times each by Astra, 311 of 402 sounds and tunes are at 8 or more. Making new ones is stopped. The [ratings](../RATINGS.md) list every mark. |
+| Quality gate | All concept pictures, characters, items, places, screens and effects pass. So do the sounds, or they are used at their limit with their real mark. The [ratings](../RATINGS.md) list every mark. |
 | Passes and gifts | Five passes are on sale since 1 January 2027. Gifts to people here or away, by name or number, are implemented, with 90 checks and a try with stand-ins in Studio. Everything is published and on sale. No real purchase or gift has been made. |
 | Fixes after the second playtest | Skipping the loading screen, lobby screens without a dark room, lobby music and a run that ends when it is empty. Published on 1 January 2027, runtime tested in Studio with one player. The end of an empty run only by rule suites. |
-| Fixes after the third playtest, 1 January 2027 | The cavern no longer has rock in front of the capsule, a failing rule cannot stop the clock, the doors or LEAVE any more, no marker for the capsule, items can be swapped with full slots, and whoever is down watches a teammate. In the release file, runtime tested in Studio with one player and stand-ins. **Not published yet. Not tested with two real players, a real phone or a real controller. The exact error behind the frozen round was never found.** |
+| Fixes after the third playtest, 1 January 2027 | The cavern no longer has rock in front of the capsule, a failing rule cannot stop the clock, the doors or LEAVE any more, no marker for the capsule, items can be swapped with full slots, and whoever is down watches a teammate. Runtime tested in Studio with one player and stand-ins. **Not tested with two real players, a real phone or a real controller. The exact error behind the frozen round was never found.** |
 | Fixes while Thac played with somebody, 1 January 2027 | Exact cause of the stuck depth 2 found (two arguments of Halls.ready were swapped, which only mattered in the published game), roofs on every floor, carried things in sight, multiplying mutations, river direction, bare ground at the capsule, full contract sheet, a map in every place, closing sound per place, lobby pads, hosting form, money and find boards. Runtime tested in Studio with one player. **Published by Thac on 1 January 2027 at 05:45.** |
-| Places | 23 in the release files, 21 in the published game. The moon and the underwater place are new. The airport (8.5), the jungle (8.4) and the swimming pool (8.4) are finished and uploaded and come with the next release files. The zoo is merged and held back until it has models. Looked at in Studio with one player. Not tested with two: waves, slides and the duck. |
+| Places | The published game has the moon, the underwater place, the airport (8.5), the jungle (8.4) and the swimming pool (8.4) as well. The zoo (8.7) and the cruise ship (8.8) are finished and held back until they are uploaded. Looked at in Studio with one player. Not tested with two: waves, slides and the duck. |
 | Floors | School, mansion, museum, station, city and supermarket 2, hospital, prison, hotel and castle keep 3, the cavern has a second one below. All walked in Studio with one player. |
 | Difficulty that is felt | Hard contracts get more and worse traps, stronger monsters and targets that are harder to fetch. Rule suites `traps`, `trapservice`, `difficulty`, `objectives` and hunts with one player. |
 | Two players on the newest code | Two simulated players in Studio on the newest code: seat for a late joiner, catching, carrying a downed teammate home, both votes, going deeper, loot into the cargo and full pay. No server errors, 60 fps on both. The old test scripts still expect earlier rules, and each of their failures was explained by one. Not tested: two real accounts, a real phone, a real controller, the trip between the published places. |
@@ -77,6 +99,54 @@ The local DoubleG Elevator Interaction Test is isolated from Rojo. See [run inst
 
 A single client triggered the real prompt. A distant request failed, one of two immediate requests succeeded, and the door and display reset. Tested walking away, character reload and interrupting playback. The private demo uses a fixed R15 stance and a server clock. The panel measured 1.286 × 2.857 × 0.357 studs and the cube measured 4 × 4 × 4 using an explicit local FBX conversion. The base-colour atlas rendered correctly. Full panel PBR and native importer defaults remain unverified.
 
+## Where things are
+
+**Rule tests without Studio:** `sh scripts/luau/test.sh`, or with suite names after it. Use JOBS=3 and names, all at once overload the computer. Before a two-player test check that about 8 GB of memory is free.
+
+**A release file** is made from the last one in Release/New: load the newest pack and model packs, run `scripts/publish/release.py Run|Lobby|Tutorial`, run its two lines in Studio, save, play it. It may contain no RunDrive, no LabHelp and no `rbxasset://textures/doubleg`.
+
+**Capsule run code:** a run goes Boarding, Write, Reveal, Travel, Contract, Vote, and back to Write. The words and their matching are in src/run/shared/Blanks.luau, turning them into a contract in src/run/server/Desk.luau, the text filter in RunDirector, and the form in WriteController on the client. SlipController does the slippery floors. Bodies that share nothing with a person move in BeastRigs, what a monster does to you for longer (snake, ice, the wizard's ball) is shown by BeastController, and Props.luau holds the flames, lamps and dust they all use. What fits where is in src/run/shared/Fit.luau, when surprises come in src/run/server/Surprises.luau, what they do in SurpriseService, and how they look in SurpriseController. WordService sends the unknown words, packed by Words.luau. DevSurprise and DevGiant on Workspace force them for testing. DevPlace, DevTarget and DevMonster are only read by the test driver. The shop rules are in src/run/server/Shop/Layout.luau, the solid parts in src/run/server/Maps/BigShop.luau, and the models placed over them in ShopDress.luau beside it. Breaking is decided in src/run/server/Smash.luau. The offices come from src/run/server/Backrooms (Maze and Shifts) and Maps/Rooms.luau, with one theme per place in Backrooms/Themes. Creature brains are in src/run/server/Creatures without any Roblox parts, and Prey.luau holds what the chicken and the cat share. KaijuController draws the kaiju outside, SurpriseController its foot and tail. CreatureService puts them in the map, CarryService handles rescues. The attacks only one monster has are in Creatures/Moves, what they leave behind in CurseService, and what flies through the air in CurseController. PlaceService and PlaceController run what is special about a place, for the beach, museum, circus and castle with PlaceActs.luau and SightsController. Poses.luau holds a character in a pose, such as surfing. TrafficController draws the cars of the city, and Backrooms/Lanes.luau finds its roads. StorageService owns the slots. On the client, CreatureController draws the animals, SceneryController the space view and cabin light, MoodController the shop's lamps, blackouts and torches, MirrorController the reflections in the wet floor (off on touch devices), and Fx.luau every Flare effect. The Workspace attribute BigShop turns the new shop on, in Studio only. Run rules and services are in src/run, shared saves, teleports and the loading screen in src/common, the film in src/run/first (Cinematic.luau for the shots, Sets.luau for the scenery), launch and rejoin in src/lobby. The two places find each other by name through src/common/server/Atlas.luau. In a file that was never published every teleport is a labelled stand-in. Art.luau turns a file name into its uploaded number from Published.luau, which scripts/publish/book.py writes. The lab holds a test-only script called RunDrive that is not in the repository.
+
+**Lab places, outside Git**
+
+| File | For |
+| --- | --- |
+| assets/.local/CapsuleRun/CapsuleRun_Work.rbxlx | **The newest capsule run.** K shows the loading screen, L the film. |
+| assets/.local/CapsuleRun/CapsuleRun_Lab.rbxlx | The first version Thac played, kept for comparison |
+| assets/.local/CapsuleRun/Recovery_2026-12-29 | Two safety copies from the crash. Both are older than the newest run. |
+| assets/.local/BossDesk/CapsuleUI_Slim.rbxlx | Party panel. Press Play and step on a pad. |
+| assets/.local/BossDesk/BossDesk_Lab.rbxlx | The full lobby. It still has the older lobby scripts. |
+
+**Models:** build with `scripts/blender/boss_desk/make.sh build <file>` and BOSSDESK set to the output folder. Then stage them and run the line that prints in Studio, in Edit.
+
+| Pieces | Build file | BOSSDESK | Stage |
+| --- | --- | --- | --- |
+| All animals, monsters and things to catch | ../creatures/*.py, the people in people.py and people2.py, dragon to yeti in beasts.py | assets/.local/Creatures | scripts/blender/creatures/stage.py |
+| Capsule inside and outside | ../capsule/interior.py, outside.py | assets/.local/CapsuleRun | scripts/blender/capsule/stage.py |
+| Loot, window rocks and moon | ../capsule/loot.py, scenery.py | its Loot or Window folder | The same |
+| Film | ../capsule/film.py | its Film folder | The same |
+| Shop and offices | ../shop/shell.py, goods.py, fixtures.py, rooms.py, extras.py, office.py | its Shop folder | The same |
+
+Bake the effects, skies and shop surfaces with `flare bake` on vfx/CapsuleRun, vfx/SpaceSky and vfx/ShopSurfaces. The capsule stage script copies them too. The first dinosaur and chicken are in assets/.local/Creatures/first. LightingStyle is Realistic, a place setting that must be set in Edit. Sounds are in assets/.local/Creatures/audio.
+
+**To switch the word count on:** set `GAME_WORDS_KEY` in Netlify, save the same value as the secret `WordsKey` for doubleg.cc in Creator Hub, and allow HTTP requests in the experience. Without the key the words wait in a data store. Studio sends nothing.
+
+**Boss's Desk lobby:** finished and waiting for review. The [brief](../maps/BossDeskLobby/BRIEF.md) has the numbers and the [map README](../../maps/BossDeskLobby/README.md) rebuilds it. The widest view draws about 665,000 triangles, so measure on a phone before any upload. The default Rojo project does not map src/lobby or src/run, so the cloud place is unaffected.
+
+**Scrapyard lobby:** dropped, kept as reference. Rebuild its lab only from commit 0c59dfd.
+
+**Other local files:** models, textures and sounds are in assets/.local/BossDesk, the old party looks in its PartyUI_old folder, and the loading and party pictures in assets/.local/LoadingArt. Studio's content folder holds preview copies. A full `dress.py` run deletes the older pad meshes that BossDesk_Lab still uses. Copies of them are in the Windows temp folder under padkeep.
+
+**To force things in Studio** set Workspace attributes: DevPlace, DevTarget, DevMonster (the id of a real hunter, Chicken is not one), DevSize, DevDepth, DevSeed, DevObjective, DevItem, DevMutations, DevFind, DevSurprise, DevGiant, DevLevel and DevMode. DevMode takes Quick, Monster (with DevCrew 2 to 4) or Story.
+
+**New sounds into the game:** one hearing of 8 or more is enough. A file that got a much lower mark in another hearing counts as failed. Then `sounds.py pack`, copy the pack to Downloads/DoubleG Upload, Thac uploads it and sends the number, `sounds.py done`, `book.py`, the right to use it in the experience ([how](../TESTER_RELEASE.md)), code packs and release files again. Check that the code really names a finished sound and not its stand-in: scripts/publish/silent.py finds names without a sound.
+
+### Traps in Studio
+
+Kit.button returns the face of a button. To hide or move it use its Parent, or its frame stays behind. A Texture on a block is drawn towards the camera, .16 studs at 140 studs away. Whatever lies flat and closer in front of it flickers, so large floors are flat meshes with a picture. scripts/blender/offices/clash.py finds such places in the office hall. ViewportFrames only draw on a SurfaceGui in PlayerGui with an Adornee. Kit.gui shows every screen again after a film, so a display that is only there sometimes needs `Kit.show`. Words and models of two places may not share a name. The loading screen is called Common in ReplicatedFirst in all three places. Run rule suites with JOBS=3 and by name, all at once overload the computer. DevMonster has to be the id of a real hunter, Chicken is not one. A MeshPart with a picture never shows its Color, so coloured versions need a picture each.
+
+A modal button outside the screen does not free the mouse in the first person, so screens call Ui.freeMouse. Studio's capture tool leaves out labels that are always on top, so look at the window itself. Studio scripts may not call this computer, so the word count cannot be tested end to end there. The Output tool of the Studio MCP can stay empty although a script failed, so read LogService:GetLogHistory() on the client and the server. A night ClockTime turns the space sky black, so it stays at 14. Studio does not load local pictures into MaterialVariants, so surfaces are plain Textures. Anything behind Glass material hides pictures and particles, so the window pane is plain plastic. Call Body.unseat before moving a player by script, because a seated player drags the seat along. Lights without shadows shine through walls, so aim them away from rooms. Phones on the lowest graphics level clip bright walls to white. The Studio test tool sends controller buttons as keyboard keys, so it cannot test them.
+
 ## Next milestone
 
-Thac publishes both files and plays with two people and on a phone. After that: new recordings for the sounds that do not pass, then models for underwater, the moon and the newest characters, if Thac wants to go on with more words.
+Finish the open points of the [big update](../plans/BIG_UPDATE.md), upload, and have Thac play it with two people and on a phone.

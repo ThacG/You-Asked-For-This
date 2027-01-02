@@ -2,11 +2,11 @@
 
 ## Story, 2 January 2027
 
-Start a chapter in Studio with the Workspace attributes DevMode = Story, DevChapter and DevCheckpoint. Look at the chapter note on the party panel (phone, tablet, desktop, controller), films and skipping, checkpoints, going down alone and together, leaving and coming back with two players, and the result screen. The picture of the note is [Concept_Party_D_Chapter](../../assets/previews/Concept_Party_D_Chapter.png) and passes. The note was built before it, so compare the two in Studio, bring the note up to it and rate the finished screen. The list of models for the chapters lies with the private chapters.
+All ten chapters are built and were played by one player. They still have to be rated and played by two. Start a chapter in Studio with the Workspace attributes DevMode = Story, DevChapter and DevCheckpoint. Look at the chapter note on the party panel (phone, tablet, desktop, controller), films and skipping, checkpoints, going down alone and together, leaving and coming back with two players, and the result screen. The picture of the note is [Concept_Party_D_Chapter](../../assets/previews/Concept_Party_D_Chapter.png) and passes. The note was built before it, so compare the two in Studio, bring the note up to it and rate the finished screen. The list of models for the chapters lies with the private chapters.
 
 ## Quick shift, 2 January 2027
 
-Quick shift is implemented. Check the paper ballot in Studio on phone, tablet and desktop, with gamepad and first-person mouse. Measure opening within 30 seconds with four clients, verify teleport return and repeated shifts, and review the finished screen before release.
+Quick shift was tried in Studio with one player. In Studio set Workspace.DevMode to Quick. Still open: check the paper ballot in Studio on phone, tablet and desktop, with gamepad and first-person mouse. Measure opening within 30 seconds with four clients, verify teleport return and repeated shifts, and review the finished screen before release.
 
 Statuses: Planned, In progress, Implemented, Tested, Blocked. Use Tested only with recorded evidence.
 
@@ -29,9 +29,17 @@ Order set by Thac on 29 December 2026. Tool setup is complete.
 
 | Priority | Task | Status | Notes |
 | --- | --- | --- | --- |
-| 1 | The big update, 20 points from Thac's playtest and wishes of 2 January | Planned | The [list](../plans/BIG_UPDATE.md). Begins when Thac types `/start`. |
-| 1 | More places, monsters, objectives and problems | Stopped by Thac | Airport, jungle, wave 7 and swimming pool done. Zoo: 8 of 32 models built, none rated. Cruise ship: items and plan only, see [more words](../plans/MORE_WORDS.md). |
-| 1 | Sounds at 8 or more by ear | Tested | 399 of 402 pass, three are used at the limit of ten versions. |
+| 1 | The big update, 28 points from Thac's playtest and wishes of 2 January | In progress | Runs around the clock since 2 January, 01:35, until `/stop`. The [list](../plans/BIG_UPDATE.md) has the state of every point. |
+| 1 | Publish the three files of 1 January, 23:25 | Blocked | Thac says when Tutorial, Capsule Run and Lobby are published, then the servers are restarted. |
+| 1 | Sound pack 14, with the sounds of rounds 2 to 5 | Blocked | Has to be packed, then Thac uploads it and sends the number. |
+| 1 | Upload zoo, cruise ship and the ten huge monsters | Planned | Everything passes except the colossus' effect, which is being rated. Then take the names out of scripts/publish/waiting.py and run gate.py. |
+| 1 | Rate the effects of glue bottle, desk fan, paper storm, swap shift, inflatable boss and letter opener | Planned | Built and filmed. Aim at 9, never below 8.5. |
+| 1 | Emergency slide and revolving doors | In progress | Key pictures, briefs and server rules in a worktree, not merged. Eight more are only designed. |
+| 1 | Theme park | In progress | Rules are being written. |
+| 1 | Walk the remaining houses, and a large group of monsters upstairs, in Studio | Planned | Rule suites pass in every place. |
+| 1 | Look at the 40 looks and ten decorations in Studio | Planned | Models pass. |
+| 1 | More places, monsters, objectives and problems | In progress | Airport, jungle, wave 7 and swimming pool are online. Zoo and cruise ship finished. Next: theme park, western town, see [more words](../plans/MORE_WORDS.md). |
+| 1 | Sounds at 8 or more by ear | Tested | None failed, 76 are used at the limit of ten versions with their real mark. |
 | 1 | New lobby concept images | Implemented | Thac chose v4A, the Boss's Desk |
 | 1 | Boss's Desk lobby | Tested | [Built](../maps/BossDeskLobby/BRIEF.md) with one desktop client in a private place. Waiting for Thac's review. Uploading needs a separate yes. |
 | 1 | penui setup and UI workflow | Implemented | Ping and usage work. 1 of 3 weekly builds used. [UI style](../art/UI_STYLE.md) and two HUD ideas wait for Thac's choice. |
@@ -59,7 +67,6 @@ Order set by Thac on 29 December 2026. Tool setup is complete.
 | 1 | Supermarket phase 1, the generated shop | Tested | 200 shops pass every rule. [Results](../plans/SUPERMARKET_SLICE.md). Size approved by Thac. Not tried on a real phone. |
 | 1 | Supermarket phase 2, the chicken | Tested | 38 rule checks and played in Studio. [Results](../plans/SUPERMARKET_SLICE.md) |
 | 1 | Supermarket phase 3, the dinosaur and rescues | Tested | Made scarier after Thac's playtest. 45 rule checks now, and rescue checks with two simulated players. Passed the second playtest. |
-| 1 | Publish the files of the holiday run | Blocked | Thac publishes both places, then puts the five passes on sale. [Clicks](../TESTER_RELEASE.md). |
 | 2 | Clean up old run records | Planned | Finished runs stay saved forever for now |
 | 1 | Loading screen and film | Tested | Follows Thac's reference. Film rebuilt with six sounds and effects, 11.4 seconds. [Plan and checks](../plans/LOADING_SEQUENCE.md) |
 | 1 | Room rules | Tested | Host, player limit, friends only, private, invites, leave, start now. 20 rule tests pass in Studio. Tested with two simulated players. |

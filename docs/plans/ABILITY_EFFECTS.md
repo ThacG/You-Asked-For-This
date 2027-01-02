@@ -1,6 +1,6 @@
 # Ability and item effects
 
-A plan from 2 January 2027 for section 18 of the [big update](BIG_UPDATE.md). **Nothing here is built, drawn or tested.** The times, sizes and budgets are proposals. Each effect still gets its own BRIEF.md, a picture that passes and its marks, as in the [VFX workflow](../VFX_WORKFLOW.md). Target 9, never below 8.5.
+A plan from 2 January 2027 for section 18 of the [big update](BIG_UPDATE.md). **Ten are built since:** bubble wrap, glue bottle, grappling stapler, desk fan, inflatable boss, letter opener, Overtime, the stamp, paper storm and swap shift. What was really built stands in their briefs, vfx/Gear*/BRIEF.md, and the marks in [ratings](../RATINGS.md#effects). For the others the times, sizes and budgets below are proposals. Each effect still gets its own BRIEF.md, a picture that passes and its marks, as in the [VFX workflow](../VFX_WORKFLOW.md). Target 9, never below 8.5.
 
 ## What the study showed
 
