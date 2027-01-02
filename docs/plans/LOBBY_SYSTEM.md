@@ -165,8 +165,8 @@ On every player, set by the server in both places. Never trust them from a clien
 | `PerkCarry` 1 to 1.15 | walking speed with full arms |
 | `PerkHands` 0 or 1 | extra pockets |
 | `PerkHaggle` 1 to 1.1 | what the buyer pays (done, in StallService) |
-| `PerkCompass` 0 or 1 | the nearest open side job on the strip, see [nosy compass](#looks-by-level) |
-| `CompassJob` | in a run, only for who has the nosy compass: where that side job is, as "x,y,z" |
+| `PerkCompass` 0 to 4 | what the strip below the clock shows, 0 for no strip, see [the compass](#looks-by-level) |
+| `CompassJob` | in a run, only for who has the best compass: where that side job is, as "x,y,z" |
 | `Item1`, `Item2`, `ItemLeft1`, `ItemLeft2` | in a run: what lies in the item slots, and 0 once it is used up |
 | `Skill1`, `Skill2`, `ItemGrade1`, `SkillGrade1` and so on | in a run: the abilities, and how far each thing is improved |
 | `ReadyItem1`, `ReadySkill1` and so on | in a run: when it works again, in the time of the server |
@@ -259,7 +259,7 @@ Take an ID out of `Shop.Waiting` once it can be seen or felt. Nothing in that li
 - New rooms have only a `material`. As soon as a picture is uploaded, its name as the last argument of `room(...)` is enough.
 - Prices after level 50 add up to about what is earned on the way from 50 to 100 (1,800 an hour, an estimate).
 
-**The compass (2 January 2027).** "Way-home compass" promised what everybody has had for free since the strip came. It was never sold: its ID was in `Shop.Waiting` from the first version on, so there is nobody to pay back. It keeps its ID and price and now shows the nearest open side job. That is the only thing of the three ideas that the strip does not show yet: colleagues who are down are there for everybody, and hiding that behind money would be unkind. A side job is optional, so no contract needs it. The server finds the place (`JobService.Nearest`) and tells only its owner.
+**The compass (2 January 2027).** The strip below the clock is bought, nobody has it at the start (Thac). Four levels: the way home, the crew, the task, side jobs, see `Shop.Strip`. Who is down is on every compass. It was never on sale before, so nobody has to be paid back. The server finds the zone of the target and the side job and tells them only to who can see them (`CompassService`).
 
 ### Keys
 

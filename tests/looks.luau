@@ -148,8 +148,8 @@ return function(theatre: any, Shop: any, Ladder: any, Levels: any, Flair: any): 
 	end)
 	test("the compass has a use and is for sale", function()
 		local p = Shop.fill(nil)
-		eq(Shop.Waiting.Compass, nil); eq(Shop.buy(p, 600, "Compass", 0), nil)
-		eq(Shop.perks({ profile = p, passes = {} }, {}).PerkCompass, 1); eq(Shop.perks({ profile = Shop.fill(nil), passes = {} }, {}).PerkCompass, 0)
+		eq(Shop.Waiting.Compass, nil); eq(Shop.buy(p, 150, "Compass", 0), nil)
+		eq(Shop.perks({ profile = p, passes = {} }, {}).PerkCompass, 1); eq((Shop.get("Compass") :: any).by[4], Shop.Strip.Jobs); eq(Shop.perks({ profile = Shop.fill(nil), passes = {} }, {}).PerkCompass, 0)
 	end)
 	test("confetti goes up and comes down where it began", function()
 		for id, cheer in Flair.Cheers do

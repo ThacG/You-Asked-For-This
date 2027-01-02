@@ -45,7 +45,7 @@ These steps describe Endless.
 2. The crew fills in a contract in 20 seconds: a thing, a place, a monster and a problem. Words the game does not know become the closest thing it has.
 3. Head office picks a random task for the thing: catch, photograph, rescue, feed, round up, assemble, deliver, guard, wake up, replace, find the real one, throw a party or make a rainbow. The pinata of a party has to be bonked until it bursts, and then every sweet that rolled out counts, picked up by walking over it. A rainbow has two ends far apart, and both have to be lit at once: an end stays lit while somebody stands there and a little longer, for one person alone long enough to run to the other.
 4. The sheet in the capsule names the place, every monster and every problem, also the ones head office adds. Right outside, every place has a map of itself with its rooms, its safe houses and what lies on the other floors. One minute before the end each place gives its own sign, only the supermarket has its closing announcement.
-5. Finish the task and be back in the capsule before the doors shut. A [compass](#finding-the-way) shows which way it is, and signs lead there on foot.
+5. Finish the task and be back in the capsule before the doors shut. Signs lead there on foot, and a [compass](#finding-the-way) from the shop shows which way it is.
 6. Vote: end the run and get paid, or go deeper. Then choose: another run or the lobby.
 
 Whoever is down watches the others. The bar at the bottom shows whose eyes they follow, and its arrows (or A and D, or the shoulder buttons) switch to somebody else. When the one they watch goes down too, it moves on by itself. Carried home, they get their own view back.
@@ -410,20 +410,21 @@ Held back outside Studio until the models are there. Until then the words mean w
 
 ## Finding the way
 
-A strip below the clock turns with the camera. Whatever is out of view waits at its end behind an arrow, and a small arrow says above or below. It can be switched off in the settings.
+**The compass is bought in the office shop. Nobody has one at the start** (Thac, 2 January 2027). It is a strip below the clock that turns with the camera, and each of its four levels shows more: the way home ($150), the crew ($400), the task ($900), side jobs ($1,600). Each player sees what their own compass can do. Whatever is out of view waits at its end behind an arrow, and a small arrow says above or below. It can be switched off in the settings.
 
-| On the strip | When |
-| --- | --- |
-| The capsule, a mint house with its distance in metres | Always, except aboard |
-| The thing of the contract, a yellow diamond | Once somebody of the crew has seen it: within 40 studs on the same floor, or in a clear line up to 140 studs (60 in the dark). A find that shows everything counts too. It stays where it was last seen, with a question mark, until somebody gets there and it has gone |
-| A wide yellow zone with a question mark | After 60 seconds without finding it, and never narrower than 35 degrees to either side. It is made from a circle of 70 studs the thing is somewhere in, and it is off by a little for everybody. The true place never leaves the server |
-| Where a task goes on | As before, from the start of that step |
-| Colleagues, a lamp in their colour with their first letter | While they are outside. Red with an exclamation mark when they are down |
-| What somebody pointed out, a blue lamp | 8 seconds for POINT, 20 for the switches of a locked crate |
+| On the strip | From level | When |
+| --- | --- | --- |
+| The capsule, a mint house with its distance in metres | 1 | Always, except aboard |
+| The thing of the contract, a yellow diamond | 3 | Once somebody of the crew has seen it: within 40 studs on the same floor, or in a clear line up to 140 studs (60 in the dark). A find that shows everything counts too. It stays where it was last seen, with a question mark, until somebody gets there and it has gone |
+| A wide yellow zone with a question mark | 3 | After 60 seconds without finding it, and never narrower than 35 degrees to either side. It is made from a circle of 70 studs the thing is somewhere in, and it is off by a little for everybody. The true place never leaves the server |
+| Where a task goes on | 3 | As before, from the start of that step |
+| Colleagues, a lamp in their colour with their first letter | 2 | While they are outside. Who is down is red with an exclamation mark, and that is on every compass |
+| What somebody pointed out, a blue lamp | 2 | 8 seconds for POINT, 20 for the switches of a locked crate |
+| The nearest side job that is still open, a yellow lamp | 4 | Up to 150 studs away |
 
 While copies of the thing run about, nobody can tell which one it is, so none of them is shown.
 
-**Signs.** In every building a sign with somebody running hangs over the opening that leads back, in every room, and a second one beside it where there is a choice. They follow the shortest walk, also over stairs, never through a wall that can move and through a staff room only when there is no other way. They light themselves, so they work in a blackout, and they fall with the wall they hang on. The mansion and the cavern have wooden ones. Outdoors a lamp and a column of mint light stand over the capsule, signs with CAPSULE point straight there, and at the crossings of the city road signs follow the streets.
+**Signs** are there for everybody. In every building a sign with somebody running hangs over the opening that leads back, in every room, and a second one beside it where there is a choice. They follow the shortest walk, also over stairs, never through a wall that can move and through a staff room only when there is no other way. They light themselves, so they work in a blackout, and they fall with the wall they hang on. The mansion and the cavern have wooden ones. Outdoors a lamp and a column of mint light stand over the capsule, signs with CAPSULE point straight there, and at the crossings of the city road signs follow the streets.
 
 ## Money
 
@@ -432,7 +433,7 @@ While copies of the thing run about, nobody can tell which one it is, so none of
 - Gear has levels and always helps. Supplies are used up. Two things, supplies or active items, come along on a run and lie in two slots of their own that take no room from loot. Another slot is for an ability, a second one opens at level 20. All of it is chosen in the inventory. Something new goes into a free slot by itself. Looks only look good, for the capsule, the office and oneself.
 - **Looks open by level.** All but the first few ask for a level, from 2 to 99, and so do items, abilities and their improvements. The shop shows them from the beginning with LEVEL n. The server checks the level when somebody buys. What somebody owns stays theirs and can be worn, whatever their level.
 - **Footprints** stay on the floor for 4 seconds, too short to find the way by them. **Confetti** flies when its owner arrives in the lobby and, in a run, after every finished contract. "Trails of others" in the settings hides both on other players.
-- **Nosy compass** ($600, gear): a yellow mark on the strip shows the nearest side job that is still open, up to 150 studs away, to its owner only. Everybody has the way home, colleagues and who is down for free.
+- **The compass** is gear in four levels, see [finding the way](#finding-the-way).
 - The five passes say SOON until they exist on Roblox.
 
 ## Active items and abilities
