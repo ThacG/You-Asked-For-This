@@ -216,7 +216,7 @@ return function(theatre: any): string
 		end
 		local far = swell(1, 0)
 		check(say(`the ship carries you to the lower side: {math.round(far)}`), far > 28 and far < 100)
-		check(say("one hears it coming"), sounds.TideHorn and sounds.CeilingCreak)
+		check(say("one hears it coming"), sounds.ShipWarn and sounds.ShipLean)
 		me:SetAttribute("Gait", "Sneak")
 		check(say("crouching holds"), math.abs(swell(2, 0)) < 0.1)
 		me:SetAttribute("Gait", nil)

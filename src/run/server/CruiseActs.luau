@@ -715,6 +715,10 @@ return function(tools: any): { [string]: any }
 		local play = prompt(part, part.Position, "The empty chair", Finds.Acts.Encore.action, Cruise.Band.holds, Cruise.Band.reach)
 		state.band = true
 		part:SetAttribute("Band", true)
+		part:SetAttribute("Sound", "ShipBand") -- one hears them before one sees that nobody is there
+		part:SetAttribute("Far", 130)
+		part:SetAttribute("Loud", 0.45)
+		CollectionService:AddTag(part, "Humming")
 		table.insert(state.links, play.PromptButtonHoldBegan:Connect(function(player)
 			if able(now, state, player) and Body.near(player, part.Position, Cruise.Band.reach + 3) then
 				part:SetAttribute("Plays", player.UserId)
@@ -734,6 +738,7 @@ return function(tools: any): { [string]: any }
 			end
 			play.Enabled = false
 			part:SetAttribute("Plays", nil)
+			CollectionService:RemoveTag(part, "Humming")
 			part:SetAttribute("Encore", clock() + Cruise.Band.sway)
 			state.sways = { till = clock() + Cruise.Band.sway, deck = deck((state.net.stage :: Cruise.Use).z) }
 			tools.everybody("CruiseEncore")

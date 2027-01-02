@@ -54,7 +54,7 @@ local MOODS = {
 	Hotel = { day = light("5A4A44", "171210", 70, 320), dusk = light("20222A", "06070A", 30, 170), drone = "RoomMansion", loud = 0.3 }, -- warm lamps, long corridors
 	Airport = { day = light("4E4C4A", "10131A", 70, 320), dusk = light("16171D", "050609", 30, 170), drone = "RoomStation", loud = 0.25 }, -- warm lamps, a blue night behind the glass
 	Pool = { day = light("857E6C", "3B5A54", 90, 420), dusk = light("2C3634", "0B1E1F", 36, 200), drone = "RoomHospital", loud = 0.2 }, -- warm lamps over green tiles, and a little steam
-	Cruise = { day = light("5C4C40", "1C1418", 75, 360), dusk = light("2A2430", "0A080E", 34, 190), drone = "RoomStation", loud = 0.25 }, -- amber lamps on dark wood, and engines far below
+	Cruise = { day = light("5C4C40", "1C1418", 75, 360), dusk = light("2A2430", "0A080E", 34, 190), drone = "RoomCruise", loud = 0.25 }, -- amber lamps on dark wood, and engines far below
 	Museum = { day = light("5E564F", "15110F", 70, 320), dusk = light("20222A", "06070A", 30, 170), drone = "RoomMuseum", loud = 0.3 }, -- closed for the night, only the show cases are lit
 	Circus = { day = light("4A3850", "1A0E20", 55, 280), dusk = light("2A2032", "0D0712", 38, 200), drone = "RoomCircus", loud = 0.3 }, -- coloured bulbs and an organ far away
 	Candyland = { day = light("9A7A78", "E0A890", 90, 520), dusk = light("6A4A62", "A86C78", 60, 320), drone = "RoomCircus", loud = 0.25 }, -- a golden evening
@@ -244,7 +244,7 @@ local CUES = {
 	Volcano = { "ClosingVolcano", 1, 0 }, Moon = { "ClosingMoon", 1, 0 }, Airport = { "OfferChime", 3, 1.1 },
 	Zoo = { "ProblemWhistle", 3, 1.2 }, -- the keeper blows, until it has a signal of its own
 	Jungle = { "TideHorn", 2, 1.6 }, -- like a horn from the temple, until it has a signal of its own
-	Cruise = { "AirHorn", 2, 1.8 }, -- all ashore, until it has a signal of its own
+	Cruise = { "ClosingCruise", 1, 0 }, -- three blasts: all ashore
 	Pool = { "ProblemWhistle", 4, 0.55 }, -- closing time, everybody out
 } :: { [string]: { any } }
 
