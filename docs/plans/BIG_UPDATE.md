@@ -40,7 +40,7 @@ Thac's list of 2 January 2027, after playing the newest version. It replaces the
 | 15 | [Secret word pairs](#15-secret-word-pairs) | Picked by Thac, designed by Claude Code | Rules and code done, rule tests. All twelve pictures drawn and rated, not uploaded. None played in Studio |
 | 16 | [The excuse form](#16-the-excuse-form) | Picked by Thac, who set the rules: one for the crew, once per run, a good one lets them go on | Done, played in Studio with an answer from the AI, sounds made |
 | 17 | [The target writes a review](#17-the-target-writes-a-review) | Picked by Thac, designed by Claude Code. Numbers are proposals | Done, seen in Studio, sounds made |
-| 18 | [Items, abilities and what levels unlock](#18-items-abilities-and-levels) | Asked for by Thac, designed by Claude Code. Numbers are proposals | Eighteen of 30 built with rules, tests, models and effects, all seen in Studio, effects rated 8.6 to 9.1. The newest are Going up (8.9), Sticky note (9.0) and Triple espresso (8.9). Twelve more are designed, six of them wished for by Thac on 2 January |
+| 18 | [Items, abilities and what levels unlock](#18-items-abilities-and-levels) | Asked for by Thac, designed by Claude Code. Numbers are proposals | Nineteen of 30 built with rules, tests, models and effects, all seen in Studio, effects rated 8.6 to 9.1. The newest are Going up (8.9), Sticky note (9.0), Triple espresso (8.9) and Ctrl+Z (8.9). Eleven more are designed, six of them wished for by Thac on 2 January |
 | 26 | More in the shop, and cosmetics that unlock by level like items and abilities | Asked for by Thac, see [section 18](#18-items-abilities-and-levels) | 40 looks by level, a better compass and ten decorations built with their models. Shop, compass levels, decorations, mugs, footprints and a cheer seen in Studio with one player. Waits for the upload of its models |
 | 19 | [Huge monsters](#19-huge-monsters) | Asked for by Thac: the kaiju is nearly alone | All ten have rules, tests, models (9.0 or 9.1) and effects (8.8 to 9.0). Held back until the models are uploaded. Frame rate on a phone, two players and indoors still have to be measured |
 | 27 | [More modes](#27-more-modes): Quick shift, Monster shift and Story | Picked by Thac on 2 January, designed by Claude Code | Quick shift and Monster shift done with one player, both need two. Story: all ten chapters built and played by one player, not rated yet |
@@ -181,7 +181,7 @@ Everything here works in a run, on monsters, loot, the map and colleagues. Frien
 | 16 | Swap shift | Built. You and whoever you look at trade places, monster or colleague. Never into something solid |
 | 22 | Going up | A lift shoots out of the floor under you and carries whoever stands on it |
 | 28 | Fire drill | Bells and sprinklers. Every monster around leaves the building, and the floor is wet |
-| 36 | Ctrl+Z | You are back where you were six seconds ago, with the health you had then |
+| 36 | Ctrl+Z | Built. You are back where you were five to eight seconds ago, with the health you had then |
 | 32 | Hundred-hit shift (anime) | You blink from monster to monster with afterimages, and all the hits land at once at the end |
 | 42 | Final deadline (anime) | Charge a ball of light between your hands, the longer the bigger, and let go: a beam that goes through the whole map |
 | 46 | Lunch break (anime) | Wished for by Thac. Time stands still within 45 studs for 4 to 6 seconds, everything turns steel blue and ivory, and only you move |

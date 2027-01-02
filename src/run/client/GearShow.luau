@@ -30,6 +30,7 @@ local Space = require(Client:WaitForChild("GearFxSpace"))
 local Stamp = require(Client:WaitForChild("GearFxStamp"))
 local Stapler = require(Client:WaitForChild("GearFxStapler"))
 local Swap = require(Client:WaitForChild("GearFxSwap"))
+local Undo = require(Client:WaitForChild("GearFxUndo"))
 local Wrap = require(Client:WaitForChild("GearFxWrap"))
 
 local GearShow = {}
@@ -67,7 +68,7 @@ Swap.Sound, Boss.Sound, Boss.Hand, Opener.Sound = sound, sound, hand, sound
 Slide.Sound, Slide.Hand, Doors.Sound, Doors.Hand = sound, hand, sound, hand
 Note.Sound, Note.Hand = sound, hand
 Glue.Step, Paper.Step, Espresso.Step = Overtime.Step, Overtime.Step, Overtime.Step
-Espresso.Sound = sound
+Espresso.Sound, Undo.Sound = sound, sound
 Lift.Sound, Lunch.Sound, Shake.Sound, Shock.Sound, Space.Sound = sound, sound, sound, sound, sound
 
 -- What lies in the hand for a moment. Everybody sees it, in the first person it lies in your own hand. Plain for as long as the model is not
@@ -187,6 +188,7 @@ GearShow.List = {
 	StickyNote = { Cast = Note.Cast, Jump = Note.Jump, Off = Note.Off, Stick = function() end, Take = function() end },
 	SwapShift = { Cast = Swap.Cast, Swap = Swap.Swap, Off = Swap.Off },
 	TripleEspresso = { Cast = Espresso.Cast, Off = Espresso.Off },
+	CtrlZ = { Cast = Undo.Cast, Undo = Undo.Undo, Off = Undo.Off },
 } :: { [string]: { [string]: (Event) -> () } }
 
 local HOLDS = { BubbleWrap = 1.1, DeskFan = 0.12, EmergencySlide = 0.12, GlueBottle = 1, GrapplingStapler = 1, InflatableBoss = 0.12, LetterOpener = 0.82, PaperStorm = 0.3, RevolvingDoors = 0.15, Stamp = 1.1, StickyNote = 0.7, SwapShift = 0.9 } :: { [string]: number }

@@ -26,6 +26,7 @@ tones.WANTED.update({name: (colour, like) for name, colour, like in [
     ("grock", "D9D4CD", "cream"), ("grockD", "9C958E", "steel"), ("gpuff", "F1ECE4", "cream"), ("ggust", "F7F4EE", "cream"), ("ggustR", "F7F4EE", "cream"), ("grockT", "CFC9C1", "cream"), ("ggustD", "3A3D4A", "ink"), ("gsafe", "F4B62A", "orange"), ("gcloud", "E9E6E6", "cream"), ("gcloth", "EFE2C8", "cream"), ("gclothD", "BFA988", "tan"),
     ("gbas", "3B3744", "charcoal"), ("gbasD", "2A2732", "ink"), ("gmud", "6B4023", "brick"), ("gmudW", "5A341C", "brick"), ("gice", "9AD0EC", "glazeL"), ("gsnow", "E9F6FD", "cream"), ("gleaf", "4FA53A", "glazeL"),
     ("gnot", "FFD21C", "orange"), ("gnotD", "F2B60E", "orange"), ("gnotL", "FFF5D2", "paper"), ("gman", "F0E4CC", "paper"), ("gmanD", "DCCBAA", "paper"), ("gmanH", "5A5048", "ink"), ("gpen", "3A2C22", "ink"),
+    ("gkey", "F2ECDD", "paper"), ("gkeyD", "CFC7B4", "paper"), ("gnav", "1E2C55", "ink"), ("ghal", "B4D2F6", "paper"), ("ghalD", "6E9FE0", "paper"), ("ghalW", "F4F9FF", "paper"), ("gdash", "8FD2FF", "paper"), ("gcrum", "D5E6FA", "paper"), ("gplan", "B47A45", "tan"), ("gplanD", "E0B27C", "tan"),
     ("gcof", "3E1E0E", "brick"), ("gcofA", "C8741E", "orange"), ("gcofF", "F6DDB0", "cream"), ("gcup", "F6EAD4", "paper"), ("gcupD", "CDB896", "paper"), ("gstri", "E2572B", "orange"), ("gwarn", "F7B51E", "orange"), ("gblak", "231C1E", "ink"), ("gtrou", "C7AE88", "tan"),
     ("geye", "FFFDF6", "cream"), ("gsole", "8A6B4C", "tan"), ("gbean", "4A2412", "brick"), ("gbeanD", "2A130A", "brick"),
     ("gpetY", "FFC928", "orange"), ("gpetP", "FF7FB2", "cream"), ("gheart", "E8871A", "orange"), ("gdrop", "2FB4BE", "glazeL")]})
@@ -65,6 +66,7 @@ FINISHES = {
     "form": (F("white_plaster_02", 3, .97, (.7, .9), 0, .15, "C9AE7C", .2), None),
     "stroke": (F("white_plaster_02", 3, 1, (.8, .95), 0, 0, "", .05), None),
     "note": (F("white_plaster_02", 3, 1, (.8, .95), 0, 0, "", .05), None),
+    "undo": (F("white_plaster_02", 3, 1, (.55, .8), 0, 0, "", .05), None),
     "coffee": (F("leather_white", 3, 1, (.04, .1), 0, 0, "", .05), None),
     "torn": (F("white_plaster_02", 3, 1, (.8, .95), 0, 0, "", .05), None),
     "carbon": (F("white_plaster_02", 3, .96, (.45, .7), 0, .15, "C9AE7C", .2), None),
@@ -1165,6 +1167,48 @@ def coffee(x, k=1.):
     elif key in ('gstri', 'gwarn', 'gtrou', 'gsole'):
         mix(c, shade, step(.48, .30, f) * .35)
         mix(c, 'FFF1D0', step(.60, .78, f) * .22)
+
+
+def undo(x, k=1.):
+    """Printed paper: a raster of blue dots, larger towards the shade, on a pale blue sheet with a white rim. And the keys, the crumpled ball and
+    the board that belong to it."""
+    c, p, n = x['c'], x['p'] * k, x['n']
+    key = x['key']
+    c[:] = rgb({'gkey': 'F5EFE1', 'gkeyD': 'CDC4B0', 'gnav': '1D2B58', 'ghal': 'C3DCFA', 'ghalD': '93BBF0', 'ghalW': 'F7FBFF', 'gdash': '9ADAFF', 'gcrum': 'DCEBFD', 'gplan': 'B9804A', 'gplanD': 'E0B27C'}[key])
+    lit = n @ np.array((-.45, -.35, .82), 'f')
+    f = fbm(p * 2.4, 201, 3)
+    if key in ('ghal', 'ghalD', 'gnav') and key != 'gnav':
+        u, v = (p[:, 0] + p[:, 2]) * 5.9, (p[:, 0] - p[:, 2]) * 5.9                # the raster lies at 45 degrees
+        d = np.hypot(np.mod(u, 1) - .5, np.mod(v, 1) - .5)
+        dark = np.clip(.20 + .24 * step(4.4, .4, p[:, 2]) + .30 * (fbm(p * .8, 203, 2) - .5) + (.10 if key == 'ghalD' else 0), .10, .47)
+        mix(c, '3F7FDB' if key == 'ghal' else '2A62C0', step(dark + .05, dark - .05, d) * .95)
+        mix(c, 'F2F8FF', step(.62, .80, f) * .25)
+        return
+    if key == 'ghalW':
+        mix(c, 'CFE2FA', step(.42, .25, f) * .4)
+        return
+    if key == 'gnav':
+        mix(c, '35498A', step(.35, .9, lit) * .5)
+        mix(c, '10193A', step(.48, .30, f) * .5)
+        return
+    if key == 'gdash':
+        mix(c, 'E6F7FF', step(.3, .9, lit) * .6)
+        return
+    if key == 'gcrum':
+        mix(c, '86AEE6', step(.35, -.6, lit) * .75)
+        mix(c, 'FFFFFF', step(.55, .95, lit) * .8)
+        mix(c, '3F7FDB', step(.06, .02, np.abs(np.mod(p[:, 2] * 3.1 + 1.6 * fbm(p * 1.1, 205, 2), 1) - .5)) * .5)   # lines of writing that no longer are lines
+        return
+    if key in ('gplan', 'gplanD'):
+        g = fbm(p * np.array([.7, 9., 9.]), 207, 3)
+        mix(c, '7C4C25', step(.50, .30, g) * .7)
+        mix(c, 'E3B27A', step(.58, .76, g) * .5)
+        mix(c, 'F0CE9C', step(1.15, 1.5, np.abs(p[:, 0])) * .7)
+        return
+    mix(c, '9C927C' if key == 'gkeyD' else 'C2B79F', step(.3, -.7, lit) * .7)       # the keys: worn plastic, darker where fingers were
+    mix(c, 'FFFFFF', step(.5, .95, lit) * .5)
+    mix(c, 'B7A98B', step(.60, .76, fbm(p * 1.1, 209, 3)) * .35)
+    mix(c, 'FFFDF6', step(.5, .95, x['edge']) * .6)
 
 
 def torn(x, k=1.):

@@ -89,6 +89,26 @@ function Rules.pick(list: { any }, from: Vector3, way: Vector3, reach: number, w
 	return nil
 end
 
+-- A moment that Ctrl+Z has written down: when, where, with how much health and with what in the pockets.
+export type Step = { when: number, at: CFrame, health: number, has: { number } }
+-- The way that is undone, as at most so many places with the same distance between them, the newest first. index: the moment to go back to.
+function Rules.steps(log: { Step }, index: number, most: number): { CFrame }
+	local long, list = 0, {}
+	for i = index + 1, #log do
+		long += (log[i].at.Position - log[i - 1].at.Position).Magnitude
+	end
+	local gap = math.max(2.2, long / most)
+	local gone = gap * 0.5
+	for i = #log, index + 1, -1 do
+		gone += (log[i].at.Position - log[i - 1].at.Position).Magnitude
+		if gone >= gap and #list < most then
+			gone = 0
+			table.insert(list, log[i - 1].at)
+		end
+	end
+	return list
+end
+
 Rules.Note = { Reach = 16, Near = 9, Wide = 7 } -- studs: how far away a note can be stuck on something, and up to where looking at one takes it back. Wide: degrees beside it that still count
 -- What the one button of the sticky note does now. notes: the own ones that hang somewhere, with their place. spot: one could be stuck here.
 -- Looking at one jumps to it, also through walls. With nothing to stick one on, or none left, it is the one closest to the view.

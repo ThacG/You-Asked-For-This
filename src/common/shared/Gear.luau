@@ -155,7 +155,12 @@ Gear.List = {
 		{ price = 13000, level = 42, wait = 22, words = "3 notes, 120 studs", count = 3, range = 120, begins = 0.4 },
 		{ price = 26000, level = 54, wait = 20, words = "3 notes, back sooner", count = 3, range = 120, begins = 0.4 },
 	}, true),
-	soon("Ability", "CtrlZ", "Ctrl+Z", 36, 7000, { 75, 68, 60 }, "Back to where you were a few seconds ago.", { "5 seconds", "6 seconds", "8 seconds" }),
+	-- back: so many seconds. Health comes back too, and what has fallen out of the pockets since
+	ability("CtrlZ", "Ctrl+Z", "Back to where you were, with the health you had.", "4FA8F5", {
+		{ price = 7000, level = 36, wait = 75, words = "5 seconds back", back = 5, begins = 0.6 },
+		{ price = 14000, level = 44, wait = 68, words = "6 seconds back", back = 6, begins = 0.6 },
+		{ price = 28000, level = 56, wait = 60, words = "8 seconds back", back = 8, begins = 0.6 },
+	}),
 	-- begins: seconds from the press to the punch. long, wide: studs of wind. daze: seconds the one lies there who took all of it, the others less. giant: as above
 	ability("FirmHandshake", "Firm handshake", "One straight punch. The air does the rest.", "FFF1D2", {
 		{ price = 8000, level = 38, wait = 95, words = "60 studs", begins = 0.95, long = 60, wide = 14, daze = 5, giant = 2 },

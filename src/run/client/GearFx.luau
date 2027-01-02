@@ -29,7 +29,7 @@ GearFx.Pictures = { "GearPrint", "GearPrintDry", "GearFrame", "GearShade", "Gear
 	"GlueString", "GlueTorn", "GlueDrops", "GlueRing", "GlueShade", "GluePrint", "GlueEdge",
 	"PaperTurn", "PaperPuff", "PaperWind", "PaperOrbit", "PaperShadow", "PaperDoodle", "PaperEdge",
 	"FanLine", "FanBlur", "FanSweep", "FanLeaf", "SwapStrip", "SwapStripDark", "SwapMarks", "SwapDent", "SwapPaws", "SwapPunch", "SwapWipe",
-	"BossWords", "BossJet", "BossRing", "BossBang", "BossPuff", "OpenSeam", "OpenCut", "OpenSliver", "OpenSwing", "OpenLetter", "SlidePuff", "SlideStroke", "SlideBend", "SlideOh", "DoorsSpin", "DoorsDizzy", "LiftLight", "NoteStrip", "NoteWipe", "NoteMark", "NoteScrap", "EspFlow", "EspStain",
+	"BossWords", "BossJet", "BossRing", "BossBang", "BossPuff", "OpenSeam", "OpenCut", "OpenSliver", "OpenSwing", "OpenLetter", "SlidePuff", "SlideStroke", "SlideBend", "SlideOh", "DoorsSpin", "DoorsDizzy", "LiftLight", "NoteStrip", "NoteWipe", "NoteMark", "NoteScrap", "EspFlow", "EspStain", "UndoPath", "UndoWipe", "UndoRing",
 	"HugeJet", "HugeJetL", "HugePour", "HugeClods", "HugeHole", "HugeDust", "HugeDustB", "HugeStreak", "HugeOuch", "HugeStar", "HugeLeaf", "HugeCloud", "HugeCurl", "HugeRing", "HugeHit",
 	"HugeBird", "HugeBirdL", "HugeMoss", "HugeFlower", "HugeShine", "HugeFly", "HugePollen", "HugePetal",
 	"HugeScrawl", "HugeRain", "HugeDrop", "HugeSnort", "HugeBurst", "HugeBolt", "HugeCrown", "HugeHalo", "HugeGlint", "HugeScorch", "HugeShoes", "HugeShoeBox", "HugeWink", "HugeTied", "HugeLava", "HugeLavaL", "HugeErupt", "HugeGlob", "HugeSplash", "HugeEmber", "HugeWind", "HugeAchoo", "HugePoof", "HugeHic" }
@@ -83,7 +83,12 @@ end
 function GearFx.own(player: Player?): boolean
 	local head = player and player.Character and player.Character:FindFirstChild("Head") :: BasePart?
 	local camera = workspace.CurrentCamera
-	return player ~= nil and player == Players.LocalPlayer and (not head or not camera or (head.Position - camera.CFrame.Position).Magnitude < 1.6)
+	if player == nil or player ~= Players.LocalPlayer then
+		return false
+	elseif camera and camera.CameraType ~= Enum.CameraType.Scriptable and player.CameraMode == Enum.CameraMode.LockFirstPerson then
+		return true -- after a jump or at high speed the camera lags behind, so its distance says nothing
+	end
+	return not head or not camera or (head.Position - camera.CFrame.Position).Magnitude < 1.6
 end
 
 -- One use ---------------------------------------------------------------------------------------------------------------------------------------

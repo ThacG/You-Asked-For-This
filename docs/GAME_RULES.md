@@ -478,12 +478,13 @@ While copies of the thing run about, nobody can tell which one it is, so none of
 
 ## Active items and abilities
 
-Bought once with game money and then owned, never for Robux. Two items and one ability come along, a second ability from level 20. Each asks for a level and can be improved twice, which asks for a higher one. What somebody owns stays theirs. All numbers are in [Gear.luau](../src/common/shared/Gear.luau). Twelve more are planned there and only shown in Studio.
+Bought once with game money and then owned, never for Robux. Two items and one ability come along, a second ability from level 20. Each asks for a level and can be improved twice, which asks for a higher one. What somebody owns stays theirs. All numbers are in [Gear.luau](../src/common/shared/Gear.luau). Eleven more are planned there and only shown in Studio.
 
 | Thing | Level | Price | Limit | What it does |
 | --- | --- | --- | --- | --- |
 | Bubble wrap (item) | 2, 9, 21 | $250, 700, 2,200 | 2, 3, 3 in a contract | Around yourself or a colleague you look at, up to 12 studs away, for 60 s. The next hit costs no health. It pops, throws them back, stuns small monsters beside them for 1.5 s and is heard 45 studs away. |
 | Triple espresso (item) | 12, 20, 32 | $1,400, 2,800, 5,600 | 1, 2, 2 in a contract | After 0.9 s of drinking 15, 15 or 18 s at 1.3 times the speed without getting tired. Then 6, 5 or 4 s of yawning at 0.7, without running. Together with Overtime the faster one counts. |
+| Ctrl+Z (ability) | 36, 44, 56 | $7,000, 14,000, 28,000 | every 75, 68, 60 s | After 0.6 s you stand where you were 5, 6 or 8 s ago, with the health you had then if it was more. What fell out of your pockets since and still lies there comes back, what you found stays. The undone place is heard 30 studs away. Not with the target in your arms. |
 | Desk fan (item) | 14, 22, 34 | $1,700, 3,400, 6,800 | 2, 3, 3 in a contract | Stands where you look, up to 12 studs away, and blows that way for 10, 12 or 14 s, 24, 28 or 34 studs far. It pushes small monsters away, slows middle ones, moves light loot along, and carries whoever jumps into it. |
 | Emergency slide (item) | 24, 32, 44 | $3,400, 6,800, 13,600 | 2, 3, 3 in a contract | A slide of up to 30, 30 or 40 studs from your feet to where you look: over a gap, up to an edge or down from one. It holds everybody for 20, 25 or 30 s. Downhill people slide, small monsters slip on it once and lie for about 2 s. |
 | Going up (ability) | 22, 30, 42 | $3,000, 6,000, 12,000 | every 55, 50, 45 s | After 0.7 s a lift comes out of the floor under you, 16, 20 or 24 studs up, less under a low ceiling. It stands for 6.3 to 7.3 s and sinks in 1 s. Everybody and all loot on the 9 studs of its deck ride along. Monsters on the spot are pushed off and wait beside it. Large monsters and giants shake it for 1.6 s and then bring it down |

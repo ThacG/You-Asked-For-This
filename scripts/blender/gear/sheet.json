@@ -73,6 +73,10 @@
    1280,
    720
   ],
+  "Concept_Effect_GearUndo_A.png": [
+   1280,
+   720
+  ],
   "Concept_Effect_GearEspresso_A.png": [
    1280,
    720
@@ -1972,6 +1976,136 @@
    "turn": 30,
    "hangs": true,
    "picture": "Concept_Effect_GearEspresso_A.png"
+  },
+  "GearUndoKeys": {
+   "class": "small",
+   "most": 3000,
+   "px": [
+    655,
+    425,
+    1005,
+    605
+   ],
+   "turn": -12,
+   "hangs": true,
+   "picture": "Concept_Effect_GearUndo_A.png"
+  },
+  "GearUndoKeyA": {
+   "class": "small",
+   "most": 1500,
+   "px": [
+    655,
+    425,
+    850,
+    590
+   ],
+   "turn": -12,
+   "hangs": true,
+   "picture": "Concept_Effect_GearUndo_A.png"
+  },
+  "GearUndoKeyB": {
+   "class": "small",
+   "most": 1500,
+   "px": [
+    815,
+    435,
+    1005,
+    605
+   ],
+   "turn": -12,
+   "hangs": true,
+   "picture": "Concept_Effect_GearUndo_A.png"
+  },
+  "GearUndoRunA": {
+   "class": "small",
+   "most": 1500,
+   "px": [
+    530,
+    170,
+    655,
+    365
+   ],
+   "turn": 20,
+   "hangs": true,
+   "picture": "Concept_Effect_GearUndo_A.png"
+  },
+  "GearUndoRunB": {
+   "class": "small",
+   "most": 1500,
+   "px": [
+    625,
+    160,
+    745,
+    400
+   ],
+   "turn": 20,
+   "hangs": true,
+   "picture": "Concept_Effect_GearUndo_A.png"
+  },
+  "GearUndoFall": {
+   "class": "small",
+   "most": 1500,
+   "px": [
+    385,
+    240,
+    490,
+    315
+   ],
+   "turn": 20,
+   "hangs": true,
+   "picture": "Concept_Effect_GearUndo_A.png"
+  },
+  "GearUndoStand": {
+   "class": "small",
+   "most": 1500,
+   "px": [
+    725,
+    125,
+    930,
+    440
+   ],
+   "turn": 20,
+   "hangs": true,
+   "picture": "Concept_Effect_GearUndo_A.png"
+  },
+  "GearUndoDots": {
+   "class": "small",
+   "most": 2500,
+   "px": [
+    175,
+    145,
+    240,
+    245
+   ],
+   "turn": 10,
+   "hangs": true,
+   "picture": "Concept_Effect_GearUndo_A.png"
+  },
+  "GearUndoBall": {
+   "class": "small",
+   "most": 400,
+   "px": [
+    600,
+    180,
+    680,
+    260
+   ],
+   "turn": 0,
+   "hangs": true,
+   "picture": "Concept_Effect_GearUndo_A.png"
+  },
+  "GearUndoBoard": {
+   "class": "small",
+   "most": 400,
+   "px": [
+    150,
+    485,
+    270,
+    600
+   ],
+   "turn": 20,
+   "hangs": true,
+   "picture": "Concept_Effect_GearUndo_A.png"
   }
  }
 }

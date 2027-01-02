@@ -4595,6 +4595,306 @@
      "stamp": "ff01fd9cbaab"
     }
    ]
+  },
+  "GearUndoKeys": {
+   "picture": "Concept_Effect_GearUndo_A.png",
+   "class": "small",
+   "most": 3000,
+   "turn": -12,
+   "hangs": true,
+   "box": [
+    0.51172,
+    0.59028,
+    0.78516,
+    0.84028
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.2,
+      "match": 8.7,
+      "detail": 8.6,
+      "surface": 8.7,
+      "clean": 8.9
+     },
+     "faults": [
+      "Cream instead of the wooden caps of the picture, chosen so that they stand out in the hand"
+     ],
+     "stamp": "b1e854f56864"
+    }
+   ]
+  },
+  "GearUndoKeyA": {
+   "picture": "Concept_Effect_GearUndo_A.png",
+   "class": "small",
+   "most": 1500,
+   "turn": -12,
+   "hangs": true,
+   "box": [
+    0.51172,
+    0.59028,
+    0.66406,
+    0.81944
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.2,
+      "match": 8.7,
+      "detail": 8.6,
+      "surface": 8.7,
+      "clean": 8.9
+     },
+     "faults": [
+      "Cream instead of wood"
+     ],
+     "stamp": "aeb4dadb199c"
+    }
+   ]
+  },
+  "GearUndoKeyB": {
+   "picture": "Concept_Effect_GearUndo_A.png",
+   "class": "small",
+   "most": 1500,
+   "turn": -12,
+   "hangs": true,
+   "box": [
+    0.63672,
+    0.60417,
+    0.78516,
+    0.84028
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.2,
+      "match": 8.7,
+      "detail": 8.6,
+      "surface": 8.7,
+      "clean": 8.9
+     },
+     "faults": [
+      "Cream instead of wood"
+     ],
+     "stamp": "a4c44e98193f"
+    }
+   ]
+  },
+  "GearUndoRunA": {
+   "picture": "Concept_Effect_GearUndo_A.png",
+   "class": "small",
+   "most": 1500,
+   "turn": 20,
+   "hangs": true,
+   "box": [
+    0.41406,
+    0.23611,
+    0.51172,
+    0.50694
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.1,
+      "match": 8.9,
+      "detail": 8.8,
+      "surface": 8.9,
+      "clean": 8.8
+     },
+     "faults": [
+      "Coarser dots than in the picture"
+     ],
+     "stamp": "42290d0c8a98"
+    }
+   ]
+  },
+  "GearUndoRunB": {
+   "picture": "Concept_Effect_GearUndo_A.png",
+   "class": "small",
+   "most": 1500,
+   "turn": 20,
+   "hangs": true,
+   "box": [
+    0.48828,
+    0.22222,
+    0.58203,
+    0.55556
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.8,
+      "detail": 8.8,
+      "surface": 8.9,
+      "clean": 8.8
+     },
+     "faults": [
+      "The legs are close together from a distance"
+     ],
+     "stamp": "11319ec804f8"
+    }
+   ]
+  },
+  "GearUndoFall": {
+   "picture": "Concept_Effect_GearUndo_A.png",
+   "class": "small",
+   "most": 1500,
+   "turn": 20,
+   "hangs": true,
+   "box": [
+    0.30078,
+    0.33333,
+    0.38281,
+    0.4375
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.9,
+      "match": 8.7,
+      "detail": 8.7,
+      "surface": 8.9,
+      "clean": 8.8
+     },
+     "faults": [
+      "Dives instead of lying with the face on the fists"
+     ],
+     "stamp": "eec7adbfa990"
+    }
+   ]
+  },
+  "GearUndoStand": {
+   "picture": "Concept_Effect_GearUndo_A.png",
+   "class": "small",
+   "most": 1500,
+   "turn": 20,
+   "hangs": true,
+   "box": [
+    0.56641,
+    0.17361,
+    0.72656,
+    0.61111
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.1,
+      "match": 8.8,
+      "detail": 8.8,
+      "surface": 8.9,
+      "clean": 8.8
+     },
+     "faults": [
+      "Coarser dots than in the picture"
+     ],
+     "stamp": "6a0b8c48fdef"
+    }
+   ]
+  },
+  "GearUndoDots": {
+   "picture": "Concept_Effect_GearUndo_A.png",
+   "class": "small",
+   "most": 2500,
+   "turn": 10,
+   "hangs": true,
+   "box": [
+    0.13672,
+    0.20139,
+    0.1875,
+    0.34028
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.7,
+      "detail": 8.5,
+      "surface": 8.5,
+      "clean": 8.8
+     },
+     "faults": [
+      "The brim of the helmet is small"
+     ],
+     "stamp": "54633578d963"
+    }
+   ]
+  },
+  "GearUndoBall": {
+   "picture": "Concept_Effect_GearUndo_A.png",
+   "class": "small",
+   "most": 400,
+   "turn": 0,
+   "hangs": true,
+   "box": [
+    0.46875,
+    0.25,
+    0.53125,
+    0.36111
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.9,
+      "match": 8.5,
+      "detail": 8.7,
+      "surface": 8.6,
+      "clean": 8.8
+     },
+     "faults": [
+      "The print of the figure is hardly visible on the crumpled paper"
+     ],
+     "stamp": "876dc3c7d9a6"
+    }
+   ]
+  },
+  "GearUndoBoard": {
+   "picture": "Concept_Effect_GearUndo_A.png",
+   "class": "small",
+   "most": 400,
+   "turn": 20,
+   "hangs": true,
+   "box": [
+    0.11719,
+    0.67361,
+    0.21094,
+    0.83333
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.9,
+      "match": 8.5,
+      "detail": 8.5,
+      "surface": 8.6,
+      "clean": 8.7
+     },
+     "faults": [
+      "A single plank instead of a broken sign"
+     ],
+     "stamp": "f33791c4497c"
+    }
+   ]
   }
  }
 }

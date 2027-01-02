@@ -822,6 +822,42 @@ return function(theatre: any, Shop: any): string
 		check("put back to sleep, nothing is left", #folders() == 0)
 		runner.CFrame = was
 	end
+	-- Ctrl+Z: the keys, the way, and back along it
+	do
+		local runner = ben.Character:FindFirstChild("HumanoidRootPart")
+		local was = runner.CFrame
+		before = #sounds
+		local at, to = runner.Position - V.new(0, 3, 0), runner.Position + V.new(0, -3, -24)
+		local path = {}
+		for i = 1, 7 do
+			path[i] = CF.new(runner.Position + V.new(0, 0, -3 * i))
+		end
+		local function word(what: string, more: { [string]: any }?)
+			local event: any = { kind = "CtrlZ", what = what, by = 2, at = at, when = now(), level = 1 }
+			for key, value in more or {} do
+				event[key] = value
+			end
+			remote.OnClientEvent:Fire(event)
+		end
+		word("Cast", { from = now(), when = now() + 0.6, to = to, path = path })
+		film(0.5)
+		check("two keys are pressed and the way lights up", #folders() == 1 and table.find(sounds, "CzKeys", before + 1) ~= nil and count("Beam") >= 6)
+		word("Off")
+		film(0.1)
+		check("nothing stays when nothing comes of it", #folders() == 0)
+		word("Cast", { from = now(), when = now() + 0.6, to = to, path = path })
+		film(0.6)
+		word("Undo", { to = to, path = path, heals = 30, found = 0 })
+		runner.CFrame = CF.new(to + V.new(0, 3, 0))
+		film(0.15)
+		parts = count("Part") + count("MeshPart")
+		check(`the copies fold up, {parts} parts`, parts <= 32 and count("PointLight") <= 2 and #folders() == 1)
+		film(1)
+		check("it is back, and the mistake is crumpled", table.find(sounds, "CzIn", before + 1) ~= nil and table.find(sounds, "CzMint", before + 1) ~= nil and table.find(sounds, "CzCrumple", before + 1) ~= nil)
+		film(1.2)
+		check("and then nothing is left", #folders() == 0)
+		runner.CFrame = was
+	end
 	-- The revolving doors: both at once, whoever goes through, and the way out
 	before = #sounds
 	local here1, there1 = V.new(0, 0, 50), V.new(20, 0, 62)

@@ -19,9 +19,9 @@ Everything in the game with its rating, worst first. Written by `scripts/quality
 | --- | ---: | ---: | ---: | ---: | ---: |
 | [Places](#places) | 31 | 8.5 | 31 | 0 | 0 |
 | [Characters](#characters) | 127 | 8.3 | 127 | 0 | 0 |
-| [Models](#models) | 1648 | 8.3 | 1398 | 0 | 0 |
+| [Models](#models) | 1658 | 8.3 | 1408 | 0 | 0 |
 | [Screens](#screens) | 38 | 8.7 | 38 | 0 | 0 |
-| [Effects](#effects) | 43 | 8.7 | 43 | 0 | 0 |
+| [Effects](#effects) | 44 | 8.7 | 44 | 0 | 0 |
 | [Film](#film) | 1 | 8.0 | 1 | 0 | 0 |
 | [Sounds](#sounds) | 547 | 8.1 | 472 | 0 | 0 |
 | [Music](#music) | 27 | 8.0 | 26 | 0 | 0 |
@@ -633,29 +633,6 @@ Average 8.5
 | **8.9** | Ice Kiosk |
 | **9** | Diving Tower |
 
-### Gear
-
-Average 8.5
-
-| Mark | Models |
-| ---: | --- |
-| **7.5** | Gear Doors Pane |
-| **7.6** | Gear Doors Seam |
-| **7.8** | Gear Glue Blot |
-| **7.9** | Gear Boss Tape, Gear Boss Rag, Gear Slide Flat |
-| **8** | Gear Glue Lump, Gear Glue Core, Gear Glue Bubble, Gear Glue Bubble Gleam, Gear Glue String, Gear Glue Torn, Gear Paper Dust, Gear Swap Rag, Gear Boss Arm, Gear Opener Sheath, Gear Opener Edge, Gear Shock Stones |
-| **8.1** | Gear Swap Twist, Gear Boss Moustache, Gear Doors Foot, Gear Doors Side, Gear Doors Rubble |
-| **8.2** | Gear Glue Dry, Gear Glue Mound, Gear Boss Pack, Gear Opener Letter, Gear Doors Canopy, Gear Slide Roll, Gear Shake Cuff, Gear Shake Rag |
-| **8.3** | Gear Swap Figure, Gear Boss Tie, Gear Boss Plug, Gear Doors Hub, Gear Doors Wings, Gear Slide Lid |
-| **8.4** | Gear Paper Bird, Gear Paper Coat, Gear Paper Flock, Gear Paper Litter, Gear Fan Burst, Gear Glue Gleam, Gear Glue Gleam B, Gear Glue Note, Gear Boss Limp, Gear Slide Box, Gear Slide End, Gear Slide Segment, Gear Shock Slab A, Gear Shock Slab B, Gear Shock Slab C, Gear Shock Slab D, Gear Shock Puffs A, Gear Shock Puffs B, Gear Shock Wind, Gear Shake Nose, Gear Shake Streaks, Gear Shake Trough, Gear Shake Cloud, Gear Meet Hole, Gear Espresso Wheel |
-| **8.5** | Gear Glue Blob, Gear Swap Cards, Gear Opener Blade, Gear Opener Crescent, Gear Doors Pack, Gear Doors Whirl, Gear Lunch Sweep, Gear Lunch Wall, Gear Lunch Crown, Gear Lunch Clods, Gear Lunch Bolt, Gear Lunch Star, Gear Lunch Step, Gear Lift Lamp, Gear Lift Cable, Gear Note Streak, Gear Note Legs |
-| **8.6** | Gear Wrap Worn, Gear Glue Puddle, Gear Glue Crown, Gear Paper Sheet, Gear Paper Core, Gear Fan Blades, Gear Fan Hand, Gear Fan Curl, Gear Doors Shoe, Gear Lunch Long, Gear Lunch Short, Gear Lunch Glass A, Gear Lunch Glass B, Gear Lunch Glass C, Gear Lunch Glass D, Gear Shock Rays, Gear Space Sign, Gear Meet Row, Gear Meet Mud, Gear Meet Flower A, Gear Meet Flower B, Gear Meet Floe, Gear Meet Drop, Gear Lift Frame, Gear Espresso Wave |
-| **8.7** | Gear Wrap Roll, Gear Slide Case, Gear Lunch Pane A, Gear Lunch Pane B, Gear Lunch Pane C, Gear Lunch Leads, Gear Lift Arrow, Gear Lift Button, Gear Note Leaf, Gear Note Top |
-| **8.8** | Gear Stapler, Gear Hook, Gear Glue Bottle, Gear Paper Stack, Gear Fan, Gear Lunch Wheel A, Gear Lunch Wheel B, Gear Lunch Floor A, Gear Lunch Floor B, Gear Lunch Floor C, Gear Lunch Hoop, Gear Meet Crust, Gear Lift Arm A, Gear Lift Arm B, Gear Lift Gate, Gear Lift Cabin, Gear Espresso Drop, Gear Espresso Eye, Gear Espresso Bean |
-| **8.9** | Gear Clip, Gear Lunch Figures, Gear Lunch Watch, Gear Lunch Sandwich, Gear Lift Deck, Gear Note, Gear Note Pad |
-| **9** | Gear Stamp Hand, Gear Clock, Gear Boss Body, Gear Boss Head, Gear Espresso Cup, Gear Espresso Crown |
-| **9.1** | Gear Stamp Giant, Gear Card, Gear Lunch Dial |
-
 ### Flights
 
 Average 8.5
@@ -681,6 +658,29 @@ Average 8.5
 | **9** | Pipe Organ, Candle Stand |
 | **9.1** | Grand Stair |
 | **9.2** | Tall Clock |
+
+### Gear
+
+Average 8.5
+
+| Mark | Models |
+| ---: | --- |
+| **7.5** | Gear Doors Pane |
+| **7.6** | Gear Doors Seam |
+| **7.8** | Gear Glue Blot |
+| **7.9** | Gear Boss Tape, Gear Boss Rag, Gear Slide Flat |
+| **8** | Gear Glue Lump, Gear Glue Core, Gear Glue Bubble, Gear Glue Bubble Gleam, Gear Glue String, Gear Glue Torn, Gear Paper Dust, Gear Swap Rag, Gear Boss Arm, Gear Opener Sheath, Gear Opener Edge, Gear Shock Stones |
+| **8.1** | Gear Swap Twist, Gear Boss Moustache, Gear Doors Foot, Gear Doors Side, Gear Doors Rubble |
+| **8.2** | Gear Glue Dry, Gear Glue Mound, Gear Boss Pack, Gear Opener Letter, Gear Doors Canopy, Gear Slide Roll, Gear Shake Cuff, Gear Shake Rag |
+| **8.3** | Gear Swap Figure, Gear Boss Tie, Gear Boss Plug, Gear Doors Hub, Gear Doors Wings, Gear Slide Lid |
+| **8.4** | Gear Paper Bird, Gear Paper Coat, Gear Paper Flock, Gear Paper Litter, Gear Fan Burst, Gear Glue Gleam, Gear Glue Gleam B, Gear Glue Note, Gear Boss Limp, Gear Slide Box, Gear Slide End, Gear Slide Segment, Gear Shock Slab A, Gear Shock Slab B, Gear Shock Slab C, Gear Shock Slab D, Gear Shock Puffs A, Gear Shock Puffs B, Gear Shock Wind, Gear Shake Nose, Gear Shake Streaks, Gear Shake Trough, Gear Shake Cloud, Gear Meet Hole, Gear Espresso Wheel |
+| **8.5** | Gear Glue Blob, Gear Swap Cards, Gear Opener Blade, Gear Opener Crescent, Gear Doors Pack, Gear Doors Whirl, Gear Lunch Sweep, Gear Lunch Wall, Gear Lunch Crown, Gear Lunch Clods, Gear Lunch Bolt, Gear Lunch Star, Gear Lunch Step, Gear Lift Lamp, Gear Lift Cable, Gear Note Streak, Gear Note Legs |
+| **8.6** | Gear Wrap Worn, Gear Glue Puddle, Gear Glue Crown, Gear Paper Sheet, Gear Paper Core, Gear Fan Blades, Gear Fan Hand, Gear Fan Curl, Gear Doors Shoe, Gear Lunch Long, Gear Lunch Short, Gear Lunch Glass A, Gear Lunch Glass B, Gear Lunch Glass C, Gear Lunch Glass D, Gear Shock Rays, Gear Space Sign, Gear Meet Row, Gear Meet Mud, Gear Meet Flower A, Gear Meet Flower B, Gear Meet Floe, Gear Meet Drop, Gear Lift Frame, Gear Espresso Wave, Gear Undo Board |
+| **8.7** | Gear Wrap Roll, Gear Slide Case, Gear Lunch Pane A, Gear Lunch Pane B, Gear Lunch Pane C, Gear Lunch Leads, Gear Lift Arrow, Gear Lift Button, Gear Note Leaf, Gear Note Top, Gear Undo Dots, Gear Undo Ball |
+| **8.8** | Gear Stapler, Gear Hook, Gear Glue Bottle, Gear Paper Stack, Gear Fan, Gear Lunch Wheel A, Gear Lunch Wheel B, Gear Lunch Floor A, Gear Lunch Floor B, Gear Lunch Floor C, Gear Lunch Hoop, Gear Meet Crust, Gear Lift Arm A, Gear Lift Arm B, Gear Lift Gate, Gear Lift Cabin, Gear Espresso Drop, Gear Espresso Eye, Gear Espresso Bean, Gear Undo Keys, Gear Undo Key A, Gear Undo Key B, Gear Undo Fall |
+| **8.9** | Gear Clip, Gear Lunch Figures, Gear Lunch Watch, Gear Lunch Sandwich, Gear Lift Deck, Gear Note, Gear Note Pad, Gear Undo Run A, Gear Undo Run B, Gear Undo Stand |
+| **9** | Gear Stamp Hand, Gear Clock, Gear Boss Body, Gear Boss Head, Gear Espresso Cup, Gear Espresso Crown |
+| **9.1** | Gear Stamp Giant, Gear Card, Gear Lunch Dial |
 
 ### HospitalHall
 
@@ -958,6 +958,7 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **8.9** | Gear Overtime | The tape curls less than in the picture | gate |
 | **8.9** | Gear Space | Less loose furniture hangs in the air than in the picture, and the own hand is a plain block with a block avatar | gate |
 | **8.9** | Gear Swap | The empty outline stands in front of whoever arrives and hides them for half a second | gate |
+| **8.9** | Gear Undo | The path of light on the floor stays weaker than in the picture, and far copies lose their outline in dark rooms | gate |
 | **8.9** | Huge Cyclops | Tall grass hides the door that stays behind | gate |
 | **8.9** | Huge House | Purple smoke is short beside the picture | gate |
 | **8.9** | Huge Hydra | the torn halves are two whole small sheds instead of one house in two pieces | gate |

@@ -30,11 +30,6 @@ end
 local function headOf(player: Player): BasePart?
 	return player.Character and player.Character:FindFirstChild("Head") :: BasePart?
 end
--- Somebody who looks through their own eyes. At this speed the camera lags behind, so its distance says nothing, see Fx.own.
-local function within(player: Player): boolean
-	local camera = workspace.CurrentCamera
-	return Fx.own(player) or (player == Players.LocalPlayer and camera ~= nil and camera.CameraType ~= Enum.CameraType.Scriptable and player.CameraMode == Enum.CameraMode.LockFirstPerson)
-end
 local function title(player: Player): string
 	return `Espresso {player.UserId}`
 end
@@ -244,7 +239,7 @@ local function run(player: Player, from: number, till: number, paid: number)
 		if not built then
 			build(body)
 		end
-		local own, at = within(player), body.CFrame
+		local own, at = Fx.own(player), body.CFrame
 		local moved = if seen then (body.Position - seen) * FLAT else Vector3.zero
 		seen = body.Position
 		local speed = if dt > 0 then math.min(70, moved.Magnitude / dt) else 0

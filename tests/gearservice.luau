@@ -128,6 +128,23 @@ return function(theatre: any, Gear: any): string
 		return loot[id].weight == true
 	end, High = function()
 		return 1
+	end, Pockets = function(id)
+		local list = {}
+		for key, one in loot do
+			if one.owner == id then
+				table.insert(list, { id = key })
+			end
+		end
+		return list
+	end, Ledger = function()
+		local items = {}
+		for key in loot do
+			items[key] = { id = key }
+		end
+		return { items = items }
+	end, Pocket = function(player, item)
+		loot[item.id].at, loot[item.id].owner = nil, player.UserId
+		return true
 	end })
 	local sent = here.make("RemoteEvent", "Gear", here.replicated)
 	here.stand(base .. "Services/StateService.luau", { Gear = sent, Set = function() end, Tell = function() end })
@@ -448,6 +465,87 @@ return function(theatre: any, Gear: any): string
 		Service.Drop(ann)
 		check("going down ends the coffee too", ann:GetAttribute("EspFrom") == nil and last(ben, "Off") ~= nil)
 		along[ann] = before
+	end
+
+	-- Ctrl+Z ------------------------------------------------------------------------------------------------------------------------------
+	do
+		local UNDO = { Skill1 = { id = "CtrlZ", grade = 1 } }
+		local function start()
+			fresh()
+			along[ann] = UNDO
+			ann:SetAttribute("Skill1", "CtrlZ")
+			here.now += 200
+			step(0.1)
+		end
+		local function run(seconds: number, speed: number)
+			for _ = 1, math.round(seconds * 10) do
+				local at = root(ann).Position
+				move(ann, at.X, at.Z + speed * 0.1)
+				step(0.1)
+			end
+		end
+		local hum = ann.Character:FindFirstChild("Humanoid")
+		start()
+		use(ann, "Skill1", ahead)
+		check("standing still there is nothing to undo", (last(ann, "No") or {}).why == "GearUndo")
+		loot[61], loot[62], loot[63] = { owner = 1 }, { owner = 1 }, { at = V.new(0, 0.5, 44) }
+		step(0.1)
+		run(4, 10)
+		loot[61].owner, loot[61].at = nil, V.new(0, 0.5, root(ann).Position.Z)
+		loot[63].owner, loot[63].at = 1, nil
+		hum.Health = 40
+		run(3, 10)
+		local stood = root(ann).Position.Z
+		here.now += 1
+		use(ann, "Skill1", ahead)
+		local cast = last(ben, "Cast")
+		check("everybody sees the way that is undone", cast and #cast.path >= 3 and #cast.path <= 8 and cast.path[1].Position.Z > cast.path[#cast.path].Position.Z and root(ann).Position.Z == stood)
+		step(0.7)
+		local gone = stood - root(ann).Position.Z
+		check("five seconds back", gone > 36 and gone < 44)
+		check("with the health of then", hum.Health == 100)
+		check("what was dropped is back in the pocket", loot[61].owner == 1 and loot[61].at == nil)
+		check("what was found stays", loot[63].owner == 1)
+		check("they hear it where the mistake was", #noises > 0 and last(ben, "Undo") ~= nil)
+		here.now += 2
+		use(ann, "Skill1", ahead)
+		check("not again before its time", (last(ann, "No") or {}).why == "GearWait")
+
+		start()
+		hum.Health = 50
+		run(6, 10)
+		hum.Health = 90
+		use(ann, "Skill1", ahead)
+		step(0.7)
+		check("it never takes health away", hum.Health == 90)
+
+		start()
+		run(6, 10)
+		stood = root(ann).Position.Z
+		ann:SetAttribute("Carrying", true)
+		use(ann, "Skill1", ahead)
+		check("not with the target in the arms", (last(ann, "No") or {}).why == "GearArms")
+		ann:SetAttribute("Carrying", nil)
+		here.now += 1
+		use(ann, "Skill1", ahead)
+		ann:SetAttribute("Carrying", true)
+		step(0.7)
+		check("also not when it is picked up in between, and then it is ready again", root(ann).Position.Z == stood and last(ben, "Off") ~= nil and ann:GetAttribute("ReadySkill1") == nil)
+		ann:SetAttribute("Carrying", nil)
+
+		start()
+		run(6, 10)
+		blocked = true
+		use(ann, "Skill1", ahead)
+		check("nobody is put into a wall", (last(ann, "No") or {}).why == "GearUndo")
+		blocked = false
+		Service.Drop(ann)
+		here.now += 1
+		use(ann, "Skill1", ahead)
+		check("whoever went down has nothing behind them", (last(ann, "No") or {}).why == "GearUndo")
+		ann:SetAttribute("Skill1", nil)
+		along[ann] = FULL
+		table.clear(loot)
 	end
 
 	-- Stamp ---------------------------------------------------------------------------------------------------------------------------

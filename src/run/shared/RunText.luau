@@ -171,7 +171,7 @@ RunText.Shift = {
 	Round = "ROUND %d OF %d", Home = "CREW HOME", Late = "TIME UP", Title = "MONSTER OF THE MONTH", Leads = "IN THE LEAD", Wins = "%s is the monster of the month.", Away = "Away",
 	Moves = { Charge = "CHARGE", Vanish = "VANISH", Honk = "HONK", Howl = "HOWL", Lunge = "LUNGE" },
 }
-RunText.Gear = { Jump = "JUMP THERE", Take = "TAKE IT BACK", Stick = "STICK IT HERE", Waits = "READY IN %d", Yourself = "YOURSELF", Here = "HERE", Hold = "HOLD ON HERE", GearFar = "TOO FAR", GearHome = "TOO CLOSE TO THE DOOR", GearClose = "TOO CLOSE", GearEdge = "NO ROOM FOR IT", GearWind = "ONLY A WALL THERE", GearSteep = "TOO STEEP", GearRoom = "NO ROOM FOR IT", Cancel = "LET GO TO USE IT" }
+RunText.Gear = { Jump = "JUMP THERE", Take = "TAKE IT BACK", Stick = "STICK IT HERE", Waits = "READY IN %d", Yourself = "YOURSELF", Here = "HERE", Hold = "HOLD ON HERE", GearFar = "TOO FAR", GearHome = "TOO CLOSE TO THE DOOR", GearClose = "TOO CLOSE", GearEdge = "NO ROOM FOR IT", GearWind = "ONLY A WALL THERE", GearSteep = "TOO STEEP", GearRoom = "NO ROOM FOR IT", GearUndo = "NOTHING TO UNDO", Cancel = "LET GO TO USE IT" }
 
 RunText.Notices = {
 	PenRent = { "WE ALREADY PAID THE RENT.", "The place stays. Pick another line.", "info" },
@@ -197,6 +197,7 @@ RunText.Notices = {
 	GearFar = { "TOO FAR", "There is nothing to hold on to.", "info" },
 	GearClose = { "TOO CLOSE", "Two steps back.", "info" },
 	GearRoom = { "NO ROOM", "Nobody could land there.", "info" },
+	GearUndo = { "NOTHING TO UNDO", "You have been here all along.", "info" },
 	GearEdge = { "IT WOULD RUN OFF", "Glue needs a level floor.", "info" },
 	GearWind = { "NO DRAUGHT", "It would only blow at a wall.", "info" },
 	GearSteep = { "TOO STEEP", "Further away it works.", "info" },
