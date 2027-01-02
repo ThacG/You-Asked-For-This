@@ -17,7 +17,7 @@ Everything in the game with its rating, worst first. Written by `scripts/quality
 
 | | How many | Average | Good (8 and up) | Make again (below 6) | Not judged |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| [Places](#places) | 29 | 8.5 | 29 | 0 | 0 |
+| [Places](#places) | 30 | 8.5 | 30 | 0 | 0 |
 | [Characters](#characters) | 123 | 8.3 | 123 | 0 | 0 |
 | [Models](#models) | 1531 | 8.2 | 1286 | 0 | 0 |
 | [Screens](#screens) | 38 | 8.7 | 38 | 0 | 0 |
@@ -65,6 +65,7 @@ The lowest marks of everything players see or hear. Small models are listed furt
 | **8.7** | [Graveyard](../assets/previews/Graveyard_Play1.jpg) | The hills behind are bare and the rear walls of the sheds are plain. The mist is thinner than in the picture. | gate |
 | **8.7** | Offices | the walls beside the lifts are large and plain; finds on the stands are small next to the big golden ones of the picture; played by one player only | gate |
 | **8.7** | Town | only two houses can be entered | gate |
+| **8.7** | [Zoo](../assets/previews/Zoo_Play1.jpg) | square yards where the picture has round ones, and more open ground between them; the feeding troughs are still plain boxes | gate |
 | **8.8** | [Arctic](../assets/previews/Arctic_Play1.jpg) | the shore of the lake follows its squares, and the station stands lower than the hill in the picture | gate |
 | **9** | [Tutorial](../assets/previews/Tutorial_Play1.jpg) | white arrows are faint on the light tiles of the shop; the boss is a stronger pink than drawn and carries no megaphone here | gate |
 
@@ -852,14 +853,14 @@ Average 8.8
 | Mark | Models |
 | ---: | --- |
 | **8.4** | Porthole Glass, Sun Pool, Engine Piston |
-| **8.5** | Dome Lid |
-| **8.6** | Silver Dome, Stage Bass, Porthole Panel, Engine Crank, Ship Lever, Dumb Waiter |
-| **8.7** | Buffet Table, Stage Sax, Ship Column, Brass Rail, Pump Handle, Towel Swans |
-| **8.8** | Ship Chandelier, Show Stage, Ship Funnel, Lifeboat, Ship Cabin Door, Cabin Leaf, Ship Engine |
-| **8.9** | Ship Stairs, Buffet Jelly, Ship Crate, Ship Washer, Ship Bridge, Suitcase Pair |
+| **8.6** | Dome Lid, Stage Bass, Porthole Panel, Engine Crank, Ship Lever, Dumb Waiter |
+| **8.7** | Buffet Table, Silver Dome, Stage Sax, Ship Column, Brass Rail, Pump Handle, Towel Swans |
+| **8.8** | Show Stage, Ship Funnel, Ship Cabin Door, Cabin Leaf, Ship Engine |
+| **8.9** | Buffet Jelly, Lifeboat, Ship Crate, Ship Washer, Ship Bridge, Suitcase Pair |
 | **9** | Stage Drums, Ship Deck Chair, Ship Pump, Safe Door |
 | **9.1** | Ship Gauges |
-| **9.2** | Ship Safe, Ship Wheel |
+| **9.2** | Ship Chandelier, Ship Safe, Ship Wheel |
+| **9.3** | Ship Stairs |
 
 ### Lobby
 

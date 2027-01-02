@@ -961,6 +961,30 @@
  },
  "map": {
   "picture": "Concept_Zoo_A.png",
-  "rounds": []
+  "rounds": [
+   {
+    "on": "2027-01-02",
+    "by": "Claude Code",
+    "marks": {
+     "recognise": 9.2,
+     "match": 7.9,
+     "landmarks": 8.8,
+     "life": 8.9,
+     "light": 8.6,
+     "ground": 8.6,
+     "play": 8.6
+    },
+    "faults": [
+     "square yards where the picture has round ones, and more open ground between them",
+     "the feeding troughs are still plain boxes"
+    ],
+    "shots": [
+     "assets/previews/Zoo_Play1.jpg",
+     "assets/previews/Zoo_Play2.jpg",
+     "assets/previews/Zoo_Play3.jpg",
+     "assets/previews/Zoo_Play4.jpg"
+    ]
+   }
+  ]
  }
 }
