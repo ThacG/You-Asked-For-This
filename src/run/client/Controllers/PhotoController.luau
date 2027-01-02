@@ -185,6 +185,13 @@ local function rebuild(holder: Frame | SurfaceGui, eye: CFrame, at: Vector3, fie
 	return frame
 end
 
+local function empty() -- the scale of the card stays
+	local old = card:FindFirstChild("Paper")
+	if old then
+		old:Destroy()
+	end
+end
+
 -- The card slides out with whatever was really on it, also when that is a wall.
 local function develop(detail: any)
 	local now = taken
@@ -194,7 +201,7 @@ local function develop(detail: any)
 	end
 	local new = now :: Print
 	new.n = detail.n
-	card:ClearAllChildren()
+	empty()
 	local paper = Hardware.paper(card, 0, 0, 190, 196)
 	local well = Kit.box(paper, 10, 10, 170, 120, Hardware.INK, 4)
 	well.ZIndex = 4
@@ -217,7 +224,7 @@ local function develop(detail: any)
 	task.delay(SHOWN, function()
 		if label.Parent then -- no newer card came
 			card.Visible = false
-			card:ClearAllChildren()
+			empty()
 		end
 	end)
 end

@@ -12,6 +12,7 @@ local TweenService = game:GetService("TweenService")
 
 local Client = script.Parent.Parent
 local Hardware = require(Client:WaitForChild("Hardware"))
+local Sticker = require(Client:WaitForChild("Sticker"))
 local Kit = require(Client:WaitForChild("Kit"))
 local Ceiling = require(ReplicatedStorage:WaitForChild("Run"):WaitForChild("Ceiling"))
 local Fx = require(Client:WaitForChild("Fx"))
@@ -507,11 +508,11 @@ local function hang(): Meter
 	local base = Ui.make("Frame", { Name = "Ceiling", AnchorPoint = Vector2.new(0, 0.5), Position = UDim2.new(0, 8, 0.63, 0), Size = UDim2.fromOffset(168, 62), BackgroundTransparency = 1 }, gui)
 	Kit.fit(gui, base)
 	local plate, edge = Hardware.pane(base, 0, 0, 168, 62)
-	local word = Kit.text(plate, "", 10, 4, 98, 22, 18, Kit.MINT)
-	Kit.text(plate, "CEILING", 10, 23, 98, 16, 13, Kit.IVORY, nil, Kit.BOLD)
+	local word = Sticker.loud(Kit.text(plate, "", 10, 4, 98, 22, 18, Kit.MINT))
+	Sticker.loud(Kit.text(plate, "CEILING", 10, 23, 98, 16, 13, Kit.IVORY, nil, Kit.BOLD), 1.5)
 	local teeth = {}
 	for i = 1, #Ceiling.Stages do -- stones that hang down, one more for every stage
-		teeth[i] = Kit.text(plate, "▼", 100 + (i - 1) * 21, 3, 21, 30, 16 + i * 3, UNLIT, Enum.TextXAlignment.Center)
+		teeth[i] = Sticker.loud(Kit.text(plate, "▼", 100 + (i - 1) * 21, 3, 21, 30, 16 + i * 3, UNLIT, Enum.TextXAlignment.Center), 2)
 	end
 	local well = Kit.box(plate, 10, 43, 148, 10, Hardware.INK, 5)
 	local fill = Ui.make("Frame", { Size = UDim2.fromScale(0, 1), BackgroundColor3 = Kit.MINT }, well)

@@ -10,6 +10,7 @@ local Client = script.Parent.Parent
 local Art = require(ReplicatedStorage:WaitForChild("Common"):WaitForChild("Art"))
 local Cold = require(ReplicatedStorage:WaitForChild("Run"):WaitForChild("Cold"))
 local Hardware = require(Client:WaitForChild("Hardware"))
+local Sticker = require(Client:WaitForChild("Sticker"))
 local Kit = require(Client:WaitForChild("Kit"))
 local Props = require(Client:WaitForChild("Props"))
 local Sfx = require(Client:WaitForChild("Sfx"))
@@ -201,7 +202,7 @@ local function hang(): Screen
 	local base = Ui.make("Frame", { Name = "Warmth", AnchorPoint = Vector2.new(0, 0.5), Position = UDim2.new(0, 8, 0.63, 0), Size = UDim2.fromOffset(168, 50), BackgroundTransparency = 1 }, gui)
 	Kit.fit(gui, base)
 	local plate, edge = Hardware.pane(base, 0, 0, 168, 50)
-	local word = Kit.text(plate, "", 12, 5, 146, 22, 18, Kit.MINT)
+	local word = Sticker.loud(Kit.text(plate, "", 12, 5, 146, 22, 18, Kit.MINT)) -- readable on snow too
 	local well = Kit.box(plate, 12, 31, 144, 10, Hardware.INK, 5)
 	local fill = Ui.make("Frame", { Size = UDim2.fromScale(1, 1), BackgroundColor3 = Kit.MINT }, well)
 	Ui.make("UICorner", { CornerRadius = UDim.new(0, 5) }, fill)
