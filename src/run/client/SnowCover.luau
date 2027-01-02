@@ -9,7 +9,16 @@ local Bothers = require(game:GetService("ReplicatedStorage"):WaitForChild("Run")
 local Obey = require(Client:WaitForChild("Obey"))
 local Props = require(Client:WaitForChild("Props"))
 
+local Meets = require(game:GetService("ReplicatedStorage").Run.Meets)
 local SnowCover = {}
+local ash = false
+
+function SnowCover.lies(folder: Instance, position: Vector3): boolean
+	local turn = folder:GetAttribute("Turn") :: CFrame?
+	if not turn then return false end
+	local at = turn:PointToObjectSpace(position)
+	return Meets.snow(folder:GetAttribute("SnowMask") :: string?, -at.X, at.Z, folder:GetAttribute("LavaLevel") :: number?, folder:GetAttribute("Warn") :: number?)
+end
 
 local WHITE, PATH = Color3.fromHex("EEF5FF"), Color3.fromHex("A9C0DA")
 local NEAR, FAR = Bothers.Snow.cell, Bothers.Snow.cell * 4
@@ -29,7 +38,7 @@ local function shape(drift: Drift, deep: number)
 	local high = if drift.trod then 0.14 else 0.24 + deep * 0.075
 	drift.part.Size = Vector3.new(base.X * wide, base.Y * high, base.Z * wide)
 	drift.part.CFrame = drift.at * CFrame.new(0, base.Y * high * 0.35, 0)
-	drift.part.Color = if drift.trod then PATH else WHITE
+	drift.part.Color = if ash then Color3.fromHex(if drift.trod then "535056" else "929097") elseif drift.trod then PATH else WHITE
 	drift.part.Transparency = if drift.bare then 1 else 0
 end
 
@@ -91,6 +100,10 @@ end
 local function lay(folder: Instance, on: Instance, turn: CFrame, feet: number, one: any, deep: number, open: boolean, skip: { Instance })
 	local cell = if one.far then FAR else NEAR
 	local at = turn * CFrame.new(-(one.x + 0.5) * cell, 0, (one.z + 0.5) * cell)
+	if folder:GetAttribute("SnowMask") and (one.far or not SnowCover.lies(folder, at.Position)) then
+		drifts[one.key] = false
+		return
+	end
 	local up = if not open then 6 elseif one.far then 40 else 12
 	local hit = ground(folder, Vector3.new(at.X, feet + up, at.Z), up + (if one.far then 50 else 25), skip)
 	if not hit then
@@ -126,6 +139,7 @@ function SnowCover.step(folder: Instance, on: Instance, feet: number, position: 
 	if not turn or not deep or deep < 1 or not Props.has("SnowDrift") then
 		return
 	end
+	ash = folder:GetAttribute("Ash") == true
 	if not master then
 		local part = Props.make("SnowDrift", 1, WHITE).pieces[1].part :: MeshPart
 		part.Name, part.TextureID, part.Color, part.Material, part.Parent = "SnowDrift", "", WHITE, Enum.Material.Snow, nil
@@ -158,7 +172,7 @@ function SnowCover.step(folder: Instance, on: Instance, feet: number, position: 
 		local list = marks(folder)
 		for _, drift in drifts do
 			if drift then
-				local bare = not drift.far and marked(list, drift.x, drift.z, 2.6)
+				local bare = (ash and not SnowCover.lies(folder, drift.at.Position)) or (not drift.far and marked(list, drift.x, drift.z, 2.6))
 				if bare ~= drift.bare then
 					drift.bare = bare
 					shape(drift, deep)
@@ -170,6 +184,7 @@ function SnowCover.step(folder: Instance, on: Instance, feet: number, position: 
 	local mapX, mapZ = -here.X, here.Z
 	local fine = Obey.look().particles
 	local near, far = if fine >= 0.9 then 42 else 28, if fine >= 0.9 then 150 elseif fine >= 0.4 then 90 else 0
+	if folder:GetAttribute("SnowMask") then far = 0 end
 	if math.abs(feet - was.y) > 9 then -- another floor
 		SnowCover.clear()
 		was.deep, was.trod, was.y = deep, "", feet

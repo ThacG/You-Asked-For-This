@@ -246,8 +246,9 @@ local function beside(floor: Floor, map: { boolean }, at: Point): Point
 end
 
 -- Corn between two points, or around one of them. Close by it hides nobody, see Corn.
+Grid.Steam = nil :: ((Point, Point) -> boolean)?
 function Grid.hidden(floor: Floor, a: Point, b: Point): boolean
-	return floor.corn ~= nil and Corn.hides(floor.corn, a.x, a.z, b.x, b.z)
+	return (Grid.Steam ~= nil and Grid.Steam(a, b)) or floor.corn ~= nil and Corn.hides(floor.corn, a.x, a.z, b.x, b.z)
 end
 
 -- Is there a line of sight from a to b? Someone who crouches is hidden by lower things too.

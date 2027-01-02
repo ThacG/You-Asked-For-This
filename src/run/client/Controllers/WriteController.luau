@@ -241,7 +241,11 @@ local function spot(lines: { any }, i: number): (number, number, boolean, number
 	if i <= own or #lines - own <= ROOM then
 		return 14, 8 + (i - 1) * LINE, false, 10 + i * LINE
 	end
-	local at = i - own - 1
+	local at = 0
+	for n = own + 1, i do
+		if lines[n].clash and at % 2 == 1 then at += 1 end
+		if n < i then at += if lines[n].clash then 2 else 1 end
+	end
 	local y = 8 + own * LINE + at // 2 * SMALL
 	return 14 + at % 2 * 282, y, true, y + SMALL + 2
 end
@@ -252,6 +256,9 @@ local function shape(row: Row, x: number, y: number, short: boolean)
 	row.lead.Size, row.lead.TextSize = UDim2.fromOffset(if short then 92 else 146, if short then SMALL else 24), if short then 13 else 16
 	row.word.Position, row.word.Size, row.word.TextSize = UDim2.fromOffset(if short then 100 else 156, 0), UDim2.fromOffset(if short then 146 else 220, if short then SMALL else 26), if short then 17 else 25
 	row.word.TextColor3 = if short then INK_RED else Hardware.INK
+	row.note.TextScaled, row.note.TextWrapped, row.note.TextTruncate = false, false, Enum.TextTruncate.AtEnd
+	row.word.TextScaled = false
+	row.note.Position, row.note.Size = UDim2.fromOffset(156, 22), UDim2.fromOffset(404, 17)
 	row.note.Visible, row.by.Visible = not short, not short
 	row.hard.Position, row.hard.Size = UDim2.fromOffset(if short then 248 else 0, if short then 0 else 22), UDim2.fromOffset(if short then 28 else 146, if short then SMALL else 17)
 end
@@ -293,6 +300,20 @@ local function writeRow(row: Row, line: any, index: number, seed: number, short:
 	end
 	if line.say then -- a word of head office about this one word
 		row.note.Text = line.say
+	end
+	if line.clash and twist then
+		row.note.Visible, row.note.TextScaled, row.note.TextWrapped = true, true, true
+		row.note.TextTruncate = Enum.TextTruncate.None
+		row.note.Text = (if line.swap or line.near then twist.name .. ". " else "") .. RunText.problem(line.id, line.clash)
+		if short then
+			row.base.Size = UDim2.fromOffset(560, SMALL)
+			row.lead.Text, row.word.Text, row.word.TextScaled = "", twist.name, true
+			row.word.Position, row.word.Size = UDim2.fromOffset(0, 0), UDim2.fromOffset(128, SMALL)
+			row.note.Position, row.note.Size = UDim2.fromOffset(132, 0), UDim2.fromOffset(394, SMALL)
+			row.hard.Position = UDim2.fromOffset(530, 0)
+		else
+			row.note.Position, row.note.Size = UDim2.fromOffset(156, 20), UDim2.fromOffset(404, LINE - 21)
+		end
 	end
 	local office = line.blank == "Office" or line.blank == "Company"
 	row.note.TextColor3 = if line.swap or line.fit or line.say or office then INK_RED else Color3.fromHex("17694A")

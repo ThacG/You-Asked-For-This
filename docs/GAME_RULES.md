@@ -220,6 +220,25 @@ Every word has a difficulty from 1 to 10, and together they set what the contrac
 - The depth multiplies that again, and each problem or monster that head office adds pays a little extra.
 - What you find and sell is not touched by it. The dice write contracts of every difficulty.
 
+## Places and problems that clash
+
+A place never vetoes a problem. Two problems can still rule each other out. The extra line on the paper describes the combination. Add the change below to that problem's difficulty, within 1 to 10, before working out pay. Head office's extra problems use the same adjustment. Everyone still on the crew at closing records each clash in CLASHES, even on a missed contract. Unseen entries read ??? and places still held back follow the other Index pages.
+
+| Problem | Place | Change | What the crew gets |
+| --- | --- | --- | --- |
+| Flood | Volcano | +1 | Knee-deep water on each surviving terrace runs over the rim. Only wet steps splash, carry 1.3 times as far and slow to 82%. A hiss gives one second before steam hides both sides without hurting anyone. At most four clouds, 9 to 12 studs across. Every 12 seconds one piece per remaining stream hardens for 8 seconds. It cracks for the last two. |
+| Flood | Moon | -1 | Six to eight floating balls of radius 4 to 7, clear of the first 34 studs. People and monsters move at 55% inside and loose loot follows. Wet boots drip and carry steps 1.3 times as far for six more seconds, even outside. Air stays the same. |
+| Flood | Underwater | +1 | One current replaces the ordinary lanes at 30% of walking speed. A warning two seconds before each turn, every 20 seconds. Solid cover upstream shelters you. Loose loot drifts. |
+| Flood | Desert | -2 | Ten to fourteen mud holes with flowers, radius 5 to 8, at least 30 studs from the door. Room to walk round each. People and monsters move at 60% inside. |
+| Snow | Volcano | -1 | Grey ash makes paths and balls like snow. Streams, glowing terraces and lost terraces stay bare. |
+| Snow | Desert, Beach | -2 | Only the capsule side and cells with cover within 12 studs towards the sun hold snow. The survey stays fixed for the contract. |
+| The floor is lava | Underwater, Pool, Cruise | -2 | Four hot seconds instead of eleven, then three seconds of safe black stone. Bubbles in water, a hiss on the ship. |
+| The floor is lava | Arctic | +1 | Each spent puddle leaves cold water. Half speed and the lake's wet chill. The oldest hole freezes over when a thirteenth opens. |
+| Wind | Moon, Underwater, Backrooms, Supermarket, Hospital, School, Prison, Mansion, Hotel, Museum, Station, Airport, Pool | 0 | The paper explains the local source of the gusts. The same cover works. |
+| Fog | Moon, Underwater | 0 | Lunar dust or plankton cut sight on both sides. |
+| Meteors | Underwater | 0 | The office calls them sinking rocks. The impact circles still count. |
+| Meteors | Moon | +1 | The extra strikes can fall during the Moon's own showers. |
+
 ## Traps and hard things
 
 The number of a word is true in play: hard places are hard to move around in, hard things make their job hard. Easy ones stay easy.

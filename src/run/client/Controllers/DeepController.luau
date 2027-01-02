@@ -147,7 +147,7 @@ local function water(eye: Vector3, time: number)
 			part.CFrame = CFrame.new(at)
 			part.Color = if warns then Kit.YELLOW else BUBBLE
 			-- About to turn: every other one goes, so it is seen without colour as well.
-			part.Transparency = if (at - eye).Magnitude > NEAR or (warns and k % 2 == 0) then 1 else 0.55
+			part.Transparency = if (map and map:GetAttribute("MeetFlood")) or (at - eye).Magnitude > NEAR or (warns and k % 2 == 0) then 1 else 0.55
 		end
 	end
 end
@@ -347,8 +347,11 @@ local function move(dt: number)
 		return
 	end
 	local stream = player:GetAttribute("Stream") :: Vector3?
-	if stream then
-		Drift.push(root, stream, dt)
+	if stream and not player:GetAttribute("LunchBy") and not player:GetAttribute("Frozen") then
+		local turn = map:GetAttribute("Turn") :: CFrame?
+		if not map:GetAttribute("MeetFlood") or (turn and turn:PointToObjectSpace(root.Position).Z > 4) then
+			Drift.push(root, stream, dt)
+		end
 	end
 	local velocity = root.AssemblyLinearVelocity
 	if velocity.Y < -Deep.Fall then

@@ -11,6 +11,9 @@ local SmashService = require(script.Parent.Services.SmashService)
 local StateService = require(script.Parent.Services.StateService)
 local StorageService = require(script.Parent.Services.StorageService)
 local Treasures = require(ReplicatedStorage.Run.Treasures)
+local Grid = require(script.Parent.Creatures.Grid)
+local Stop = require(script.Parent.LunchClock)
+local Meets = require(ReplicatedStorage.Run.Meets)
 local Volcano = require(ReplicatedStorage.Run.Volcano)
 
 local AGAIN = 4 -- seconds before somebody is told again that it is hot
@@ -20,7 +23,7 @@ local UPHILL = 18 -- studs a second of the thing to catch
 local STAYS = { Parcel = true, Mug = true, Cash = true } -- what a task needs never sinks
 
 type State = {
-	land: any, clock: any, foot: { [number]: number }, began: number?, crusts: { { rect: any, over: number, part: BasePart } },
+	land: any, clock: any, foot: { [number]: number }, began: number?, crusts: { { rect: any, over: number, part: BasePart, rain: boolean? } },
 	stones: { { part: BasePart, over: number } }, warned: { [number]: boolean }, gone: { [number]: boolean }, smoked: { [Player]: number }, bites: { [Player]: number },
 	lift: { riders: { Player }, item: number?, since: number, basket: BasePart }?, blown: number, last: number?, looked: number, prey: { x: number, z: number }?,
 	cage: { [BasePart]: CFrame }, -- the model of the cage and where it stands at the bottom
@@ -151,7 +154,7 @@ return function(tools: any): { [string]: any }
 		for _, player in Players:GetPlayers() do
 			local root, humanoid = Body.root(player), Body.humanoid(player)
 			local wades = false
-			if root and humanoid and humanoid.Health > 0 and not busy(player) and not (state.lift and table.find(state.lift.riders, player)) then
+			if root and humanoid and humanoid.Health > 0 and not busy(player) and not Stop.inside(root.Position) and not (state.lift and table.find(state.lift.riders, player)) then
 				local x, z = toMap(root.Position)
 				local feet = root.Position.Y - humanoid.HipHeight - root.Size.Y / 2 - floorY(now)
 				wades = burns(state, x, z, feet)
@@ -369,6 +372,104 @@ return function(tools: any): { [string]: any }
 		StateService.Tell(player, "Lifted")
 	end
 
+	local function harden(now: any, best: any, lasts: number, rain: boolean?)
+		local state: State = now.lava
+		for _, one in state.crusts do
+			if one.rect == best then
+				one.over = math.max(one.over, now.now + lasts)
+				if not rain then one.rain = nil end
+				return
+			end
+		end
+		local y = Volcano.floor(Volcano.terrace(best.z))
+		local part = make(now, "Crust", Vector3.new(best.w + 1, 0.5, best.d), level(now, best.x, best.z, y + 0.25), "26222A", Enum.Material.Basalt)
+		table.insert(state.crusts, { rect = best, over = now.now + lasts, part = part, rain = rain })
+		SmashService.Pit(best, false)
+		CreatureService.Reroute()
+	end
+
+	-- Choose once per cycle. A rising lake must never move an advertised crossing.
+	local function rain(now: any, dt: number)
+		local state, folder = now.lava, now.map.folder
+		local open = folder:GetAttribute("OpenAt")
+		if not folder:GetAttribute("MeetFlood") or not open then
+			if state.clouds then
+				state.clouds, state.cycle, Grid.Steam = nil, nil, nil
+				for _, one in state.crusts do
+					if one.rain then one.over = now.now end
+				end
+			end
+			return
+		end
+		local row = Meets.Rows.Flood.Volcano
+		local cycle = math.floor((now.now-open)/row.every)
+		if state.cycle ~= cycle or state.open ~= open then
+			local kept = {}
+			-- Lunch can leave an earlier crossing on the clock.
+			if state.open == open then
+				for _, p in state.clouds do
+					if p.age < row.warn + row.lasts then table.insert(kept, p) end
+				end
+			end
+			state.open, state.cycle, state.clouds = open, cycle, kept
+			local random = Random.new(folder:GetAttribute("Seed") + cycle*131)
+			local function cloud(x: number, z: number, cell: any?)
+				if z < 34 or #state.clouds >= row.clouds then return end
+				table.insert(state.clouds, { x = x, z = z, r = random:NextInteger(row.small, row.big)/2, cell = cell, age = 0 })
+			end
+			for _, stream in state.land.streams do
+				local choices = {}
+				for _, cell in state.cells do
+					if stream.x == cell.x and cell.d >= 6 and cell.z >= 34 and (cell.z % 80) > 10 and (cell.z % 80) < 74 and not Volcano.flooded(Volcano.terrace(cell.z), share(state)) then
+						local free = true
+						for _, one in state.crusts do
+							if one.rect == cell then free = false end
+						end
+						if free then table.insert(choices, cell) end
+					end
+				end
+				if #choices > 0 then
+					local cell = choices[random:NextInteger(1, #choices)]
+					cloud(cell.x, cell.z, cell)
+				end
+			end
+			local edge = Volcano.lowestDry(share(state))*80
+			cloud(random:NextInteger(state.land.left+10, state.land.right-10), edge, nil)
+			Grid.Steam = function(a, b)
+				for _, p in state.clouds do
+					if p.live and p.age < row.warn + row.steam and Meets.crosses(a, b, p.x, p.z, p.r) then return true end
+				end
+				return false
+			end
+		end
+		local messages = {}
+		for _, p in state.clouds do
+			local y = Volcano.floor(Volcano.terrace(p.z))
+			local paused = Stop.inside(level(now, p.x, p.z, y+2))
+			if not paused then
+				p.age += dt
+			end
+			local left = row.warn + row.lasts - p.age
+			p.live = not paused and p.age >= row.warn and left > 0 and not Volcano.flooded(Volcano.terrace(p.z), share(state))
+			if p.live and p.cell and not p.made then
+				harden(now, p.cell, row.lasts, true)
+				p.made = true
+			end
+			if paused and p.made then
+				for _, one in state.crusts do
+					if one.rect == p.cell and one.rain then one.over += dt end
+				end
+			end
+			if not paused and (p.age < row.warn or p.live) then
+				local stage = if not p.live then 0 elseif p.age < row.warn + row.steam then 1 elseif left <= row.crack and p.cell then 2 else 3
+				if stage == 3 then continue end
+				table.insert(messages, table.concat({ p.x, p.z, y, p.r, stage, if p.cell then p.cell.d else 0 }, ","))
+			end
+		end
+		local value = table.concat(messages, ";")
+		if value ~= folder:GetAttribute("Steam") then folder:SetAttribute("Steam", value) end
+	end
+
 	local function tip(now: any, index: number, player: Player)
 		local state: State = now.lava
 		local at = now.spots[index].at
@@ -382,11 +483,7 @@ return function(tools: any): { [string]: any }
 		if not best or Volcano.flooded(Volcano.terrace(best.z), share(state)) then
 			return
 		end
-		local y = Volcano.floor(Volcano.terrace(best.z))
-		local part = make(now, "Crust", Vector3.new(best.w + 1, 0.5, best.d), level(now, best.x, best.z, y + 0.25), "26222A", Enum.Material.Basalt)
-		table.insert(state.crusts, { rect = best, over = now.now + Volcano.Crust, part = part })
-		SmashService.Pit(best, false)
-		CreatureService.Reroute()
+		harden(now, best, Volcano.Crust)
 		tools.rest(now, index, math.huge)
 		StateService.Tell(player, "Crusted")
 	end
@@ -457,6 +554,8 @@ return function(tools: any): { [string]: any }
 				end
 			end
 			now.map.folder:SetAttribute("LavaLevel", Volcano.Low)
+			now.map.folder:SetAttribute("Terraces", Vector3.new(land.left, land.right, Volcano.Back))
+			now.map.folder:SetAttribute("StreamBanks", Vector3.new(land.streams[1].x, land.streams[2].x, land.streams[1].z0))
 		end,
 		use = function(now: any, index: number, player: Player)
 			local state: State = now.lava
@@ -484,6 +583,7 @@ return function(tools: any): { [string]: any }
 			local dt = math.clamp(at - (state.last or at), 0, 0.5)
 			state.last = at
 			clock(now)
+			rain(now, dt)
 			melt(now)
 			ride(now)
 			walkers(now)
@@ -494,6 +594,7 @@ return function(tools: any): { [string]: any }
 			vents(now)
 		end,
 		unload = function(now: any)
+			Grid.Steam = nil
 			local state: State? = now.lava
 			if state then
 				for _, part in state.parts do

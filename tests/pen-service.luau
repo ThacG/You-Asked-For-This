@@ -1,7 +1,7 @@
 --!strict
 -- The red pen on the pretend server, with the real contract, the real maps and every service that runs in one. Two players cross out
 -- every line, one after the other, while a monster holds somebody and a problem is in the middle of its course.
-return function(theatre: any, shared: any, part: string): string
+return function(theatre: any, shared: any, part: string, exercise: any?): string
 	local here = theatre(true)
 	setmetatable(here.services, { __index = function(_, _name: string): any -- what the rest of Roblox does is not asked for in here
 		return setmetatable({}, { __index = function(_, what: string): any
@@ -221,6 +221,13 @@ return function(theatre: any, shared: any, part: string): string
 	local ann, bob = join(1, "Ann"), join(2, "Bob")
 	local PLAIN = { Target = "Cat", Place = "Forest", Monster = "Zombie", Twist = "Fog" }
 
+	if exercise then
+		return exercise({
+			here = here, begin = begin, pass = pass, folder = folder, put = put, home = home, world = world,
+			ann = ann, bob = bob, service = Service, guard = Guard, creatures = Creatures, strikes = Strikes,
+			result = function() return result end, sheet = function() return sheet end,
+		})
+	end
 	if part == "rules" then
 		begin(PLAIN, 77)
 		clean("the first contract")

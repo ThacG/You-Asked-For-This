@@ -4,12 +4,13 @@
 -- (see Unfinished) is left out and not counted. Pure rules, shared by runs and the lobby. docs/plans/PROGRESSION.md has the numbers.
 -- A book is what one player has: entry id -> { how many, best value, the day of the first one }. It is saved exactly like that.
 --   S strange pair, see Index.Strange
---   I item  M mutation  B monster  O objective  P problem  F special find  T trophy
+--   I item  M mutation  B monster  O objective  P problem  X clash  F special find  T trophy
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Items = require(script.Parent.Items)
 local Mutations = require(script.Parent.Mutations)
 local run = ReplicatedStorage.Run :: any
+local Meets = require(run.Meets)
 local Difficulty = require(run.Difficulty) :: any
 local Finds = require(run.Finds) :: any
 local Nerve = require(run.Nerve) :: any
@@ -128,6 +129,14 @@ for id, hard in Difficulty.List.Twist do
 		add("P", id, sentence(RunText.Twists[id].name), rare(hard), RunText.Twists[id].tip)
 	end
 end
+add = page("Clashes", "CLASHES", "World")
+for problem, clashes in Meets.Rows do
+	for place, row in clashes do
+		if not held("Place", place) and not held("Twist", problem) then
+			add("X", string.sub(Meets.id(problem, place), 2), sentence(RunText.Twists[problem].name) .. " + " .. RunText.name(place), rare(Difficulty.problem(place, problem)), row.line)
+		end
+	end
+end
 add = page("Finds", "Secrets", "World")
 for _, row in Finds.List do
 	if not held("Place", row.place) then
@@ -154,7 +163,7 @@ for number = 1, Index.Strange.count do
 	Index.Rows[id] = { id = id, page = Index.Strange.id, kind = "S", of = tostring(number), name = "Strange pair", rank = Index.Strange.rank, rarity = Items.Rarities[Index.Strange.rank].id, line = Index.Strange.line }
 end
 
-for _, id in { "General", "Special", "Trophies", "@", "Mutations", "Monsters", "Catches", "Objectives", "Problems", "Finds" } do
+for _, id in { "General", "Special", "Trophies", "@", "Mutations", "Monsters", "Catches", "Objectives", "Problems", "Clashes", "Finds" } do
 	for _, one in if id == "@" then places else { id } do
 		local new = pageOf[one]
 		if new and #new.entries > 0 then

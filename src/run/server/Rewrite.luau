@@ -1,6 +1,7 @@
 --!strict
 -- What the red pen does to a contract: the same sheet with another monster, problem or target, made to fit like a word on the form and
 -- paid by how hard the new word is. Pure rules. The sheet itself changes only when print() is called, so a word may still be refused.
+local Meets = require(game:GetService("ReplicatedStorage").Run.Meets)
 local Difficulty = require(game:GetService("ReplicatedStorage").Run.Difficulty)
 local Fit = require(game:GetService("ReplicatedStorage").Run.Fit)
 local Sizes = require(script.Parent.Creatures.Sizes)
@@ -103,7 +104,8 @@ function Rewrite.plan(sheet: any, blank: string, word: Word, config: any, proble
 		overtime = now and not was, over = was and not now, hard = after.of, pay = math.max(1, math.floor(base * after.pay + 0.5)), base = base,
 		line = {
 			blank = blank, id = real, word = string.upper(word.word), by = word.by, swap = if word.id then nil else true, near = word.near, fit = fit, size = if blank == "Monster" then size else nil,
-			task = old.task, hard = Difficulty.of(blank :: any, real, if blank == "Monster" then size else nil), pen = true,
+			clash = if blank == "Twist" and Meets.get(real, place) then Meets.Rows[real][place].line else nil,
+			task = old.task, hard = if blank == "Twist" then Difficulty.problem(place, real) else Difficulty.of(blank :: any, real, if blank == "Monster" then size else nil), pen = true,
 			old = if old.word and old.word ~= "" then old.word else string.upper((string.gsub(old.id, "(%l)(%u)", "%1 %2"))),
 		},
 	}, nil

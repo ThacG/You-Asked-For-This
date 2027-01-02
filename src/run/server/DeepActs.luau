@@ -10,6 +10,10 @@ local CapsuleService = require(script.Parent.Services.CapsuleService)
 local CarryService = require(script.Parent.Services.CarryService)
 local Currents = require(script.Parent.Currents)
 local CurseService = require(script.Parent.Services.CurseService)
+local Meets = require(ReplicatedStorage.Run.Meets)
+local Stop = require(script.Parent.LunchClock)
+local Config = require(ReplicatedStorage.Run.RunConfig)
+local Problems = require(ReplicatedStorage.Run.Problems)
 local Deep = require(ReplicatedStorage.Run.Deep)
 local SmashService = require(script.Parent.Services.SmashService)
 local StateService = require(script.Parent.Services.StateService)
@@ -53,6 +57,21 @@ return function(tools: any): { [string]: any }
 		local layout = now.map.layout
 		local column, row = math.round((x + layout.Half) / layout.Step), math.round(z / layout.Step)
 		return column >= 0 and column < layout.Side and now.deep.foot[row * layout.Side + column + 1] ~= nil
+	end
+
+	local function current(now: any, x: number, z: number, clock: number): (number, number)
+		local folder = now.map.folder
+		if not folder:GetAttribute("MeetFlood") then
+			return Deep.current(now.map.plan.tide or {}, x, z, clock)
+		end
+		local open = folder:GetAttribute("OpenAt")
+		if not open or z < 8 or Stop.inside(ground(now, x, z, 2)) then return 0, 0 end
+		local row = Meets.Rows.Flood.Underwater
+		local dx, dz = Meets.current(folder:GetAttribute("Seed"), clock-open)
+		for d = 1, row.shelter, 2 do
+			if not walkable(now, x-dx*d, z-dz*d) then return 0, 0 end
+		end
+		return dx*Config.Speed.Walk*row.push, dz*Config.Speed.Walk*row.push
 	end
 
 	-- The nearest spot somebody can stand on, from a few rings around.
@@ -214,10 +233,18 @@ return function(tools: any): { [string]: any }
 		set(player, "Wade", if home then nil elseif held then 0 else Deep.Walk)
 
 		local dx, dz = 0, 0
-		if not taken and not home and not held and now.map.plan.tide then
-			dx, dz = Deep.current(now.map.plan.tide, x, z, clock)
+		local folder = now.map.folder
+		local freeze = folder:GetAttribute("MeetFlood") and folder:GetAttribute("Freeze") and folder:GetAttribute("OpenAt")
+			and Problems.wave("Freeze", folder:GetAttribute("Seed"), clock - folder:GetAttribute("OpenAt")).step == "On"
+		if not freeze and not taken and not home and not held and not player:GetAttribute("Frozen") and not player:GetAttribute("LunchBy") and now.map.plan.tide then
+			dx, dz = current(now, x, z, clock)
 		end
-		set(player, "Stream", if dx ~= 0 or dz ~= 0 then ground(now, x + dx, z + dz, 0) - ground(now, x, z, 0) else nil)
+		local stream = nil
+		if dx ~= 0 or dz ~= 0 then
+			stream = if folder:GetAttribute("MeetFlood") then CapsuleService.Threshold:VectorToWorldSpace(Vector3.new(-dx, 0, dz))
+				else ground(now, x + dx, z + dz, 0) - ground(now, x, z, 0)
+		end
+		set(player, "Stream", stream)
 
 		if one.air <= Deep.Low and not one.low then
 			one.low = true
@@ -285,9 +312,9 @@ return function(tools: any): { [string]: any }
 			end
 		end
 		for id, position in lying do
-			if state.held[id] and not state.floats[id] and not state.glides[id] and not CapsuleService.Home(position) then
+			if (state.held[id] or (now.map.folder:GetAttribute("MeetFlood") and items[id] and not STAYS[items[id].kind])) and not state.floats[id] and not state.glides[id] and not CapsuleService.Home(position) then
 				local x, z = toMap(position)
-				local dx, dz = Deep.current(now.map.plan.tide or {}, x, z, clock)
+				local dx, dz = current(now, x, z, clock)
 				local nx, nz = x + dx * Deep.Loose * dt, z + dz * Deep.Loose * dt
 				if (dx ~= 0 or dz ~= 0) and position.Y < ground(now, x, z, 4).Y and walkable(now, nx, nz) then -- so everybody gets to it at any time
 					StorageService.Float(id, ground(now, nx, nz, 0))
@@ -300,8 +327,8 @@ return function(tools: any): { [string]: any }
 				continue
 			end
 			local since = now.now - one.since
-			local dx, dz = Deep.current(now.map.plan.tide or {}, one.x, one.z, clock)
-			if dx == 0 and dz == 0 then -- outside the bands the water still goes their way
+			local dx, dz = current(now, one.x, one.z, clock)
+			if dx == 0 and dz == 0 and not now.map.folder:GetAttribute("MeetFlood") then -- outside the bands the water still goes their way
 				dx, dz = -one.x * Deep.way(clock), -one.z * Deep.way(clock)
 			end
 			local long = math.max(0.001, math.sqrt(dx * dx + dz * dz))
@@ -403,7 +430,7 @@ return function(tools: any): { [string]: any }
 			end
 			glide(now, dt)
 			Currents.creatures(function(x: number, z: number): (number, number)
-				return Deep.current(now.map.plan.tide or {}, x, z, workspace:GetServerTimeNow())
+				return current(now, x, z, workspace:GetServerTimeNow())
 			end, dt)
 		end,
 		unload = function(now: any)
