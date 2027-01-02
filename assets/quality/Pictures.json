@@ -4691,5 +4691,22 @@
    "clean": 9.0
   },
   "stamp": "a3472557df18"
+ },
+ "Concept_Park_Models1.png": {
+  "kind": "models",
+  "by": "Claude Code",
+  "faults": [
+   "the stand shows its A-frames at the ends of a cross axle, so the front view of the real one differs; the flume boat has three rows of seats, the game has two"
+  ],
+  "on": "2027-01-02",
+  "marks": {
+   "recognise": 9.0,
+   "brief": 9.0,
+   "style": 9.0,
+   "design": 8.0,
+   "build": 9.0,
+   "clean": 9.0
+  },
+  "stamp": "d7e4b9cf5a51"
  }
 }

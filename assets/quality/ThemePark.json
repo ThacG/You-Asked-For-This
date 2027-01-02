@@ -1,0 +1,776 @@
+{
+ "models": {
+  "CoasterTrain": {
+   "picture": "Concept_Park_Models1.png",
+   "class": "normal",
+   "most": 8000,
+   "turn": -48,
+   "hangs": true,
+   "swims": true,
+   "box": [
+    0.01562,
+    0.30278,
+    0.18906,
+    0.52778
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 8.8,
+      "detail": 9.0,
+      "surface": 8.6,
+      "clean": 8.5
+     },
+     "faults": [
+      "angular edge of the cockpit, less chipped than in the picture"
+     ],
+     "stamp": "68808a35d491"
+    }
+   ]
+  },
+  "CoasterTrack": {
+   "picture": "Concept_Park_Models1.png",
+   "class": "small",
+   "most": 400,
+   "turn": -58,
+   "box": [
+    0.19687,
+    0.35,
+    0.37188,
+    0.51111
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.2,
+      "match": 8.5,
+      "detail": 8.0,
+      "surface": 8.4,
+      "clean": 8.4
+     },
+     "faults": [
+      "the grain on the white beams below is coarse, bolts are small"
+     ],
+     "stamp": "6d7af69c69b4"
+    }
+   ]
+  },
+  "CoasterPost": {
+   "picture": "Concept_Park_Models1.png",
+   "class": "small",
+   "most": 800,
+   "turn": -24,
+   "box": [
+    0.37969,
+    0.29444,
+    0.45625,
+    0.52917
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.3,
+      "detail": 8.2,
+      "surface": 8.3,
+      "clean": 8.5
+     },
+     "faults": [
+      "tapers less than in the picture, grain a little coarse"
+     ],
+     "stamp": "34e2b915e9e4"
+    }
+   ]
+  },
+  "CoasterFrame": {
+   "picture": "Concept_Park_Models1.png",
+   "class": "small",
+   "most": 400,
+   "turn": -14,
+   "box": [
+    0.48438,
+    0.32778,
+    0.59062,
+    0.51944
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.8,
+      "match": 8.0,
+      "detail": 8.1,
+      "surface": 8.3,
+      "clean": 8.5
+     },
+     "faults": [
+      "a tower of four sides where the picture shows one frame, grain a little coarse"
+     ],
+     "stamp": "a94508ae0a6c"
+    }
+   ]
+  },
+  "CoasterSkirt": {
+   "picture": "Concept_Park_Models1.png",
+   "class": "small",
+   "most": 400,
+   "turn": 30,
+   "box": [
+    0.61406,
+    0.375,
+    0.78594,
+    0.51389
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.8,
+      "match": 8.6,
+      "detail": 8.0,
+      "surface": 8.5,
+      "clean": 8.4
+     },
+     "faults": [
+      "plain, without bolts"
+     ],
+     "stamp": "7f3cf2ac2fcb"
+    }
+   ]
+  },
+  "LowArch": {
+   "picture": "Concept_Park_Models1.png",
+   "class": "normal",
+   "most": 3000,
+   "turn": -10,
+   "over": 0.6,
+   "box": [
+    0.79688,
+    0.28889,
+    0.97969,
+    0.525
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.5,
+      "detail": 8.6,
+      "surface": 8.5,
+      "clean": 8.4
+     },
+     "faults": [
+      "the lamps hang beside the beam instead of over it, bare poles until the sign of the game is on them"
+     ],
+     "stamp": "405d2ee75bf8"
+    }
+   ]
+  },
+  "RideStation": {
+   "picture": "Concept_Park_Models1.png",
+   "class": "normal",
+   "most": 8000,
+   "turn": -24,
+   "box": [
+    0.75938,
+    0.01111,
+    0.99375,
+    0.2875
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.2,
+      "detail": 8.6,
+      "surface": 8.5,
+      "clean": 8.5
+     },
+     "faults": [
+      "only a flat deck instead of a raised one, the canvas stains repeat"
+     ],
+     "stamp": "bb4933f45113"
+    }
+   ]
+  },
+  "BigWheel": {
+   "picture": "Concept_Park_Models1.png",
+   "class": "hero",
+   "most": 20000,
+   "turn": -62,
+   "box": [
+    0.00937,
+    0.00694,
+    0.22266,
+    0.29583
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 8.8,
+      "detail": 9.4,
+      "surface": 9.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "the red disc sits outside on the heads instead of in the middle of the axle, the steel is less rusty than in the picture"
+     ],
+     "stamp": "a02842c5cf0b"
+    }
+   ]
+  },
+  "WheelRing": {
+   "picture": "Concept_Park_Models1.png",
+   "class": "normal",
+   "most": 8000,
+   "turn": -14,
+   "over": 2.0,
+   "hangs": true,
+   "swims": true,
+   "box": [
+    0.22812,
+    0.00278,
+    0.38125,
+    0.27778
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.6,
+      "match": 8.8,
+      "detail": 8.8,
+      "surface": 8.5,
+      "clean": 8.6
+     },
+     "faults": [
+      "bulbs are hexagons close up, two rims instead of one so that cabins hang between them"
+     ],
+     "stamp": "c5865b6e16bd"
+    }
+   ]
+  },
+  "WheelCabin": {
+   "picture": "Concept_Park_Models1.png",
+   "class": "small",
+   "most": 1500,
+   "turn": -8,
+   "hangs": true,
+   "swims": true,
+   "box": [
+    0.40781,
+    0.00278,
+    0.52656,
+    0.2875
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.2,
+      "match": 8.5,
+      "detail": 8.4,
+      "surface": 8.3,
+      "clean": 8.4
+     },
+     "faults": [
+      "no ring on top, the brass edge has hard corners, one big stain on the roof"
+     ],
+     "stamp": "067c3118fc41"
+    }
+   ]
+  },
+  "BumperHall": {
+   "picture": "Concept_Park_Models1.png",
+   "class": "normal",
+   "most": 8000,
+   "turn": -18,
+   "box": [
+    0.00937,
+    0.73056,
+    0.26094,
+    0.98889
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.4,
+      "detail": 8.6,
+      "surface": 8.3,
+      "clean": 8.5
+     },
+     "faults": [
+      "the roof is flatter than in the picture, tin stains repeat"
+     ],
+     "stamp": "03d3f825b617"
+    }
+   ]
+  },
+  "BumperCar": {
+   "picture": "Concept_Park_Models1.png",
+   "class": "hero",
+   "most": 5000,
+   "turn": -48,
+   "over": 8.1,
+   "box": [
+    0.26875,
+    0.71667,
+    0.40625,
+    0.975
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.7,
+      "match": 9.0,
+      "detail": 9.2,
+      "surface": 8.8,
+      "clean": 8.9
+     },
+     "faults": [
+      "fewer chips in the enamel than in the picture, lamps stand out further"
+     ],
+     "stamp": "b626766ff15f"
+    }
+   ]
+  },
+  "ParkGate": {
+   "picture": "Concept_Park_Models1.png",
+   "class": "normal",
+   "most": 8000,
+   "turn": 0,
+   "box": [
+    0.54297,
+    0.00694,
+    0.75156,
+    0.2875
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.2,
+      "match": 8.5,
+      "detail": 8.8,
+      "surface": 8.6,
+      "clean": 8.6
+     },
+     "faults": [
+      "wider and flatter than in the picture because of the passage, turnstiles look small"
+     ],
+     "stamp": "bbce5b43b730"
+    }
+   ]
+  },
+  "FlumeLog": {
+   "picture": "Concept_Park_Models1.png",
+   "class": "small",
+   "most": 3000,
+   "turn": -56,
+   "box": [
+    0.01094,
+    0.53056,
+    0.21875,
+    0.72778
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.2,
+      "match": 8.3,
+      "detail": 8.5,
+      "surface": 8.3,
+      "clean": 8.4
+     },
+     "faults": [
+      "the rings of the sawn end are angular, no moss on the bark, two benches instead of three"
+     ],
+     "stamp": "d6994dfb4353"
+    }
+   ]
+  },
+  "FlumeTrough": {
+   "picture": "Concept_Park_Models1.png",
+   "class": "small",
+   "most": 800,
+   "turn": -56,
+   "hangs": true,
+   "swims": true,
+   "box": [
+    0.23125,
+    0.53611,
+    0.425,
+    0.72222
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.3,
+      "detail": 8.0,
+      "surface": 8.4,
+      "clean": 8.5
+     },
+     "faults": [
+      "straight sides with a bevel instead of a round bottom"
+     ],
+     "stamp": "6f62d7b5d268"
+    }
+   ]
+  },
+  "FlumeBase": {
+   "picture": "Concept_Park_Models1.png",
+   "class": "small",
+   "most": 400,
+   "turn": -22,
+   "box": [
+    0.4375,
+    0.53889,
+    0.57188,
+    0.71944
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.3,
+      "match": 7.6,
+      "detail": 7.8,
+      "surface": 8.4,
+      "clean": 8.6
+     },
+     "faults": [
+      "much lower than the trestle in the picture, as the height of 3 demands, and little detail within 400 triangles"
+     ],
+     "stamp": "27cf60206e26"
+    }
+   ]
+  },
+  "FlumePool": {
+   "picture": "Concept_Park_Models1.png",
+   "class": "normal",
+   "most": 3000,
+   "turn": -70,
+   "box": [
+    0.78281,
+    0.53889,
+    0.99219,
+    0.73056
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.5,
+      "detail": 8.4,
+      "surface": 8.4,
+      "clean": 8.4
+     },
+     "faults": [
+      "the lining looks like water by itself, rim a little regular"
+     ],
+     "stamp": "30c5ce203411"
+    }
+   ]
+  },
+  "TeacupRide": {
+   "picture": "Concept_Park_Models1.png",
+   "class": "normal",
+   "most": 8000,
+   "turn": 0,
+   "over": 0.9,
+   "box": [
+    0.42031,
+    0.72222,
+    0.61562,
+    0.975
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 8.5,
+      "detail": 8.6,
+      "surface": 8.4,
+      "clean": 8.5
+     },
+     "faults": [
+      "the spout has ridges, the edge is thin while the plate is missing"
+     ],
+     "stamp": "3079ce8fe096"
+    }
+   ]
+  },
+  "CupPlate": {
+   "picture": "Concept_Park_Models1.png",
+   "class": "normal",
+   "most": 800,
+   "turn": 0,
+   "box": [
+    0.62813,
+    0.80833,
+    0.80312,
+    0.97222
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.4,
+      "detail": 8.0,
+      "surface": 8.1,
+      "clean": 8.6
+     },
+     "faults": [
+      "boards follow the swirl only as shades, no bolts on the edge"
+     ],
+     "stamp": "248d306be359"
+    }
+   ]
+  },
+  "TeaCup": {
+   "picture": "Concept_Park_Models1.png",
+   "class": "small",
+   "most": 1500,
+   "turn": 0,
+   "box": [
+    0.81563,
+    0.75,
+    0.98594,
+    0.98056
+   ],
+   "over": 0.7,
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.6,
+      "match": 8.6,
+      "detail": 8.5,
+      "surface": 8.4,
+      "clean": 8.3
+     },
+     "faults": [
+      "dots have seven corners, the handle is angular"
+     ],
+     "stamp": "434e9150c65b"
+    }
+   ]
+  },
+  "FlumeRock": {
+   "picture": "Concept_Park_Models1.png",
+   "class": "small",
+   "most": 3000,
+   "turn": -70,
+   "box": [
+    0.59219,
+    0.525,
+    0.76719,
+    0.72222
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.5,
+      "detail": 8.3,
+      "surface": 8.4,
+      "clean": 8.2
+     },
+     "faults": [
+      "the edge of the moss is jagged, few ferns"
+     ],
+     "stamp": "7a04bcb33303"
+    }
+   ]
+  },
+  "BumperCar1": {
+   "picture": "Concept_Park_Models1.png",
+   "class": "hero",
+   "most": 5000,
+   "turn": -48,
+   "over": 8.1,
+   "box": [
+    0.26875,
+    0.71667,
+    0.40625,
+    0.975
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.7,
+      "match": 9.0,
+      "detail": 9.2,
+      "surface": 8.8,
+      "clean": 8.9
+     },
+     "faults": [
+      "fewer chips in the enamel than in the picture, lamps stand out further"
+     ],
+     "stamp": "974fe48bc7c1"
+    }
+   ]
+  },
+  "BumperCar2": {
+   "picture": "Concept_Park_Models1.png",
+   "class": "hero",
+   "most": 5000,
+   "turn": -48,
+   "over": 8.1,
+   "box": [
+    0.26875,
+    0.71667,
+    0.40625,
+    0.975
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.7,
+      "match": 9.0,
+      "detail": 9.2,
+      "surface": 8.8,
+      "clean": 8.9
+     },
+     "faults": [
+      "fewer chips in the enamel than in the picture, lamps stand out further"
+     ],
+     "stamp": "90627089a377"
+    }
+   ]
+  },
+  "BumperCar4": {
+   "picture": "Concept_Park_Models1.png",
+   "class": "hero",
+   "most": 5000,
+   "turn": -48,
+   "over": 8.1,
+   "box": [
+    0.26875,
+    0.71667,
+    0.40625,
+    0.975
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.7,
+      "match": 9.0,
+      "detail": 9.2,
+      "surface": 8.8,
+      "clean": 8.9
+     },
+     "faults": [
+      "fewer chips in the enamel than in the picture, lamps stand out further"
+     ],
+     "stamp": "aedaa3e053a6"
+    }
+   ]
+  },
+  "BumperCar5": {
+   "picture": "Concept_Park_Models1.png",
+   "class": "hero",
+   "most": 5000,
+   "turn": -48,
+   "over": 8.1,
+   "box": [
+    0.26875,
+    0.71667,
+    0.40625,
+    0.975
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.7,
+      "match": 9.0,
+      "detail": 9.2,
+      "surface": 8.8,
+      "clean": 8.9
+     },
+     "faults": [
+      "fewer chips in the enamel than in the picture, lamps stand out further"
+     ],
+     "stamp": "92fadc1874fc"
+    }
+   ]
+  },
+  "BumperCar6": {
+   "picture": "Concept_Park_Models1.png",
+   "class": "hero",
+   "most": 5000,
+   "turn": -48,
+   "over": 8.1,
+   "box": [
+    0.26875,
+    0.71667,
+    0.40625,
+    0.975
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.7,
+      "match": 9.0,
+      "detail": 9.2,
+      "surface": 8.8,
+      "clean": 8.9
+     },
+     "faults": [
+      "fewer chips in the enamel than in the picture, lamps stand out further"
+     ],
+     "stamp": "c857c56b7413"
+    }
+   ]
+  }
+ }
+}
