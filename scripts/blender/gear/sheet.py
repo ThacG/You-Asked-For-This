@@ -276,6 +276,26 @@ GearPromotionButton small 1500 140 120 165 150 0
 GearPromotionLetter small 1500 30 165 80 200 0
 '''
 PROMO_ = 'Concept_Effect_GearPromotion_A.png'
+NOTICE = '''
+GearNoticeBoard normal 6000 140 275 490 650 0
+GearNoticeClock normal 4000 590 10 800 240 0
+GearNoticeHand small 1000 590 10 800 240 0
+GearNoticeBox normal 8000 530 330 775 530 0
+GearNoticeMug small 3000 615 395 675 440 0
+'''
+NOTICE_ = 'Concept_Effect_GearNotice_A.png'
+CLAUSE = '''
+GearClauseFeather small 2000 55 35 510 140 0
+GearClauseRim small 1000 55 35 510 140 0
+GearClauseCover normal 6000 240 80 520 300 0
+GearClauseSeal normal 5000 500 70 745 320 0
+GearClauseRibbon small 1000 395 230 510 355 0
+GearClauseBand small 1000 500 340 780 560 0
+GearClauseRoll small 1500 480 590 720 660 0
+GearClausePen normal 3000 885 290 1000 400 0
+GearClauseWorn normal 6000 480 70 745 360 0
+'''
+CLAUSE_ = 'Concept_Effect_GearClause_A.png'
 LATE = '''
 GearDeadlineBall normal 5000 165 320 325 490 0
 GearDeadlineInk normal 6000 320 235 760 470 0
@@ -310,9 +330,9 @@ SEVENTH = 'Concept_Gear_Boss.png'
 SIXTH = 'Concept_Effect_GearSwap_A.png'
 FOURTH = 'Concept_Effect_GearFan_A.png'
 THIRD, FIFTH = 'Concept_Effect_GearPaper_A.png', 'Concept_Effect_GearGlue_A.png'
-LOOSE = ('GearLiftLamp', 'GearWrapWorn', 'GearGlueDry', 'GearPaperBird', 'GearPaperSheet', 'GearPaperCore', 'GearPaperCoat', 'GearPaperFlock', 'GearGlueCore', 'GearGlueGleam', 'GearGlueGleamB', 'GearGlueString', 'GearGlueTorn', 'GearFanBlades', 'GearFanBurst', 'GearFanCurl', 'GearSwapTwist', 'GearSwapCards', *(w for w in (BOSS + OPENER + SLIDE + DOORS + LUNCH + SHOCK + SHAKE + MEET + ROWM + NOTE + ESPRESSO + UNDO + MAGNET + SCROLL + STAFF + DRILL + HITS + LATE + PROMO).split() if w.startswith('Gear')))
+LOOSE = ('GearLiftLamp', 'GearWrapWorn', 'GearGlueDry', 'GearPaperBird', 'GearPaperSheet', 'GearPaperCore', 'GearPaperCoat', 'GearPaperFlock', 'GearGlueCore', 'GearGlueGleam', 'GearGlueGleamB', 'GearGlueString', 'GearGlueTorn', 'GearFanBlades', 'GearFanBurst', 'GearFanCurl', 'GearSwapTwist', 'GearSwapCards', *(w for w in (BOSS + OPENER + SLIDE + DOORS + LUNCH + SHOCK + SHAKE + MEET + ROWM + NOTE + ESPRESSO + UNDO + MAGNET + SCROLL + STAFF + DRILL + HITS + LATE + PROMO + CLAUSE + NOTICE).split() if w.startswith('Gear')))
 models = {}
-for line in (ROWS.strip() + LATER + POOL.strip() + '\n' + PAPER.strip() + STORM + FAN.strip() + WIND + SWAP.strip() + TEAR + BOSS.strip() + OPENER.rstrip() + SLIDE.rstrip() + DOORS.rstrip() + LUNCH.rstrip() + SHOCK.rstrip() + SHAKE.rstrip() + LIFT.rstrip() + MEET.rstrip() + ROWM.rstrip() + NOTE.rstrip() + ESPRESSO.rstrip() + UNDO.rstrip() + MAGNET.rstrip() + SCROLL.rstrip() + STAFF.rstrip() + DRILL.rstrip() + HITS.rstrip() + LATE.rstrip() + PROMO).strip().splitlines():
+for line in (ROWS.strip() + LATER + POOL.strip() + '\n' + PAPER.strip() + STORM + FAN.strip() + WIND + SWAP.strip() + TEAR + BOSS.strip() + OPENER.rstrip() + SLIDE.rstrip() + DOORS.rstrip() + LUNCH.rstrip() + SHOCK.rstrip() + SHAKE.rstrip() + LIFT.rstrip() + MEET.rstrip() + ROWM.rstrip() + NOTE.rstrip() + ESPRESSO.rstrip() + UNDO.rstrip() + MAGNET.rstrip() + SCROLL.rstrip() + STAFF.rstrip() + DRILL.rstrip() + HITS.rstrip() + LATE.rstrip() + PROMO.rstrip() + CLAUSE.rstrip() + NOTICE).strip().splitlines():
     n, kind, most, *px, turn = line.split()
-    models[n] = {'class': kind, 'most': int(most), 'px': [int(v) for v in px], 'turn': int(turn), **({'hangs': True} if n in LOOSE else {}), **({'picture': PROMO_} if n in PROMO else {'picture': LATE_} if n in LATE else {'picture': HITS_} if n in HITS else {'picture': DRILL_} if n in DRILL else {'picture': STAFF_} if n in STAFF else {'picture': SCROLL_} if n in SCROLL else {'picture': MAGNET_} if n in MAGNET else {'picture': UNDO_} if n in UNDO else {'picture': ESPRESSO_} if n in ESPRESSO else {'picture': NOTE_} if n in NOTE else {'picture': MEET_} if n in MEET else {'picture': ROWM_} if n in ROWM else {'picture': SECOND} if n in LATER + PAPER + FAN + SWAP else {'picture': SIXTH} if n in TEAR else {'picture': SPACE_} if n in SHOCK else {'picture': SHAKE_} if n in SHAKE else {'picture': LIFT_} if n in LIFT else {'picture': TWELFTH} if n in LUNCH else {'picture': SEVENTH} if n in BOSS else {'picture': EIGHTH} if n in OPENER else {'picture': ELEVENTH} if n in ('GearDoorsWhirl', 'GearDoorsRubble') else {'picture': NINTH} if n in SLIDE else {'picture': TENTH} if n in DOORS else {'picture': FIFTH} if n in POOL else {'picture': FOURTH} if n in WIND else {'picture': THIRD} if n in STORM else {})}      # it hangs on a body
-(HERE / 'sheet.json').write_text(json.dumps({'picture': SHEET, 'pixels': {SHEET: [2048, 1152], SECOND: [1280, 720], THIRD: [1280, 720], FOURTH: [1280, 720], FIFTH: [1280, 720], SIXTH: [1280, 720], SEVENTH: [1672, 941], EIGHTH: [1672, 941], NINTH: [1672, 941], TENTH: [1672, 941], ELEVENTH: [1672, 941], TWELFTH: [1280, 720], SPACE_: [1280, 720], MEET_: [1280, 720], ROWM_: [1280, 720], SHAKE_: [1280, 720], LIFT_: [1280, 720], NOTE_: [1280, 720], UNDO_: [1280, 720], MAGNET_: [1280, 720], SCROLL_: [1280, 720], STAFF_: [1280, 720], DRILL_: [1280, 720], LATE_: [1280, 720], PROMO_: [1280, 720], HITS_: [1280, 720], ESPRESSO_: [1280, 720]}, 'models': models}, indent=1) + '\n', encoding='utf-8')
+    models[n] = {'class': kind, 'most': int(most), 'px': [int(v) for v in px], 'turn': int(turn), **({'hangs': True} if n in LOOSE else {}), **({'picture': NOTICE_} if n in NOTICE else {'picture': CLAUSE_} if n in CLAUSE else {'picture': PROMO_} if n in PROMO else {'picture': LATE_} if n in LATE else {'picture': HITS_} if n in HITS else {'picture': DRILL_} if n in DRILL else {'picture': STAFF_} if n in STAFF else {'picture': SCROLL_} if n in SCROLL else {'picture': MAGNET_} if n in MAGNET else {'picture': UNDO_} if n in UNDO else {'picture': ESPRESSO_} if n in ESPRESSO else {'picture': NOTE_} if n in NOTE else {'picture': MEET_} if n in MEET else {'picture': ROWM_} if n in ROWM else {'picture': SECOND} if n in LATER + PAPER + FAN + SWAP else {'picture': SIXTH} if n in TEAR else {'picture': SPACE_} if n in SHOCK else {'picture': SHAKE_} if n in SHAKE else {'picture': LIFT_} if n in LIFT else {'picture': TWELFTH} if n in LUNCH else {'picture': SEVENTH} if n in BOSS else {'picture': EIGHTH} if n in OPENER else {'picture': ELEVENTH} if n in ('GearDoorsWhirl', 'GearDoorsRubble') else {'picture': NINTH} if n in SLIDE else {'picture': TENTH} if n in DOORS else {'picture': FIFTH} if n in POOL else {'picture': FOURTH} if n in WIND else {'picture': THIRD} if n in STORM else {})}      # it hangs on a body
+(HERE / 'sheet.json').write_text(json.dumps({'picture': SHEET, 'pixels': {SHEET: [2048, 1152], SECOND: [1280, 720], THIRD: [1280, 720], FOURTH: [1280, 720], FIFTH: [1280, 720], SIXTH: [1280, 720], SEVENTH: [1672, 941], EIGHTH: [1672, 941], NINTH: [1672, 941], TENTH: [1672, 941], ELEVENTH: [1672, 941], TWELFTH: [1280, 720], SPACE_: [1280, 720], MEET_: [1280, 720], ROWM_: [1280, 720], SHAKE_: [1280, 720], LIFT_: [1280, 720], NOTE_: [1280, 720], UNDO_: [1280, 720], MAGNET_: [1280, 720], SCROLL_: [1280, 720], STAFF_: [1280, 720], DRILL_: [1280, 720], LATE_: [1280, 720], PROMO_: [1280, 720], CLAUSE_: [1280, 720], NOTICE_: [1280, 720], HITS_: [1280, 720], ESPRESSO_: [1280, 720]}, 'models': models}, indent=1) + '\n', encoding='utf-8')

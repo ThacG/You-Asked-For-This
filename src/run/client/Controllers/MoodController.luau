@@ -10,6 +10,7 @@ local UserInputService = game:GetService("UserInputService")
 
 local Client = script.Parent.Parent
 local Fx = require(Client:WaitForChild("Fx"))
+local GearFxPromotion = require(Client:WaitForChild("GearFxPromotion"))
 local GaitController = require(script.Parent:WaitForChild("GaitController"))
 local Hardware = require(Client:WaitForChild("Hardware"))
 local Keys = require(game:GetService("ReplicatedStorage"):WaitForChild("Common"):WaitForChild("Client"):WaitForChild("Keys"))
@@ -455,8 +456,9 @@ local function drawFear(dt: number, beasts: { Beast })
 		local low = if own then GaitController.Low() * RunConfig.View.Crouch else 0
 		local seated = own and humanoid.SeatPart ~= nil
 		local id, drives = Vehicles.of(if seated then player:GetAttribute("Ride") else nil)
+		local tall = GearFxPromotion.Eyes(dt)
 		local sit = if id and drives then Vehicles.List[id].sit else nil -- over the steering wheel instead of into it
-		humanoid.CameraOffset = Vector3.new(0, (if thump > 0.01 then -0.45 * thump * math.cos(thump * 9) else 0) - low + (sit or 0), if seated and not sit then -RunConfig.View.Lean else 0)
+		humanoid.CameraOffset = Vector3.new(0, (if thump > 0.01 then -0.45 * thump * math.cos(thump * 9) else 0) - low + (sit or 0) + tall, if seated and not sit then -RunConfig.View.Lean else 0)
 	end
 	local fear = 0
 	if root and humanoid and humanoid.Health > 0 and State.get("Phase") == "Contract" then
@@ -486,6 +488,7 @@ function MoodController.Start()
 	local player = Players.LocalPlayer
 	player.CameraMaxZoomDistance = 14
 	buildTorch()
+	GearFxPromotion.Thump = MoodController.Thump
 	player:GetAttributeChangedSignal("InCinematic"):Connect(dress)
 	workspace.ChildAdded:Connect(function(map)
 		if map.Name == "ContractMap" then

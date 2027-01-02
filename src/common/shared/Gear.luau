@@ -208,7 +208,12 @@ Gear.List = {
 		{ price = 50000, level = 58, wait = 90, uses = 3, words = "6 seconds, three times", range = 32, begins = 1.5, lasts = 6 },
 	}),
 	soon("Ability", "ConflictOfInterest", "Conflict of interest", 48, 14000, { 130, 120, 110 }, "Approved and declined at once. What it touches is gone.", { "9 studs wide", "11 studs wide", "13 studs wide" }, { uses = { 2, 2, 3 } }, { begins = 1.9, still = 1.6, width = { 9, 11, 13 }, range = 90, speed = 40, lasts = 20, giant = 6 }),
-	soon("Ability", "Promotion", "Promotion", 50, 15000, { 120, 110, 100 }, "For a few seconds you are the big one.", { "8 seconds", "9 seconds", "10 seconds" }, { uses = { 1, 2, 2 } }, { begins = 1, lasts = { 8, 9, 10 }, shrink = 1.5, size = 6, stride = 2.2, flat = 3 }),
+	-- size: how many times as tall, as far as the roof allows. stride: studs from one step to the next, for somebody of normal size
+	ability("Promotion", "Promotion", "For a few seconds you are the big one.", "D9A441", {
+		{ price = 15000, level = 50, wait = 120, uses = 1, words = "8 seconds", begins = 1, lasts = 8, shrink = 1.5, size = 6, stride = 2.8, flat = 3 },
+		{ price = 30000, level = 58, wait = 110, uses = 2, words = "9 seconds, twice", begins = 1, lasts = 9, shrink = 1.5, size = 6, stride = 2.8, flat = 3 },
+		{ price = 60000, level = 70, wait = 100, uses = 2, words = "10 seconds, twice", begins = 1, lasts = 10, shrink = 1.5, size = 6, stride = 2.8, flat = 3 },
+	}),
 } :: { Row }
 
 Gear.Rows = {} :: { [string]: Row }

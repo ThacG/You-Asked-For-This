@@ -195,7 +195,7 @@ You gather every late form in the room between your hands until the paper begins
 - **You see:** the ball below the crosshair, at most a quarter of the view high, both hands shaking harder. The beam starts low right and leaves the crosshair free. **Others see:** a small dark figure, the strips from the whole room, then a crooked spear of light.
 - **Reduced:** no shaking, the beam grows over 0.15 s and holds steady. **Budget:** 24 / 180 / 14 / 4. **Flare:** `surface.bands` and `shader` for strands, `gasfire.bake` for burning paper, `haze` around the ball, `geo` for tiles and furrow.
 
-### 10. Promotion · 10.5 s, about six times your height under open sky
+### 10. Promotion · 10.5 s, about six times your height under open sky · built, see [brief](../../vfx/GearPromotion/BRIEF.md)
 
 The letter says you have grown with your tasks. The company means it. The suit holds, the floor does not.
 
@@ -210,7 +210,7 @@ The letter says you have grown with your tasks. The company means it. The suit h
 
 - **Colour and light:** Your own clothes, brass badge, ivory dust. Red only for the frame and for where a foot lands. Everything that can break does, as with the [giants](../GAME_RULES.md). Shadow before light: The area goes dark at HIT.
 - **You see:** the view rises smoothly with your eyes. Clouds of paper below, your shoes when you look down, a red print under the next step. **Others see:** the same avatar with heavy, slower steps and a long shadow.
-- **Indoors:** see the question below. **Reduced:** one smooth growth, no camera push on steps. **Budget:** 20 / 120 / 2 / 0. **Flare:** `geo.crater_slab`, `branches` for cracks, `lit_reel` for ankle dust, own tie mesh.
+- **Indoors:** it grows as high as the roof allows, at least 1.8 times, or says that there is no room. **Reduced:** one smooth growth, no camera push on steps. **Budget:** 20 / 120 / 2 / 0. **Flare:** `geo.crater_slab`, `branches` for cracks, `lit_reel` for ankle dust, own tie mesh.
 
 ### 11. Lunch break (anime) · built on 2 January 2027, rated 9.0
 
@@ -291,4 +291,4 @@ Every effect goes through the same loop: brief, picture that passes, grey versio
 
 - **Budget.** The workflow allows 14 effect parts per place and nothing past 130 studs. Proposal: 14 per normal cast, 24 for Hundred-hit, Deadline, Promotion and Going up, 60 per place. The newest big cast wins and older ones lose their scraps first. The beam may be drawn to the end of the map. Measure on a phone before that is fixed.
 - **Hundred-hit:** may the server really move the player six times, or does only the picture travel? The brief works with both. The second is safer for walls and for the stomach.
-- **Promotion indoors:** grow only as high as the room allows, or not at all? **Lengths** that section 18 leaves open are guesses: hiding for 5.4 s, the lift for 5.4 s above, rain for 4.7 s.
+- **Lengths** that section 18 leaves open are guesses: hiding for 5.4 s, the lift for 5.4 s above, rain for 4.7 s.

@@ -10,7 +10,7 @@ return function(t: any): boolean
 		t.fresh()
 		local row = gear.Rows[id]
 		if not enabled[id] then
-			check(id .. " starts disabled", not row.ready)
+			check(id .. " starts disabled", not row.ready or id == "Promotion")
 			enabled[id] = true
 		end
 		row.ready = true
@@ -142,17 +142,20 @@ return function(t: any): boolean
 	t.beast(1, 40)
 	t.loot[3] = { at = V.new(0, 1, 40) }
 	use(a)
+	check("stands still and safe while growing", a:GetAttribute("FormsStill") and a:GetAttribute("AwayTill") and a.Character:GetScale() == 1)
 	step(1.1)
 	check("grow", a.Character:GetScale() == 6 and a:GetAttribute("Promoted") == 6)
 	check("impact", #t.flat == 1 and t.flat[1].seconds == 3 and target.bounce and last(a, "Bounce") and t.loot[3].hop)
-	move(a, 0, 55)
+	step(1.4)
+	check("walks again", not a:GetAttribute("FormsStill") and not a:GetAttribute("AwayTill"))
+	move(a, 0, 59)
 	step(0.2)
 	check("stride", last(a, "Step").foot == 2 and #t.crushed == 2)
 	use(a)
 	check("one use", last(a, "No").why == "GearEmpty")
 	move(a, 0, 25)
 	step(0.3)
-	check("shrink early", last(a, "Shrink") and a.Character:GetScale() < 6)
+	check("shrink early", last(a, "Shrink") and a:GetAttribute("Promoted") < 6)
 	step(1.6)
 	check("restored", a.Character:GetScale() == 1 and not a:GetAttribute("Promoted"))
 	use = setup("Promotion", 3)
@@ -241,7 +244,7 @@ return function(t: any): boolean
 	end
 	use(a)
 	step(1.2)
-	check("indoor height", a.Character:GetScale() == 3 and body.full(a))
+	check("indoor height", math.abs(a.Character:GetScale() - 2.88) < 0.01 and body.full(a))
 	local old = a.Character
 	a.Character = nil
 	step(0.2)

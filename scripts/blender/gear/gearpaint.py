@@ -32,6 +32,8 @@ tones.WANTED.update({name: (colour, like) for name, colour, like in [
     ("gcof", "3E1E0E", "brick"), ("gcofA", "C8741E", "orange"), ("gcofF", "F6DDB0", "cream"), ("gcup", "F6EAD4", "paper"), ("gcupD", "CDB896", "paper"), ("gstri", "E2572B", "orange"), ("gwarn", "F7B51E", "orange"), ("gblak", "231C1E", "ink"), ("gtrou", "C7AE88", "tan"),
     ("geye", "FFFDF6", "cream"), ("gsole", "8A6B4C", "tan"), ("gbean", "4A2412", "brick"), ("gbeanD", "2A130A", "brick"),
     ("gdlP", "F4E9CF", "paper"), ("gdlQ", "D9C2FF", "paper"), ("gdlS", "F4E9CF", "paper"), ("gdlK", "F4E9CF", "paper"), ("gdlI", "15131C", "ink"), ("gdlV", "A06BFF", "violet"), ("gdlC", "FFF6E0", "paper"), ("gdlA", "1C1612", "ink"), ("gdlE", "FF8A2A", "orange"), ("gdlF", "FFB03A", "orange"), ("gdlL", "3A3430", "charcoal"), ("gdlW", "DAD5CE", "paper"), ("gdlX", "8F8982", "charcoal"),
+    ("gntB", "231F33", "ink"), ("gntF", "F6F0E6", "paper"), ("gntY", "F4CF5A", "paper"), ("gntP", "E88AA0", "paper"), ("gntM", "6FD0B8", "paper"), ("gntC", "8C8A96", "steel"), ("gntI", "7A2BE8", "violet"), ("gntK", "C68E58", "tan"), ("gntT", "E8D2A4", "paper"), ("gntL", "3E8E4A", "paper"), ("gntO", "C4592E", "orange"), ("gntE", "3A2418", "brick"), ("gntW", "F4ECDC", "cream"), ("gntS", "3E9C86", "paper"), ("gntR", "8A5630", "tan"), ("gntV", "7FC4E8", "paper"), ("gntG", "2E8A72", "paper"), ("gntU", "FFE9A0", "paper"), ("gntQ", "3A1E10", "brick"),
+    ("gclP", "FBEBC6", "paper"), ("gclC", "FBEBC6", "paper"), ("gclB", "FBEBC6", "paper"), ("gclQ", "FBEBC6", "paper"), ("gclU", "C99A58", "paper"), ("gclE", "FF8A1E", "red"), ("gclS", "E4521A", "red"), ("gclR", "D8401E", "red"), ("gclG", "F2B63A", "brass"), ("gclN", "E8C25A", "brass"), ("gclK", "1E1B24", "ink"),
     ("gprG", "E8B23C", "brass"), ("gprD", "B07A22", "brass"), ("gprT", "28305A", "ink"), ("gprP", "F6ECD6", "paper"), ("gprQ", "E6D9C0", "paper"), ("gprR", "C8322E", "red"), ("gprW", "D8452E", "red"), ("gprL", "4A3410", "ink"),
     ("ghtI", "15131C", "ink"), ("ghtE", "A06BFF", "violet"), ("ghtP", "F2E6CB", "paper"), ("ghtL", "201D27", "ink"), ("ghtW", "FFF8E8", "paper"), ("ghtG", "D69A35", "brass"), ("ghtK", "1B1920", "ink"), ("ghtD", "0E0D12", "ink"), ("ghtR", "FBF3DF", "paper"),
     ("gpetY", "FFC928", "orange"), ("gpetP", "FF7FB2", "cream"), ("gheart", "E8871A", "orange"), ("gdrop", "2FB4BE", "glazeL")]})
@@ -76,6 +78,8 @@ FINISHES = {
     "hits": (F("white_plaster_02", 3, 1, (.35, .6), 0, 0, "", .04), None),
     "scroll": (F("white_plaster_02", 3, 1, (.6, .85), 0, 0, "", .05), None),
     "promo": (F("white_plaster_02", 3, 1, (.35, .6), 0, 0, "", .04), None),
+    "notice": (F("white_plaster_02", 3, 1, (.35, .6), 0, 0, "", .04), None),
+    "clause": (F("white_plaster_02", 3, 1, (.35, .6), 0, 0, "", .04), None),
     "late": (F("white_plaster_02", 3, 1, (.6, .85), 0, 0, "", .05), None),
     "undo": (F("white_plaster_02", 3, 1, (.55, .8), 0, 0, "", .05), None),
     "coffee": (F("leather_white", 3, 1, (.04, .1), 0, 0, "", .05), None),
@@ -1486,6 +1490,143 @@ def promo(x, k=1.):
     c[:] = rgb({'gprR': 'CB342E', 'gprW': 'DB4A2E', 'gprL': '4A3410'}[key])
     mix(c, '7E1A1C', step(.1, -.7, lit) * .6)
     mix(c, 'FF8A6A', step(.5, .9, lit) * .6)
+
+
+def clause(x, k=1.):
+    """The immortality clause: small print that is warm at the root and burnt at the tip, hot wax, gold and the black of a pen."""
+    c, p, n = x['c'], x['p'], x['n']
+    key = x['key']
+    lit = n @ np.array((-.40, -.45, .80), 'f')
+    if key in ('gclP', 'gclC', 'gclB', 'gclQ'):
+        old = fbm(p * 1.1, 701, 3)
+        c[:] = rgb('FBEBC6')
+        mix(c, 'E6C88E', step(.46, .74, old) * .6)
+        if key in ('gclP', 'gclC'):                                                    # lines across the feather, in two columns
+            long = 4. if key == 'gclP' else 2.9
+            r, a = np.hypot(p[:, 0], p[:, 2]), np.arctan2(p[:, 0], p[:, 2])
+            gap = .096 if key == 'gclP' else .105
+            row = np.floor(r / gap)
+            words = fbm(np.column_stack([p[:, 0] * 8.5, row * 5.3, p[:, 2] * .2 + row]), 703, 2)
+            ink = step(.33, .20, np.abs(np.mod(r / gap, 1.) - .5)) * step(.37, .44, words) * (np.mod(row, 9) > 0)
+            ink = ink * step(.16, .24, r / long)
+            thick = np.mod(row, 9) == 8
+            mix(c, '5A3A22', ink * np.where(thick, .95, .62))
+            mix(c, 'FFC04E', step(.42, .0, r / long) * .55)                          # the light of the seal
+            u = r / long + (fbm(p * 2.6, 705, 3) - .5) * .22
+            mix(c, 'D98A34', step(.66, .84, u) * .85)
+            mix(c, '8A4214', step(.80, .93, u) * .9)
+            mix(c, '2A1208', step(.90, .98, u) * .95)
+        elif key == 'gclB':
+            a = np.degrees(np.arctan2(p[:, 0], -p[:, 1])) / 45.
+            z = (p[:, 2] - .62 * a) / 1.15                                            # -0.5 to 0.5 across
+            row = np.floor(z * 15)
+            words = fbm(np.column_stack([a * 17., row * 5.3, row]), 707, 2)
+            ink = step(.34, .24, np.abs(np.mod(z * 15, 1.) - .5)) * step(.40, .47, words) * step(.43, .40, np.abs(z))
+            mix(c, '5A3A22', ink * .75)
+            mix(c, 'B98440', step(.43, .5, np.abs(z) + (old - .5) * .05) * .75)
+            mix(c, 'FFF6DC', step(.3, .9, lit) * .4)
+        else:
+            mix(c, '5A3A22', step(.34, .24, np.abs(np.mod(p[:, 0] * 10., 1.) - .5)) * step(.38, .46, fbm(np.column_stack([np.floor(p[:, 0] * 10.) * 4., p[:, 1] * 8., p[:, 2] * 8.]), 709, 2)) * .6)
+            mix(c, 'B07A3C', step(.0, -.9, lit) * .6)
+        return
+    if key == 'gclU':
+        c[:] = rgb('C99A58')
+        mix(c, '7A4E22', step(.1, -.6, lit) * .5)
+        return
+    if key == 'gclE':                                                                  # embers: almost white inside, red where they go out
+        hot = fbm(p * 7., 711, 3)
+        c[:] = rgb('FF8A1E')
+        mix(c, 'FFD868', step(.50, .66, hot))
+        mix(c, 'E8420E', step(.46, .32, hot) * .9)
+        return
+    if key == 'gclS':
+        r = np.hypot(p[:, 0], p[:, 2])
+        c[:] = rgb('E4521A')
+        mix(c, 'A82A0C', step(.25, -.7, lit) * .85)
+        mix(c, 'FF8A3A', step(.25, .75, lit) * .9)
+        mix(c, 'FFD0A0', step(.80, .97, lit) * .9)
+        mix(c, 'FF9A34', step(.66, .30, r) * .55)                                      # still hot in the middle
+        mix(c, '8E200A', step(.035, .0, np.abs(r - .70)) * .6 + step(.03, .0, np.abs(r - .885)) * .7)
+        mix(c, 'C23A10', step(.55, .72, fbm(p * 4., 713, 3)) * .35)
+        return
+    if key == 'gclR':
+        c[:] = rgb('D8401E')
+        mix(c, '8E1E12', step(.15, -.7, lit) * .7)
+        mix(c, 'FF8456', step(.45, .9, lit) * .7)
+        mix(c, 'F2A23C', step(.03, .02, np.abs(np.abs(p[:, 0]) - (.13 + .15 * np.clip(-p[:, 2] / 2.5, 0, 1)))) * .9)
+        return
+    c[:] = rgb({'gclG': 'F2B63A', 'gclK': '1E1B24', 'gclN': 'E8C25A'}[key])
+    if key == 'gclK':
+        mix(c, '5A5870', step(.45, .9, lit) * .9)
+        mix(c, 'E8E6F4', step(.88, .98, lit) * .8)
+    else:
+        mix(c, '9A5E14', step(.1, -.7, lit) * .8)
+        mix(c, 'FFF0B4', step(.55, .9, lit) * .9)
+
+
+def notice(x, k=1.):
+    """The notice of termination: a form in violet, wet ink, cardboard, and the things from a desk."""
+    c, p, n = x['c'], x['p'], x['n']
+    key = x['key']
+    lit = n @ np.array((-.40, -.45, .80), 'f')
+    base = {'gntB': '2A2540', 'gntF': 'F8F2E8', 'gntY': 'F6CF52', 'gntP': 'EE8FA6', 'gntM': '74D6BE', 'gntC': '8E8C9A', 'gntI': '7426E4', 'gntK': 'C88E56', 'gntT': 'EBD7AC', 'gntL': '3C9448', 'gntO': 'C85A2E',
+            'gntE': '3A2418', 'gntW': 'F7F0E2', 'gntS': '3FA38C', 'gntR': '8C5830', 'gntV': '8CCBEA', 'gntG': '2F9078', 'gntU': 'FFF2B8', 'gntQ': '3C2012'}[key]
+    c[:] = rgb(base)
+    if key == 'gntU':
+        return
+    if key == 'gntF':
+        u, v = p[:, 0] + .03, p[:, 2]
+        line = lambda d, w=.012: step(w + .010, w, np.abs(d))
+        ink = np.zeros(len(p), 'f')
+        for z0, z1 in ((.40, .05),):                                                   # a table
+            inside = (np.abs(u) < .96) * (v < z0 + .015) * (v > z1 - .015)
+            for z in (z0, (z0 + z1) / 2, z1):
+                ink = np.maximum(ink, line(v - z) * inside)
+            for q in (-.96, -.36, .30, .96):
+                ink = np.maximum(ink, line(u - q) * inside)
+        for z in (-.16, -.36, -.56):                                                   # boxes and lines
+            ink = np.maximum(ink, line(np.maximum(np.abs(u + .86), np.abs(v - z)) - .07))
+            ink = np.maximum(ink, line(v - z, .010) * (u > -.66) * (u < .62 - .5 * (z + .36) ** 2 * 6))
+        ink = np.maximum(ink, line(v + 1.02, .014) * (np.abs(u) < .98))                # here somebody signs
+        ink = np.maximum(ink, line(np.maximum(np.abs(u - .45) - .42, np.abs(v + 1.32) - .09)))
+        front_ = (n[:, 1] < -.3)
+        mix(c, '5B3A9E', ink * .8 * front_)
+        splat = step(.60, .66, fbm(p * 3.4, 801, 2)) * step(.9, 1.2, np.hypot(u + 1.3, v - 1.7) ** -1)
+        mix(c, '7426E4', splat * front_ * .9)
+        mix(c, 'D8CCE8', step(.1, -.8, lit) * .5)
+        return
+    if key in ('gntY', 'gntP', 'gntM'):
+        mix(c, 'FFFFFF', step(.4, .9, lit) * .35)
+        mix(c, '6A4A5E', step(.0, -.9, lit) * .35)
+        return
+    if key == 'gntI':
+        mix(c, '4A10A8', step(.2, -.7, lit) * .8)
+        mix(c, 'A45CFF', step(.2, .75, lit) * .8)
+        mix(c, 'E6CCFF', step(.80, .95, lit) * .9)
+        return
+    if key == 'gntK':
+        mix(c, '9C6636', step(.44, .72, fbm(p * 2.2, 803, 4)) * .5)
+        mix(c, 'A87040', step(.30, .16, np.abs(np.mod((p[:, 0] + p[:, 1]) * 9, 1.) - .5)) * .22)   # the corrugation shows through
+        mix(c, 'E8B888', step(.3, .9, lit) * .5)
+        if x['edge'] is not None:
+            mix(c, 'F0CB9C', step(.5, 1., x['edge']) * .7)
+        return
+    if key == 'gntL':
+        mix(c, '1F6232', step(.45, .75, fbm(p * 3., 805, 3)) * .6)
+        mix(c, '8CD070', step(.2, .85, lit) * .8)
+        return
+    if key == 'gntV':                                                                  # hills under a sky
+        u, v = p[:, 0], p[:, 2]
+        low = v - v.min()
+        hill = .42 + .10 * np.sin(u * 5.)
+        mix(c, 'FFFFFF', step(.52, .60, fbm(np.column_stack([u * 3, v * 6, u * 0]), 807, 2)) * step(.5, .6, low) * .9)
+        mix(c, '6CB84C', step(hill + .02, hill - .02, low))
+        mix(c, '3E8E3E', step(.24, .20, low + .08 * np.sin(u * 9 + 2)))
+        return
+    mix(c, {'gntB': '0F0C1C', 'gntC': '4A4858', 'gntT': 'BFA06C', 'gntO': '7A2E14', 'gntE': '1E120A', 'gntW': 'BFAE98', 'gntS': '1E5E50', 'gntR': '4E2C14', 'gntG': '124C3E', 'gntQ': '1E0E06'}[key], step(.15, -.8, lit) * .7)
+    mix(c, {'gntB': '5A4E86', 'gntC': 'E4E2EE', 'gntT': 'FFF4D6', 'gntO': 'F09060', 'gntE': '5A3A26', 'gntW': 'FFFFFF', 'gntS': '8CE0CA', 'gntR': 'C88A54', 'gntG': '7CD8BC', 'gntQ': '7A4826'}[key], step(.45, .92, lit) * .8)
+    if x['edge'] is not None and key in ('gntB', 'gntC', 'gntR', 'gntG'):
+        mix(c, {'gntB': '7A6CB0', 'gntC': 'F4F2FA', 'gntR': 'D89A64', 'gntG': 'A0F0D8'}[key], step(.5, .95, x['edge']) * .5)
 
 
 def scroll(x, k=1.):

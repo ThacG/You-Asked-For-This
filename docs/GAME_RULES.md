@@ -478,7 +478,7 @@ While copies of the thing run about, nobody can tell which one it is, so none of
 
 ## Active items and abilities
 
-Bought once with game money and then owned, never for Robux. Two items and one ability come along, a second ability from level 20. Each asks for a level and can be improved twice, which asks for a higher one. What somebody owns stays theirs. All numbers are in [Gear.luau](../src/common/shared/Gear.luau). Five more are planned there and only shown in Studio.
+Bought once with game money and then owned, never for Robux. Two items and one ability come along, a second ability from level 20. Each asks for a level and can be improved twice, which asks for a higher one. What somebody owns stays theirs. All numbers are in [Gear.luau](../src/common/shared/Gear.luau). Four more are planned there and only shown in Studio.
 
 | Thing | Level | Price | Limit | What it does |
 | --- | --- | --- | --- | --- |
@@ -501,6 +501,7 @@ Bought once with game money and then owned, never for Robux. Two items and one a
 | Overtime (ability) | 3, 11, 23 | $400, 1,000, 2,800 | every 45, 40, 35 s | 6 s at 1.6 times the speed without getting tired, then 4 s of panting at 0.55. |
 | Paper storm (ability) | 12, 20, 32 | $1,500, 3,000, 6,000 | every 55, 50, 45 s | A flock of paper closes around you 0.6 s after the throw and hides you from every hunter and giant for 5, 6 or 7 s. |
 | Personal space (ability) | 26, 34, 46 | $3,800, 7,600, 15,200 | every 70, 62, 55 s | After 0.85 s everybody within 26, 30 or 34 studs flies out of the circle. Small monsters lie for 2 to 2.5 s, large ones slide a third of the way. Loose loot flies, furniture and thin walls close by break, colleagues fly without harm. |
+| Promotion (ability) | 50, 58, 70 | $15,000, 30,000, 60,000 | 1, 2, 2 in a contract, every 120, 110, 100 s | After 1 s you are six times as tall for 8, 9 or 10 s, indoors only as far as the roof allows, and then shrink for 1.5 s. Until 1.3 s after growing you stand still and nothing can touch you. Every step breaks what is under it, walls included, lays small monsters flat for 3 s, makes giants and kaijus stumble and lets loot, colleagues and the target jump without harm. Not within 30 studs of the capsule, and not where the roof leaves less than 1.8 times your height. |
 | Revolving doors (item) | 30, 38, 50 | $5,000, 10,000, 20,000 | 1, 2, 3 in a contract | One door where you look, up to 60, 70 or 80 studs away, the other in the nearest wall beside you, for 25, 30 or 35 s. Whoever walks into one comes out of the other. Small monsters come out dizzy for 1.6, 2 or 2.4 s. Loot that is blown or thrown in comes out as well. |
 | Staff entrance (item) | 36, 44, 56 | $7,000, 14,000, 28,000 | 1, 1, 2 in a contract | After 2 s a door stands in front of you and another one right beside the capsule, for 10, 12 or 14 s and never longer than 5 s before closing. Everybody can go through, in both directions, loot that is blown in too. Small monsters follow and come out dizzy for 1.2, 1.6 or 2 s. When the target goes through, the door locks itself behind it. Not in the last 20 s and not within 30 studs of the capsule. |
 | Stamp of approval (ability) | 8, 17, 29 | $900, 2,000, 4,500 | every 50, 45, 38 s | Lands where you look, up to 45 studs away, 0.9 s after its shadow. Monsters lie flat for 3.5 s, colleagues bounce, loose things break. |

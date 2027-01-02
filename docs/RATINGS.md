@@ -19,11 +19,11 @@ Everything in the game with its rating, worst first. Written by `scripts/quality
 | --- | ---: | ---: | ---: | ---: | ---: |
 | [Places](#places) | 31 | 8.5 | 31 | 0 | 0 |
 | [Characters](#characters) | 127 | 8.3 | 127 | 0 | 0 |
-| [Models](#models) | 1718 | 8.3 | 1468 | 0 | 0 |
+| [Models](#models) | 1726 | 8.3 | 1476 | 0 | 0 |
 | [Screens](#screens) | 38 | 8.7 | 38 | 0 | 0 |
-| [Effects](#effects) | 50 | 8.8 | 50 | 0 | 0 |
+| [Effects](#effects) | 51 | 8.8 | 51 | 0 | 0 |
 | [Film](#film) | 1 | 8.0 | 1 | 0 | 0 |
-| [Sounds](#sounds) | 661 | 8.1 | 472 | 0 | 114 |
+| [Sounds](#sounds) | 661 | 8.1 | 539 | 0 | 0 |
 | [Music](#music) | 27 | 8.0 | 26 | 0 | 0 |
 | [Concept art](#concept-art) | 247 | 9.0 | 247 | 0 | 0 |
 
@@ -784,6 +784,22 @@ Average 8.6
 | **8.8** | Lunar Lander, Blank Flag, Telescope |
 | **9** | Freight Rocket |
 
+### SchoolHall
+
+Average 8.6
+
+| Mark | Models |
+| ---: | --- |
+| **8** | Climb Rope |
+| **8.2** | Ball Cart |
+| **8.3** | Paper Dino, Trophy Case |
+| **8.5** | Basket Hoop |
+| **8.6** | Gym Mat |
+| **8.7** | Vaulting Box |
+| **8.8** | Gym Locker, Gym Stair |
+| **8.9** | Wall Bars, Gym Bleachers, Score Board |
+| **9.1** | Gym Stage |
+
 ### Gear
 
 Average 8.6
@@ -801,28 +817,12 @@ Average 8.6
 | **8.4** | Gear Paper Bird, Gear Paper Coat, Gear Paper Flock, Gear Paper Litter, Gear Fan Burst, Gear Glue Gleam, Gear Glue Gleam B, Gear Glue Note, Gear Boss Limp, Gear Slide Box, Gear Slide End, Gear Slide Segment, Gear Shock Slab A, Gear Shock Slab B, Gear Shock Slab C, Gear Shock Slab D, Gear Shock Puffs A, Gear Shock Puffs B, Gear Shock Wind, Gear Shake Nose, Gear Shake Streaks, Gear Shake Trough, Gear Shake Cloud, Gear Meet Hole, Gear Espresso Wheel |
 | **8.5** | Gear Glue Blob, Gear Swap Cards, Gear Opener Blade, Gear Opener Crescent, Gear Doors Pack, Gear Doors Whirl, Gear Lunch Sweep, Gear Lunch Wall, Gear Lunch Crown, Gear Lunch Clods, Gear Lunch Bolt, Gear Lunch Star, Gear Lunch Step, Gear Lift Lamp, Gear Lift Cable, Gear Note Streak, Gear Note Legs |
 | **8.6** | Gear Wrap Worn, Gear Glue Puddle, Gear Glue Crown, Gear Paper Sheet, Gear Paper Core, Gear Fan Blades, Gear Fan Hand, Gear Fan Curl, Gear Doors Shoe, Gear Lunch Long, Gear Lunch Short, Gear Lunch Glass A, Gear Lunch Glass B, Gear Lunch Glass C, Gear Lunch Glass D, Gear Shock Rays, Gear Space Sign, Gear Meet Row, Gear Meet Mud, Gear Meet Flower A, Gear Meet Flower B, Gear Meet Floe, Gear Meet Drop, Gear Lift Frame, Gear Espresso Wave, Gear Undo Board, Gear Drill Knee |
-| **8.7** | Gear Wrap Roll, Gear Slide Case, Gear Lunch Pane A, Gear Lunch Pane B, Gear Lunch Pane C, Gear Lunch Leads, Gear Lift Arrow, Gear Lift Button, Gear Note Leaf, Gear Note Top, Gear Undo Dots, Gear Undo Ball, Gear Magnet Tail, Gear Staff Lens, Gear Drill Strap, Gear Drill Man, Gear Drill Arc, Gear Drill Puddle, Gear Hits Edge, Gear Hits Drop, Gear Deadline Core, Gear Deadline Core Mouth, Gear Deadline Scrap |
-| **8.8** | Gear Stapler, Gear Hook, Gear Glue Bottle, Gear Paper Stack, Gear Fan, Gear Lunch Wheel A, Gear Lunch Wheel B, Gear Lunch Floor A, Gear Lunch Floor B, Gear Lunch Floor C, Gear Lunch Hoop, Gear Meet Crust, Gear Lift Arm A, Gear Lift Arm B, Gear Lift Gate, Gear Lift Cabin, Gear Espresso Drop, Gear Espresso Eye, Gear Espresso Bean, Gear Undo Keys, Gear Undo Key A, Gear Undo Key B, Gear Undo Fall, Gear Magnet Tuft, Gear Magnet Spoon, Gear Magnet Pan, Gear Magnet Can, Gear Scroll Shadow, Gear Scroll Crack, Gear Scroll Streaks, Gear Staff Handle, Gear Drill Hammer, Gear Drill Pipe, Gear Deadline Ember |
-| **8.9** | Gear Clip, Gear Lunch Figures, Gear Lunch Watch, Gear Lunch Sandwich, Gear Lift Deck, Gear Note, Gear Note Pad, Gear Undo Run A, Gear Undo Run B, Gear Undo Stand, Gear Magnet Arch, Gear Magnet Lobe, Gear Magnet Furrow, Gear Magnet Fork, Gear Scroll Band A, Gear Scroll Band B, Gear Scroll Sign, Gear Scroll Ticks, Gear Scroll Seal, Gear Scroll Page, Gear Staff Lamp, Gear Drill Head, Gear Hits Torn, Gear Hits Receipt, Gear Hits Man C, Gear Hits Man D, Gear Deadline Vein, Gear Deadline Vein Mouth, Gear Deadline Corner |
-| **9** | Gear Stamp Hand, Gear Clock, Gear Boss Body, Gear Boss Head, Gear Espresso Cup, Gear Espresso Crown, Gear Magnet, Gear Scroll Roller, Gear Staff Frame, Gear Staff Leaf, Gear Drill Bell, Gear Drill Umbrella, Gear Drill Handbell, Gear Hits Cap, Gear Hits Man B, Gear Deadline Ball, Gear Deadline Ink, Gear Deadline Ink Mouth, Gear Deadline Sheet A, Gear Deadline Sheet B |
+| **8.7** | Gear Wrap Roll, Gear Slide Case, Gear Lunch Pane A, Gear Lunch Pane B, Gear Lunch Pane C, Gear Lunch Leads, Gear Lift Arrow, Gear Lift Button, Gear Note Leaf, Gear Note Top, Gear Undo Dots, Gear Undo Ball, Gear Magnet Tail, Gear Staff Lens, Gear Drill Strap, Gear Drill Man, Gear Drill Arc, Gear Drill Puddle, Gear Hits Edge, Gear Hits Drop, Gear Deadline Core, Gear Deadline Core Mouth, Gear Deadline Scrap, Gear Promotion Letter |
+| **8.8** | Gear Stapler, Gear Hook, Gear Glue Bottle, Gear Paper Stack, Gear Fan, Gear Lunch Wheel A, Gear Lunch Wheel B, Gear Lunch Floor A, Gear Lunch Floor B, Gear Lunch Floor C, Gear Lunch Hoop, Gear Meet Crust, Gear Lift Arm A, Gear Lift Arm B, Gear Lift Gate, Gear Lift Cabin, Gear Espresso Drop, Gear Espresso Eye, Gear Espresso Bean, Gear Undo Keys, Gear Undo Key A, Gear Undo Key B, Gear Undo Fall, Gear Magnet Tuft, Gear Magnet Spoon, Gear Magnet Pan, Gear Magnet Can, Gear Scroll Shadow, Gear Scroll Crack, Gear Scroll Streaks, Gear Staff Handle, Gear Drill Hammer, Gear Drill Pipe, Gear Deadline Ember, Gear Promotion Knot, Gear Promotion Cloud B |
+| **8.9** | Gear Clip, Gear Lunch Figures, Gear Lunch Watch, Gear Lunch Sandwich, Gear Lift Deck, Gear Note, Gear Note Pad, Gear Undo Run A, Gear Undo Run B, Gear Undo Stand, Gear Magnet Arch, Gear Magnet Lobe, Gear Magnet Furrow, Gear Magnet Fork, Gear Scroll Band A, Gear Scroll Band B, Gear Scroll Sign, Gear Scroll Ticks, Gear Scroll Seal, Gear Scroll Page, Gear Staff Lamp, Gear Drill Head, Gear Hits Torn, Gear Hits Receipt, Gear Hits Man C, Gear Hits Man D, Gear Deadline Vein, Gear Deadline Vein Mouth, Gear Deadline Corner, Gear Promotion Tie, Gear Promotion Tip, Gear Promotion Cloud A |
+| **9** | Gear Stamp Hand, Gear Clock, Gear Boss Body, Gear Boss Head, Gear Espresso Cup, Gear Espresso Crown, Gear Magnet, Gear Scroll Roller, Gear Staff Frame, Gear Staff Leaf, Gear Drill Bell, Gear Drill Umbrella, Gear Drill Handbell, Gear Hits Cap, Gear Hits Man B, Gear Deadline Ball, Gear Deadline Ink, Gear Deadline Ink Mouth, Gear Deadline Sheet A, Gear Deadline Sheet B, Gear Promotion Badge, Gear Promotion Button |
 | **9.1** | Gear Stamp Giant, Gear Card, Gear Lunch Dial, Gear Scroll Staple, Gear Hits Pen, Gear Hits Man A |
 | **9.2** | Gear Hits Stroke |
-
-### SchoolHall
-
-Average 8.6
-
-| Mark | Models |
-| ---: | --- |
-| **8** | Climb Rope |
-| **8.2** | Ball Cart |
-| **8.3** | Paper Dino, Trophy Case |
-| **8.5** | Basket Hoop |
-| **8.6** | Gym Mat |
-| **8.7** | Vaulting Box |
-| **8.8** | Gym Locker, Gym Stair |
-| **8.9** | Wall Bars, Gym Bleachers, Score Board |
-| **9.1** | Gym Stage |
 
 ### Beach
 
@@ -977,6 +977,7 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **9.1** | Gear Deadline | The core is one plain white band, and paper right under a lamp loses its lines | gate |
 | **9.1** | Gear Drill | Only one monster was in the hall, so no line of umbrellas was seen. Under a green lamp the water takes its colour | gate |
 | **9.1** | Gear Hits | Only the closest two or three monsters are in the last picture of the film, and the folded arms hide the mouth of the avatar | gate |
+| **9.1** | Gear Promotion | the clouds are thin from the side, and the slabs round the feet stay dark at night | gate |
 | **9.1** | Gear Stamp | On terrain the slabs are plainer than the ground around them | gate |
 
 ## Film
@@ -989,42 +990,64 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 
 | Mark | What | What is weak | Judged by |
 | ---: | --- | --- | --- |
+| **6.1** | Lb Crack | Astra: remove falling fragments and build sustained tension | Astra |
 | **6.2** | Lo Slide | Astra: lose metallic chatter, deepen rumble, add granular stone drag | Astra |
+| **6.2** | Sd Ride | Astra: sustain rubber friction through overlap, soften pronounced pulse | Astra |
 | **6.4** | Colossus Scratch | Astra: soften aggression, add gritty texture and leisurely rhythm | Astra |
 | **6.4** | Gl Stretch | Astra: smooth granular scrape into rising rubber strain | Astra |
 | **6.6** | Bo Bang | Astra: soften woody knocks and exaggerate elastic recoil | Astra |
 | **6.6** | St Grind | Astra: separate two rotational scrapes with a clear stop | Astra |
+| **6.7** | Fdl Ash | Astra: lighten rubble, let delicate crackles linger | Astra |
 | **6.8** | Bo Creak | Astra: replace mechanical chatter with stretching rubber groans | Astra |
 | **6.8** | House Step | Astra: reduce metallic clang, layer grounded wooden knocks | Astra |
 | **6.9** | Bo Fill | Astra: add distinct rubber squeaks and deeper expanding resonance | Astra |
+| **6.9** | Fd Pipe | Astra: distinguish four extensions, add strained groan | Astra |
+| **6.9** | Ns Write | Astra: soften final knock and clarify three quick scratches | Astra |
 | **6.9** | Ps Drop | Astra: precede broad flat slap with suspended flutter | Astra |
 | **7** | Bw Wrap | Astra: reduce squelch and establish circular rhythm | Astra |
+| **7** | Cz Trail | Astra: separate eight flicks, reverse apparent approach | Astra |
 | **7** | Room Cruise | Astra: soften ominous turbulence, add distinct wooden creaks | Astra |
 | **7** | Rover Motor | Astra: soften sharp ticks and warm the whine | Astra |
+| **7** | Sd Unroll | Astra: add rubber flapping and continuous inflation airflow | Astra |
 | **7.1** | Colossus Wake | Astra: sustain grinding strain before a relaxed release | Astra |
 | **7.1** | Jelly Hoist | Astra: emphasize tightening fibers, reduce hollow mechanical knocks | Astra |
+| **7.1** | Ns Strain | Astra: add elastic creaks and a softer release | Astra |
+| **7.1** | Sf Toss | Astra: separate four swishes and reduce hollow synthetic pitch | Astra |
 | **7.1** | Ship Lean | Astra: add timber creaks and bending steel | Astra |
+| **7.1** | Sp Slabs | Astra: deepen tile bodies, spread individual falls into a ring | Astra |
+| **7.2** | Do Build | Astra: add ratchet teeth and larger wooden resonance | Astra |
+| **7.2** | Fd Bell | Astra: add massive low brass sustain | Astra |
 | **7.2** | Gl Creep | Astra: thicken liquid, add a slow sticky spreading tail | Astra |
+| **7.2** | Gu Down | Astra: ground the tonal wheeze with heavier mechanical friction | Astra |
 | **7.2** | Jelly Hum | Astra: tame eerie pitch bends and grainy background | Astra |
 | **7.2** | Long Lace | Astra: introduce braided fabric friction and a tension squeak | Astra |
 | **7.2** | Ot Go | Astra: distinguish two paper cracks and remove impact thud | Astra |
 | **7.2** | Ps Flock | Astra: stagger wingbeats and suggest circular movement | Astra |
+| **7.2** | Sd Wind | Astra: connect impacts with rolling rubber friction | Astra |
 | **7.2** | Ship Spray | Astra: favour windborne mist over conspicuous underwater bubbles | Astra |
 | **7.2** | Whale Pop | Astra: connect gestures, make soot cough sputter naturally | Astra |
 | **7.3** | Colossus Hum | Astra: deepen resonance, add subtle stone vibration | Astra |
 | **7.3** | Hydra Shuffle | Astra: emphasize flat slaps and finer feather rustles | Astra |
 | **7.3** | Lo Crash | Astra: remove brittle high clinks and extend dusty settling | Astra |
+| **7.3** | No Fold | Astra: add stiff paper cracks | Astra |
 | **7.3** | Plant Grow | Astra: distinguish stem growth from leaves unfolding | Astra |
 | **7.3** | Ps Fold | Astra: add distinct crease snaps after each sweep | Astra |
+| **7.3** | Sf Out | Astra: add fluttering papers and breathier propulsion | Astra |
 | **7.3** | Worm Dive | Astra: replace repeated impacts with continuous descending friction | Astra |
 | **7.4** | Df Blow | Astra: expose a strained motor note beneath the broadband roar | Astra |
+| **7.4** | Do Clink | Astra: sustain the spinning wobble beyond the collision | Astra |
+| **7.4** | Fdl Roar | Astra: reduce explosive onset, reveal burning paper flickers | Astra |
 | **7.4** | Jelly Down | Astra: soften impact, extend the deflating breath | Astra |
 | **7.4** | Lo Swing | Astra: deepen sustained air movement, soften terminal clack | Astra |
 | **7.4** | Ps Throw | Astra: extend airborne flutter beyond the initial thrust | Astra |
 | **7.4** | Whale Spout | Astra: sustain a forceful upward water jet | Astra |
 | **7.4** | Worm Dig | Astra: break mechanical regularity, layer cascading sand | Astra |
 | **7.5** | Cheer Pop | Astra: scatter individual confetti sounds across the tail | Astra |
+| **7.5** | Fdl Step | Astra: round out bass pulse, introduce papery friction | Astra |
+| **7.5** | Gu Tile | Astra: sharpen stone attack, add a tiny uneven rattle | Astra |
 | **7.5** | Long Tap | Astra: sharpen the toe strike, add a leather creak | Astra |
+| **7.5** | Ns Still | Astra: thin the cheerful bell tone | Astra |
+| **7.5** | Ns Unroll | Astra: add rolling bass and successive paper flaps | Astra |
 | **7.5** | Peak Burp | Astra: add molten spit, vary more than pitch across repetitions | Astra |
 | **7.5** | Plant Spit | Astra: sharpen the spit consonant and add airborne saliva | Astra |
 | **7.5** | Robot Roll | Astra: remove conspicuous clunk, smooth rotational fluctuations | Astra |
@@ -1034,152 +1057,63 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **7.6** | Colossus Step | Astra: introduce foot contact before the boom | Astra |
 | **7.6** | Gl Snap | Astra: extend recoil slightly, reduce impact weight | Astra |
 | **7.6** | Jelly Charge | Astra: sustain irregular electrical crackles throughout | Astra |
+| **7.6** | Mg Drag | Astra: add loose armour rattling | Astra |
+| **7.6** | Mg Pull | Astra: replace watery warble with iron chatter | Astra |
+| **7.6** | Sf Fall | Astra: exaggerate falling trajectory before landing | Astra |
 | **7.6** | Ship Dome | Astra: soften squeal and deepen hollow resonance | Astra |
+| **7.6** | Sk Plough | Astra: add gritty concrete fractures and sharper lifting cracks | Astra |
+| **7.6** | Sp Sink | Astra: make scrape less growly and more granular | Astra |
 | **7.7** | Bo Flop | Astra: give the trailing fold more rubbery bounce | Astra |
+| **7.7** | Cz Snap | Astra: layer reversing paper flutter and a harder closure | Astra |
 | **7.7** | Df Stop | Astra: blend hiss into decaying motor | Astra |
 | **7.7** | Df Thud | Astra: add a brief metallic housing rattle | Astra |
+| **7.7** | Do Shoe | Astra: deepen heel contact and retain leather texture | Astra |
 | **7.7** | Gl Dry | Astra: add a granular crumb tick | Astra |
 | **7.7** | Long Run | Astra: separate individual shoe textures and reduce crunchy congestion | Astra |
+| **7.7** | No Rip | Astra: add finer paper fibres and longer recession | Astra |
 | **7.7** | Pen Cross | Astra: reduce fuzzy hiss and reveal paper grain | Astra |
+| **7.7** | Sf Open | Astra: warmer, more welcoming air tail | Astra |
 | **7.7** | Ship Chandelier | Astra: give the suspension a heavier metallic strain | Astra |
 | **7.7** | Statue Scrape | Astra: reduce mechanical resonance and add crumbling grit | Astra |
 | **7.7** | Whale Suck | Astra: add swirling suction and soften the menacing vocal edge | Astra |
+| **7.8** | Do Fold | Astra: tame metallic chatter between clacks | Astra |
+| **7.8** | Do Out | Astra: add distinct double flap and loose paper | Astra |
+| **7.8** | Gu Stop | Astra: exaggerate spring bounce and gate chatter | Astra |
+| **7.8** | Lb Tick | Astra: extend brass after-ring slightly | Astra |
 | **7.8** | Long Shoes | Astra: vary sole textures and sharpen slaps | Astra |
+| **7.8** | Ns Staple | Astra: articulate second click and stone contact | Astra |
 | **7.8** | Peak Spew | Astra: add explosive onset, thicker viscosity and heat | Astra |
 | **7.8** | Pen Open | Astra: reduce exaggerated final swish | Astra |
 | **7.8** | Pen Word | Astra: lighten the chunky taps and sharpen nib texture | Astra |
+| **7.8** | Sd Burp | Astra: rounder resonance, softer dusty finish | Astra |
 | **7.8** | Ship Safe Roll | Astra: add deeper chassis vibration and remove terminal impact | Astra |
 | **7.8** | Snow Roll | Astra: retain more crystalline snow crunch beneath the bass | Astra |
 | **7.8** | Whale Achoo | Astra: deepen the blast and broaden the spray | Astra |
 | **7.9** | Ba Print | Astra: vary each feed, add paper flicks | Astra |
+| **7.9** | Cz Crumple | Astra: give knocks papery texture and diminishing weight | Astra |
+| **7.9** | Do Open | Astra: expose brass fittings and circular wind | Astra |
 | **7.9** | Gs Hook | Astra: sharpen steel bite, make debris drier | Astra |
+| **7.9** | Hh Burst | Astra: foreground wet ink and soften weapon-like attack | Astra |
+| **7.9** | Hh Dash | Astra: introduce subtle wet scratch for identity | Astra |
 | **7.9** | House Snore | Astra: add playful chimney rattles and wobblier whistle | Astra |
 | **7.9** | Hydra Tear | Astra: establish a distinct beak grip before tearing | Astra |
 | **7.9** | Long Giggle | Astra: sustain that weight through the higher giggles | Astra |
 | **7.9** | Long Puff | Astra: vary the second puff and deepen the giant's chest | Astra |
 | **7.9** | Long Stop | Astra: clarify individual late bumps, make chirp rubberier | Astra |
 | **7.9** | Ms Pick | Astra: bend growl upward into a grin | Astra |
+| **7.9** | No Land | Astra: give opening leaves more breadth | Astra |
+| **7.9** | Ns Rip | Astra: give final snap more elastic recoil | Astra |
+| **7.9** | Ns Slap | Astra: add slight scroll rebound | Astra |
 | **7.9** | Peak Dizzy | Astra: add subtle rocky throat resonance | Astra |
 | **7.9** | Peak Step | Astra: extend low stone resonance | Astra |
 | **7.9** | Plant Squeeze | Astra: layer twisting vine friction | Astra |
+| **7.9** | Sf Shake | Astra: exaggerate slowing rhythm and final little shake | Astra |
+| **7.9** | Sk Hit | Astra: sharpen dry crack and distinguish street reflection | Astra |
+| **7.9** | Sk Sky | Astra: reduce theatrical choir character, introduce delicate sparkling overtones | Astra |
 | **7.9** | St Peel | Astra: sustain elastic tension before a stronger suction release | Astra |
 | **7.9** | Whale Mill | Astra: add warmer wooden friction | Astra |
-| **–** | Cz Crumple | nobody has judged it yet | computer |
-| **–** | Cz In | nobody has judged it yet | computer |
-| **–** | Cz Keys | nobody has judged it yet | computer |
-| **–** | Cz Mint | nobody has judged it yet | computer |
-| **–** | Cz Snap | nobody has judged it yet | computer |
-| **–** | Cz Trail | nobody has judged it yet | computer |
-| **–** | Do Build | nobody has judged it yet | computer |
-| **–** | Do Clink | nobody has judged it yet | computer |
-| **–** | Do Fold | nobody has judged it yet | computer |
-| **–** | Do Go | nobody has judged it yet | computer |
-| **–** | Do Open | nobody has judged it yet | computer |
-| **–** | Do Out | nobody has judged it yet | computer |
-| **–** | Do Shoe | nobody has judged it yet | computer |
-| **–** | Do Slow | nobody has judged it yet | computer |
-| **–** | Do Spit | nobody has judged it yet | computer |
-| **–** | Es Dry | nobody has judged it yet | computer |
-| **–** | Es Go | nobody has judged it yet | computer |
-| **–** | Es Gulp | nobody has judged it yet | computer |
-| **–** | Es Pop | nobody has judged it yet | computer |
-| **–** | Es Steam | nobody has judged it yet | computer |
-| **–** | Es Step | nobody has judged it yet | computer |
-| **–** | Es Yawn | nobody has judged it yet | computer |
-| **–** | Fd Bell | nobody has judged it yet | computer |
-| **–** | Fd Drop | nobody has judged it yet | computer |
-| **–** | Fd Hand | nobody has judged it yet | computer |
-| **–** | Fd Last | nobody has judged it yet | computer |
-| **–** | Fd Pipe | nobody has judged it yet | computer |
-| **–** | Fd Rain | nobody has judged it yet | computer |
-| **–** | Fd Slip | nobody has judged it yet | computer |
-| **–** | Fd Steam | nobody has judged it yet | computer |
-| **–** | Fd Umbrella | nobody has judged it yet | computer |
-| **–** | Fdl Ash | nobody has judged it yet | computer |
-| **–** | Fdl Beam | nobody has judged it yet | computer |
-| **–** | Fdl Crumple | nobody has judged it yet | computer |
-| **–** | Fdl Late | nobody has judged it yet | computer |
-| **–** | Fdl Roar | nobody has judged it yet | computer |
-| **–** | Fdl Step | nobody has judged it yet | computer |
-| **–** | Fdl Suck | nobody has judged it yet | computer |
-| **–** | Gu Bump | nobody has judged it yet | computer |
-| **–** | Gu Burst | nobody has judged it yet | computer |
-| **–** | Gu Ding | nobody has judged it yet | computer |
-| **–** | Gu Down | nobody has judged it yet | computer |
-| **–** | Gu Music | nobody has judged it yet | computer |
-| **–** | Gu Stop | nobody has judged it yet | computer |
-| **–** | Gu Tile | nobody has judged it yet | computer |
-| **–** | Hh Burst | nobody has judged it yet | computer |
-| **–** | Hh Cap | nobody has judged it yet | computer |
-| **–** | Hh Click | nobody has judged it yet | computer |
-| **–** | Hh Dash | nobody has judged it yet | computer |
-| **–** | Hh Rain | nobody has judged it yet | computer |
-| **–** | Lb Burst | nobody has judged it yet | computer |
-| **–** | Lb Crack | nobody has judged it yet | computer |
-| **–** | Lb Freeze | nobody has judged it yet | computer |
-| **–** | Lb Gong | nobody has judged it yet | computer |
-| **–** | Lb Hum | nobody has judged it yet | computer |
-| **–** | Lb Munch | nobody has judged it yet | computer |
-| **–** | Lb Tick | nobody has judged it yet | computer |
-| **–** | Lb Wind | nobody has judged it yet | computer |
-| **–** | Mg Clank | nobody has judged it yet | computer |
-| **–** | Mg Drag | nobody has judged it yet | computer |
-| **–** | Mg Drop | nobody has judged it yet | computer |
-| **–** | Mg Hum | nobody has judged it yet | computer |
-| **–** | Mg Off | nobody has judged it yet | computer |
-| **–** | Mg Pop | nobody has judged it yet | computer |
-| **–** | Mg Pull | nobody has judged it yet | computer |
-| **–** | Mg Ting | nobody has judged it yet | computer |
-| **–** | No Fall | nobody has judged it yet | computer |
-| **–** | No Fold | nobody has judged it yet | computer |
-| **–** | No Land | nobody has judged it yet | computer |
-| **–** | No Peel | nobody has judged it yet | computer |
-| **–** | No Rip | nobody has judged it yet | computer |
-| **–** | No Slap | nobody has judged it yet | computer |
-| **–** | Ns Rip | nobody has judged it yet | computer |
-| **–** | Ns Slap | nobody has judged it yet | computer |
-| **–** | Ns Staple | nobody has judged it yet | computer |
-| **–** | Ns Still | nobody has judged it yet | computer |
-| **–** | Ns Strain | nobody has judged it yet | computer |
-| **–** | Ns Ting | nobody has judged it yet | computer |
-| **–** | Ns Unroll | nobody has judged it yet | computer |
-| **–** | Ns Write | nobody has judged it yet | computer |
-| **–** | Sd Burp | nobody has judged it yet | computer |
-| **–** | Sd Click | nobody has judged it yet | computer |
-| **–** | Sd Hit | nobody has judged it yet | computer |
-| **–** | Sd Leak | nobody has judged it yet | computer |
-| **–** | Sd Ride | nobody has judged it yet | computer |
-| **–** | Sd Shut | nobody has judged it yet | computer |
-| **–** | Sd Slip | nobody has judged it yet | computer |
-| **–** | Sd Unroll | nobody has judged it yet | computer |
-| **–** | Sd Wind | nobody has judged it yet | computer |
-| **–** | Sf Blink | nobody has judged it yet | computer |
-| **–** | Sf Fall | nobody has judged it yet | computer |
-| **–** | Sf Go | nobody has judged it yet | computer |
-| **–** | Sf Lamp | nobody has judged it yet | computer |
-| **–** | Sf Lock | nobody has judged it yet | computer |
-| **–** | Sf Open | nobody has judged it yet | computer |
-| **–** | Sf Out | nobody has judged it yet | computer |
-| **–** | Sf Shake | nobody has judged it yet | computer |
-| **–** | Sf Shut | nobody has judged it yet | computer |
-| **–** | Sf Slam | nobody has judged it yet | computer |
-| **–** | Sf Stop | nobody has judged it yet | computer |
-| **–** | Sf Ting | nobody has judged it yet | computer |
-| **–** | Sf Toss | nobody has judged it yet | computer |
-| **–** | Sk Hit | nobody has judged it yet | computer |
-| **–** | Sk Plough | nobody has judged it yet | computer |
-| **–** | Sk Pull | nobody has judged it yet | computer |
-| **–** | Sk Roll | nobody has judged it yet | computer |
-| **–** | Sk Sky | nobody has judged it yet | computer |
-| **–** | Sk Tunnel | nobody has judged it yet | computer |
-| **–** | Sp Hit | nobody has judged it yet | computer |
-| **–** | Sp In | nobody has judged it yet | computer |
-| **–** | Sp Sign | nobody has judged it yet | computer |
-| **–** | Sp Sink | nobody has judged it yet | computer |
-| **–** | Sp Slabs | nobody has judged it yet | computer |
-| **–** | Sp Thud | nobody has judged it yet | computer |
 
-<details><summary>472 sounds that are good enough</summary>
+<details><summary>539 sounds that are good enough</summary>
 
 | Mark | What | What is weak | Judged by |
 | ---: | --- | --- | --- |
@@ -1202,6 +1136,7 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **8** | Colossus Rock | Astra: convincing gritty mass | Astra |
 | **8** | Contract Stamp | Astra: decisive double action | Astra |
 | **8** | Cyclops Blind | Astra: expressive rising howl | Astra |
+| **8** | Cz Keys | Astra: satisfying mechanical bite | Astra |
 | **8** | Daily Stamp | Astra: delightful bounce | Astra |
 | **8** | Detector Beep | Astra: lively pitch movement | Astra |
 | **8** | Df Crash | Astra: excellent secondary scrape | Astra |
@@ -1210,6 +1145,9 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **8** | Dinosaur Step 2 | Astra: grounded thud and settling texture | Astra |
 | **8** | Dragon Roar | Astra: powerful rising bellow | Astra |
 | **8** | Elephant Lean | Astra: progressive structural failure | Astra |
+| **8** | Es Dry | Astra: excellent comic timing | Astra |
+| **8** | Fd Rain | Astra: dense continuous splash and hiss | Astra |
+| **8** | Fdl Late | Astra: wonderfully silly squelch | Astra |
 | **8** | File Close | Astra: tactile papery attack | Astra |
 | **8** | File Open | Astra: convincing material contrast | Astra |
 | **8** | Find Epic | Astra: bright reward character | Astra |
@@ -1221,14 +1159,24 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **8** | Gorilla Roar | Astra: clear performance and comic timing | Astra |
 | **8** | Gs Pull | Astra: compelling acceleration and tension | Astra |
 | **8** | Gs Shoot | Astra: immediate punch and metallic aftermath | Astra |
+| **8** | Gu Burst | Astra: layered destructive impact | Astra |
+| **8** | Gu Ding | Astra: convincing sustained metal ring | Astra |
 | **8** | House Rise | Astra: wonderfully animated structural strain | Astra |
 | **8** | Hydra Mutter | Astra: funny contrasting voices | Astra |
 | **8** | Hydra Quarrel | Astra: excellent comic dialogue | Astra |
 | **8** | Laser Alarm | Astra: urgent metallic repetition | Astra |
+| **8** | Lb Burst | Astra: clear anticipation and release | Astra |
+| **8** | Lb Freeze | Astra: sparkling layered transformation | Astra |
+| **8** | Lb Wind | Astra: convincing mechanical acceleration | Astra |
 | **8** | Lever Pull | Astra: satisfying mechanical lock | Astra |
 | **8** | Locker Door | Astra: hollow sheet-metal impact | Astra |
+| **8** | Mg Drop | Astra: funny uneven ringing impacts | Astra |
+| **8** | Mg Ting | Astra: delightful pitched bounce | Astra |
 | **8** | Mirror Turn | Astra: convincing abrasive weight | Astra |
 | **8** | Mummy Groan | Astra: strained, decaying voice | Astra |
+| **8** | No Fall | Astra: convincing flutter into hollow impact | Astra |
+| **8** | No Slap | Astra: satisfying flat contact | Astra |
+| **8** | Ns Ting | Astra: satisfying comic punctuation | Astra |
 | **8** | Nut Drum | Astra: playful pitched attack | Astra |
 | **8** | Office Hum | Astra: convincing electrical fizz | Astra |
 | **8** | Office Shift | Astra: convincing distant resonance | Astra |
@@ -1254,10 +1202,17 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **8** | Sand Dig | Astra: convincing physical effort and texture | Astra |
 | **8** | Saucer Beam | Astra: amusing suction finish | Astra |
 | **8** | Scroll Paper 2 | Astra: clear friction and arrest | Astra |
+| **8** | Sf Blink | Astra: restrained warning pulse | Astra |
+| **8** | Sf Lamp | Astra: immediately positive feedback | Astra |
+| **8** | Sf Lock | Astra: solid paired mechanical clunks | Astra |
+| **8** | Sf Shut | Astra: compact metallic punch | Astra |
+| **8** | Sf Slam | Astra: convincing rubble detail | Astra |
+| **8** | Sf Stop | Astra: comic metallic twitch | Astra |
 | **8** | Shark Swim | Astra: powerful subterranean displacement | Astra |
 | **8** | Ship Dry | Astra: comic gulp and punctuation | Astra |
 | **8** | Ship Porthole | Astra: substantial impact and cascading shards | Astra |
 | **8** | Shop Power Cut | Astra: convincing cascading shutdown | Astra |
+| **8** | Sk Roll | Astra: convincing close cloth texture | Astra |
 | **8** | Skeleton Rattle | Astra: playful irregular articulation | Astra |
 | **8** | Slider Tick | Astra: unobtrusive and repeatable | Astra |
 | **8** | Slime Blorp | Astra: satisfyingly wet elasticity | Astra |
@@ -1307,13 +1262,18 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **8.1** | Closing Volcano | Astra: excellent sweeping warning | Astra |
 | **8.1** | Crab Scuttle | Astra: excellent density and momentum | Astra |
 | **8.1** | Cyclops Pick | Astra: excellent strain and release | Astra |
+| **8.1** | Cz In | Astra: convincing flutter into decisive impact | Astra |
 | **8.1** | Devil Ring | Astra: powerful spreading ignition | Astra |
 | **8.1** | Dinosaur Crash | Astra: convincing collision sequence | Astra |
 | **8.1** | Dinosaur Scream | Astra: startling onset | Astra |
 | **8.1** | Dinosaur Snap 2 | Astra: immediate aggressive bite | Astra |
+| **8.1** | Do Go | Astra: clear upward motion | Astra |
 | **8.1** | Dragon Fire | Astra: convincing creature breath | Astra |
 | **8.1** | Elephant Trumpet | Astra: expressive rising nasal call | Astra |
 | **8.1** | Error Rip | Astra: crisp continuous tear | Astra |
+| **8.1** | Es Pop | Astra: charming liquid pitch movement | Astra |
+| **8.1** | Fd Umbrella | Astra: quick slide and satisfying stop | Astra |
+| **8.1** | Fdl Suck | Astra: abrupt anticipatory cutoff | Astra |
 | **8.1** | Film Drift | Astra: lovely suspended harmony | Astra |
 | **8.1** | Film Land | Astra: resonant touchdown and mechanical settling | Astra |
 | **8.1** | Film Launch | Astra: convincing combustion | Astra |
@@ -1322,16 +1282,22 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **8.1** | Flag Snap | Astra: Convincing rush, taut crack and release | Astra |
 | **8.1** | Gl Splat | Astra: excellent mass and comic gulp | Astra |
 | **8.1** | Gs Twang | Astra: wonderfully expressive pitch wobble | Astra |
+| **8.1** | Gu Bump | Astra: ominous depth and movement | Astra |
+| **8.1** | Gu Music | Astra: gently comic phrasing | Astra |
 | **8.1** | Guest Cough | Astra: believable enclosed distance | Astra |
+| **8.1** | Hh Rain | Astra: delightful rounded wet pops | Astra |
 | **8.1** | Hydra Peck | Astra: excellent comic timing | Astra |
 | **8.1** | Hydra Rip | Astra: convincing timber clatter | Astra |
 | **8.1** | Jelly Lift | Astra: buoyant ascent and bubble punctuation | Astra |
 | **8.1** | Laser On | Astra: clear sustained energy tone | Astra |
+| **8.1** | Lb Munch | Astra: convincing mouth movement | Astra |
 | **8.1** | Long Trip | Astra: beautifully escalating chaos | Astra |
 | **8.1** | Long Wiggle | Astra: playful gathering momentum | Astra |
+| **8.1** | Mg Hum | Astra: warm hypnotic swell and decay | Astra |
 | **8.1** | Ms Swap | Astra: clear playful sequence | Astra |
 | **8.1** | Net Throw | Astra: delightful weighted finish | Astra |
 | **8.1** | Ninja Smoke | Astra: rounded burst and dispersing air | Astra |
+| **8.1** | No Peel | Astra: precise adhesive texture | Astra |
 | **8.1** | Nut Crack | Astra: satisfying splintering double crack | Astra |
 | **8.1** | Orb Pop | Astra: satisfying rupture and sparkle | Astra |
 | **8.1** | Ot Punch | Astra: satisfying two-stage punch | Astra |
@@ -1353,15 +1319,20 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **8.1** | Room School | Astra: convincing corridor acoustics | Astra |
 | **8.1** | Room Station | Astra: layered rotating machinery and convincing airflow | Astra |
 | **8.1** | Scroll Paper 1 | Astra: believable surface friction | Astra |
+| **8.1** | Sd Hit | Astra: deep impact and elastic decay | Astra |
+| **8.1** | Sf Go | Astra: bright upward sweep | Astra |
 | **8.1** | Shark Rumble | Astra: convincing underground movement | Astra |
 | **8.1** | Ship Guest | Astra: clear comic exchange | Astra |
 | **8.1** | Ship Wheel | Astra: tactile clacks and convincing slowdown | Astra |
 | **8.1** | Shop Heartbeat | Astra: unmistakable paired pulses | Astra |
+| **8.1** | Sk Tunnel | Astra: broad rolling turbulence | Astra |
 | **8.1** | Smash Cans | Astra: distinctive hollow rattling decay | Astra |
 | **8.1** | Smash Pots | Astra: excellent staggered settling | Astra |
 | **8.1** | Snake Gulp | Astra: wonderfully exaggerated wet throat movement | Astra |
 | **8.1** | Snow Step 1 | Astra: distinct compression and scatter | Astra |
 | **8.1** | Snow Step 3 | Astra: substantial cushioned impact | Astra |
+| **8.1** | Sp Hit | Astra: playful expanding resonance | Astra |
+| **8.1** | Sp In | Astra: unmistakable anticipation and cutoff | Astra |
 | **8.1** | Spider Step | Astra: convincing many-legged scuttle | Astra |
 | **8.1** | St Snap | Astra: delightful rubbery articulation | Astra |
 | **8.1** | Storm Siren | Astra: convincing vintage rising wail | Astra |
@@ -1406,8 +1377,12 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **8.2** | Dinosaur Breath | Astra: immense rumble and saliva detail | Astra |
 | **8.2** | Dinosaur Grunt 2 | Astra: excellent descending guttural resonance | Astra |
 | **8.2** | Dinosaur Munch | Astra: convincing wet resistance and vocal weight | Astra |
+| **8.2** | Do Spit | Astra: elastic upward release | Astra |
 | **8.2** | Dog Wind | Astra: tangible metal teeth and resistance | Astra |
 | **8.2** | Double Giggle | Astra: funny low-register twist | Astra |
+| **8.2** | Es Step | Astra: compact juicy bounce | Astra |
+| **8.2** | Fd Last | Astra: excellent comic diminishing rebounds | Astra |
+| **8.2** | Fdl Beam | Astra: excellent blast and receding rush | Astra |
 | **8.2** | Film Tear | Astra: elastic pitch sweep | Astra |
 | **8.2** | Gate Slam | Astra: convincing scrape, crash and chain resonance | Astra |
 | **8.2** | Gl Squirt | Astra: delightful wet bubble finish | Astra |
@@ -1418,9 +1393,11 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **8.2** | Jelly Shock | Astra: playful compact crackle | Astra |
 | **8.2** | Kaiju Bite | Astra: forceful bite preceding debris | Astra |
 | **8.2** | Kaiju Roar | Astra: cavernous growl and distant decay | Astra |
+| **8.2** | Lb Gong | Astra: rich blooming resonance | Astra |
 | **8.2** | Level Up | Astra: immediately readable melodic ascent | Astra |
 | **8.2** | Lunchbox | Astra: satisfying metallic closure | Astra |
 | **8.2** | Machine Wake | Astra: charming mechanical sequence | Astra |
+| **8.2** | Mg Off | Astra: expressive downward pitch sweep | Astra |
 | **8.2** | Ms Saved | Astra: readable upbeat resolution | Astra |
 | **8.2** | Noob Hello 3 | Astra: eager pickup and springy finish | Astra |
 | **8.2** | Ot Pant | Astra: convincing physical fatigue | Astra |
@@ -1442,7 +1419,12 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **8.2** | Room Beach | Astra: convincing swells and receding foam | Astra |
 | **8.2** | Rv Print | Astra: immediately readable rhythm | Astra |
 | **8.2** | Scroll Paper 3 | Astra: natural friction contour | Astra |
+| **8.2** | Sd Click | Astra: distinct material contrast | Astra |
+| **8.2** | Sd Leak | Astra: expressive descending flutter | Astra |
+| **8.2** | Sd Shut | Astra: convincing lid and bright latch detail | Astra |
 | **8.2** | Select All | Astra: lively cascading texture | Astra |
+| **8.2** | Sf Ting | Astra: convincing weight and successive impacts | Astra |
+| **8.2** | Sk Pull | Astra: focused rising pressure and clean cutoff | Astra |
 | **8.2** | Smash Wall | Astra: convincing debris progression | Astra |
 | **8.2** | Smash Wood | Astra: convincing splintery cascade | Astra |
 | **8.2** | Spider Land | Astra: complete dramatic sequence | Astra |
@@ -1473,19 +1455,27 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **8.3** | Crab Clicks | Astra: excellent urgency and tactile clicks | Astra |
 | **8.3** | Devil Laugh | Astra: commanding onset and sinister vocal texture | Astra |
 | **8.3** | Dinosaur Step | Astra: deep impact and settling debris | Astra |
+| **8.3** | Do Slow | Astra: excellent tired squeak and slowing rhythm | Astra |
+| **8.3** | Es Gulp | Astra: convincing liquid throat movement | Astra |
+| **8.3** | Es Steam | Astra: convincing pressure and pitch | Astra |
 | **8.3** | Ex Stamp | Astra: satisfying weight and rebound | Astra |
+| **8.3** | Fd Drop | Astra: convincing liquid punctuation | Astra |
+| **8.3** | Fd Hand | Astra: lively overlapping metallic rings | Astra |
+| **8.3** | Fd Steam | Astra: convincing steam decay | Astra |
 | **8.3** | Find Mythic | Astra: satisfying harmonic lift | Astra |
 | **8.3** | Fuse Hiss | Astra: convincing continuous burn | Astra |
 | **8.3** | Gl Fly | Astra: lovely rounded pitch scoop | Astra |
 | **8.3** | Gl Step | Astra: convincing slap and suction | Astra |
 | **8.3** | Goose Honk | Astra: comic indignation and distance | Astra |
 | **8.3** | Grave Thinks | Astra: playful questioning phrases | Astra |
+| **8.3** | Hh Cap | Astra: convincing release and secondary click | Astra |
 | **8.3** | House Sit | Astra: excellent cascading timber detail | Astra |
 | **8.3** | Hydra Bonk | Astra: convincing harmless collision | Astra |
 | **8.3** | Invite Knock | Astra: welcoming rhythm and bright ring | Astra |
 | **8.3** | Jelly Out | Astra: fuller descending hum | Astra |
 | **8.3** | Kaiju Beam | Astra: distinct charge, discharge and collapse | Astra |
 | **8.3** | Kaiju Tail | Astra: powerful sweep and detailed wreckage | Astra |
+| **8.3** | Lb Hum | Astra: suspended shimmering stillness | Astra |
 | **8.3** | Light Lock | Astra: unmistakable positive resolution | Astra |
 | **8.3** | Lo Click | Astra: precise dry closure | Astra |
 | **8.3** | Lo Draw | Astra: bright scrape and immediate choke | Astra |
@@ -1505,6 +1495,7 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **8.3** | Skeleton Spot | Astra: excellent brittle clatter | Astra |
 | **8.3** | Slime Splat | Astra: wonderfully disgusting texture | Astra |
 | **8.3** | Snack Crunch | Astra: juicy brittle crunch | Astra |
+| **8.3** | Sp Thud | Astra: convincing weight without pain | Astra |
 | **8.3** | Streak Reward | Astra: satisfying melodic climb | Astra |
 | **8.3** | Sw Tear | Astra: continuous fibrous tearing | Astra |
 | **8.3** | Taxi Horn | Astra: unmistakable brassy dual tone | Astra |
@@ -1527,12 +1518,14 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **8.4** | Goose Hiss | Astra: immediately identifiable character | Astra |
 | **8.4** | Gravity On | Astra: excellent comic timing | Astra |
 | **8.4** | Gs Drop | Astra: bright staggered collisions | Astra |
+| **8.4** | Hh Click | Astra: decisive, lovely little ping | Astra |
 | **8.4** | House Shutter | Astra: crisp hinge and closure | Astra |
 | **8.4** | House Throw | Astra: clear action sequence | Astra |
 | **8.4** | Ice Freeze | Astra: sparkling brittle crackle | Astra |
 | **8.4** | Index New | Astra: satisfying playful payoff | Astra |
 | **8.4** | Key Wind | Astra: believable hand repositioning | Astra |
 | **8.4** | Loot Thud | Astra: compact double contact | Astra |
+| **8.4** | Mg Clank | Astra: satisfying hollow metallic bite | Astra |
 | **8.4** | Ninja Star | Astra: decisive embedded impact | Astra |
 | **8.4** | Parcel Open | Astra: delightful release after tearing | Astra |
 | **8.4** | Peak Rumble | Astra: warm rolling bubbles with comic pitch movement | Astra |
@@ -1547,6 +1540,7 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **8.4** | Slime Squish | Astra: compact elastic gesture | Astra |
 | **8.4** | Smash Shelf | Astra: convincing secondary collisions | Astra |
 | **8.4** | Snake Hiss | Astra: convincing throaty onset and breath decay | Astra |
+| **8.4** | Sp Sign | Astra: excellent comic punctuation | Astra |
 | **8.4** | St Slam | Astra: tremendous impact and detailed debris | Astra |
 | **8.4** | Sw Click | Astra: satisfying mechanical authority | Astra |
 | **8.4** | Tape | Astra: distinctive sticky crackle and cutoff | Astra |
@@ -1570,9 +1564,11 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **8.5** | Closing Hotel | Astra: Satisfying mechanical knocks and ringing | Astra |
 | **8.5** | Closing School | Astra: convincing rapid metallic strikes | Astra |
 | **8.5** | Ex Miss | Astra: excellent comic timing | Astra |
+| **8.5** | Fd Slip | Astra: excellent comic timing | Astra |
 | **8.5** | Film Arrive | Astra: clear mechanical storytelling | Astra |
 | **8.5** | Ghost Boo | Astra: startling entrance and spectral echo | Astra |
 | **8.5** | Hydra Pop | Astra: lovely liquid separation | Astra |
+| **8.5** | Mg Pop | Astra: wonderfully rubbery release and weight | Astra |
 | **8.5** | Peak Splat | Astra: excellent impact-to-sizzle transition | Astra |
 | **8.5** | Pirate Arr | Astra: sustained gravelly vowel with character | Astra |
 | **8.5** | Problem Whistle | Astra: authentic piercing flutter and decisive cutoff | Astra |
@@ -1599,6 +1595,8 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **8.6** | Dinosaur Grunt | Astra: expressive nostrils and guttural vibration | Astra |
 | **8.6** | Dinosaur Scream 2 | Astra: impressive rising bellow and decay | Astra |
 | **8.6** | Dog Bark Tin | Astra: Regular robotic cadence and playful timbre | Astra |
+| **8.6** | Es Go | Astra: manic upward swoop | Astra |
+| **8.6** | Fdl Crumple | Astra: forceful compression and convincing creases | Astra |
 | **8.6** | Kaiju Step | Astra: secondary rattles establish scale | Astra |
 | **8.6** | Lift Bell | Astra: elegant ringing decay | Astra |
 | **8.6** | Monkey Chatter | Astra: instantly cheeky performance | Astra |
@@ -1622,12 +1620,14 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **8.7** | Cow Moo | Astra: unmistakable resonant vocal sweep | Astra |
 | **8.7** | Cyclops Throw | Astra: beautifully rounded acceleration | Astra |
 | **8.7** | Double Tag | Astra: excellent comic punctuation | Astra |
+| **8.7** | Es Yawn | Astra: warm vocal arc and airy finish | Astra |
 | **8.7** | Flask Smash | Astra: delightful descending bubbles | Astra |
 | **8.7** | Grave Bell | Astra: solemn strike and lingering overtones | Astra |
 | **8.7** | House Knock | Astra: immediate believable knocking | Astra |
 | **8.7** | Mutation Sparkle | Astra: funny pitch distortion and sparkle | Astra |
 | **8.7** | Noob Hello 1 | Astra: playful pitch bounce | Astra |
 | **8.7** | Purchase Done | Astra: satisfying mechanical sequence and bell | Astra |
+| **8.7** | Sd Slip | Astra: excellent comic timing | Astra |
 | **8.7** | Ship Warn | Astra: tired pitch and gentle decay | Astra |
 | **8.7** | St Bounce | Astra: wonderfully silly decaying oscillation | Astra |
 | **8.7** | Tag You | Astra: cheeky bouncing pitch and crisp timing | Astra |
@@ -1641,6 +1641,7 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **8.8** | Cheer Firework | Astra: satisfying crackle decay | Astra |
 | **8.8** | Chicken Startle | Astra: excellent startled inflection | Astra |
 | **8.8** | Clock | Astra: convincing vintage mechanism | Astra |
+| **8.8** | Cz Mint | Astra: immediately readable friendly ascent | Astra |
 | **8.8** | Df Gust | Astra: excellent sweeping pressure | Astra |
 | **8.8** | Ex Yes | Astra: decisive approval and lovely sustain | Astra |
 | **8.8** | Phone Ring | Astra: unmistakable vibrating bells | Astra |

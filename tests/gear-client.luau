@@ -1011,6 +1011,41 @@ return function(theatre: any, Shop: any): string
 	deadline("Off", { fizz = true })
 	film(1.5)
 	check("who drops it drops paper", #folders() == 0 and table.find(sounds, "FdlAsh", before + 1) ~= nil)
+	-- The promotion: a letter, two jolts, and then a giant whose steps leave prints. At the end only the tie is left
+	before = #sounds
+	local function promoted(what: string, more: { [string]: any }?)
+		local event: any = { kind = "Promotion", what = what, by = 2, at = V.new(0, 0, 30), when = now(), level = 1 }
+		for key, value in more or {} do
+			event[key] = value
+		end
+		remote.OnClientEvent:Fire(event)
+	end
+	local function raise()
+		promoted("Cast", { from = now(), when = now() + 1, stops = now() + 9, size = 6, high = 30, scale = 1, over = 1.1, stride = 16.8 })
+	end
+	raise()
+	film(0.8)
+	check("a letter and two jolts", #folders() == 1 and table.find(sounds, "PrLetter", before + 1) ~= nil and table.find(sounds, "PrGrow", before + 1) ~= nil and table.find(sounds, "PrBoom", before + 1) == nil)
+	film(0.3)
+	promoted("Step", { foot = 1, size = 6 })
+	film(1)
+	promoted("Step", { foot = 2, size = 6, at = V.new(0, 0, 46) })
+	film(0.3)
+	parts = count("Part") + count("MeshPart")
+	check(`the floor breaks and every step is heard, {parts} parts`, table.find(sounds, "PrBoom", before + 1) ~= nil and table.find(sounds, "PrStep", before + 1) ~= nil and parts <= 190 and count("PointLight") <= 1)
+	film(6.5)
+	promoted("Shrink", { ends = now() + 1.5 })
+	film(1.6)
+	promoted("Off")
+	film(0.3)
+	check("the tie comes down last", #folders() == 1 and table.find(sounds, "PrShrink", before + 1) ~= nil and table.find(sounds, "PrTie", before + 1) ~= nil)
+	film(2.2)
+	check("and is gone", #folders() == 0)
+	raise()
+	film(0.7)
+	promoted("Off")
+	film(0.8)
+	check("nothing stays when it is called off", #folders() == 0)
 	-- The staff entrance: the handle first, then the door, then it opens. At the end it locks itself and loses its handle
 	before = #sounds
 	local there2 = V.new(10, 0, 9)

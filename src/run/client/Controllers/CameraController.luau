@@ -120,7 +120,7 @@ local function eyes(dt: number)
 	camera.FieldOfView = wide / near
 	if speed > 1 and not calm and Settings.of(player, "Bob") then
 		step += dt * (4 + speed * 0.42)
-		local size = VIEW.Bob * math.min(speed / RunConfig.Speed.Walk, 1.3)
+		local size = VIEW.Bob * math.min(speed / RunConfig.Speed.Walk, 1.3) * (1 + 0.5 * ((player:GetAttribute("Promoted") or 1) - 1))
 		camera.CFrame *= CFrame.new(math.sin(step) * size * 0.6, -math.abs(math.cos(step)) * size, 0)
 	end
 end

@@ -6737,6 +6737,23 @@
     0.13889,
     0.30859,
     0.28472
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.4,
+      "match": 9.0,
+      "detail": 8.8,
+      "surface": 8.9,
+      "clean": 9.0
+     },
+     "faults": [
+      "the points are a little blunter than in the picture"
+     ],
+     "stamp": "57e4abd24a4e"
+    }
    ]
   },
   "GearPromotionTie": {
@@ -6750,6 +6767,23 @@
     0.02778,
     0.40625,
     0.125
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 9.1,
+      "detail": 8.5,
+      "surface": 8.9,
+      "clean": 8.9
+     },
+     "faults": [
+      "flat along its edges, one sees the pieces only where it bends hard"
+     ],
+     "stamp": "d2b2c0e47f14"
+    }
    ]
   },
   "GearPromotionTip": {
@@ -6763,6 +6797,23 @@
     0.01389,
     0.44141,
     0.10417
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 9.0,
+      "detail": 8.5,
+      "surface": 8.8,
+      "clean": 9.0
+     },
+     "faults": [
+      "no seam at the edge"
+     ],
+     "stamp": "04565ec54fba"
+    }
    ]
   },
   "GearPromotionKnot": {
@@ -6776,6 +6827,23 @@
     0.11806,
     0.27344,
     0.1875
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.8,
+      "detail": 8.7,
+      "surface": 8.8,
+      "clean": 8.8
+     },
+     "faults": [
+      "the band ends in the clothes of wide bodies"
+     ],
+     "stamp": "f1478a9cb756"
+    }
    ]
   },
   "GearPromotionCloudA": {
@@ -6789,6 +6857,23 @@
     0.21528,
     0.20312,
     0.34028
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.9,
+      "match": 8.8,
+      "detail": 8.9,
+      "surface": 8.9,
+      "clean": 8.8
+     },
+     "faults": [
+      "from the side one sees how thin the sheets are"
+     ],
+     "stamp": "1c025bf74c3c"
+    }
    ]
   },
   "GearPromotionCloudB": {
@@ -6802,6 +6887,23 @@
     0.22917,
     0.12109,
     0.33333
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.9,
+      "match": 8.8,
+      "detail": 8.8,
+      "surface": 8.9,
+      "clean": 8.8
+     },
+     "faults": [
+      "from the side one sees how thin the sheets are"
+     ],
+     "stamp": "1f9d3391bc30"
+    }
    ]
   },
   "GearPromotionButton": {
@@ -6815,6 +6917,23 @@
     0.16667,
     0.12891,
     0.20833
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.3,
+      "match": 9.0,
+      "detail": 8.9,
+      "surface": 8.8,
+      "clean": 9.0
+     },
+     "faults": [
+      "no thread in the holes"
+     ],
+     "stamp": "76b3bb5b5f2e"
+    }
    ]
   },
   "GearPromotionLetter": {
@@ -6828,6 +6947,205 @@
     0.22917,
     0.0625,
     0.27778
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.8,
+      "match": 8.6,
+      "detail": 8.6,
+      "surface": 8.7,
+      "clean": 8.8
+     },
+     "faults": [
+      "the lines of the text are only bars"
+     ],
+     "stamp": "cb632309491b"
+    }
+   ]
+  },
+  "GearClauseFeather": {
+   "picture": "Concept_Effect_GearClause_A.png",
+   "class": "small",
+   "most": 2000,
+   "turn": 0,
+   "hangs": true,
+   "box": [
+    0.04297,
+    0.04861,
+    0.39844,
+    0.19444
+   ]
+  },
+  "GearClauseRim": {
+   "picture": "Concept_Effect_GearClause_A.png",
+   "class": "small",
+   "most": 1000,
+   "turn": 0,
+   "hangs": true,
+   "box": [
+    0.04297,
+    0.04861,
+    0.39844,
+    0.19444
+   ]
+  },
+  "GearClauseCover": {
+   "picture": "Concept_Effect_GearClause_A.png",
+   "class": "normal",
+   "most": 6000,
+   "turn": 0,
+   "hangs": true,
+   "box": [
+    0.1875,
+    0.11111,
+    0.40625,
+    0.41667
+   ]
+  },
+  "GearClauseSeal": {
+   "picture": "Concept_Effect_GearClause_A.png",
+   "class": "normal",
+   "most": 5000,
+   "turn": 0,
+   "hangs": true,
+   "box": [
+    0.39062,
+    0.09722,
+    0.58203,
+    0.44444
+   ]
+  },
+  "GearClauseRibbon": {
+   "picture": "Concept_Effect_GearClause_A.png",
+   "class": "small",
+   "most": 1000,
+   "turn": 0,
+   "hangs": true,
+   "box": [
+    0.30859,
+    0.31944,
+    0.39844,
+    0.49306
+   ]
+  },
+  "GearClauseBand": {
+   "picture": "Concept_Effect_GearClause_A.png",
+   "class": "small",
+   "most": 1000,
+   "turn": 0,
+   "hangs": true,
+   "box": [
+    0.39062,
+    0.47222,
+    0.60938,
+    0.77778
+   ]
+  },
+  "GearClauseRoll": {
+   "picture": "Concept_Effect_GearClause_A.png",
+   "class": "small",
+   "most": 1500,
+   "turn": 0,
+   "hangs": true,
+   "box": [
+    0.375,
+    0.81944,
+    0.5625,
+    0.91667
+   ]
+  },
+  "GearClausePen": {
+   "picture": "Concept_Effect_GearClause_A.png",
+   "class": "normal",
+   "most": 3000,
+   "turn": 0,
+   "hangs": true,
+   "box": [
+    0.69141,
+    0.40278,
+    0.78125,
+    0.55556
+   ]
+  },
+  "GearClauseWorn": {
+   "picture": "Concept_Effect_GearClause_A.png",
+   "class": "normal",
+   "most": 6000,
+   "turn": 0,
+   "hangs": true,
+   "box": [
+    0.375,
+    0.09722,
+    0.58203,
+    0.5
+   ]
+  },
+  "GearNoticeBoard": {
+   "picture": "Concept_Effect_GearNotice_A.png",
+   "class": "normal",
+   "most": 6000,
+   "turn": 0,
+   "hangs": true,
+   "box": [
+    0.10938,
+    0.38194,
+    0.38281,
+    0.90278
+   ]
+  },
+  "GearNoticeClock": {
+   "picture": "Concept_Effect_GearNotice_A.png",
+   "class": "normal",
+   "most": 4000,
+   "turn": 0,
+   "hangs": true,
+   "box": [
+    0.46094,
+    0.01389,
+    0.625,
+    0.33333
+   ]
+  },
+  "GearNoticeHand": {
+   "picture": "Concept_Effect_GearNotice_A.png",
+   "class": "small",
+   "most": 1000,
+   "turn": 0,
+   "hangs": true,
+   "box": [
+    0.46094,
+    0.01389,
+    0.625,
+    0.33333
+   ]
+  },
+  "GearNoticeBox": {
+   "picture": "Concept_Effect_GearNotice_A.png",
+   "class": "normal",
+   "most": 8000,
+   "turn": 0,
+   "hangs": true,
+   "box": [
+    0.41406,
+    0.45833,
+    0.60547,
+    0.73611
+   ]
+  },
+  "GearNoticeMug": {
+   "picture": "Concept_Effect_GearNotice_A.png",
+   "class": "small",
+   "most": 3000,
+   "turn": 0,
+   "hangs": true,
+   "box": [
+    0.48047,
+    0.54861,
+    0.52734,
+    0.61111
    ]
   }
  }

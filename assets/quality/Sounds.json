@@ -5082,6 +5082,264 @@
    "faults": []
   }
  },
+ "CzCrumple": {
+  "kind": "sound",
+  "brief": "a life-sized paper outline crumples itself into a ball and hops away: crumple, then two light paper bounces, 1 s. Comic",
+  "words": "paper crumpling and bouncing away",
+  "kin": [
+   "fire crackling",
+   "plastic bag crinkling"
+  ],
+  "like": "PageFlip3",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "df4023a62c55",
+   "mark": 7.9,
+   "marks": {
+    "recognise": 8.1,
+    "mood": 8.3,
+    "body": 7.1,
+    "shape": 8.2,
+    "clean": 8.0
+   },
+   "heard": "paper crunch followed by two hollow knocks",
+   "good": "excellent comic timing",
+   "improve": "give knocks papery texture and diminishing weight"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "df4023a62c55",
+   "marks": {
+    "recognise": 3,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like glass breaking 65%, not like paper crumpling and bouncing away"
+   ]
+  },
+  "limit": {
+   "stamp": "df4023a62c55",
+   "tries": 7,
+   "stopped": true,
+   "on": "2027-01-02"
+  }
+ },
+ "CzIn": {
+  "kind": "sound",
+  "brief": "a fan of cards snaps shut round somebody: a fast riffle and one firm clap of cardboard, 0.4 s",
+  "words": "a deck of cards snapped together",
+  "kin": [
+   "a slap",
+   "a gunshot"
+  ],
+  "like": "ScrollPaper1",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "e8fe2c28ff98",
+   "mark": 8.1,
+   "marks": {
+    "recognise": 8.2,
+    "mood": 7.8,
+    "body": 8.0,
+    "shape": 8.4,
+    "clean": 7.9
+   },
+   "heard": "shuffled cards slapped onto a table",
+   "good": "convincing flutter into decisive impact",
+   "improve": "soften metallic undertone"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "e8fe2c28ff98",
+   "marks": {
+    "recognise": 6,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like a balloon popping 88%, not like a deck of cards snapped together"
+   ]
+  }
+ },
+ "CzKeys": {
+  "kind": "sound",
+  "brief": "one huge keyboard key is pressed down and comes up again: deep chunky thock, 0.25 s, heard twice",
+  "words": "a big mechanical keyboard key",
+  "kin": [
+   "a door slamming",
+   "a drum hit"
+  ],
+  "like": "SwClick",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "d1a9d1b009d2",
+   "mark": 8.0,
+   "marks": {
+    "recognise": 8.3,
+    "mood": 7.7,
+    "body": 8.0,
+    "shape": 7.8,
+    "clean": 8.2
+   },
+   "heard": "chunky plastic switch",
+   "good": "satisfying mechanical bite",
+   "improve": "articulate the return stroke"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "d1a9d1b009d2",
+   "marks": {
+    "recognise": 9,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
+ },
+ "CzMint": {
+  "kind": "sound",
+  "brief": "it worked: two small clean notes up, glassy and soft like a friendly computer, 0.7 s. Success",
+  "words": "a friendly two note confirmation chime",
+  "kin": [
+   "an alarm beeping",
+   "a telephone ringing"
+  ],
+  "like": "OfferChime",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "4850ad68eeab",
+   "mark": 8.8,
+   "marks": {
+    "recognise": 9.1,
+    "mood": 8.8,
+    "body": 8.2,
+    "shape": 8.5,
+    "clean": 9.2
+   },
+   "heard": "cheerful two-note notification",
+   "good": "immediately readable friendly ascent",
+   "improve": "extend glassy decay slightly"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "4850ad68eeab",
+   "marks": {
+    "recognise": 9,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
+ },
+ "CzSnap": {
+  "kind": "sound",
+  "brief": "time is pulled back: paper sheets and a tape race backwards, higher and faster, 0.5 s, and snap shut at the end",
+  "words": "a tape rewinding with flipping paper",
+  "kin": [
+   "a whoosh",
+   "static noise",
+   "a robot beeping"
+  ],
+  "like": "PassageWhoosh",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "28eaa760ee0a",
+   "mark": 7.7,
+   "marks": {
+    "recognise": 7.6,
+    "mood": 8.3,
+    "body": 6.7,
+    "shape": 8.0,
+    "clean": 8.1
+   },
+   "heard": "cartoon electronic rewind",
+   "good": "lively accelerating swoop",
+   "improve": "layer reversing paper flutter and a harder closure"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "28eaa760ee0a",
+   "marks": {
+    "recognise": 3,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like slime squishing 81%, not like a tape rewinding with flipping paper"
+   ]
+  },
+  "limit": {
+   "stamp": "28eaa760ee0a",
+   "tries": 7,
+   "stopped": true,
+   "on": "2027-01-02"
+  }
+ },
+ "CzTrail": {
+  "kind": "sound",
+  "brief": "paper copies flip up one after the other like a pop-up book, eight quick flicks running away from you, 0.6 s",
+  "words": "paper cards flipping up in a row",
+  "kin": [
+   "plastic bag crinkling",
+   "light footsteps"
+  ],
+  "like": "PageFlip1",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "35055a6520ba",
+   "mark": 7.0,
+   "marks": {
+    "recognise": 6.9,
+    "mood": 7.1,
+    "body": 6.8,
+    "shape": 6.6,
+    "clean": 7.5
+   },
+   "heard": "playing cards rapidly shuffled",
+   "good": "dry papery texture",
+   "improve": "separate eight flicks, reverse apparent approach"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "35055a6520ba",
+   "marks": {
+    "recognise": 9,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  },
+  "limit": {
+   "stamp": "35055a6520ba",
+   "tries": 10,
+   "on": "2027-01-02"
+  }
+ },
  "DailyStamp": {
   "kind": "sound",
   "words": "a rubber stamp",
@@ -6112,6 +6370,405 @@
    "improve": "articulate heel-to-toe weight transfer // add broad sole crunch to clarify foot movement // sharpen initial foot contact"
   }
  },
+ "DoBuild": {
+  "kind": "sound",
+  "brief": "a revolving door screws itself up out of the floor: a fast ratchet with four wooden clacks, each higher, 0.5 s, stops dead",
+  "words": "a fast ratchet with wooden clacks",
+  "kin": [
+   "a helicopter",
+   "a machine humming"
+  ],
+  "like": "LeverPull",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "04b5a182f7d7",
+   "mark": 7.2,
+   "marks": {
+    "recognise": 7.0,
+    "mood": 7.8,
+    "body": 6.4,
+    "shape": 7.3,
+    "clean": 7.6
+   },
+   "heard": "little wooden mechanism rattling",
+   "good": "playful distinct knocks",
+   "improve": "add ratchet teeth and larger wooden resonance"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "04b5a182f7d7",
+   "marks": {
+    "recognise": 3,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like a synthesizer chord 62%, not like a fast ratchet with wooden clacks"
+   ]
+  },
+  "limit": {
+   "stamp": "04b5a182f7d7",
+   "tries": 8,
+   "stopped": true,
+   "on": "2027-01-02"
+  }
+ },
+ "DoClink": {
+  "kind": "sound",
+  "brief": "two brass hubs fall on a stone floor and spin like coins, 0.5 s",
+  "words": "a brass coin spinning on the floor",
+  "kin": [
+   "a bell ringing",
+   "glass breaking"
+  ],
+  "like": "TypeBack",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "b716ddccea5f",
+   "mark": 7.4,
+   "marks": {
+    "recognise": 7.7,
+    "mood": 7.5,
+    "body": 7.0,
+    "shape": 7.4,
+    "clean": 7.6
+   },
+   "heard": "coins dropped together",
+   "good": "distinct initial clinks",
+   "improve": "sustain the spinning wobble beyond the collision"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "b716ddccea5f",
+   "marks": {
+    "recognise": 9.5,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  },
+  "limit": {
+   "stamp": "b716ddccea5f",
+   "tries": 10,
+   "on": "2027-01-02"
+  }
+ },
+ "DoFold": {
+  "kind": "sound",
+  "brief": "the door folds up and screws itself into the floor: four wooden clacks and a falling ratchet, 0.7 s",
+  "words": "wooden panels folding together",
+  "kin": [
+   "heavy footsteps",
+   "a helicopter"
+  ],
+  "like": "StatueScrape",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "2d7d99dd457c",
+   "mark": 7.8,
+   "marks": {
+    "recognise": 8.1,
+    "mood": 7.7,
+    "body": 7.8,
+    "shape": 8.0,
+    "clean": 7.5
+   },
+   "heard": "geared wooden contraption folding shut",
+   "good": "textured descending mechanism",
+   "improve": "tame metallic chatter between clacks"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "2d7d99dd457c",
+   "marks": {
+    "recognise": 3,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like a rocket launch 76%, not like wooden panels folding together"
+   ]
+  },
+  "limit": {
+   "stamp": "2d7d99dd457c",
+   "tries": 8,
+   "stopped": true,
+   "on": "2027-01-02"
+  }
+ },
+ "DoGo": {
+  "kind": "sound",
+  "brief": "somebody is drawn head first into a whirling door: two quick flaps and a suck of air upwards, 0.5 s",
+  "words": "sucked into a spinning door",
+  "kin": [
+   "a whoosh",
+   "a helicopter"
+  ],
+  "like": "PassageWhoosh",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "ab73b21b684a",
+   "mark": 8.1,
+   "marks": {
+    "recognise": 8.1,
+    "mood": 8.7,
+    "body": 7.3,
+    "shape": 8.5,
+    "clean": 8.0
+   },
+   "heard": "two flaps into a cartoon zip",
+   "good": "clear upward motion",
+   "improve": "blend whistle with breathier suction"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "ab73b21b684a",
+   "marks": {
+    "recognise": 8,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
+ },
+ "DoOpen": {
+  "kind": "sound",
+  "brief": "two magic revolving doors jerk into motion: a deep whump and a swirl of air that is wound up, heavy old wood and brass, 1.3 s. The big hit",
+  "words": "a heavy revolving door whirling with a deep whump",
+  "kin": [
+   "an explosion",
+   "a helicopter",
+   "a door slamming"
+  ],
+  "like": "TornadoFling",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "91fce9726c26",
+   "mark": 7.9,
+   "marks": {
+    "recognise": 8.0,
+    "mood": 7.3,
+    "body": 8.6,
+    "shape": 8.1,
+    "clean": 7.7
+   },
+   "heard": "massive gate thundering open",
+   "good": "impressive weight and momentum",
+   "improve": "expose brass fittings and circular wind"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "91fce9726c26",
+   "marks": {
+    "recognise": 3,
+    "loud": 9.5,
+    "real": 9.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like a cannon 100%, not like a heavy revolving door whirling with a deep whump"
+   ]
+  },
+  "limit": {
+   "stamp": "91fce9726c26",
+   "tries": 9,
+   "stopped": true,
+   "on": "2027-01-02"
+  }
+ },
+ "DoOut": {
+  "kind": "sound",
+  "brief": "the other door throws somebody out: two quick flaps, a gust and papers, downwards, 0.55 s. Comic partner",
+  "words": "thrown out by a spinning door",
+  "kin": [
+   "a whoosh",
+   "a cannon"
+  ],
+  "like": "NinjaSmoke",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "920e2e0f5a15",
+   "mark": 7.8,
+   "marks": {
+    "recognise": 7.0,
+    "mood": 8.5,
+    "body": 7.4,
+    "shape": 8.1,
+    "clean": 8.0
+   },
+   "heard": "cartoon punch with a downward swoosh",
+   "good": "funny directional punch",
+   "improve": "add distinct double flap and loose paper"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "920e2e0f5a15",
+   "marks": {
+    "recognise": 9,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  },
+  "limit": {
+   "stamp": "920e2e0f5a15",
+   "tries": 8,
+   "stopped": true,
+   "on": "2027-01-02"
+  }
+ },
+ "DoShoe": {
+  "kind": "sound",
+  "brief": "one leather shoe lands on a hard floor, heel and then sole, 0.35 s. Comic end",
+  "words": "a single shoe dropped",
+  "kin": [
+   "heavy footsteps",
+   "a drum hit"
+  ],
+  "like": "LootThud",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "b19ea5f1f352",
+   "mark": 7.7,
+   "marks": {
+    "recognise": 7.8,
+    "mood": 8.0,
+    "body": 7.0,
+    "shape": 7.8,
+    "clean": 7.7
+   },
+   "heard": "quick shoe scuff and slap",
+   "good": "crisp comic punctuation",
+   "improve": "deepen heel contact and retain leather texture"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "b19ea5f1f352",
+   "marks": {
+    "recognise": 3,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like a whoosh 36%, not like a single shoe dropped"
+   ]
+  },
+  "limit": {
+   "stamp": "b19ea5f1f352",
+   "tries": 7,
+   "stopped": true,
+   "on": "2027-01-02"
+  }
+ },
+ "DoSlow": {
+  "kind": "sound",
+  "brief": "the revolving door turns slower and slower: five soft wooden flaps with a tired creak, each later, 1.4 s. Warning: last round",
+  "words": "a revolving door slowing down",
+  "kin": [
+   "light footsteps",
+   "a clock ticking"
+  ],
+  "like": "CeilingCreak",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "9f5e5495a536",
+   "mark": 8.3,
+   "marks": {
+    "recognise": 8.5,
+    "mood": 8.5,
+    "body": 8.1,
+    "shape": 8.4,
+    "clean": 7.8
+   },
+   "heard": "heavy squeaky door swinging to a stop",
+   "good": "excellent tired squeak and slowing rhythm",
+   "improve": "soften exaggerated final squeal"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "9f5e5495a536",
+   "marks": {
+    "recognise": 3,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like a cannon 73%, not like a revolving door slowing down"
+   ]
+  }
+ },
+ "DoSpit": {
+  "kind": "sound",
+  "brief": "the floor spits out one shoe: a short hollow pop, 0.25 s. Comic",
+  "words": "a hollow pop",
+  "kin": [
+   "a balloon popping",
+   "a gunshot"
+  ],
+  "like": "OrbPop",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "f8fb49f7cda4",
+   "mark": 8.2,
+   "marks": {
+    "recognise": 7.5,
+    "mood": 8.6,
+    "body": 7.7,
+    "shape": 8.4,
+    "clean": 8.7
+   },
+   "heard": "cartoon suction plop",
+   "good": "elastic upward release",
+   "improve": "add hollow cavity resonance, reduce watery quality"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "f8fb49f7cda4",
+   "marks": {
+    "recognise": 3,
+    "loud": 8.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like bubbles 100%, not like a hollow pop"
+   ]
+  }
+ },
  "DogBark": {
   "kind": "sound",
   "brief": "a dog barking twice",
@@ -6608,6 +7265,290 @@
    ]
   }
  },
+ "EsDry": {
+  "kind": "sound",
+  "brief": "the coffee runs out: a little engine sputters three times and gives up with a dry puff, 0.9 s. Comic",
+  "words": "a small engine sputtering out",
+  "kin": [
+   "a motorcycle",
+   "a pig grunting"
+  ],
+  "like": "PageFlip2",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "c31c78862f7f",
+   "mark": 8.0,
+   "marks": {
+    "recognise": 8.5,
+    "mood": 8.6,
+    "body": 7.2,
+    "shape": 8.6,
+    "clean": 7.3
+   },
+   "heard": "three coughing exhaust bursts and a puff",
+   "good": "excellent comic timing",
+   "improve": "add underlying motor vibration"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "c31c78862f7f",
+   "marks": {
+    "recognise": 3,
+    "loud": 8.5,
+    "real": 8.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like a rocket launch 97%, not like a small engine sputtering out"
+   ]
+  }
+ },
+ "EsGo": {
+  "kind": "sound",
+  "brief": "three coffees arrive at once: a wet burst and a springy rocket start with a rising zing, 1 s. Comic, far too awake",
+  "words": "a comic burst of energy taking off",
+  "kin": [
+   "a rocket launch",
+   "an explosion",
+   "a siren"
+  ],
+  "like": "TornadoFling",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "ce15596745ca",
+   "mark": 8.6,
+   "marks": {
+    "recognise": 8.6,
+    "mood": 9.0,
+    "body": 8.2,
+    "shape": 8.8,
+    "clean": 8.5
+   },
+   "heard": "cartoon rocket firing with a squelch",
+   "good": "manic upward swoop",
+   "improve": "separate liquid burst from ignition"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "ce15596745ca",
+   "marks": {
+    "recognise": 8,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
+ },
+ "EsGulp": {
+  "kind": "sound",
+  "brief": "one big gulp of hot coffee, close, 0.35 s, heard three times. Comic",
+  "words": "a cartoon gulp",
+  "kin": [
+   "a frog croaking",
+   "water dripping"
+  ],
+  "like": "SnakeGulp",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "d2d817676f2e",
+   "mark": 8.3,
+   "marks": {
+    "recognise": 8.4,
+    "mood": 8.3,
+    "body": 8.0,
+    "shape": 8.4,
+    "clean": 8.2
+   },
+   "heard": "deep cartoon gulp",
+   "good": "convincing liquid throat movement",
+   "improve": "add subtle mouth detail and variation for repetition"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "d2d817676f2e",
+   "marks": {
+    "recognise": 8,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
+ },
+ "EsPop": {
+  "kind": "sound",
+  "brief": "a thin sleepy soap bubble at a nose bursts: one tiny wet pop, 0.2 s",
+  "words": "a small bubble popping",
+  "kin": [
+   "a balloon popping",
+   "water dripping"
+  ],
+  "like": "OrbPop",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "d4f86820a2a1",
+   "mark": 8.1,
+   "marks": {
+    "recognise": 7.4,
+    "mood": 8.4,
+    "body": 7.6,
+    "shape": 8.3,
+    "clean": 8.9
+   },
+   "heard": "cartoon water droplet",
+   "good": "charming liquid pitch movement",
+   "improve": "shorten tonal bounce, emphasize fragile bubble rupture"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "d4f86820a2a1",
+   "marks": {
+    "recognise": 3,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like bubbles 100%, not like a small bubble popping"
+   ]
+  }
+ },
+ "EsSteam": {
+  "kind": "sound",
+  "brief": "steam shoots out of both ears like a kettle that whistles, 0.8 s. Comic",
+  "words": "a kettle whistling steam",
+  "kin": [
+   "a siren",
+   "a train",
+   "a snake hissing"
+  ],
+  "like": "FuseHiss",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "e470c4802f9f",
+   "mark": 8.3,
+   "marks": {
+    "recognise": 9.0,
+    "mood": 8.0,
+    "body": 7.8,
+    "shape": 8.3,
+    "clean": 8.2
+   },
+   "heard": "steam escaping through a kettle whistle",
+   "good": "convincing pressure and pitch",
+   "improve": "soften piercing peak"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "e470c4802f9f",
+   "marks": {
+    "recognise": 3,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like steam hissing 100%, not like a kettle whistling steam"
+   ]
+  }
+ },
+ "EsStep": {
+  "kind": "sound",
+  "brief": "one very fast light shoe splashes in spilled coffee, 0.2 s, heard four times a second, quiet",
+  "words": "a small wet footstep",
+  "kin": [
+   "a slap",
+   "slime squishing"
+  ],
+  "like": "SlimeSquish",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "2c2b916a0ef5",
+   "mark": 8.2,
+   "marks": {
+    "recognise": 8.0,
+    "mood": 8.5,
+    "body": 7.8,
+    "shape": 8.5,
+    "clean": 8.3
+   },
+   "heard": "little wet squish",
+   "good": "compact juicy bounce",
+   "improve": "add faint sole contact"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "2c2b916a0ef5",
+   "marks": {
+    "recognise": 9.5,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
+ },
+ "EsYawn": {
+  "kind": "sound",
+  "brief": "one friendly, hopelessly tired yawn of a grown-up, 1.5 s. Comic",
+  "words": "a person yawning",
+  "kin": [
+   "a ghost wailing",
+   "a cow mooing",
+   "a person snoring"
+  ],
+  "like": "ProblemYawn",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "96280bc66949",
+   "mark": 8.7,
+   "marks": {
+    "recognise": 9.1,
+    "mood": 8.6,
+    "body": 8.4,
+    "shape": 8.8,
+    "clean": 8.5
+   },
+   "heard": "sleepy adult yawning",
+   "good": "warm vocal arc and airy finish",
+   "improve": "add a slight anticipatory inhale"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "96280bc66949",
+   "marks": {
+    "recognise": 3,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like a zombie groaning 60%, not like a person yawning"
+   ]
+  }
+ },
  "ExMiss": {
   "kind": "sound",
   "words": "a dry rubber stamp that fails with a squeak",
@@ -6769,6 +7710,683 @@
     "clean": 9.5
    },
    "faults": []
+  }
+ },
+ "FdBell": {
+  "kind": "sound",
+  "brief": "a fire alarm bell as large as two cars, beaten very fast by its hammer, warm and deep brass, 1.3 s, heard every second so its strokes join. Alarm, loud but not sharp",
+  "words": "a huge fire alarm bell ringing",
+  "kin": [
+   "a telephone ringing",
+   "a gong",
+   "an alarm beeping"
+  ],
+  "like": "RaceBell",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "1a8bcdb40315",
+   "mark": 7.2,
+   "marks": {
+    "recognise": 7.7,
+    "mood": 7.5,
+    "body": 6.3,
+    "shape": 7.4,
+    "clean": 7.1
+   },
+   "heard": "old mechanical fire bell",
+   "good": "convincing metallic vibration",
+   "improve": "add massive low brass sustain"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "1a8bcdb40315",
+   "marks": {
+    "recognise": 3,
+    "loud": 9.5,
+    "real": 9.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like metal crashing 96%, not like a huge fire alarm bell ringing"
+   ]
+  },
+  "limit": {
+   "stamp": "1a8bcdb40315",
+   "tries": 10,
+   "on": "2027-01-02"
+  }
+ },
+ "FdDrop": {
+  "kind": "sound",
+  "brief": "one single drop falls into a puddle in a silent hall, 0.4 s with a little echo. Oh no",
+  "words": "one water drop",
+  "kin": [
+   "a small metal click",
+   "bubbles"
+  ],
+  "like": "StTick",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "061e1e4e64df",
+   "mark": 8.3,
+   "marks": {
+    "recognise": 8.6,
+    "mood": 8.3,
+    "body": 7.8,
+    "shape": 8.1,
+    "clean": 8.5
+   },
+   "heard": "single rounded water droplet",
+   "good": "convincing liquid punctuation",
+   "improve": "extend delicate room reflection"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "061e1e4e64df",
+   "marks": {
+    "recognise": 9,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
+ },
+ "FdHand": {
+  "kind": "sound",
+  "brief": "a small brass hand bell is rung three times quickly, ding-a-ling, 0.9 s. Harmless, comes before a very big bell",
+  "words": "a small hand bell ringing",
+  "kin": [
+   "a telephone ringing",
+   "keys jingling"
+  ],
+  "like": "CallBell",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "1d10f7db8ab0",
+   "mark": 8.3,
+   "marks": {
+    "recognise": 8.5,
+    "mood": 8.5,
+    "body": 8.0,
+    "shape": 8.2,
+    "clean": 8.4
+   },
+   "heard": "little bicycle bell ringing",
+   "good": "lively overlapping metallic rings",
+   "improve": "distinguish the three strikes slightly better"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "1d10f7db8ab0",
+   "marks": {
+    "recognise": 9.5,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
+ },
+ "FdLast": {
+  "kind": "sound",
+  "brief": "the huge alarm bell falls off and hits the floor: one dull cracked bong, then it rocks twice, 1.6 s. Comic end",
+  "words": "a heavy bell dropped on the floor",
+  "kin": [
+   "a gong",
+   "metal crashing",
+   "a drum hit"
+  ],
+  "like": "GateBonk",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "dca64bc5753f",
+   "mark": 8.2,
+   "marks": {
+    "recognise": 8.3,
+    "mood": 8.5,
+    "body": 7.5,
+    "shape": 8.6,
+    "clean": 8.0
+   },
+   "heard": "heavy metal bell bouncing twice",
+   "good": "excellent comic diminishing rebounds",
+   "improve": "deepen initial collision, dull the bright ringing"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "dca64bc5753f",
+   "marks": {
+    "recognise": 9,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
+ },
+ "FdPipe": {
+  "kind": "sound",
+  "brief": "old water pipes push out of the ceiling one after the other: four hollow metal knocks with a rusty groan, 0.6 s. Something is coming",
+  "words": "metal pipes clanking",
+  "kin": [
+   "a door creaking",
+   "a drum hit",
+   "a chain rattling"
+  ],
+  "like": "StatueScrape",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "17055a66276c",
+   "mark": 6.9,
+   "marks": {
+    "recognise": 6.5,
+    "mood": 6.8,
+    "body": 6.7,
+    "shape": 7.0,
+    "clean": 7.5
+   },
+   "heard": "loose metal cookware rattling",
+   "good": "convincing metallic clatter",
+   "improve": "distinguish four extensions, add strained groan"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "17055a66276c",
+   "marks": {
+    "recognise": 3,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like a sword 56%, not like metal pipes clanking"
+   ]
+  },
+  "limit": {
+   "stamp": "17055a66276c",
+   "tries": 8,
+   "stopped": true,
+   "on": "2027-01-02"
+  }
+ },
+ "FdRain": {
+  "kind": "sound",
+  "brief": "ceiling sprinklers pour down in a hall: pressure hiss and heavy splashing on a hard floor, even, 2.3 s, heard every 1.9 s so it joins",
+  "words": "sprinklers raining indoors",
+  "kin": [
+   "rain",
+   "static noise",
+   "ocean waves"
+  ],
+  "like": "TideRush",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "afea3c0c1f84",
+   "mark": 8.0,
+   "marks": {
+    "recognise": 8.5,
+    "mood": 7.8,
+    "body": 8.1,
+    "shape": 8.0,
+    "clean": 7.8
+   },
+   "heard": "pressurized water spraying onto pavement",
+   "good": "dense continuous splash and hiss",
+   "improve": "add spacious hall reflections and scattered floor impacts"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "afea3c0c1f84",
+   "marks": {
+    "recognise": 3,
+    "loud": 9.5,
+    "real": 9.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like bubbles 77%, not like sprinklers raining indoors"
+   ]
+  }
+ },
+ "FdSlip": {
+  "kind": "sound",
+  "brief": "a small monster slips on a wet floor: a squeaky wet skid and a plop on its bottom, 0.9 s. Comic",
+  "words": "a squeaky slip and a wet fall",
+  "kin": [
+   "a duck quacking",
+   "water splashing"
+  ],
+  "like": "SlimeSplat",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "03bfc4ce96ed",
+   "mark": 8.5,
+   "marks": {
+    "recognise": 8.6,
+    "mood": 9.0,
+    "body": 8.0,
+    "shape": 8.8,
+    "clean": 8.2
+   },
+   "heard": "squeaky cartoon slip and heavy thud",
+   "good": "excellent comic timing",
+   "improve": "make the landing wetter and squishier"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "03bfc4ce96ed",
+   "marks": {
+    "recognise": 9,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
+ },
+ "FdSteam": {
+  "kind": "sound",
+  "brief": "water puts out a fire: a sharp hiss that gets soft and thin, 1.2 s. Tells: this fire is out",
+  "words": "water dousing a fire with a hiss",
+  "kin": [
+   "a snake hissing",
+   "static noise",
+   "a flamethrower"
+  ],
+  "like": "FuseHiss",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "25f901604b41",
+   "mark": 8.3,
+   "marks": {
+    "recognise": 8.5,
+    "mood": 8.0,
+    "body": 8.1,
+    "shape": 8.6,
+    "clean": 8.5
+   },
+   "heard": "water spraying hot metal",
+   "good": "convincing steam decay",
+   "improve": "add faint dying fire crackle"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "25f901604b41",
+   "marks": {
+    "recognise": 9,
+    "loud": 9.5,
+    "real": 9.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
+ },
+ "FdUmbrella": {
+  "kind": "sound",
+  "brief": "an umbrella pops open: a quick slide, cloth that snaps tight, 0.5 s. Comic, a monster takes one",
+  "words": "an umbrella opening",
+  "kin": [
+   "a balloon popping",
+   "a slap"
+  ],
+  "like": "ClownPop",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "dedba4e5e18a",
+   "mark": 8.1,
+   "marks": {
+    "recognise": 7.8,
+    "mood": 8.3,
+    "body": 7.7,
+    "shape": 8.5,
+    "clean": 8.3
+   },
+   "heard": "spring-loaded mechanism popping open",
+   "good": "quick slide and satisfying stop",
+   "improve": "broader fabric snap"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "dedba4e5e18a",
+   "marks": {
+    "recognise": 9,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
+ },
+ "FdlAsh": {
+  "kind": "sound",
+  "brief": "what is left of a wall or a paper ball falls down as warm ash: a soft crumbling puff with a few crackling embers, 0.9 s, quiet",
+  "words": "ash and embers crumbling down",
+  "kin": [
+   "rocks falling",
+   "rustling paper",
+   "fire crackling"
+  ],
+  "like": "NinjaSmoke",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "f6fa2bbcfa48",
+   "mark": 6.7,
+   "marks": {
+    "recognise": 6.1,
+    "mood": 6.3,
+    "body": 7.0,
+    "shape": 6.7,
+    "clean": 7.3
+   },
+   "heard": "rubble crashing through gravel",
+   "good": "granular texture",
+   "improve": "lighten rubble, let delicate crackles linger"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "f6fa2bbcfa48",
+   "marks": {
+    "recognise": 3,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like a rocket launch 100%, not like ash and embers crumbling down"
+   ]
+  },
+  "limit": {
+   "stamp": "f6fa2bbcfa48",
+   "tries": 8,
+   "stopped": true,
+   "on": "2027-01-02"
+  }
+ },
+ "FdlBeam": {
+  "kind": "sound",
+  "brief": "a beam made of glowing paper breaks loose: a tearing crack, a huge low blast and a rush that flies away, 1.6 s. Loudest hit of the game, epic but not painful",
+  "words": "a giant energy beam firing",
+  "kin": [
+   "an explosion",
+   "a cannon",
+   "thunder",
+   "a laser"
+  ],
+  "like": "SmashWall",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "c25a81b4a102",
+   "mark": 8.2,
+   "marks": {
+    "recognise": 8.0,
+    "mood": 8.5,
+    "body": 8.5,
+    "shape": 8.3,
+    "clean": 7.7
+   },
+   "heard": "heavy sci-fi weapon firing",
+   "good": "excellent blast and receding rush",
+   "improve": "add unmistakable ripping fibers"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "c25a81b4a102",
+   "marks": {
+    "recognise": 8,
+    "loud": 9.5,
+    "real": 9.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
+ },
+ "FdlCrumple": {
+  "kind": "sound",
+  "brief": "two sheets of paper are crumpled hard into a ball between two palms, 0.6 s. An ability starts",
+  "words": "crumpling a sheet of paper",
+  "kin": [
+   "fire crackling",
+   "plastic bag crinkling"
+  ],
+  "like": "ScrollPaper1",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "fd75bf095cb7",
+   "mark": 8.6,
+   "marks": {
+    "recognise": 9.2,
+    "mood": 8.3,
+    "body": 8.6,
+    "shape": 8.5,
+    "clean": 8.4
+   },
+   "heard": "stiff paper crushed by hand",
+   "good": "forceful compression and convincing creases",
+   "improve": "soften the last isolated clack"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "fd75bf095cb7",
+   "marks": {
+    "recognise": 9,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
+ },
+ "FdlLate": {
+  "kind": "sound",
+  "brief": "a big rubber stamp comes down on paper on a desk: thump and a short inky squelch, 0.45 s. Comic full stop of a huge ability",
+  "words": "a rubber stamp on paper",
+  "kin": [
+   "a drum hit",
+   "a door slamming"
+  ],
+  "like": "ContractStamp",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "8fba428be9e0",
+   "mark": 8.0,
+   "marks": {
+    "recognise": 7.8,
+    "mood": 8.4,
+    "body": 7.3,
+    "shape": 8.0,
+    "clean": 8.5
+   },
+   "heard": "wet rubber suction cup slapped down",
+   "good": "wonderfully silly squelch",
+   "improve": "deepen desk impact, retain rubber rebound"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "8fba428be9e0",
+   "marks": {
+    "recognise": 3,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like slime squishing 100%, not like a rubber stamp on paper"
+   ]
+  }
+ },
+ "FdlRoar": {
+  "kind": "sound",
+  "brief": "the stream of burning paper that follows: a broad fluttering roar like a storm in a paper mill, flickers and dies down in three jerks, 1.4 s. Lies below the blast",
+  "words": "a roaring torrent of fire and paper",
+  "kin": [
+   "a flamethrower",
+   "wind blowing",
+   "a rocket launch"
+  ],
+  "like": "ProblemLava",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "5d4cb850f4fa",
+   "mark": 7.4,
+   "marks": {
+    "recognise": 6.5,
+    "mood": 7.6,
+    "body": 8.0,
+    "shape": 7.3,
+    "clean": 7.4
+   },
+   "heard": "rolling explosion with rattling debris",
+   "good": "broad sustained turbulence",
+   "improve": "reduce explosive onset, reveal burning paper flickers"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "5d4cb850f4fa",
+   "marks": {
+    "recognise": 9.5,
+    "loud": 9.5,
+    "real": 9.5,
+    "clean": 9.5
+   },
+   "faults": []
+  },
+  "limit": {
+   "stamp": "5d4cb850f4fa",
+   "tries": 8,
+   "stopped": true,
+   "on": "2027-01-02"
+  }
+ },
+ "FdlStep": {
+  "kind": "sound",
+  "brief": "the ball of paper is squeezed tighter: one deep knock like a heart, with a crunch of pressed paper and a breath of air, 0.6 s, heard at 1, 2 and 3 s. Tells: one step stronger",
+  "words": "a deep thump with crunching paper",
+  "kin": [
+   "a bass drum",
+   "heavy footsteps",
+   "a door slamming"
+  ],
+  "like": "StSlam",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "54c89db8953e",
+   "mark": 7.5,
+   "marks": {
+    "recognise": 7.4,
+    "mood": 7.5,
+    "body": 7.3,
+    "shape": 7.6,
+    "clean": 7.7
+   },
+   "heard": "fist crushing a plastic bottle",
+   "good": "convincing compression",
+   "improve": "round out bass pulse, introduce papery friction"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "54c89db8953e",
+   "marks": {
+    "recognise": 3,
+    "loud": 9.5,
+    "real": 9.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like a gunshot 57%, not like a deep thump with crunching paper"
+   ]
+  },
+  "limit": {
+   "stamp": "54c89db8953e",
+   "tries": 8,
+   "stopped": true,
+   "on": "2027-01-02"
+  }
+ },
+ "FdlSuck": {
+  "kind": "sound",
+  "brief": "everything is drawn into the ball just before the blast: air and papers rush inwards, higher and faster, and cut off into silence, 0.3 s",
+  "words": "a fast reverse suction whoosh",
+  "kin": [
+   "a whoosh",
+   "wind blowing"
+  ],
+  "like": "TornadoFling",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "2d49a052a011",
+   "mark": 8.1,
+   "marks": {
+    "recognise": 8.3,
+    "mood": 8.0,
+    "body": 7.2,
+    "shape": 8.6,
+    "clean": 8.2
+   },
+   "heard": "quick reverse suction whoosh",
+   "good": "abrupt anticipatory cutoff",
+   "improve": "add accelerating individual paper flaps"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "2d49a052a011",
+   "marks": {
+    "recognise": 3,
+    "loud": 9.5,
+    "real": 8.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like a rocket launch 100%, not like a fast reverse suction whoosh"
+   ]
   }
  },
  "FileClose": {
@@ -8619,6 +10237,307 @@
    "faults": []
   }
  },
+ "GuBump": {
+  "kind": "sound",
+  "brief": "something heavy knocks from below against the floor: one deep hollow knock that shakes the tiles, 0.5 s, heard three times, each harder. Warning: step aside or up",
+  "words": "a heavy knock under the floor",
+  "kin": [
+   "an explosion",
+   "heavy footsteps"
+  ],
+  "like": "GateBonk",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "a3170f58e4ed",
+   "mark": 8.1,
+   "marks": {
+    "recognise": 8.3,
+    "mood": 8.3,
+    "body": 8.2,
+    "shape": 8.0,
+    "clean": 7.8
+   },
+   "heard": "heavy blow beneath loose boards",
+   "good": "ominous depth and movement",
+   "improve": "tighten loose debris tail"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "a3170f58e4ed",
+   "marks": {
+    "recognise": 3,
+    "loud": 9.5,
+    "real": 8.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like a cannon 95%, not like a heavy knock under the floor"
+   ]
+  }
+ },
+ "GuBurst": {
+  "kind": "sound",
+  "brief": "a lift breaks up through the floor: concrete bursts, tiles fly, and steel machinery rushes upwards, 1.6 s. The big hit",
+  "words": "an elevator bursting through concrete",
+  "kin": [
+   "an explosion",
+   "a car horn",
+   "thunder"
+  ],
+  "like": "TornadoFling",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "c9d7bf99bb18",
+   "mark": 8.0,
+   "marks": {
+    "recognise": 8.0,
+    "mood": 8.3,
+    "body": 8.2,
+    "shape": 8.0,
+    "clean": 7.7
+   },
+   "heard": "machinery smashing through glass and metal",
+   "good": "layered destructive impact",
+   "improve": "heavier concrete fracture, stronger upward acceleration"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "c9d7bf99bb18",
+   "marks": {
+    "recognise": 8,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
+ },
+ "GuDing": {
+  "kind": "sound",
+  "brief": "the bell of an old hotel lift: one clear warm ding, 1 s. Hm?",
+  "words": "an elevator bell ding",
+  "kin": [
+   "a telephone ringing",
+   "a clock ticking",
+   "a gong"
+  ],
+  "like": "SurpriseChime",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "b6ec0faf17c9",
+   "mark": 8.0,
+   "marks": {
+    "recognise": 8.2,
+    "mood": 7.6,
+    "body": 7.8,
+    "shape": 7.9,
+    "clean": 8.5
+   },
+   "heard": "hotel reception bell",
+   "good": "convincing sustained metal ring",
+   "improve": "warmer fundamental, gentler decay"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "b6ec0faf17c9",
+   "marks": {
+    "recognise": 3,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like metal crashing 71%, not like an elevator bell ding"
+   ]
+  }
+ },
+ "GuDown": {
+  "kind": "sound",
+  "brief": "an old scissor lift sinks with two jerks: hydraulic hiss and a tired metal groan, lower and lower, 1.1 s",
+  "words": "a hydraulic lift lowering",
+  "kin": [
+   "a door creaking",
+   "a train"
+  ],
+  "like": "StatueScrape",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "69678aa6c202",
+   "mark": 7.2,
+   "marks": {
+    "recognise": 6.7,
+    "mood": 7.8,
+    "body": 6.7,
+    "shape": 7.4,
+    "clean": 7.3
+   },
+   "heard": "a machine wheezing twice",
+   "good": "amusing exhausted character",
+   "improve": "ground the tonal wheeze with heavier mechanical friction"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "69678aa6c202",
+   "marks": {
+    "recognise": 9,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  },
+  "limit": {
+   "stamp": "69678aa6c202",
+   "tries": 10,
+   "on": "2027-01-02"
+  }
+ },
+ "GuMusic": {
+  "kind": "sound",
+  "brief": "very soft cheap lift music: a slow bossa nova with a vibraphone and a soft bass, friendly and bored, 6.4 s, ends gently. Plays while monsters roar below",
+  "words": "calm elevator music",
+  "kin": [
+   "a piano",
+   "a telephone ringing"
+  ],
+  "like": "SaucerHum",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "27fe000a4a3b",
+   "mark": 8.1,
+   "marks": {
+    "recognise": 8.1,
+    "mood": 8.4,
+    "body": 7.4,
+    "shape": 8.0,
+    "clean": 8.8
+   },
+   "heard": "cheerful synthetic elevator jazz",
+   "good": "gently comic phrasing",
+   "improve": "rounder mallet attacks, subtler percussion"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "27fe000a4a3b",
+   "marks": {
+    "recognise": 3,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like a flute 99%, not like calm elevator music"
+   ]
+  }
+ },
+ "GuStop": {
+  "kind": "sound",
+  "brief": "the lift stops far too hard: a steel clank, a spring that bounces and gates that rattle open, 1 s. Comic",
+  "words": "a metal elevator cage jolting to a stop",
+  "kin": [
+   "a chain rattling",
+   "a gunshot"
+  ],
+  "like": "StSlam",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "6d974dabcd72",
+   "mark": 7.8,
+   "marks": {
+    "recognise": 7.3,
+    "mood": 7.6,
+    "body": 8.0,
+    "shape": 7.8,
+    "clean": 8.1
+   },
+   "heard": "heavy sliding door banging shut",
+   "good": "convincing mechanical rebound",
+   "improve": "exaggerate spring bounce and gate chatter"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "6d974dabcd72",
+   "marks": {
+    "recognise": 3,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like a cannon 98%, not like a metal elevator cage jolting to a stop"
+   ]
+  },
+  "limit": {
+   "stamp": "6d974dabcd72",
+   "tries": 9,
+   "stopped": true,
+   "on": "2027-01-02"
+  }
+ },
+ "GuTile": {
+  "kind": "sound",
+  "brief": "one floor tile lands and lies there: a dry stone clack with a short rattle, 0.4 s",
+  "words": "a stone tile dropped",
+  "kin": [
+   "glass breaking",
+   "a small metal click"
+  ],
+  "like": "LootThud",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "b70766f55d88",
+   "mark": 7.5,
+   "marks": {
+    "recognise": 7.3,
+    "mood": 7.1,
+    "body": 7.2,
+    "shape": 7.8,
+    "clean": 8.3
+   },
+   "heard": "heavy ceramic piece rocking flat",
+   "good": "convincing secondary contact",
+   "improve": "sharpen stone attack, add a tiny uneven rattle"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "b70766f55d88",
+   "marks": {
+    "recognise": 3,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like a drum hit 100%, not like a stone tile dropped"
+   ]
+  },
+  "limit": {
+   "stamp": "b70766f55d88",
+   "tries": 10,
+   "on": "2027-01-02"
+  }
+ },
  "GuestCough": {
   "kind": "sound",
   "words": "a person coughing",
@@ -8652,6 +10571,223 @@
    "heard": "muffled man coughing and clearing his throat / man coughing hard nearby / man coughing in a reverberant room",
    "good": "believable enclosed distance",
    "improve": "slightly soften direct throat detail // filter direct sound through a door // increase door occlusion rather than room echo"
+  }
+ },
+ "HhBurst": {
+  "kind": "sound",
+  "brief": "a hundred pen strokes land in the same instant: one huge wet slash of ink with a deep thump below and the floor breaking up, 1.4 s. The big hit of the game's hero ability, funny and grand, no blade",
+  "words": "a giant ink brush stroke slashing with a deep boom",
+  "kin": [
+   "an explosion",
+   "a sword",
+   "a gunshot",
+   "thunder"
+  ],
+  "like": "TornadoFling",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "f7fa265ede8c",
+   "mark": 7.9,
+   "marks": {
+    "recognise": 7.0,
+    "mood": 7.6,
+    "body": 8.6,
+    "shape": 8.2,
+    "clean": 8.0
+   },
+   "heard": "explosive magical ground strike",
+   "good": "powerful layered crunch",
+   "improve": "foreground wet ink and soften weapon-like attack"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "f7fa265ede8c",
+   "marks": {
+    "recognise": 8,
+    "loud": 9.5,
+    "real": 9.5,
+    "clean": 9.5
+   },
+   "faults": []
+  },
+  "limit": {
+   "stamp": "f7fa265ede8c",
+   "tries": 9,
+   "stopped": true,
+   "on": "2027-01-02"
+  }
+ },
+ "HhCap": {
+  "kind": "sound",
+  "brief": "the cap comes off a good pen: a tight little squeak and a clear plastic pop, close, 0.25 s. The quiet start of a big ability",
+  "words": "a pen cap pulled off",
+  "kin": [
+   "a balloon popping",
+   "a small metal click"
+  ],
+  "like": "TypeBack",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "dc1dcb32f831",
+   "mark": 8.3,
+   "marks": {
+    "recognise": 8.5,
+    "mood": 8.1,
+    "body": 8.0,
+    "shape": 8.3,
+    "clean": 8.4
+   },
+   "heard": "plastic cap pulled free",
+   "good": "convincing release and secondary click",
+   "improve": "slightly emphasize initial friction"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "dc1dcb32f831",
+   "marks": {
+    "recognise": 6,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like biting and chewing 98%, not like a pen cap pulled off"
+   ]
+  }
+ },
+ "HhClick": {
+  "kind": "sound",
+  "brief": "the cap goes back onto a pen in complete silence: one crisp, satisfying, final click with a tiny ring, 0.4 s. At this click everything happens",
+  "words": "a pen cap clicking shut",
+  "kin": [
+   "a door slamming",
+   "a gunshot"
+  ],
+  "like": "SwClick",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "2b78501ae389",
+   "mark": 8.4,
+   "marks": {
+    "recognise": 8.1,
+    "mood": 8.4,
+    "body": 8.0,
+    "shape": 8.7,
+    "clean": 9.0
+   },
+   "heard": "metal latch snapping shut",
+   "good": "decisive, lovely little ping",
+   "improve": "add plastic cap friction"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "2b78501ae389",
+   "marks": {
+    "recognise": 3,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like a small metal click 100%, not like a pen cap clicking shut"
+   ]
+  }
+ },
+ "HhDash": {
+  "kind": "sound",
+  "brief": "somebody is there and gone again: one very short stroke of a pen nib through the air, a thin sharp paper-and-ink swish, 0.25 s, heard six times in a row",
+  "words": "a quick thin swish",
+  "kin": [
+   "a sword",
+   "a slap",
+   "rustling paper"
+  ],
+  "like": "NinjaSmoke",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "6716c3af3262",
+   "mark": 7.9,
+   "marks": {
+    "recognise": 7.5,
+    "mood": 7.8,
+    "body": 7.4,
+    "shape": 8.4,
+    "clean": 8.5
+   },
+   "heard": "short brush flick",
+   "good": "crisp textured swish",
+   "improve": "introduce subtle wet scratch for identity"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "6716c3af3262",
+   "marks": {
+    "recognise": 9,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  },
+  "limit": {
+   "stamp": "6716c3af3262",
+   "tries": 9,
+   "stopped": true,
+   "on": "2027-01-02"
+  }
+ },
+ "HhRain": {
+  "kind": "sound",
+  "brief": "fat drops of ink and torn forms come down after the hit: ten or twelve soft wet splats, quick at first and then single ones, 1.3 s. Comic afterthought",
+  "words": "drops of ink splatting on the floor",
+  "kin": [
+   "rain",
+   "water splashing",
+   "a slap"
+  ],
+  "like": "SlimeSplat",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "0b85b2360730",
+   "mark": 8.1,
+   "marks": {
+    "recognise": 8.1,
+    "mood": 8.8,
+    "body": 7.9,
+    "shape": 7.4,
+    "clean": 8.1
+   },
+   "heard": "handful of jelly blobs bouncing down",
+   "good": "delightful rounded wet pops",
+   "improve": "extend spacing toward isolated final drops"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "0b85b2360730",
+   "marks": {
+    "recognise": 3,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like slime squishing 100%, not like drops of ink splatting on the floor"
+   ]
   }
  },
  "Hospital": {
@@ -10189,6 +12325,342 @@
    "improve": "add subtle harmonic movement to the steady buzz"
   }
  },
+ "LbBurst": {
+  "kind": "sound",
+  "brief": "a great dome of glass is sucked in for a blink and then bursts outwards, a bright shower of panes and a soft low push of air, 1.5 s. Time runs again",
+  "words": "a big glass dome shattering",
+  "kin": [
+   "glass breaking",
+   "an explosion",
+   "metal crashing"
+  ],
+  "like": "FilmTear",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "3c01e683840e",
+   "mark": 8.0,
+   "marks": {
+    "recognise": 8.3,
+    "mood": 8.2,
+    "body": 7.6,
+    "shape": 8.2,
+    "clean": 7.8
+   },
+   "heard": "magical whoosh into breaking glass",
+   "good": "clear anticipation and release",
+   "improve": "deepen air push and sustain shard decay"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "3c01e683840e",
+   "marks": {
+    "recognise": 7,
+    "loud": 9.5,
+    "real": 9.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like a whoosh 77%, not like a big glass dome shattering"
+   ]
+  }
+ },
+ "LbCrack": {
+  "kind": "sound",
+  "brief": "a dome of leaded glass begins to give way: three or four growing cracks, creaking glass under tension, nothing falls yet, 0.9 s. Warning, the break is nearly over",
+  "words": "thick glass cracking slowly",
+  "kin": [
+   "glass breaking",
+   "wood breaking",
+   "fire crackling"
+  ],
+  "like": "FlaskSmash",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "3e6558c92ef9",
+   "mark": 6.1,
+   "marks": {
+    "recognise": 5.1,
+    "mood": 6.2,
+    "body": 6.5,
+    "shape": 5.9,
+    "clean": 7.6
+   },
+   "heard": "metal latch breaking with glass tinkling",
+   "good": "brittle high detail",
+   "improve": "remove falling fragments and build sustained tension"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "3e6558c92ef9",
+   "marks": {
+    "recognise": 3,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like a cannon 90%, not like thick glass cracking slowly"
+   ]
+  },
+  "limit": {
+   "stamp": "3e6558c92ef9",
+   "tries": 8,
+   "stopped": true,
+   "on": "2027-01-02"
+  }
+ },
+ "LbFreeze": {
+  "kind": "sound",
+  "brief": "everything round you freezes at once: a fast sweep outwards that turns into thin ice and glass setting hard, and ends in stillness, 1.3 s. Magic and cool, no explosion",
+  "words": "everything freezing to ice and glass",
+  "kin": [
+   "glass breaking",
+   "a whoosh",
+   "wind blowing"
+  ],
+  "like": "MirrorTurn",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "240cf8922066",
+   "mark": 8.0,
+   "marks": {
+    "recognise": 7.5,
+    "mood": 8.4,
+    "body": 8.0,
+    "shape": 8.0,
+    "clean": 7.9
+   },
+   "heard": "magical shield forming with metallic chimes",
+   "good": "sparkling layered transformation",
+   "improve": "replace metallic clang with finer ice setting"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "240cf8922066",
+   "marks": {
+    "recognise": 9.5,
+    "loud": 9.5,
+    "real": 9.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
+ },
+ "LbGong": {
+  "kind": "sound",
+  "brief": "a clock tower strikes noon once: one enormous deep brass gong, close, round and friendly, with a long warm tail, 2.6 s. The big hit of an ability that stops time",
+  "words": "a huge gong struck once",
+  "kin": [
+   "a bell ringing",
+   "metal crashing",
+   "a piano"
+  ],
+  "like": "GateBonk",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "e7ffc6b29703",
+   "mark": 8.2,
+   "marks": {
+    "recognise": 8.1,
+    "mood": 7.3,
+    "body": 8.4,
+    "shape": 8.3,
+    "clean": 8.7
+   },
+   "heard": "deep resonant temple gong",
+   "good": "rich blooming resonance",
+   "improve": "brighter brass strike, warmer and less ominous decay"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "e7ffc6b29703",
+   "marks": {
+    "recognise": 9,
+    "loud": 9.5,
+    "real": 9.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
+ },
+ "LbHum": {
+  "kind": "sound",
+  "brief": "time stands still: a quiet, airy glass tone that floats, very slow shimmer, no tune, 5 s. Background below everything, peaceful and strange",
+  "words": "a soft floating glass drone",
+  "kin": [
+   "a machine humming",
+   "an insect buzzing",
+   "a synthesizer chord"
+  ],
+  "like": "SaucerHum",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "34bb98124dab",
+   "mark": 8.3,
+   "marks": {
+    "recognise": 8.5,
+    "mood": 8.2,
+    "body": 8.0,
+    "shape": 8.3,
+    "clean": 8.6
+   },
+   "heard": "an eerie sustained glass harmonica",
+   "good": "suspended shimmering stillness",
+   "improve": "soften the ominous harmonic tension slightly"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "34bb98124dab",
+   "marks": {
+    "recognise": 9.5,
+    "loud": 9.5,
+    "real": 9.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
+ },
+ "LbMunch": {
+  "kind": "sound",
+  "brief": "one person takes one surprised bite of a crisp sandwich and chews twice, 0.8 s. Comic",
+  "words": "a bite of a crunchy sandwich",
+  "kin": [
+   "slime squishing",
+   "rustling paper",
+   "wood breaking"
+  ],
+  "like": "SlimeSquish",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "8db1957a048b",
+   "mark": 8.1,
+   "marks": {
+    "recognise": 8.5,
+    "mood": 8.3,
+    "body": 7.9,
+    "shape": 8.2,
+    "clean": 7.8
+   },
+   "heard": "someone biting and chewing something crunchy",
+   "good": "convincing mouth movement",
+   "improve": "tame abrasive first crunch"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "8db1957a048b",
+   "marks": {
+    "recognise": 6,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like biting and chewing 98%, not like a bite of a crunchy sandwich"
+   ]
+  }
+ },
+ "LbTick": {
+  "kind": "sound",
+  "brief": "one tick of a big brass pocket watch close to the ear, tick and a tiny metal after-ring, 0.25 s, heard once a second. Counts the time down, calm",
+  "words": "a pocket watch ticking once",
+  "kin": [
+   "a small metal click",
+   "water dripping"
+  ],
+  "like": "PencilTick1",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "6547fe75c7c7",
+   "mark": 7.8,
+   "marks": {
+    "recognise": 7.6,
+    "mood": 7.8,
+    "body": 7.1,
+    "shape": 7.8,
+    "clean": 8.5
+   },
+   "heard": "small metallic switch clicking",
+   "good": "precise bright tick",
+   "improve": "extend brass after-ring slightly"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "6547fe75c7c7",
+   "marks": {
+    "recognise": 9.5,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  },
+  "limit": {
+   "stamp": "6547fe75c7c7",
+   "tries": 10,
+   "on": "2027-01-02"
+  }
+ },
+ "LbWind": {
+  "kind": "sound",
+  "brief": "cog wheels of a brass pocket watch wound up fast, ratchet clicks that come faster and faster with a rising whirr and a few papers drawn in, 1.1 s, stops dead. Something big is about to happen",
+  "words": "winding up a clockwork faster and faster",
+  "kin": [
+   "a machine humming",
+   "keys jingling",
+   "a helicopter"
+  ],
+  "like": "ScrollPaper1",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "3dd06e44c6eb",
+   "mark": 8.0,
+   "marks": {
+    "recognise": 8.2,
+    "mood": 8.1,
+    "body": 7.6,
+    "shape": 8.0,
+    "clean": 8.1
+   },
+   "heard": "clockwork ratchet spinning up",
+   "good": "convincing mechanical acceleration",
+   "improve": "distinguish paper flutter from the metallic buzz"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "3dd06e44c6eb",
+   "marks": {
+    "recognise": 9,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
+ },
  "LevelUp": {
   "kind": "sound",
   "words": "a cheerful level up jingle",
@@ -11221,6 +13693,345 @@
    ]
   }
  },
+ "MgClank": {
+  "kind": "sound",
+  "brief": "a fork or a pan sticks to the magnet: one short bright clank of kitchen metal, 0.35 s, heard many times",
+  "words": "a metal pan clank",
+  "kin": [
+   "a bell ringing",
+   "a sword",
+   "a gunshot"
+  ],
+  "like": "SmashCans",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "4ec9b7194dbc",
+   "mark": 8.4,
+   "marks": {
+    "recognise": 8.7,
+    "mood": 8.1,
+    "body": 8.3,
+    "shape": 8.4,
+    "clean": 8.6
+   },
+   "heard": "pan struck with a utensil",
+   "good": "satisfying hollow metallic bite",
+   "improve": "soften sharpest transient for repeated use"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "4ec9b7194dbc",
+   "marks": {
+    "recognise": 9,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
+ },
+ "MgDrag": {
+  "kind": "sound",
+  "brief": "a suit of armour is dragged on its heels over a stone floor: a short iron scrape, 0.6 s, heard three times",
+  "words": "heavy metal scraping on stone",
+  "kin": [
+   "a sword",
+   "a door creaking"
+  ],
+  "like": "StatueScrape",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "904d8a08d6b7",
+   "mark": 7.6,
+   "marks": {
+    "recognise": 7.9,
+    "mood": 7.5,
+    "body": 8.0,
+    "shape": 7.3,
+    "clean": 7.1
+   },
+   "heard": "rusty metal gate dragging",
+   "good": "distinct iron friction",
+   "improve": "add loose armour rattling"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "904d8a08d6b7",
+   "marks": {
+    "recognise": 3,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like steam hissing 99%, not like heavy metal scraping on stone"
+   ]
+  },
+  "limit": {
+   "stamp": "904d8a08d6b7",
+   "tries": 10,
+   "on": "2027-01-02"
+  }
+ },
+ "MgDrop": {
+  "kind": "sound",
+  "brief": "all the cutlery falls off at once: a handful of forks, spoons and one pan clatter on the floor, 1.1 s. Comic",
+  "words": "a handful of cutlery dropped on the floor",
+  "kin": [
+   "keys jingling",
+   "glass breaking",
+   "a chain rattling"
+  ],
+  "like": "SmashCans",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "881ab38431e4",
+   "mark": 8.0,
+   "marks": {
+    "recognise": 8.1,
+    "mood": 8.2,
+    "body": 7.8,
+    "shape": 7.9,
+    "clean": 7.9
+   },
+   "heard": "several pans tumbling together",
+   "good": "funny uneven ringing impacts",
+   "improve": "add finer cutlery scattering after the crash"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "881ab38431e4",
+   "marks": {
+    "recognise": 9.5,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
+ },
+ "MgHum": {
+  "kind": "sound",
+  "brief": "a huge horseshoe magnet switches itself on: a deep electric hum that swells and trembles, 2.7 s, then fades. It has a warm throb",
+  "words": "a deep electromagnetic hum",
+  "kin": [
+   "a car engine revving",
+   "an insect buzzing",
+   "a fan"
+  ],
+  "like": "MirrorTurn",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "03c342a07c00",
+   "mark": 8.1,
+   "marks": {
+    "recognise": 7.5,
+    "mood": 8.2,
+    "body": 7.4,
+    "shape": 8.4,
+    "clean": 9.0
+   },
+   "heard": "pulsing science-fiction energy field",
+   "good": "warm hypnotic swell and decay",
+   "improve": "add subtle electrical buzz and physical vibration"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "03c342a07c00",
+   "marks": {
+    "recognise": 3,
+    "loud": 9.5,
+    "real": 9.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like a synthesizer chord 100%, not like a deep electromagnetic hum"
+   ]
+  }
+ },
+ "MgOff": {
+  "kind": "sound",
+  "brief": "the magnet is switched off: a heavy switch clunk and the hum sinks away, 0.6 s",
+  "words": "an electric hum powering down",
+  "kin": [
+   "a car engine revving",
+   "a door slamming"
+  ],
+  "like": "SwitchOn",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "db6670ce1075",
+   "mark": 8.2,
+   "marks": {
+    "recognise": 8.2,
+    "mood": 8.3,
+    "body": 7.6,
+    "shape": 8.5,
+    "clean": 8.6
+   },
+   "heard": "cartoon machine powering down",
+   "good": "expressive downward pitch sweep",
+   "improve": "add tactile switch contact before the sweep"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "db6670ce1075",
+   "marks": {
+    "recognise": 3,
+    "loud": 8.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like a trombone 37%, not like an electric hum powering down"
+   ]
+  }
+ },
+ "MgPop": {
+  "kind": "sound",
+  "brief": "a magnet as large as a person pops out of a trouser pocket: a fat cork pop and a short cartoon swell, 0.45 s. Comic",
+  "words": "a big cork pop",
+  "kin": [
+   "a balloon popping",
+   "a gunshot"
+  ],
+  "like": "ClownPop",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "2e72e61f2748",
+   "mark": 8.5,
+   "marks": {
+    "recognise": 8.5,
+    "mood": 8.9,
+    "body": 8.2,
+    "shape": 8.6,
+    "clean": 8.5
+   },
+   "heard": "oversized cartoon suction pop",
+   "good": "wonderfully rubbery release and weight",
+   "improve": "sharpen initial cork crack slightly"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "2e72e61f2748",
+   "marks": {
+    "recognise": 3,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like bubbles 100%, not like a big cork pop"
+   ]
+  }
+ },
+ "MgPull": {
+  "kind": "sound",
+  "brief": "the magnet pulls at the whole room: a deep wump inwards and a humming rush with iron filings, 1.2 s. The big hit",
+  "words": "a deep magnetic pulse pulling inwards",
+  "kin": [
+   "an explosion",
+   "a whoosh",
+   "a bass drum"
+  ],
+  "like": "TornadoFling",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "735bd9f8138d",
+   "mark": 7.6,
+   "marks": {
+    "recognise": 6.9,
+    "mood": 8.0,
+    "body": 7.7,
+    "shape": 7.8,
+    "clean": 7.5
+   },
+   "heard": "sci-fi tractor beam with bubbling liquid",
+   "good": "animated magnetic energy",
+   "improve": "replace watery warble with iron chatter"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "735bd9f8138d",
+   "marks": {
+    "recognise": 6,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like bubbles 96%, not like a deep magnetic pulse pulling inwards"
+   ]
+  },
+  "limit": {
+   "stamp": "735bd9f8138d",
+   "tries": 8,
+   "stopped": true,
+   "on": "2027-01-02"
+  }
+ },
+ "MgTing": {
+  "kind": "sound",
+  "brief": "a teaspoon that was late lands on a helmet: one bright little ting with a short spin, 0.6 s. Comic end",
+  "words": "a teaspoon hitting a helmet",
+  "kin": [
+   "a bell ringing",
+   "a synthesizer chord"
+  ],
+  "like": "OfferChime",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "f0c2ee69f150",
+   "mark": 8.0,
+   "marks": {
+    "recognise": 8.1,
+    "mood": 8.3,
+    "body": 7.8,
+    "shape": 7.6,
+    "clean": 8.0
+   },
+   "heard": "spoon bouncing against a metal bowl",
+   "good": "delightful pitched bounce",
+   "improve": "shorten second impact into a spinning trill"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "f0c2ee69f150",
+   "marks": {
+    "recognise": 3,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like glass breaking 100%, not like a teaspoon hitting a helmet"
+   ]
+  }
+ },
  "MirrorTurn": {
   "kind": "sound",
   "brief": "a heavy stone turntable turning a quarter: one short scrape of stone that stops dead",
@@ -11797,6 +14608,259 @@
    "improve": "add a brief spinning flutter and blade vibration"
   }
  },
+ "NoFall": {
+  "kind": "sound",
+  "brief": "a life-sized cardboard man tips over and slaps flat on the floor: a little flutter, then a light hollow slap, 0.6 s. Comic",
+  "words": "a sheet of cardboard falling flat",
+  "kin": [
+   "a door slamming",
+   "a gunshot"
+  ],
+  "like": "PageFlip2",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "2df3b335a615",
+   "mark": 8.0,
+   "marks": {
+    "recognise": 8.0,
+    "mood": 8.1,
+    "body": 7.6,
+    "shape": 8.3,
+    "clean": 8.0
+   },
+   "heard": "lightweight board flopping down",
+   "good": "convincing flutter into hollow impact",
+   "improve": "slightly more cardboard flex"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "2df3b335a615",
+   "marks": {
+    "recognise": 9,
+    "loud": 9.5,
+    "real": 9.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
+ },
+ "NoFold": {
+  "kind": "sound",
+  "brief": "six stiff paper leaves as tall as a person shoot up and slam shut one after the other, getting faster, 0.5 s. Breath before a jump",
+  "words": "big paper sheets folding shut fast",
+  "kin": [
+   "a slap",
+   "light footsteps"
+  ],
+  "like": "ScrollPaper1",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "d41c05cfc86d",
+   "mark": 7.3,
+   "marks": {
+    "recognise": 6.8,
+    "mood": 7.7,
+    "body": 6.7,
+    "shape": 7.8,
+    "clean": 7.4
+   },
+   "heard": "accelerating hollow wingbeats",
+   "good": "convincing gathering momentum",
+   "improve": "add stiff paper cracks"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "d41c05cfc86d",
+   "marks": {
+    "recognise": 3,
+    "loud": 8.5,
+    "real": 9.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like a whoosh 100%, not like big paper sheets folding shut fast"
+   ]
+  },
+  "limit": {
+   "stamp": "d41c05cfc86d",
+   "tries": 8,
+   "stopped": true,
+   "on": "2027-01-02"
+  }
+ },
+ "NoLand": {
+  "kind": "sound",
+  "brief": "somebody bursts out of a paper bud: a papery pop, leaves spring open and flutter, 0.7 s. Hello again",
+  "words": "a big paper flower popping open",
+  "kin": [
+   "a balloon popping",
+   "a small bird chirping"
+  ],
+  "like": "LootThud",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "5f38bb0300ad",
+   "mark": 7.9,
+   "marks": {
+    "recognise": 8.0,
+    "mood": 8.2,
+    "body": 7.4,
+    "shape": 8.0,
+    "clean": 7.8
+   },
+   "heard": "cork popping through crumpled paper",
+   "good": "playful pop and textured release",
+   "improve": "give opening leaves more breadth"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "5f38bb0300ad",
+   "marks": {
+    "recognise": 8,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  },
+  "limit": {
+   "stamp": "5f38bb0300ad",
+   "tries": 6,
+   "stopped": true,
+   "on": "2027-01-02"
+  }
+ },
+ "NoPeel": {
+  "kind": "sound",
+  "brief": "a sticky note is peeled off: a short thin tacky rip, 0.35 s",
+  "words": "peeling off a sticky note",
+  "kin": [
+   "rustling paper",
+   "a sword"
+  ],
+  "like": "PageFlip3",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "a5d1a99a0cfc",
+   "mark": 8.1,
+   "marks": {
+    "recognise": 8.4,
+    "mood": 7.9,
+    "body": 8.0,
+    "shape": 8.3,
+    "clean": 8.1
+   },
+   "heard": "small strip of tape peeling",
+   "good": "precise adhesive texture",
+   "improve": "lighter final release"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "a5d1a99a0cfc",
+   "marks": {
+    "recognise": 9,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
+ },
+ "NoRip": {
+  "kind": "sound",
+  "brief": "a streak of paper rips through the whole hall: one long, strong, fast tear that flies away, 0.6 s. The big hit",
+  "words": "a long fast paper rip",
+  "kin": [
+   "a whoosh",
+   "static noise"
+  ],
+  "like": "ErrorRip",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "da60b9220f15",
+   "mark": 7.7,
+   "marks": {
+    "recognise": 7.8,
+    "mood": 8.0,
+    "body": 7.7,
+    "shape": 7.7,
+    "clean": 7.3
+   },
+   "heard": "sharp fabric tear flying past",
+   "good": "convincing forward motion",
+   "improve": "add finer paper fibres and longer recession"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "da60b9220f15",
+   "marks": {
+    "recognise": 9,
+    "loud": 8.5,
+    "real": 9.5,
+    "clean": 9.5
+   },
+   "faults": []
+  },
+  "limit": {
+   "stamp": "da60b9220f15",
+   "tries": 10,
+   "on": "2027-01-02"
+  }
+ },
+ "NoSlap": {
+  "kind": "sound",
+  "brief": "a paper note is slapped onto a wall with a flat hand: light crisp smack, a bit sticky, 0.3 s. Mine",
+  "words": "a paper note slapped on a wall",
+  "kin": [
+   "a slap",
+   "a gunshot"
+  ],
+  "like": "SlimeSquish",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "c2ef52d6cffa",
+   "mark": 8.0,
+   "marks": {
+    "recognise": 8.0,
+    "mood": 8.1,
+    "body": 7.7,
+    "shape": 8.2,
+    "clean": 7.8
+   },
+   "heard": "sharp hand slap with a crackle",
+   "good": "satisfying flat contact",
+   "improve": "finer adhesive detail"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "c2ef52d6cffa",
+   "marks": {
+    "recognise": 9.5,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
+ },
  "NoobHello1": {
   "kind": "sound",
   "words": "a cheerful mumbled hello of a funny little character, no real words",
@@ -11903,6 +14967,371 @@
     "clean": 9.5
    },
    "faults": []
+  }
+ },
+ "NsRip": {
+  "kind": "sound",
+  "brief": "the staple jumps out and the shadow snaps back: a metal ping, a rip and an elastic snap, 0.6 s. Comic",
+  "words": "an elastic snapping back with a metal ping",
+  "kin": [
+   "rustling paper",
+   "a sword"
+  ],
+  "like": "StSnap",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "da3f5dace364",
+   "mark": 7.9,
+   "marks": {
+    "recognise": 7.5,
+    "mood": 8.7,
+    "body": 7.6,
+    "shape": 8.1,
+    "clean": 7.8
+   },
+   "heard": "bell, zipper and cartoon punch",
+   "good": "excellent comic sequence",
+   "improve": "give final snap more elastic recoil"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "da3f5dace364",
+   "marks": {
+    "recognise": 3,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like steam hissing 90%, not like an elastic snapping back with a metal ping"
+   ]
+  },
+  "limit": {
+   "stamp": "da3f5dace364",
+   "tries": 6,
+   "stopped": true,
+   "on": "2027-01-02"
+  }
+ },
+ "NsSlap": {
+  "kind": "sound",
+  "brief": "a heavy old paper scroll is slapped on the floor with a flat hand: a broad papery smack with a dull floor below, 0.5 s. The start of a forbidden scroll",
+  "words": "a heavy book slapped on the floor",
+  "kin": [
+   "a slap",
+   "a gunshot",
+   "a door slamming"
+  ],
+  "like": "BoSlap",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "f847771fc5e7",
+   "mark": 7.9,
+   "marks": {
+    "recognise": 8.3,
+    "mood": 7.7,
+    "body": 8.0,
+    "shape": 8.0,
+    "clean": 7.7
+   },
+   "heard": "book slapped down with loose pages",
+   "good": "broad impact and crisp settling",
+   "improve": "add slight scroll rebound"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "f847771fc5e7",
+   "marks": {
+    "recognise": 9.5,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  },
+  "limit": {
+   "stamp": "f847771fc5e7",
+   "tries": 10,
+   "on": "2027-01-02"
+  }
+ },
+ "NsStaple": {
+  "kind": "sound",
+  "brief": "a staple as big as a door is hammered into a stone floor: heavy steel chunk with a stapler's double click and a short low ring, 0.7 s, heard a dozen times. Hits nobody",
+  "words": "a giant stapler slamming metal into stone",
+  "kin": [
+   "a door slamming",
+   "a gunshot",
+   "metal crashing"
+  ],
+  "like": "StSlam",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "bcec98db995d",
+   "mark": 7.8,
+   "marks": {
+    "recognise": 7.6,
+    "mood": 7.5,
+    "body": 8.0,
+    "shape": 7.8,
+    "clean": 8.2
+   },
+   "heard": "heavy metal bolt locking",
+   "good": "substantial mechanical clunk and compact decay",
+   "improve": "articulate second click and stone contact"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "bcec98db995d",
+   "marks": {
+    "recognise": 6,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like a cannon 99%, not like a giant stapler slamming metal into stone"
+   ]
+  },
+  "limit": {
+   "stamp": "bcec98db995d",
+   "tries": 8,
+   "stopped": true,
+   "on": "2027-01-02"
+  }
+ },
+ "NsStill": {
+  "kind": "sound",
+  "brief": "everything holds its breath: one small dry tick and a thin fading ring, 0.4 s, just before the staples come",
+  "words": "a single tiny tick",
+  "kin": [
+   "a clock ticking",
+   "water dripping"
+  ],
+  "like": "StTick",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "aa4ac98d9ab0",
+   "mark": 7.5,
+   "marks": {
+    "recognise": 7.6,
+    "mood": 7.1,
+    "body": 7.0,
+    "shape": 7.8,
+    "clean": 8.0
+   },
+   "heard": "mechanical click followed by bright bell",
+   "good": "clearly separated click and ring",
+   "improve": "thin the cheerful bell tone"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "aa4ac98d9ab0",
+   "marks": {
+    "recognise": 9,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  },
+  "limit": {
+   "stamp": "aa4ac98d9ab0",
+   "tries": 8,
+   "stopped": true,
+   "on": "2027-01-02"
+  }
+ },
+ "NsStrain": {
+  "kind": "sound",
+  "brief": "something pulls at a nailed shadow: a stretched rubbery groan that gets higher, 0.45 s, heard in beats, quiet",
+  "words": "stretching rubber under strain",
+  "kin": [
+   "a door creaking",
+   "a frog croaking"
+  ],
+  "like": "StCreak",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "799a3fbb3130",
+   "mark": 7.1,
+   "marks": {
+    "recognise": 6.2,
+    "mood": 7.6,
+    "body": 6.5,
+    "shape": 7.1,
+    "clean": 8.0
+   },
+   "heard": "cartoon motor revving",
+   "good": "funny rising strain",
+   "improve": "add elastic creaks and a softer release"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "799a3fbb3130",
+   "marks": {
+    "recognise": 3,
+    "loud": 8.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like a synthesizer chord 62%, not like stretching rubber under strain"
+   ]
+  },
+  "limit": {
+   "stamp": "799a3fbb3130",
+   "tries": 10,
+   "on": "2027-01-02"
+  }
+ },
+ "NsTing": {
+  "kind": "sound",
+  "brief": "a small paper staple drops on a helmet: one tiny clear ting, 0.6 s. Comic end",
+  "words": "a tiny metal ting",
+  "kin": [
+   "a bell ringing",
+   "a synthesizer chord",
+   "glass breaking"
+  ],
+  "like": "OfferChime",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "6653d0e27ba2",
+   "mark": 8.0,
+   "marks": {
+    "recognise": 7.6,
+    "mood": 8.3,
+    "body": 7.3,
+    "shape": 8.1,
+    "clean": 8.5
+   },
+   "heard": "bicycle bell struck once",
+   "good": "satisfying comic punctuation",
+   "improve": "reduce bell sustain, add hollow helmet resonance"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "6653d0e27ba2",
+   "marks": {
+    "recognise": 9,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
+ },
+ "NsUnroll": {
+  "kind": "sound",
+  "brief": "a heavy scroll as wide as a door unrolls fast over a stone floor: thick paper rumbling and flapping, ends with a flick, 0.7 s",
+  "words": "a thick paper scroll unrolling fast",
+  "kin": [
+   "rustling paper",
+   "thunder"
+  ],
+  "like": "StatueScrape",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "b02902729ab1",
+   "mark": 7.5,
+   "marks": {
+    "recognise": 7.1,
+    "mood": 7.5,
+    "body": 7.4,
+    "shape": 7.8,
+    "clean": 7.6
+   },
+   "heard": "canvas whipping across a surface",
+   "good": "textured movement and decisive flick",
+   "improve": "add rolling bass and successive paper flaps"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "b02902729ab1",
+   "marks": {
+    "recognise": 3,
+    "loud": 9.5,
+    "real": 9.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like a rocket launch 90%, not like a thick paper scroll unrolling fast"
+   ]
+  },
+  "limit": {
+   "stamp": "b02902729ab1",
+   "tries": 8,
+   "stopped": true,
+   "on": "2027-01-02"
+  }
+ },
+ "NsWrite": {
+  "kind": "sound",
+  "brief": "a fountain pen writes one sign by itself: three quick scratches on rough paper, 0.35 s, heard many times, quiet",
+  "words": "a pen scratching on paper",
+  "kin": [
+   "rustling paper",
+   "an insect buzzing"
+  ],
+  "like": "StPeel",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "41801496f78c",
+   "mark": 6.9,
+   "marks": {
+    "recognise": 7.0,
+    "mood": 6.8,
+    "body": 6.6,
+    "shape": 6.8,
+    "clean": 7.2
+   },
+   "heard": "pencil scratching then tapping",
+   "good": "varied tactile strokes",
+   "improve": "soften final knock and clarify three quick scratches"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "41801496f78c",
+   "marks": {
+    "recognise": 3,
+    "loud": 8.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like a whoosh 98%, not like a pen scratching on paper"
+   ]
+  },
+  "limit": {
+   "stamp": "41801496f78c",
+   "tries": 9,
+   "stopped": true,
+   "on": "2027-01-02"
   }
  },
  "NutCrack": {
@@ -16440,6 +19869,392 @@
    ]
   }
  },
+ "SdBurp": {
+  "kind": "sound",
+  "brief": "a small case that has swallowed a whole slide burps once, short and round, with a puff of dust, 0.6 s. Comic, never rude",
+  "words": "a short cartoon burp",
+  "kin": [
+   "a frog croaking",
+   "a pig grunting"
+  ],
+  "like": "SnakeGulp",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "782a44a1101d",
+   "mark": 7.8,
+   "marks": {
+    "recognise": 8.2,
+    "mood": 8.1,
+    "body": 7.0,
+    "shape": 7.8,
+    "clean": 8.0
+   },
+   "heard": "little throat burp and puff",
+   "good": "restrained comic timing",
+   "improve": "rounder resonance, softer dusty finish"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "782a44a1101d",
+   "marks": {
+    "recognise": 9.5,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  },
+  "limit": {
+   "stamp": "782a44a1101d",
+   "tries": 8,
+   "stopped": true,
+   "on": "2027-01-02"
+  }
+ },
+ "SdClick": {
+  "kind": "sound",
+  "brief": "a hard case lands and its two latches spring open, 0.4 s",
+  "words": "a case latch snapping open",
+  "kin": [
+   "a gunshot",
+   "keys jingling"
+  ],
+  "like": "SwitchOn",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "256e54c65fc9",
+   "mark": 8.2,
+   "marks": {
+    "recognise": 8.5,
+    "mood": 7.8,
+    "body": 7.6,
+    "shape": 8.5,
+    "clean": 8.4
+   },
+   "heard": "box dropped and metal catch released",
+   "good": "distinct material contrast",
+   "improve": "separate the two latch clicks"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "256e54c65fc9",
+   "marks": {
+    "recognise": 3,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like bubbles 38%, not like a case latch snapping open"
+   ]
+  }
+ },
+ "SdHit": {
+  "kind": "sound",
+  "brief": "the inflated rubber slide hits the far end and is full: a fat hollow rubber whump that wobbles, 0.9 s. It holds",
+  "words": "a big inflatable slapping the ground",
+  "kin": [
+   "an explosion",
+   "a bass drum"
+  ],
+  "like": "LootThud",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "c2ffda13612a",
+   "mark": 8.1,
+   "marks": {
+    "recognise": 8.2,
+    "mood": 8.2,
+    "body": 8.0,
+    "shape": 8.1,
+    "clean": 8.0
+   },
+   "heard": "a big rubber ball bouncing once",
+   "good": "deep impact and elastic decay",
+   "improve": "sustain a little internal pressure resonance"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "c2ffda13612a",
+   "marks": {
+    "recognise": 3,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like a drum hit 100%, not like a big inflatable slapping the ground"
+   ]
+  }
+ },
+ "SdLeak": {
+  "kind": "sound",
+  "brief": "air leaks out of an inflatable through a seam: a thin fluttering whistle that sags, 1.3 s. Warning: get off",
+  "words": "air leaking out of an inflatable",
+  "kin": [
+   "a whistle",
+   "a snake hissing"
+  ],
+  "like": "ProblemGust",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "b3f08c4973d4",
+   "mark": 8.2,
+   "marks": {
+    "recognise": 8.8,
+    "mood": 8.4,
+    "body": 7.8,
+    "shape": 8.5,
+    "clean": 7.5
+   },
+   "heard": "a balloon deflating with a whine",
+   "good": "expressive descending flutter",
+   "improve": "thin the initial spray and soften whistle edges"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "b3f08c4973d4",
+   "marks": {
+    "recognise": 3,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like an electric zap 85%, not like air leaking out of an inflatable"
+   ]
+  }
+ },
+ "SdRide": {
+  "kind": "sound",
+  "brief": "somebody slides on rubber: a soft squeaky rub with a bit of wind, 0.65 s, heard every 0.55 s so it joins, quiet",
+  "words": "sliding down a rubber slide",
+  "kin": [
+   "a door creaking",
+   "a duck quacking"
+  ],
+  "like": "SlimeSquish",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "57c03b1442b0",
+   "mark": 6.2,
+   "marks": {
+    "recognise": 5.4,
+    "mood": 6.6,
+    "body": 6.0,
+    "shape": 5.8,
+    "clean": 7.0
+   },
+   "heard": "fast pneumatic swoosh",
+   "good": "convincing air movement",
+   "improve": "sustain rubber friction through overlap, soften pronounced pulse"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "57c03b1442b0",
+   "marks": {
+    "recognise": 9,
+    "loud": 9.5,
+    "real": 8.5,
+    "clean": 9.5
+   },
+   "faults": []
+  },
+  "limit": {
+   "stamp": "57c03b1442b0",
+   "tries": 10,
+   "on": "2027-01-02"
+  }
+ },
+ "SdShut": {
+  "kind": "sound",
+  "brief": "the lid of the case snaps shut, 0.3 s, light plastic and two latches",
+  "words": "a plastic case snapping shut",
+  "kin": [
+   "a door slamming",
+   "a gunshot"
+  ],
+  "like": "LockerDoor",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "713028be2c81",
+   "mark": 8.2,
+   "marks": {
+    "recognise": 8.5,
+    "mood": 8.0,
+    "body": 8.0,
+    "shape": 8.2,
+    "clean": 8.3
+   },
+   "heard": "a small hard case snapping closed",
+   "good": "convincing lid and bright latch detail",
+   "improve": "slightly stagger the catches"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "713028be2c81",
+   "marks": {
+    "recognise": 3,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like bubbles 89%, not like a plastic case snapping shut"
+   ]
+  }
+ },
+ "SdSlip": {
+  "kind": "sound",
+  "brief": "a small monster loses both feet on the slide: a quick slippery squeal upwards and a plop, 0.6 s. Comic",
+  "words": "a comic slip with a squeak",
+  "kin": [
+   "a duck quacking",
+   "a small bird chirping"
+  ],
+  "like": "BoneThrow",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "85253485e15e",
+   "mark": 8.7,
+   "marks": {
+    "recognise": 9.0,
+    "mood": 9.0,
+    "body": 8.0,
+    "shape": 8.5,
+    "clean": 9.0
+   },
+   "heard": "a cartoon slip whistle followed by a thud",
+   "good": "excellent comic timing",
+   "improve": "make the landing slightly squishier"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "85253485e15e",
+   "marks": {
+    "recognise": 9,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
+ },
+ "SdUnroll": {
+  "kind": "sound",
+  "brief": "thirty studs of rubber slide unroll and slap down piece by piece while air rushes in: six fat slaps, each farther away, 0.6 s",
+  "words": "an inflatable slide unrolling and filling",
+  "kin": [
+   "rustling paper",
+   "a helicopter"
+  ],
+  "like": "PassageWhoosh",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "7a7614dedfd6",
+   "mark": 7.0,
+   "marks": {
+    "recognise": 6.5,
+    "mood": 7.0,
+    "body": 7.1,
+    "shape": 7.2,
+    "clean": 7.0
+   },
+   "heard": "a rapid burst of low drumbeats",
+   "good": "strong receding pulse",
+   "improve": "add rubber flapping and continuous inflation airflow"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "7a7614dedfd6",
+   "marks": {
+    "recognise": 3,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like a drum hit 39%, not like an inflatable slide unrolling and filling"
+   ]
+  },
+  "limit": {
+   "stamp": "7a7614dedfd6",
+   "tries": 8,
+   "stopped": true,
+   "on": "2027-01-02"
+  }
+ },
+ "SdWind": {
+  "kind": "sound",
+  "brief": "the empty slide rolls itself up fast: rubber slaps that get quicker and closer, 1 s",
+  "words": "rubber rolling up quickly",
+  "kin": [
+   "a helicopter",
+   "light footsteps"
+  ],
+  "like": "ScrollPaper1",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "6be2bb14024a",
+   "mark": 7.2,
+   "marks": {
+    "recognise": 7.0,
+    "mood": 7.0,
+    "body": 7.0,
+    "shape": 8.0,
+    "clean": 7.0
+   },
+   "heard": "accelerating padded footsteps",
+   "good": "convincing acceleration and approach",
+   "improve": "connect impacts with rolling rubber friction"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "6be2bb14024a",
+   "marks": {
+    "recognise": 3,
+    "loud": 8.5,
+    "real": 9.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like a drum hit 65%, not like rubber rolling up quickly"
+   ]
+  },
+  "limit": {
+   "stamp": "6be2bb14024a",
+   "tries": 7,
+   "stopped": true,
+   "on": "2027-01-02"
+  }
+ },
  "SelectAll": {
   "kind": "sound",
   "words": "riffling through a stack of cards",
@@ -16476,6 +20291,561 @@
    "faults": [
     "sounds like bubbles 100%, not like riffling through a stack of cards"
    ]
+  }
+ },
+ "SfBlink": {
+  "kind": "sound",
+  "brief": "a red lamp ticks: one dull relay tick with a low short tone, 0.2 s, heard twice a second. Hurry, the door is closing",
+  "words": "a low warning blip",
+  "kin": [
+   "a clock ticking",
+   "an alarm beeping"
+  ],
+  "like": "StTick",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "b991d444c68d",
+   "mark": 8.0,
+   "marks": {
+    "recognise": 8.0,
+    "mood": 7.5,
+    "body": 7.5,
+    "shape": 8.0,
+    "clean": 9.0
+   },
+   "heard": "a muted electronic metronome",
+   "good": "restrained warning pulse",
+   "improve": "add a faint mechanical relay catch"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "b991d444c68d",
+   "marks": {
+    "recognise": 3,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like a small metal click 99%, not like a low warning blip"
+   ]
+  }
+ },
+ "SfFall": {
+  "kind": "sound",
+  "brief": "the whole door tips over backwards: a creak, then it lies flat with one broad slap of metal and dust, 1.3 s. Comic",
+  "words": "a big metal door falling flat",
+  "kin": [
+   "a gunshot",
+   "metal crashing",
+   "an explosion"
+  ],
+  "like": "StatueScrape",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "260b493cd46f",
+   "mark": 7.6,
+   "marks": {
+    "recognise": 7.2,
+    "mood": 7.1,
+    "body": 8.0,
+    "shape": 7.7,
+    "clean": 7.8
+   },
+   "heard": "metal door slammed with a crash",
+   "good": "forceful dusty impact",
+   "improve": "exaggerate falling trajectory before landing"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "260b493cd46f",
+   "marks": {
+    "recognise": 9,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  },
+  "limit": {
+   "stamp": "260b493cd46f",
+   "tries": 7,
+   "stopped": true,
+   "on": "2027-01-02"
+  }
+ },
+ "SfGo": {
+  "kind": "sound",
+  "brief": "somebody is swallowed by a doorway of light: a quick soft suck of air that goes up, 0.45 s",
+  "words": "a quick magical suction",
+  "kin": [
+   "a whoosh",
+   "a slap"
+  ],
+  "like": "PassageWhoosh",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "862d9c42778d",
+   "mark": 8.1,
+   "marks": {
+    "recognise": 8.5,
+    "mood": 8.0,
+    "body": 7.5,
+    "shape": 8.5,
+    "clean": 8.0
+   },
+   "heard": "a futuristic teleport zip",
+   "good": "bright upward sweep",
+   "improve": "soften the sharp closing hiss"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "862d9c42778d",
+   "marks": {
+    "recognise": 9.5,
+    "loud": 9.5,
+    "real": 8.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
+ },
+ "SfLamp": {
+  "kind": "sound",
+  "brief": "a green lamp over a door goes on: a relay click and a short friendly buzz, 0.35 s. Go",
+  "words": "a switch click and a small buzz",
+  "kin": [
+   "an electric zap",
+   "a robot beeping"
+  ],
+  "like": "SwitchOn",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "78d841a6101e",
+   "mark": 8.0,
+   "marks": {
+    "recognise": 8.5,
+    "mood": 8.5,
+    "body": 7.0,
+    "shape": 8.0,
+    "clean": 9.0
+   },
+   "heard": "a cheerful confirmation beep",
+   "good": "immediately positive feedback",
+   "improve": "add subtle electrical buzz beneath the chime"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "78d841a6101e",
+   "marks": {
+    "recognise": 6,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like a small metal click 100%, not like a switch click and a small buzz"
+   ]
+  }
+ },
+ "SfLock": {
+  "kind": "sound",
+  "brief": "a heavy lock turns twice by itself: clunk, clunk, 0.6 s",
+  "words": "a heavy lock turning twice",
+  "kin": [
+   "a small metal click",
+   "keys jingling"
+  ],
+  "like": "LeverPull",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "e8df453d421d",
+   "mark": 8.0,
+   "marks": {
+    "recognise": 8.4,
+    "mood": 7.5,
+    "body": 8.1,
+    "shape": 8.0,
+    "clean": 7.8
+   },
+   "heard": "a heavy bolt being thrown twice",
+   "good": "solid paired mechanical clunks",
+   "improve": "add rotational scrape and vary second engagement"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "e8df453d421d",
+   "marks": {
+    "recognise": 3,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like a cannon 91%, not like a heavy lock turning twice"
+   ]
+  }
+ },
+ "SfOpen": {
+  "kind": "sound",
+  "brief": "the door is flung open and the warm inside of a space capsule is behind it: latch, hinge, a strong draught of air, 1.1 s. Relief, the way home",
+  "words": "a heavy door flung open with a rush of air",
+  "kin": [
+   "a door slamming",
+   "a whoosh",
+   "a door creaking"
+  ],
+  "like": "TornadoFling",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "59a5a74ffca5",
+   "mark": 7.7,
+   "marks": {
+    "recognise": 8.0,
+    "mood": 6.8,
+    "body": 8.0,
+    "shape": 7.9,
+    "clean": 7.7
+   },
+   "heard": "heavy hatch opening into rushing wind",
+   "good": "mechanical release and depth",
+   "improve": "warmer, more welcoming air tail"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "59a5a74ffca5",
+   "marks": {
+    "recognise": 3,
+    "loud": 9.5,
+    "real": 9.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like a laser 51%, not like a heavy door flung open with a rush of air"
+   ]
+  },
+  "limit": {
+   "stamp": "59a5a74ffca5",
+   "tries": 8,
+   "stopped": true,
+   "on": "2027-01-02"
+  }
+ },
+ "SfOut": {
+  "kind": "sound",
+  "brief": "somebody is thrown out of a doorway: a puff of air and papers, going down, 0.5 s. Comic partner of the suck",
+  "words": "a quick puff throwing something out",
+  "kin": [
+   "a whoosh",
+   "a cannon"
+  ],
+  "like": "NinjaSmoke",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "3367bd243e10",
+   "mark": 7.3,
+   "marks": {
+    "recognise": 6.7,
+    "mood": 8.1,
+    "body": 6.3,
+    "shape": 7.8,
+    "clean": 7.6
+   },
+   "heard": "cartoon projectile swooping downward",
+   "good": "comic descending motion",
+   "improve": "add fluttering papers and breathier propulsion"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "3367bd243e10",
+   "marks": {
+    "recognise": 3,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like a laser 100%, not like a quick puff throwing something out"
+   ]
+  },
+  "limit": {
+   "stamp": "3367bd243e10",
+   "tries": 8,
+   "stopped": true,
+   "on": "2027-01-02"
+  }
+ },
+ "SfShake": {
+  "kind": "sound",
+  "brief": "the door shakes dust off itself like a wet dog: fast loose rattling of a door in its frame, slower at the end, 0.6 s. Comic",
+  "words": "a door rattling in its frame",
+  "kin": [
+   "a chain rattling",
+   "heavy footsteps"
+  ],
+  "like": "GateBonk",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "3751b0f10e21",
+   "mark": 7.9,
+   "marks": {
+    "recognise": 8.2,
+    "mood": 7.7,
+    "body": 8.1,
+    "shape": 7.5,
+    "clean": 8.2
+   },
+   "heard": "wooden door being rattled",
+   "good": "believable loose impacts",
+   "improve": "exaggerate slowing rhythm and final little shake"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "3751b0f10e21",
+   "marks": {
+    "recognise": 3,
+    "loud": 9.5,
+    "real": 8.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like a cannon 93%, not like a door rattling in its frame"
+   ]
+  },
+  "limit": {
+   "stamp": "3751b0f10e21",
+   "tries": 7,
+   "stopped": true,
+   "on": "2027-01-02"
+  }
+ },
+ "SfShut": {
+  "kind": "sound",
+  "brief": "the steel door slams shut in its frame, final, in a small room, 0.7 s",
+  "words": "a steel door slamming shut",
+  "kin": [
+   "a gunshot",
+   "a cannon"
+  ],
+  "like": "StSlam",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "b57d8804e0b9",
+   "mark": 8.0,
+   "marks": {
+    "recognise": 8.2,
+    "mood": 7.8,
+    "body": 7.8,
+    "shape": 8.0,
+    "clean": 8.2
+   },
+   "heard": "metal hatch slamming shut",
+   "good": "compact metallic punch",
+   "improve": "add subtle latch seating and short room reflections"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "b57d8804e0b9",
+   "marks": {
+    "recognise": 9.5,
+    "loud": 9.5,
+    "real": 9.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
+ },
+ "SfSlam": {
+  "kind": "sound",
+  "brief": "a whole steel office door falls from the sky and rams upright into the floor: very heavy metal and concrete, short and dry, a bit of rubble, 1.1 s. The big hit",
+  "words": "a heavy steel door slamming into concrete",
+  "kin": [
+   "an explosion",
+   "a gunshot",
+   "a car horn"
+  ],
+  "like": "StSlam",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "68ff5084c579",
+   "mark": 8.0,
+   "marks": {
+    "recognise": 8.1,
+    "mood": 7.8,
+    "body": 7.9,
+    "shape": 8.2,
+    "clean": 8.1
+   },
+   "heard": "heavy metal slam followed by scattering debris",
+   "good": "convincing rubble detail",
+   "improve": "deepen concrete impact and add upright steel vibration"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "68ff5084c579",
+   "marks": {
+    "recognise": 9.5,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
+ },
+ "SfStop": {
+  "kind": "sound",
+  "brief": "the handle stops dead in the empty air: a dry clack and a quick wobble that dies, 0.5 s. Strange and comic",
+  "words": "metal stopping with a wobble",
+  "kin": [
+   "a bell ringing",
+   "a small metal click"
+  ],
+  "like": "StTick",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "518412f3c06a",
+   "mark": 8.0,
+   "marks": {
+    "recognise": 8.1,
+    "mood": 8.0,
+    "body": 7.6,
+    "shape": 8.3,
+    "clean": 8.2
+   },
+   "heard": "spring-loaded metal latch snapping",
+   "good": "comic metallic twitch",
+   "improve": "dry out the resonant tail"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "518412f3c06a",
+   "marks": {
+    "recognise": 9,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
+ },
+ "SfTing": {
+  "kind": "sound",
+  "brief": "the door handle comes off and bounces on the floor: ting, ting-ting, a small roll, 0.9 s. Comic",
+  "words": "a metal handle dropped and bouncing",
+  "kin": [
+   "keys jingling",
+   "a bell ringing",
+   "glass breaking"
+  ],
+  "like": "OfferChime",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "657c1ac4dadb",
+   "mark": 8.2,
+   "marks": {
+    "recognise": 8.5,
+    "mood": 8.0,
+    "body": 8.5,
+    "shape": 8.0,
+    "clean": 8.0
+   },
+   "heard": "metal fitting bouncing across tiles",
+   "good": "convincing weight and successive impacts",
+   "improve": "extend the rolling detail"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "657c1ac4dadb",
+   "marks": {
+    "recognise": 9.5,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
+ },
+ "SfToss": {
+  "kind": "sound",
+  "brief": "a steel door handle is thrown and spins through the air, four light turning swishes, 0.45 s",
+  "words": "something small spinning through the air",
+  "kin": [
+   "a sword",
+   "a helicopter"
+  ],
+  "like": "NinjaSmoke",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "28ce0547cc58",
+   "mark": 7.1,
+   "marks": {
+    "recognise": 6.5,
+    "mood": 7.8,
+    "body": 6.2,
+    "shape": 7.5,
+    "clean": 7.5
+   },
+   "heard": "spinning cartoon boomerang",
+   "good": "compact rhythmic flutter",
+   "improve": "separate four swishes and reduce hollow synthetic pitch"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "28ce0547cc58",
+   "marks": {
+    "recognise": 3,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like a whoosh 100%, not like something small spinning through the air"
+   ]
+  },
+  "limit": {
+   "stamp": "28ce0547cc58",
+   "tries": 9,
+   "stopped": true,
+   "on": "2027-01-02"
   }
  },
  "SharkBurst": {
@@ -17510,6 +21880,268 @@
    "redo": ""
   }
  },
+ "SkHit": {
+  "kind": "sound",
+  "brief": "one single punch into nothing, and the air bursts: a dry crack on top of an enormous deep thump, short echo down the street, 1.2 s. The big hit, clean and heavy, nobody is hurt",
+  "words": "a giant punch with a shockwave",
+  "kin": [
+   "an explosion",
+   "a cannon",
+   "a gunshot",
+   "a drum hit"
+  ],
+  "like": "GateBonk",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "074d22922c5d",
+   "mark": 7.9,
+   "marks": {
+    "recognise": 7.7,
+    "mood": 7.5,
+    "body": 8.2,
+    "shape": 7.9,
+    "clean": 8.1
+   },
+   "heard": "cinematic explosive impact",
+   "good": "deep decisive удар and spacious decay",
+   "improve": "sharpen dry crack and distinguish street reflection"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "074d22922c5d",
+   "marks": {
+    "recognise": 9,
+    "loud": 9.5,
+    "real": 9.5,
+    "clean": 9.5
+   },
+   "faults": []
+  },
+  "limit": {
+   "stamp": "074d22922c5d",
+   "tries": 8,
+   "stopped": true,
+   "on": "2027-01-02"
+  }
+ },
+ "SkPlough": {
+  "kind": "sound",
+  "brief": "the road tears open along the gust: paving slabs crack and flip up one after the other, running away from you, 1.3 s",
+  "words": "stone slabs breaking in a row",
+  "kin": [
+   "an explosion",
+   "wood breaking",
+   "thunder"
+  ],
+  "like": "HouseTear",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "c6db7e990769",
+   "mark": 7.6,
+   "marks": {
+    "recognise": 7.2,
+    "mood": 7.3,
+    "body": 7.7,
+    "shape": 8.0,
+    "clean": 7.9
+   },
+   "heard": "heavy objects tumbling down stairs",
+   "good": "excellent receding sequence",
+   "improve": "add gritty concrete fractures and sharper lifting cracks"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "c6db7e990769",
+   "marks": {
+    "recognise": 3,
+    "loud": 9.5,
+    "real": 9.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like a cannon 98%, not like stone slabs breaking in a row"
+   ]
+  },
+  "limit": {
+   "stamp": "c6db7e990769",
+   "tries": 10,
+   "on": "2027-01-02"
+  }
+ },
+ "SkPull": {
+  "kind": "sound",
+  "brief": "a fist is drawn back and the air gathers round it: a low swelling pull of wind that gets tighter and stops dead, 0.5 s. The breath before the punch",
+  "words": "air being drawn in with growing tension",
+  "kin": [
+   "wind blowing",
+   "a whoosh"
+  ],
+  "like": "PassageWhoosh",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "00a9bc466d18",
+   "mark": 8.2,
+   "marks": {
+    "recognise": 8.3,
+    "mood": 8.0,
+    "body": 7.8,
+    "shape": 8.5,
+    "clean": 8.4
+   },
+   "heard": "reverse cinematic wind sweep",
+   "good": "focused rising pressure and clean cutoff",
+   "improve": "add subtle turbulent detail near peak"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "00a9bc466d18",
+   "marks": {
+    "recognise": 9.5,
+    "loud": 9.5,
+    "real": 8.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
+ },
+ "SkRoll": {
+  "kind": "sound",
+  "brief": "a shirt sleeve is rolled up with two firm pulls of stiff cloth, 0.5 s, close and calm",
+  "words": "rolling up a cloth sleeve",
+  "kin": [
+   "rustling paper",
+   "light footsteps"
+  ],
+  "like": "ScrollPaper1",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "2a34a9238837",
+   "mark": 8.0,
+   "marks": {
+    "recognise": 8.0,
+    "mood": 8.3,
+    "body": 7.6,
+    "shape": 8.2,
+    "clean": 8.0
+   },
+   "heard": "two brisk fabric swipes",
+   "good": "convincing close cloth texture",
+   "improve": "add slight cuff tension and release"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "2a34a9238837",
+   "marks": {
+    "recognise": 3,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like steam hissing 85%, not like rolling up a cloth sleeve"
+   ]
+  }
+ },
+ "SkSky": {
+  "kind": "sound",
+  "brief": "far above, the clouds open: a slow soft breath of air and a warm bright shimmer, 2.4 s. Relief and sunshine after the punch, quiet",
+  "words": "a gentle heavenly shimmer of air",
+  "kin": [
+   "wind blowing",
+   "a synthesizer chord",
+   "a bell ringing"
+  ],
+  "like": "MirrorTurn",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "6b8a239a25f6",
+   "mark": 7.9,
+   "marks": {
+    "recognise": 7.4,
+    "mood": 8.3,
+    "body": 7.5,
+    "shape": 8.1,
+    "clean": 8.0
+   },
+   "heard": "heavenly choir swelling through wind",
+   "good": "uplifting harmonic bloom",
+   "improve": "reduce theatrical choir character, introduce delicate sparkling overtones"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "6b8a239a25f6",
+   "marks": {
+    "recognise": 9.5,
+    "loud": 9.5,
+    "real": 9.5,
+    "clean": 9.5
+   },
+   "faults": []
+  },
+  "limit": {
+   "stamp": "6b8a239a25f6",
+   "tries": 9,
+   "stopped": true,
+   "on": "2027-01-02"
+  }
+ },
+ "SkTunnel": {
+  "kind": "sound",
+  "brief": "a tunnel of wind races away down a whole street: a wide rushing gust that starts at you and gets lower and farther, 1.6 s",
+  "words": "a huge gust of wind rushing away",
+  "kin": [
+   "a train",
+   "ocean waves",
+   "a rocket launch"
+  ],
+  "like": "TornadoFling",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "7ef4e1dadfa5",
+   "mark": 8.1,
+   "marks": {
+    "recognise": 8.3,
+    "mood": 7.9,
+    "body": 8.3,
+    "shape": 8.0,
+    "clean": 8.2
+   },
+   "heard": "massive gust sweeping past",
+   "good": "broad rolling turbulence",
+   "improve": "exaggerate downward pitch and distant thinning"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "7ef4e1dadfa5",
+   "marks": {
+    "recognise": 6,
+    "loud": 9.5,
+    "real": 9.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like a whoosh 81%, not like a huge gust of wind rushing away"
+   ]
+  }
+ },
  "SkeletonRattle": {
   "kind": "sound",
   "brief": "bones of a skeleton rattling as it moves",
@@ -18349,6 +22981,258 @@
    },
    "faults": [
     "sounds like bubbles 51%, not like a soft wet snowball hitting somebody"
+   ]
+  }
+ },
+ "SpHit": {
+  "kind": "sound",
+  "brief": "an invisible dome pops outwards and throws everybody back: a deep round whump of air with a rubbery ring, 1.1 s. A firm and funny NO, not an explosion",
+  "words": "a deep round force push",
+  "kin": [
+   "an explosion",
+   "a bass drum",
+   "a cannon"
+  ],
+  "like": "GateBonk",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "adc69d921af5",
+   "mark": 8.1,
+   "marks": {
+    "recognise": 8.0,
+    "mood": 8.3,
+    "body": 7.8,
+    "shape": 8.2,
+    "clean": 8.0
+   },
+   "heard": "magical bass pulse with a springy whoosh",
+   "good": "playful expanding resonance",
+   "improve": "strengthen initial round pressure hit"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "adc69d921af5",
+   "marks": {
+    "recognise": 9,
+    "loud": 9.5,
+    "real": 9.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
+ },
+ "SpIn": {
+  "kind": "sound",
+  "brief": "air rushes in from all sides and holds its breath: a soft rising gasp of wind, cut off at the end, 0.65 s. Somebody stands too close",
+  "words": "air sucked inwards",
+  "kin": [
+   "a whoosh",
+   "wind blowing",
+   "a person coughing"
+  ],
+  "like": "PassageWhoosh",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "d71695ed1c46",
+   "mark": 8.1,
+   "marks": {
+    "recognise": 8.5,
+    "mood": 7.8,
+    "body": 7.6,
+    "shape": 8.7,
+    "clean": 7.7
+   },
+   "heard": "sharply rising suction whoosh",
+   "good": "unmistakable anticipation and cutoff",
+   "improve": "soften abrasive high-frequency edge"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "d71695ed1c46",
+   "marks": {
+    "recognise": 9,
+    "loud": 9.5,
+    "real": 9.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
+ },
+ "SpSign": {
+  "kind": "sound",
+  "brief": "a strip of warning tape is pulled from its roll and slapped onto the floor, 0.6 s. Comic office joke",
+  "words": "sticky tape pulled off and slapped down",
+  "kin": [
+   "rustling paper",
+   "a slap"
+  ],
+  "like": "StSlam",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "c1455953902a",
+   "mark": 8.4,
+   "marks": {
+    "recognise": 8.6,
+    "mood": 8.7,
+    "body": 8.1,
+    "shape": 8.6,
+    "clean": 8.2
+   },
+   "heard": "ratcheting dispenser followed by a sharp slap",
+   "good": "excellent comic punctuation",
+   "improve": "slightly soften mechanical ticking"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "c1455953902a",
+   "marks": {
+    "recognise": 9,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
+ },
+ "SpSink": {
+  "kind": "sound",
+  "brief": "loose floor tiles settle back into their place: a dull stone rub and two soft clunks, 1 s, quiet",
+  "words": "stone tiles sliding and settling",
+  "kin": [
+   "a door creaking",
+   "rocks falling"
+  ],
+  "like": "CeilingCreak",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "8fe6cd5e4837",
+   "mark": 7.6,
+   "marks": {
+    "recognise": 7.8,
+    "mood": 7.3,
+    "body": 7.5,
+    "shape": 8.1,
+    "clean": 7.4
+   },
+   "heard": "heavy object scraping then knocking twice",
+   "good": "distinct settling knocks",
+   "improve": "make scrape less growly and more granular"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "8fe6cd5e4837",
+   "marks": {
+    "recognise": 3,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like a bear growling 56%, not like stone tiles sliding and settling"
+   ]
+  },
+  "limit": {
+   "stamp": "8fe6cd5e4837",
+   "tries": 10,
+   "on": "2027-01-02"
+  }
+ },
+ "SpSlabs": {
+  "kind": "sound",
+  "brief": "the floor breaks up in a ring: eight or nine tiles crack and clatter down all round, 1.1 s",
+  "words": "floor tiles cracking and clattering",
+  "kin": [
+   "glass breaking",
+   "wood breaking",
+   "rocks falling"
+  ],
+  "like": "HouseTear",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "46f056ece191",
+   "mark": 7.1,
+   "marks": {
+    "recognise": 6.4,
+    "mood": 6.9,
+    "body": 6.6,
+    "shape": 7.8,
+    "clean": 7.6
+   },
+   "heard": "crockery smashing and fragments bouncing",
+   "good": "distinct staggered clatter",
+   "improve": "deepen tile bodies, spread individual falls into a ring"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "46f056ece191",
+   "marks": {
+    "recognise": 9.5,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  },
+  "limit": {
+   "stamp": "46f056ece191",
+   "tries": 8,
+   "stopped": true,
+   "on": "2027-01-02"
+  }
+ },
+ "SpThud": {
+  "kind": "sound",
+  "brief": "a body that was thrown lands on its back: a soft padded thud and a short slide, 0.5 s. Comic, does not hurt",
+  "words": "a soft body thud",
+  "kin": [
+   "a drum hit",
+   "heavy footsteps"
+  ],
+  "like": "LootThud",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "540cfc1ec4f6",
+   "mark": 8.3,
+   "marks": {
+    "recognise": 8.3,
+    "mood": 8.6,
+    "body": 8.0,
+    "shape": 8.3,
+    "clean": 8.1
+   },
+   "heard": "heavy cushion flopping and sliding",
+   "good": "convincing weight without pain",
+   "improve": "add faint clothing rustle on contact"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "540cfc1ec4f6",
+   "marks": {
+    "recognise": 3,
+    "loud": 9.5,
+    "real": 9.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like a rocket launch 92%, not like a soft body thud"
    ]
   }
  },

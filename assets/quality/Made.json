@@ -1852,5 +1852,27 @@
    "clean": 8.8
   },
   "before": []
+ },
+ "effect/GearPromotion": {
+  "kind": "effect",
+  "by": "Claude Code",
+  "picture": "Concept_Effect_GearPromotion_A.png",
+  "faults": [
+   "the clouds are thin from the side, and the slabs round the feet stay dark at night"
+  ],
+  "shots": [
+   "assets/previews/Effect_GearPromotion_1.jpg",
+   "assets/previews/Effect_GearPromotion_2.jpg",
+   "assets/previews/Effect_GearPromotion_3.jpg"
+  ],
+  "on": "2027-01-02",
+  "marks": {
+   "match": 9.1,
+   "story": 9.3,
+   "timing": 9.1,
+   "readable": 9.2,
+   "clean": 8.9
+  },
+  "before": []
  }
 }
