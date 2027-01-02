@@ -20,7 +20,7 @@ Everything here is merged into feature/doubleg-development-pipeline and not onli
 
 **Checked on 2 January for houses:** on the grid of the 13 open places a zombie can walk into the surf shack, lifeguard station, log cabin, ranger hut, trading post, keeper's shed, feed store, farmhouse, castle kitchen, caravans, big igloo and sea dome. `routes-city` and `routes-castle` show hunters reaching people on upper floors. The gorilla and the dinosaur find no room on their ground floors.
 
-**Sounds:** pack 13 is uploaded and booked. No sound failed, 76 are at their limit and used with their real mark (`python scripts/quality/sounds.py`). Those of rounds 2 to 5 wait for pack 14.
+**Sounds:** packs 13 and 14 are uploaded and booked. No sound failed, 76 are at their limit and used with their real mark (`python scripts/quality/sounds.py`).
 
 ## Story, 2 January 2027
 

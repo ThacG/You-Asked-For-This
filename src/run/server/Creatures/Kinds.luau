@@ -102,7 +102,7 @@ Kinds.List = {
 	},
 	Alien = {
 		body = 3, sight = 74, crouched = 46, view = 110, close = 8, roam = 9, run = 13, notice = 0.6, patience = 26, peace = 7, twist = 6,
-		keeps = 24, attack = { way = "Abduct", reach = 46, near = 0, warn = 2.1, jaw = 4.6, rest = 3, why = "Abducted" },
+		keeps = 24, attack = { way = "Abduct", reach = 46, near = 0, warn = 2.1, jaw = 4.6, rest = 2, why = "Abducted" },
 	},
 	Werewolf = {
 		body = 4, sight = 66, crouched = 30, view = 100, close = 9, roam = 10, run = 18.4, notice = 1, patience = 26, peace = 8, push = 70, twist = 5,

@@ -556,8 +556,8 @@ local function start(given: { at: Vector3, by: number, face: Vector3, pressed: n
 		end
 		local close = filming and p < CLOSE and workspace.CurrentCamera -- the film begins with the works of the watch, as large as the view
 		if close then
-			scale = 0.27
-			stands = close.CFrame * CF(0.25, -0.1, -4.4 + 1.5 * soft(span(p, -BEGINS, CLOSE))) * A(0.12, math.pi + 0.3 - 0.35 * span(p, -BEGINS, CLOSE), 0.14)
+			scale = 0.084 -- so small and near that no hand of a monster comes in between
+			stands = close.CFrame * CF(0.08, -0.03, -1.37 + 0.47 * soft(span(p, -BEGINS, CLOSE))) * A(0.12, math.pi + 0.3 - 0.35 * span(p, -BEGINS, CLOSE), 0.14)
 		end
 		local still = stands -- the glass does not turn along
 		local folds = scale * keys(t - stops, { 0, 1, 0.08, 1.08, BACK, 0.05, BACK + 0.04, 0 }) -- in the end it turns away into its own middle, together with the ball

@@ -31,7 +31,6 @@ Order set by Thac on 29 December 2026. Tool setup is complete.
 | --- | --- | --- | --- |
 | 1 | The big update, 28 points from Thac's playtest and wishes of 2 January | In progress | Runs around the clock since 2 January, 01:35, until `/stop`. The [list](../plans/BIG_UPDATE.md) has the state of every point. |
 | 1 | Publish the three files of 1 January, 23:25 | Blocked | Thac says when Tutorial, Capsule Run and Lobby are published, then the servers are restarted. |
-| 1 | Sound pack 14, with the sounds of rounds 2 to 5 | Blocked | Packed with 72 sounds, lies in Downloads/DoubleG Upload. Thac uploads it and sends the number. |
 | 1 | Upload zoo, cruise ship and the ten huge monsters | Planned | Everything passes except the colossus' effect, which is being rated. Then take the names out of scripts/publish/waiting.py and run gate.py. |
 | 1 | Rebuild the effect of Overtime after the [film study](../VFX_WORKFLOW.md#rounds-after-the-first-version) | Planned | It has 8.9. The old one stays if the new one is not better. |
 | 1 | Emergency slide and revolving doors | In progress | Key pictures, briefs and server rules in a worktree, not merged. Eight more are only designed. |

@@ -212,23 +212,13 @@ The letter says you have grown with your tasks. The company means it. The suit h
 - **You see:** the view rises smoothly with your eyes. Clouds of paper below, your shoes when you look down, a red print under the next step. **Others see:** the same avatar with heavy, slower steps and a long shadow.
 - **Indoors:** see the question below. **Reduced:** one smooth growth, no camera push on steps. **Budget:** 20 / 120 / 2 / 0. **Flare:** `geo.crater_slab`, `branches` for cracks, `lit_reel` for ankle dust, own tie mesh.
 
-### 11. Lunch break (anime) · 6.2 s, everything within 45 studs
+### 11. Lunch break (anime) · built on 2 January 2027, rated 9.0
 
-Wished for by Thac on 2 January 2027. You press the crown of a pocket watch. Somewhere a gong strikes noon, and the whole world goes to lunch, in the middle of whatever it was doing. You do not.
+Wished for by Thac. You press the crown of a pocket watch. Somewhere a gong strikes noon, and everything round you goes to lunch, in the middle of whatever it was doing. You do not. Beats, colours, film and budget stand in its [brief](../../vfx/GearLunch/BRIEF.md).
 
-| Time | Beat | What happens | Sound slot |
-| --- | --- | --- | --- |
-| 0 | Trigger | Watch in the left hand, the lid jumps open, one tick | LbTick 0 |
-| 0.15 | Buildup | Hands of light turn backwards around you, faster and faster, along the rim of a clock face that grows on the floor. Dust and scraps are drawn in. Ticks get closer. **Still from 1.00:** the hands point at twelve, no sound, all colours pale a little | LbWind 0.15, silence 1.00 |
-| 1.15 HIT | Break | The dial stands up behind you, three times your height, and its glass cracks once across. A wall of ivory light as thin as paper races outwards, 45 studs in 0.25 s. What it passes turns **steel blue and ivory** and stops. The floor follows 0.1 s later with Roman numerals that burn in and cool | LbGong 1.15, LbFreeze 1.25 |
-| 1.4 to the end | Lives | Dust, drops and scraps hang in the air, and move aside when you walk through them. Each of your steps leaves a footprint in colour that fades. What you touch gets its colour back. The big hand creeps over the dial and the crack grows with every second | LbHum loop, LbTick each second |
-| The last 1 s | Warning | The dial splits in more and more pieces, colours leak out of the cracks | LbCrack |
-| The end | Back | The glass bursts into a dozen large pieces that fall **inwards**, colours rush back from the edge to you, and every shove you gave lands in the same instant. Everybody who was frozen holds half a sandwich for two seconds | LbBurst, LbMunch |
-
-- **Rules:** 4, 5 or 6 seconds within 45 studs, again after 110, 100 or 90. Monsters, colleagues, thrown things, vehicles and the hazards of a place stop. Giants and huge monsters only slow down to a quarter. Nobody who stands still can be hurt. You can walk, carry, take the target out of a monster's hands and shove once each, and the shove lands at the end. The clock of the contract goes on. Not within 16 studs of the capsule and not in the last 20 seconds. Two of them never run at the same time in one place.
-- **Colour and light:** Brass for watch and dial, ivory for light, steel blue only from HIT. You are the one coloured thing in the picture. A tint over the whole view alone is not enough, because you would lose your colours too: monsters, people and loot get their own flat colour, and the rest of the world comes from the tint outside.
-- **You see:** the watch in your hand as the timer. **Others see:** they stand still, their own view goes blue, and a blurred figure in colour moves through it. Their camera stays free, and they can read who did it.
-- **Reduced:** the colours change without a wall of light, no cracks, a plain ring shows the edge. **Budget:** 30 / 90 / 6 / 2. **Flare:** `geo.voronoi_fracture` for the glass, `geo.sweep_ribbon` for the hands, `shader` for the wall of light and the burning numerals.
+- **Rules:** 1.5 s to cast, then 4, 5 or 6 seconds within 32 studs, again after 110, 100 or 90. Monsters, colleagues, thrown things, vehicles and the hazards of a place stop. Giants and huge monsters only slow down to a quarter. Nobody who stands still can be hurt. You can walk, carry, take the target out of a monster's hands and shove once each, and the shove lands at the end. The clock of the contract goes on. Not within 16 studs of the capsule and not in the last 20 seconds. Two of them never run at the same time in one place.
+- **Only what is inside the ball changes its colour.** The rest of the map stays as it is (Thac, 2 January 2027).
+- **Still to do:** its nine sounds, a look in a dark place, on a phone and with two players.
 
 ## Wished for by Thac on 2 January 2027
 

@@ -174,8 +174,8 @@ return function(tools: any): { [string]: Play }
 			local dx, dz = (at.x - mind.x) / far, (at.z - mind.z) / far
 			mind.locked = at
 			for i = -1, 1 do
-				if far + i * 10 > 6 then
-					zone(mind, "Ball", { x = at.x + dx * i * 10, z = at.z + dz * i * 10 }, attack.warn + (i + 1) * 0.4)
+				if far + i * 11 > 6 then -- with just enough room in between for somebody who keeps calm
+					zone(mind, "Ball", { x = at.x + dx * i * 11, z = at.z + dz * i * 11 }, attack.warn + (i + 1) * 0.4)
 				end
 			end
 		end

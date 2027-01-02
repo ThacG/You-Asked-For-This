@@ -1518,5 +1518,27 @@
    "clean": 8.8
   },
   "before": []
+ },
+ "effect/GearLunch": {
+  "kind": "effect",
+  "by": "Claude Code",
+  "picture": "Concept_Effect_GearLunch_B.png",
+  "faults": [
+   "sounds are stand-ins, and the glass of the vault is calmer than in the picture"
+  ],
+  "shots": [
+   "assets/previews/Effect_GearLunch_1.jpg",
+   "assets/previews/Effect_GearLunch_2.jpg",
+   "assets/previews/Effect_GearLunch_3.jpg"
+  ],
+  "on": "2027-01-02",
+  "marks": {
+   "match": 8.9,
+   "story": 9.3,
+   "timing": 9.1,
+   "readable": 9.0,
+   "clean": 8.9
+  },
+  "before": []
  }
 }

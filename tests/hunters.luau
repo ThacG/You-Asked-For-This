@@ -2,6 +2,8 @@
 -- Plays every monster of Kinds against careless and against clever people, without parts or players.
 -- size: one of Sizes.Order, with few rounds, for the monsters in group only.
 -- maps: a generator with plan(), the supermarket and the back office. only: just this monster, so they can be tested side by side.
+local LUCK = { Pirate = true, Alien = true, Brainrot = true, Ghost = true } :: { [string]: boolean }
+
 return function(Layout: any, creatures: any, Smash: any, only: string?, part: string?, size: string?, group: { string }?, count: number?): string
 	local Brain, Grid, Stimuli = require(creatures.Brain) :: any, require(creatures.Grid) :: any, require(creatures.Stimuli) :: any
 	local Giant = require(creatures.Giant) :: any
@@ -306,8 +308,8 @@ return function(Layout: any, creatures: any, Smash: any, only: string?, part: st
 		for _, how in ways do
 			local hits, attacks, first, met, capsule, stuck, moved, early, slowest = 0, 0, 0, 0, math.huge, 0, 0, math.huge, 0
 			local wedged, bodies, where = 0, 0, ""
-			-- The pirate's cannon hits by luck, clever or not. Eight rounds say nothing about it: over 40 he is as easy to beat big as usual.
-		local rounds = if size then (if name == "Pirate" then 40 else count or 8) elseif Layout.Hunt then 120 else 10 -- open maps differ more from each other
+			-- These hit by luck, clever or not. Ten rounds say nothing about them: another way round a corner was enough to fail
+		local rounds = if size then (if LUCK[name] then 40 else count or 8) elseif Layout.Hunt then 120 elseif LUCK[name] then 40 else 10 -- open maps differ more from each other
 			for seed = 1, rounds do
 				local one = play(name, seed, how == "clever", if how == "deep" then 3 elseif how == "endless" then 25 else 1)
 				hits, attacks, stuck, moved = hits + one.hits, attacks + one.attacks, stuck + one.stuck, moved + one.moved
