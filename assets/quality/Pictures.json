@@ -3909,5 +3909,39 @@
    "clean": 9.0
   },
   "stamp": "fbd3e29dc5f1"
+ },
+ "Concept_Effect_HugeHydra_A.png": {
+  "kind": "effect",
+  "by": "Codex image tool",
+  "faults": [
+   "The impact star of the bump is small and sits behind the foreheads, the sleep bubble is already gone and only its drops are seen. In the game the star is bigger than both heads and the bubble is seen to burst"
+  ],
+  "on": "2027-01-02",
+  "marks": {
+   "recognise": 9.3,
+   "brief": 8.7,
+   "style": 9.1,
+   "design": 8.9,
+   "build": 9.0,
+   "clean": 9.0
+  },
+  "stamp": "26c0952be3f7"
+ },
+ "Concept_Effect_HugeJellyfish_A.png": {
+  "kind": "effect",
+  "by": "Codex image tool",
+  "faults": [
+   "The last spark at the chain is only three short lines, and the blue rings are warnings that SurpriseController draws in its own red. In the game the spark at the chain is the biggest of all"
+  ],
+  "on": "2027-01-02",
+  "marks": {
+   "recognise": 9.5,
+   "brief": 9.0,
+   "style": 9.3,
+   "design": 9.2,
+   "build": 9.0,
+   "clean": 9.1
+  },
+  "stamp": "b3387615a39a"
  }
 }

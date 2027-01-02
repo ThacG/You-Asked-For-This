@@ -2,7 +2,7 @@
 -- What the big moments of the huge monsters share: the ground they tear up. Waves of earth, plates of floor that fold open like petals,
 -- clods, earth that pours off something, low dust and the hole that stays. Everything has the colour of the ground that is really there.
 -- The pictures are baked with Flare in vfx/HugeWorm, and each effect is a cast of GearFx, which also cleans up. Who uses it: HugeFxWorm,
--- HugeFxCyclops and HugeFxHouse, see the BRIEF.md of each in vfx. Only looks.
+-- HugeFxCyclops, HugeFxHouse and those of the later ones, see the BRIEF.md of each in vfx. Only looks.
 local Client = script.Parent
 local GearFx = require(Client:WaitForChild("GearFx"))
 
@@ -376,6 +376,55 @@ function HugeFx.hole(cast: Cast, at: Vector3): (BasePart, Decal)
 	local part = GearFx.part(cast, "Hole", V(1, 0.05, 1), Color3.new(1, 1, 1), Enum.Material.Fabric)
 	part.Transparency, part.CFrame = 1, HugeFx.lay(at, 6) * CFrame.Angles(0, roll(cast.seed, 77) * 6.28, 0)
 	return part, GearFx.picture(part, "HugeHole", Enum.NormalId.Top)
+end
+
+-- Signs in the air ---------------------------------------------------------------------------------------------------------------------------------------
+
+-- A picture that always looks at the camera and keeps its size in studs, such as the star of a bump. cells: 2 when it has two by two pictures.
+export type Sign = { gui: BillboardGui, image: ImageLabel, spot: Attachment, cells: number }
+function HugeFx.sign(cast: Cast, art: string, cells: number?): Sign
+	local gui, image, spot = Instance.new("BillboardGui"), Instance.new("ImageLabel"), GearFx.spot(cast, CFrame.identity)
+	gui.Name, gui.Adornee, gui.LightInfluence, gui.MaxDistance, gui.Enabled = art, spot, 0.15, HugeFx.FAR, false
+	image.BackgroundTransparency, image.Image, image.Size, image.AnchorPoint, image.Position = 1, GearFx.art(art), UDim2.fromScale(1, 1), Vector2.new(0.5, 0.5), UDim2.fromScale(0.5, 0.5)
+	image.Parent, gui.Parent = gui, cast.folder
+	return { gui = gui, image = image, spot = spot, cells = cells or 1 }
+end
+-- size: in studs, and nothing is there at 0. cell: which of its pictures, from 0. They are 512 wide each.
+function HugeFx.show(sign: Sign, at: Vector3, size: number, turn: number?, cell: number?)
+	sign.gui.Enabled = size > 0.05
+	if size > 0.05 then
+		sign.gui.Size, sign.spot.WorldCFrame, sign.image.Rotation = UDim2.fromScale(size, size), CFrame.new(at), turn or 0
+		if sign.cells > 1 then
+			local k = (cell or 0) % (sign.cells * sign.cells)
+			sign.image.ImageRectSize, sign.image.ImageRectOffset = Vector2.new(512, 512), Vector2.new(k % sign.cells * 512, math.floor(k / sign.cells) * 512)
+		end
+	end
+end
+
+-- Half a house or a wardrobe comes down -------------------------------------------------------------------------------------------------------------
+
+export type Crash = { soil: Soil, low: Vector3, plates: { Plate }, clods: { Clod } }
+-- t: seconds since it landed. state: what this gave back the last time.
+function HugeFx.crash(cast: Cast, t: number, state: Crash?, at: Vector3, radius: number): Crash?
+	if t < 0 then
+		return nil
+	end
+	local now = state
+	if not now then
+		local soil, low = HugeFx.soil(at + V(0, 0, radius)), HugeFx.level(at)
+		local planks: Soil = { top = WOOD, material = Enum.Material.WoodPlanks, pictures = {}, light = WOOD:Lerp(CREAM, 0.38), mid = WOOD, dark = WOOD:Lerp(Color3.fromHex("4A2A1E"), 0.3), dust = WOOD:Lerp(CREAM, 0.5), loose = Enum.Material.WoodPlanks }
+		now = { soil = soil, low = low, plates = HugeFx.plates(cast, soil, 4, radius * 0.55), clods = HugeFx.clods(cast, planks, 5, low + UP * 2, radius * 0.4, 15, 27, radius * 0.3) }
+		GearFx.beat(cast, t, 0, "Crash", function()
+			HugeFx.dust(cast, soil, low, radius * 0.8, 11, radius * 0.42, 15)
+			HugeFx.crumbs(cast, planks, CFrame.new(low + UP * 2), 9, 1, 38, 50, 1.3)
+		end)
+	end
+	local all = now :: Crash
+	HugeFx.open(all.plates, CFrame.new(all.low), function(one)
+		return HugeFx.settle(t, one, 1.6, GearFx.calm())
+	end)
+	HugeFx.fly(all.clods, t)
+	return all
 end
 
 -- Everything that stays ages the same way: how far plates are open, from the break on. hold: seconds until they begin to sink.
