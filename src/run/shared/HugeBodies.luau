@@ -67,8 +67,34 @@ local function jellyfish(): any
 	return kind(order, joints)
 end
 
+-- The centipede: a head, a tail, and sixteen times the same shell. Its eight shoes come round again after four shells.
+local function centipede(): any
+	local order = { "Head", "FeelerL", "FeelerR", "PincerL", "PincerR", "Glasses", "Tail" }
+	local joints: { [string]: { any } } = {
+		Head = { V(0, 8, 0) }, FeelerL = { V(1.8, 14, 2), "Head" }, FeelerR = { V(-1.8, 14, 2), "Head" }, PincerL = { V(3.6, 4.6, 5.4), "Head" }, PincerR = { V(-3.6, 4.6, 5.4), "Head" },
+		Glasses = { V(0, 8.6, 7.2), "Head" }, Tail = { V(0, 7, -121) },
+	}
+	local function add(name: string, joint: { any })
+		table.insert(order, name)
+		joints[name] = joint
+	end
+	for i = 1, 16 do
+		local back = -2 - 7 * i
+		add("Seg" .. i, { V(0, 7, back), nil, if i > 1 then "Seg1" else nil })
+		for n, side in { L = 1, R = -1 } do
+			add(`Shoe{n}{i}`, { V(side * 4.84, 5, back), "Seg" .. i, if i > 4 then `Shoe{n}{(i - 1) % 4 + 1}` else nil })
+		end
+	end
+	for i = 1, 3 do -- what players tie: one of the two is shown
+		add("Lace" .. i, { V(0, 0, 0), nil, if i > 1 then "Lace1" else nil })
+		add("LaceTied" .. i, { V(0, 0, 0), nil, if i > 1 then "LaceTied1" else nil })
+	end
+	return kind(order, joints)
+end
+
+
 return {
-	Hydra = hydra(), Jellyfish = jellyfish(),
+	Hydra = hydra(), Jellyfish = jellyfish(), Centipede = centipede(),
 	Sandworm = kind( -- every collar is centred on itself, so that it can follow the one before it along a line
 		{ "Head", "Petal1", "Petal2", "Petal3", "Petal4", "Petal5", "Seg1", "Seg2", "Seg3", "Seg4", "Seg5", "Seg6", "Seg7", "Seg8", "Seg9", "Seg10", "Mound" },
 		{

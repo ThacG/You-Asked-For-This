@@ -3774,6 +3774,35 @@
      "stamp": "2a9d46f67d7b"
     }
    ]
+  },
+  "Centipede": {
+   "class": "hero",
+   "picture": "Concept_Huge_Centipede_A.png",
+   "box": [
+    0.12,
+    0.32,
+    0.97,
+    0.9
+   ],
+   "turn": 0,
+   "height": 8,
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 8.8,
+      "detail": 9.0,
+      "surface": 9.2,
+      "clean": 8.6
+     },
+     "faults": [
+      "The rings stand as regular hoops where the picture has shells that overlap like armour, and the shells show their flat faces against the sky up close"
+     ],
+     "stamp": "8a0a0660df6b"
+    }
+   ]
   }
  }
 }

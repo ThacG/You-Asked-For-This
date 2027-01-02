@@ -44,15 +44,16 @@ local function piece(name: string, at: Vector3, parent: string?, looks: any)
 	kind.plain[name] = looks
 end
 for i = 1, PIECES do
-	local wide, back = if i > PIECES - 4 then 11 - (i - PIECES + 4) * 1.2 else 11, -(FIRST + (i - 1) * GAP)
+	local wide, back = 11, -(FIRST + (i - 1) * GAP) -- all alike, so that one model does for all of them, and the tail gets thinner by itself
 	piece("Seg" .. i, V(0, MIDDLE, back), nil, { { V(wide, wide * 0.86, GAP + 2.4), V(0, 0.6, 0), SHELL, "Ball" }, { V(wide + 0.5, 2.2, GAP - 1), V(0, -2, 0), EDGE } })
 	for n, side in { L = 1, R = -1 } do
 		local shoe = SHOES[(i * 2 + (if side == 1 then 0 else 1)) % #SHOES + 1]
 		piece(`Shoe{n}{i}`, V(side * wide * 0.44, MIDDLE - 2, back), "Seg" .. i, { { V(1.6, 4, 1.6), V(side * 0.6, -1.4, 0), EDGE }, { V(2.8, 2, 4.6), V(side * 0.8, -4, 0.8), shoe }, { V(2.8, 1.4, 2), V(side * 0.8, -2.8, -0.4), shoe } })
 	end
 end
-for i = 1, Huge.Long.need do -- the bow on a shoe: loose it hangs to both sides, tied it is a knot
-	piece("Lace" .. i, V(0, 0, 0), nil, { { V(0.35, 0.35, 4.4), V(1.4, 0.3, 1.2), LACE, nil, CFrame.Angles(0, 0.8, 0) }, { V(0.35, 0.35, 4.4), V(-1.4, 0.3, 1.2), LACE, nil, CFrame.Angles(0, -0.8, 0) }, { V(1.3, 1, 1), V(0, 0.7, -0.4), LACE, "Ball" } })
+for i = 1, Huge.Long.need do -- the lace on a shoe: loose it hangs to both sides, tied it is a bow
+	piece("Lace" .. i, V(0, 0, 0), nil, { { V(0.4, 2.8, 0.4), V(2, -1, 0.9), LACE }, { V(0.4, 2.8, 0.4), V(-2, -1, 0.9), LACE }, { V(4, 0.4, 0.4), V(0, 0.4, 0.3), LACE } })
+	piece("LaceTied" .. i, V(0, 0, 0), nil, { { V(2.2, 1.2, 0.4), V(1.3, 0.6, 0.3), LACE, "Ball" }, { V(2.2, 1.2, 0.4), V(-1.3, 0.6, 0.3), LACE, "Ball" }, { V(0.4, 2.2, 0.4), V(0.6, -1.1, 0.8), LACE }, { V(0.4, 2.2, 0.4), V(-0.6, -1.1, 0.8), LACE } })
 end
 Centipede.kinds = { Centipede = kind }
 
@@ -183,9 +184,13 @@ function Centipede.draw(now: any, time: number, dt: number)
 		if which and seat then -- the map runs mirrored: more than nothing is its right foot
 			local tied = part:GetAttribute("Tied" .. i) == true
 			local side = if which > 0 then -1 else 1
-			HugeArt.set(rig, "Lace" .. i, seat * CFrame.new(side * 6.4 * scale, -3.6 * scale, 2.6 * scale) * CFrame.Angles(0, if tied then math.pi / 2 else math.sin(clock * 2 + i) * 0.15, 0))
+			-- On the front of that shoe, which swings a little with its leg.
+			local at = seat * CFrame.new(side * 5 * scale, -4.1 * scale, 1.5 * scale)
+			HugeArt.set(rig, (if tied then "LaceTied" else "Lace") .. i, at * CFrame.Angles(0, if tied then 0 else math.sin(clock * 2 + i) * 0.15, 0))
+			HugeArt.hide(rig, (if tied then "Lace" else "LaceTied") .. i)
 		else
 			HugeArt.hide(rig, "Lace" .. i)
+			HugeArt.hide(rig, "LaceTied" .. i)
 		end
 	end
 

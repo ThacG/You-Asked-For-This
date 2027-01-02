@@ -179,8 +179,13 @@ def paint(colour, pos, family):
 
 
 def add():
+    register(WANTED, NAMES, paint, VERSION)
+
+
+def register(wanted, names, painter, version, rough={}):
+    """Makes colours and painted finishes known, for every module like this one."""
     import palette
-    for name, (hexa, like) in WANTED.items():
+    for name, (hexa, like) in wanted.items():
         c = [int(hexa[i:i+2], 16) for i in (0, 2, 4)]
         mean = sum(c)/3
         strong = "".join(f"{round(max(0, min(255, (v-.2*mean)/.8))):02X}" for v in c)
@@ -191,18 +196,18 @@ def add():
         import surface
     except ImportError:                                                              # Blender only needs the colours
         return
-    for name in NAMES:
-        looks.FINISH[name] = looks.Finish("leather_white", 2, .98, (.45, .65), 0, 0, "FFFFFF", .12)
-        looks.WEAR[name] = (0, 0, 1, 0, f"{VERSION}")                               # the bake looks at these numbers to see whether something changed
-    if getattr(surface.weather, "hides", False):
+    if names[0] in looks.FINISH:
         return
+    for name in names:
+        looks.FINISH[name] = looks.Finish("leather_white", 2, .98, rough.get(name, (.45, .65)), 0, 0, "FFFFFF", .12)
+        looks.WEAR[name] = (0, 0, 1, 0, f"{version}")                               # the bake looks at these numbers to see whether something changed
     plain = surface.weather
 
     def weather(colour, pos, family):
-        if family in NAMES:
-            paint(colour, pos.astype("f"), family)
+        if family in names:
+            painter(colour, pos.astype("f"), family)
             np.clip(colour, 0, 255, out=colour)
         else:
             plain(colour, pos, family)
-    weather.hides = weather.dough = True
+    weather.dough = True
     surface.weather = weather

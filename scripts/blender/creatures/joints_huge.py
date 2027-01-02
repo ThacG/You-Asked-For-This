@@ -6,7 +6,7 @@ import math
 from joints7 import mul, shift, turn
 
 PI = math.pi
-GROWN = {"Sandworm": 4.4, "Cyclops": 4.45, "HauntedHouse": 3.6, "Sandworm_Mound": 2.6, "Colossus": 4, "Flytrap": 4, "FlytrapVine": 4, "Hydra": 2, "Jellyfish": 2}      # the hill is smaller than the worm in it, or nobody could walk around it
+GROWN = {"Sandworm": 4.4, "Cyclops": 4.45, "HauntedHouse": 3.6, "Sandworm_Mound": 2.6, "Colossus": 4, "Flytrap": 4, "FlytrapVine": 4, "Hydra": 2, "Jellyfish": 2, "Centipede": 2}      # the hill is smaller than the worm in it, or nobody could walk around it
 DOWN = {"HauntedHouse": 4.51, "Colossus": 5.25}                                                     # this height is 0 in the game: a house that sits has its floor on the ground
 WAKE = 1.25                                                                      # how far the lid of the cyclops opens
 
@@ -43,7 +43,11 @@ def half(places):
 
 
 HEADS, NECKS, THREADS, RIBBONS, CHAINS = range(1, 6), "ABCDE", range(1, 7), "ABCDE", range(1, 7)
+SHELLS = range(1, 17)
 JOINTS = {
+    "Centipede": half({"Head": (0, 8, 0), "FeelerL": (1.8, 14, 2), "FeelerR": (-1.8, 14, 2), "PincerL": (3.6, 4.6, 5.4), "PincerR": (-3.6, 4.6, 5.4), "Glasses": (0, 8.6, 7.2), "Tail": (0, 7, -121),
+                       **{f"Seg{i}": (0, 7, -2 - 7 * i) for i in SHELLS}, **{f"Shoe{n}{i}": (s * 4.84, 5, -2 - 7 * i) for i in SHELLS for n, s in (("L", 1), ("R", -1))},
+                       **{f"Lace{i}": (0, 0, 0) for i in range(1, 4)}, **{f"LaceTied{i}": (0, 0, 0) for i in range(1, 4)}}),
     "Hydra": half({"Body": (0, 8, 0), "Tail": (0, 6, -11), "TailTip": (0, 4, -21), "LegFL": (8, 5, 6), "LegFR": (-8, 5, 6), "LegBL": (8, 5, -7), "LegBR": (-8, 5, -7), "Bubble": (0, 0, 0),
                    **{f"Neck{i}{n}": ((i - 3) * 3, 16 + k * 4, 8) for i in HEADS for k, n in enumerate(NECKS)},
                    **{f"Head{i}": ((i - 3) * 9, 36, 12) for i in HEADS}, **{f"Jaw{i}": ((i - 3) * 9, 34.8, 12.6) for i in HEADS}}),
@@ -65,6 +69,7 @@ SOLE = 2.9                                                                      
 # How the worm bends for the gate: one collar hangs on the next, at its front edge. In the game they follow each other along a line.
 BEND = {"Sandworm": {f"Seg{i + 1}": (0, AXIS, front(i)) for i in range(10)}}
 UP = {
+    "Centipede": {**{k: "Head" for k in ("FeelerL", "FeelerR", "PincerL", "PincerR", "Glasses")}, **{f"Shoe{n}{i}": f"Seg{i}" for i in SHELLS for n in "LR"}},
     "Hydra": {"Tail": "Body", "TailTip": "Tail", **{f"Leg{k}": "Body" for k in ("FL", "FR", "BL", "BR")}, **{f"Jaw{i}": f"Head{i}" for i in HEADS}},
     "Jellyfish": {"Rim": "Bell", "Lamp": "Bell", "LampOff": "Bell"},
     "Flytrap": {"Jaw": "Head", "Leaf1": "Pot", "Leaf2": "Pot", "Leaf3": "Pot"}, "FlytrapVine": {},
@@ -224,7 +229,35 @@ def jelly(high=(25, 26, 27, 26, 27, 26), ring=21):
     return {"Bell": sink, **{k: v if k == "LampOff" else mul(sink, v) for k, v in out.items()}}
 
 
+def crawl():
+    """The centipede as it rests on the ground: on a winding way, everything behind the head where the head has been."""
+    way, spot, step = [], [0.0, 0.0, .5], .25                                      # backwards from its nose
+    for n in range(620):
+        s = n * step
+        way.append((spot[0], spot[1], spot[2]))
+        spot[2] = .5 + 1.5 * math.sin(s / 21) + .9 * (s > 70) * (s - 70) / 52
+        spot[0] -= math.sin(spot[2]) * step
+        spot[1] -= math.cos(spot[2]) * step
+    def on(s):
+        return way[int(s / step)]
+    out = {}
+    def at_(joint, s, high):
+        x, z, yaw = on(s)
+        return piece("Centipede", joint, (x, high, z), turn(0, yaw, 0))
+    out["Head"] = at_("Head", 0, 8)
+    for i in SHELLS:
+        out[f"Seg{i}"] = at_(f"Seg{i}", 2 + 7 * i, 7)
+    out["Tail"] = at_("Tail", 121, 7)
+    for k, (i, side) in enumerate(((1, 1), (5, -1), (9, 1)), 1):
+        x, z, yaw = on(2 + 7 * i)
+        p = (x + side * 5.0 * math.cos(yaw) + 1.5 * math.sin(yaw), 2.9, z - side * 5.0 * math.sin(yaw) + 1.5 * math.cos(yaw))
+        out[f"Lace{k}"] = piece("Centipede", f"Lace{k}", p, turn(0, yaw, 0))
+        out[f"LaceTied{k}"] = piece("Centipede", f"LaceTied{k}", p, shrunk())
+    return out
+
+
 POSE = {
+    "Centipede": crawl(),
     "Jellyfish": jelly(),
     "Hydra": hydra(),
     "Flytrap": stems(),
@@ -254,7 +287,9 @@ def place(who, joint, pose=None):
 
 
 
-SAME = {"Flytrap_Leaf2": "Leaf1", "Flytrap_Leaf3": "Leaf1", **{f"Hydra_Neck{i}{n}": f"Neck1{n}" for i in range(2, 6) for n in NECKS},
+SAME = {**{f"Centipede_Seg{i}": "Seg1" for i in range(2, 17)}, **{f"Centipede_Shoe{n}{i}": f"Shoe{n}{(i - 1) % 4 + 1}" for i in range(5, 17) for n in "LR"},
+        **{f"Centipede_{k}{i}": f"{k}1" for i in (2, 3) for k in ("Lace", "LaceTied")},
+        "Flytrap_Leaf2": "Leaf1", "Flytrap_Leaf3": "Leaf1", **{f"Hydra_Neck{i}{n}": f"Neck1{n}" for i in range(2, 6) for n in NECKS},
         **{f"Jellyfish_Thread{i}{n}": "Thread1A" for i in THREADS for n in RIBBONS if (i, n) != (1, "A")}, **{f"Jellyfish_Hook{i}": "Hook1" for i in range(2, 7)}, **{f"Jellyfish_Cord{i}": "Cord1" for i in range(2, 6)}}                       # one model for several joints
 
 

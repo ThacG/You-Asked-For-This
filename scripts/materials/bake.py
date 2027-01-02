@@ -19,6 +19,7 @@ import cv2
 import numpy as np
 import atlas
 import hides
+import plates
 import looks
 import palette
 import pastry
@@ -28,6 +29,7 @@ import surface
 pastry.add()
 petals.add()
 hides.add()
+plates.add()
 
 cv2.setNumThreads(2)
 MAPS = ("color","normal","rough","metal")
