@@ -10,19 +10,20 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 
 local BossBody = require(ReplicatedStorage:WaitForChild("Common"):WaitForChild("Client"):WaitForChild("BossBody")) :: any
+local Steps = require(script.Parent.Parent:WaitForChild("Steps")) :: any
 local Ui = require(script.Parent.Parent:WaitForChild("Ui")) :: any
 
 local FigureController = {}
 local LOOKS = 60 -- studs
 
-type Figure = { part: BasePart, body: any, at: CFrame, hold: CFrame?, mood: string? }
+type Figure = { part: BasePart, body: any, track: any, at: CFrame, hold: CFrame?, mood: string? }
 local figures: { [Instance]: Figure } = {}
 
 local function add(part: Instance)
 	if part:IsA("BasePart") and not figures[part] then
 		local home = Instance.new("Folder")
 		home.Name, home.Parent = "Body", part
-		figures[part] = { part = part, body = BossBody.new(home, part:GetAttribute("Scale") or 1, part:GetAttribute("Shade")), at = part.CFrame, hold = nil, mood = nil }
+		figures[part] = { part = part, body = BossBody.new(home, part:GetAttribute("Scale") or 1, part:GetAttribute("Shade")), track = Steps.new((part :: BasePart).CFrame, os.clock()), at = part.CFrame, hold = nil, mood = nil }
 	end
 end
 
@@ -54,7 +55,7 @@ function FigureController.Start()
 	end
 	RunService.PreRender:Connect(function(dt)
 		for part, figure in figures do
-			local goal = figure.part.CFrame
+			local goal = Steps.follow(figure.track, figure.part.CFrame, os.clock())
 			local share = if (goal.Position - figure.at.Position).Magnitude > 30 then 1 else 1 - math.exp(-6 * dt) -- further than any step: there at once
 			figure.at = figure.at:Lerp(goal, share)
 			if figure.body then

@@ -338,6 +338,11 @@ local function alien(now: Scene, item: Item)
 			ball("Eye", Vector3.one * 0.7, CFrame.new(side, 2.5, -0.85), "1C1C28")
 		end
 	end
+	for _, part in body:GetDescendants() do -- it trots off in steps
+		if part:IsA("BasePart") then
+			part:AddTag("Glide")
+		end
+	end
 	body.Parent = now.map.folder
 	local plan = now.map.plan
 	local boxes = {}

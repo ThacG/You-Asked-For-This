@@ -437,6 +437,7 @@ return function(theatre: any, shared: any, part: string, exercise: any?): string
 
 		-- Everything that hunts can be written, and crossed out again
 		local Huges, List = of("HugeService"), here.load("src/run/shared/Huge.luau").List
+		local bodies = 0
 		for id in Fit.Rows.Monsters do
 			if id == "Kaiju" then
 				continue
@@ -451,12 +452,19 @@ return function(theatre: any, shared: any, part: string, exercise: any?): string
 			elseif Huges.Look() ~= nil or folder():FindFirstChild("Huge") then
 				check(`something huge is still there with {id}`, false)
 			end
+			for _, item in folder():GetDescendants() do -- without the mark it would go in jerks on every screen, see GlideController
+				if item.Name == "Huge" or (item.Name == "Body" and item.Parent:GetAttribute("Creature")) then
+					bodies += 1
+					check(`{item.Parent.Name}, {item.Name}: glides`, item:HasTag("Glide"))
+				end
+			end
 			if Service.Left(here.workspace:GetServerTimeNow()) < 130 then
 				Service.Extend(200)
 			end
 			home(ann)
 			clean(`after {id}`)
 		end
+		check(`bodies to look at, {bodies}`, bodies > 30)
 		local was = folder()
 		begin(PLAIN, 90)
 		check("a second contract has its own monster only", hunts("Zombie") == rest() and was.Parent == nil and sheet.pen == nil)

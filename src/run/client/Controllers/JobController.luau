@@ -15,6 +15,7 @@ local Run = game:GetService("ReplicatedStorage"):WaitForChild("Run")
 local RunConfig = require(Run:WaitForChild("RunConfig"))
 local RunText = require(Run:WaitForChild("RunText"))
 local Hardware = require(script.Parent.Parent:WaitForChild("Hardware"))
+local Steps = require(script.Parent.Parent:WaitForChild("Steps")) :: any
 local Ui = require(script.Parent.Parent:WaitForChild("Ui"))
 local Sticker = require(script.Parent.Parent:WaitForChild("Sticker"))
 local WIDE, ROW = 196, 24 -- of the small print at the side
@@ -123,6 +124,7 @@ local function walk(part: BasePart)
 		end
 	end)
 	local at, step, pace = part.CFrame, 0, 0
+	local track = Steps.new(part.CFrame, os.clock())
 	local link: RBXScriptConnection
 	link = RunService.PreRender:Connect(function(dt)
 		if not part:IsDescendantOf(workspace) then
@@ -130,7 +132,7 @@ local function walk(part: BasePart)
 			body:Destroy()
 			return
 		end
-		local goal = part.CFrame
+		local goal = Steps.follow(track, part.CFrame, os.clock()) :: CFrame
 		local before = at.Position
 		at = if (goal.Position - before).Magnitude > 20 then goal else at:Lerp(goal, 1 - math.exp(-7 * dt))
 		local speed = (at.Position - before).Magnitude / math.max(dt, 0.001)

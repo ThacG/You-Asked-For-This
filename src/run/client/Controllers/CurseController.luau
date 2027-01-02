@@ -16,13 +16,14 @@ local MoodController = require(script.Parent:WaitForChild("MoodController"))
 local Props = require(Client:WaitForChild("Props"))
 local Sfx = require(Client:WaitForChild("Sfx"))
 local SnowCover = require(Client:WaitForChild("SnowCover"))
+local Steps = require(Client:WaitForChild("Steps")) :: any
 local Ui = require(script.Parent.Parent:WaitForChild("Ui"))
 
 local CurseController = {}
 
 type Prop = Props.Prop
 type Flight = { zone: BasePart, kind: string, lands: number, over: number, from: Vector3, to: Vector3, radius: number, props: { Prop }, strip: BasePart?, down: boolean, seed: number, real: number, lasts: number, parts: { BasePart }, out: boolean? } -- real, lasts: the strike itself, without the moment before it
-type Saucer = { ship: Prop, cone: BasePart, light: SpotLight, at: Vector3, high: number }
+type Saucer = { ship: Prop, cone: BasePart, light: SpotLight, at: Vector3, high: number, track: any }
 local flights: { [Instance]: Flight } = {}
 local saucers: { [Instance]: Saucer } = {}
 local hats: { [Player]: { hat: Prop, croakAt: number } } = {}
@@ -454,12 +455,12 @@ local function saucer(now: number, dt: number)
 			cone.Material, cone.Transparency = Enum.Material.Neon, 0.94
 			local light = Instance.new("SpotLight")
 			light.Face, light.Color, light.Range, light.Angle, light.Brightness, light.Shadows, light.Parent = Enum.NormalId.Left, MINT, 22, 70, 6, false, cone
-			ship = { ship = prop("AlienSaucer", 0.9, MINT), cone = cone, light = light, at = aim, high = 26 }
+			ship = { ship = prop("AlienSaucer", 0.9, MINT), cone = cone, light = light, at = aim, high = 26, track = Steps.new(CFrame.new(aim), os.clock()) }
 			saucers[model] = ship
 		end
 		if ship then
 			ship.high += ((if aim then HOVER else 40) - ship.high) * (1 - math.exp(-(if aim then 7 else 3) * dt))
-			ship.at = ship.at:Lerp(aim or ship.at, 1 - math.exp(-14 * dt))
+			ship.at = ship.at:Lerp(if aim then Steps.follow(ship.track, CFrame.new(aim), os.clock()).Position else ship.at, 1 - math.exp(-14 * dt))
 			local bob = math.sin(now * 4) * 0.2
 			local floor = ship.at
 			put(ship.ship, CFrame.new(floor + Vector3.yAxis * (ship.high + bob)) * CFrame.Angles(math.sin(now * 3) * 0.06, now * 1.6, math.cos(now * 2.6) * 0.06))

@@ -78,7 +78,7 @@ local SEGMENTS, PETALS = 10, 5
 local function worm(now: Shown, time: number, dt: number)
 	local rig, part, mode = now.rig, now.part, now.mode
 	local here = part.Position
-	now.at = if (now.at - here).Magnitude > 30 then here else now.at:Lerp(here, 1 - math.exp(-9 * dt))
+	now.at = if (now.at - here).Magnitude > 30 then here else now.at:Lerp(here, 1 - math.exp(-16 * dt))
 	now.yaw += wrap(facing(part.CFrame.LookVector) - now.yaw) * (1 - math.exp(-6 * dt))
 	-- The hill. It sinks when the ring is there, a moment before everything comes up. Whoever it passes under looks over it, never into it.
 	local digs = mode == "Roam" or mode == "Hunt" or mode == "Rise"
@@ -618,7 +618,7 @@ function HugeController.Start()
 			end
 		end
 	end)
-	RunService.PreRender:Connect(draw)
+	RunService:BindToRenderStep("HugeOnes", Enum.RenderPriority.Camera.Value - 5, draw) -- whoever it holds is there before the camera looks at them
 	Players.PlayerRemoving:Connect(function(player)
 		held[player] = nil
 	end)

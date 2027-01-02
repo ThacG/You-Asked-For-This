@@ -19,15 +19,17 @@ local SmashService = require(script.Parent.Services.SmashService)
 local StateService = require(script.Parent.Services.StateService)
 local StorageService = require(script.Parent.Services.StorageService)
 local Treasures = require(ReplicatedStorage.Run.Treasures)
+local Trip = require(ReplicatedStorage.Run.Trip)
 
 local ATTRIBUTES = { "Air", "Stream", "Wade", "Turtle", "Clammed" }
+local RISE = 8 -- how high the turtle swims over the way
 local DOME = 18 -- this far from the middle of a dome is inside it
 local STAYS = { Parcel = true, Mug = true, Cash = true } -- what a task needs lies where somebody put it
 local GLIDE = 3 -- seconds loot needs on its way in the whale's song
 -- These anchor whoever they take and let go of them again, so the turtle leaves the anchor to them.
 local ANCHORED_BY = { "Swallowed", "Frozen", "Whirled", "Detention" }
 
-type Ride = { root: BasePart, from: Vector3, to: Vector3, since: number }
+type Ride = { root: BasePart, from: CFrame, to: CFrame, since: number }
 type One = { air: number, low: boolean, ride: Ride?, blown: { [number]: number }, held: Humanoid? }
 type Glide = { from: Vector3, to: Vector3, since: number }
 type Floating = { since: number, x: number, z: number }
@@ -120,6 +122,7 @@ return function(tools: any): { [string]: any }
 			return
 		end
 		one.ride = nil
+		Trip.stop(ride.root)
 		local keeps = false
 		for _, name in ANCHORED_BY do
 			keeps = keeps or player:GetAttribute(name) ~= nil
@@ -151,7 +154,11 @@ return function(tools: any): { [string]: any }
 		CarryService.PutDown(player)
 		Body.unseat(player.Character :: Model)
 		root.Anchored = true
-		one.ride = { root = root, from = root.Position, to = at + Vector3.yAxis * (humanoid.HipHeight + root.Size.Y / 2 + 0.3), since = now.now }
+		local to = at + Vector3.yAxis * (humanoid.HipHeight + root.Size.Y / 2 + 0.3)
+		local way = (to - root.Position) * Vector3.new(1, 0, 1)
+		local looks = if way.Magnitude > 0.5 then CFrame.lookAlong(Vector3.zero, way) else CFrame.identity
+		one.ride = { root = root, from = looks + root.Position, to = looks + to, since = now.now }
+		Trip.start(root, looks + root.Position, looks + to, now.now, Deep.Turtle, RISE)
 		player:SetAttribute("Turtle", workspace:GetServerTimeNow() + Deep.Turtle)
 		StateService.Tell(player, "DeepTurtle")
 	end
@@ -159,10 +166,8 @@ return function(tools: any): { [string]: any }
 	local function carry(now: any, player: Player, one: One)
 		local ride = one.ride :: Ride
 		local t = math.clamp((now.now - ride.since) / Deep.Turtle, 0, 1)
-		local at = ride.from:Lerp(ride.to, t) + Vector3.yAxis * 8 * math.sin(math.pi * t)
-		local way = (ride.to - ride.from) * Vector3.new(1, 0, 1)
 		local character = player.Character :: Model
-		character:PivotTo(if way.Magnitude > 0.5 then CFrame.lookAt(at, at + way) else CFrame.new(at))
+		character:PivotTo(Trip.at(ride.from, ride.to, t, RISE)) -- every screen draws the steps in between, see Trip
 		if t >= 1 then
 			let(player, one)
 			one.air = Deep.TurtleAir

@@ -50,6 +50,7 @@ return function(theatre: any): string
 		local Face = here.load(client .. "StormFace.luau")
 		local controller = here.load(client .. "Controllers/StormController.luau")
 		controller.Start()
+		check(say("whoever it whirls is moved before the camera looks at them"), here.services.RunService.Bound.Storms and here.services.RunService.Bound.Storms.at < here.Enum.RenderPriority.Camera.Value)
 
 		local map = here.make("Folder", "ContractMap")
 		local model = here.make("Model", "Tornado", map)

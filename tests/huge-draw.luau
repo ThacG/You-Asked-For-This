@@ -165,6 +165,8 @@ return function(T: any)
 			end)
 			local Controller = here.load(client .. "Controllers/HugeController.luau")
 			Controller.Start()
+			local bound = here.services.RunService.Bound.HugeOnes
+			T.check("whoever it holds is moved before the camera looks at them", bound and bound.at < here.Enum.RenderPriority.Camera.Value)
 			local falls = (id == "Centipede" or id == "WalkingVolcano") and place == "Desert"
 			if falls then
 				here.stand(client .. "State.luau", { on = function() end, Notice = { OnClientEvent = here.signal() } })

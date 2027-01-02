@@ -775,6 +775,9 @@ local function theatre(studio: boolean): any
 	function methods:AddTag(tag: string)
 		raw(self).tags[tag] = true
 	end
+	function methods:RemoveTag(tag: string)
+		raw(self).tags[tag] = nil
+	end
 	function methods:HasTag(tag: string): boolean
 		return raw(self).tags[tag] == true
 	end
@@ -884,6 +887,14 @@ local function theatre(studio: boolean): any
 		assert(type(id) == "number", "Unable to cast string to User") -- as strict as the real one
 		return child(players, "UserId", id :: any)
 	end
+	function methods:GetPlayerFromCharacter(character: any): any
+		for _, player in players:GetChildren() do
+			if character and player.Character == character then
+				return player
+			end
+		end
+		return nil
+	end
 	function methods:GetServerTimeNow(): number
 		return 1000 + here.now
 	end
@@ -981,9 +992,9 @@ local function theatre(studio: boolean): any
 		end)(),
 		RunService = {
 			Heartbeat = signal(), PreSimulation = signal(), Stepped = signal(), PreRender = signal(), -- the last three for scripts of a client
-			Bound = {}, -- what runs at a place of its own in a frame, by name: where it stands, and the link that fires it with PreRender
+			Bound = {}, -- what runs at a place of its own in a frame, by name: where it stands, what it does, and the link that fires it with PreRender
 			BindToRenderStep = function(self: any, name: string, at: any, act: any)
-				self.Bound[name] = { at = at, link = self.PreRender:Connect(act) }
+				self.Bound[name] = { at = at, act = act, link = self.PreRender:Connect(act) }
 			end,
 			UnbindFromRenderStep = function(self: any, name: string)
 				if self.Bound[name] then
@@ -1504,6 +1515,9 @@ later("farm", function(test)
 end)
 later("glide-parts", function(test) -- what the server moves a little at a time: doors, sinking platforms
 	return test(theatre)
+end)
+later("carried", function(test) -- whoever is carried, and the camera that follows them
+	return test(theatre, load(`{RUN}/Trip.luau`))
 end)
 later("loot-life", function(test) -- what every kind of loot does, on the pretend server
 	return test(load(`{RUN}/LootLife.luau`), load("src/common/shared/Items.luau"), load(`{RUN}/Treasures.luau`), load("src/common/shared/Published.luau"), theatre)
