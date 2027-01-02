@@ -560,6 +560,16 @@ Common and Uncommon things open by level. Rare and Epic ones open by level or by
 - Under 10 seconds and a minute early mean the clock of the contract when somebody comes in. Badly hurt is 50 health lost in one contract. A close call is 20 health or less and back to 70 with nobody else standing. HARD contracts begin at 6.5, BRUTAL ones count too. Somebody alone is always the last one in.
 - The Extras and the story count for no quest about coming home, nor does a contract in which somebody plays the monster themselves.
 
+### Found copies
+
+In about three of four contracts one item or ability lies somewhere far from the capsule, rarer ones farther away. Hold the button to take it. The rules are in [GearFinds.luau](../src/run/shared/GearFinds.luau).
+
+- It needs a free slot: an item slot with nothing of yours in it, or an ability slot that is open at your level. Otherwise it stays there for a colleague. Nobody can carry the same thing twice.
+- It works once, in any contract of this run, at the grade you own or else the first. Then the slot is free again. Whatever is left goes when the run ends.
+- Harder contracts have rarer ones. A Legendary one lies in about one contract of fifteen, a Mythic one never.
+- It fills the page of the index, and it counts like any other use, also for what has a limit for the whole run.
+- Leaving and coming back fills nothing up, and a contract that starts again has no second one. There are none in the story and in the Monster shift.
+
 ## For everybody
 
 The game is for all ages. No blood, no gore, no gambling, no alcohol, no scares without a warning. The full list is in [all ages](ALL_AGES.md).

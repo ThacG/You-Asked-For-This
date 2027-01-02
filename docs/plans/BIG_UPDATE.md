@@ -341,7 +341,12 @@ Counted for a whole run: only Immortality clause and Notice of termination, once
 - A Mythic thing costs its money after the quest, like a Legendary one. The table above only names the quest, so Thac may make the first grade a present.
 - Whoever owns something already can improve it without its quest.
 
-Order: limits, rarity, the page of the index and quests are done. Next finds.
+**Finds, built on 2 January 2027:** one copy in three of four contracts, a Legendary in about one of fifteen, never a Mythic, see [found copies](../GAME_RULES.md#found-copies). GearFinds has the rules, GearFindService lays it down, GearService lends it out, GearFindController draws it. Tested without Studio, **not seen in Studio yet**: where it lies, the model or the card with its light, the button and the slip. To look at one, set the Workspace attribute DevGearFind to its id, such as `LunchBreak`, or `Off`.
+
+- They lie on the floor in the far part of a map. **Lockers are open**: none lies in one yet.
+- A find has no sound of its own yet.
+
+Order: limits, rarity, the page of the index, quests and finds are done. All of it still has to be seen in Studio.
 
 ## Ideas, waiting for Thac's choice
 

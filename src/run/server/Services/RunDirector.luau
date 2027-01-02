@@ -158,7 +158,7 @@ local function save(status: string, waitUntil: number?)
 	end
 	local record: Records.Record = {
 		run = Run.save(current), items = safe, status = status, at = now, waitUntil = waitUntil, server = home, ifCrashed = ifCrashed, crashGoods = crashGoods,
-		tally = Tally.save(), crashCareer = crashed,
+		tally = Tally.save(), crashCareer = crashed, gear = GearService.Save(),
 	}
 	writes += 1
 	task.spawn(function()
@@ -988,7 +988,7 @@ local function onRequest(player: Player, action: any, first: any, second: any, t
 	end
 end
 
-local function board(new: Run.Run, items: { Ledger.Item }, tally: any)
+local function board(new: Run.Run, items: { Ledger.Item }, tally: any, gear: any)
 	why, holdUntil, met, score = nil, nil, {}, {}
 	if new.offers then new.notes.ballotSeed = new.seed end
 	Driver.bind(nil)
@@ -996,7 +996,7 @@ local function board(new: Run.Run, items: { Ledger.Item }, tally: any)
 	Tally.start(tally)
 	CarryService.Reset()
 	PenService.Reset()
-	GearService.Fresh()
+	GearService.Fresh(gear)
 	ContractService.Unload()
 	CapsuleService.Build(new.capsule)
 	StorageService.Use(Ledger.load(RunConfig, items))
@@ -1057,7 +1057,7 @@ local function resume(id: string): boolean
 	end
 	local saved = record.run
 	local new = if saved.fresh then Run.new(RunConfig, desk, id, saved.capsule, saved.crew, saved.seed, clock(), if Daily.open(saved.daily, clock()) then saved.daily else nil, saved.mode, (saved :: any).story) else Run.load(RunConfig, desk, saved, clock())
-	board(new, record.items, record.tally)
+	board(new, record.items, record.tally, record.gear)
 	save("Running")
 	return true
 end

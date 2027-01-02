@@ -137,7 +137,7 @@ Bake the effects, skies and shop surfaces with `flare bake` on vfx/CapsuleRun, v
 
 **Other local files:** models, textures and sounds are in assets/.local/BossDesk, the old party looks in its PartyUI_old folder, and the loading and party pictures in assets/.local/LoadingArt. Studio's content folder holds preview copies. A full `dress.py` run deletes the older pad meshes that BossDesk_Lab still uses. Copies of them are in the Windows temp folder under padkeep.
 
-**To force things in Studio** set Workspace attributes: DevPlace, DevTarget, DevMonster (the id of a real hunter, Chicken is not one), DevSize, DevDepth, DevSeed, DevObjective, DevItem, DevMutations, DevFind, DevSurprise, DevGiant, DevLevel and DevMode. DevMode takes Quick, Monster (with DevCrew 2 to 4) or Story.
+**To force things in Studio** set Workspace attributes: DevPlace, DevTarget, DevMonster (the id of a real hunter, Chicken is not one), DevSize, DevDepth, DevSeed, DevObjective, DevItem, DevMutations, DevFind, DevGearFind, DevSurprise, DevGiant, DevLevel and DevMode. DevMode takes Quick, Monster (with DevCrew 2 to 4) or Story.
 
 **New sounds into the game:** one hearing of 8 or more is enough. A file that got a much lower mark in another hearing counts as failed. Then `sounds.py pack`, copy the pack to Downloads/DoubleG Upload, Thac uploads it and sends the number, `sounds.py done`, `book.py`, the right to use it in the experience ([how](../TESTER_RELEASE.md)), code packs and release files again. Check that the code really names a finished sound and not its stand-in: scripts/publish/silent.py finds names without a sound.
 

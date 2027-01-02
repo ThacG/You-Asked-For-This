@@ -176,7 +176,7 @@ end
 
 -- What of Gear they have with them on this run, by slot. In Studio the Workspace attribute DevGear puts other things in, such as
 -- "BubbleWrap,GrapplingStapler:3,Overtime,Stamp:2", a number for the grade.
-function Perks.loadout(player: Player): { [string]: { id: string, grade: number } }
+local function packed(player: Player): { [string]: { id: string, grade: number } }
 	local guest = guests[player]
 	local wish = if Vault.IsStandIn then workspace:GetAttribute("DevGear") else nil
 	if type(wish) ~= "string" then
@@ -195,6 +195,50 @@ function Perks.loadout(player: Player): { [string]: { id: string, grade: number 
 		end
 	end
 	return list
+end
+
+Perks.Lent = nil :: ((Player) -> { [string]: string })? -- what they have found in this run, by slot, see GearService
+
+-- The grade at which somebody handles this thing: their own, or the first.
+function Perks.skill(player: Player, id: string): number
+	local guest, row = guests[player], Gear.get(id)
+	return if guest and row then math.clamp(guest.profile.owned[id] or 1, 1, #row.grades) else 1
+end
+
+-- What is in their slots: what they brought along, and in the empty ones what they have found.
+function Perks.loadout(player: Player): { [string]: { id: string, grade: number } }
+	local list = packed(player)
+	for slot, id in if Perks.Lent then Perks.Lent(player) else {} do
+		if not list[slot] then
+			list[slot] = { id = id, grade = Perks.skill(player, id) }
+		end
+	end
+	return list
+end
+
+-- An open slot for something found, or nil. The second answer: their bag is not packed yet, so nobody knows.
+function Perks.free(player: Player, kind: string): (string?, boolean?)
+	local guest = guests[player]
+	if not guest or not guest.loaded or not guest.run or not guest.packed then
+		return nil, true
+	end
+	local along, pack = Perks.loadout(player), guest.profile.pack
+	if kind == "Item" then
+		for slot = 1, Shop.Fits.Items do
+			local id = guest.profile.kit[tostring(slot)]
+			local left = if id and pack and pack.run == guest.run then pack.items[id] or 0 else 0
+			if not along[`Item{slot}`] and left <= 0 then
+				return `Item{slot}`
+			end
+		end
+	else
+		for slot, opens in Shop.Fits.Skills do
+			if not along[`Skill{slot}`] and Shop.level(guest.profile) >= opens then
+				return `Skill{slot}`
+			end
+		end
+	end
+	return nil
 end
 
 -- Writes down everything that follows from who is here and what they have. Cheap, so it is done for everybody after every change.
@@ -261,6 +305,8 @@ local function apply()
 		end
 	end
 end
+
+Perks.refit = apply -- after something was found or used up
 
 local function showSettings(player: Player, guest: Guest)
 	for id, value in Settings.all(guest.profile.settings) do
