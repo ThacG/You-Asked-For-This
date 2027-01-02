@@ -1338,6 +1338,23 @@
     0.13284,
     0.314,
     0.56854
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 9.0,
+      "detail": 9.0,
+      "surface": 9.0,
+      "clean": 8.7
+     },
+     "faults": [
+      "the outline is a little angular at the collar"
+     ],
+     "stamp": "ee010c2b7ec9"
+    }
    ]
   },
   "GearBossHead": {
@@ -1351,6 +1368,23 @@
     0.02976,
     0.23325,
     0.14878
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 9.0,
+      "detail": 8.7,
+      "surface": 9.0,
+      "clean": 8.9
+     },
+     "faults": [
+      "the combing lines bend oddly at the back of the head"
+     ],
+     "stamp": "dbb6c864dd43"
+    }
    ]
   },
   "GearBossArm": {
@@ -1364,6 +1398,23 @@
     0.13815,
     0.33971,
     0.24973
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.5,
+      "match": 8.0,
+      "detail": 7.5,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "fewer folds than in the picture"
+     ],
+     "stamp": "b6174eda1b5a"
+    }
    ]
   },
   "GearBossTie": {
@@ -1377,6 +1428,23 @@
     0.13815,
     0.20634,
     0.40914
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.5,
+      "detail": 7.5,
+      "surface": 8.0,
+      "clean": 8.5
+     },
+     "faults": [
+      "plain, no stitches"
+     ],
+     "stamp": "c5f84d6aec67"
+    }
    ]
   },
   "GearBossTape": {
@@ -1390,6 +1458,23 @@
     0.31881,
     0.27512,
     0.41445
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.5,
+      "match": 8.0,
+      "detail": 7.5,
+      "surface": 7.5,
+      "clean": 8.0
+     },
+     "faults": [
+      "ends with one tooth instead of several"
+     ],
+     "stamp": "1e8d978e5002"
+    }
    ]
   },
   "GearBossPlug": {
@@ -1404,7 +1489,24 @@
     0.69378,
     0.90861
    ],
-   "height": 25
+   "height": 25,
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.5,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "the strap is thinner than in the picture"
+     ],
+     "stamp": "4a153190e601"
+    }
+   ]
   },
   "GearBossPack": {
    "picture": "Concept_Gear_Boss.png",
@@ -1418,7 +1520,24 @@
     0.20634,
     0.95112
    ],
-   "height": 50
+   "height": 50,
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.5,
+      "match": 8.0,
+      "detail": 8.5,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "the moustache stands up more than in the picture"
+     ],
+     "stamp": "fcea17c95d25"
+    }
+   ]
   },
   "GearBossRag": {
    "picture": "Concept_Gear_Boss.png",
@@ -1432,12 +1551,29 @@
     0.37679,
     0.9458
    ],
-   "height": 20
+   "height": 20,
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.0,
+      "match": 7.5,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "less rolled up than in the picture"
+     ],
+     "stamp": "58ebb684a0bc"
+    }
+   ]
   },
   "GearBossMoustache": {
    "picture": "Concept_Gear_Boss.png",
    "class": "small",
-   "most": 800,
+   "most": 1400,
    "turn": 180,
    "hangs": true,
    "box": [
@@ -1446,7 +1582,24 @@
     0.53828,
     0.90861
    ],
-   "height": 18
+   "height": 18,
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.5,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "the rag under it shows little"
+     ],
+     "stamp": "de23835d2fd3"
+    }
+   ]
   },
   "GearBossLimp": {
    "picture": "Concept_Gear_Boss.png",
@@ -1459,6 +1612,23 @@
     0.74389,
     0.92703,
     0.90329
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.5,
+      "detail": 8.5,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "the sleeve is stiffer than in the picture"
+     ],
+     "stamp": "36bef70390d4"
+    }
    ]
   },
   "GearOpenerBlade": {
@@ -1473,7 +1643,24 @@
     0.35586,
     0.46759
    ],
-   "height": 50
+   "height": 50,
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.5,
+      "detail": 8.5,
+      "surface": 8.5,
+      "clean": 8.0
+     },
+     "faults": [
+      "the branch on the blade is flatter than in the picture"
+     ],
+     "stamp": "31da073f069f"
+    }
+   ]
   },
   "GearOpenerSheath": {
    "picture": "Concept_Gear_Opener.png",
@@ -1487,7 +1674,24 @@
     0.625,
     0.36132
    ],
-   "height": 45
+   "height": 45,
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.5,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 7.5,
+      "clean": 8.0
+     },
+     "faults": [
+      "the pattern of the cloth is large"
+     ],
+     "stamp": "f51164253b49"
+    }
+   ]
   },
   "GearOpenerCrescent": {
    "picture": "Concept_Gear_Opener.png",
@@ -1501,7 +1705,24 @@
     0.35586,
     0.93518
    ],
-   "height": 62
+   "height": 62,
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.5,
+      "detail": 8.5,
+      "surface": 8.5,
+      "clean": 8.0
+     },
+     "faults": [
+      "thin from the front, so it has to be leaned back in the effect"
+     ],
+     "stamp": "3ab553d5c928"
+    }
+   ]
   },
   "GearOpenerEdge": {
    "picture": "Concept_Gear_Opener.png",
@@ -1515,7 +1736,24 @@
     0.35586,
     0.93518
    ],
-   "height": 62
+   "height": 62,
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.0,
+      "match": 8.0,
+      "detail": 7.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "only the glowing line of the crescent"
+     ],
+     "stamp": "847e64ab7550"
+    }
+   ]
   },
   "GearOpenerLetter": {
    "picture": "Concept_Gear_Opener.png",
@@ -1528,6 +1766,23 @@
     0.56854,
     0.58911,
     0.91392
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "violet inside instead of the cream of the sheet, as in the key picture"
+     ],
+     "stamp": "5bd56c1129c9"
+    }
    ]
   }
  }

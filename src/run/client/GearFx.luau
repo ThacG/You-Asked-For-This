@@ -29,6 +29,7 @@ GearFx.Pictures = { "GearPrint", "GearPrintDry", "GearFrame", "GearShade", "Gear
 	"GlueString", "GlueTorn", "GlueDrops", "GlueRing", "GlueShade", "GluePrint", "GlueEdge",
 	"PaperTurn", "PaperPuff", "PaperWind", "PaperOrbit", "PaperShadow", "PaperDoodle", "PaperEdge",
 	"FanLine", "FanBlur", "FanSweep", "FanLeaf", "SwapStrip", "SwapStripDark", "SwapMarks", "SwapDent", "SwapPaws", "SwapPunch", "SwapWipe",
+	"BossWords", "BossJet", "BossRing", "BossBang", "BossPuff", "OpenSeam", "OpenCut", "OpenSliver", "OpenSwing", "OpenLetter",
 	"HugeJet", "HugeJetL", "HugePour", "HugeClods", "HugeHole", "HugeDust", "HugeDustB", "HugeStreak", "HugeOuch", "HugeStar", "HugeLeaf", "HugeCloud", "HugeCurl", "HugeRing", "HugeHit",
 	"HugeBird", "HugeBirdL", "HugeMoss", "HugeFlower", "HugeShine", "HugeFly", "HugePollen", "HugePetal",
 	"HugeScrawl", "HugeRain", "HugeDrop", "HugeSnort", "HugeBurst", "HugeBolt", "HugeCrown", "HugeHalo", "HugeGlint", "HugeScorch" }
@@ -327,7 +328,7 @@ function GearFx.spot(cast: Cast, at: CFrame): Attachment
 end
 
 -- Particles that are thrown at once. props as in Studio, numbers and colours may be plain.
-local LAYOUT = { GearToner = Enum.ParticleFlipbookLayout.Grid4x4, GearScrap = Enum.ParticleFlipbookLayout.Grid4x4, GearDrops = Enum.ParticleFlipbookLayout.Grid2x2, GearPop = Enum.ParticleFlipbookLayout.Grid2x2, GlueDrops = Enum.ParticleFlipbookLayout.Grid2x2, PaperTurn = Enum.ParticleFlipbookLayout.Grid4x4, PaperPuff = Enum.ParticleFlipbookLayout.Grid2x2, FanLeaf = Enum.ParticleFlipbookLayout.Grid2x2, SwapPunch = Enum.ParticleFlipbookLayout.Grid2x2, HugeClods = Enum.ParticleFlipbookLayout.Grid2x2, HugeCloud = Enum.ParticleFlipbookLayout.Grid2x2, HugeDust = Enum.ParticleFlipbookLayout.Grid4x4, HugeDustB = Enum.ParticleFlipbookLayout.Grid4x4, HugeLeaf = Enum.ParticleFlipbookLayout.Grid4x4, HugeBird = Enum.ParticleFlipbookLayout.Grid2x2, HugeBirdL = Enum.ParticleFlipbookLayout.Grid2x2, HugeMoss = Enum.ParticleFlipbookLayout.Grid2x2, HugePetal = Enum.ParticleFlipbookLayout.Grid2x2, HugeSnort = Enum.ParticleFlipbookLayout.Grid2x2, HugeCrown = Enum.ParticleFlipbookLayout.Grid2x2 } :: { [string]: Enum.ParticleFlipbookLayout }
+local LAYOUT = { GearToner = Enum.ParticleFlipbookLayout.Grid4x4, GearScrap = Enum.ParticleFlipbookLayout.Grid4x4, GearDrops = Enum.ParticleFlipbookLayout.Grid2x2, GearPop = Enum.ParticleFlipbookLayout.Grid2x2, GlueDrops = Enum.ParticleFlipbookLayout.Grid2x2, PaperTurn = Enum.ParticleFlipbookLayout.Grid4x4, PaperPuff = Enum.ParticleFlipbookLayout.Grid2x2, FanLeaf = Enum.ParticleFlipbookLayout.Grid2x2, SwapPunch = Enum.ParticleFlipbookLayout.Grid2x2, BossWords = Enum.ParticleFlipbookLayout.Grid2x2, BossBang = Enum.ParticleFlipbookLayout.Grid2x2, BossPuff = Enum.ParticleFlipbookLayout.Grid2x2, OpenSliver = Enum.ParticleFlipbookLayout.Grid2x2, OpenLetter = Enum.ParticleFlipbookLayout.Grid2x2, HugeClods = Enum.ParticleFlipbookLayout.Grid2x2, HugeCloud = Enum.ParticleFlipbookLayout.Grid2x2, HugeDust = Enum.ParticleFlipbookLayout.Grid4x4, HugeDustB = Enum.ParticleFlipbookLayout.Grid4x4, HugeLeaf = Enum.ParticleFlipbookLayout.Grid4x4, HugeBird = Enum.ParticleFlipbookLayout.Grid2x2, HugeBirdL = Enum.ParticleFlipbookLayout.Grid2x2, HugeMoss = Enum.ParticleFlipbookLayout.Grid2x2, HugePetal = Enum.ParticleFlipbookLayout.Grid2x2, HugeSnort = Enum.ParticleFlipbookLayout.Grid2x2, HugeCrown = Enum.ParticleFlipbookLayout.Grid2x2 } :: { [string]: Enum.ParticleFlipbookLayout }
 function GearFx.emitter(on: Instance, art: string, props: { [string]: any }): ParticleEmitter
 	local item = Instance.new("ParticleEmitter") :: any
 	item.Name, item.Texture, item.Enabled, item.Rate = art, Art.of(`Fx{art}.png`), false, 0
@@ -335,7 +336,7 @@ function GearFx.emitter(on: Instance, art: string, props: { [string]: any }): Pa
 	if LAYOUT[art] then
 		item.FlipbookLayout = LAYOUT[art]
 	end
-	if art == "GearToner" or art == "HugeDust" or art == "HugeDustB" then -- it is drawn from its birth until it is gone
+	if art == "GearToner" or art == "HugeDust" or art == "HugeDustB" or art == "BossBang" then -- it is drawn from its birth until it is gone
 		item.FlipbookMode, item.Rotation = Enum.ParticleFlipbookMode.OneShot, N(-30, 30)
 	elseif art == "GearScrap" or art == "PaperTurn" or art == "HugeLeaf" then
 		item.FlipbookMode, item.FlipbookFramerate, item.FlipbookStartRandom = Enum.ParticleFlipbookMode.Loop, N(9, 17), true

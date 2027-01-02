@@ -399,7 +399,12 @@ local stands = {
 		return part
 	end }, HandsController = { Jab = function() end },
 	Poses = { apply = function(character, pose, share) -- the joints are not there, so the whole body leans as far as its root would
-		raw[character].bent = pose.Root:Lerp(CF.new(), 1 - share)
+		local old = raw[character].bent or {}
+		local new = {}
+		for name, turn in pose do
+			new[name] = (old[name] or CF.new()):Lerp(turn, share)
+		end
+		raw[character].bent = new
 	end },
 } :: { [string]: any }
 local loaded = {}
@@ -496,9 +501,11 @@ end
 local function stand(player: any, at: any, runs: number?) -- runs: how far the swing of the legs is
 	local body = player.Character
 	body.HumanoidRootPart.CFrame = at
-	if raw[body].bent then
-		at = at * CF.new(0, -3, 0) * raw[body].bent * CF.new(0, 3, 0)
-		raw[body].bent = nil
+	local grip = body.RightHand.CFrame
+	local bent = raw[body].bent or {}
+	raw[body].bent = nil
+	if bent.Root then
+		at = at * CF.new(0, -1, 0) * bent.Root * (bent.Waist or CF.new()) * CF.new(0, 1, 0)
 	end
 	for _, row in LIMBS do
 		local swing = 0
@@ -507,7 +514,14 @@ local function stand(player: any, at: any, runs: number?) -- runs: how far the s
 			swing = if string.find(row[1], "Foot") then math.sin(runs) * 0.9 * side elseif string.find(row[1], "Hand") then -math.sin(runs) * 1.1 * side else 0
 		end
 		local top = V(0, row[2].Y / 2, 0)
-		body[row[1]].CFrame = at * CF.new(row[3] + top) * CF.Angles(swing, 0, 0) * CF.new(-top)
+		local joint = bent[({ LeftHand = "LeftShoulder", RightHand = "RightShoulder", LeftFoot = "LeftHip", RightFoot = "RightHip", Head = "Neck" })[row[1]]]
+		local turned = if joint then joint * CF.new(-top) elseif row[1] == "Head" then CF.new(-top) else CF.Angles(swing, 0, 0) * CF.new(-top)
+		body[row[1]].CFrame = at * CF.new(row[3] + top) * turned
+		local held = if row[1] == "RightHand" then body:FindFirstChild("GearStandIn") else nil
+		if held then -- limbs here are in one piece, so the hand is a stud further down
+			raw[held].grip = raw[held].grip or grip:Inverse() * held.CFrame
+			held.CFrame = body[row[1]].CFrame * CF.new(0, -0.8, 0) * raw[held].grip
+		end
 	end
 end
 
@@ -541,17 +555,18 @@ local function play(event: any)
 	event.level = event.level or 1
 	Show.Play(event)
 end
-local function corridor()
+local function corridor(high: number?)
+	local up = (high or 16) - 16
 	solid(V(30, 1, 120), V(0, -0.5, 0), "C9C2B2")
-	solid(V(1, 16, 120), V(-15, 8, 0), "D9CDB4")
-	solid(V(1, 16, 120), V(15, 8, 0), "D9CDB4")
-	solid(V(30, 16, 1), V(0, 8, 40), "CFC2A6")
+	solid(V(1, 16 + up, 120), V(-15, 8 + up / 2, 0), "D9CDB4")
+	solid(V(1, 16 + up, 120), V(15, 8 + up / 2, 0), "D9CDB4")
+	solid(V(30, 16 + up, 1), V(0, 8 + up / 2, 40), "CFC2A6")
 	if dark then
-		solid(V(30, 1, 120), V(0, 16.5, 0), "B9B2A4")
+		solid(V(30, 1, 120), V(0, 16.5 + up, 0), "B9B2A4")
 	end
 	for z = -14, if shop then 22 else -99, 18 do
 		local lamp = make("Part", "Lamp", world)
-		lamp.Size, lamp.CFrame, lamp.Color, lamp.Material = V(3, 0.3, 1), CF.new(0, 14, z), C3.fromHex("E8FFD8"), rbx.Enum.Material.Neon
+		lamp.Size, lamp.CFrame, lamp.Color, lamp.Material = V(3, 0.3, 1), CF.new(0, 14 + up, z), C3.fromHex("E8FFD8"), rbx.Enum.Material.Neon
 		local light = make("PointLight", "Light", lamp)
 		light.Color, light.Range, light.Brightness, light.Enabled = C3.fromHex("DCFFB8"), 30, 3.2, true
 	end
@@ -895,6 +910,86 @@ function scenes.swap(eyes: string)
 		end
 		camera.FieldOfView = 70
 		camera.CFrame = if eyes == "own" or eyes == "far" then CF.lookAlong(a + V(0, 4.6, 0), ((there - here) * V(1, 0, 1)).Unit + V(0, -0.1, 0)) elseif eyes == "near" then CF.lookAt(V(-3, 5, -5), V(-8, 3, 4)) else CF.lookAt(if eyes == "picture" then V(0, 5.4, 17.5) else V(0, 5.4, -11), V(0, 4, 5))
+	end }
+end
+
+-- The rubber boss. later: seen by somebody who comes when he already stands there. flat: a giant treads on him
+function scenes.boss(eyes: string)
+	corridor(24)
+	local at, face = V(0, 0, 6), V(0, 0, -1)
+	local caster = person(1, CF.lookAlong(V(8, 3, -9), V(-0.5, 0, 1)))
+	me = if eyes == "picture" or eyes == "side" then person(3, CF.new(0, 3, -50)) else caster
+	local one, first = beast(CF.lookAlong(V(-11, 0, 3), V(1, 0, 0.3)))
+	local two, second = beast(CF.lookAlong(V(11, 0, 5), V(-1, 0, 0)))
+	local begins, stops = START + 0.95, START + 4.2
+	local part = lie("Boss", CF.lookAlong(at, face), { From = START, Begins = begins, Until = stops, High = 15, By = 1, Level = 1 })
+	if eyes ~= "later" then
+		play({ kind = "InflatableBoss", what = "Cast", by = 1, at = at, when = begins, from = START, stops = stops, face = face, high = 15 })
+	end
+	for i = 0, 2 do
+		later(1.5 + i * 0.9, function()
+			play({ kind = "InflatableBoss", what = "Argue", by = 1, at = at, when = clock, body = one })
+		end)
+		later(1.9 + i * 0.9, function()
+			play({ kind = "InflatableBoss", what = "Argue", by = 1, at = at, when = clock, body = two })
+		end)
+	end
+	later(4.2, function()
+		part:Destroy()
+		play({ kind = "InflatableBoss", what = "Bang", by = 1, at = at, when = clock, high = 15, flat = eyes == "flat", wide = 16 })
+	end)
+	return { times = { 0.06, 0.14, 0.2, 0.33, 0.45, 0.55, 0.68, 0.8, 0.95, 1.65, 2.04, 3.2, 3.75, 4.05, 4.15, 4.22, 4.26, 4.33, 4.45, 4.6, 4.9, 5.3, 5.85, 6.4, 7.2 }, each = function(t)
+		stand(caster, CF.lookAlong(V(8, 3, -9), V(-0.5, 0, 1)))
+		if me ~= caster then
+			stand(me, CF.new(0, 3, -60))
+		end
+		local out = math.clamp((t - 4.2) / 0.4, 0, 1)
+		first(CF.lookAlong(V(-11 - 3 * out, 0, 3), V(1, 0, 0.3)))
+		second(CF.lookAlong(V(11 + 3 * out, 0, 5), V(-1, 0, 0)))
+		camera.FieldOfView = if eyes == "picture" then 60 else 70
+		camera.CFrame = if eyes == "own" then CF.lookAt(V(8, 4.6, -9), V(0, 7, 6)) elseif eyes == "near" then CF.lookAt(V(-9, 6, -6), V(0, 7, 6)) else CF.lookAt(V(-2, 5, -17), V(0, 7.2, 6))
+	end }
+end
+
+-- The letter opener. walls: two inner walls in its way. own: through the eyes of whoever swings it
+function scenes.opener(eyes: string)
+	corridor()
+	local at, face = V(-4, 3, -14), V(0.12, 0, 1).Unit
+	local caster = person(1, CF.lookAlong(at, face))
+	me = if eyes == "own" then caster else person(3, CF.new(0, 3, -50))
+	local body, pose = beast(CF.lookAlong(V(3, 0, 16), V(0, 0, -1)))
+	local hit, cuts = START + 0.35, {}
+	if eyes == "walls" then
+		for i, z in { 6, 24 } do
+			local wall = solid(V(22, 12, 1), V(-2, 6, z), "B5654A", rbx.Enum.Material.Brick)
+			cuts[i] = { at = at + face * ((z - 0.5 - at.Z) / face.Z), far = (z - 0.5 - at.Z) / face.Z, wall = true }
+			later(0.35 + 0.5 + (i - 1) * 0.05, function()
+				table.remove(solids, table.find(solids, wall))
+				wall:Destroy()
+				for _, side in { -1, 1 } do -- what is left of it
+					solid(V(7, 12, 1), V(-2 + side * 7.5, 6, z), "B5654A", rbx.Enum.Material.Brick)
+				end
+			end)
+		end
+	end
+	play({ kind = "LetterOpener", what = "Cast", by = 1, at = at, when = hit, from = START, face = face })
+	Show.Hand(caster, "LetterOpener", 0.82)
+	later(0.39, function()
+		play({ kind = "LetterOpener", what = "Swing", by = 1, at = at, when = hit, face = face, long = 40, wide = 12, flies = 0.5, full = 40, cuts = cuts })
+	end)
+	if eyes ~= "walls" then
+		later(0.72, function()
+			play({ kind = "LetterOpener", what = "Blow", by = 1, at = V(3, 4, 16), when = clock, body = body, face = face })
+		end)
+	end
+	return { times = { 0.04, 0.1, 0.18, 0.3, 0.41, 0.43, 0.46, 0.5, 0.56, 0.64, 0.72, 0.8, 0.88, 0.95, 1.02, 1.1, 1.2, 1.35, 1.6, 2, 2.5, 2.8 }, each = function(t)
+		stand(caster, CF.lookAlong(at, face))
+		if me ~= caster then
+			stand(me, CF.new(0, 3, -60))
+		end
+		pose(if eyes == "walls" then CF.new(0, 0, 80) else CF.lookAlong(V(3, 0, 16 + 9 * math.clamp((t - 0.72) / 0.5, 0, 1)), V(0, 0, -1)))
+		camera.FieldOfView = 70
+		camera.CFrame = if eyes == "own" then CF.lookAlong(at + V(0, 1.6, 0), face + V(0, -0.1, 0)) elseif eyes == "picture" then CF.lookAt(V(-12, 6, -21), V(3, 3.8, 0)) elseif eyes == "walls" then CF.lookAt(V(-10, 9, -20), V(-1, 3.5, 6)) else CF.lookAt(V(13, 9, -12), V(-3, 2.5, 2))
 	end }
 end
 

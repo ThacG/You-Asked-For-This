@@ -78,13 +78,13 @@ def body():
 
 def lobe(s, curl, y=0.):
     """One half of his moustache, a fat leaf."""
-    line = [(.10, .12, .24), (.55, .10, .40), (1.05, -.10, .44), (1.5, -.42, .34), (1.82, -.74, .12)] if not curl else [(.10, .05, .22), (.55, .12, .40), (1.1, -.05, .46), (1.6, -.22, .32), (2.0, .02, .14), (2.12, .30, .06)]
+    line = [(.10, .14, .26), (.52, .13, .42), (1.0, -.06, .48), (1.45, -.36, .44), (1.76, -.66, .34)] if not curl else [(.08, .10, .34), (.50, .14, .48), (1.0, -.02, .48), (1.5, -.24, .36), (1.95, -.16, .22), (2.24, .16, .14), (2.20, .44, .09)]
     return S.path([(s * x, y - .10 - .14 * sin(x * 1.6), z) for x, z, _ in line], [r for *_, r in line], .22)
 
 
 def moustache(y=0., k=1., tris=420, curl=False):
     with at((0, 0, 0), (0, 0, 0), (k, k, k)):
-        S.sculpt(S.join(lobe(-1, curl, y), lobe(1, curl, y), k=.05), (-2.4, y - .9, -1.2), (2.4, y + .6, .8), HAIR, tris, 60)
+        S.sculpt(S.join(lobe(-1, curl, y), lobe(1, curl, y), k=.05), (-2.6, y - .9, -1.2), (2.6, y + .6, .9), HAIR, tris, 60)
 
 
 def strand(pts, r, k=.2):
@@ -95,14 +95,14 @@ def head(fine=1.):
     """Its origin is the middle of his neck. 4.6 wide, 3.9 high: broad at his jaw, narrow at his forehead."""
     face_ = S.join(S.block((0, .05, 2.0), (3.55, 3.2, 3.1), 1.0), S.ball((0, .05, .95), (2.3, 1.95, 1.25)), S.ball((0, .05, 1.7), (2.0, 1.82, 1.6)), k=.7)
     S.sculpt(face_, (-2.7, -2.3, -.6), (2.7, 2.3, 3.9), SKIN, int(460 * fine), 50)
-    cap = S.cut(S.join(S.block((0, .42, 2.45), (4.1, 3.3, 2.5), 1.0), S.ball((0, .45, 1.9), (2.22, 1.72, 1.35)), k=.4), S.block((0, -2.6, 1.3), (8, 3.25, 3.4), .25), S.block((0, -1.2, .2), (8, 3.1, 2.0), .3), k=.15)
+    cap = S.cut(S.join(S.block((0, .40, 2.45), (3.9, 3.3, 2.4), 1.2), S.ball((0, .45, 2.0), (2.2, 1.85, 1.5)), k=.6), S.block((0, -2.6, 1.3), (8, 3.25, 3.4), .25), S.block((0, -1.2, .2), (8, 3.1, 2.0), .3), k=.15)
     wave = [strand([(-1.45, -1.1 + i * .42, 3.05 + .05 * i), (-.5, -1.45 + i * .5, 3.55 - .04 * i), (.7, -1.25 + i * .55, 3.66 - .08 * i), (1.75, -.5 + i * .5, 3.05)], [.34, .46, .48, .36]) for i in range(5)]
-    S.sculpt(S.join(cap, *wave, k=.07), (-2.6, -2.3, .2), (2.6, 2.5, 4.4), HAIR, int(900 * fine), 66)
+    S.sculpt(S.join(cap, *wave, k=.07), (-2.6, -2.3, .2), (2.6, 2.5, 4.4), HAIR, int(880 * fine), 66)
     for s in (-1, 1):
         with at((s * .92, -1.66, 2.55), (0, s * -19, 0)):
             box((0, 0, 0), (1.3, .36, .36), HAIR, .13, seg=2)
     with at((0, -1.92, 1.22)):
-        moustache(0, 1.0, int(420 * fine))
+        moustache(0, 1.0, int(740 * fine))
     ball((0, -2.12, 1.86), (.40, .38, .32), SKIN, n=14)
 
 
@@ -142,13 +142,13 @@ def strap(p, q, w, k, m, off):
         x, z = p[0] + ax * t, p[1] + az * t
         jag = (.13 if i in (0, n) else 0)
         rows.append([chest(x + nx * v + (jag if j % 2 else -jag) * ax / l_ * (1 if i else -1), z + nz * v, off) for j, v in enumerate((-1, -.5, 0, .5, 1))])
-    grid(rows, m, 60), grid([[(x, y + .04, z) for x, y, z in r[::-1]] for r in rows], m, 60)
+    grid(rows, m, 60), grid([[(x, y + .12, z) for x, y, z in r[::-1]] for r in rows], m, 60)
 
 
 def tape():
     """Two strips crossed, where somebody mended him. In the place where they stick, seen from the middle of his feet."""
-    strap((2.05, 5.0), (3.85, 7.1), .62, 0, TAPED, .05)
-    strap((2.0, 7.0), (3.95, 5.1), .62, 1, TAPE, .09)
+    strap((2.05, 5.0), (3.85, 7.1), .62, 0, TAPED, .07)
+    strap((2.0, 7.0), (3.95, 5.1), .62, 1, TAPE, .14)
 
 
 def plug(at_=(0, 0, 0)):
@@ -190,7 +190,7 @@ def moustache_rag():
     with at((0, 0, .1), (-90, 0, 0)):
         torn(3.9, 1.9, .5, 9, 12, 6, rough=.34, wave=.06)
         with at((0, -.30, .12)):
-            moustache(0, 1., 420, True)
+            moustache(0, 1., 1000, True)
 
 
 def limp():
@@ -212,14 +212,14 @@ def limp():
     a, b = line(F_), line(B_)
     grid([b + b[:1], a + a[:1]], LINING, 60)
     with at((0, -.34, .16), (0, 0, 0), (.95, .30, .88)):
-        head(.62)
-    path = [tuple(p) for p in curve([(2.3, .05, 2.2), (3.1, 0, 2.1), (3.9, .05, 2.35), (4.9, 0, 1.95)], 4)]
+        head(.52)
+    path = [tuple(p) for p in curve([(2.3, .05, 2.2), (3.1, 0, 2.18), (3.9, .03, 2.22), (4.9, 0, 2.02)], 4)]
     m, rows = 14, []
     for i, p in enumerate(path):
         t = (Vector(path[min(i + 1, len(path) - 1)]) - Vector(path[max(i - 1, 0)])).normalized()
         up = Vector((0, 1, 0)).cross(t).normalized()
         last = i >= len(path) - 4
-        r = .86 if last else .80 + .11 * sin(i * 2.4)
+        r = .86 if last else .80 + .08 * sin(i * 2.4)
         rows.append([tuple(Vector(p) + up * r * cos(2 * pi * j / m) * (1 if last else 1 + .07 * sin(j * 2.6 + i)) + Vector((0, .62 if last else .46, 0)) * sin(2 * pi * j / m)) for j in range(m)])
     k = len(path) - 4
     grid(rows, lambda i, j: SHIRT if i >= k else SUIT, 70, closed=True)

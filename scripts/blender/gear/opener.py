@@ -117,7 +117,7 @@ def crescent():
         layer(begin, wide_, lift, mats[j], .20)
     for t0, t1, begin, wide_, lift, m in ((4, 20, 3.9, 1.3, -.16, DEEP), (11, 26, 4.0, 1.2, -.30, DARK), (15, 26, 3.9, 1.9, -.08, VIOLET), (5, 17, 2.3, 1.1, .26, DARK), (14, 27, 1.5, 1.4, .32, VIOLET)):
         layer(begin, wide_, lift, m, .22, t0=t0, t1=t1)
-    layer(.05, 1.45, .36, RIM, .26, ripple=.05)                                           # the pale paper that leads
+    layer(.05, 1.45, .46, RIM, .26, ripple=.05)                                           # the pale paper that leads
 
 
 def edge():

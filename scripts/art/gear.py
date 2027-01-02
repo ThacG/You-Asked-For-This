@@ -33,8 +33,9 @@ ORDER = {"BubbleWrap": [("GearWrapRoll", UP, (0, 0, 0))], "GrapplingStapler": [(
          "Overtime": [("GearClock", UP, (0, 0, 0)), ("GearCard", leaning(10, -8), (-.5, -.72, -.25))], "Stamp": [("GearStampHand", UP, (0, 0, 0))],
          "GlueBottle": [("GearGlueBottle", UP, (0, 0, 0))],
          "PaperStorm": [("GearPaperStack", UP, (0, 0, 0))],
-         "DeskFan": [("GearFanHand", UP, (0, 0, 0))], "SwapShift": [("GearSwapCards", UP, (0, 0, 0))]}
-faces.TURN = {"BubbleWrap": 20, "GrapplingStapler": -52, "Overtime": -24, "Stamp": 32, "GlueBottle": -28, "PaperStorm": -32, "DeskFan": 148, "SwapShift": -24}
+         "DeskFan": [("GearFanHand", UP, (0, 0, 0))], "SwapShift": [("GearSwapCards", UP, (0, 0, 0))],
+         "InflatableBoss": [("GearBossHead", NOSE, (0, 0, 0))], "LetterOpener": [("GearOpenerBlade", leaning(0, 90), (0, 0, 0))]}
+faces.TURN = {"BubbleWrap": 20, "GrapplingStapler": -52, "Overtime": -24, "Stamp": 32, "GlueBottle": -28, "PaperStorm": -32, "DeskFan": 148, "SwapShift": -24, "InflatableBoss": -24, "LetterOpener": -24}
 
 
 def main():

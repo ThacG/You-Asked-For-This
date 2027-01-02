@@ -437,7 +437,7 @@ While copies of the thing run about, nobody can tell which one it is, so none of
 
 ## Active items and abilities
 
-Bought once with game money and then owned, never for Robux. Each asks for a level and can be improved twice, which asks for a higher one. What somebody owns stays theirs. All numbers are in [Gear.luau](../src/common/shared/Gear.luau). Twelve more are planned there and only shown in Studio.
+Bought once with game money and then owned, never for Robux. Each asks for a level and can be improved twice, which asks for a higher one. What somebody owns stays theirs. All numbers are in [Gear.luau](../src/common/shared/Gear.luau). Ten more are planned there and only shown in Studio.
 
 | Thing | Level | Price | Limit | What it does |
 | --- | --- | --- | --- | --- |
@@ -445,6 +445,8 @@ Bought once with game money and then owned, never for Robux. Each asks for a lev
 | Desk fan (item) | 14, 22, 34 | $1,700, 3,400, 6,800 | 2, 3, 3 in a contract | Stands where you look, up to 12 studs away, and blows that way for 10, 12 or 14 s, 24, 28 or 34 studs far. It pushes small monsters away, slows middle ones, moves light loot along, and carries whoever jumps into it. |
 | Glue bottle (item) | 6, 14, 26 | $600, 1,200, 2,400 | 2, 3, 4 in a contract | A puddle 9, 12 or 16 studs wide where you look, up to 30 studs away, for 25 to 35 s. Whoever walks in with feet on the floor is stuck: small monsters 4 to 6 s, large ones 2 s, colleagues and you 1.2 s. |
 | Grappling stapler (item) | 10, 19, 31 | $1,200, 2,600, 5,500 | 5, 7, 9 in a contract | 45 studs. Pulls you to a wall or onto a ledge, pulls a colleague or light loot to you, or makes a small monster stumble. |
+| Inflatable boss (item) | 18, 26, 38 | $2,300, 4,600, 9,200 | 1, 2, 2 in a contract | Stands where you look, up to 20 studs away, for 7, 7.5 or 8.5 s. Hunters within 34, 40 or 46 studs leave what they do and argue with him. Then he bursts and pushes everybody within 16, 18 or 22 studs away. |
+| Letter opener of legend (item) | 20, 28, 40 | $3,000, 6,000, 12,000 | 1, 2, 3 in a contract | One swing straight on, 40, 44 or 50 studs far and 12 or 13 wide. Inner walls and furniture in its way open, small monsters are blown over for 2.5 or 3 s, colleagues are pushed aside. |
 | Overtime (ability) | 3, 11, 23 | $400, 1,000, 2,800 | every 45, 40, 35 s | 6 s at 1.6 times the speed without getting tired, then 4 s of panting at 0.55. |
 | Paper storm (ability) | 12, 20, 32 | $1,500, 3,000, 6,000 | every 55, 50, 45 s | A flock of paper closes around you 0.6 s after the throw and hides you from every hunter and giant for 5, 6 or 7 s. |
 | Stamp of approval (ability) | 8, 17, 29 | $900, 2,000, 4,500 | every 50, 45, 38 s | Lands where you look, up to 45 studs away, 0.9 s after its shadow. Monsters lie flat for 3.5 s, colleagues bounce, loose things break. |
@@ -457,6 +459,8 @@ Bought once with game money and then owned, never for Robux. Each asks for a lev
 - The way home stays free: no stamp within 14 studs of the door, nobody is pulled away from the capsule near it or in the last 20 seconds, and every landing has room for a body and a way home on foot.
 - Glue holds each of them once, until they have been out of it for 3 seconds. Ghosts, whatever flies, tunnels or walks on walls, and vehicles do not stick. A giant carries the whole puddle away on its shoe. A staple pulls a colleague out. No wind moves what lies in it, and nobody sticks in the last 20 seconds.
 - The wind of a fan moves people only while they are in the air. Loot never slides into a wall, into the capsule or to where nobody can fetch it, and what lies in glue stays. A large monster that comes close kicks the fan over, a giant treads it flat. It keeps blowing when whoever put it there goes down.
+- The inflatable boss needs room: he is 15, 11 or 8 studs high, as the ceiling allows, and never stands within 14 studs of the door. Up to six hunters come over, large ones for half the time. Whoever holds somebody, sleeps, flies or digs does not, nor does a colleague who plays the monster. Each of them makes him burst half a second sooner, after 3 seconds at the earliest. Giants do not talk to him, they tread on him. A stamp, the letter opener and the bang of another boss burst him at once.
+- The letter opener opens three inner walls at most and stops at outer walls, rocks, the edge of the map and 14 studs from the door. What it has opened comes apart half a second after the swing. Towards the door nobody can swing it, and that costs nothing.
 - In a paper storm nobody is seen, but noise is still heard, and whatever comes down on a whole area still hits. A colleague who plays the monster sees the paper and can strike it apart. It also ends in the capsule and when something takes hold of you.
 - A swap needs a free view, room for both where the other one stands, and a way home from there. Nobody brings a monster to within 16 studs of the door, and no colleague is moved away from the capsule near it or in the last 20 seconds. Giants, ghosts, whatever lives below the floor or on walls and a target behind a lock cannot be swapped. When it does not fit any more at the last moment, nobody moves and the ability is ready again at once.
 - A use that is refused costs nothing.

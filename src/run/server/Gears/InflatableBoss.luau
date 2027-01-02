@@ -12,7 +12,7 @@ local SmashService = require(script.Parent.Parent.Services.SmashService)
 local InflatableBoss = {}
 
 local UP, FLAT = Vector3.yAxis, Vector3.new(1, 0, 1)
-local SIZES = { { high = 15, wide = 5 }, { high = 11, wide = 3.8 }, { high = 8, wide = 2.8 } } -- as large as the room allows. wide: from his middle
+local SIZES = { { high = 15, wide = 6 }, { high = 11, wide = 4.4 }, { high = 8, wide = 3.2 } } -- as large as the room allows. wide: from his middle
 local LOUD, BANG = 34, 60
 local FULL = 1.2 -- seconds in which everybody can see that it is over soon. Nothing makes that shorter but something sharp
 local SOONER, LEAST = 0.5, 3 -- seconds that each of them takes away, and how long he stands there at least

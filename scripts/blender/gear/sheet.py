@@ -73,7 +73,7 @@ GearBossTape small 200 375 300 460 390 180
 GearBossPlug small 700 930 695 1160 855 110
 GearBossPack small 3000 10 635 345 895 -25
 GearBossRag small 800 355 640 630 890 215
-GearBossMoustache small 800 645 720 900 855 180
+GearBossMoustache small 1400 645 720 900 855 180
 GearBossLimp small 3000 1250 700 1550 850 180
 '''
 OPENER = '''

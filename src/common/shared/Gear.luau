@@ -61,9 +61,9 @@ Gear.List = {
 	}, true),
 	-- range: how far away he can stand. begins: seconds until he is full size. lasts: seconds until he bursts, less when many talk to him. hears: who comes over. push: how far the bang reaches. daze: seconds a small monster lies there
 	item("InflatableBoss", "Inflatable boss", "Monsters argue with him until he bursts.", "FF8A3C", {
-		{ price = 2300, level = 18, uses = 1, wait = 2, words = "1 boss, heard for 34 studs", range = 20, begins = 0.95, lasts = 7, hears = 34, push = 16, daze = 2, radius = 5 },
-		{ price = 4600, level = 26, uses = 2, wait = 2, words = "2 bosses, heard for 40 studs", range = 20, begins = 0.95, lasts = 7.5, hears = 40, push = 18, daze = 2.3, radius = 5 },
-		{ price = 9200, level = 38, uses = 2, wait = 2, words = "2 bosses, louder bang", range = 20, begins = 0.95, lasts = 8.5, hears = 46, push = 22, daze = 2.8, radius = 5 },
+		{ price = 2300, level = 18, uses = 1, wait = 2, words = "1 boss, heard for 34 studs", range = 20, begins = 0.95, lasts = 7, hears = 34, push = 16, daze = 2, radius = 6 },
+		{ price = 4600, level = 26, uses = 2, wait = 2, words = "2 bosses, heard for 40 studs", range = 20, begins = 0.95, lasts = 7.5, hears = 40, push = 18, daze = 2.3, radius = 6 },
+		{ price = 9200, level = 38, uses = 2, wait = 2, words = "2 bosses, louder bang", range = 20, begins = 0.95, lasts = 8.5, hears = 46, push = 22, daze = 2.8, radius = 6 },
 	}, true),
 	-- begins: seconds from the press to the swing. flies: seconds for the whole way. long, wide: studs. daze: seconds a small monster lies there
 	item("LetterOpener", "Letter opener of legend", "One swing, and whatever is in its way opens like a letter.", "FFF1D2", {

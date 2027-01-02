@@ -416,7 +416,7 @@ def vinyl(x, name):
     f = fbm(p * .8, 201, 3)
     tones_ = {'gsuit': ('4B4147', '2A2329', '6E6067', 'E2C0A6'), 'gskin': ('EBA67D', 'B86C4C', 'F4BE97', 'FFE3CB'), 'ghair': ('352629', '1C1315', '55403F', '93766F'),
               'gtie': ('E9731F', 'AE4710', 'F58C38', 'FFC68F'), 'gshirt': ('F0E4D0', 'AD9879', 'F7EEDC', 'FFFBF2'), 'gsuitI': ('CDBFA6', '85765F', 'D2C5AE', 'E9DFCC'),
-              'gtape': ('F0D6A4', 'B08A52', 'F0DAAC', 'FBEBC8'), 'gtapeD': ('E4C48C', '9F7A45', 'E6CB98', 'F5E2B8'), 'gmouth': ('6E1A18', '3A0C0E', '8A2A24', 'A04038'), 'gtongue': ('DB4B40', 'A8302B', 'EC6E5E', 'FFB0A0')}
+              'gtape': ('FFEBC4', 'E0BE86', 'FFF0D2', 'FFF6E2'), 'gtapeD': ('F6DCAE', 'D0AC72', 'FAE4BE', 'FFF0D2'), 'gmouth': ('6E1A18', '3A0C0E', '8A2A24', 'A04038'), 'gtongue': ('DB4B40', 'A8302B', 'EC6E5E', 'FFB0A0')}
     base, low, high, lamp = tones_[key]
     c[:] = rgb(base)
     c *= (.95 + .10 * f)[:, None]
@@ -515,9 +515,10 @@ def vinyl(x, name):
             comb = (p[:, 2] if name == 'GearBossMoustache' else p[:, 1]) * .9 + np.abs(p[:, 0]) * .35
             comb = (p[:, 1] * 1.5 + np.abs(p[:, 0]) * .9) if name == 'GearBossMoustache' else comb
         comb = comb + .10 * noise(p * 1.1, 219)
-        line = np.abs((comb * 1.55 + .5 * noise(p * .8, 223)) % 1 - .5)
-        mix(c, '150E10', step(.060, .015, line) * .8 * step(.25, .45, noise(p * np.array([1.5, 1.5, 1.5]), 225)))
-        mix(c, '7A5C56', step(.07, .01, np.abs(line - .13)) * .40)
+        line = np.abs((comb * 1.15 + .5 * noise(p * .8, 223)) % 1 - .5)
+        mix(c, '150E10', step(.075, .0, line) * .6 * step(.25, .45, noise(p * np.array([1.5, 1.5, 1.5]), 225)))
+        mix(c, '7A5C56', step(.07, .01, np.abs(line - .16)) * .22)
+        mix(c, '8A675A', step(.28, .5, line) * step(.1, .8, n[:, 2]) * .45)
     if key == 'gtie':
         if name == 'GearBossPack':
             mix(c, 'B04A12', step(.12, .03, np.abs((p[:, 1] * 5) % 1 - .5)) * (np.abs(np.abs(p[:, 0] - 1.05) - .36) > .04) * (p[:, 2] < 2.3) * .5)
