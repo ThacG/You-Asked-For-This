@@ -3862,6 +3862,94 @@
      "stamp": "9e6664d0abb6"
     }
    ]
+  },
+  "SkyWhale": {
+   "class": "hero",
+   "picture": "Concept_Huge_SkyWhale_Sheet.png",
+   "box": [
+    0.02,
+    0.06,
+    0.63,
+    0.52
+   ],
+   "turn": -58,
+   "height": 9,
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.6,
+      "match": 8.8,
+      "detail": 9.1,
+      "surface": 9.1,
+      "clean": 8.8
+     },
+     "faults": [
+      "Its belly is less deep than in the sheet and the tail is longer and thinner with narrower flukes, and the jaw shows its seam under the cheek"
+     ],
+     "stamp": "c20940067688"
+    },
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.6,
+      "match": 8.8,
+      "detail": 9.1,
+      "surface": 9.1,
+      "clean": 8.8
+     },
+     "faults": [
+      "Its belly is less deep than in the sheet and the tail is longer and thinner with narrower flukes, and the jaw shows its seam under the cheek"
+     ],
+     "stamp": "2d74b7fd876f"
+    }
+   ]
+  },
+  "SkyWhaleRoom": {
+   "class": "hero",
+   "picture": "Concept_Huge_SkyWhale_Sheet.png",
+   "box": [
+    0.5,
+    0.59,
+    0.79,
+    0.95
+   ],
+   "turn": 0,
+   "height": 5,
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.3,
+      "match": 8.4,
+      "detail": 9.0,
+      "surface": 8.8,
+      "clean": 8.8
+     },
+     "faults": [
+      "Much darker than the sheet, because its lamps do not light it here, and the fridge is half hidden behind an armchair from the front"
+     ],
+     "stamp": "101aba514802"
+    },
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.4,
+      "match": 8.6,
+      "detail": 9.1,
+      "surface": 9.0,
+      "clean": 8.9
+     },
+     "faults": [
+      "Still less warm than the sheet, where the lamps light the wood, and the armchairs on the right stand half behind the fridge"
+     ],
+     "stamp": "7cfe2371038e"
+    }
+   ]
   }
  }
 }

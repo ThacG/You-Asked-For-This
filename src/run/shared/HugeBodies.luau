@@ -103,6 +103,20 @@ return {
 			ArmL = { V(16.8, 28.6, 1.4), "Body" }, HandL = { V(18.6, 21.3, 15), "ArmL" }, LegL = { V(8, 17, 0), "Body" }, ShinL = { V(8, 9, 0), "LegL" },
 		})
 	),
+	SkyWhale = kind( -- its tail hangs one piece behind the other. Room, Mill and MillTop have no model here, they only say where the room is
+		{ "Body", "Head", "Jaw", "Chimney", "Vane", "FinL", "FinR", "Tail", "TailB", "Fluke", "Room", "Mill", "MillTop" },
+		both({
+			Body = { V(0, 48, 0) }, Head = { V(0, 49, 12), "Body" }, Jaw = { V(0, 43.4, 11), "Body" }, Chimney = { V(0, 58.9, 3), "Body" }, Vane = { V(0, 59.3, 10.6), "Body" }, FinL = { V(13, 43.5, 4.6), "Body" },
+			Tail = { V(0, 48, -14), "Body" }, TailB = { V(0, 52, -27), "Tail" }, Fluke = { V(0, 61.5, -39.8), "TailB" }, Room = { V(0, 44, 0), "Body" }, Mill = { V(0, 46.4, -1), "Room" }, MillTop = { V(0, 48.9, -1), "Mill" },
+		})
+	),
+	SkyWhaleRoom = kind( -- the room in its belly, only there for whoever sits in it or looks into its open mouth
+		{ "Room", "Shell", "Chair1", "Chair2", "Chair3", "Chair4", "Mill", "MillTop" },
+		{
+			Room = { V(0, 0, 0) }, Shell = { V(0, 0, 0), "Room" }, Mill = { V(0, 2.4, -1), "Room" }, MillTop = { V(0, 4.9, -1), "Mill" },
+			Chair1 = { V(5.4, 0, 3), "Room" }, Chair2 = { V(-5.4, 0, 3), "Room", "Chair1" }, Chair3 = { V(5.4, 0, -5), "Room", "Chair1" }, Chair4 = { V(-5.4, 0, -5), "Room", "Chair1" },
+		}
+	),
 	Sandworm = kind( -- every collar is centred on itself, so that it can follow the one before it along a line
 		{ "Head", "Petal1", "Petal2", "Petal3", "Petal4", "Petal5", "Seg1", "Seg2", "Seg3", "Seg4", "Seg5", "Seg6", "Seg7", "Seg8", "Seg9", "Seg10", "Mound" },
 		{

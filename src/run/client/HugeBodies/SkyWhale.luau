@@ -1,7 +1,8 @@
 --!strict
 -- How the sky whale looks and moves: a back like the night sky, a moustache like a broom, a chimney instead of a blowhole, wings, a tail
--- in three pieces, and the room in its belly with lamps, armchairs, a pepper mill and everything it ate. Whoever sits in there does not
--- see its skin from inside, but the wooden ribs of the room. Plain blocks until the model is there, see HugeArt.
+-- in three pieces, and the room in its belly with lamps, armchairs, a pepper mill and everything it ate. The room is a model of its own
+-- and is only drawn for whoever sits in there or while its mouth is open. Whoever is inside sees the room and not its skin. Plain blocks
+-- until the models are there, see HugeArt.
 local Client = script.Parent.Parent
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -18,7 +19,10 @@ local V = Vector3.new
 local NIGHT, CREAM, BROOM, BRASS, BRICK, LIT, WHITE, DARK = "2E3270", "E9DDC6", "F3E2AE", "C79A45", "8E4A3A", "FFC85A", "F6F1E2", "1D1A22"
 local WOOD, PLANK, RED, STAR = "6E4526", "9A6B3F", "B3392F", "FFF2C9"
 local CHANNEL, ROOM = "Creatures", Huge.Whale.room
-local SEATS = { V(5.4, 0, 3), V(-5.4, 0, 3), V(5.4, 0, -5), V(-5.4, 0, -5) } -- the armchairs, from the middle of the floor. They look at the mill
+local SEATS = { V(5.4, 0, 3), V(-5.4, 0, 3), V(5.4, 0, -5), V(-5.4, 0, -5) } -- the armchairs, from the middle of the floor
+local LOOK = { -1.25, 1.25, -0.8, 0.8 } -- how far each is turned from its front, so that all look at the mill and a little to the mouth
+local MEALS = { V(-3, 0, 9.8), V(2.4, 0, 11.4), V(5.6, 0, 11), V(-0.4, 0, 6.6), V(-7.6, 0, 9), V(3.2, 0, 7.6) } -- where there is room for what it ate
+local AMBER = Color3.fromHex("B3671B") -- neon burns brighter than its colour
 
 local SkyWhale = { pose = Poses.Bench, busy = { Suck = true, Sneeze = true }, out = "WhaleSpit" }
 local function windows(): { any }
@@ -36,21 +40,19 @@ local function room(): { any }
 	local list = {
 		{ V(19, 0.8, 27), V(0, -0.4, 0), PLANK }, { V(11, 0.2, 14), V(0, 0.1, -1), RED }, -- floor and carpet
 		{ V(1.8, 2.4, 1.8), V(0, 1.2, -1), WOOD }, -- a small table for the mill
-		{ V(3.4, 7, 3), V(7.6, 3.5, 9.5), WHITE }, { V(3.6, 0.3, 3.2), V(7.6, 4.6, 9.5), DARK }, -- a fridge
+		{ V(2.8, 5.8, 2.8), V(7.2, 2.9, 6.9), WHITE }, { V(2.9, 0.3, 2.9), V(7.2, 4.2, 6.9), DARK }, -- a fridge
 		{ V(8, 0.5, 2.4), V(0, 4, -12), WOOD }, { V(8, 0.5, 2.4), V(0, 7, -12), WOOD }, { V(0.6, 8, 2.4), V(4, 4, -12), WOOD }, { V(0.6, 8, 2.4), V(-4, 4, -12), WOOD },
 		{ V(0.4, 6, 0.4), V(-8, 3, 9), BRASS }, { V(3, 2.4, 3), V(-8, 6.8, 9), LIT, "Neon" }, -- a lamp to read by
 		{ V(2.4, 2.4, 2.4), V(0, 9, 2), LIT, "Neon" },
 	}
-	for _, seat in SEATS do
-		local side = math.sign(seat.X)
-		table.insert(list, { V(3.6, 1.6, 3.6), seat + V(0, 0.8, 0), RED })
-		table.insert(list, { V(1, 4.4, 3.8), seat + V(side * 2, 2.2, 0), RED })
-		table.insert(list, { V(3.2, 2.6, 0.8), seat + V(0, 1.3, 2.1), RED })
-		table.insert(list, { V(3.2, 2.6, 0.8), seat + V(0, 1.3, -2.1), RED })
-	end
 	return list
 end
-local function ribs(): { any } -- what one sees from in there
+local function chair(): { any }
+	return {
+		{ V(3.6, 1.6, 3.6), V(0, 0.8, 0), RED }, { V(3.8, 4.4, 1), V(0, 2.2, -1.7), RED }, { V(0.8, 2.6, 3.2), V(1.8, 1.3, 0), RED }, { V(0.8, 2.6, 3.2), V(-1.8, 1.3, 0), RED },
+	}
+end
+local function shell(): { any } -- what one sees from in there
 	local list = { { V(20, 0.6, 28), V(0, 11.5, 0), WOOD } }
 	for z = -12, 12, 6 do
 		for _, side in { 1, -1 } do
@@ -62,26 +64,36 @@ local function ribs(): { any } -- what one sees from in there
 end
 SkyWhale.kinds = {
 	SkyWhale = {
-		order = { "Body", "Head", "Jaw", "Chimney", "Vane", "FinL", "FinR", "Tail", "TailB", "Fluke", "Room", "Ribs", "Mill", "MillTop" },
+		order = { "Body", "Head", "Jaw", "Chimney", "Vane", "FinL", "FinR", "Tail", "TailB", "Fluke", "Room", "Mill", "MillTop" },
 		joints = { -- its nose points to +Z, and the floor of the room lies at Huge.Whale.room
-			Body = { V(0, ROOM + 4, 0) }, Head = { V(0, ROOM + 5, 12), "Body" }, Jaw = { V(0, ROOM - 1, 11), "Body" }, Chimney = { V(0, ROOM + 13.5, 3), "Body" }, Vane = { V(0, ROOM + 13.6, 12), "Body" },
-			FinL = { V(12, ROOM, 5), "Body" }, FinR = { V(-12, ROOM, 5), "Body" }, Tail = { V(0, ROOM + 4, -14), "Body" }, TailB = { V(0, ROOM + 4, -27), "Tail" }, Fluke = { V(0, ROOM + 4, -39), "TailB" },
-			Room = { V(0, ROOM, 0), "Body" }, Ribs = { V(0, ROOM, 0), "Body" }, Mill = { V(0, ROOM + 2.4, -1), "Room" }, MillTop = { V(0, ROOM + 5, -1), "Mill" },
+			Body = { V(0, ROOM + 4, 0) }, Head = { V(0, ROOM + 5, 12), "Body" }, Jaw = { V(0, ROOM - 0.6, 11), "Body" }, Chimney = { V(0, ROOM + 14.9, 3), "Body" }, Vane = { V(0, ROOM + 15.3, 10.6), "Body" },
+			FinL = { V(13, ROOM - 0.5, 4.6), "Body" }, FinR = { V(-13, ROOM - 0.5, 4.6), "Body" }, Tail = { V(0, ROOM + 4, -14), "Body" }, TailB = { V(0, ROOM + 8, -27), "Tail" }, Fluke = { V(0, ROOM + 17.5, -39.8), "TailB" },
+			Room = { V(0, ROOM, 0), "Body" }, Mill = { V(0, ROOM + 2.4, -1), "Room" }, MillTop = { V(0, ROOM + 4.9, -1), "Mill" },
 		},
 		plain = {
-			Body = windows(), Room = room(), Ribs = ribs(),
+			Body = windows(), Room = {}, Mill = {}, MillTop = {}, -- the room is a model of its own
 			Head = {
 				{ V(27, 13, 26), V(0, 3, 4), NIGHT, "Ball" }, { V(24, 5, 2.4), V(0, -2.4, 14), BROOM }, { V(2, 5, 12), V(11.6, -2.4, 8), BROOM }, { V(2, 5, 12), V(-11.6, -2.4, 8), BROOM },
 				{ V(3, 4, 4), V(11.4, 4.4, 9), WHITE, "Ball" }, { V(3, 4, 4), V(-11.4, 4.4, 9), WHITE, "Ball" }, { V(1.6, 2, 2), V(12.6, 4.2, 10), DARK, "Ball" }, { V(1.6, 2, 2), V(-12.6, 4.2, 10), DARK, "Ball" },
 			},
 			Jaw = { { V(26, 8, 28), V(0, -3, 4), CREAM, "Ball" }, { V(20, 1, 20), V(0, 0.4, 4), "C65B54", "Ball" } },
-			Chimney = { { V(5, 6, 6), V(0, 1.6, 0), BRICK, "Cylinder", CFrame.Angles(0, 0, math.pi / 2) }, { V(1.2, 7, 7), V(0, 4.6, 0), BRASS, "Cylinder", CFrame.Angles(0, 0, math.pi / 2) } },
+			Chimney = { { V(6, 6, 6), V(0, 0.8, 0), BRICK, "Cylinder", CFrame.Angles(0, 0, math.pi / 2) }, { V(1.2, 7, 7), V(0, 4.2, 0), BRASS, "Cylinder", CFrame.Angles(0, 0, math.pi / 2) } },
 			Vane = { { V(0.5, 5, 0.5), V(0, 2, 0), BRASS }, { V(0.4, 0.4, 7), V(0, 3, 0), BRASS }, { V(1.4, 1.8, 4), V(0, 5, 0), BRASS, "Ball" } },
 			FinL = { { V(24, 2.4, 10), V(11, 0, -2), NIGHT, "Ball", CFrame.Angles(0, 0.25, 0) }, { V(22, 2, 9), V(11, -0.8, -2), CREAM, "Ball", CFrame.Angles(0, 0.25, 0) } },
 			FinR = { { V(24, 2.4, 10), V(-11, 0, -2), NIGHT, "Ball", CFrame.Angles(0, -0.25, 0) }, { V(22, 2, 9), V(-11, -0.8, -2), CREAM, "Ball", CFrame.Angles(0, -0.25, 0) } },
 			Tail = { { V(18, 14, 19), V(0, 0, -6), NIGHT, "Ball" }, { V(16, 8, 17), V(0, -3.4, -6), CREAM, "Ball" } },
 			TailB = { { V(10, 8, 17), V(0, 0, -6), NIGHT, "Ball" } },
 			Fluke = { { V(13, 1.8, 7), V(5.6, 0.6, -3), NIGHT, "Ball", CFrame.Angles(0, 0.5, 0.2) }, { V(13, 1.8, 7), V(-5.6, 0.6, -3), NIGHT, "Ball", CFrame.Angles(0, -0.5, -0.2) } },
+		},
+	},
+	SkyWhaleRoom = {
+		order = { "Room", "Shell", "Chair1", "Chair2", "Chair3", "Chair4", "Mill", "MillTop" },
+		joints = {
+			Room = { V(0, 0, 0) }, Shell = { V(0, 0, 0), "Room" }, Chair1 = { SEATS[1], "Room" }, Chair2 = { SEATS[2], "Room" }, Chair3 = { SEATS[3], "Room" }, Chair4 = { SEATS[4], "Room" },
+			Mill = { V(0, 2.4, -1), "Room" }, MillTop = { V(0, 4.9, -1), "Mill" },
+		},
+		plain = {
+			Room = room(), Shell = shell(), Chair1 = chair(), Chair2 = chair(), Chair3 = chair(), Chair4 = chair(),
 			Mill = { { V(1.4, 2.6, 1.4), V(0, 1.3, 0), "5A3344" } }, MillTop = { { V(1.6, 1, 1.6), V(0, 0.3, 0), BRASS }, { V(0.5, 0.5, 2.6), V(0, 1, 0.8), BRASS } },
 		},
 	},
@@ -105,9 +117,59 @@ local function empty(own: any)
 	end
 end
 
+-- Its lit windows and lamps in the colour that looks right when it burns.
+local function amber(rig: any)
+	for _, joint in rig.joints do
+		for _, piece in joint.pieces do
+			if piece.part:IsA("MeshPart") and piece.part.Material == Enum.Material.Neon then
+				piece.part.Color = AMBER
+			end
+		end
+	end
+end
+
+-- The room, on the floor that its body carries, for as long as somebody can see it.
+local function inner(now: any, seen: boolean, turned: number)
+	local own = now.own
+	local rig = own.room
+	if not seen then
+		if rig and own.open then
+			own.open = false
+			for _, name in rig.order do
+				HugeArt.hide(rig, name)
+			end
+			HugeArt.draw(rig)
+		end
+		return
+	end
+	if not rig then
+		rig = HugeArt.build("SkyWhaleRoom", now.scale)
+		own.room = rig
+		amber(rig)
+		local base = rig.joints.Room.pieces[1]
+		local spot, lamp = Instance.new("Attachment"), Instance.new("PointLight") -- the lamp under its ceiling
+		spot.CFrame = base.at:Inverse() * CFrame.new(0, 8.6 * now.scale, 1 * now.scale)
+		lamp.Color, lamp.Brightness, lamp.Range, lamp.Shadows = Color3.fromHex("FFC98A"), 1.2, math.min(60, 24 * now.scale), false
+		lamp.Parent, spot.Parent = spot, base.part
+	end
+	own.open = true
+	HugeArt.set(rig, "Room", now.rig.joints.Room.frame)
+	HugeArt.hang(rig, "Shell")
+	for i, look in LOOK do
+		HugeArt.hang(rig, "Chair" .. i, CFrame.Angles(0, look, 0))
+	end
+	HugeArt.hang(rig, "Mill")
+	HugeArt.hang(rig, "MillTop", CFrame.Angles(0, turned, 0))
+	HugeArt.draw(rig)
+end
+
 function SkyWhale.part(now: any)
 	HugeFxWhale.gone(now)
 	HugeThrow.clear(now.own.falls or {})
+	if now.own.room then
+		HugeArt.destroy(now.own.room)
+		now.own.room = nil
+	end
 	empty(now.own)
 end
 
@@ -129,6 +191,10 @@ function SkyWhale.draw(now: any, time: number, dt: number)
 	local rig, part, mode, scale, own = now.rig, now.part, now.mode, now.scale, now.own
 	own.falls = own.falls or {}
 	local clock = now.clock
+	if not own.lit then
+		own.lit = true
+		amber(rig)
+	end
 	HugeThrow.step(own.falls, part, "Spout", time, 26, function(): Vector3?
 		return rig.joints.Chimney.frame.Position
 	end)
@@ -137,6 +203,7 @@ function SkyWhale.draw(now: any, time: number, dt: number)
 			HugeArt.hide(rig, name)
 		end
 		empty(own)
+		inner(now, false, 0)
 		own.here = nil
 		HugeFxWhale.step(now, time, mode)
 		return
@@ -157,8 +224,8 @@ function SkyWhale.draw(now: any, time: number, dt: number)
 	local root = CFrame.new(now.at + Vector3.yAxis * (now.low + math.sin(wave * 0.7) * 1.6 + jolt * 3)) * CFrame.Angles(0, now.yaw, 0) * GearFx.stagger(part)
 	local body = root * HugeArt.rest(rig, "Body") * CFrame.Angles(now.lean * 0.22 + jolt * 0.35 + math.sin(wave * 0.7) * 0.03, 0, math.sin(wave * 0.5) * 0.05 + (if dizzy then math.sin(clock * 1.1) * 0.16 else 0))
 	HugeArt.set(rig, "Body", body)
-	HugeArt.hang(rig, "Head", CFrame.Angles(-math.max(0, now.lean) * 0.12 + math.min(0, now.lean) * 0.3, 0, 0))
-	HugeArt.hang(rig, "Jaw", CFrame.Angles(0.08 + math.abs(now.lean) * 0.5 + (if dizzy then 0.12 else 0) + math.sin(wave) * 0.03, 0, 0))
+	HugeArt.hang(rig, "Head", CFrame.Angles(-math.abs(now.lean) * 0.3, 0, 0)) -- as far up as the room needs to be seen
+	HugeArt.hang(rig, "Jaw", CFrame.Angles(0.02 + math.abs(now.lean) * 0.56 + (if dizzy then 0.12 else 0) + math.sin(wave) * 0.02, 0, 0))
 	HugeArt.hang(rig, "Chimney", CFrame.new(0, jolt * 1.5, 0))
 	own.vane = (own.vane or 0) + dt * (if dizzy then 14 else 0.9)
 	HugeArt.hang(rig, "Vane", CFrame.Angles(0, own.vane, 0))
@@ -176,7 +243,8 @@ function SkyWhale.draw(now: any, time: number, dt: number)
 		own.mill = clock
 		Sfx.at(body.Position, "WhaleMill", 1, 60, 1, CHANNEL)
 	end
-	HugeArt.hang(rig, "MillTop", CFrame.Angles(0, math.clamp((clock - (own.mill or -9)) * 2, 0, 1) * math.pi * 2, 0))
+	local turned = math.clamp((clock - (own.mill or -9)) * 2, 0, 1) * math.pi * 2
+	HugeArt.hang(rig, "MillTop", CFrame.Angles(0, turned, 0))
 	-- From in there its skin is not in the way.
 	local me = Players.LocalPlayer
 	local inside = me ~= nil and me:GetAttribute("Swallowed") == "SkyWhale" and me:GetAttribute("HugeBy") == part:GetAttribute("Index") and me:GetAttribute("HugeOut") == nil
@@ -184,11 +252,10 @@ function SkyWhale.draw(now: any, time: number, dt: number)
 		for _, name in { "Body", "Head", "Jaw" } do
 			HugeArt.hide(rig, name)
 		end
-		HugeArt.hang(rig, "Ribs", nil)
-	else
-		HugeArt.hide(rig, "Ribs")
 	end
-	-- What it ate stands along the walls, as small as it has to be to fit.
+	local open = inside or math.abs(now.lean) > 0.1
+	inner(now, open, turned)
+	-- What it ate stands on the floor of the room, as small as it has to be to fit.
 	local floor, ate = rig.joints.Room.frame, part:GetAttribute("Belly") or ""
 	if ate ~= own.ate then
 		for _, lump in own.meals or {} do
@@ -197,12 +264,12 @@ function SkyWhale.draw(now: any, time: number, dt: number)
 		own.ate, own.meals = ate, {}
 		for _, what in if ate == "" then {} else string.split(ate, ",") do
 			local lump = HugeThrow.lump(what)
-			lump.Size *= (if what == "House" then 0.42 else 0.6) * scale
+			lump.Size *= (if what == "House" then 0.28 else 0.3) * scale
 			table.insert(own.meals, lump)
 		end
 	end
 	for i, lump in own.meals do
-		lump.CFrame = floor * CFrame.new(V((if i % 2 == 0 then 8 else -8), 0, 9 - (i - 1) // 2 * 6) * scale + Vector3.yAxis * lump.Size.Y / 2) * CFrame.Angles(0, i * 0.7, 0)
+		lump.CFrame = (if open then floor else CFrame.new(0, -500, 0)) * CFrame.new(MEALS[(i - 1) % #MEALS + 1] * scale + Vector3.yAxis * lump.Size.Y / 2) * CFrame.Angles(0, i * 0.7, 0)
 	end
 	-- What is on its way in
 	local mouth = part:GetAttribute("Mouth") :: Vector3?
@@ -222,7 +289,8 @@ end
 -- Up through the swirl, and then in their armchair with a view of the mill.
 function SkyWhale.seat(now: any, player: Player, time: number): CFrame?
 	local joint = now.rig.joints.Room
-	local own, seat = now.own, SEATS[((player:GetAttribute("HugeVine") or 1) - 1) % #SEATS + 1]
+	local own, place = now.own, ((player:GetAttribute("HugeVine") or 1) - 1) % #SEATS + 1
+	local seat = SEATS[place]
 	if not joint or joint.frame.Position.Y < -400 then
 		return nil
 	end
@@ -233,7 +301,7 @@ function SkyWhale.seat(now: any, player: Player, time: number): CFrame?
 		own.came[player] = since
 	end
 	since.last = time
-	local chair = joint.frame * CFrame.new((seat + V(0, 3.4, 0)) * now.scale) * CFrame.Angles(0, math.sign(seat.X) * math.pi / 2, 0)
+	local chair = joint.frame * CFrame.new((seat + V(0, 3.6, 0)) * now.scale) * CFrame.Angles(0, LOOK[place] + math.pi, 0)
 	local t = math.clamp((time - since.at) / Huge.Whale.rise, 0, 1)
 	if t >= 1 then
 		return chair
