@@ -18,10 +18,10 @@ Everything in the game with its rating, worst first. Written by `scripts/quality
 | | How many | Average | Good (8 and up) | Make again (below 6) | Not judged |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | [Places](#places) | 31 | 8.5 | 31 | 0 | 0 |
-| [Characters](#characters) | 125 | 8.3 | 125 | 0 | 0 |
+| [Characters](#characters) | 127 | 8.3 | 127 | 0 | 0 |
 | [Models](#models) | 1531 | 8.2 | 1286 | 0 | 0 |
 | [Screens](#screens) | 38 | 8.7 | 38 | 0 | 0 |
-| [Effects](#effects) | 20 | 8.5 | 20 | 0 | 0 |
+| [Effects](#effects) | 24 | 8.5 | 24 | 0 | 0 |
 | [Film](#film) | 1 | 8.0 | 1 | 0 | 0 |
 | [Sounds](#sounds) | 525 | 8.2 | 460 | 0 | 0 |
 | [Music](#music) | 27 | 8.0 | 26 | 0 | 0 |
@@ -199,8 +199,10 @@ Animals, monsters and things to catch. Pictures: [1](../assets/previews/sheets/C
 | **9** | Haunted House | The legs have no wood grain, flowers and moss are coarse, and there are far fewer roots than in the picture | gate |
 | **9** | Jellyfish | The ribbons bend in corners between their five pieces where the sheet has soft waves, and the petticoats only glow once the light of the bulb is there | gate |
 | **9** | Sandworm | Petals are thinner than in the picture and stand apart at their roots, the lower two cut a little into the mound | gate |
+| **9** | Sky Whale Room | Still less warm than the sheet, where the lamps light the wood, and the armchairs on the right stand half behind the fridge | gate |
 | **9** | Walking Volcano | The snow cap is one smooth coat where the sheet has thick fingers, and the chipped sides of its limbs are mostly painted instead of cut | gate |
 | **9.1** | Hydra | The crests and brows are a little angular against the sky, and the body is somewhat smaller beside its heads than on the sheet | gate |
+| **9.1** | Sky Whale | Its belly is less deep than in the sheet and the tail is longer and thinner with narrower flukes, and the jaw shows its seam under the cheek | gate |
 
 ## Models
 
@@ -939,7 +941,11 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **8.7** | Huge Cyclops | The slabs round the hole are straight boxes | gate |
 | **8.7** | Huge House | Slabs beside the feet stand up like boxes | gate |
 | **8.7** | Tornado | the top ends in the open sky, the picture has a cloud there; not seen on a phone | gate |
+| **8.8** | Huge Centipede | the ground slabs of the trip are dark and hard to see against the meadow | gate |
+| **8.8** | Huge Plant | the crack that runs to the place where a vine comes up is hidden by high grass | gate |
 | **8.9** | Gear Overtime | The tape curls less than in the picture | gate |
+| **8.9** | Huge Hydra | the torn halves are two whole small sheds instead of one house in two pieces | gate |
+| **8.9** | Huge Jellyfish | the crown where the big spark lands is drawn with fewer details than the rest | gate |
 | **9.1** | Gear Stamp | On terrain the slabs are plainer than the ground around them | gate |
 
 ## Film
