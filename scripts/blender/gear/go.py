@@ -33,7 +33,7 @@ FIT = {'GearStampGiant': (1, (0, 0, 0), None), 'GearStampHand': (5, (0, 0, 4.4),
        'GearBossPack': (5, (0, 0, .9), None), **{'GearBoss' + n: (1, (0, 0, 0), 'nose') for n in ('Body', 'Head', 'Arm', 'Tie', 'Tape', 'Plug', 'Rag', 'Moustache', 'Limp')},
        'GearOpenerBlade': (4, (0, .9, 0), 'nose'), 'GearOpenerSheath': (4, (0, .9, 0), 'nose'), 'GearOpenerCrescent': (1, (0, 0, 0), 'nose'), 'GearOpenerEdge': (1, (0, 0, 0), 'nose'), 'GearOpenerLetter': (2, (0, 0, 0), 'nose'),
        **{'GearSlide' + n: (1, (0, 0, 0), 'nose') for n in ('Segment', 'End', 'Flat', 'Roll')}, 'GearSlideCase': (5, (0, 0, 4.2), 'nose'), 'GearSlideBox': (1.6, (0, 0, 0), 'nose'), 'GearSlideLid': (1.6, (0, 1.65, 2.33), 'nose'),
-       **{'GearDoors' + n: (1, (0, 0, 0), 'nose') for n in ('Foot', 'Canopy', 'Side', 'Pane', 'Wings', 'Seam', 'Whirl')}, 'GearDoorsHub': (3, (0, 0, 0), 'nose'), 'GearDoorsPack': (5, (0, 0, 1.2), 'nose'), 'GearDoorsShoe': (3, (0, 0, -.47), 'nose')}
+       **{'GearDoors' + n: (1, (0, 0, 0), 'nose') for n in ('Foot', 'Canopy', 'Side', 'Pane', 'Wings', 'Seam', 'Whirl', 'Rubble')}, 'GearDoorsHub': (3, (0, 0, 0), 'nose'), 'GearDoorsPack': (5, (0, 0, 1.2), 'nose'), 'GearDoorsShoe': (3, (0, 0, -.47), 'nose')}
 TURN = {None: np.eye(3), 'nose': np.diag([-1., 1, -1]), 'down': np.array([[1., 0, 0], [0, 0, -1], [0, 1, 0]])}      # rows give x, y, z of Roblox
 bake.LOCAL = gate.LOCAL
 original = surface.paint
@@ -146,6 +146,8 @@ def paint(model, baked, out):
                 P.walnut(c)
             elif kind == 'leather':
                 P.leather(c, model.name)
+            elif kind == 'plaster':
+                P.plaster(c)
             elif kind == 'inlay':
                 P.inlay(c)
             elif kind == 'vinyl':

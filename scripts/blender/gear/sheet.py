@@ -98,8 +98,9 @@ GearDoorsCanopy normal 3000 1135 20 1630 210 0
 GearDoorsSide normal 1500 1515 150 1625 520 30
 GearDoorsPane small 200 1545 180 1605 395 30
 GearDoorsWings normal 3000 645 120 1030 540 40
-GearDoorsSeam small 800 1135 110 1630 510 0
+GearDoorsSeam small 1000 1135 110 1630 510 0
 GearDoorsWhirl normal 3000 195 260 770 740 0
+GearDoorsRubble normal 3000 75 0 905 705 180
 GearDoorsHub small 1500 325 685 480 845 0
 GearDoorsPack small 3000 550 690 920 835 0
 GearDoorsShoe small 3000 970 645 1305 890 62
@@ -115,5 +116,5 @@ LOOSE = ('GearWrapWorn', 'GearGlueDry', 'GearPaperBird', 'GearPaperSheet', 'Gear
 models = {}
 for line in (ROWS.strip() + LATER + POOL.strip() + '\n' + PAPER.strip() + STORM + FAN.strip() + WIND + SWAP.strip() + TEAR + BOSS.strip() + OPENER.rstrip() + SLIDE.rstrip() + DOORS).strip().splitlines():
     n, kind, most, *px, turn = line.split()
-    models[n] = {'class': kind, 'most': int(most), 'px': [int(v) for v in px], 'turn': int(turn), **({'hangs': True} if n in LOOSE else {}), **({'picture': SECOND} if n in LATER + PAPER + FAN + SWAP else {'picture': SIXTH} if n in TEAR else {'picture': SEVENTH} if n in BOSS else {'picture': EIGHTH} if n in OPENER else {'picture': ELEVENTH} if n == 'GearDoorsWhirl' else {'picture': NINTH} if n in SLIDE else {'picture': TENTH} if n in DOORS else {'picture': FIFTH} if n in POOL else {'picture': FOURTH} if n in WIND else {'picture': THIRD} if n in STORM else {})}      # it hangs on a body
+    models[n] = {'class': kind, 'most': int(most), 'px': [int(v) for v in px], 'turn': int(turn), **({'hangs': True} if n in LOOSE else {}), **({'picture': SECOND} if n in LATER + PAPER + FAN + SWAP else {'picture': SIXTH} if n in TEAR else {'picture': SEVENTH} if n in BOSS else {'picture': EIGHTH} if n in OPENER else {'picture': ELEVENTH} if n in ('GearDoorsWhirl', 'GearDoorsRubble') else {'picture': NINTH} if n in SLIDE else {'picture': TENTH} if n in DOORS else {'picture': FIFTH} if n in POOL else {'picture': FOURTH} if n in WIND else {'picture': THIRD} if n in STORM else {})}      # it hangs on a body
 (HERE / 'sheet.json').write_text(json.dumps({'picture': SHEET, 'pixels': {SHEET: [2048, 1152], SECOND: [1280, 720], THIRD: [1280, 720], FOURTH: [1280, 720], FIFTH: [1280, 720], SIXTH: [1280, 720], SEVENTH: [1672, 941], EIGHTH: [1672, 941], NINTH: [1672, 941], TENTH: [1672, 941], ELEVENTH: [1672, 941]}, 'models': models}, indent=1) + '\n', encoding='utf-8')

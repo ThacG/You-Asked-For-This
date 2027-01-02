@@ -527,6 +527,138 @@ return function(theatre: any, Shop: any): string
 	film(4)
 	check("and is over", #folders() == 0)
 	calm = false
+	-- The emergency slide: for whoever comes later, for riders and for those who slip on it
+	before = #sounds
+	local top, foot = V.new(0, 12, 30), V.new(0, 0, 54)
+	local function rubber2(seconds: number): any
+		local part = here.make("Part", "Slide", world)
+		part.CFrame = CF.lookAt(top, foot)
+		for key, value in { From = now() - 1, Begins = now() - 0.05, Until = now() + seconds, Long = (foot - top).Magnitude, Fast = 36, By = 2, Level = 1 } do
+			part:SetAttribute(key, value)
+		end
+		return part
+	end
+	local function slide(what: string, more: { [string]: any }?)
+		local event: any = { kind = "EmergencySlide", what = what, by = 2, at = top, to = foot, when = now(), from = now(), stops = now() + 8, level = 1 }
+		for key, value in more or {} do
+			event[key] = value
+		end
+		remote.OnClientEvent:Fire(event)
+	end
+	slide("Cast", { when = now() + 0.8 })
+	film(0.5)
+	check("the slide unrolls", #folders() == 1 and table.find(sounds, "SdUnroll", before + 1) ~= nil and table.find(sounds, "SdHit", before + 1) == nil)
+	slide("Off", { flat = true })
+	film(0.1)
+	check("one that never held anybody is gone at once", #folders() == 0)
+	local lane = rubber2(3)
+	film(0.5)
+	parts = count("Part") + count("MeshPart")
+	check(`who comes later sees it lie there, {parts} parts`, #folders() == 1 and parts <= 26 and count("Beam") <= 3 and count("PointLight") <= 1)
+	local own = me.Character:FindFirstChild("HumanoidRootPart")
+	local stood = own.CFrame
+	me.Character:FindFirstChild("Humanoid").MoveDirection = V.new(0, 0, 0)
+	own.CFrame, own.AssemblyLinearVelocity = CF.new(top:Lerp(foot, 0.3) + V.new(0, 3.45, 0)), V.new(0, 0, 0)
+	here.services.RunService.Heartbeat:Fire(0.1)
+	local speed = own.AssemblyLinearVelocity
+	check(`whoever stands on it slides down, {speed.Y}`, speed.Y < -3 and speed.Z > 6 and me:GetAttribute("Riding") == true)
+	own.CFrame, own.AssemblyLinearVelocity = CF.new(40, 3, 40), V.new(0, 0, 0)
+	here.services.RunService.Heartbeat:Fire(0.1)
+	check("beside it nobody slides", own.AssemblyLinearVelocity.Magnitude < 1 and me:GetAttribute("Riding") == nil)
+	own.CFrame = stood
+	shouter = here.make("Model", "Slipper", here.workspace)
+	chest = here.make("Part", "Root", shouter)
+	chest.Size, chest.CFrame, shouter.PrimaryPart = V.new(3, 4, 3), CF.new(0, 8, 40), chest
+	slide("Slip", { body = shouter })
+	film(0.4)
+	check("a monster slips on it", GearFx.Tugs[shouter] ~= nil and table.find(sounds, "SdSlip", before + 1) ~= nil)
+	film(2)
+	check("and gets up again", GearFx.Tugs[shouter] == nil)
+	lane:Destroy()
+	slide("Off")
+	film(0.3)
+	check("it rolls itself up", #folders() == 1 and table.find(sounds, "SdWind", before + 1) ~= nil)
+	film(2)
+	check("says thank you and is gone", #folders() == 0 and table.find(sounds, "SdBurp", before + 1) ~= nil)
+	lane = rubber2(5)
+	film(0.4)
+	lane:Destroy()
+	film(0.8)
+	check("a new contract takes it away", #folders() == 0)
+	calm = true
+	flew = thrown
+	slide("Cast", { when = now() + 0.8 })
+	film(1.2)
+	check("with reduced effects it only grows", #folders() == 1 and thrown == flew)
+	slide("Off", { flat = true })
+	film(3)
+	check("and goes", #folders() == 0)
+	calm = false
+	-- The revolving doors: both at once, whoever goes through, and the way out
+	before = #sounds
+	local here1, there1 = V.new(0, 0, 50), V.new(20, 0, 62)
+	local function doors(what: string, more: { [string]: any }?)
+		local event: any = { kind = "RevolvingDoors", what = what, by = 2, at = here1, to = there1, face = V.new(0, 0, -1), turn = V.new(-1, 0, 0), when = now(), from = now(), stops = now() + 8, level = 1 }
+		for key, value in more or {} do
+			event[key] = value
+		end
+		remote.OnClientEvent:Fire(event)
+	end
+	doors("Cast", { when = now() + 0.72 })
+	film(0.4)
+	check("both doors rise", #folders() == 1 and table.find(sounds, "DoBuild", before + 1) ~= nil and table.find(sounds, "DoOpen", before + 1) == nil)
+	doors("Off")
+	film(0.1)
+	check("doors that never opened are gone at once", #folders() == 0)
+	local both = here.make("Part", "Doors", world)
+	both.CFrame = CF.lookAlong(here1, V.new(0, 0, -1))
+	for key, value in { From = now() - 1, Begins = now() - 0.05, Until = now() + 12, To = there1, Turn = V.new(-1, 0, 0), By = 2, Level = 1 } do
+		both:SetAttribute(key, value)
+	end
+	film(0.6)
+	parts = count("Part") + count("MeshPart")
+	check(`who comes later sees both, {parts} parts`, #folders() == 1 and parts <= 110 and count("PointLight") <= 2)
+	doors("Through", { body = shouter })
+	film(0.3)
+	check("a monster comes out dizzy", GearFx.Tugs[shouter] ~= nil and table.find(sounds, "DoOut", before + 1) ~= nil)
+	film(1.5)
+	check("and finds its feet", GearFx.Tugs[shouter] == nil and #folders() == 1)
+	doors("Through", { body = shouter })
+	film(0.1)
+	shouter:Destroy()
+	film(2)
+	check("one that is taken away in between does no harm", #folders() == 1)
+	local eyes = here.workspace.CurrentCamera
+	local looked = eyes.CFrame
+	eyes.CFrame = CF.lookAlong(V.new(20, 4.6, 62), V.new(0, 0, 1))
+	own.CFrame = CF.new(14.4, 3, 62)
+	doors("Through", { who = 1, stands = V.new(14.4, 3, 62), push = V.new(-18, 12, 0) })
+	here.run(0.1)
+	check("whoever goes straight in looks straight out of the other door", eyes.CFrame.LookVector.X < -0.95)
+	check("and is pushed away from it", own.AssemblyLinearVelocity.X < -10)
+	here.run(1.5)
+	own.CFrame, own.AssemblyLinearVelocity, eyes.CFrame = stood, V.new(0, 0, 0), looked
+	film(1)
+	both:Destroy()
+	doors("Off")
+	film(0.3)
+	check("they fold themselves up", #folders() == 1 and table.find(sounds, "DoFold", before + 1) ~= nil)
+	film(3)
+	check("the shoe lands, and nothing stays", #folders() == 0 and table.find(sounds, "DoShoe", before + 1) ~= nil)
+	doors("Through", { who = 2, stands = V.new(14.4, 3, 62) })
+	film(0.2)
+	check("a passage without its doors does no harm", #folders() == 1)
+	film(2)
+	calm = true
+	flew = thrown
+	doors("Cast", { when = now() + 0.72 })
+	film(1.5)
+	doors("Through", { who = 2, stands = V.new(14.4, 3, 62) })
+	film(0.3)
+	check("with reduced effects they stand there without paper and dust", #folders() >= 1 and thrown == flew)
+	doors("Off", { flat = true })
+	film(4)
+	check("and go", #folders() == 0)
 	calm = false
 	world:Destroy()
 	check("still no effect broke: " .. tostring(here.warned[1]), #here.warned == 0)

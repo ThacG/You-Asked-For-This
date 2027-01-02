@@ -269,6 +269,8 @@ local function wipe(cast: Fx.Cast): ((number) -> ())?
 	end
 end
 
+GearFxSwap.Wipe = wipe -- the revolving doors take it too
+
 type Rope = { from: Vector3, to: Vector3, over: Vector3, back: Vector3, pieces: { Fx.Model }, strips: { { beam: Beam, a: Attachment, b: Attachment, turn: number } }, fat: number, spins: number }
 
 -- The way of a rope: a curve through four points, and how it runs there.

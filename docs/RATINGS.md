@@ -19,7 +19,7 @@ Everything in the game with its rating, worst first. Written by `scripts/quality
 | --- | ---: | ---: | ---: | ---: | ---: |
 | [Places](#places) | 31 | 8.5 | 31 | 0 | 0 |
 | [Characters](#characters) | 127 | 8.3 | 127 | 0 | 0 |
-| [Models](#models) | 1364 | 8.3 | 1202 | 0 | 0 |
+| [Models](#models) | 1382 | 8.3 | 1216 | 0 | 0 |
 | [Screens](#screens) | 38 | 8.7 | 38 | 0 | 0 |
 | [Effects](#effects) | 31 | 8.6 | 31 | 0 | 0 |
 | [Film](#film) | 1 | 8.0 | 1 | 0 | 0 |
@@ -473,6 +473,29 @@ Average 8.3
 | **8.8** | Door |
 | **9** | Guard Tower |
 
+### Gear
+
+Average 8.4
+
+| Mark | Models |
+| ---: | --- |
+| **7.5** | Gear Doors Pane |
+| **7.6** | Gear Doors Seam |
+| **7.8** | Gear Glue Blot |
+| **7.9** | Gear Boss Tape, Gear Boss Rag, Gear Doors Foot, Gear Slide Flat |
+| **8** | Gear Glue Lump, Gear Glue Core, Gear Glue Bubble, Gear Glue Bubble Gleam, Gear Glue String, Gear Glue Torn, Gear Paper Dust, Gear Swap Rag, Gear Boss Arm, Gear Opener Sheath, Gear Opener Edge |
+| **8.1** | Gear Swap Twist, Gear Boss Moustache, Gear Doors Side, Gear Doors Rubble |
+| **8.2** | Gear Glue Dry, Gear Glue Mound, Gear Boss Pack, Gear Opener Letter, Gear Doors Canopy, Gear Slide Roll |
+| **8.3** | Gear Swap Figure, Gear Boss Tie, Gear Boss Plug, Gear Doors Hub, Gear Doors Wings, Gear Slide Lid |
+| **8.4** | Gear Paper Bird, Gear Paper Coat, Gear Paper Flock, Gear Paper Litter, Gear Fan Burst, Gear Glue Gleam, Gear Glue Gleam B, Gear Glue Note, Gear Boss Limp, Gear Slide Box, Gear Slide End, Gear Slide Segment |
+| **8.5** | Gear Glue Blob, Gear Swap Cards, Gear Opener Blade, Gear Opener Crescent, Gear Doors Pack, Gear Doors Whirl |
+| **8.6** | Gear Wrap Worn, Gear Glue Puddle, Gear Glue Crown, Gear Paper Sheet, Gear Paper Core, Gear Fan Blades, Gear Fan Hand, Gear Fan Curl, Gear Doors Shoe |
+| **8.7** | Gear Wrap Roll, Gear Slide Case |
+| **8.8** | Gear Stapler, Gear Hook, Gear Glue Bottle, Gear Paper Stack, Gear Fan |
+| **8.9** | Gear Clip |
+| **9** | Gear Stamp Hand, Gear Clock, Gear Boss Body, Gear Boss Head |
+| **9.1** | Gear Stamp Giant, Gear Card |
+
 ### Depth
 
 Average 8.4
@@ -561,27 +584,6 @@ Average 8.4 · [picture](../assets/previews/sheets/Museum.jpg)
 | **8.9** | Gold Coffin, Rocket Exhibit |
 | **9** | Marble Bust |
 | **9.1** | Rex Skeleton |
-
-### Gear
-
-Average 8.4
-
-| Mark | Models |
-| ---: | --- |
-| **7.8** | Gear Glue Blot |
-| **7.9** | Gear Boss Tape, Gear Boss Rag |
-| **8** | Gear Glue Lump, Gear Glue Core, Gear Glue Bubble, Gear Glue Bubble Gleam, Gear Glue String, Gear Glue Torn, Gear Paper Dust, Gear Swap Rag, Gear Boss Arm, Gear Opener Sheath, Gear Opener Edge |
-| **8.1** | Gear Swap Twist, Gear Boss Moustache |
-| **8.2** | Gear Glue Dry, Gear Glue Mound, Gear Boss Pack, Gear Opener Letter |
-| **8.3** | Gear Swap Figure, Gear Boss Tie, Gear Boss Plug |
-| **8.4** | Gear Paper Bird, Gear Paper Coat, Gear Paper Flock, Gear Paper Litter, Gear Fan Burst, Gear Glue Gleam, Gear Glue Gleam B, Gear Glue Note, Gear Boss Limp |
-| **8.5** | Gear Glue Blob, Gear Swap Cards, Gear Opener Blade, Gear Opener Crescent |
-| **8.6** | Gear Wrap Worn, Gear Glue Puddle, Gear Glue Crown, Gear Paper Sheet, Gear Paper Core, Gear Fan Blades, Gear Fan Hand, Gear Fan Curl |
-| **8.7** | Gear Wrap Roll |
-| **8.8** | Gear Stapler, Gear Hook, Gear Glue Bottle, Gear Paper Stack, Gear Fan |
-| **8.9** | Gear Clip |
-| **9** | Gear Stamp Hand, Gear Clock, Gear Boss Body, Gear Boss Head |
-| **9.1** | Gear Stamp Giant, Gear Card |
 
 ### Underwater
 

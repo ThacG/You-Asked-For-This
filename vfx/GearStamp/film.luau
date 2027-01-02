@@ -952,6 +952,106 @@ function scenes.boss(eyes: string)
 end
 
 -- The letter opener. walls: two inner walls in its way. own: through the eyes of whoever swings it
+-- Down from a balcony. picture: as in the key picture. own: through the eyes of whoever slides. up: onto a shelf. flat: a giant treads on it.
+function scenes.slide(eyes: string)
+	corridor(26)
+	local high = if eyes == "level" then 0 else 12
+	local from, to = V(0, high, -12), V(0, 0, 12)
+	if eyes == "up" then
+		from, to = V(0, 0, -12), V(0, 9, 10)
+		solid(V(14, 9, 12), V(0, 4.5, 16), "8E6A4A")
+	elseif high > 0 then
+		solid(V(20, 1, 14), V(0, high - 0.5, -19), "9A6A4A")
+		solid(V(20, 0.4, 0.4), V(0, high - 1.2, -12.2), "6E4630")
+	end
+	local sits = person(1, CF.lookAlong(from + V(0, 3, -2.5), V(0, 0, 1)))
+	local other = person(2, CF.new(0, 3, -60))
+	me = if eyes == "own" then sits else other
+	local begins, stops = START + 0.8, START + 6.5
+	local part = lie("Slide", CF.lookAt(from, to), { From = START, Begins = begins, Until = stops, Long = (to - from).Magnitude, Fast = 36, By = 1, Level = 1 })
+	if eyes ~= "later" then
+		play({ kind = "EmergencySlide", what = "Cast", by = 1, at = from, when = begins, from = START, to = to, stops = stops })
+	end
+	local creature, pose
+	if eyes ~= "own" and eyes ~= "case" then
+		creature, pose = beast(CF.lookAlong(from + V(0.5, 0.2, 2), V(0, 0, 1)))
+		later(1.55, function()
+			play({ kind = "EmergencySlide", what = "Slip", by = 1, at = from, when = clock, body = creature })
+		end)
+	end
+	later(6.5, function()
+		part:Destroy()
+		play({ kind = "EmergencySlide", what = "Off", by = 1, at = from, when = clock, to = to, flat = eyes == "flat" })
+	end)
+	local z, last = 0, 0
+	local times = if eyes == "picture" then { 0.5, 0.58, 0.64, 0.7, 0.76, 0.82, 0.9, 1.7 } elseif eyes == "flat" then { 6.45, 6.55, 6.65, 6.8, 7, 7.2, 7.4, 7.7 } else { 0.06, 0.12, 0.17, 0.25, 0.31, 0.36, 0.44, 0.52, 0.6, 0.7, 0.78, 0.81, 0.86, 0.94, 1.05, 1.3, 1.62, 1.75, 1.95, 2.3, 4.3, 5.4, 6.3, 6.55, 6.7, 6.85, 6.97, 7.05, 7.12, 7.3, 7.42, 7.6, 7.9 }
+	return { times = times, each = function(t)
+		local long = (to - from).Magnitude
+		local rides = t > 1.1 and high > 0 and eyes ~= "up"
+		z = if rides then math.min(long + 4, 2 + (t - 1.1) * 26) elseif eyes == "picture" and t > 0.8 then 9 else 0
+		local root = sits.Character.HumanoidRootPart
+		local at = if z > long then to + V(0, 3, z - long) elseif z > 0 then from + (to - from).Unit * z + V(0, 3.45, 0) else from + V(if eyes == "own" then 0 else -4, 3, if eyes == "own" then -2.2 else -4)
+		stand(sits, CF.lookAlong(at, V(0, 0, 1)))
+		root.AssemblyLinearVelocity = if rides and z < long then (to - from).Unit * 30 else V(0, 0, 0)
+		stand(other, CF.new(0, 3, -60))
+		if pose then
+			pose()
+		end
+		last = t
+		camera.FieldOfView = if eyes == "picture" then 62 else 70
+		camera.CFrame = if eyes == "own" then CF.lookAlong(at + V(0, if rides then 0.4 else 1.6, 0), V(0, if rides then -0.45 else -0.3, 1)) elseif eyes == "picture" then CF.lookAt(V(-13.6, 7.5, 16), V(0.4, 5.4, 1)) elseif eyes == "case" then CF.lookAt(from + V(10, 3, 4.5), from + V(5, 1, -0.9)) else CF.lookAt(V(-14, 8, 16), V(1, 4.5, 0))
+	end }
+end
+-- One pair, far apart in the same picture. free: in the middle of a hall. own: through the eyes of whoever goes through. flat: a giant.
+function scenes.doors(eyes: string)
+	corridor(20)
+	local at, face, to, turn = V(-12.2, 0, 1), V(1, 0, 0), V(6, 0, 37.2), V(0, 0, -1)
+	if eyes == "free" then
+		at, face, to, turn = V(-3, 0, 2), V(0, 0, -1), V(8, 0, 14), V(0, 0, -1)
+	elseif eyes == "picture" then
+		at, face, to, turn = V(5.6, 0, 3.6), V(-0.3, 0, -1).Unit, V(-8.4, 0, 20), V(0.3, 0, -1).Unit
+		solid(V(13, 18, 1), at - face * 3.3 + V(0, 9, 0), "CDBFA6").CFrame = CF.lookAlong(at - face * 3.3 + V(0, 9, 0), face)
+		solid(V(13, 18, 1), to - turn * 3.3 + V(0, 9, 0), "CDBFA6").CFrame = CF.lookAlong(to - turn * 3.3 + V(0, 9, 0), turn)
+	end
+	local goes = person(1, CF.lookAlong(at + face * 9 + V(0, 3, 0), -face))
+	local other = person(2, CF.new(0, 3, -60))
+	me = if eyes == "own" then goes else other
+	local begins, stops = START + 0.72, START + 6
+	local part = lie("Doors", CF.lookAlong(at, face), { From = START, Begins = begins, Until = stops, To = to, Turn = turn, By = 1, Level = 1 })
+	if eyes ~= "later" then
+		play({ kind = "RevolvingDoors", what = "Cast", by = 1, at = at, when = begins, from = START, face = face, to = to, turn = turn, stops = stops })
+	end
+	later(1.5, function()
+		play({ kind = "RevolvingDoors", what = "Through", by = 1, at = at, when = clock, face = face, to = to, turn = turn, who = 1, stands = to + turn * 5.6 + V(0, 3, 0), push = turn * 18 + V(0, 12, 0) })
+	end)
+	local creature, pose
+	if eyes ~= "own" then
+		creature, pose = beast(CF.lookAlong(at + face * 14, -face))
+		later(2.6, function()
+			play({ kind = "RevolvingDoors", what = "Through", by = 1, at = at, when = clock, face = face, to = to, turn = turn, body = creature })
+		end)
+	end
+	later(6, function()
+		part:Destroy()
+		play({ kind = "RevolvingDoors", what = "Off", by = 1, at = at, when = clock, to = to, flat = eyes == "flat" })
+	end)
+	return { times = { 0.05, 0.1, 0.16, 0.22, 0.28, 0.34, 0.4, 0.46, 0.52, 0.6, 0.7, 0.735, 0.77, 0.82, 0.88, 1, 1.3, 1.52, 1.56, 1.62, 1.68, 1.8, 2, 2.62, 2.68, 2.8, 3.1, 4.4, 5.8, 6.05, 6.15, 6.25, 6.35, 6.45, 6.55, 6.7, 6.85, 7.05, 7.2, 7.6, 8.1 }, each = function(t)
+		local walks = math.clamp((t - 1) / 0.5, 0, 1)
+		local where = if t < 1.5 then at + face * (9 - 6.5 * walks) else to + turn * (5.6 + 7 * math.clamp((t - 1.5) / 0.5, 0, 1))
+		local hop = if t > 1.5 and t < 2 then 14 * (t - 1.5) * (2 - t) * 2 else 0
+		stand(goes, CF.lookAlong(where + V(0, 3 + hop, 0), if t < 1.5 then -face else turn), if t > 1 and t < 1.5 then t * 14 else nil)
+		stand(other, CF.new(0, 3, -60))
+		if pose then
+			if t < 2.6 then
+				pose(if eyes == "picture" then CF.new(0, 0, -90) else CF.lookAlong(at + face * (14 - 11 * math.clamp((t - 1.9) / 0.7, 0, 1)), -face))
+			else
+				pose(CF.lookAlong(to + turn * 5.6, turn))
+			end
+		end
+		camera.FieldOfView = if eyes == "picture" then 62 else 70
+		camera.CFrame = if eyes == "own" then CF.lookAlong(where + V(0, 4.6, 0), if t < 1.5 then -face else turn) elseif eyes == "picture" then CF.lookAt(V(-1, 4, -11.5), V(-0.6, 5, 9)) elseif eyes == "other" then CF.lookAt(to + V(-9, 5, -14), to + V(0, 4, 0)) elseif eyes == "free" then CF.lookAt(V(6, 6, -14), V(1, 4, 6)) else CF.lookAt(at + face * 15 + V(0, 5.5, -8), at + V(0, 4.4, 0))
+	end }
+end
 function scenes.opener(eyes: string)
 	corridor()
 	local at, face = V(-4, 3, -14), V(0.12, 0, 1).Unit

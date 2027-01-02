@@ -1,5 +1,5 @@
 """The revolving doors, in the pieces they put themselves together from: foot, canopy, a curved side (the other one is the same, turned round),
-a pair of wings with the post, the blue seam that says which two belong together, and the curved glass. Between the wings turns a whirl of
+a pair of wings with the post, the blue seam that says which two belong together, the curved glass, and the broken wall round it. Between the wings turns a whirl of
 torn carbon paper with a dark hollow in its middle. Beside them the hub for the floor, two of them on a chain for the hand, and the shoe.
 The door is as large as in the game: 7.5 wide, 9.6 high. Hubs and shoe are larger. Front -Y, which is the way out, Z up."""
 import numpy as np
@@ -7,6 +7,7 @@ from gearkit import *  # noqa: F403
 
 WOOD, WOODD, SEAM, GLASS = "gwal:walnut", "gwalD:walnut", "ginlay:inlay", "gfrost:inlay"
 VIOLET, DEEP, DARK = "gswap:torn", "gswapV:torn", "gswapD:torn"
+PLAS, PLASD = "gplas:plaster", "gplasD:plaster"
 WIDE, LOW, TALL = 3.55, .36, 7.4                                                          # of the walls, where they begin, and where the canopy begins
 HALF = 46                                                                                  # degrees a side reaches to both sides
 
@@ -15,10 +16,13 @@ def foot():
     lathe([(0, 0), (3.72, 0), (3.84, .06), (3.84, .20), (3.72, .30), (3.50, .34), (3.47, .31), (3.27, .31), (3.24, .35), (2.6, .36), (0, .37)], BRASS, n=30, angle=40)
     for i in range(8):
         screw((2.95 * sin(rad(22 + i * 45)), 2.95 * cos(rad(22 + i * 45)), .36), .11, 'up', BRASSD, 6, False)
+    for i in range(4):      # a mat of curved ribs against slipping, two rings in quarters
+        for r, q in ((2.28, 36), (1.5, 30)):
+            bent(i * 90 + 45 - q, i * 90 + 45 + q, r - .2, r + .2, .3, .405, WOODD, 4, .03)
 
 
 def canopy():
-    lathe([(0, TALL), (3.55, TALL), (3.60, TALL + .05)], WOODD, n=30, angle=40, inside=True)
+    lathe([(0, TALL), (3.55, TALL), (3.60, TALL + .05)], WOODD, n=30, angle=40)
     lathe([(3.55, TALL), (3.96, TALL + .02), (4.06, TALL + .12), (4.06, TALL + .24), (3.96, TALL + .34), (3.82, TALL + .38)], BRASS, n=30, angle=45)
     lathe([(3.82, TALL + .36), (3.80, TALL + .44), (3.72, TALL + .46), (3.72, TALL + .58), (3.80, TALL + .60), (3.82, TALL + .98)], WOOD, n=30, angle=40)
     lathe([(3.82, TALL + .94), (3.96, TALL + .98), (4.04, TALL + 1.06), (4.04, TALL + 1.17), (3.94, TALL + 1.26), (3.72, TALL + 1.28)], BRASS, n=30, angle=45)
@@ -81,9 +85,39 @@ def wings():
 
 
 def seam():
-    """One line of light round the foot, and one round the canopy. Lit in the game."""
-    lathe([(3.28, .30), (3.28, .37), (3.46, .37), (3.46, .30)], SEAM, n=30, angle=40)
-    lathe([(3.70, TALL + .46), (3.79, TALL + .47), (3.79, TALL + .57), (3.70, TALL + .58)], SEAM, n=30, angle=40)
+    """One line of light round the foot, and one under the brass of the canopy, as thick as a thumb. Lit in the game."""
+    for r, z, h in ((3.80, .05, .17), (4.00, TALL - .13, .19)):
+        lathe([(r, z), (r + .09, z + .02), (r + .14, z + h / 2), (r + .09, z + h - .02), (r, z + h)], SEAM, n=36, angle=70)
+        lathe([(r, z + h), (r - .06, z + h / 2), (r, z)], SEAM, n=36, angle=70)
+
+
+def rubble():
+    """What is left of the wall round a door: two rows of broken plaster from one foot over the top and down to the other. Its back is at y 0."""
+    q = np.random.default_rng(64)
+    def on(t, r):                                                                         # t 0 at the right foot, 1 at the left one
+        side, top = 7.2, 3.75 * pi / 2 * 2
+        d = t * (2 * side + top)
+        if d < side:
+            return Vector((r, 0, d))
+        if d > side + top:
+            return Vector((-r, 0, 2 * side + top - d))
+        a = (d - side) / 3.75
+        return Vector((r * cos(a), 0, side + r * .92 * sin(a)))
+    for row, (r0, r1, n, deep) in enumerate(((3.05, 4.55, 15, .95), (4.35, 5.55, 19, .55))):
+        cuts = [(i + (q.uniform(-.42, .42) if 0 < i < n else 0)) / n for i in range(n + 1)]
+        for i in range(n):
+            t0, t1, gap = cuts[i], cuts[i + 1], .0008
+            a, b = r0 + q.uniform(-.25, .15), r1 + q.uniform(-.45, .45)
+            ring = [on(t0 + gap, a), on((t0 + t1) / 2, a + q.uniform(-.2, .1)), on(t1 - gap, a + q.uniform(-.1, .2)), on(t1 - gap, b + q.uniform(-.3, .1)), on(t0 + (t1 - t0) * q.uniform(.35, .65), b + q.uniform(.1, .8)), on(t0 + gap, b + q.uniform(-.3, .2))]
+            mid = sum(ring, Vector()) / 6
+            out = -(deep + q.uniform(-.22, .3))
+            tx, tz = q.uniform(-.16, .16), q.uniform(-.16, .16)                          # each leans a little its own way
+            def at_(p, k, y):
+                p = mid + (p - mid) * k
+                return (p.x, y + (p.x - mid.x) * tx + (p.z - mid.z) * tz, max(0., p.z))
+            rows = [[at_(p, 1.02, 0) for p in ring], [at_(p, 1., out + .09) for p in ring], [at_(p, .93, out) for p in ring]]
+            grid(rows, PLASD, 30, closed=True, inside=True)
+            face(rows[-1][::-1], PLAS)
 
 
 def ribbon(path, side, wide, m, q, rough, rim):
@@ -161,4 +195,4 @@ def shoe():
         cyl((0, 0, 0), .12, .46, BRASS, b=.03, n=7)
 
 
-MODELS = {"GearDoorsFoot": foot, "GearDoorsCanopy": canopy, "GearDoorsSide": wall, "GearDoorsPane": pane, "GearDoorsWings": wings, "GearDoorsSeam": seam, "GearDoorsWhirl": whirl, "GearDoorsHub": hub, "GearDoorsPack": pack, "GearDoorsShoe": shoe}
+MODELS = {"GearDoorsFoot": foot, "GearDoorsCanopy": canopy, "GearDoorsSide": wall, "GearDoorsPane": pane, "GearDoorsWings": wings, "GearDoorsSeam": seam, "GearDoorsRubble": rubble, "GearDoorsWhirl": whirl, "GearDoorsHub": hub, "GearDoorsPack": pack, "GearDoorsShoe": shoe}

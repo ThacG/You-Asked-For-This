@@ -20,7 +20,7 @@ tones.WANTED.update({name: (colour, like) for name, colour, like in [
     ("gtape", "E3C48C", "tan"), ("gtapeD", "D2AE74", "tan"), ("gmouth", "7A1D1A", "darkred"), ("gtongue", "D9473C", "red"),
     ("graft", "E8701E", "orange"), ("graftI", "E6D6BC", "cream"), ("graftG", "DE5A1C", "orange"), ("graftP", "EBD3A4", "tan"), ("glace", "CFA873", "tan"),
     ("gcase", "5A3226", "brick"), ("gcaseD", "7A4630", "brick"), ("gcaseI", "3A211C", "brick"), ("gshoe", "56332A", "brick"), ("gshoeD", "4A281D", "brick"), ("gsteelB", "9AA0A6", "steel"),
-    ("gwal", "6E3220", "brick"), ("gwalD", "562519", "brick"), ("ginlay", "3E8FE0", "blue"), ("gfrost", "BFD3C6", "glazeL")]})
+    ("gwal", "6E3220", "brick"), ("gwalD", "562519", "brick"), ("ginlay", "3E8FE0", "blue"), ("gfrost", "BFD3C6", "glazeL"), ("gplas", "D3BD9C", "tan"), ("gplasD", "A98F6C", "tan")]})
 F = looks.Finish
 FINISHES = {
     "lacquer": (F("dark_wood", 8, .9, (.12, .3), 0, .25, "B8743E", .45, True), None),
@@ -46,6 +46,7 @@ FINISHES = {
     "raft": (F("leather_white", 3, 1, (.2, .4), 0, 0, "", .05), None),
     "walnut": (F("dark_wood", 8, .9, (.12, .3), 0, .25, "B8743E", .45, True), None),
     "leather": (F("brown_leather", 2.2, .97, (.5, .75), 0, .2, "8A6A56", .4), None),
+    "plaster": (F("white_plaster_02", 3, .96, (.8, .95), 0, .25, "F0E0C2", .4), None),
     "inlay": (F("leather_white", 3, 1, (.04, .1), 0, 0, "", .05), None),
     "form": (F("white_plaster_02", 3, .97, (.7, .9), 0, .15, "C9AE7C", .2), None),
     "stroke": (F("white_plaster_02", 3, 1, (.8, .95), 0, 0, "", .05), None),
@@ -681,6 +682,25 @@ def leather(x, name):
     mix(c, 'FFE6D4', (spot(n, (-.5, -.6, .65), 20 if key != 'gshoe' else 30) + .6 * spot(n, (.6, -.3, .7), 26)) * (.3 if key != 'gshoe' else .55))
 
 
+def plaster(x):
+    """An old wall where it has broken: pale paint in front, crumbling sand behind it, and fine cracks."""
+    c, p, n = x['c'], x['p'], x['n']
+    f = fbm(p * 1.1, 361, 4)
+    if x['key'] == 'gplas':
+        c[:] = rgb('D8C3A2')
+        mix(c, 'BFA681', step(.52, .36, f) * .7)
+        mix(c, 'EBDABB', step(.56, .70, f) * .6)
+        gash = np.abs(noise(p * np.array([1.1, 1., 1.3]), 363) - .5)
+        mix(c, '6E5840', step(.014, .003, gash) * step(.44, .58, noise(p * .7, 365)) * .85)
+    else:
+        c[:] = rgb('A58B68')
+        mix(c, '7D6548', step(.55, .38, fbm(p * 2.6, 367, 4)) * .8)
+        mix(c, 'C9B18A', step(.60, .74, fbm(p * 3.4, 369, 4)) * .7)
+    if x['edge'] is not None:
+        mix(c, 'F4E6CA', step(.80, 1.05, x['edge'] + (f - .5) * .5) * .8)
+    mix(c, '54422F', step(-.2, -.95, n[:, 2]) * .5)
+
+
 def inlay(x):
     """What is lit in the game: even, with no light of its own painted on."""
     c, p = x['c'], x['p']
@@ -689,8 +709,8 @@ def inlay(x):
         mix(c, 'F2FBF4', step(.52, .70, fbm(p * np.array([1.5, 1.5, 1.1]), 351, 4)) * .6)
         mix(c, '9DB8AC', step(.48, .34, fbm(p * 2.2, 353, 4)) * .5)
     else:
-        c[:] = rgb('3F9CF0')
-        mix(c, '2A6BB8', step(.5, .35, fbm(p * 2, 355, 3)) * .4)
+        c[:] = rgb('36B0FF')
+        mix(c, '2484DE', step(.5, .35, fbm(p * 2, 355, 3)) * .4)
 
 
 def dried(x, k=1.):

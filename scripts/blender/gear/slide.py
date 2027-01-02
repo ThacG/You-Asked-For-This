@@ -152,6 +152,7 @@ def roll():
         for off, mat, m in (((.27, .20, .02, -.02), TUBE, (.0, .28, .28, .06)), ((-.02, -.07, -.21, -.25), LANE, (.06, .17, .17, -.02))):
             rows = [[(s * (half + bulge), *p(t, o)) for t in ts] for o, bulge in zip(off, m)]
             grid(rows, mat, 75, inside=s > 0)
+    cyl((0, 0, 0), .30, 2 * half + .1, LANE, (0, 90, 0), b=.08, n=10)                     # or one sees through its middle
     last = [t for t in ts if at_(t)[1] <= at_(1)[1] + 2 * pi + .25]
     nx = 8
     outer = [[(-half + 2 * half * i / nx, *p(t, .27 + .05 * sin(i * 1.7 + t * 50) * (0 < i < nx))) for t in last] for i in range(nx + 1)]

@@ -912,7 +912,7 @@
   },
   "GearDoorsSeam": {
    "class": "small",
-   "most": 800,
+   "most": 1000,
    "px": [
     1135,
     110,
@@ -933,6 +933,19 @@
     740
    ],
    "turn": 0,
+   "hangs": true,
+   "picture": "Concept_Effect_GearDoors_A.png"
+  },
+  "GearDoorsRubble": {
+   "class": "normal",
+   "most": 3000,
+   "px": [
+    75,
+    0,
+    905,
+    705
+   ],
+   "turn": 180,
    "hangs": true,
    "picture": "Concept_Effect_GearDoors_A.png"
   },
