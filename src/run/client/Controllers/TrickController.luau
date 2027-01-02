@@ -339,7 +339,7 @@ RunService:BindToRenderStep("ToyCarSteer", Enum.RenderPriority.Input.Value + 1, 
 local function float()
 	local player = Players.LocalPlayer
 	local root = player.Character and player.Character.PrimaryPart
-	if root and (player:GetAttribute("Balloon") or player:GetAttribute("Glide")) then
+	if root and (player:GetAttribute("Balloon") or player:GetAttribute("Glide") or player:GetAttribute("LootGlide")) then
 		local speed = root.AssemblyLinearVelocity
 		local slow = Lifting.fall(speed.Y)
 		if slow ~= speed.Y then

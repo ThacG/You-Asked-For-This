@@ -187,7 +187,7 @@ end
 -- How fast the floor pushes at a place, across the ship and along it.
 local function pushed(x: number, z: number, t: number): (number, number)
 	local what, _, round = Cruise.now(t)
-	local sneaks = me:GetAttribute("Gait") == "Sneak"
+	local sneaks = me:GetAttribute("Gait") == "Sneak" or me:GetAttribute("LootAnchor") -- an anchor in your arms
 	if what == "Lean" then
 		local row = safe
 		local track = net.safe

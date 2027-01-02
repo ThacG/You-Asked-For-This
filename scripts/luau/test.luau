@@ -1505,6 +1505,9 @@ end)
 later("glide-parts", function(test) -- what the server moves a little at a time: doors, sinking platforms
 	return test(theatre)
 end)
+later("loot-life", function(test) -- what every kind of loot does, on the pretend server
+	return test(load(`{RUN}/LootLife.luau`), load("src/common/shared/Items.luau"), load(`{RUN}/Treasures.luau`), load("src/common/shared/Published.luau"), theatre)
+end)
 later("glide", function(test) -- loot that the server moves: drops, throws, the river
 	return test(load(`{RUN}/Glide.luau`), theatre, function(pretend: any): any -- the client's side, in a world of its own
 		local environment = table.clone(pretend)

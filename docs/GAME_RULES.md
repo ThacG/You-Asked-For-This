@@ -462,6 +462,69 @@ Held back outside Studio until the models are there. Until then the words mean w
 - Each level after the first adds 3% to the chance that a find is one rarity better, up to 30%.
 - **Mutations** roll on their own, so 5% and 10% together are 0.5%. They change the size, the surface or both and multiply the value. A bad one makes it cheaper, such as Rusty (2.5%, × 0.5), the rarest is Boss's Own (0.015%, × 40). Several on one item multiply each other in full, so × 10 and × 20 are × 200. Some are five times as likely where they fit, such as Frozen with a yeti.
 
+### Loot that does something
+
+Every general item and the epic piece of every place has one habit. Those with a button use the one tools have: click, the right trigger or the round button. It says what it does, how often in this contract, and what it takes off the price. A press that costs $25 or more asks once more, and one that would do nothing costs nothing. Uses do not come back by dropping or storing. Nothing of this costs anybody health. All numbers are in [LootLife.luau](../src/run/shared/LootLife.luau), the reasons in [the plan](plans/LOOT.md).
+
+| General item | What it does | Price |
+| --- | --- | --- |
+| Coupons | Scatter them, and whoever hunts you loses sight of you | Gone |
+| Stapler | Left behind, it hops after whoever dropped it, three times | |
+| Beans | All your breath back, and a loud burp 6 s later | Gone |
+| Mug | Three sips, half your breath each | 25% each |
+| Fish | Throw it up to 24 studs as bait, three times | 15% each |
+| Pizza | Four slices: 40% breath for everybody within 8 studs | 20% each |
+| Plant | Stand still, and monsters do not see you for 6 s, three times | 10% each |
+| Cheese | Worth 5% more for every 12 s in your hand out there, ten times, and heard 40 studs each time | |
+| Wet floor sign | Put it up: a puddle for 20 s. The first monster falls, colleagues slide. Three times | 10% each |
+| Plush | A hug gives 10 health and squeaks, three times | 10% each |
+| Poster | Everybody within 20 studs can run again, you by half. Three times | 10% each |
+| Lava lamp | Shines further the longer you hold it, up to 26 studs after 30 s | |
+| Pineapple | Bowl it 24 studs, the first monster in its way falls. Three times | 20% each |
+| Reply all | Rings 45 studs in front of you, and 5 s later where you are. Four times | 10% each |
+| Cake | Four pieces: 15 health for everybody within 8 studs | 20% each |
+| Briefcase | Squeaks every 3 s while you walk, not while you sneak | |
+| Suggestions | Marks the most valuable thing within 70 studs, three times | 10% each |
+| Meat | Growls when a monster is within 45 studs. Only people hear it | |
+| Cash register | Worth 4% more for each thing found within 14 studs of it, ten times | |
+| Coffee machine | Everybody within 10 studs can run again, every 25 s | |
+| Parachute | You fall slowly while you hold it | |
+| Parking space | Put down, it stops a monster in front of it for 2.5 s, four times in a contract | |
+| Printer | Prints 3% more value, ten times in its life, heard 110 studs | |
+| Weekend | Open it once: every monster within 30 studs rests for 6 s | 50% |
+
+| Epic piece of | What it does | Price |
+| --- | --- | --- |
+| Supermarket | Roll a tin 26 studs, the first monster falls. Four times | 8% each |
+| Backrooms | Copies noise: a loud one where you stood, 6 s later. Four times | 5% each |
+| School | Slam it, and monsters within 16 studs are quiet for 2.5 s. Three times | 10% each |
+| Hospital | Shows the best thing and the monsters within 60 studs through walls, every 18 s | |
+| Prison | Rolls at a normal walk, but rattles 80 studs far unless you sneak | |
+| Mansion | Coughs when a monster is within 50 studs | |
+| Station | Blows monsters within 16 studs away, three times | 10% each |
+| Forest | Put down, everybody within 8 studs gets their breath back faster | |
+| City | Monsters within 16 studs wait for 3 s, four times | 8% each |
+| Beach | No wave and no water slows you | |
+| Museum | Marks the most valuable thing within 70 studs, three times | 5% each |
+| Hotel | Put down, it calls monsters for 20 s, heard 120 studs. Then it rests for the remainder of 45 s | |
+| Airport | Unpack: 9% faster each time, up to a normal walk. Four times | 10% each |
+| Circus | Everybody within 24 studs can run again, heard 150 studs. Four times | 5% each |
+| Volcano | Stomp: monsters within 9 studs fall. Three times | 10% each |
+| Underwater | 20 s of air, three times, only under water | 10% each |
+| Moon | Heavy only on the label: you walk normally | |
+| Jungle | Put down, a monster that comes near falls over it, three times in a contract | |
+| Pool | Slides 26 studs, the first monster falls, and the floor is wet where it stops. Four times | 5% each |
+| Arctic | Push it 34 studs, the first monster falls. Five times | 4% each |
+| Candyland | A bite: everybody within 6 studs can run again. Four times | 10% each |
+| Castle | Winds up to three small loose things within 30 studs over to you. Four times | 4% each |
+| Desert | Spits a puddle 10 studs ahead. Three times | 8% each |
+| Farm | Stand still, and monsters do not see you for 8 s. Four times | 5% each |
+| Cavern | 20 health for everybody within 8 studs, three times | 10% each |
+| Graveyard | Put down, it stops a monster in front of it for 2.5 s, four times in a contract | |
+| Zoo | Trumpets 50 studs in front of you, heard 160 studs. Four times | 5% each |
+| Theme park | Bumps monsters within 11 studs away, four times | 8% each |
+| Cruise ship | You stand firm when the ship leans. The sliding safe still pushes you | |
+
 ## Finding the way
 
 **The compass is bought in the office shop. Nobody has one at the start** (Thac, 2 January 2027). It is a strip below the clock that turns with the camera, and each of its four levels shows more: the way home ($150), the crew ($400), the task ($900), side jobs ($1,600). Each player sees what their own compass can do. Whatever is out of view waits at its end behind an arrow, and a small arrow says above or below. It can be switched off in the settings.

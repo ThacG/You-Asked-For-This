@@ -22,6 +22,7 @@ local RunText = require(ReplicatedStorage.Run.RunText)
 local StateService = require(script.Parent.StateService)
 local Tally = require(script.Parent.Parent.Tally)
 
+local LootLife = require(ReplicatedStorage.Run.LootLife)
 local Treasures = require(ReplicatedStorage.Run.Treasures)
 local DepthMap = require(script.Parent.Parent.DepthMap)
 local StorageService = {}
@@ -136,6 +137,7 @@ StorageService.Tag = nil :: string? -- one word on the label of everything that 
 StorageService.Landed = nil :: ((Vector3, Player) -> ())?
 StorageService.Bonus = { mutation = 0, luck = {} :: { [string]: number } } -- what the index of the crew is good for, see Index.crew
 StorageService.Barred = nil :: ((Player) -> string?)? -- why somebody cannot pick anything up right now, as a notice
+StorageService.Grabbed = nil :: ((Player, Ledger.Item, Vector3) -> ())? -- somebody picked up something that nobody had yet, see LootLifeService
 StorageService.Dropped = nil :: ((Vector3) -> ())? -- something hit the floor, so somebody may have heard it
 
 local SHELF = 1.7 -- studs from one slot of the cargo shelf to the next. Nothing huge looks larger than that there.
@@ -258,9 +260,12 @@ local function show(item: Ledger.Item)
 		prompt.ObjectText, prompt.ActionText =
 			if item.kind == Pen.Kind then title(item) else `{title(item)} · {RunText.money(item.value)}`, if RunConfig.Loot[item.kind].heavy then "Lift" else "Pick up"
 		prompt.HoldDuration, prompt.MaxActivationDistance, prompt.RequiresLineOfSight = if RunConfig.Loot[item.kind].heavy then 0.5 else 0, 8, false
-		local data = Treasures.Rows[item.kind]
+		local data, life = Treasures.Rows[item.kind], LootLife.Rows[item.kind]
+		if life and life.hint then
+			prompt.ActionText = life.hint
+		end
 		if data then
-			prompt.ActionText = data.hint
+			prompt.ActionText = if life and life.hint then life.hint else data.hint
 			if data.catch then
 				prompt.HoldDuration = if taken[item.id] then 0 else Treasures.Hold[data.catch] or 0.7
 			end
@@ -461,6 +466,26 @@ function StorageService.Become(item: Ledger.Item, kind: string, value: number)
 	publish()
 end
 
+-- It is worth something else from now on, because somebody used it or waited. The label says so at once.
+function StorageService.Reprice(item: Ledger.Item, value: number)
+	item.value = math.max(1, math.floor(value + 0.5))
+	local body = if item.place == "World" then bodies[item.id] else nil
+	local prompt = body and body:FindFirstChildOfClass("ProximityPrompt")
+	if prompt then -- the same model, so whoever is picking it up can finish
+		prompt.ObjectText = `{title(item)} · {RunText.money(item.value)}`
+	end
+	publish()
+end
+
+-- The model of something that lies around, and the one in somebody's hand.
+function StorageService.Body(id: number): BasePart?
+	return bodies[id]
+end
+
+function StorageService.Shown(player: Player): BasePart?
+	return if hands[player] then hands[player].body else nil
+end
+
 -- What somebody holds turns to gold: another look and another value, but no mutation.
 function StorageService.Gild(item: Ledger.Item, value: number)
 	(item :: any).gilded = true
@@ -517,6 +542,9 @@ function StorageService.Grab(player: Player, id: any): boolean
 	end
 	if ok and not StorageService.Weight(id) then -- all loot counts, also what is no treasure
 		Tally.add(player, "QNew", if item.first then 0 else 1)
+		if not item.first and StorageService.Grabbed then
+			StorageService.Grabbed(player, item, floor[id].Position)
+		end
 		item.first = item.first or player.UserId -- a best find is theirs, whoever carries it home
 		Tally.add(player, "Grab")
 	end

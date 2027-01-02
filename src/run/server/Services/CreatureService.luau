@@ -1462,7 +1462,7 @@ local function people(clock: number, dark: boolean?): { Brain.Person }
 	local list = {}
 	for _, player in Players:GetPlayers() do
 		local root = Body.exposed(player)
-		if root and not CapsuleService.Contains(root.Position) and not (CreatureService.Overlooked and CreatureService.Overlooked(player)) and not GearRules.papered(player, workspace:GetServerTimeNow()) and not player:GetAttribute("Hidden") and not player:GetAttribute("Sheltered") and not player:GetAttribute("Swallowed") and not player:GetAttribute("Frozen") and not player:GetAttribute("Flight") and not player:GetAttribute("Detention") and not player:GetAttribute("Pawed") and not player:GetAttribute("Whirled") and not player:GetAttribute("Bubble") and not player:GetAttribute("Turtle") then
+		if root and not CapsuleService.Contains(root.Position) and not (CreatureService.Overlooked and CreatureService.Overlooked(player)) and not GearRules.papered(player, workspace:GetServerTimeNow()) and not player:GetAttribute("Hidden") and not player:GetAttribute("LootHidden") and not player:GetAttribute("Sheltered") and not player:GetAttribute("Swallowed") and not player:GetAttribute("Frozen") and not player:GetAttribute("Flight") and not player:GetAttribute("Detention") and not player:GetAttribute("Pawed") and not player:GetAttribute("Whirled") and not player:GetAttribute("Bubble") and not player:GetAttribute("Turtle") then
 			local x, z = toMap(root.Position)
 			local look = CapsuleService.Threshold:VectorToObjectSpace(root.CFrame.LookVector)
 			local lookX, lookZ, seen = -look.X, look.Z, looks[player]
