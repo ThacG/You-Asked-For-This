@@ -22,12 +22,12 @@ Thac's list of 2 January 2027, after playing the newest version. It replaces the
 | **Smoother** | | | |
 | 7 | Low gravity: items should fall slowly, not hang in the air | Not looked into | Done, measured in Studio on the moon |
 | 8 | Items drifting in the river or falling from the sky move in jerks | Not looked into | Done, measured on a recording: even steps, no leaps |
-| 9 | Vehicles such as the moon rover: smooth driving, wheels that turn and steer, and a proper screen while driving. Look at how other games do it first | Not looked into | Done on the rover: driving, turning wheels and the screen with gas, brake and reverse seen in Studio. Tractor in Studio and motor sounds (made, in the next sound pack) still open |
+| 9 | Vehicles such as the moon rover: smooth driving, wheels that turn and steer, and a proper screen while driving. Look at how other games do it first | Not looked into | Done on the rover and the tractor: smooth driving, turning wheels, the screen with gas, brake, reverse and fuel, getting out. Motor sounds come with the next sound pack |
 | **Changes** | | | |
 | 10 | Announce when somebody presses LEAVE and when time is running out | A message for LEAVE is sent to the others today, but Thac did not notice it. Has to be impossible to miss, with sound | Done, countdown seen in Studio. The plate for LEAVE with a name not yet seen |
 | 11 | Items of the objective use one of the four slots. The party stick uses none today | No bug: on 1 January tools were kept out of the slots on purpose. Thac has changed that for all of them. What needs both hands stays in both hands | Done, seen in Studio |
 | 12 | The torch can always be switched on and off, not only in the dark | Found in the code: the button only exists during a blackout (MoodController) | Done, seen in Studio |
-| 13 | One change to the extras | Details in the private folder on Thac's computer | Built, rule tests pass, needs a new Capsule Run file |
+| 13 | One change to the extras | Details in the private folder on Thac's computer | Done, tried in Studio with the mouse, rule tests pass. Needs a new Capsule Run file |
 | **Added on 2 January** | | | |
 | 21 | The tornado looks like a problem, not like a monster. Give it an identity, such as a face | It has a small face on a band (StormController), which nobody notices. Needs a new picture, rated, before anything is built | Done: new character with a face, seen in Studio. Its index picture has to be drawn again |
 | 22 | The chocolate river of Candyland carries players and items. The rivers of all other maps do nothing | Every place with flowing water or lava has to be looked at one by one. Still water stays still | Done: forest, jungle and underwater currents carry people and items. Forest and jungle seen in Studio, underwater not yet |
@@ -40,9 +40,9 @@ Thac's list of 2 January 2027, after playing the newest version. It replaces the
 | 15 | [Secret word pairs](#15-secret-word-pairs) | Picked by Thac, designed by Claude Code | Rules and code done, rule tests. Three pictures missing, none played in Studio |
 | 16 | [The excuse form](#16-the-excuse-form) | Picked by Thac, who set the rules: one for the crew, once per run, a good one lets them go on | Done, played in Studio with an answer from the AI, sounds made |
 | 17 | [The target writes a review](#17-the-target-writes-a-review) | Picked by Thac, designed by Claude Code. Numbers are proposals | Done, seen in Studio, sounds made |
-| 18 | [Items, abilities and what levels unlock](#18-items-abilities-and-levels) | Asked for by Thac, designed by Claude Code. Numbers are proposals | Ten of twenty built with rules, tests, models and effects. Bubble wrap, stapler, Overtime and the stamp seen in Studio, effects rated 8.6 to 9.1. The effects of glue bottle, desk fan, paper storm, swap shift, inflatable boss and letter opener still have to be rated. Emergency slide and revolving doors in work, eight only designed |
+| 18 | [Items, abilities and what levels unlock](#18-items-abilities-and-levels) | Asked for by Thac, designed by Claude Code. Numbers are proposals | Ten of twenty built with rules, tests, models and effects, all seen in Studio, effects rated 8.6 to 9.1. Emergency slide and revolving doors are in work, eight more are designed |
 | 26 | More in the shop, and cosmetics that unlock by level like items and abilities | Asked for by Thac, see [section 18](#18-items-abilities-and-levels) | 40 looks by level, a better compass and ten decorations built with their models. Looks and decorations not yet seen in Studio |
-| 19 | [Huge monsters](#19-huge-monsters) | Asked for by Thac: the kaiju is nearly alone | All ten have rules, tests, models (9.0 or 9.1) and effects. Nine effects rated 8.6 to 9.0, the stone colossus is being rated. Held back until the models and sound pack 14 are uploaded. Frame rate, two players and indoors still have to be measured |
+| 19 | [Huge monsters](#19-huge-monsters) | Asked for by Thac: the kaiju is nearly alone | All ten have rules, tests, models (9.0 or 9.1) and effects (8.8 to 9.0). Held back until the models and sound pack 14 are uploaded. Frame rate on a phone, two players and indoors still have to be measured |
 | 27 | [More modes](#27-more-modes): Quick shift, Monster shift and Story | Picked by Thac on 2 January, designed by Claude Code | Quick shift and Monster shift done with one player, both need two. Story: all ten chapters built and played by one player, not rated yet |
 | 20 | [New words](#20-new-words-without-an-end) | When nothing else is open, until `/stop` | Zoo finished, map 8.7. Cruise ship finished, map 8.8. Both held back, they wait for their uploads and were played by one player. Theme park: rules are being written |
 
@@ -58,7 +58,7 @@ One red pen lies somewhere in every contract. Whoever finds it can change one wo
 **Writing**
 
 - Using it unfolds the contract in your hand. You pick a line, cross it out and write a new word. The game does not pause, so somebody should watch your back.
-- There are 15 seconds. If they run out, the pen is not used up.
+- There are 20 seconds. If they run out, the pen is not used up.
 - It goes through the same text filter and the same search for the closest word as the form. A refused word does not use up the pen.
 
 | Line | What happens |
