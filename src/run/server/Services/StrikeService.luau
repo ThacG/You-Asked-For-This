@@ -49,6 +49,18 @@ function StrikeService.Clear(blank: string)
 	end
 end
 
+-- Water on everything that burns here. Lava does not care.
+function StrikeService.Quench(x: number, z: number, radius: number, clock: number)
+	for _, one in live do
+		local strike = one.strike
+		if (strike.kind == "Burn" or strike.kind == "Blaze") and one.over > clock and clock >= strike.lands and (strike.x - x) ^ 2 + (strike.z - z) ^ 2 <= radius ^ 2 then
+			one.over = clock
+			one.part:SetAttribute("Lasts", clock - strike.lands)
+			one.part:SetAttribute("Out", clock)
+		end
+	end
+end
+
 -- giant: which of them does it, for the clients that draw it.
 function StrikeService.Add(strike: any, giant: number?): BasePart?
 	if not map or (strike.kind ~= "Peek" and not Giant.safe(strike.x, strike.z, if strike.kind == "Sweep" then 0 else strike.radius)) then

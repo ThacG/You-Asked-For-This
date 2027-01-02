@@ -162,7 +162,12 @@ Gear.List = {
 		{ price = 7600, level = 34, wait = 62, words = "30 studs", begins = 0.85, radius = 30, daze = 2, giant = 1.5 },
 		{ price = 15200, level = 46, wait = 55, words = "34 studs", begins = 0.85, radius = 34, daze = 2.5, giant = 2 },
 	}),
-	soon("Ability", "FireDrill", "Fire drill", 28, 4200, { 90, 80, 70 }, "Every monster around leaves the building in good order.", { "40 studs", "50 studs", "60 studs" }),
+	-- begins: seconds until the bell. lasts: how long it rains and everything leaves. radius: of the rain
+	ability("FireDrill", "Fire drill", "Every monster around leaves the building in good order.", "D9402E", {
+		{ price = 4200, level = 28, wait = 90, words = "40 studs, 5 seconds", begins = 0.8, lasts = 5, radius = 40 },
+		{ price = 8400, level = 36, wait = 80, words = "50 studs, 6 seconds", begins = 0.8, lasts = 6, radius = 50 },
+		{ price = 16800, level = 48, wait = 70, words = "60 studs, 7 seconds", begins = 0.8, lasts = 7, radius = 60 },
+	}),
 	soon("Ability", "HundredHits", "Hundred-hit shift", 32, 6000, { 80, 72, 64 }, "Everywhere at once. All the hits land at the end.", { "4 monsters", "5 monsters", "6 monsters" }),
 	-- count: how many may hang at once. range: how far away a note may be. begins: seconds from the press to the jump. Only the jump has to wait, never a new note
 	ability("StickyNote", "Sticky note", "Stick one somewhere. Press again, and there you are.", "FFD21F", {

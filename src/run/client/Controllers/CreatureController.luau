@@ -1159,6 +1159,26 @@ local function ears()
 	listener.Parent = workspace.CurrentCamera
 end
 
+GearFx.Measure = function(model)
+	local animal = animals[model]
+	if not animal then
+		return nil, nil
+	end
+	local middle, high, wide = animal.body.Position, -math.huge, 0
+	for _, piece in animal.pieces do
+		if piece.part.Transparency < 1 then
+			local at, half = piece.part.CFrame, piece.part.Size / 2
+			local out = (at.RightVector * half.X):Abs() + (at.UpVector * half.Y):Abs() + (at.LookVector * half.Z):Abs()
+			high = math.max(high, at.Position.Y + out.Y)
+			wide = math.max(wide, math.abs(at.Position.X - middle.X) + out.X, math.abs(at.Position.Z - middle.Z) + out.Z)
+		end
+	end
+	if high < middle.Y then
+		return nil, nil
+	end
+	return high - middle.Y + animal.body.Size.Y / 2, wide * 2
+end
+
 function CreatureController.Start()
 	Doubles.Start()
 	Songs.Start()

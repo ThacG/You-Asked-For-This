@@ -26,6 +26,7 @@ tones.WANTED.update({name: (colour, like) for name, colour, like in [
     ("grock", "D9D4CD", "cream"), ("grockD", "9C958E", "steel"), ("gpuff", "F1ECE4", "cream"), ("ggust", "F7F4EE", "cream"), ("ggustR", "F7F4EE", "cream"), ("grockT", "CFC9C1", "cream"), ("ggustD", "3A3D4A", "ink"), ("gsafe", "F4B62A", "orange"), ("gcloud", "E9E6E6", "cream"), ("gcloth", "EFE2C8", "cream"), ("gclothD", "BFA988", "tan"),
     ("gbas", "3B3744", "charcoal"), ("gbasD", "2A2732", "ink"), ("gmud", "6B4023", "brick"), ("gmudW", "5A341C", "brick"), ("gice", "9AD0EC", "glazeL"), ("gsnow", "E9F6FD", "cream"), ("gleaf", "4FA53A", "glazeL"),
     ("gnot", "FFD21C", "orange"), ("gnotD", "F2B60E", "orange"), ("gnotL", "FFF5D2", "paper"), ("gman", "F0E4CC", "paper"), ("gmanD", "DCCBAA", "paper"), ("gmanH", "5A5048", "ink"), ("gpen", "3A2C22", "ink"),
+    ("gdrR", "D2221A", "red"), ("gdrQ", "C4241C", "red"), ("gdrS", "8A847E", "steel"), ("gdrB", "D69A35", "brass"), ("gdrD", "1C191D", "ink"), ("gdrU", "2A2A34", "ink"), ("gdrV", "3A3844", "ink"), ("gdrP", "F4E6C4", "paper"), ("gdrH", "7A3E20", "brick"), ("gdrW", "9CC9EE", "glazeL"), ("gdrX", "E4F3FF", "paper"),
     ("gstf", "BDB6AC", "steel"), ("gstd", "5E5C60", "steel"), ("gstg", "5CFF9A", "orange"), ("gscA", "EFD9A8", "paper"), ("gscB", "EFD9A8", "paper"), ("gscR", "EFD9A8", "paper"), ("gscF", "EFD9A8", "paper"), ("gscU", "C9A870", "paper"), ("gscS", "8C919C", "steel"), ("gscW", "7A4A26", "tan"), ("gscP", "B08A4A", "tan"), ("gscT", "0D0C13", "ink"), ("gscC", "16131A", "ink"), ("gscK", "5E6478", "steel"), ("gscH", "FF9A2E", "orange"), ("gscI", "FF7A1A", "orange"), ("gscL", "FFE2A8", "paper"),
     ("gmred", "D8261C", "red"), ("gmste", "A8A39C", "steel"), ("gmsteL", "C4C6CA", "steel"), ("gfil", "24232A", "ink"), ("gfilL", "9AA0AA", "steel"), ("gfilE", "E8501E", "orange"), ("gfilD", "15141A", "ink"), ("gkey", "F2ECDD", "paper"), ("gkeyD", "CFC7B4", "paper"), ("gnav", "1E2C55", "ink"), ("ghal", "B4D2F6", "paper"), ("ghalD", "6E9FE0", "paper"), ("ghalW", "F4F9FF", "paper"), ("gdash", "8FD2FF", "paper"), ("gcrum", "D5E6FA", "paper"), ("gplan", "B47A45", "tan"), ("gplanD", "E0B27C", "tan"),
     ("gcof", "3E1E0E", "brick"), ("gcofA", "C8741E", "orange"), ("gcofF", "F6DDB0", "cream"), ("gcup", "F6EAD4", "paper"), ("gcupD", "CDB896", "paper"), ("gstri", "E2572B", "orange"), ("gwarn", "F7B51E", "orange"), ("gblak", "231C1E", "ink"), ("gtrou", "C7AE88", "tan"),
@@ -68,6 +69,7 @@ FINISHES = {
     "stroke": (F("white_plaster_02", 3, 1, (.8, .95), 0, 0, "", .05), None),
     "note": (F("white_plaster_02", 3, 1, (.8, .95), 0, 0, "", .05), None),
     "iron": (F("white_plaster_02", 3, 1, (.35, .6), 0, 0, "", .04), None),
+    "drill": (F("white_plaster_02", 3, 1, (.35, .6), 0, 0, "", .04), None),
     "scroll": (F("white_plaster_02", 3, 1, (.6, .85), 0, 0, "", .05), None),
     "undo": (F("white_plaster_02", 3, 1, (.55, .8), 0, 0, "", .05), None),
     "coffee": (F("leather_white", 3, 1, (.04, .1), 0, 0, "", .05), None),
@@ -1221,6 +1223,87 @@ def iron(x, k=1.):
     lit = n @ np.array((-.45, -.3, .84), 'f')
     mix(c, {'gfil': '5A5C66', 'gfilL': 'F1F3F6', 'gfilE': 'FFB45A', 'gfilD': '24232A'}[key], step(.1, .9, lit) * .75)
     mix(c, {'gfil': '0F0E13', 'gfilL': '3A3C44', 'gfilE': '7E1A10', 'gfilD': '0C0B0F'}[key], step(-.1, -.8, lit) * .75)
+
+
+def drill(x, k=1.):
+    """The fire drill: red paint with chips and the rings that years of ringing wore into it, brass, black cloth with water on it, cardboard, water."""
+    c, p, n = x['c'], x['p'] * k, x['n']
+    key = x['key']
+    e = np.zeros(len(p), 'f') if x['edge'] is None else x['edge']
+    lit = n @ np.array((-.42, -.38, .82), 'f')
+    if key in ('gdrR', 'gdrQ'):
+        c[:] = rgb('D4221A')
+        mix(c, '7A0E12', step(.15, -.85, lit) * .8)
+        mix(c, 'F2543C', step(.35, .9, lit) * .6)
+        rough = fbm(p * (1.3 if key == 'gdrR' else 2.4), 321, 4)
+        chip = e * .30 + (rough - .6) * 1.6
+        if key == 'gdrR':
+            r, a = np.hypot(p[:, 0], p[:, 2]), np.arctan2(p[:, 2], p[:, 0])
+            ring = fbm(np.column_stack([r * 5.2, np.cos(a) * .9 + 5, np.sin(a) * .9]), 323, 3)
+            front = step(.15, .5, -n[:, 1])
+            mix(c, '8E1012', step(.50, .62, ring) * front * .85)
+            mix(c, 'FF7656', step(.46, .36, ring) * front * .7)
+            glow = np.maximum(0, np.cos(a - 2.25)) ** 5 + .8 * np.maximum(0, np.cos(a + .95)) ** 7      # how a turned plate mirrors two lamps
+            mix(c, 'FFB49A', glow * front * step(.9, 2.2, r) * step(5.6, 4.6, r) * (.30 + .45 * step(.55, .40, ring)))
+            mix(c, '8C1012', step(.16, .05, np.abs(r - 5.42)) * front * .8)
+            where = fbm(p * .42, 325, 2)
+            chip += step(.50, .60, where) * step(.50, .60, fbm(p * 1.3, 327, 3)) * .6
+        mix(c, '5E0C0E', step(.34, .44, chip))
+        mix(c, 'E2B49A', step(.44, .52, chip))
+        mix(c, 'B98468', step(.44, .52, chip) * step(.5, .7, fbm(p * 5, 329, 2)) * .7)
+        if key == 'gdrQ':                                                             # one long light along a pipe
+            mix(c, 'FFB9A6', spot(n, (-.55, -.70, .30), 34) * .85 + spot(n, (.75, .60, .2), 50) * .5)
+        else:
+            mix(c, 'FFE0D2', step(.5, .95, e) * step(.5, .35, rough) * .45)
+        return
+    if key == 'gdrS':
+        metal({**x, 'key': 'gsteel'}, k)
+        mix(c, '5A4038', step(.56, .72, fbm(p * 1.9, 331, 3)) * .55)
+        mix(c, 'F0E6DA', step(.2, 1.1, e) * .28)
+        return
+    if key == 'gdrB':
+        metal({**x, 'key': 'gbrass'}, k)
+        mix(c, '8A4E18', step(.58, .74, fbm(p * 2.3, 333, 3)) * .5)
+        mix(c, 'FFE9A6', step(.2, 1.1, e) * .30)
+        return
+    if key == 'gdrD':
+        c[:] = rgb('1E1A1E')
+        return
+    if key in ('gdrU', 'gdrV'):
+        c[:] = rgb('30303C' if key == 'gdrU' else '41404E')
+        mix(c, '14141A', step(.1, -.8, lit) * .7)
+        mix(c, '6E7690', step(.45, .95, lit) * .55)
+        if key == 'gdrU':
+            a = np.arctan2(p[:, 1], p[:, 0]) * 8 / (2 * np.pi)
+            seam = np.abs(np.mod(a + .5, 1) - .5) * np.hypot(p[:, 0], p[:, 1])
+            mix(c, '12121A', step(.24, .04, seam) * .7)
+            bead = noise(np.column_stack([p[:, 0] * 6.5, p[:, 1] * 6.5, p[:, 2] * 3]), 335)
+            mix(c, 'BFD9F2', step(.80, .86, bead) * .85)                                # drops on it
+            mix(c, 'DCEBFA', step(3.06, 3.18, np.hypot(p[:, 0], p[:, 1])) * .55)
+        return
+    if key == 'gdrP':
+        c[:] = rgb('F6E8C8')
+        mix(c, 'E3CC9E', step(.50, .72, fbm(p * 1.4, 337, 3)) * .5)
+        mix(c, 'C39A62', step(.5, .2, np.abs(n[:, 0])) * step(.5, .2, np.abs(n[:, 1])) * .55)
+        mix(c, 'FFF8E6', step(.3, .8, e) * .5)
+        return
+    if key == 'gdrH':
+        c[:] = rgb('7E4222')
+        mix(c, '4E2412', step(.5, .7, fbm(p * np.array([5., 5., .8]), 339, 3)) * .7)
+        mix(c, 'E09A62', spot(n, (-.5, -.7, .4), 20) * .7)
+        return
+    # Water: clear blue with threads of light, white where it breaks
+    if key == 'gdrW':
+        c[:] = rgb('7FB4E4')
+        flow = fbm(p * .55 + 1.3 * fbm(p * .4, 341, 2)[:, None], 343, 3)
+        mix(c, '4E86C4', step(.52, .68, flow) * .7)
+        mix(c, 'D8EEFF', step(.035, .012, np.abs(flow - .47)) * .85)
+        mix(c, 'EAF6FF', step(.02, .006, np.abs(flow - .58)) * .6)
+    else:
+        c[:] = rgb('D6EBFF')
+        mix(c, '7FB2E6', step(.30, -.5, lit) * .75)
+        mix(c, '9CC6F0', step(.55, .70, fbm(p * 1.8, 345, 2)) * .4)
+        mix(c, 'FFFFFF', step(.45, .85, lit))
 
 
 def scroll(x, k=1.):

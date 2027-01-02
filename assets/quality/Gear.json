@@ -5705,6 +5705,336 @@
      "stamp": "26931b32580b"
     }
    ]
+  },
+  "GearDrillBell": {
+   "picture": "Concept_Effect_GearDrill_A.png",
+   "class": "hero",
+   "most": 9000,
+   "turn": 8,
+   "hangs": true,
+   "box": [
+    0.38672,
+    0.03056,
+    0.65469,
+    0.4125
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.3,
+      "match": 9.0,
+      "detail": 8.8,
+      "surface": 9.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "The chips sit mostly at its upper edge"
+     ],
+     "stamp": "02239a7832dd"
+    }
+   ]
+  },
+  "GearDrillHammer": {
+   "picture": "Concept_Effect_GearDrill_A.png",
+   "class": "normal",
+   "most": 4000,
+   "turn": 0,
+   "hangs": true,
+   "box": [
+    0.58984,
+    0.16667,
+    0.70312,
+    0.32639
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.8,
+      "detail": 8.6,
+      "surface": 8.5,
+      "clean": 8.9
+     },
+     "faults": [
+      "Its arm is paler than in the picture"
+     ],
+     "stamp": "c852d6c80d54"
+    }
+   ]
+  },
+  "GearDrillStrap": {
+   "picture": "Concept_Effect_GearDrill_A.png",
+   "class": "normal",
+   "most": 8000,
+   "turn": 8,
+   "hangs": true,
+   "box": [
+    0.32812,
+    0.0,
+    0.72656,
+    0.32639
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.8,
+      "match": 8.8,
+      "detail": 8.8,
+      "surface": 8.6,
+      "clean": 8.7
+     },
+     "faults": [
+      "Hidden for the most part behind the bell"
+     ],
+     "stamp": "16cc20d0d711"
+    }
+   ]
+  },
+  "GearDrillPipe": {
+   "picture": "Concept_Effect_GearDrill_A.png",
+   "class": "small",
+   "most": 3000,
+   "turn": 0,
+   "hangs": true,
+   "box": [
+    0.17188,
+    0.22917,
+    0.29688,
+    0.31944
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 9.0,
+      "detail": 8.5,
+      "surface": 8.7,
+      "clean": 9.0
+     },
+     "faults": [
+      "Collars get longer on a long pipe"
+     ],
+     "stamp": "bdd3f1fa09cc"
+    }
+   ]
+  },
+  "GearDrillKnee": {
+   "picture": "Concept_Effect_GearDrill_A.png",
+   "class": "small",
+   "most": 3000,
+   "turn": 0,
+   "hangs": true,
+   "box": [
+    0.14453,
+    0.0,
+    0.17578,
+    0.0625
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.6,
+      "match": 8.5,
+      "detail": 8.4,
+      "surface": 8.6,
+      "clean": 8.8
+     },
+     "faults": [
+      "A plain ball, where the picture has a cast bend"
+     ],
+     "stamp": "b8a9c3feb5a8"
+    }
+   ]
+  },
+  "GearDrillHead": {
+   "picture": "Concept_Effect_GearDrill_A.png",
+   "class": "small",
+   "most": 3000,
+   "turn": 0,
+   "hangs": true,
+   "box": [
+    0.14062,
+    0.04167,
+    0.18594,
+    0.09167
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 9.0,
+      "detail": 8.9,
+      "surface": 8.6,
+      "clean": 8.8
+     },
+     "faults": [
+      "Facets show on the flange from close by"
+     ],
+     "stamp": "54b0eb898bb8"
+    }
+   ]
+  },
+  "GearDrillUmbrella": {
+   "picture": "Concept_Effect_GearDrill_A.png",
+   "class": "normal",
+   "most": 4000,
+   "turn": 0,
+   "hangs": true,
+   "box": [
+    0.475,
+    0.47778,
+    0.56406,
+    0.59722
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.3,
+      "match": 9.0,
+      "detail": 9.0,
+      "surface": 8.8,
+      "clean": 8.9
+     },
+     "faults": [
+      "The drops on it are large"
+     ],
+     "stamp": "da2420b89f54"
+    }
+   ]
+  },
+  "GearDrillMan": {
+   "picture": "Concept_Effect_GearDrill_A.png",
+   "class": "small",
+   "most": 3000,
+   "turn": 90,
+   "hangs": true,
+   "box": [
+    0.79375,
+    0.5,
+    0.84844,
+    0.675
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.2,
+      "match": 8.8,
+      "detail": 8.5,
+      "surface": 8.5,
+      "clean": 8.6
+     },
+     "faults": [
+      "A little rounder than the cut-out of the picture"
+     ],
+     "stamp": "c2f72532cc68"
+    }
+   ]
+  },
+  "GearDrillHandbell": {
+   "picture": "Concept_Effect_GearDrill_A.png",
+   "class": "small",
+   "most": 3000,
+   "turn": 0,
+   "hangs": true,
+   "box": [
+    0.38906,
+    0.45139,
+    0.44219,
+    0.54861
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.3,
+      "match": 9.0,
+      "detail": 8.9,
+      "surface": 8.9,
+      "clean": 9.0
+     },
+     "faults": [
+      "Its handle is long"
+     ],
+     "stamp": "d87412cc6386"
+    }
+   ]
+  },
+  "GearDrillArc": {
+   "picture": "Concept_Effect_GearDrill_A.png",
+   "class": "small",
+   "most": 1000,
+   "turn": 0,
+   "hangs": true,
+   "box": [
+    0.22266,
+    0.0625,
+    0.31406,
+    0.36389
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.8,
+      "match": 9.0,
+      "detail": 8.4,
+      "surface": 8.5,
+      "clean": 9.0
+     },
+     "faults": [
+      "Plain, as it has to be"
+     ],
+     "stamp": "a70ff76f77fd"
+    }
+   ]
+  },
+  "GearDrillPuddle": {
+   "picture": "Concept_Effect_GearDrill_A.png",
+   "class": "small",
+   "most": 3000,
+   "turn": 0,
+   "hangs": true,
+   "box": [
+    0.53906,
+    0.72222,
+    0.92578,
+    1.0
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.9,
+      "match": 8.8,
+      "detail": 8.5,
+      "surface": 8.6,
+      "clean": 8.9
+     },
+     "faults": [
+      "One shape for all puddles"
+     ],
+     "stamp": "c01df43fa787"
+    }
+   ]
   }
  }
 }

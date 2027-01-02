@@ -10,6 +10,7 @@ local RunService = game:GetService("RunService")
 local TweenService = game:GetService("TweenService")
 
 local Client = script.Parent.Parent
+local Drill = require(Client:WaitForChild("GearFxDrill"))
 local Fx = require(Client:WaitForChild("Fx"))
 local MoodController = require(script.Parent:WaitForChild("MoodController"))
 local Props = require(Client:WaitForChild("Props"))
@@ -20,7 +21,7 @@ local Ui = require(script.Parent.Parent:WaitForChild("Ui"))
 local CurseController = {}
 
 type Prop = Props.Prop
-type Flight = { zone: BasePart, kind: string, lands: number, over: number, from: Vector3, to: Vector3, radius: number, props: { Prop }, strip: BasePart?, down: boolean, seed: number, real: number, lasts: number, parts: { BasePart } } -- real, lasts: the strike itself, without the moment before it
+type Flight = { zone: BasePart, kind: string, lands: number, over: number, from: Vector3, to: Vector3, radius: number, props: { Prop }, strip: BasePart?, down: boolean, seed: number, real: number, lasts: number, parts: { BasePart }, out: boolean? } -- real, lasts: the strike itself, without the moment before it
 type Saucer = { ship: Prop, cone: BasePart, light: SpotLight, at: Vector3, high: number }
 local flights: { [Instance]: Flight } = {}
 local saucers: { [Instance]: Saucer } = {}
@@ -408,6 +409,13 @@ end
 local function fly(now: number)
 	for zone, one in flights do
 		local look = looks[one.kind]
+		if look.long and zone:GetAttribute("Out") then -- somebody has put it out
+			if not one.out then
+				one.out = true
+				Drill.Steam(zone)
+			end
+			one.over = math.min(one.over, zone:GetAttribute("Out") :: number)
+		end
 		if now >= one.lands and not one.down then
 			if one.lands > 0 and look.start and not one.zone:GetAttribute("Begun") then
 				one.zone:SetAttribute("Begun", true)

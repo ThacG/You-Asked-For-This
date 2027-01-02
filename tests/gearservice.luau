@@ -23,6 +23,7 @@ return function(theatre: any, Gear: any): string
 	local walled = {} :: { [any]: boolean? }
 	local knocked, chairs = {} :: { any }, nil :: { any }?
 	local called, trapped = {} :: { [any]: number }, false
+	local quenched: any = nil
 	here.stand(base .. "Services/CapsuleService.luau", { Threshold = CF.new(0, 0, 0), Contains = function(at)
 		return at.Z < 0
 	end })
@@ -88,7 +89,10 @@ return function(theatre: any, Gear: any): string
 	end })
 	here.stand(base .. "Services/CurseService.luau", { Safe = function(player)
 		return safe[player] == true
+	end, Quench = function(x, z, radius)
+		quenched = { x = x, z = z, radius = radius }
 	end })
+	here.stand(base .. "Services/StrikeService.luau", { Quench = function() end })
 	here.stand(base .. "Services/GiantService.luau", { Lunch = function() end, Flinch = function(x, z, radius, seconds)
 		if giants then
 			table.insert(flinched, { x = x, z = z, radius = radius, seconds = seconds })
@@ -1423,6 +1427,63 @@ return function(theatre: any, Gear: any): string
 	Service.Rest()
 	step(1)
 	check("the end of the contract takes them", #marks("Doors") == 0)
+
+	-- The fire drill
+	do
+		local function drill()
+			gone()
+			giants, trapped, quenched = false, false, nil
+			along[ann] = { Skill1 = { id = "FireDrill", grade = 1 } }
+			move(ann, 0, 40)
+			move(ben, 80, 40)
+		end
+		drill()
+		local near_, large, far_, goal_, asleep, play = beast(5, 50, { power = 1, mode = "Chase" }), beast(-8, 40, { big = true, mode = "Roam" }), beast(0, 95, { power = 1, mode = "Roam" }), beast(3, 45, { prey = true }), beast(9, 40, { power = 1, mode = "Sleep" }), beast(-3, 44, { power = 1, mode = "Chase" })
+		for _, one in { near_, large, far_, goal_, asleep, play } do
+			one.world = { floor = {} }
+		end
+		play.model:SetAttribute("Driver", 2)
+		use(ann, "Skill1", ahead)
+		cast = last(ben, "Cast")
+		check("the elbow goes through the little pane", cast and cast.kind == "FireDrill" and cast.radius == 40 and math.abs(cast.when - cast.from - 0.8) < 0.01 and cast.stops > cast.when)
+		move(ann, 0, 42)
+		step(0.6)
+		check("nobody leaves before the bell", called[near_] == nil)
+		step(0.5)
+		local told = events(ben)
+		local out = 0
+		for _, event in told do
+			out += if event.what == "Leave" then 1 else 0
+		end
+		check("then whatever hunts inside goes", out == 2 and called[near_] ~= nil and called[large] ~= nil)
+		check("the target, sleepers, far ones and colleagues do not", called[goal_] == nil and called[asleep] == nil and called[far_] == nil and called[play] == nil)
+		step(0.3)
+		check("the fires go out", quenched ~= nil and quenched.radius == 40)
+		step(4)
+		check("they wait outside", ((near_.model:GetPivot().Position - V.new(0, 3, 42)) * V.new(1, 0, 1)).Magnitude > 41)
+		check("the large one is back at work sooner", called[large] < called[near_])
+		step(0.8)
+		local many = called[near_]
+		step(1)
+		check("the drill is over", called[near_] == many and #flat == 0)
+		near_.model:PivotTo(CF.new(4, 3, 50))
+		step(0.3)
+		check("the floor is still wet", #flat == 1 and flat[1].beast == near_ and last(ben, "Slip") ~= nil)
+		step(2)
+		check("they slip only once", #flat == 1)
+		drill()
+		trapped = true
+		local stuck_ = beast(5, 50, { power = 1, mode = "Chase" })
+		stuck_.world = { floor = {} }
+		use(ann, "Skill1", ahead)
+		step(3)
+		check("one that finds no way out stays", last(ben, "Leave") == nil and z(stuck_) == 50)
+		drill()
+		use(ann, "Skill1", ahead)
+		Service.Rest()
+		step(2)
+		check("no bell after the end of the contract", last(ben, "Ring") == nil)
+	end
 
 	-- The staff entrance: one door in front of somebody, the other one beside the capsule
 	local function staff(far: number?): any

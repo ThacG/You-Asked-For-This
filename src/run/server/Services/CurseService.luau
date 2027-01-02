@@ -348,6 +348,15 @@ local function ignite(thing: any, first: number)
 	StrikeService.Add({ kind = "Blaze", x = thing.x, z = thing.z, w = thing.w, d = thing.d, size = Vector3.new(thing.w, thing.h, thing.d), radius = 1.4, lands = clock + 0.5, lasts = lasts, hurts = fire.hurts, why = "Scorched" })
 end
 
+-- Somebody has put water on it. What was burning stays as it is.
+function CurseService.Quench(x: number, z: number, radius: number)
+	for index, fire in fires do
+		if (fire.x - x) ^ 2 + (fire.z - z) ^ 2 <= radius ^ 2 then
+			fires[index] = nil
+		end
+	end
+end
+
 local function burn(now: number)
 	for index, fire in fires do
 		if now >= fire.next and now < fire.over then -- on to the next thing

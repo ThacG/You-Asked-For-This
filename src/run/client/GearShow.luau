@@ -32,6 +32,7 @@ local Stapler = require(Client:WaitForChild("GearFxStapler"))
 local Swap = require(Client:WaitForChild("GearFxSwap"))
 local Magnet = require(Client:WaitForChild("GearFxMagnet"))
 local Scroll = require(Client:WaitForChild("GearFxScroll"))
+local Drill = require(Client:WaitForChild("GearFxDrill"))
 local Staff = require(Client:WaitForChild("GearFxStaff"))
 local Undo = require(Client:WaitForChild("GearFxUndo"))
 local Wrap = require(Client:WaitForChild("GearFxWrap"))
@@ -69,7 +70,7 @@ Overtime.Step = function(strength)
 end
 Swap.Sound, Boss.Sound, Boss.Hand, Opener.Sound = sound, sound, hand, sound
 Slide.Sound, Slide.Hand, Doors.Sound, Doors.Hand, Staff.Sound, Staff.Hand = sound, hand, sound, hand, sound, hand
-Note.Sound, Note.Hand = sound, hand
+Note.Sound, Note.Hand, Drill.Sound, Drill.Hand = sound, hand, sound, hand
 Glue.Step, Paper.Step, Espresso.Step = Overtime.Step, Overtime.Step, Overtime.Step
 Espresso.Sound, Undo.Sound, Magnet.Sound, Scroll.Sound = sound, sound, sound, sound
 Lift.Sound, Lunch.Sound, Shake.Sound, Shock.Sound, Space.Sound = sound, sound, sound, sound, sound
@@ -182,6 +183,7 @@ GearShow.List = {
 	CompanyMagnet = { Cast = Magnet.Cast, Pull = Magnet.Pull, Drag = Magnet.Drag, Bounce = Boss.Bounce, Off = Magnet.Off },
 	DeskFan = { Cast = Fan.Cast, Push = Fan.Push, Over = Fan.Over, Flat = Fan.Flat, Off = Fan.Off },
 	EmergencySlide = { Cast = Slide.Cast, Slip = Slide.Slip, Off = Slide.Off },
+	FireDrill = { Cast = Drill.Cast, Ring = Drill.Ring, Leave = Drill.Leave, Slip = Drill.Slip, Off = Drill.Off },
 	FirmHandshake = { Cast = Shake.Cast, Punch = Shake.Punch, Fly = Shock.Fly, Bounce = Boss.Bounce, Off = Shake.Off },
 	GlueBottle = { Cast = Glue.Cast, Hold = Glue.Hold, Giant = Glue.Giant, Off = Glue.Off },
 	GoingUp = { Cast = Lift.Cast, Fly = Shock.Fly, Shake = Lift.Shake, Down = Lift.Down, Off = Lift.Off },

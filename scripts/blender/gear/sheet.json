@@ -89,6 +89,10 @@
    1280,
    720
   ],
+  "Concept_Effect_GearDrill_A.png": [
+   1280,
+   720
+  ],
   "Concept_Effect_GearEspresso_A.png": [
    1280,
    720
@@ -2456,6 +2460,149 @@
    "turn": -14,
    "hangs": true,
    "picture": "Concept_Effect_GearStaff_A.png"
+  },
+  "GearDrillBell": {
+   "class": "hero",
+   "most": 9000,
+   "px": [
+    495,
+    22,
+    838,
+    297
+   ],
+   "turn": 8,
+   "hangs": true,
+   "picture": "Concept_Effect_GearDrill_A.png"
+  },
+  "GearDrillHammer": {
+   "class": "normal",
+   "most": 4000,
+   "px": [
+    755,
+    120,
+    900,
+    235
+   ],
+   "turn": 0,
+   "hangs": true,
+   "picture": "Concept_Effect_GearDrill_A.png"
+  },
+  "GearDrillStrap": {
+   "class": "normal",
+   "most": 8000,
+   "px": [
+    420,
+    0,
+    930,
+    235
+   ],
+   "turn": 8,
+   "hangs": true,
+   "picture": "Concept_Effect_GearDrill_A.png"
+  },
+  "GearDrillPipe": {
+   "class": "small",
+   "most": 3000,
+   "px": [
+    220,
+    165,
+    380,
+    230
+   ],
+   "turn": 0,
+   "hangs": true,
+   "picture": "Concept_Effect_GearDrill_A.png"
+  },
+  "GearDrillKnee": {
+   "class": "small",
+   "most": 3000,
+   "px": [
+    185,
+    0,
+    225,
+    45
+   ],
+   "turn": 0,
+   "hangs": true,
+   "picture": "Concept_Effect_GearDrill_A.png"
+  },
+  "GearDrillHead": {
+   "class": "small",
+   "most": 3000,
+   "px": [
+    180,
+    30,
+    238,
+    66
+   ],
+   "turn": 0,
+   "hangs": true,
+   "picture": "Concept_Effect_GearDrill_A.png"
+  },
+  "GearDrillUmbrella": {
+   "class": "normal",
+   "most": 4000,
+   "px": [
+    608,
+    344,
+    722,
+    430
+   ],
+   "turn": 0,
+   "hangs": true,
+   "picture": "Concept_Effect_GearDrill_A.png"
+  },
+  "GearDrillMan": {
+   "class": "small",
+   "most": 3000,
+   "px": [
+    1016,
+    360,
+    1086,
+    486
+   ],
+   "turn": 90,
+   "hangs": true,
+   "picture": "Concept_Effect_GearDrill_A.png"
+  },
+  "GearDrillHandbell": {
+   "class": "small",
+   "most": 3000,
+   "px": [
+    498,
+    325,
+    566,
+    395
+   ],
+   "turn": 0,
+   "hangs": true,
+   "picture": "Concept_Effect_GearDrill_A.png"
+  },
+  "GearDrillArc": {
+   "class": "small",
+   "most": 1000,
+   "px": [
+    285,
+    45,
+    402,
+    262
+   ],
+   "turn": 0,
+   "hangs": true,
+   "picture": "Concept_Effect_GearDrill_A.png"
+  },
+  "GearDrillPuddle": {
+   "class": "small",
+   "most": 3000,
+   "px": [
+    690,
+    520,
+    1185,
+    720
+   ],
+   "turn": 0,
+   "hangs": true,
+   "picture": "Concept_Effect_GearDrill_A.png"
   }
  }
 }

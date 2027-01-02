@@ -4431,5 +4431,25 @@
    "clean": 9.0
   },
   "stamp": "6fe039c1a5a6"
+ },
+ "Concept_Effect_GearDrill_A.png": {
+  "kind": "effect",
+  "by": "Claude Code",
+  "faults": [
+   "the bell covers the ceiling, in low rooms it has to be smaller"
+  ],
+  "change": [
+   "nothing"
+  ],
+  "on": "2027-01-02",
+  "marks": {
+   "recognise": 9.5,
+   "brief": 9.4,
+   "style": 9.4,
+   "design": 9.4,
+   "build": 8.9,
+   "clean": 9.2
+  },
+  "stamp": "54ffdea27482"
  }
 }

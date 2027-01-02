@@ -898,6 +898,54 @@ return function(theatre: any, Shop: any): string
 		check("and then nothing is left", #folders() == 0)
 		runner.CFrame = was
 	end
+	-- The fire drill: a hand bell, pipes, one drop, and then everything at once. Afterwards the bell falls down and the floor dries
+	before = #sounds
+	local function drill(what: string, more: { [string]: any }?)
+		local event: any = { kind = "FireDrill", what = what, by = 2, at = V.new(0, 0, 50), when = now(), from = now(), stops = now() + 5, level = 1, radius = 40, high = 20 }
+		for key, value in more or {} do
+			event[key] = value
+		end
+		remote.OnClientEvent:Fire(event)
+	end
+	local function rains(): number
+		local list = 0
+		for _, folder in folders() do
+			for _, thing in folder:GetDescendants() do
+				list += if thing:IsA("Beam") and (thing :: any).Enabled then 1 else 0
+			end
+		end
+		return list
+	end
+	drill("Cast", { when = now() + 0.8 })
+	film(0.5)
+	check("somebody rings, and pipes come", #folders() == 1 and table.find(sounds, "FdHand", before + 1) ~= nil and table.find(sounds, "FdPipe", before + 1) ~= nil and rains() == 0)
+	drill("Off")
+	film(0.1)
+	check("nothing stays when nothing comes of it", #folders() == 0)
+	drill("Cast", { when = now() + 0.8, stops = now() + 5.8 })
+	film(1.6)
+	parts = count("Part") + count("MeshPart")
+	check(`the bell hangs there and it rains, {parts} parts, {rains()} jets`, table.find(sounds, "FdBell", before + 1) ~= nil and table.find(sounds, "FdRain", before + 1) ~= nil and rains() >= 20 and rains() <= 130 and parts <= 150 and count("PointLight") <= 1)
+	drill("Ring")
+	film(0.1)
+	check("the word that it rings starts no second one", #folders() == 1)
+	drill("Leave", { body = shouter, stops = now() + 3 })
+	film(0.4)
+	check("who leaves gets an umbrella", #folders() == 2 and table.find(sounds, "FdUmbrella", before + 1) ~= nil)
+	film(4.3)
+	check("the water is off and the umbrella is shut", #folders() == 1 and rains() == 0)
+	drill("Slip", { body = shouter, stops = now() + 1.3 })
+	film(0.3)
+	check("who runs on the wet floor slips", GearFx.Tugs[shouter] ~= nil and table.find(sounds, "FdSlip", before + 1) ~= nil)
+	film(1.5)
+	check("and gets up, and the bell has fallen", GearFx.Tugs[shouter] == nil and table.find(sounds, "FdLast", before + 1) ~= nil)
+	film(6.5)
+	check("and then nothing is left of it", #folders() == 0)
+	drill("Ring", { high = 60, stops = now() + 2 })
+	film(0.5)
+	check("who comes later sees it too, also under the open sky", #folders() == 1 and rains() >= 20)
+	film(10.5)
+	check("and it is gone as well", #folders() == 0)
 	-- The staff entrance: the handle first, then the door, then it opens. At the end it locks itself and loses its handle
 	before = #sounds
 	local there2 = V.new(10, 0, 9)

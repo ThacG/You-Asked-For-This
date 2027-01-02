@@ -1786,5 +1786,27 @@
    "clean": 8.8
   },
   "before": []
+ },
+ "effect/GearDrill": {
+  "kind": "effect",
+  "by": "Claude Code",
+  "picture": "Concept_Effect_GearDrill_A.png",
+  "faults": [
+   "Only one monster was in the hall, so no line of umbrellas was seen. Under a green lamp the water takes its colour"
+  ],
+  "shots": [
+   "assets/previews/Effect_GearDrill_1.jpg",
+   "assets/previews/Effect_GearDrill_2.jpg",
+   "assets/previews/Effect_GearDrill_3.jpg"
+  ],
+  "on": "2027-01-02",
+  "marks": {
+   "match": 9.2,
+   "story": 9.2,
+   "timing": 9.0,
+   "readable": 9.0,
+   "clean": 8.9
+  },
+  "before": []
  }
 }
