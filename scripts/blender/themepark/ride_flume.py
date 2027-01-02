@@ -1,6 +1,7 @@
 """The log flume: log, trough, trestle, rock and basin. The water comes from the game: in the trough it stands at 1.4, in the basin at 2.65."""
 from parkkit import *  # noqa: F403
 import kit
+from ride_coaster import stud_up
 
 BA, BAD, BAL = "pbs:pbarky", "pbsD:pbarky", "pbsL:pbarky"
 EN, END, ENX = "pen:pcut", "penD:pcut", "penX:pcut"
@@ -87,22 +88,36 @@ def trough():
 
 
 def base():
-    """A cradle of thick timber in iron shoes: the trough lies between its posts, 2 over the ground."""
-    for y in (-4.2, 4.2):
-        for s in SIDES:
-            lathe([(1.16, 0), (1.16, .6), (.9, 1.0)], IOL, (s * 4.72, y, 0), (0, 0, 45), n=4, angle=30)
-            box((s * 4.72, y, 1.85), (.95, 1.15, 1.9), TIM[int(s > 0)], 0, seg=1)
-            lathe([(.84, 2.5), (.84, 2.85), (0, 3.0)], IOL, (s * 4.72, y, 0), (0, 0, 45), n=4, angle=30)
-            bar((s * 4.4, y, .5), (s * 1.3, y, 1.3), .55, TIMD, .55)
-            with side(s * 5.52, y, 0):
-                stud(0, 0, .36, .2, STL_, 4)
-        box((0, y, 1.45), (9.0, 1.15, .95), TIML, 0, seg=1)
-        with at((0, y, 0), (0, 0, 0 if y < 0 else 180)):
+    """Two low trestles of thick timber in iron shoes, tied together along the trough. The trough lies on them, 2 over the ground, between their heads."""
+    for w in SIDES:
+        with at((0, w * 4.2, 0), (0, 0, 0 if w < 0 else 180)):
+            box((0, 0, 1.56), (9.9, 1.3, .86), TIML, .1, seg=1)                 # the beam, its sawn ends stand out
             for s in SIDES:
-                stud(s * 4.72, -.8, .36, .2, STL_, 4)
+                with at((s * 4.72, 0, 0)):
+                    lathe([(1.12, 0), (1.08, .5), (.86, .82)], IOL, (0, 0, 0), (0, 0, 45), n=4, angle=30)
+                    for a in range(4):                                          # moss in the corner where the shoe meets the earth
+                        b = rnd.uniform(0, 360)
+                        ico((.72 * cos(rad(b)), .72 * sin(rad(b)), .03), (rnd.uniform(.2, .32), rnd.uniform(.2, .32), .12), rnd.choice(("zmoss:jmossy", "zmossL:jmossy")), 0, rot=(0, 0, b), angle=80)
+                    sweep([(s * .1, 0, .7), (-s * .04, 0, 2.62)], 1, TIMB if s < 0 else TIMD, section=[(-.46, -.38), (-.38, -.5), (.38, -.5), (.46, -.38), (.46, .38), (.38, .5), (-.38, .5), (-.46, .38)], angle=30)
+                    box((-s * .04, 0, 2.66), (1.06, 1.22, .3), IOL, .06, seg=1)   # the cap
+                    stud_up((-s * .04, 0, 2.81), .17)
+                    box((0, 0, 1.56), (1.06, 1.5, .5), IOL, .05, seg=1)        # the strap around post and beam
+                    for q in (0, 180):
+                        with at((0, 0, 0), (0, 0, q)):
+                            stud(0, -.75, 1.56, .18, STL_, 6)
+                    stud(0, -.77, .34, .19, STL_, 6)
+                    with side(s * .77):
+                        stud(0, 0, .34, .19, STL_, 6)
+                bar((s * 4.1, -.2, .62), (s * .55, -.2, 1.3), .5, TIMD, .42)     # braces that lean against the beam
+            box((0, -.12, 1.0), (1.5, .9, .34), TIMB, .05, seg=1)
+            for x in (-.4, .4):
+                stud(x, -.57, 1.0, .1, STL_, 5)
     for s in SIDES:
-        box((s * 4.72, 0, 1.95), (.7, 7.3, .75), TIMB, 0, seg=1)
-        bar((s * 4.72, -3.5, .6), (s * 4.72, 3.5, 1.8), .5, TIMD, .5)
+        box((s * 4.72, 0, 1.98), (.66, 7.0, .66), TIMB, .07, seg=1)
+        for w in SIDES:                                                        # crossed boards on the long sides
+            bar((s * (4.72 + w * .12), -3.5 * w, .62), (s * (4.72 + w * .12), 3.5 * w, 1.7), .42, TIMD if w < 0 else TIMB, .22)
+        with side(s * 4.86):
+            stud(0, 0, 1.16, .15, STL_, 6)
 
 
 def rock():

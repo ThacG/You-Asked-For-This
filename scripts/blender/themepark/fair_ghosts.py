@@ -175,6 +175,66 @@ def front():
         box((0, .7, 6.2), (1.2, .9, .5), IOD, 0, seg=1)
 
 
+def painted(x, z, s, kind="tail", tilt=0, flip=1, y=-.2):
+    """A friendly ghost cut out of thin boards and nailed to a wall, s high."""
+    with at((x, y, z), (0, tilt, 0)):
+        P = ghost_line(kind, s, 2 if s > 9 else 1)
+        if flip < 0:
+            P = [(-a, b) for a, b in P][::-1]
+        xz(P, .1, .26, PUX, 0)
+        flatly(inset(P, .03 * s), -.18, GHO)
+        ghost_face(-.2, s, eye=.066, gap=.08)
+
+
+def shutwindow(x, z, w, h):
+    """A crooked window with light behind it, two shutters that hang on one hinge each, and a board across."""
+    lit_window(x, z, w, h, -.22, WOL, peak=.2)
+    for g in SIDES:
+        with at((x + g * w * 1.1, -.24, z + h * .4), (0, g * 5 - 3, 0)):
+            box((0, 0, 0), (w * .74, .14, h * 1.02), PUL, 0, seg=1)
+            for dz in (-.3, .3):
+                plane([(-w * .33, -.09, h * (dz - .045)), (w * .33, -.09, h * (dz - .045)), (w * .33, -.09, h * (dz + .045)), (-w * .33, -.09, h * (dz + .045))], PUD, (0, -1, 0))
+    box((x, -.52, z + h * .36), (w * 1.5, .14, .62), WOC, .03, (0, 9, 0), seg=1)
+    for g in SIDES:
+        stud(x + g * w * .62, -.6, z + h * .36 - g * .17 * w * .62 * .93, .13, IOL, 5)
+
+
+def showwall(*bays):
+    """Posts, beams, braces and a picture in each of three bays, on a wall 40 wide and 16 high that looks to the front."""
+    box((0, -.2, 15.45), (39.9, .62, .9), WOL, .09, seg=1)
+    for x in (-19.55, -6.6, 6.6, 19.55):
+        box((x, -.18, 8), (.95, .6, 14.6), WOC if abs(x) < 9 else WOL, 0, seg=1)
+        box((x, -.22, 1.0), (1.5, .9, 2.0), RD, .12, seg=1)
+        for g in SIDES:
+            if abs(x + g * 2) < 19:                                                 # braces under the beam, like those at the front
+                bar((x + g * .3, -.16, 12.5), (x + g * 2.9, -.16, 15.1), .5, WOB, .4)
+    for i in range(3):
+        m = -13.1 + 13.1 * i
+        box((m, -.16, 2.2), (12.3, .42, .5), WOB, 0, seg=1)
+        what = bays[i]
+        if what == "wave":
+            painted(m, 3.5, 10.4, "tail", -6)
+        elif what == "peep":
+            painted(m - 2.5, 2.9, 7.4, "foot", 4)
+            painted(m + 2.9, 5.6, 5.4, "tail", -12, -1)
+        elif what == "pair":
+            painted(m - 2.8, 4.4, 7.6, "tail", 8)
+            painted(m + 3.0, 2.9, 5.8, "foot", -3)
+        elif what == "shut":
+            for g in SIDES:
+                shutwindow(m + g * 3.1, 4.6 + .5 * g, 1.9, 5.2)
+        else:                                                                       # a moon with stars, painted big
+            R = 3.6
+            out_ = [(m + R * cos(rad(a)), 8.6 + R * sin(rad(a))) for a in between(52, 308, 16)]
+            inn = [(m + 1.5 + 2.75 * cos(rad(a)), 8.6 + 2.75 * sin(rad(a))) for a in between(292, 68, 12)]
+            flatly(out_ + inn, -.2, YE)
+            for x, z, r in ((2.0, 9.2, .95), (4.3, 11.6, .6), (-4.6, 12.4, .55), (4.4, 6.0, .7), (-4.9, 5.0, .6)):
+                flatly(star_line(r, None, 5, m + x, z), -.2, YE)
+            for x, z, k in ((-2.9, 13.3, 1.), (3.1, 4.0, .8)):                      # two small bats
+                flatly([(m + x + a * k, z + b * k) for a, b in ((0, -.5), (.35, -.2), (.8, -.45), (1.15, -.1), (1.7, -.2), (1.45, .5), (.7, .65), (.3, .3), (.2, .6), (0, .4), (-.2, .6), (-.3, .3), (-.7, .65), (-1.45, .5), (-1.7, -.2), (-1.15, -.1), (-.8, -.45), (-.35, -.2))], -.2, PUX)
+        bulbs([(m + 3.27 * (k - 1.5), -.5, 15.45) for k in range(4)], .34)
+
+
 def hall():
     """Hollow: in on one side, round the end of the wall in the middle, out on the other."""
     H = 16.2
@@ -185,14 +245,18 @@ def hall():
         box((s * 19.95, 0, .45), (.5, 39.6, .95), GRD_, .1, seg=1)
         a, b = ((18, 19.9), (18, -19.9)) if s > 0 else ((-18, -19.9), (-18, 19.9))
         boards(a, b, 0, 16, 11, inn, .05)
-        for y in (-13.3, 0, 13.3):
-            box((s * 20.1, y, 8), (.5, .8, 15.4), PUD, .07, seg=1)
         skin([((Vector((s * 18, -19.9, 0)), Vector((s * 20, -19.9, 0)), Vector((s * 20, -19.9, 16)), Vector((s * 18, -19.9, 16))), Vector((0, -1, 0)))], PUD)
         box((s * 19, -19.75, 8), (1.5, .8, 16), WOL, .12, seg=1)
         box((s * 19.1, -19.8, .9), (1.8, 1.3, 1.8), RD, .12, seg=1)
         for k, (x0, x1) in enumerate(((s * 18.4, s * 15.6), (s * .9, s * 3.6))):                # braces under the beam
             bar((x0, -19.7, 12.4), (x1, -19.7, 15.4), .62, WOC)
     boards((20, 20), (-20, 20), .9, H, 17, ms, .09)
+    with side(20):                                                                  # what the rollercoaster sees of it
+        showwall("wave", "shut", "peep")
+    with side(-20):
+        showwall("peep", "shut", "wave")
+    with at((0, 20, 0), (0, 0, 180)):
+        showwall("pair", "moon", "wave")
     box((0, 19.95, .45), (39.6, .5, .95), GRD_, .1, seg=1)
     boards((-18, 18), (18, 18), 0, 16, 11, inn, .05)
     # the wall in the middle
@@ -274,7 +338,7 @@ def car():
         y = (S.touch(solid, (s * 1.72, -9, 2.05), (0, 1, 0), 9) or (0, -3, 0))[1]
         with at((s * 1.72, y + .3, 2.05), (90, 0, 0)):
             lathe([(.42, -.1), (.56, .3), (.6, .52), (.48, .58)], QB, n=12, angle=40)
-            lathe([(.48, .52), (.36, .68), (0, .76)], "g_warm", n=12, angle=80)
+            lathe([(.48, .52), (.36, .68), (0, .76)], ["g_warm", "g_core"], n=12, angle=80)
     for s in SIDES:
         bulb((s * 1.75, 3.42, 2.1), .22, (0, 1, 0), "g_red", QB)
     # the ghost lies on the bonnet

@@ -8,7 +8,7 @@ tones.WANTED.update({name: (colour, like) for name, colour, like in [
     ("pte", "4A7168", "darkgreen"), ("pteD", "33524B", "darkgreen"), ("pteL", "6A9388", "green"), ("pye", "DDA136", "yellow"), ("pyeD", "AE7822", "crust"), ("pyeL", "ECBB58", "yellow"),
     ("pbl", "3B7BA2", "blue"), ("pblD", "28566F", "navy"), ("pblL", "5F9CBE", "blue"), ("pgn", "58914C", "green"), ("pgnD", "3D6836", "darkgreen"), ("pgnL", "7CB06C", "green"),
     ("pvi", "84589F", "violet"), ("pviD", "5C3C72", "violet"), ("pviL", "A57EBC", "lilac"), ("por", "D9722F", "orange"), ("porD", "A65221", "crust"), ("porL", "E9924F", "orange"),
-    ("pwh", "E4DCC8", "cream"), ("pwhD", "BFB49C", "tan"), ("pwhL", "F1EBDC", "white"), ("pwd", "8C6443", "woodM"), ("pwdB", "7D5839", "woodM"), ("pwdC", "9B7250", "woodL"), ("pwdD", "553B28", "woodD"), ("pwdL", "B98C60", "woodL"),
+    ("pwh", "ECD1AE", "cream"), ("pwhD", "C6A47E", "tan"), ("pwhL", "F6E3C8", "white"), ("pwd", "8C6443", "woodM"), ("pwdB", "7D5839", "woodM"), ("pwdC", "9B7250", "woodL"), ("pwdD", "553B28", "woodD"), ("pwdL", "B98C60", "woodL"),
     ("pgw", "84725F", "woodM"), ("pgwB", "776653", "woodM"), ("pgwC", "93806B", "woodL"), ("pgwD", "4E4238", "woodD"), ("psl", "85807A", "steel"), ("pslD", "57534F", "gunmetal"), ("pslL", "AFAAA2", "steel"),
     ("pir", "4B4743", "charcoal"), ("pirD", "34312F", "ink"), ("pirL", "6A6560", "gunmetal"), ("prb", "353130", "ink"), ("prbD", "262322", "ink"), ("prbL", "4A4543", "charcoal"),
     ("pbk", "9A4836", "brick"), ("pcc", "9B9285", "stone"), ("pccD", "756D62", "stoneD"), ("pccL", "B5AC9E", "stone"), ("pro", "7F7C76", "stone"), ("proB", "726F69", "stone"), ("proC", "8E8A83", "stone"), ("proD", "55524D", "stoneD"),
@@ -19,6 +19,7 @@ tones.FINISHES.update({
     "pchip": (F("blue_metal_plate", 4.5, .95, (.24, .5), .02, 1.0, "6B5A4C", .42), (.2, .04, 5, -1, None)),               # the same on bumper cars: chipped all over
     "pthin": (F("blue_metal_plate", 5, .985, (.3, .54), .02, 0, "", .16), None),                                        # the same for thin things: even
     "pboard": (F("wood_peeling_paint_weathered", 5.5, .95, (.34, .66), 0, .7, "B98E62", .42), (.22, .1, 5, -1, None)),  # painted boards, bare wood at the edges
+    "pwhite": (F("rough_wood", 4.6, .955, (.42, .72), 0, .6, "A97F52", .45, True), (.26, .22, 5, -1, None)),            # white timber: the photo of peeling paint turns it grey
     "ptin": (F("box_profile_metal_sheet", 5, .97, (.3, .56), .05, .45, "9A6A4C", .3), (.26, .16, 4.5, -1, "9C6B4A")),     # roofs of tin
     "ptimber": (F("rough_wood", 4.8, .93, (.55, .86), 0, .5, "D2A676", .7, True), (.3, .05, 5, -1, None)),
     "pdeck": (F("weathered_planks", 6, .9, (.55, .86), 0, .4, "C9A47C", .6), None),

@@ -39,7 +39,8 @@ def bulb(p, r=.24, way=(0, -1, 0), glow="g_warm", socket=QB, n=6, s=2):
         with at((0, 0, 0), (90, 0, 0)):
             if socket:
                 lathe([(r * 1.3, 0), (r * 1.05, r * .5)], socket, n=n, angle=60)
-            lathe([(r * 1.02, r * .48)] + [(r * cos(rad(a)), r * .8 + r * .95 * sin(rad(a))) for a in ((38,) if s == 2 else (10, 35, 62))] + [(0, r * 1.75)], glow, n=n, angle=80)
+            lathe([(r * 1.02, r * .48)] + ([(r * .68, r * 1.42)] if s == 2 else [(r * cos(rad(a)), r * .8 + r * .95 * sin(rad(a))) for a in (10, 42, 66)]) + [(0, r * 1.78)],
+                  glow if glow != "g_warm" else ["g_warm", "g_core"] if s == 2 else ["g_warm", "g_warm", "g_core", "g_core"], n=n, angle=80)         # pale in the middle, orange around it
 
 
 def bulbs(pts, r=.24, way=(0, -1, 0), **k):

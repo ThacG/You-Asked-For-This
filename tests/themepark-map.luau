@@ -193,7 +193,24 @@ return function(run: any, server: any, Field: any, from: number, to: number): st
 		check(say(`there is enough to find: {#plan.loot}`), #plan.loot >= 40)
 		check(say(`the time fits: {plan.seconds}`), plan.seconds >= 240 and plan.seconds <= 360)
 		check(say("the landmark is the second room"), plan.rooms[2].kind == "Wheel" and plan.rooms[2].box.x == 0)
+		for _, room in plan.rooms do
+			for dx = -1, 1 do
+				for dz = -1, 1 do
+					check(say(`{room.kind} is level where it is paved`), math.abs(plan.height(room.box.x + dx * room.box.w / 2, room.box.z + dz * room.box.d / 2)) < 0.1)
+				end
+			end
+		end
 		check(say("the park is level"), math.abs(plan.height(park.middle - 100, 100)) < 0.1 and math.abs(plan.height(park.middle + 100, 250)) < 0.1)
+	end
+	-- The hills around it are grass, paving and boards only lie where the park is level.
+	local Soils = require(server.Open.Soils)
+	local paved = { TownSquare = true, FairPath = true, Paving = true }
+	for out = 1.5, 90, 0.5 do
+		check(`nobody paves a slope, {out} studs out`, Soils.Beyond("ThemePark", out) ~= nil and not paved[Soils.Beyond("ThemePark", out) :: string])
+	end
+	check("the park itself is paved", Soils.Beyond("ThemePark", 0) == nil and paved[Soils.Land.ThemePark.rest])
+	for land, soil in Soils.Land do -- everywhere else it stays as it was
+		check(`{land} has its soil further out`, soil.hills ~= nil or (Soils.Beyond(land, 14) == nil and Soils.Beyond(land, 15) == soil.rest))
 	end
 	for _, kind in { "PrizeStall", "CoasterPost", "TeacupRide", "BulbLamp", "SnackCart", "HeightBear", "BigWheel", "RideStation" } do
 		check(`{kind} can break`, not Smash.Never[kind] and Smash.need(kind) <= 4 and Furniture.List[kind] ~= nil)

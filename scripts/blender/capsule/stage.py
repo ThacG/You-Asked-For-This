@@ -30,8 +30,8 @@ from studio_folder import textures
 
 import numpy as np
 
-BUILD = """local GLOW = { warm = "FFD79A", mint = "3A8C6E", cyan = "2F7FB0", blue = "2A5FD0", red = "B8281E", state = "B8281E", violet = "6A4FD0", pink = "D0508A", yellow = "E0A030", fire = "F0701C" }
-local OWN = { MoonPieces = { warm = "E8943C" }, UnderwaterPieces = { warm = "E8943C" } } -- under a bright sky or through water the usual one turns white
+BUILD = """local GLOW = { warm = "FFD79A", mint = "3A8C6E", cyan = "2F7FB0", blue = "2A5FD0", red = "B8281E", state = "B8281E", violet = "6A4FD0", pink = "D0508A", yellow = "E0A030", fire = "F0701C", core = "FFD08A", shell = "FFB45C" }
+local OWN = { MoonPieces = { warm = "E8943C" }, UnderwaterPieces = { warm = "E8943C" }, ThemeParkPieces = { warm = "EE8F34", core = "FFD590", shell = "FFAE52" } } -- under a bright sky or through water the usual one turns white
 -- Neon burns brighter than its colour, so these are darker than they look.
 return function()
 	local AssetService, Http = game:GetService("AssetService"), game:GetService("HttpService")
@@ -55,6 +55,7 @@ return function()
 			local glow = string.match(v.surface, "^Glow_(.+)")
 			if glow then
 				part.Material, part.Color, part.CastShadow = Enum.Material.Neon, Color3.fromHex((OWN[set] or GLOW)[glow] or GLOW[glow] or GLOW.warm), false
+				part.Transparency = if glow == "shell" then 0.5 else 0 -- milky glass around a lamp, its core shines through
 			elseif v.surface == "Orb" then
 				part.Material, part.Color, part.Transparency, part.Reflectance = Enum.Material.SmoothPlastic, Color3.fromHex("8FD3F2"), 0.25, 0.15
 			elseif v.surface == "Glass" then

@@ -28,9 +28,10 @@ import fairpaint  # noqa: E402,F401
 PX = {"GhostFront": (2, 5, 252, 228, -14), "GhostHall": (258, 58, 508, 228, -22), "GhostCar": (510, 58, 690, 224, -32), "CardboardGhost": (696, 32, 850, 228, -18), "PrizeStall": (856, 32, 1034, 228, -10),
       "GrandStall": (1036, 0, 1280, 230, -6), "PrizeBell": (42, 236, 196, 490, -22), "TinPyramid": (222, 280, 394, 474, -8), "PlushBear": (418, 254, 648, 480, -6), "PrizeBalloon": (672, 256, 786, 480, 0),
       "HeightBear": (856, 254, 1024, 484, -12), "QueuePost": (1104, 256, 1210, 476, 0), "QueueRibbon": (8, 538, 236, 668, 0), "RideLever": (266, 530, 426, 704, -24), "RideLeverArm": (500, 504, 580, 650, -60),
-      "SnackCart": (648, 482, 832, 710, -18), "BulbLamp": (908, 486, 980, 712, 0), "InfoDesk": (1052, 478, 1258, 712, -22)}
-HANGS = {"QueueRibbon", "RideLeverArm", "PrizeBalloon"}
-TALL = {"GhostFront": .75}
+      "SnackCart": (648, 482, 832, 710, -18), "BulbLamp": (908, 486, 980, 712, 0), "InfoDesk": (1052, 478, 1258, 712, -22),
+      "SignRide": (1104, 92, 1216, 176, -16), "SignLong": (1104, 92, 1216, 176, -16), "SignPrize": (1104, 92, 1216, 176, -16), "BellLamp": (908, 486, 980, 560, -24)}
+HANGS = {"QueueRibbon", "RideLeverArm", "PrizeBalloon", "SignRide", "SignLong", "SignPrize", "BellLamp"}
+TALL = {"GhostFront": .75, "GhostHall": 1.15}
 # what has to stay empty, in Blender axes: (x0, x1), (y0, y1), (z0, z1)
 FREE = {"GhostFront": [((s * 9.5 - 5, s * 9.5 + 5), (-6, 6), (.5, 13)) for s in (-1, 1)] + [((s * 9.5 - 7.2, s * 9.5 + 7.2), (-6, 6), (.5, 8.5)) for s in (-1, 1)],
         "GhostHall": [((s * 9.5 - 7.5, s * 9.5 + 7.5), (-20, 18), (.5, 13.5)) for s in (-1, 1)] + [((-17, 17), (5.2, 18), (.5, 13.5))],
@@ -41,7 +42,7 @@ FREE = {"GhostFront": [((s * 9.5 - 5, s * 9.5 + 5), (-6, 6), (.5, 13)) for s in 
         "RideLever": [((-.52, .52), (-2.3, 2.3), (3.3, 6.9))]}
 
 table, book = json.loads((HERE / 'themepark.json').read_text()), json.loads((HERE / 'sheet.json').read_text())
-BOOK = {'picture': PICTURE, 'pixels': {PICTURE: [1280, 720]}, 'models': {n: {**book['models'][n], 'px': list(v[:4]), 'turn': v[4], **({'hangs': True} if n in HANGS else {}), **({'over': TALL[n]} if n in TALL else {})} for n, v in PX.items()}}
+BOOK = {'picture': PICTURE, 'pixels': {PICTURE: [1280, 720]}, 'models': {n: {**book['models'][n], 'px': list(v[:4]), 'turn': v[4], **({'hangs': True, 'swims': True} if n in HANGS else {}), **({'over': TALL[n]} if n in TALL else {})} for n, v in PX.items()}}
 home = OUT / 'work/themepark'                              # the steps of the moon read both lists from a folder
 home.mkdir(parents=True, exist_ok=True)
 (home / 'sheet.json').write_text(json.dumps(BOOK, indent=1))
@@ -66,8 +67,9 @@ def enter(names):
 
 def review(names, quick):
     import review as r
+    from milky import milky
     r.ROOT, r.HERE = ROOT, home
-    r.GLOWS.update({'Glow_fire': (40, 140, 255), 'Glow_violet': (220, 110, 130), 'Glow_mint': (110, 210, 120)})
+    milky(r)
     r.compare(PLACE, names, quick)
 
 

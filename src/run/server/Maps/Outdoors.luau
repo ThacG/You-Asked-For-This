@@ -167,9 +167,11 @@ local function earth(threshold: CFrame, plan: Field.Plan, id: string, tomb: CFra
 					end
 				end
 			end
-			if out > 14 or (name == "LakeBed" and not sunk) then
+			local beyondIt = Soils.Beyond(id, out)
+			if name == "LakeBed" and not sunk then
 				name = soil.rest
 			end
+			name = beyondIt or name
 			for _, home in if soil.bare then plan.homes else {} do
 				if math.max(math.abs(x - home.x), math.abs(z - home.z)) < 20 then
 					name = soil.path
@@ -188,7 +190,7 @@ local function earth(threshold: CFrame, plan: Field.Plan, id: string, tomb: CFra
 			if plan.zoo and out == 0 then
 				name = Zoo.soil(plan.zoo, x, z, math.noise(x / 23, z / 23, 7.5)) or name
 			end
-			if Field.bare(x, z) and z > -34 then
+			if Field.bare(x, z) and z > -34 and not (soil.hills and beyondIt) then
 				name = soil.path
 			end
 			local slot = slots[name]

@@ -108,7 +108,7 @@ Furniture.Glows = {
 	TikiFlame = { "FF993B", 10, 0.8 }, Lighthouse = { "FFE9BC", 22, 1.1 }, CampfireRing = { "FFA85C", 18, 1.4 },
 	LeanTo = { "FFC56B", 12, 0.7 }, OldBus = { "FFD89B", 14, 0.6 }, HollowTree = { "FFA85C", 16, 1 },
 	Fireplace = { "FF9A4A", 30, 1.6 }, BigFireplace = { "FF9A4A", 40, 1.6 }, CandleStand = { "FFC26B", 18, 1 }, LongTable = { "FFC26B", 16, 0.8 }, SearchLight = { "FFF0C8", 22, 1.2 }, SurgeryLamp = { "E8FFF8", 20, 1.2 },
-	BulbLamp = { "FFC86E", 28, 1.4, 13.4 }, SnackCart = { "FFD58A", 14, 0.8 }, InfoDesk = { "FFE0B0", 16, 0.8 }, PrizeStall = { "FFD58A", 20, 1, 9, 7 }, GrandStall = { "FFD58A", 26, 1.2, 10, 8 },
+	BulbLamp = { "FFB257", 28, 1.5, 13.4 }, SnackCart = { "FFBE6E", 14, 0.8 }, InfoDesk = { "FFCB8C", 16, 0.8 }, PrizeStall = { "FFBE6E", 20, 1, 9, 7 }, GrandStall = { "FFBE6E", 26, 1.2, 10, 8 },
 	OldStreetLamp = { "FFC26E", 26, 1.3, 10.7 }, CallBox = { "FFE0B0", 12, 0.7 }, BusShelter = { "FFE0B0", 16, 0.8 }, PaperKiosk = { "FFD08A", 14, 0.7, 8, 5 }, SubwayStairs = { "FFD08A", 18, 1 }, ClockTower = { "FFDFA0", 40, 1.2, 44, 12 },
 	BakeryHouse = { "FFC98A", 20, 0.9, 7, 9 }, BarberHouse = { "FFC98A", 18, 0.8, 7, 9 }, Cinema = { "FFC98A", 36, 1.4, 12, 17 },
 	TikiTorch = { "FFA85C", 22, 1.2 }, TikiBar = { "FFC56B", 16, 0.7 }, LongCase = { "DDF4FF", 14, 0.8 }, GlassCase = { "DDF4FF", 12, 0.8 }, RingLight = { "FFF0C8", 26, 1.4 }, PopcornCart = { "FFD58A", 14, 0.8 }, TicketBooth = { "FFD58A", 14, 0.7 },

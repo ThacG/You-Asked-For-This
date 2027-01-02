@@ -19,7 +19,8 @@ local Sfx = require(Client:WaitForChild("Sfx"))
 local Ui = require(Client:WaitForChild("Ui"))
 
 local FAR = 260 -- studs. nothing that is further away than this moves
-local GOLD, MINT, BULB, WATER = Color3.fromHex("FFC933"), Color3.fromHex("7FE0B8"), Color3.fromHex("FFD98A"), Color3.fromHex("9ED9E6")
+local GOLD, MINT, BULB, WATER = Color3.fromHex("FFC933"), Color3.fromHex("7FE0B8"), Color3.fromHex("FFC46B"), Color3.fromHex("9ED9E6")
+local COLD = Color3.fromHex("8A6A45") -- a bulb that is off: amber glass
 local SHOWN = 0.9 -- seconds a mark from the wheel stays without a new word from the server
 local BULBS = 8 -- lamps over the sign of every ride
 local STAGGER = 5 -- studs a second that somebody dizzy is carried off
@@ -50,7 +51,8 @@ local marks: { Mark } = {}
 local popped: { [number]: number } = {}
 local sat: BasePart?, facing: number = nil, 0
 local told, clicks, rushed, creaked, spun, called = 0, 0, 0, 0, 0, 0
-local wet: Part?, glow: Part?, flash: Part? = nil, nil, nil
+local wet: Part?, flash: Part? = nil, nil
+local glow: Props.Prop? = nil -- the lamp that climbs to the bell
 
 local function link(signal: RBXScriptSignal, act: (...any) -> ())
 	table.insert(links, signal:Connect(act))
@@ -328,9 +330,19 @@ local function bell(plan: Rides.Plan, now: number)
 	if light then
 		local high = Rides.light(now)
 		local top = high > 1 - Rides.Bell.good
-		light.CFrame = spot(plan.vault, 19, 4.6, 3 + 14.5 * high)
-		light.Color, light.Size = if top then MINT else GOLD, Vector3.new(if top then 3 else 1.8, if top then 2 else 1, 0.5)
-		light.Transparency = if get("Won") then 1 else 0
+		local size = if top then 1.3 else 1 -- it swells as well, for everybody who cannot tell the two colours apart
+		Props.put(light, if get("Won") then nil else spot(plan.vault, 19, 4.15, 3 + 14.5 * high))
+		for _, piece in light.pieces do
+			local part = piece.part
+			if light.scale ~= size then
+				part.Size *= size / light.scale
+				piece.at = CFrame.new(piece.at.Position * size / light.scale)
+			end
+			if part.Material == Enum.Material.Neon then
+				part.Color = if top then MINT else GOLD
+			end
+		end
+		light.scale = size
 	end
 end
 
@@ -350,7 +362,7 @@ local function lamps(plan: Rides.Plan, now: number, calm: boolean)
 		for i, bulb in one.bulbs do
 			local lit = on and (calm or (i + math.floor(now * 4)) % 2 == 0)
 			bulb.Material = if lit then Enum.Material.Neon else Enum.Material.SmoothPlastic
-			bulb.Color = if lit then BULB else Color3.fromHex("6B6250")
+			bulb.Color = if lit then BULB else COLD
 		end
 		if on and now > one.music then
 			one.music = now + MUSIC
@@ -566,6 +578,9 @@ local function leave()
 	for _, one in gifts do
 		Props.drop(one.prop)
 	end
+	if glow then
+		Props.drop(glow)
+	end
 	for _, item in made do
 		item:Destroy()
 	end
@@ -672,9 +687,13 @@ local function decorate(plan: Rides.Plan)
 	local pool = keep(Props.plain(Vector3.new(0.15, (Rides.Flume.splash.wide + 10) * 2, (Rides.Flume.splash.wide + 10) * 2), WATER, Enum.PartType.Cylinder))
 	pool.CFrame, pool.Transparency, pool.Reflectance = base * CFrame.new(-plan.flume.x, 0.1, Rides.Flume.pool) * CFrame.Angles(0, 0, math.pi / 2), 1, 0.1
 	wet = pool
-	local light = keep(Props.plain(Vector3.new(1.8, 1, 0.5), GOLD))
-	light.Material = Enum.Material.Neon
-	glow = light
+	if Props.has("BellLamp") then
+		glow = Props.make("BellLamp", 1, GOLD)
+	else
+		local light = Props.plain(Vector3.one * 1.5, GOLD, Enum.PartType.Ball)
+		light.Material = Enum.Material.Neon
+		glow = { pieces = { { part = light, at = CFrame.identity } }, scale = 1 }
+	end
 	local bright = keep(Props.plain(Vector3.one * 7, Color3.new(1, 1, 1), Enum.PartType.Ball))
 	bright.Material, bright.Transparency = Enum.Material.Neon, 1
 	flash = bright

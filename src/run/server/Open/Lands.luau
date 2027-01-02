@@ -414,7 +414,7 @@ Lands.List = {
 	},
 	-- Closing time was years ago, and nobody told the rides. See Funland for where everything goes.
 	ThemePark = {
-		id = "ThemePark", rides = true, lamp = "FFC36A", wide = 8, deep = 8, bites = { 0, 0 }, landmark = "Wheel", rest = "Rides",
+		id = "ThemePark", rides = true, lamp = "EE8F34", wide = 8, deep = 8, bites = { 0, 0 }, landmark = "Wheel", rest = "Rides",
 		houses = {}, homes = { 0, 0 }, -- a queue is as good as a door
 		spread = { { kind = "BulbLamp", count = 14, least = 9, apart = 30 }, { kind = "PavementTree", count = 12, least = 7, apart = 32 }, { kind = "SnackCart", count = 3, least = 2, apart = 60, square = true }, { kind = "LeatherBench", count = 7, least = 4, apart = 30 } },
 		zones = {

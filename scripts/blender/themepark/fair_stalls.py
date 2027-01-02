@@ -180,8 +180,9 @@ def tins():
     spots = [(-1.33, 0), (0, 0), (1.33, 0), (-.67, 1.29), (.67, 1.29), (0, 2.58)]
     for i, ((x, z), m) in enumerate(zip(spots, C)):
         with at((x, rnd.uniform(-.05, .05), z), (0, 0, rnd.uniform(0, 360))):
-            P = [(.64, 0), (.59, .13), (.59, .4), (.59, .88), (.59, 1.14), (.64, 1.18), (.64, 1.29)]
-            lathe(P + ([(.55, 1.29), (.54, 1.18), (0, 1.18)] if i > 4 else [(0, 1.2)]), [TIL, TI, m, TI, TI, TIL, TI, TID, TI], n=9, angle=35)
+            P = [(.63, 0), (.63, .1), (.58, .14), (.6, .22), (.6, .38), (.61, .39), (.61, .9), (.6, .91), (.6, 1.07), (.58, 1.15), (.63, 1.19), (.63, 1.29)]
+            lid = [(.56, 1.29), (.55, 1.2), (.4, 1.2), (.38, 1.23), (0, 1.23)] if i > 2 else [(.56, 1.29), (.55, 1.2), (0, 1.2)]
+            lathe(P + lid, [TIL, TID, TID, TI, m, m, m, TI, TID, TID, TIL, TIL, TID, TI, TI, TI][:len(P + lid) - 1], n=12, angle=35)
 
 
 MODELS = {"PrizeStall": prizestall, "GrandStall": grandstall, "PrizeBell": prizebell, "TinPyramid": tins}

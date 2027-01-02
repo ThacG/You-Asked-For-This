@@ -10,11 +10,12 @@ HERE = Path(__file__).resolve().parent                     # the kits bring thei
 sys.path.insert(0, str(HERE))
 
 MODELS = {}
-for group in ('fair_ghosts', 'fair_stalls', 'fair_bears', 'fair_street'):
+for group in ('fair_ghosts', 'fair_stalls', 'fair_bears', 'fair_street', 'fair_signs'):
     if (HERE / f'{group}.py').exists():
         MODELS.update(importlib.import_module(group).MODELS)
 
-WHOLE = {"GhostHall", "QueueRibbon", "RideLeverArm", "CardboardGhost", "PrizeBalloon", "PrizeBell", "RideLever"}     # people get into it, or it moves and shows all its sides
+WHOLE = {"GhostHall", "QueueRibbon", "RideLeverArm", "CardboardGhost", "PrizeBalloon", "PrizeBell", "RideLever", "SignRide", "SignLong", "SignPrize", "BellLamp"}     # people get into it, or it moves and shows all its sides
+CLEAR = ("glass", "g_shell")                                # what lies behind it shows
 now = ""
 
 
@@ -22,7 +23,7 @@ def seen(tris, ground, reach):
     """Leaves out what nobody can ever see from above the ground."""
     if now in WHOLE:
         return [(*t, [1, 1, 1]) for t in tris]
-    tree = kit.BVHTree.FromPolygons([tuple(v) for p, _, m, _ in tris if m != 'glass' for v in p], [(i, i + 1, i + 2) for i in range(0, 3 * sum(t[2] != 'glass' for t in tris), 3)])
+    tree = kit.BVHTree.FromPolygons([tuple(v) for p, _, m, _ in tris if m not in CLEAR for v in p], [(i, i + 1, i + 2) for i in range(0, 3 * sum(t[2] not in CLEAR for t in tris), 3)])
     rays, out = kit._rays(160), []
     for t in tris:
         p = t[0]
@@ -30,7 +31,7 @@ def seen(tris, ground, reach):
         k = min(14, 3 + int(max((p[1] - p[0]).length, (p[2] - p[1]).length, (p[0] - p[2]).length) / .8))
         c = (p[0] + p[1] + p[2]) / 3
         spots = [c] + [c * .012 + (p[0] * a + p[1] * b + p[2] * (k - a - b)) * (.988 / k) for a in range(k + 1) for b in range(k + 1 - a)]
-        if t[2] == 'glass' or any(d.dot(f) > .04 and d.z > -.6 and tree.ray_cast(q + f * .004, d, 300)[0] is None for q in spots for d in rays):
+        if t[2] in CLEAR or any(d.dot(f) > .04 and d.z > -.6 and tree.ray_cast(q + f * .004, d, 300)[0] is None for q in spots for d in rays):
             out.append((*t, [1, 1, 1]))
     return out
 

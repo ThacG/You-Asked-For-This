@@ -58,7 +58,7 @@ Soils.List = {
 } :: { [string]: Soil }
 
 -- Which soil lies where. rest: everywhere else. zones: by the kind of room. path: the worn way from the capsule to the safe buildings.
--- edge: along the border. bare: nothing grows inside the safe buildings. How long grass grows is a setting of the place, scripts may not change it.
+-- edge: along the border. hills: where the land rises behind its border, if rest is paved, because nobody paves a slope. bare: nothing grows inside the safe buildings. How long grass grows is a setting of the place, scripts may not change it.
 Soils.Land = {
 	Beach = { rest = "BeachSand", zones = { Headland = "Rock" }, path = "Boardwalk", edge = "DuneSand", water = "WetSand" },
 	Forest = { rest = "ForestFloor", bare = true, zones = { Grove = "Moss", Hollow = "Moss", Stones = "Moss", Birches = "Leaves", Camp = "Leaves" }, path = "Trail", edge = "Rock", water = "Stream" },
@@ -76,14 +76,26 @@ Soils.Land = {
 	Volcano = { rest = "AshGround", zones = { Steps = "BasaltStep", Heads = "BasaltStep", Pumps = "CinderTrack", Rails = "CinderTrack", Entrance = "CinderTrack" }, path = "CinderTrack", edge = "AshGround", bare = true },
 	Moon = { rest = "MoonDust", zones = { Plain = "MoonDark", Crystal = "MoonDark", Garage = "MoonTrack", Entrance = "MoonTrack" }, path = "MoonTrack", edge = "MoonDark", bare = true },
 	Zoo = { rest = "FairGrass", zones = { Aviary = "TownSquare", Entrance = "TownSquare", Lawns = "Paving", Lion = "Sawdust" }, path = "TownSquare", edge = "FairGrass", water = "Trail", bare = true }, -- see Zoo.soil
-	ThemePark = { rest = "TownSquare", zones = { Entrance = "FairPath", Wheel = "FairPath", Street = "TownSquare", Back = "FairGrass" }, path = "FairPath", edge = "FairGrass", bare = true },
-} :: { [string]: { rest: string, zones: { [string]: string }, path: string, edge: string, water: string?, bare: boolean? } }
+	ThemePark = { rest = "TownSquare", zones = { Entrance = "FairPath", Wheel = "FairPath", Street = "TownSquare", Back = "FairGrass" }, path = "FairPath", edge = "FairGrass", hills = "FairGrass", bare = true },
+} :: { [string]: { rest: string, zones: { [string]: string }, path: string, edge: string, hills: string?, water: string?, bare: boolean? } }
+
+-- What lies outside the land, out studs behind its border. Nil: whatever lies inside goes on.
+function Soils.Beyond(land: string, out: number): string?
+	local soil = Soils.Land[land]
+	if soil.hills then
+		return if out > 1 then soil.hills else nil -- the land rises from the first stud on, see rise in Maps/Outdoors
+	end
+	return if out > 14 then soil.rest else nil
+end
 
 function Soils.Load(land: string)
 	local want = Soils.Land[land]
 	local names = { want.rest, want.path, want.edge }
 	if want.water then
 		table.insert(names, want.water)
+	end
+	if want.hills then
+		table.insert(names, want.hills)
 	end
 	for _, name in want.zones do
 		table.insert(names, name)
