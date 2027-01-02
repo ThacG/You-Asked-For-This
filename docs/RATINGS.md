@@ -25,7 +25,7 @@ Everything in the game with its rating, worst first. Written by `scripts/quality
 | [Film](#film) | 1 | 8.0 | 1 | 0 | 0 |
 | [Sounds](#sounds) | 547 | 8.1 | 472 | 0 | 0 |
 | [Music](#music) | 27 | 8.0 | 26 | 0 | 0 |
-| [Concept art](#concept-art) | 225 | 9.0 | 225 | 0 | 0 |
+| [Concept art](#concept-art) | 227 | 9.0 | 227 | 0 | 0 |
 
 ## Make these again first
 
@@ -1712,6 +1712,7 @@ Pictures from before the gate are not listed. Every new one is rated before anyt
 | **9.1** | [Castle Models 1](../assets/previews/Concept_Castle_Models1.png) | Stones and ivy are very fine, so the stones belong on a texture and the ivy in a few clumps | gate |
 | **9.1** | [Circus Models 1](../assets/previews/Concept_Circus_Models1.png) | the grin of the clown car is a little creepy, so it gets a plain friendly smile | gate |
 | **9.1** | [Effect Huge Centipede A](../assets/previews/Concept_Effect_HugeCentipede_A.png) | the knot is drawn rounder than the real pose, which lies stretched out along its way | gate |
+| **9.1** | [Gear Lunch](../assets/previews/Concept_Gear_Lunch.png) | two numerals on the pocket watch are misdrawn, and the ribbon is more golden than ivory | gate |
 | **9.1** | [Items Hotel](../assets/previews/Concept_Items_Hotel.png) | the feather boa and the tassel are finer than a small model can carry | gate |
 | **9.1** | [Items Underwater](../assets/previews/Concept_Items_Underwater.png) | the fish jar and the shell live from see-through glass, which a small model can only hint at | gate |
 | **9.1** | [Items Volcano](../assets/previews/Concept_Items_Volcano.png) | the jar needs real glass, and the opal shimmers in more colours than flat paint can show | gate |
@@ -1772,6 +1773,7 @@ Pictures from before the gate are not listed. Every new one is rated before anyt
 | **9.3** | [Effect Gear Boss A](../assets/previews/Concept_Effect_GearBoss_A.png) | The wind comes out of the monster instead of a seam, and nothing shows that he is about to burst but the plug | gate |
 | **9.3** | [Effect Gear Doors A](../assets/previews/Concept_Effect_GearDoors_A.png) | whoever goes in is still almost whole | gate |
 | **9.3** | [Effect Gear Fan A](../assets/previews/Concept_Effect_GearFan_A.png) | The wind lines end in curls that are all alike | gate |
+| **9.3** | [Effect Gear Lunch A](../assets/previews/Concept_Effect_GearLunch_A.png) | floor ring and standing dial both want to be the star, in the game the floor stays quieter | gate |
 | **9.3** | [Effect Gear Slide A](../assets/previews/Concept_Effect_GearSlide_A.png) | the ribs under it are hardly seen | gate |
 | **9.3** | [Gear Opener](../assets/previews/Concept_Gear_Opener.png) | The lining of the envelope is beige, violet in the key picture | gate |
 | **9.3** | [Gear Slide](../assets/previews/Concept_Gear_Slide.png) | the piece without air keeps too much shape | gate |

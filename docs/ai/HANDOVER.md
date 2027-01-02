@@ -33,7 +33,7 @@ Update the section below before stopping and after each milestone, since a limit
 
 **Held back outside Studio:** zoo, cruise ship, their twelve items and the ten huge monsters. `Unfinished.luau` and `scripts/publish/waiting.py` hold them until their models are uploaded.
 
-**Until 23:00 today no Claude helpers**, Thac wants to save the weekly limit. Heavy work goes to Codex.
+**At most one helper beside the lead from now on**, Codex included (Thac, 2 January). Heavy work goes to Codex first, Claude helpers only when it is at its limit.
 
 **Next:** rebuild Overtime after the [film study](../VFX_WORKFLOW.md#rounds-after-the-first-version), slide and doors, models and sounds of the theme park, uploads. Then look at houses and a large group of monsters in Studio.
 
