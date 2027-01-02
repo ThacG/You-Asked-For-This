@@ -17,15 +17,15 @@ Everything in the game with its rating, worst first. Written by `scripts/quality
 
 | | How many | Average | Good (8 and up) | Make again (below 6) | Not judged |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| [Places](#places) | 30 | 8.5 | 30 | 0 | 0 |
-| [Characters](#characters) | 123 | 8.3 | 123 | 0 | 0 |
+| [Places](#places) | 31 | 8.5 | 31 | 0 | 0 |
+| [Characters](#characters) | 125 | 8.3 | 125 | 0 | 0 |
 | [Models](#models) | 1531 | 8.2 | 1286 | 0 | 0 |
 | [Screens](#screens) | 38 | 8.7 | 38 | 0 | 0 |
 | [Effects](#effects) | 20 | 8.5 | 20 | 0 | 0 |
 | [Film](#film) | 1 | 8.0 | 1 | 0 | 0 |
 | [Sounds](#sounds) | 525 | 8.2 | 460 | 0 | 0 |
 | [Music](#music) | 27 | 8.0 | 26 | 0 | 0 |
-| [Concept art](#concept-art) | 212 | 8.9 | 212 | 0 | 0 |
+| [Concept art](#concept-art) | 217 | 9.0 | 217 | 0 | 0 |
 
 ## Make these again first
 
@@ -67,6 +67,7 @@ The lowest marks of everything players see or hear. Small models are listed furt
 | **8.7** | Town | only two houses can be entered | gate |
 | **8.7** | [Zoo](../assets/previews/Zoo_Play1.jpg) | square yards where the picture has round ones, and more open ground between them; the feeding troughs are still plain boxes | gate |
 | **8.8** | [Arctic](../assets/previews/Arctic_Play1.jpg) | the shore of the lake follows its squares, and the station stands lower than the hill in the picture | gate |
+| **8.8** | [Cruise](../assets/previews/Cruise_Play1.jpg) | Litter of the supermarket lies on the carpets, the brown door posts are plain blocks, the lamps of the ballroom galleries are bare white balls | gate |
 | **9** | [Tutorial](../assets/previews/Tutorial_Play1.jpg) | white arrows are faint on the light tiles of the shop; the boss is a stronger pink than drawn and carries no megaphone here | gate |
 
 ## Characters
@@ -191,12 +192,14 @@ Animals, monsters and things to catch. Pictures: [1](../assets/previews/sheets/C
 | **8.7** | Sock | The smile sits half behind the eyes and the knit is finer than drawn | gate |
 | **8.7** | Teddy | Fur is a surface and not tufts, bare forehead seam is short | gate |
 | **8.9** | Homework | Worn edges are only at two corners | gate |
+| **9** | Centipede | The rings stand as regular hoops where the picture has shells that overlap like armour, and the shells show their flat faces against the sky up close | gate |
 | **9** | Colossus | The locks of moss are cut simpler than the leafy moss of the sheet, and the fist has only hinted fingers | gate |
 | **9** | Cyclops | The pale belly ends in a hard line, and the skin is plainer than in the picture | gate |
 | **9** | Flytrap | The stem stands nearly straight where the sheet has an S, and its tendrils carry no flowers; the head is a little plain between the veins | gate |
 | **9** | Haunted House | The legs have no wood grain, flowers and moss are coarse, and there are far fewer roots than in the picture | gate |
 | **9** | Jellyfish | The ribbons bend in corners between their five pieces where the sheet has soft waves, and the petticoats only glow once the light of the bulb is there | gate |
 | **9** | Sandworm | Petals are thinner than in the picture and stand apart at their roots, the lower two cut a little into the mound | gate |
+| **9** | Walking Volcano | The snow cap is one smooth coat where the sheet has thick fingers, and the chipped sides of its limbs are mostly painted instead of cut | gate |
 | **9.1** | Hydra | The crests and brows are a little angular against the sky, and the body is somewhat smaller beside its heads than on the sheet | gate |
 
 ## Models
@@ -1629,6 +1632,7 @@ Pictures from before the gate are not listed. Every new one is rated before anyt
 | **9** | [Effect Gear Stamp A](../assets/previews/Concept_Effect_GearStamp_A.png) | the ink jets are as large as the stamp and fill a third of the picture | gate |
 | **9** | [Effect Gear Swap A](../assets/previews/Concept_Effect_GearSwap_A.png) | The arriving shapes stand in the air beside the corner marks | gate |
 | **9** | [Effect Huge Colossus A](../assets/previews/Concept_Effect_HugeColossus_A.png) | the snore is a strong green and could be read as gas, make it pale. The guest sits on the head instead of the bench | gate |
+| **9** | [Effect Huge Hydra A](../assets/previews/Concept_Effect_HugeHydra_A.png) | The impact star of the bump is small and sits behind the foreheads, the sleep bubble is already gone and only its drops are seen. In the game the star is bigger than both heads and the bubble is seen to burst | gate |
 | **9** | [Effect Huge Plant A](../assets/previews/Concept_Effect_HugePlant_A.png) | In panel 2 the slabs lie on bare cracked clay although it is a meadow, and the flowers of panel 3 stay open while they sleep. In the game the ground is the one that is really there and the flowers close to buds | gate |
 | **9** | [Farm Feed Store](../assets/previews/Concept_Farm_FeedStore.png) | the shop is drawn smaller than the 36 studs it needs inside | gate |
 | **9** | [Finds Models](../assets/previews/Concept_Finds_Models.png) | The lace cloth and the vines need simple cards or a cut-out picture, or they cost too many triangles. | gate |
@@ -1664,6 +1668,7 @@ Pictures from before the gate are not listed. Every new one is rated before anyt
 | **9.1** | [Boss C](../assets/previews/Concept_Boss_C.png) | more realistic wood than the rest of the lobby | gate |
 | **9.1** | [Castle Models 1](../assets/previews/Concept_Castle_Models1.png) | Stones and ivy are very fine, so the stones belong on a texture and the ivy in a few clumps | gate |
 | **9.1** | [Circus Models 1](../assets/previews/Concept_Circus_Models1.png) | the grin of the clown car is a little creepy, so it gets a plain friendly smile | gate |
+| **9.1** | [Effect Huge Centipede A](../assets/previews/Concept_Effect_HugeCentipede_A.png) | the knot is drawn rounder than the real pose, which lies stretched out along its way | gate |
 | **9.1** | [Items Hotel](../assets/previews/Concept_Items_Hotel.png) | the feather boa and the tassel are finer than a small model can carry | gate |
 | **9.1** | [Items Underwater](../assets/previews/Concept_Items_Underwater.png) | the fish jar and the shell live from see-through glass, which a small model can only hint at | gate |
 | **9.1** | [Items Volcano](../assets/previews/Concept_Items_Volcano.png) | the jar needs real glass, and the opal shimmers in more colours than flat paint can show | gate |
@@ -1686,6 +1691,9 @@ Pictures from before the gate are not listed. Every new one is rated before anyt
 | **9.2** | [Effect Gear Paper A](../assets/previews/Concept_Effect_GearPaper_A.png) | The rings of birds get very small at the back | gate |
 | **9.2** | [Effect Huge Cyclops A](../assets/previews/Concept_Effect_HugeCyclops_A.png) | the ring of dust in the smash is one wall behind the door, it should have gaps | gate |
 | **9.2** | [Effect Huge House A](../assets/previews/Concept_Effect_HugeHouse_A.png) | the skirt of dust should be wider than the house on every side | gate |
+| **9.2** | [Effect Huge Jellyfish A](../assets/previews/Concept_Effect_HugeJellyfish_A.png) | The last spark at the chain is only three short lines, and the blue rings are warnings that SurpriseController draws in its own red. In the game the spark at the chain is the biggest of all | gate |
+| **9.2** | [Effect Huge Volcano A](../assets/previews/Concept_Effect_HugeVolcano_A.png) | six stones around it are spaced a little too evenly | gate |
+| **9.2** | [Effect Huge Whale A](../assets/previews/Concept_Effect_HugeWhale_A.png) | the chimney smokes during the sneeze, in the game it pops | gate |
 | **9.2** | [Effect Huge Worm A](../assets/previews/Concept_Effect_HugeWorm_A.png) | the streams of sand are thin dotted lines and will be lost against a bright sky | gate |
 | **9.2** | [Farm A](../assets/previews/Concept_Farm_A.png) | the corn stands too thick to build stalk by stalk, so it becomes clumps of 6 studs | gate |
 | **9.2** | [Farm Models 1](../assets/previews/Concept_Farm_Models1.png) | The silo is cut close to the top edge | gate |
