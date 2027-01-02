@@ -157,6 +157,12 @@ function ZooBuild.build(parent: Folder, threshold: CFrame, feet: number, plan: a
 		yards[i] = note
 	end
 
+	for n = 1, 16 do -- a green wreath around the great cage, open at its four doors. Everybody walks through it
+		if n % 4 ~= 0 then
+			local angle = n * math.pi / 8
+			show(pond, if n % 4 == 2 then "BerryBush" else "FernPatch", at(park.aviary.x + math.cos(angle) * 34.5, 0, park.aviary.z + math.sin(angle) * 34.5) * CFrame.Angles(0, n * 2.1, 0))
+		end
+	end
 	for n = 1, 4 do -- the great cage glows from inside
 		lamp(moving, at(park.aviary.x + math.cos(n * math.pi / 2 + 0.8) * 16, 15, park.aviary.z + math.sin(n * math.pi / 2 + 0.8) * 16), 42)
 	end

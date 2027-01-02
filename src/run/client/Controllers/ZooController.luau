@@ -20,7 +20,7 @@ local Ui = require(Client:WaitForChild("Ui"))
 local Zoo = require(ReplicatedStorage.Run:WaitForChild("Zoo"))
 
 local FAR = 230 -- studs. no animal moves further away than this
-local YELLOW, WATER, DUST = Color3.fromHex("FFC933"), Color3.fromHex("8FD8E8"), Color3.fromHex("B9A57E")
+local YELLOW, WATER, DUST, WET = Color3.fromHex("FFC933"), Color3.fromHex("8FD8E8"), Color3.fromHex("B9A57E"), Color3.fromHex("26343A")
 local FEATHERS = { Color3.fromHex("E5483B"), Color3.fromHex("2F8FE0"), Color3.fromHex("F2C230"), Color3.fromHex("3FB55A") }
 local SHOWN = 0.9 -- seconds a mark from the lookout stays without a new word from the server
 local CALLS = { Penguins = "PenguinHonk", Monkeys = "MonkeyChatter", Flamingos = "DuckQuack", Meerkats = "RabbitSqueak" } :: { [string]: string } -- borrowed, until each has a voice of its own
@@ -713,7 +713,8 @@ local function enter(new: Instance)
 		local at = folder:GetAttribute(`Sprinkler{number}`) :: Vector3
 		local post = Props.plain(Vector3.new(0.5, 1.4, 0.5), DUST)
 		post.CFrame = CFrame.new(at + Vector3.yAxis * 0.7)
-		local ring = Props.plain(Vector3.new(0.2, Zoo.Sprinkler.wide * 2, Zoo.Sprinkler.wide * 2), WATER, Enum.PartType.Cylinder)
+		local ring = Props.plain(Vector3.new(0.2, Zoo.Sprinkler.wide * 2, Zoo.Sprinkler.wide * 2), WET, Enum.PartType.Cylinder)
+		ring.Reflectance = 0.18
 		ring.CFrame, ring.Transparency = CFrame.new(at + Vector3.yAxis * 0.25) * CFrame.Angles(0, 0, math.pi / 2), 1
 		table.insert(made, post)
 		table.insert(made, ring)
