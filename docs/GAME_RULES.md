@@ -12,6 +12,20 @@ The leader picks the mode when creating a party. Everyone can see it above the p
 - The small maps are one-floor outdoor layouts up to eight by eight squares of 40 studs. The finished places that qualify are Beach, Forest, Desert, Graveyard, Farm, Moon, Underwater and Volcano. The clock uses the generated route to the farthest point and back with one minute for the task and any lock. It runs for five to six minutes. Even an extension stops at six minutes from opening. Overtime is left off these slips.
 - From the first seat allow up to six seconds to board, ten to vote, two to show the winning slip and three to travel. The opening target is within 30 seconds, including map building. The whole shift aims for five to eight minutes. At the end each player chooses ANOTHER SHIFT for a new ballot with those staying, or LOBBY.
 
+### The training
+
+One real contract of about two minutes for somebody new, alone, in the place Tutorial. It is the real run: the same capsule, form, maps, loot, monster and button. The card in the lobby and a row in the settings lead there, as often as somebody likes.
+
+- **The form** has three blanks, and a word stands in each already. Possible are the school, the supermarket and the hospital, the zombie, and targets up to difficulty 5 that need no lesson of their own. Any other word is struck out with a joke.
+- **The map** is a normal one with a fixed seed. The target lies about 62 steps from the door, up to eight pieces of loot 14 to 64 steps. There are no traps, side jobs, problems or heavy things, and supplies of the player are not used.
+- **The monster** comes when the first loot is at home, when the target was touched, or after 40 seconds. Whoever is caught loses nothing and sits in the capsule three seconds later. After the third time it goes home.
+- **Six hints**, each at most eight words, and each only when somebody did not do the thing by themselves. After 22 more seconds it comes again, with a marker.
+- **Nobody fails.** The clock shows but gets more time before it runs out, and the target is less wary the longer somebody tries. As everywhere, LEAVE works once the target is aboard.
+- **SKIP** works at any time, with two presses. Key K, View or Share on a controller, or a tap.
+- The first time pays $150. Nothing else is saved: no experience, loot, index, awards or record of a run.
+
+The rules live in `Training.luau` and `TrainingService.luau`, suite `training`. In Studio, set the Workspace attribute `DevMode` to `Training` in the place of the capsule run.
+
 ### Monster shift (Studio only, awaiting play)
 
 Two to four players take one turn each as the monster in seeded order. In Studio set Workspace.DevMode to Monster and DevCrew to 2, 3 or 4. The same party, contract, gear, index, loot and pay services are used. Each round is a four-minute catch contract for a duck. For testing, the supermarket and beach alternate. There is no vote to go deeper.
@@ -592,6 +606,7 @@ The game is for all ages. No blood, no gore, no gambling, no alcohol, no scares 
 | Rivers | [River.luau](../src/run/shared/River.luau), [Currents.luau](../src/run/server/Currents.luau) |
 | Lava of the volcano, and of the problem | [Volcano.luau](../src/run/shared/Volcano.luau), [Problems.luau](../src/run/shared/Problems.luau) |
 | Monsters on stairs and roofs | [Upstairs.luau](../src/run/server/Upstairs.luau), [Siege.luau](../src/run/server/Creatures/Siege.luau), [upper floors](plans/DECKS.md) |
+| Training | [Training.luau](../src/run/shared/Training.luau), [TrainingService.luau](../src/run/server/Services/TrainingService.luau) |
 | Modes | [Modes.luau](../src/common/shared/Modes.luau), [Quick.luau](../src/run/server/Quick.luau), [MonsterShift.luau](../src/run/shared/MonsterShift.luau) |
 | The compass, and what the crew may know | [Compass.luau](../src/run/shared/Compass.luau), [Seeking.luau](../src/run/server/Seeking.luau), [Pings.luau](../src/run/server/Pings.luau) |
 | Signs on the way back | [Signs.luau](../src/run/server/Signs.luau) |

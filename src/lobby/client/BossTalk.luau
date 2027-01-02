@@ -1,7 +1,7 @@
 --!strict
 -- The boss talks: a strip of paper at the bottom of the screen with his face, letter by letter and with a mumble for every few of them. With
 -- it come the small hint at the top, the checklist, the SKIP button, a card with a question, and the arrow over whatever matters right now.
--- It knows nothing about the lesson. When each letter comes is in Common.Typing, every word in Common.TutorialText.
+-- When each letter comes is in Common.Typing, every word in Common.TutorialText.
 local RunService = game:GetService("RunService")
 local UserInputService = game:GetService("UserInputService")
 
@@ -23,7 +23,7 @@ export type Line = { text: string, mood: string?, sound: string? }
 export type Card = { text: string, mood: string?, yes: string, no: string }
 export type Options = {
 	name: string?, order: number?,
-	fill: ((string) -> string)?, -- puts the keys of this device into a line, see TutorialText.fill
+	fill: ((string) -> string)?, -- puts the keys of this device into a line
 	talking: ((boolean) -> ())?, -- he begins, and he is done
 	feel: ((string, boolean) -> ())?, -- his face right now, and whether he is saying something. For his body, see BossBody
 	line: ((number) -> ())?, -- this line begins

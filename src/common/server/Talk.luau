@@ -45,7 +45,7 @@ local function all(): { [string]: string }
 	return loaded :: { [string]: string }
 end
 
--- Those for these parts of the lesson: "Walk" gives Walk.1, Walk.2 and Walk.hint. A client only gets what it is about to show.
+-- Those for these parts: "Walk" gives Walk.1, Walk.2 and Walk.hint. A client only gets what it is about to show.
 function Talk.of(groups: { string }): { [string]: string }?
 	local list, any_ = {}, false
 	for key, text in all() do

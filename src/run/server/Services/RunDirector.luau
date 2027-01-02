@@ -37,6 +37,8 @@ local Clock = require(ServerScriptService.Common.Clock)
 local Daily = require(ReplicatedStorage.Common.Daily)
 local Floor = require(script.Parent.Parent.Floor)
 local Ledger = require(script.Parent.Parent.Ledger)
+local Lesson = require(ServerScriptService.Common.Lesson)
+local Modes = require(ReplicatedStorage.Common.Modes)
 local Notes = require(ServerScriptService.Common.Notes)
 local Records = require(ServerScriptService.Common.Records)
 local Run = require(script.Parent.Parent.Run)
@@ -49,6 +51,8 @@ local StorageService = require(script.Parent.StorageService)
 local Tally = require(script.Parent.Parent.Tally)
 local TravelService = require(script.Parent.TravelService)
 local TaleService = require(script.Parent.TaleService)
+local Training = require(ReplicatedStorage.Run.Training)
+local TrainingService = require(script.Parent.TrainingService)
 local TrickService = require(script.Parent.TrickService)
 local Underfoot = require(script.Parent.Parent.Underfoot)
 local Vault = require(ServerScriptService.Common.Vault)
@@ -91,6 +95,9 @@ if game:GetService("RunService"):IsStudio() then
 	desk.monster = { compose = compose, xp = function(sheet: any) return Levels.contract(sheet.hard, 1, true) end }
 end
 desk.story = { checks = StoryService.Checks, sheet = StoryService.Sheet }
+function desk.training(words: { [string]: any }): any
+	return Training.sheet(compose, words, Lesson.Reward.money)
+end
 function desk.quick(seed: number, count: number)
 	return Quick.roll(compose, seed, count)
 end
@@ -115,10 +122,22 @@ local function crew(onJob: boolean?): { Player }
 	return list
 end
 
+-- The first day: a contract like any other, but nothing of it is written down. Only the profile hears that it was begun and done.
+local function training(): boolean
+	return run ~= nil and run.mode.id == "Training"
+end
+
+-- For the analytics of head office, which count real runs.
+local function told(player: Player, step: string)
+	if not training() then
+		Watcher.join(player, step)
+	end
+end
+
 -- A contract without a clock, in which nobody loses anything: one of the Extras where nothing has to be done, or a chapter of the story.
 local function free(): boolean
 	local sheet = run and run.sheet :: any
-	return sheet ~= nil and sheet.extra ~= nil and (sheet.extra.free == true or sheet.extra.lasting == true)
+	return training() or sheet ~= nil and sheet.extra ~= nil and (sheet.extra.free == true or sheet.extra.lasting == true)
 end
 
 -- A chapter of the story pays for the time it took. pay: gives somebody that much more.
@@ -141,6 +160,9 @@ local function save(status: string, waitUntil: number?)
 	local now = clock()
 	local current = run :: Run.Run
 	savedAt = now
+	if training() then
+		return
+	end
 	-- What the lobby pays out if this server never speaks again.
 	local everyone, ifCrashed, crashGoods = {}, {}, {}
 	for _, mate in current.crew do
@@ -203,6 +225,10 @@ local function down(player: Player)
 		end
 		return
 	end
+	if training() and ContractService.IsOpen() then
+		downUntil[player] = clock() + TrainingService.Caught(player)
+		return
+	end
 	if ContractService.IsOpen() then
 		if seen and not seen.inside and not free() then
 			Guard.run("Lose", StorageService.Lose, player.UserId, seen.at)
@@ -247,7 +273,7 @@ local function wake(player: Player)
 	humanoid.BreakJointsOnDeath = false -- teammates may have to carry the body
 	humanoid.Died:Once(function()
 		Guard.run("Down", down, player)
-		if run and run.story then
+		if run and (run.story or training()) then
 			return
 		elseif run and run.shift and ContractService.IsOpen() then
 			downUntil[player] = clock() + Shift.Down
@@ -282,12 +308,23 @@ function RunDirector.Arrive(player: Player)
 		mate = { id = player.UserId, seat = #current.crew + 1, here = false }
 		table.insert(current.crew, mate)
 	end
-	if not mate then
+	if not mate and training() then
+		greeted[player] = nil -- the last pupil has only just left. The next day is theirs, see lesson
+		return
+	elseif not mate then
 		player:Kick("This capsule belongs to another crew.")
 		return
 	end
 	player:SetAttribute("Seat", mate.seat)
-	task.spawn(Perks.pack, player, current.id)
+	if training() then -- their bag stays shut, so nothing out of it can be used up
+		writes += 1
+		task.spawn(function()
+			TrainingService.Started(player)
+			writes -= 1
+		end)
+	else
+		task.spawn(Perks.pack, player, current.id)
+	end
 	player.DevEnableMouseLock = false -- Shift is for sprinting
 	CapsuleService.SetName(mate.seat, player.DisplayName)
 	wake(player)
@@ -297,7 +334,7 @@ function RunDirector.Arrive(player: Player)
 	met[player.UserId] = true
 	Extras.call("Run", "Arrive", player)
 	if player:GetAttribute("ProfileReady") and Perks.profile(player).stats.runs >= 1 then
-		Watcher.join(player, "SecondRun")
+		told(player, "SecondRun")
 	end
 	local late = current.phase ~= "Boarding"
 	Run.arrive(current, player.UserId, clock())
@@ -416,7 +453,7 @@ local function publish()
 	end
 	if current.phase == "Contract" and ContractService.IsOpen() then
 		ends, soon = ContractService.EndsAt()
-		if free() and not soon then
+		if free() and not soon and not training() then -- the training has a clock to look at. It only never runs out
 			ends = nil
 		end
 	end
@@ -441,8 +478,35 @@ local function publish()
 	choices.Deeper.Enabled = current.phase == "Vote"
 end
 
+-- The training is over. Whoever was there until the end is paid for their first day, once. What was in their pockets goes back.
+local function graduate(current: Run.Run)
+	settled = {}
+	local won, pay, late = current.outcome == "Returned", {}, false
+	for _, id in Run.here(current) do
+		local money: number? = 0
+		if won then
+			writes += 1
+			money = TrainingService.Finished(id)
+			writes -= 1
+		end
+		late = late or money == nil
+		pay[tostring(id)], settled[id] = { own = 0, share = money or 0, total = money or 0, goods = {} }, money ~= nil
+	end
+	if run ~= current then
+		return
+	end
+	for _, player in if late then Players:GetPlayers() else {} do
+		StateService.Tell(player, "SaveFailed")
+	end
+	StateService.SetTable("Ending", { kind = if won then "Returned" else "Closed", pay = pay, depth = 1, done = current.done, awards = {} })
+end
+
 function finish()
 	local current = run :: Run.Run
+	if training() then
+		task.spawn(graduate, current)
+		return
+	end
 	local ledger = StorageService.Ledger()
 	local everyone, present = {}, Run.here(current)
 	for _, mate in current.crew do
@@ -554,7 +618,7 @@ end
 
 -- For the analytics of head office: how this contract went, and how far each of them came.
 local function funnel(current: Run.Run, what: string)
-	for _, player in crew() do
+	for _, player in if training() then {} else crew() do
 		Watcher.contract(player, `{current.id}-{current.depth}`, what)
 	end
 end
@@ -562,7 +626,7 @@ end
 local function report(current: Run.Run, result: string)
 	local sheet = current.sheet :: any
 	for _, player in if result == "won" then crew() else {} do
-		Watcher.join(player, "ObjectiveDone")
+		told(player, "ObjectiveDone")
 	end
 	if result == "won" then
 		funnel(current, "ObjectiveDone")
@@ -594,6 +658,19 @@ local function close(result: string)
 	local forced, reason = ContractService.Ending()
 	why = reason
 	Guard.run("Doors", CapsuleService.SetDoors, false)
+	if training() then
+		for _, player in crew() do
+			Guard.run("Gather", gather, player, false)
+		end
+		Run.settleContract(current, "won", false, clock(), 1, false)
+		task.delay(1.1, function() -- once the doors are shut
+			if run == current then
+				ContractService.Unload()
+			end
+		end)
+		finish()
+		return
+	end
 	Guard.run("Pen", PenService.Reset)
 	Guard.run("Due", Rewrite.settle, current.sheet)
 	local left = Guard.run("Left", CarryService.Left) or 0
@@ -727,7 +804,7 @@ local function look(now: number)
 			local x, z = Floor.map(root.Position)
 			local held, inside = StorageService.Held(player), CapsuleService.Contains(root.Position)
 			if not inside then
-				Watcher.join(player, "CapsuleLeft") -- told once
+				told(player, "CapsuleLeft") -- told once
 			end
 			looks[tostring(player.UserId)] = {
 				x = x, y = root.Position.Y, z = z, inside = inside, air = humanoid.FloorMaterial == Enum.Material.Air, health = humanoid.Health,
@@ -760,7 +837,7 @@ local function step()
 			end
 			publish()
 			task.wait(0.1)
-		elseif Extras.call("Run", "Phase", "leaving", current) == true then -- they show something on the way, and may move current.endsAt. The contract's clock starts later
+		elseif not training() and Extras.call("Run", "Phase", "leaving", current) == true then -- they show something on the way, and may move current.endsAt. The contract's clock starts later
 			publish()
 			task.wait(0.1) -- it has to be out before the map takes all of the server's time
 		end
@@ -800,7 +877,7 @@ local function step()
 	elseif event == "returned" or event == "failed" then
 		finish()
 	end
-	if event and not current.story then
+	if event and not current.story and not training() then
 		Extras.call("Run", "Phase", event, current)
 	end
 	if holdUntil then
@@ -817,11 +894,18 @@ local function step()
 		end
 	end
 	Guard.run("Watch", look, now)
+	if training() and current.phase == "Write" and current.endsAt then
+		for _, player in crew() do
+			TrainingService.Paper(player, 0.1, wrote(current, player.UserId))
+		end
+	end
 	if current.phase == "Contract" then
 		Guard.run("Carry", CarryService.Step)
 		if current.shift then Guard.run("Monster", Driver.step, current.shift, Run.here(current), now, downUntil) end
 		Guard.run("Pen", PenService.Step, now)
-		Extras.call("Run", "Step", now, crew())
+		if not training() then
+			Extras.call("Run", "Step", now, crew())
+		end
 		local result = Guard.run("Contract", ContractService.Step, crew(true), now)
 		if result then
 			close(result)
@@ -842,7 +926,7 @@ local function step()
 			task.spawn(wake, player)
 		end
 	end
-	if current.phase ~= "Ended" and now - savedAt > 60 then
+	if current.phase ~= "Ended" and now - savedAt > 60 and not training() then
 		savedAt = now
 		task.spawn(pcall, Records.beat, current.id, now)
 	end
@@ -888,8 +972,8 @@ local function write(player: Player, raw: any)
 	local words, others = PaperService.Read(player, current.asks, raw, (current.endsAt or clock()) - clock(), current, "Censored")
 	if run == current and player.Parent then
 		if Run.write(current, id, words, clock()) then
-			Watcher.join(player, "FirstContractWritten")
-			WordService.Count(others)
+			told(player, "FirstContractWritten")
+			WordService.Count(if training() then {} else others)
 			for _ in words do
 				Tally.add(player, "QWord")
 			end
@@ -924,6 +1008,15 @@ local function onRequest(player: Player, action: any, first: any, second: any, t
 	end
 	if action == "After" then
 		if after and allowed(player) and Encore.pick(after, player.UserId, first) and first == "Lobby" then
+			RunDirector.Home(player)
+		end
+		return
+	end
+	if action == "SkipTraining" then -- at any time, also in the middle of it
+		if training() and allowed(player) then
+			if (run :: Run.Run).phase ~= "Ended" then
+				settled[player.UserId] = false -- nothing to wait for
+			end
 			RunDirector.Home(player)
 		end
 		return
@@ -1042,6 +1135,9 @@ function RunDirector.Home(player: Player)
 		while player.Parent and homeward[player] do
 			if not TravelService.ToLobby({ player }) then
 				homeward[player] = nil -- practice in Studio: there is no lobby to go to
+				if training() then
+					StateService.Tell(player, "Note", { title = "NO LOBBY HERE", line = "This is only a test.", sign = "info" })
+				end
 				return
 			end
 			task.wait(5)
@@ -1079,7 +1175,30 @@ local function practice()
 	resume(id)
 end
 
+-- The training, in the place Tutorial or in Studio with DevMode Training. There is no ticket and no record: whoever is here begins at once,
+-- and the next one begins anew on the same server.
+local function lesson()
+	local ids: { number } = {}
+	repeat
+		for _, player in Players:GetPlayers() do
+			if not homeward[player] and #ids < Modes.Training.to then
+				table.insert(ids, player.UserId)
+			end
+		end
+		if #ids == 0 then
+			task.wait(0.2)
+		end
+	until #ids > 0
+	settled = {}
+	TrainingService.Begin()
+	board(Run.new(RunConfig, desk, `training-{HttpService:GenerateGUID(false)}`, workspace:GetAttribute("DevCapsule") or "Stapler", ids, 1, clock(), nil, "Training"), {}, nil, nil)
+end
+
 local function begin()
+	if Training.here() or (Vault.IsStandIn and workspace:GetAttribute("DevMode") == "Training") then
+		lesson()
+		return
+	end
 	if Vault.IsStandIn then
 		practice()
 		return
@@ -1129,6 +1248,10 @@ local function onward(last: Run.Run)
 		if not table.find(crew_, player.UserId) then
 			RunDirector.Home(player)
 		end
+	end
+	if last.mode.id == "Training" then -- again, or the next one who comes in
+		lesson()
+		return
 	end
 	if #crew_ < last.mode.from then
 		if Vault.IsStandIn then

@@ -59,6 +59,8 @@ local TaleService = require(script.Parent.TaleService)
 local TrickService = require(script.Parent.TrickService)
 local Toughness = require(ReplicatedStorage.Run.Toughness)
 local TrapService = require(script.Parent.TrapService)
+local Training = require(ReplicatedStorage.Run.Training)
+local TrainingService = require(script.Parent.TrainingService)
 
 local Depth = require(script.Parent.DepthService)
 local ContractService = {}
@@ -368,6 +370,7 @@ end
 function ContractService.Unload()
 	Extras.call("Run", "Unload")
 	Guard.run("End StoryService.Unload", StoryService.Unload)
+	Guard.run("End TrainingService.Unload", TrainingService.Unload)
 	Guard.run("Pair", PairService.Unload)
 	RewriteService.Unload()
 	RunText.Other = nil
@@ -885,7 +888,8 @@ function ContractService.Load(newSheet: any)
 	end
 	local maps = script.Parent.Parent.Maps
 	local extra = sheet.extra -- a contract that only the Extras know: nothing of ours gets mixed into it
-	if extra then
+	local first = sheet.training == true -- the training: the thing to catch, some loot and one monster, see Training
+	if extra or first then
 		StateService.Set("DepthReport", nil)
 	end
 	RunText.Other = extra and extra.names
@@ -895,7 +899,7 @@ function ContractService.Load(newSheet: any)
 	local tall = workspace:GetAttribute("DevGiant") ~= nil
 		or beast ~= nil and (beast.form == "Outside" or Sizes.power((Fit.Rows.Monsters[beast.id] or {} :: any).power or 2, beast.size) >= 4)
 	local own = if sheet.story then StoryService.Build(CapsuleService.Threshold, sheet) elseif extra then Extras.call("Run", "Build", CapsuleService.Threshold, sheet) else nil -- a place of their own, as Maps/Supermarket returns one
-	map = if type(own) == "table" and own.folder and own.place and own.loot and own.objective then own else (require :: any)(builder).Build(CapsuleService.Threshold, sheet.seed, { lamps = RunConfig.depth(sheet.depth).lamps, sealed = has("LowGravity"), slick = has("Slippery"), finds = if extra then nil else FindService.Roll(sheet), flat = tall, land = extra and extra.land }, sheet.spec.location)
+	map = if type(own) == "table" and own.folder and own.place and own.loot and own.objective then own else (require :: any)(builder).Build(CapsuleService.Threshold, sheet.seed, { lamps = RunConfig.depth(sheet.depth).lamps, sealed = has("LowGravity"), slick = has("Slippery"), finds = if extra or first then nil else FindService.Roll(sheet), flat = tall, land = extra and extra.land }, sheet.spec.location)
 	if not map.seconds and sheet.spec.target ~= "Duck" then -- the first shop only has birds
 		sheet.spec = table.clone(sheet.spec)
 		sheet.spec.target = "Chicken"
@@ -905,6 +909,9 @@ function ContractService.Load(newSheet: any)
 		sheet.seconds, sheet.big, sheet.threats = math.floor(Places.time(sheet.spec.location, map.seconds, if tall then 1 else nil) * sheet.share + 0.5), true, 1
 		sheet.spec = table.clone(sheet.spec)
 		sheet.spec.target = if CreatureService.Knows(sheet.spec.target) then sheet.spec.target else "Chicken"
+	end
+	if first then
+		TrainingService.Plan(map, sheet)
 	end
 	ObjectiveService.Plan(map, sheet)
 	local giant = workspace:GetAttribute("DevGiant")
@@ -925,7 +932,7 @@ function ContractService.Load(newSheet: any)
 		player:SetAttribute("SlowUntil", nil)
 	end
 	map.folder:SetAttribute("Turn", CapsuleService.Threshold) -- clients need it to place threats
-	if not sheet.story then
+	if not sheet.story and not first then
 		Extras.call("Run", "Map", map, sheet)
 	end
 	map.folder.Parent = workspace
@@ -933,7 +940,7 @@ function ContractService.Load(newSheet: any)
 	local kinds, total = {}, 0
 	local odds: { [string]: number } = {}
 	for kind, look in RunConfig.Loot do
-		if look.odds ~= 0 then
+		if look.odds ~= 0 and not (first and look.heavy) then
 			odds[kind] = look.odds
 		end
 	end
@@ -956,7 +963,7 @@ function ContractService.Load(newSheet: any)
 	end
 	local high = table.clone(map.upper or {}) -- spots on the upper floors of a house, worth the way up
 	local most = math.min(math.floor(sheet.loot * (map.lootShare or 1)), #spots + #high)
-	if not extra then
+	if not extra and not first then
 		Guard.run("Plan Depth", Depth.Plan, map, sheet)
 	end
 	if sheet.quickTime then sheet.seconds = sheet.quickTime end
@@ -971,30 +978,30 @@ function ContractService.Load(newSheet: any)
 				break
 			end
 		end
-		StorageService.Spawn(pick, math.floor(RunConfig.Loot[pick].value * RunConfig.depth(sheet.depth).reward * (if map.worth then map.worth(at) else 1) + 0.5), map.place(Vector3.new(at.X, math.max(0, at.Y - 1.1) + LootArt.height(pick) / 2 - 0.05, at.Z)) * CFrame.Angles(0, random:NextNumber(0, 6.28), 0))
+		StorageService.Spawn(pick, math.floor(RunConfig.Loot[pick].value * RunConfig.depth(sheet.depth).reward * (if map.worth then map.worth(at) else 1) + 0.5), map.place(Vector3.new(at.X, math.max(0, at.Y - 1.1) + LootArt.height(pick) / 2 - 0.05, at.Z)) * CFrame.Angles(0, random:NextNumber(0, 6.28), 0), nil, first)
 	end
 
 	Floor.Deck = map.deck
 	StrikeService.Load(map)
-	if not extra then
+	if not extra and not first then
 		SurpriseService.Load(map, sheet, if #spots > 0 then spots else map.loot)
 	end
 	ProblemService.Load(map, sheet, map.loot)
 
 	if map.calm then
 		SmashService.Load(map, sheet.seed)
-		bird = CreatureService.Load(map, sheet.seed, sheet.depth, twists(sheet.twists), if sheet.story and not sheet.monster then { id = "Dinosaur", form = "Outside", scale = 1 } else sheet.monster, sheet.spec.target, sheet.size)
+		bird = CreatureService.Load(map, sheet.seed, sheet.depth, twists(sheet.twists), if first or (sheet.story and not sheet.monster) then { id = "Dinosaur", form = "Outside", scale = 1 } else sheet.monster, sheet.spec.target, sheet.size)
 		for i, id in if workspace:GetAttribute("DevDinosaur") == "Off" then {} else sheet.company or {} do -- whoever else came along
 			CreatureService.Bring({ id = id, form = "Whole", scale = 1 }, sheet.seed + 97 * i, true)
 		end
 		CurseService.Load(map, sheet.monster, Random.new(sheet.seed + 77))
 		ShiftService.Load(map, sheet.seed)
 		map.depth = sheet.depth
-		if not extra or extra.place then
+		if not first and (not extra or extra.place) then
 			PlaceService.Load(map, sheet.spec.location, sheet.seed, RunConfig.depth(sheet.depth).reward)
 		end
 		PyramidService.Load(map, sheet.seed, RunConfig.depth(sheet.depth).reward)
-		if not extra then
+		if not extra and not first then
 			FindService.Load(map, sheet)
 		end
 		GiantService.Load(map, sheet)
@@ -1013,7 +1020,7 @@ function ContractService.Load(newSheet: any)
 	if ball or train then -- it has no legs of its own: it is kicked, or it follows
 		CreatureService.Confine()
 	end
-	if map.calm and map.plan and not extra then
+	if map.calm and map.plan and not extra and not first then
 		local spots = ObjectiveService.Spots()
 		local around = if Toughness.of(sheet.spec.target).far then table.move(spots, 1, math.min(#spots, 8), 1, {}) else nil
 		local x, z = toMap(body and (body :: BasePart).Position or Vector3.zero)
@@ -1032,6 +1039,9 @@ function ContractService.Load(newSheet: any)
 		return
 	elseif extra then
 		Extras.call("Run", "Load", map, sheet, bird)
+		return
+	elseif first then
+		TrainingService.Load(map, sheet, bird :: Model)
 		return
 	end
 	Depth.Build(bird :: Model, prompt, function()
@@ -1144,7 +1154,7 @@ function ContractService.Open(now: number)
 	Guard.run("Start CompassService", CompassService.Open, now)
 	if sheet.story then
 		Guard.run("Start StoryService", StoryService.Open, now)
-	else
+	elseif not sheet.training then
 		Extras.call("Run", "Open", now, round.deadline)
 	end
 	if sheet.extra and sheet.extra.free then -- nothing has to be done, so LEAVE works from the start
@@ -1486,6 +1496,17 @@ function ContractService.Step(crew: { Player }, now: number): string?
 			return nil
 		elseif round.leaveAt and now >= round.leaveAt and counted.aboard > 0 then
 			StoryService.Win()
+			return nil
+		end
+	end
+	if sheet.training then -- nobody can fail here: whoever goes down gets up again, and the clock waits for them
+		Guard.run("Training", TrainingService.Step, crew, now, ContractService.Target())
+		if round.deadline - now < Training.Spare then
+			ContractService.Extend(Training.More)
+			round.deadline = math.max(round.deadline, now + Training.Spare)
+		end
+		if counted.alive == 0 then
+			round.leaveAt = nil
 			return nil
 		end
 	end

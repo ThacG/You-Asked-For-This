@@ -17,6 +17,7 @@ local RunConfig = require(ReplicatedStorage.Run:WaitForChild("RunConfig"))
 local RunText = require(ReplicatedStorage.Run:WaitForChild("RunText"))
 local Sfx = require(Client:WaitForChild("Sfx"))
 local State = require(Client:WaitForChild("State"))
+local Training = require(ReplicatedStorage.Run:WaitForChild("Training"))
 local Ui = require(Client:WaitForChild("Ui"))
 
 local WriteController = {}
@@ -49,7 +50,7 @@ end
 local function roll(cell: Cell)
 	if cell.blank and not handedIn then
 		cell.field:ReleaseFocus()
-		cell.field.Text = string.upper((Blanks.dice(cell.blank, random, cell.field.Text)))
+		cell.field.Text = string.upper(if State.get("Mode") == "Training" then Training.dice(cell.blank, Blanks.Things[cell.blank], random, cell.field.Text) else (Blanks.dice(cell.blank, random, cell.field.Text)))
 		face(cell, random:NextInteger(1, 6))
 		Sfx.play(CLICK, 0.7, 1.5)
 	end
@@ -163,7 +164,7 @@ local function drawForm()
 		shownFor, handedIn = key, false
 		for i, cell in cells do
 			local blank = list[i]
-			cell.blank, cell.base.Visible, cell.field.Text = blank, blank ~= nil, ""
+			cell.blank, cell.base.Visible, cell.field.Text = blank, blank ~= nil, if blank and State.get("Mode") == "Training" then Training.Suggest[blank] else "" -- on the first day something stands there already
 			if blank then
 				cell.ask.Text = Blanks.Say[blank].ask
 				cell.base.Position = UDim2.fromOffset(if #list == 1 then 168 else 16 + (i - 1) % 2 * 306, 34 + math.floor((i - 1) / 2) * 70)
