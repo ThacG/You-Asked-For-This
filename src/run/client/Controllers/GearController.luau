@@ -22,6 +22,7 @@ local RunText = require(Run:WaitForChild("RunText"))
 local Sfx = require(Client:WaitForChild("Sfx"))
 local Sight = require(Run:WaitForChild("GearSight"))
 local State = require(Client:WaitForChild("State"))
+local Ui = require(Client:WaitForChild("Ui"))
 
 local GearController = {}
 
@@ -458,6 +459,68 @@ local function ride(dt: number)
 	end
 end
 
+-- On the roof of a lift. Every client has a floor of its own there, which moves with the same sum on all screens, and takes its own body along.
+-- The server only has one while the lift stands still, for what is put down on it, and that one does not count here.
+local decks: { [BasePart]: { floor: Part, level: number, hopped: boolean } } = {}
+local HOP = 17 -- studs a second when it stops too hard
+local function lift()
+	local home = workspace:FindFirstChild("GearWorld")
+	for mark, deck in decks do
+		if not mark.Parent then
+			deck.floor:Destroy()
+			decks[mark] = nil
+		end
+	end
+	local middle, human = able()
+	local clock, half = now(), 0
+	for _, item in if home then home:GetChildren() else {} do
+		local part = item :: BasePart
+		local sinks = clock - (part:GetAttribute("Until") :: number? or math.huge)
+		if (part.Name == "LiftFloor" or part.Name == "LiftCage") and part.CanCollide then
+			part.CanCollide = part.Name == "LiftCage"
+		end
+		if part.Name ~= "Lift" or clock < (part:GetAttribute("Begins") :: number? or 0) then
+			continue
+		end
+		local t, high = clock - part:GetAttribute("Begins") :: number, part:GetAttribute("High") :: number
+		half = Rules.Lift.Half * (part:GetAttribute("Size") :: number? or 1)
+		local deck = decks[part]
+		if not deck then
+			local floor = Instance.new("Part")
+			floor.Name, floor.Size, floor.Transparency, floor.Anchored = "LiftDeck", Vector3.new(half * 2, 1, half * 2), 1, true
+			floor.CanCollide, floor.CanTouch, floor.CanQuery, floor.CastShadow = false, false, false, false
+			floor.Parent = workspace
+			deck = { floor = floor, level = 0, hopped = t > Rules.Lift.Rise + 0.3 }
+			decks[part] = deck
+		end
+		local level = Rules.lift(t, high, if sinks > 0 then sinks else nil, part:GetAttribute("Quick") == true)
+		local before = deck.level
+		deck.level = level
+		deck.floor.CFrame = part.CFrame * CFrame.new(0, level - 0.5, 0)
+		if not middle or not human then
+			deck.floor.CanCollide = false
+			continue
+		end
+		local off = part.CFrame:PointToObjectSpace(middle.Position)
+		local feet = off.Y - human.HipHeight - middle.Size.Y / 2 - (if human.RigType == Enum.HumanoidRigType.R6 then 2 else 0)
+		deck.floor.CanCollide = feet > math.min(before, level) - 1.6 and level > 0.3 -- whoever stands below is not hit on the head
+		if math.abs(off.X) > half or math.abs(off.Z) > half or feet < before - 1.6 or feet > before + 1.2 or human.SeatPart then
+			continue
+		end
+		if level ~= before and (t < Rules.Lift.Rise + 0.6 or sinks > 0) then
+			middle.CFrame += Vector3.yAxis * math.max(level - before, level - feet)
+			local speed = middle.AssemblyLinearVelocity
+			middle.AssemblyLinearVelocity = Vector3.new(speed.X, math.max(speed.Y, 0), speed.Z)
+		end
+		if not deck.hopped and t >= Rules.Lift.Rise then
+			deck.hopped = true
+			if not Ui.calm() then
+				middle.AssemblyLinearVelocity += Vector3.yAxis * HOP
+			end
+		end
+	end
+end
+
 -- Out of the other door. The view turns with the body, so that forward is still away from the door. The push waits until the body is there.
 local function arrive(event: GearShow.Event)
 	local camera, face, out = workspace.CurrentCamera, event.face, event.turn
@@ -515,6 +578,7 @@ function GearController.Start()
 	RunService:BindToRenderStep("GearAim", Enum.RenderPriority.Camera.Value + 1, aim)
 	RunService.Heartbeat:Connect(blow)
 	RunService.Heartbeat:Connect(ride)
+	RunService.Heartbeat:Connect(lift)
 	local remote = ReplicatedStorage:WaitForChild("RunState"):WaitForChild("Gear") :: RemoteEvent
 	remote.OnClientEvent:Connect(hear)
 	task.spawn(GearShow.Start)

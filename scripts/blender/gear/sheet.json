@@ -64,6 +64,10 @@
   "Concept_Effect_GearShake_A.png": [
    1280,
    720
+  ],
+  "Concept_Effect_GearLift_A.png": [
+   1280,
+   720
   ]
  },
  "models": {
@@ -1566,6 +1570,127 @@
    "turn": 0,
    "hangs": true,
    "picture": "Concept_Effect_GearShake_A.png"
+  },
+  "GearLiftDeck": {
+   "class": "normal",
+   "most": 6000,
+   "px": [
+    440,
+    75,
+    935,
+    275
+   ],
+   "turn": 20,
+   "picture": "Concept_Effect_GearLift_A.png"
+  },
+  "GearLiftFrame": {
+   "class": "small",
+   "most": 1000,
+   "px": [
+    440,
+    140,
+    820,
+    210
+   ],
+   "turn": 15,
+   "picture": "Concept_Effect_GearLift_A.png"
+  },
+  "GearLiftArrow": {
+   "class": "small",
+   "most": 100,
+   "px": [
+    615,
+    120,
+    680,
+    175
+   ],
+   "turn": 10,
+   "picture": "Concept_Effect_GearLift_A.png"
+  },
+  "GearLiftArmA": {
+   "class": "normal",
+   "most": 2500,
+   "px": [
+    500,
+    185,
+    830,
+    420
+   ],
+   "turn": 20,
+   "picture": "Concept_Effect_GearLift_A.png"
+  },
+  "GearLiftArmB": {
+   "class": "normal",
+   "most": 2500,
+   "px": [
+    500,
+    185,
+    830,
+    420
+   ],
+   "turn": 20,
+   "picture": "Concept_Effect_GearLift_A.png"
+  },
+  "GearLiftGate": {
+   "class": "small",
+   "most": 1500,
+   "px": [
+    565,
+    430,
+    625,
+    670
+   ],
+   "turn": 15,
+   "picture": "Concept_Effect_GearLift_A.png"
+  },
+  "GearLiftCabin": {
+   "class": "normal",
+   "most": 8000,
+   "px": [
+    490,
+    395,
+    850,
+    680
+   ],
+   "turn": 25,
+   "picture": "Concept_Effect_GearLift_A.png"
+  },
+  "GearLiftLamp": {
+   "class": "small",
+   "most": 700,
+   "px": [
+    490,
+    395,
+    850,
+    680
+   ],
+   "turn": 25,
+   "hangs": true,
+   "picture": "Concept_Effect_GearLift_A.png"
+  },
+  "GearLiftCable": {
+   "class": "small",
+   "most": 1500,
+   "px": [
+    610,
+    195,
+    690,
+    400
+   ],
+   "turn": 10,
+   "picture": "Concept_Effect_GearLift_A.png"
+  },
+  "GearLiftButton": {
+   "class": "small",
+   "most": 1500,
+   "px": [
+    615,
+    120,
+    680,
+    175
+   ],
+   "turn": 30,
+   "picture": "Concept_Effect_GearLift_A.png"
   },
   "GearMeetCrust": {
    "class": "normal",

@@ -20,12 +20,15 @@ return function(theatre: any, Gear: any): string
 	local landed, blocked, way = {} :: { any }, false, true
 	local held, giants = {} :: { any }, true
 	local breached, inner, shelf = {} :: { any }, false, nil :: number?
+	local walled = {} :: { [any]: boolean? }
 	local called, trapped = {} :: { [any]: number }, false
 	here.stand(base .. "Services/CapsuleService.luau", { Threshold = CF.new(0, 0, 0), Contains = function(at)
 		return at.Z < 0
 	end })
 	here.stand(base .. "Floor.luau", { map = function(at)
 		return -at.X, at.Z
+	end, up = function()
+		return nil
 	end })
 	here.stand(base .. "Creatures/Grid.luau", { new = function()
 		return {}
@@ -93,6 +96,8 @@ return function(theatre: any, Gear: any): string
 	end })
 	here.stand(base .. "Services/SmashService.luau", { Watch = function() end, Crush = function(x, z, radius)
 		table.insert(crushed, { x = x, z = z, radius = radius })
+	end, Wall = function(rect, closed)
+		walled[rect] = closed or nil
 	end, Clear = function() end, Breach = function(x, z, size, power)
 		table.insert(breached, { x = x, z = z, size = size, power = power })
 		return 1
@@ -1244,6 +1249,73 @@ return function(theatre: any, Gear: any): string
 		step(0.2)
 		check("the shoves land together once", #held == 1 and held[1].seconds == 2 and root(ben).AssemblyLinearVelocity.Y == 18 and not root(ben).Anchored)
 		check("the shoves cost no health", ben.Character:FindFirstChild("Humanoid").Health == 100 and #flat == 0)
+	end
+
+	-- Going up: the lift ---------------------------------------------------------------------------------------------------------------
+	do
+		local Rules = here.load("src/run/shared/GearRules.luau")
+		local most, before_, smooth = 0, 0, true
+		for i = 0, 100 do
+			local high = Rules.lift(i / 50, 20)
+			smooth = smooth and math.abs(high - before_) < 1.2
+			most, before_ = math.max(most, high), high
+		end
+		check("it rises without a jump and stops where it should", smooth and most < 20.5 and math.abs(Rules.lift(2, 20) - 20) < 0.01 and Rules.lift(-1, 20) == 0)
+		check("it comes all the way down again, and quicker when it is knocked over", Rules.lift(8, 20, 1) == 0 and Rules.lift(8, 20, 0.5) > 5 and Rules.lift(8, 20, 0.45, true) == 0)
+		local function press(z_: number, x_: number?): any
+			fresh()
+			giants = false
+			along[ann] = { Skill1 = { id = "GoingUp", grade = 1 } }
+			along[ben] = { Skill1 = { id = "GoingUp", grade = 3 } }
+			move(ann, x_ or 0, z_)
+			use(ann, "Skill1", V.new(x_ or 0, 2, z_ + 8))
+			return last(ben, "Cast")
+		end
+		cast = press(50)
+		local mark = marks("Lift")[1]
+		check("a lift is called to where they stand", cast and math.abs(cast.when - cast.from - 0.7) < 0.01 and mark ~= nil and mark:GetAttribute("High") == 16 and mark:GetAttribute("Size") == 1 and mark.CFrame.LookVector.Z > 0.9)
+		local small, big_ = beast(2, 50, { power = 1 }), beast(0, 64, { power = 3 })
+		loot[41], loot[42] = { at = V.new(1, 0.5, 51) }, { at = V.new(12, 0.5, 51) }
+		step(0.5)
+		check("until the hit nothing happens", #crushed == 0 and loot[41].at.Y == 0.5 and next(walled) == nil)
+		step(0.9)
+		check("it comes out: whoever stands there is pushed off, the furniture gives way, monsters go round it", #crushed == 1 and flat[1] and flat[1].beast == small and small.model:GetPivot().Position.X > 5 and next(walled) ~= nil and #noises > 0)
+		step(1.5)
+		check("loot on it rides up, the rest stays", math.abs(loot[41].at.Y - 16) < 0.6 and loot[42].at.Y == 0.5)
+		check("up there it is solid", #marks("LiftFloor") == 1 and marks("LiftFloor")[1].CanCollide and #marks("LiftCage") == 1 and big_ ~= nil)
+		loot[43] = { at = V.new(-1, 16.5, 49) }
+		step(4.6)
+		check("after its time it sinks", #marks("LiftFloor") == 0 and last(ben, "Down").quick == false)
+		step(1.5)
+		check("and everything on it is on the floor again", #marks("Lift") == 0 and next(walled) == nil and loot[41].at.Y < 0.2 and loot[43].at.Y < 0.2)
+		press(50)
+		step(2)
+		big_ = beast(0, 57, { power = 3 })
+		step(0.3)
+		check("something large shakes it first", last(ben, "Shake") ~= nil and #marks("LiftFloor") == 1)
+		step(1.7)
+		check("and then it falls", last(ben, "Down").quick == true and #marks("LiftFloor") == 0)
+		step(0.6)
+		check("and is gone", #marks("Lift") == 0 and next(walled) == nil)
+		cast = press(98.5)
+		mark = marks("Lift")[1]
+		check("beside a wall it moves a little away from it", mark ~= nil and mark.CFrame.Position.Z < 95.6 and mark.CFrame.Position.Z > 94)
+		press(16)
+		check("not at the door", #marks("Lift") == 0 and last(ann, "No").why == "GearHome" and ann:GetAttribute("ReadySkill1") == nil)
+		press(50)
+		here.now += 1
+		move(ben, 6, 50)
+		use(ben, "Skill1", V.new(6, 2, 60))
+		check("not into another one", #marks("Lift") == 1 and last(ben, "No").why == "GearRoom")
+		press(50)
+		Service.Drop(ann)
+		check("one that never came goes with whoever called it", #marks("Lift") == 0 and last(ben, "Off") ~= nil)
+		press(50)
+		step(2)
+		Service.Drop(ann)
+		check("one that stands stays", #marks("Lift") == 1)
+		Service.Rest()
+		check("the end of the contract takes it all away", #marks("Lift") == 0 and #marks("LiftFloor") == 0 and next(walled) == nil)
 	end
 
 	-- The end, and the next contract ------------------------------------------------------------------------------------------------

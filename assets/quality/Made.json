@@ -1632,5 +1632,27 @@
    "clean": 8.0
   },
   "before": []
+ },
+ "effect/GearLift": {
+  "kind": "effect",
+  "by": "Claude Code",
+  "picture": "Concept_Effect_GearLift_A.png",
+  "faults": [
+   "the front of the cabin is a little dark, and the ring of dust has hard edges from close by"
+  ],
+  "shots": [
+   "assets/previews/Effect_GearLift_1.jpg",
+   "assets/previews/Effect_GearLift_2.jpg",
+   "assets/previews/Effect_GearLift_3.jpg"
+  ],
+  "on": "2027-01-02",
+  "marks": {
+   "match": 9.0,
+   "story": 9.0,
+   "timing": 9.0,
+   "readable": 9.0,
+   "clean": 8.6
+  },
+  "before": []
  }
 }

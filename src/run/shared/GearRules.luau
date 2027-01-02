@@ -118,6 +118,28 @@ function Rules.flight(points: { Vector3 }, speed: number): number
 	return math.max(0.25, Rules.long(points) / speed)
 end
 
+-- The lift ----------------------------------------------------------------------------------------------------------------------------
+
+Rules.Lift = { Half = 4.5, Rise = 0.9, Sink = 1, Falls = 0.45 } -- half as wide as the deck, and seconds up, down, and down when it is knocked over
+-- How high the deck is above the floor. t: seconds since it came out of the floor. down: seconds since it began to sink, or nil. quick: it was knocked over.
+function Rules.lift(t: number, high: number, down: number?, quick: boolean?): number
+	if t <= 0 then
+		return 0
+	elseif down and down > 0 then
+		if quick then
+			local u = math.min(1, down / Rules.Lift.Falls)
+			return high * (1 - u * u)
+		end
+		local u = math.min(1, down / Rules.Lift.Sink) -- it jerks once on the way
+		local share = if u < 0.42 then 0.46 * (u / 0.42) ^ 1.6 elseif u < 0.56 then 0.46 else 0.46 + 0.54 * ((u - 0.56) / 0.44) ^ 1.5
+		return high * (1 - share)
+	elseif t < Rules.Lift.Rise then
+		return high * (1 - (1 - t / Rules.Lift.Rise) ^ 1.9)
+	end
+	local after = t - Rules.Lift.Rise -- it stops too hard and sways on its springs
+	return high - 0.35 * math.sin(math.min(1, after / 0.5) * math.pi * 2) * (1 - math.min(1, after / 0.5))
+end
+
 -- Overtime ----------------------------------------------------------------------------------------------------------------------------
 
 -- What Overtime does to every speed right now. The times are attributes of the player, in the time of the server.

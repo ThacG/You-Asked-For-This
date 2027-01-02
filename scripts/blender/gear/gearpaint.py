@@ -9,6 +9,7 @@ tones.WANTED.update({name: (colour, like) for name, colour, like in [
     ("glacq", "741E12", "brick"), ("glacqD", "6A311D", "woodD"), ("glacqL", "C98F58", "woodL"), ("gbrass", "B9822F", "brass"), ("gbrassD", "8A5F1E", "crust"),
     ("grub", "33313B", "charcoal"), ("grubD", "26242E", "ink"), ("ggrip", "3A3634", "ink"), ("gviolet", "6B3FD4", "violet"), ("gvioletL", "8A63EA", "violet"),
     ("gred", "9A251E", "red"), ("gredD", "7C1A16", "darkred"), ("gorange", "E0661C", "orange"), ("gorangeD", "A54612", "brick"), ("gorangeL", "F57A22", "orange"),
+    ("gyel", "E9A21C", "orange"), ("gblk", "2C2A2E", "charcoal"), ("gwor", "F3D3A8", "cream"),
     ("givory", "F7DDBA", "cream"), ("givoryD", "D6B48F", "tan"), ("givoryL", "F6E2C6", "cream"), ("gsteel", "9A9087", "steel"), ("gsteelD", "605A57", "gunmetal"),
     ("gwire", "A89E95", "steel"), ("ghole", "1B1A1D", "ink"), ("gfoil", "B6D0E6", "glazeL"), ("gfoilD", "A0C0DB", "glazeL"), ("gbub", "B4D5EA", "glazeL"),
     ("gcard", "F1D5B2", "paper"), ("gcore", "B47A45", "tan"), ("gglue", "F4D596", "cream"), ("gglueD", "C48F45", "tan"), ("gink", "22222A", "ink"),
@@ -982,7 +983,7 @@ def enamel(x, k=1.):
     """Paint with chips along its edges and a few scratches."""
     c, p, n = x['c'], x['p'] * k, x['n']
     kind = x['key'][:4]
-    chip, under, much = {'gred': ('CDAE92', '4A120E', .5), 'gora': ('F2B27A', '8A3A10', .3), 'givo': ('B58A52', '8A6234', .42), 'gsoo': ('B59A78', '1B1A1E', .6)}[kind]
+    chip, under, much = {'gred': ('CDAE92', '4A120E', .5), 'gora': ('F2B27A', '8A3A10', .3), 'givo': ('B58A52', '8A6234', .42), 'gsoo': ('B59A78', '1B1A1E', .6), 'gyel': ('7A5A2C', '8A4E12', .5), 'gblk': ('8E7A62', '17161A', .5), 'gwor': ('7A4426', '8E5530', .95)}[kind]
     c *= (.84 + .32 * fbm(p * .9, 31))[:, None]
     mix(c, under, step(.58, .8, fbm(p * .55, 35, 3)) * (.22 if kind != 'givo' else .1))                            # old and a little uneven
     if x['edge'] is not None:
@@ -991,10 +992,15 @@ def enamel(x, k=1.):
         e = x['edge'] * (.62 + .38 * place) + (rough - .6) * 1.3
         mix(c, under, step(.28, .5, e) * .7)
         mix(c, chip, step(.5, .72, e) * (.5 + much * .9))
-        mix(c, {'gred': 'DE5A46', 'gora': 'FFB374', 'givo': 'FFF3DC', 'gsoo': '8C8680'}[kind], x['edge'] * .32)
+        mix(c, {'gred': 'DE5A46', 'gora': 'FFB374', 'givo': 'FFF3DC', 'gsoo': '8C8680', 'gyel': 'FFD060', 'gblk': '8C8680', 'gwor': 'C98E5C'}[kind], x['edge'] * .32)
+    if kind == 'gwor':                                                                # flakes right down to the rust, each with a dark rim
+        f = fbm(p * 4.5, 43, 4) * .6 + fbm(p * 1.1, 44, 2) * .4 + (0 if x['edge'] is None else x['edge'] * .07)
+        mix(c, '5E331F', step(.605, .62, f))
+        mix(c, '96542C', step(.625, .66, f) * .9)
+        mix(c, 'B98A5E', step(.45, .6, fbm(np.column_stack([p[:, :2] * 1.6, p[:, 2] * .3]), 45, 3)) * .35)      # streaks run down
     line = np.abs(noise(np.column_stack([p[:, 0] * .8 + p[:, 2] * .5, p[:, 1] * .7, p[:, 2] * 3.2]), 37) - .5)
     mix(c, chip, step(.01, .002, line) * step(.6, .75, noise(p * .6, 39)) * much)
-    sheen(c, p, n, {'gred': 'E8705A', 'gora': 'FFC08A', 'givo': 'FFF6E2', 'gsoo': '8E8A92'}[kind], .4)
+    sheen(c, p, n, {'gred': 'E8705A', 'gora': 'FFC08A', 'givo': 'FFF6E2', 'gsoo': '8E8A92', 'gyel': 'FFCF66', 'gblk': '6E6A72', 'gwor': 'FFF0D0'}[kind], .4)
     lit = spot(n, (-.5, -.6, .65), 40) + .7 * spot(n, (.55, .6, .6), 44)
     mix(c, 'FFF1E2', lit * .5)
 

@@ -681,6 +681,71 @@ return function(theatre: any, Shop: any): string
 	check("whoever is thrown turns over in the air", GearFx.Tugs[shouter] ~= nil and GearFx.Tugs[shouter].Position.Y > 1)
 	film(1.4)
 	check("and is let go", GearFx.Tugs[shouter] == nil and #folders() == 0)
+	-- Going up: the lift grows out of the floor, takes along whoever stands on it, and nothing stays
+	do
+		before = #sounds
+		local at = own.Position - V.new(0, own.Position.Y, 0)
+		local function called(comes: number, stays: number): any
+			local part = here.make("Part", "Lift", world)
+			part.CFrame = CF.new(at)
+			for key, value in { From = now() + comes - 0.7, Begins = now() + comes, Until = now() + comes + stays, High = 16, Size = 1, By = 1, Level = 1 } do
+				part:SetAttribute(key, value)
+			end
+			return part
+		end
+		local function word(what: string, more: { [string]: any }?)
+			local event: any = { kind = "GoingUp", what = what, by = 1, at = at, when = now(), level = 1 }
+			for key, value in more or {} do
+				event[key] = value
+			end
+			remote.OnClientEvent:Fire(event)
+		end
+		local human = me.Character:FindFirstChild("Humanoid")
+		own.Size = V.new(2, 2, 1)
+		human.HipHeight = own.Position.Y - 1
+		local function ride(seconds: number)
+			for _ = 1, math.ceil(seconds * 20) do
+				film(0.05)
+				here.services.RunService.Heartbeat:Fire(0.05)
+			end
+		end
+		local foot_ = own.Position.Y
+		local mark = called(0.7, 3)
+		word("Cast", { when = now() + 0.7 })
+		ride(0.45)
+		check("the floor is knocked at from below", #folders() == 1 and table.find(sounds, "GuBump", before + 1) ~= nil and table.find(sounds, "GuBurst", before + 1) == nil and math.abs(own.Position.Y - foot_) < 0.01)
+		ride(0.6)
+		parts = count("Part") + count("MeshPart")
+		check(`it comes out with {parts} parts`, table.find(sounds, "GuBurst", before + 1) ~= nil and parts <= 62 and count("PointLight") == 1)
+		check(`and takes your body along, {own.Position.Y}`, own.Position.Y - foot_ > 6)
+		ride(1.2)
+		check(`up to the top, {own.Position.Y}`, math.abs(own.Position.Y - foot_ - 16) < 0.5 and table.find(sounds, "GuStop", before + 1) ~= nil)
+		word("Shake")
+		ride(0.2)
+		ride(3)
+		check(`and down again with it, {own.Position.Y}`, math.abs(own.Position.Y - foot_) < 0.3)
+		word("Down", { quick = false })
+		mark:Destroy()
+		ride(3.2)
+		check("nothing of it stays", #folders() == 0 and here.workspace:FindFirstChild("LiftDeck") == nil)
+		own.CFrame = CF.new(own.Position.X, foot_, own.Position.Z)
+		mark = called(-3, 20)
+		ride(0.3)
+		check("who comes later finds it standing, and is not pulled up", #folders() == 1 and math.abs(own.Position.Y - foot_) < 0.01)
+		word("Down", { quick = true })
+		mark:SetAttribute("Until", now())
+		ride(0.6)
+		mark:Destroy()
+		ride(3)
+		check("knocked over, it is gone as well", #folders() == 0)
+		mark = called(0.7, 4)
+		ride(0.3)
+		mark:Destroy()
+		word("Off")
+		ride(0.6)
+		check("one that never came is gone at once", #folders() == 0)
+		own.CFrame = stood
+	end
 	-- The revolving doors: both at once, whoever goes through, and the way out
 	before = #sounds
 	local here1, there1 = V.new(0, 0, 50), V.new(20, 0, 62)

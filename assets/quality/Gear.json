@@ -3899,6 +3899,312 @@
      "stamp": "9f6729f7ce4f"
     }
    ]
+  },
+  "GearLiftDeck": {
+   "picture": "Concept_Effect_GearLift_A.png",
+   "class": "normal",
+   "most": 6000,
+   "turn": 20,
+   "box": [
+    0.34375,
+    0.10417,
+    0.73047,
+    0.38194
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 9.0,
+      "detail": 9.0,
+      "surface": 8.5,
+      "clean": 9.0
+     },
+     "faults": [
+      "the floor plates are plain steel, tiles lie on it in the game"
+     ],
+     "stamp": "55c3c64e165c"
+    }
+   ]
+  },
+  "GearLiftArrow": {
+   "picture": "Concept_Effect_GearLift_A.png",
+   "class": "small",
+   "most": 100,
+   "turn": 10,
+   "box": [
+    0.48047,
+    0.16667,
+    0.53125,
+    0.24306
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 9.0,
+      "detail": 8.0,
+      "surface": 8.5,
+      "clean": 9.0
+     },
+     "faults": [
+      "a plain arrow"
+     ],
+     "stamp": "87c5531f710f"
+    }
+   ]
+  },
+  "GearLiftArmA": {
+   "picture": "Concept_Effect_GearLift_A.png",
+   "class": "normal",
+   "most": 2500,
+   "turn": 20,
+   "box": [
+    0.39062,
+    0.25694,
+    0.64844,
+    0.58333
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 9.0,
+      "detail": 8.5,
+      "surface": 8.5,
+      "clean": 9.0
+     },
+     "faults": [
+      "rust is stronger than in the picture"
+     ],
+     "stamp": "84a57702a4b4"
+    }
+   ]
+  },
+  "GearLiftArmB": {
+   "picture": "Concept_Effect_GearLift_A.png",
+   "class": "normal",
+   "most": 2500,
+   "turn": 20,
+   "box": [
+    0.39062,
+    0.25694,
+    0.64844,
+    0.58333
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 9.0,
+      "detail": 8.5,
+      "surface": 8.5,
+      "clean": 9.0
+     },
+     "faults": [
+      "rust is stronger than in the picture"
+     ],
+     "stamp": "b1b8c4dca6f8"
+    }
+   ]
+  },
+  "GearLiftGate": {
+   "picture": "Concept_Effect_GearLift_A.png",
+   "class": "small",
+   "most": 1500,
+   "turn": 15,
+   "box": [
+    0.44141,
+    0.59722,
+    0.48828,
+    0.93056
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 9.0,
+      "detail": 8.5,
+      "surface": 8.5,
+      "clean": 9.0
+     },
+     "faults": [
+      "no rivets at the crossings"
+     ],
+     "stamp": "89a6522d7706"
+    }
+   ]
+  },
+  "GearLiftCabin": {
+   "picture": "Concept_Effect_GearLift_A.png",
+   "class": "normal",
+   "most": 8000,
+   "turn": 25,
+   "box": [
+    0.38281,
+    0.54861,
+    0.66406,
+    0.94444
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.5,
+      "detail": 9.0,
+      "surface": 8.5,
+      "clean": 9.0
+     },
+     "faults": [
+      "the lanterns are a little slimmer than in the picture"
+     ],
+     "stamp": "e50d935f2540"
+    }
+   ]
+  },
+  "GearLiftLamp": {
+   "picture": "Concept_Effect_GearLift_A.png",
+   "class": "small",
+   "most": 700,
+   "turn": 25,
+   "box": [
+    0.38281,
+    0.54861,
+    0.66406,
+    0.94444
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.5,
+      "match": 8.5,
+      "detail": 8.0,
+      "surface": 8.5,
+      "clean": 9.0
+     },
+     "faults": [
+      "plain glass, the cage is on the cabin"
+     ],
+     "stamp": "45a35d105b3a"
+    },
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.5,
+      "match": 8.5,
+      "detail": 8.0,
+      "surface": 8.5,
+      "clean": 9.0
+     },
+     "faults": [
+      "plain glass, the cage is on the cabin"
+     ],
+     "stamp": "45ee4e23e2af"
+    }
+   ],
+   "hangs": true
+  },
+  "GearLiftCable": {
+   "picture": "Concept_Effect_GearLift_A.png",
+   "class": "small",
+   "most": 1500,
+   "turn": 10,
+   "box": [
+    0.47656,
+    0.27083,
+    0.53906,
+    0.55556
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.5,
+      "match": 8.5,
+      "detail": 8.0,
+      "surface": 8.5,
+      "clean": 9.0
+     },
+     "faults": [
+      "the rubber has no print"
+     ],
+     "stamp": "b1c5f489bc16"
+    }
+   ]
+  },
+  "GearLiftButton": {
+   "picture": "Concept_Effect_GearLift_A.png",
+   "class": "small",
+   "most": 1500,
+   "turn": 30,
+   "box": [
+    0.48047,
+    0.16667,
+    0.53125,
+    0.24306
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.5,
+      "detail": 8.5,
+      "surface": 8.5,
+      "clean": 9.0
+     },
+     "faults": [
+      "the arrow is flat"
+     ],
+     "stamp": "d8502162261f"
+    }
+   ]
+  },
+  "GearLiftFrame": {
+   "picture": "Concept_Effect_GearLift_A.png",
+   "class": "small",
+   "most": 1000,
+   "turn": 15,
+   "box": [
+    0.34375,
+    0.19444,
+    0.64062,
+    0.29167
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.5,
+      "detail": 8.0,
+      "surface": 8.5,
+      "clean": 9.0
+     },
+     "faults": [
+      "a plain painted frame"
+     ],
+     "stamp": "270dd10f0f4a"
+    }
+   ]
   }
  }
 }

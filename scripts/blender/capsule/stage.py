@@ -91,7 +91,9 @@ def toned(sheet, picture, file, dst):
     light, rows = cv2.imread(str(picture)).astype("f4") / 255, []
     for tone in FLOORS:
         paint = np.array(list(bytes.fromhex(tone))[::-1], "f4") / 255
-        out = np.where(light < .93, light / .93 * paint, paint + (1 - paint) * (light - .93) / .07 * .55)           # the brightest stays nearly white
+        bright = np.clip((light.mean(2, keepdims=True) - .93) / .07, 0, 1)                                        # of all three colours together, or cream turns pink on a dark floor
+        out = np.minimum(light / .93, 1) * paint
+        out += (1 - out) * bright * .55                                                                          # the brightest stays nearly white
         name = f"{file.removesuffix('.png')}-{tone}.png"
         cv2.imwrite(str(dst / name), np.clip(out * 255, 0, 255).astype("u1"))
         rows.append({"tone": tone, "file": name, "sheet": file})
@@ -179,7 +181,7 @@ def main():
         shutil.copyfile(f, dst / f.name)
     for f in (ROOT / "vfx/PlaceSurfaces/baked").glob("*.png"):
         shutil.copyfile(f, dst / f"PlaceSurface{f.name}")
-    for where in ("CapsuleRun", "Tornado", "Volcano", "Fire", "CapsuleSteam", "Glow", "GearStamp", "GearOvertime", "GearWrap", "GearGlue", "GearPaper", "GearFan", "GearSwap", "GearBoss", "GearOpener", "GearSlide", "GearDoors", "HugeWorm", "HugeCyclops", "HugeHouse", "HugeColossus", "HugePlant", "HugeHydra", "HugeJellyfish", "HugeCentipede", "HugeVolcano", "HugeWhale", "Meet"):   # each effect bakes its own pictures, they share one book
+    for where in ("CapsuleRun", "Tornado", "Volcano", "Fire", "CapsuleSteam", "Glow", "GearStamp", "GearOvertime", "GearWrap", "GearGlue", "GearPaper", "GearFan", "GearSwap", "GearBoss", "GearOpener", "GearSlide", "GearDoors", "GearLift", "HugeWorm", "HugeCyclops", "HugeHouse", "HugeColossus", "HugePlant", "HugeHydra", "HugeJellyfish", "HugeCentipede", "HugeVolcano", "HugeWhale", "Meet"):   # each effect bakes its own pictures, they share one book
         for f in (ROOT / f"vfx/{where}/baked").glob("*.png"):
             shutil.copyfile(f, dst / f"Fx{f.name}")
     n = 1 + max([int(f.stem[4:]) for f in dst.glob("Room*.rbxmx")] or [0])

@@ -56,6 +56,7 @@ local UNTIL = {
 	LbTick = "PencilTick1", LbWind = "ScrollPaper1", LbGong = "GateBonk", LbFreeze = "MirrorTurn", LbHum = "BabySnore", LbCrack = "FlaskSmash", LbBurst = "FilmTear", LbMunch = "SlimeSquish",
 	SpIn = "PassageWhoosh", SpHit = "GateBonk", SpSlabs = "HouseTear", SpSign = "StSlam", SpSink = "CeilingCreak", SpThud = "LootThud",
 	SkRoll = "ScrollPaper1", SkPull = "PassageWhoosh", SkHit = "GateBonk", SkTunnel = "TornadoFling", SkPlough = "HouseTear", SkSky = "MirrorTurn",
+	GuDing = "SurpriseChime", GuBump = "GateBonk", GuBurst = "TornadoFling", GuStop = "StSlam", GuMusic = "SurpriseChime", GuDown = "StatueScrape", GuTile = "LootThud",
 	DoClink = "TypeBack", DoBuild = "LeverPull", DoOpen = "TornadoFling", DoGo = "PassageWhoosh", DoOut = "NinjaSmoke", DoSlow = "CeilingCreak", DoFold = "StatueScrape", DoSpit = "OrbPop", DoShoe = "LootThud",
 } :: { [string]: string }
 

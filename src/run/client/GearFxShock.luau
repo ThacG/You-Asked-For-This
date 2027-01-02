@@ -108,7 +108,7 @@ end
 function GearFxShock.dust(cast: Fx.Cast, at: Vector3, tint: Color3, lite: boolean): (number, number, number, number) -> ()
 	local parts = {}
 	for i = 1, 6 do
-		parts[i] = GearFxShock.bring(cast, if i % 2 == 0 or lite then "GearShockPuffsA" else "GearShockPuffsB", V(10, 3, 3), tint, tint:Lerp(WHITE, 0.25))
+		parts[i] = GearFxShock.bring(cast, if i % 2 == 0 or lite then "GearShockPuffsA" else "GearShockPuffsB", V(10, 3, 3), tint, tint:Lerp(WHITE, 0.6))
 	end
 	return function(radius, high, clear, turn)
 		for i, part in parts do

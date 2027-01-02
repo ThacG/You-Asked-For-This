@@ -130,7 +130,12 @@ Gear.List = {
 		{ price = 4000, level = 24, wait = 45, words = "50 studs", range = 50, begins = 0.45, daze = 1.5 },
 		{ price = 8000, level = 36, wait = 38, words = "60 studs, longer confusion", range = 60, begins = 0.45, daze = 2 },
 	}),
-	soon("Ability", "GoingUp", "Going up", 22, 3000, { 55, 50, 45 }, "A lift shoots out of the floor under you.", { "16 studs up", "20 studs up", "24 studs up" }),
+	-- begins: seconds from the press until it comes out of the floor. lasts: seconds from there until it sinks. high: studs, less under a low ceiling
+	ability("GoingUp", "Going up", "A lift shoots out of the floor under you.", "F7DDBA", {
+		{ price = 3000, level = 22, wait = 55, words = "16 studs up", begins = 0.7, lasts = 6.3, high = 16 },
+		{ price = 6000, level = 30, wait = 50, words = "20 studs up", begins = 0.7, lasts = 6.8, high = 20 },
+		{ price = 12000, level = 42, wait = 45, words = "24 studs up", begins = 0.7, lasts = 7.3, high = 24 },
+	}),
 	-- begins: seconds from the press to the blow. radius: how far it is felt. daze: seconds a small monster lies there, and giant for how long the tall ones lose their step
 	ability("PersonalSpace", "Personal space", "Lift a hand, and everything keeps its distance.", "9CCBF2", {
 		{ price = 3800, level = 26, wait = 70, words = "26 studs", begins = 0.85, radius = 26, daze = 2, giant = 1.5 },
