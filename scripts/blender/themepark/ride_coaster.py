@@ -74,19 +74,36 @@ def train():
         box((0, -.3, .5), (.7, .9, .24), IO, .06, seg=1)
 
 
-def track():
+def track(long=6.14, ties=(-2.0, 0, 2.0), deep=.95, lit=(-1.5, 1.5)):
+    """A bulb stands every 3 studs on a board along the ends of the ties: below the rails, so whoever rides does not look into it. The iron
+    around the end of each beam lies over the joint, which opens where the track bends up."""
     for s in SIDES:
         x = s * GAUGE
-        box((x, 0, 2.88), (.5, 6.14, .24), RL, .07, seg=1)
-        box((x, 0, 2.62), (.18, 6.14, .32), RD, 0, seg=1)
-        box((x, 0, 2.42), (.66, 6.14, .14), R_, 0, seg=1)
-        box((s * 1.55, 0, .75), (.62, 6.1, 1.5), WBD, 0, seg=1)          # the beams that lie on the posts
-        for y in (-2.0, 0, 2.0):
+        box((x, 0, 2.88), (.5, long, .24), RL, .07, seg=1)
+        box((x, 0, 2.62), (.18, long, .32), RD, 0, seg=1)
+        box((x, 0, 2.42), (.66, long, .14), R_, 0, seg=1)
+        box((s * 1.55, 0, .75), (.62, long - .04, 1.5), WBD, 0, seg=1)          # the beams that lie on the posts
+        box((s * 1.55, -long / 2, .71), (.78, 1.15, 1.62), WB, 0, seg=1)
+        box((s * 3.2, 0, 1.98), (.16, long, .52), RB, 0, seg=1)
+        for y in lit:
+            lathe([(.3, 0), (.27, .27), (0, .42)], CORE, (s * 3.27, y, 2.0), (0, s * 72, 0), n=6, angle=85)
+        for y in ties:
             for g in SIDES:
                 stud_up((x + g * .25, y, 2.48), .12)
-    for i, y in enumerate((-2.0, 0, 2.0)):
-        box((rnd.uniform(-.1, .1), y, 1.93), (6.3 + rnd.uniform(-.15, .15), .95, .85), TIM[i], .09, (0, 0, rnd.uniform(-1.2, 1.2)), seg=1)
-    bar((-1.5, -2.6, .5), (1.5, 2.6, .5), .34, WBD)
+    for i, y in enumerate(ties):
+        box((0, y, 1.93), (6.3, deep, .85), TIM[i], .09, (0, 0, rnd.uniform(-1.2, 1.2) * len(ties) / 3), seg=1)
+    if len(ties) > 2:
+        bar((-1.5, -2.6, .5), (1.5, 2.6, .5), .34, WBD)
+
+
+def link():
+    """Half a piece of track, for everywhere it bends."""
+    track(3.14, (-.78, .78), .85, (0,))
+
+
+def beam():
+    """One timber of the trestle between two posts, 10 long. The game puts its ends where they belong and stretches it in between."""
+    box((0, 0, 0), (.66, 10, .74), WB, .07, seg=1)
 
 
 def stud_up(p, r, m=STL_):
@@ -302,4 +319,4 @@ def station():
         ballknob((0, 0, 9.3), .24, GOLD, 8)
 
 
-MODELS = {"CoasterTrain": train, "CoasterTrack": track, "CoasterPost": post, "CoasterFrame": frame8, "CoasterSkirt": skirt, "LowArch": low_arch, "RideStation": station}
+MODELS = {"CoasterTrain": train, "CoasterTrack": track, "CoasterLink": link, "CoasterBeam": beam, "CoasterPost": post, "CoasterFrame": frame8, "CoasterSkirt": skirt, "LowArch": low_arch, "RideStation": station}

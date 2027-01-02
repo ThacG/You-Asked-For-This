@@ -30,11 +30,19 @@ HANGS = ("WheelRing", "WheelCabin", "CoasterTrain", "FlumeTrough")
 COLOURS = {1: "red", 2: "blue", 4: "green", 5: "violet", 6: "orange"}      # BumperCar itself is number 3, the yellow one. The order of CARS in RidesBuild.luau
 
 
+# what the sheet does not show, or not in this colour: a piece of the picture of the whole park
+PARK = "Concept_Park_A.png"
+MORE = {"WheelCabin": (555, 10, 630, 85, 8), "WheelCabin2": (458, 40, 535, 120, 8), "WheelCabin3": (655, 50, 730, 130, 8), "TeaCup2": (895, 378, 965, 428, 0), "TeaCup3": (745, 378, 812, 418, 0),
+        "CoasterLink": (300, 40, 470, 120, 58), "CoasterBeam": (60, 40, 260, 150, 70)}
+
+
 def models(book):
     out = {}
     for line in ROWS.strip().splitlines():
         n, *px, turn = line.split()
         out[n] = {**book[n], "picture": SHEET, "px": [int(v) for v in px], "turn": int(turn), **({"over": OVER[n]} if n in OVER else {}), **({"hangs": True, "swims": True} if n in HANGS else {})}
+    for n, (*px, turn) in MORE.items():
+        out[n] = {**out.get(n[:-1] if n[-1] in "23" else n, {}), **book[n], "picture": PARK, "px": list(px), "turn": turn, **({"hangs": True, "swims": True} if n[:5] != "TeaCu" else {})}
     out["BumperCar"]["class"] = "hero"                       # six of them, and everybody sits in one: it needs a 9
     for i in COLOURS:
         out[f"BumperCar{i}"] = dict(out["BumperCar"])

@@ -8,7 +8,7 @@ import tones  # noqa: E402
 F = tones.looks.Finish
 tones.WANTED.update({name: (colour, like) for name, colour, like in [
     ("ypu", "62506A", "violet"), ("ypuB", "584760", "violet"), ("ypuC", "6F5B77", "violet"), ("ypuD", "3B3044", "violet"), ("ypuL", "857088", "lilac"), ("ypuX", "2A2236", "ink"),
-    ("yrf", "6A4874", "violet"), ("yrfB", "5C3E66", "violet"), ("yrfC", "795682", "violet"), ("yrfD", "42304A", "violet"),
+    ("yhg", "59682F", "green"), ("yhgB", "4C5B2A", "green"), ("yhgL", "7B8740", "green"), ("yhgD", "36421F", "darkgreen"), ("yrf", "6A4874", "violet"), ("yrfB", "5C3E66", "violet"), ("yrfC", "795682", "violet"), ("yrfD", "42304A", "violet"),
     ("ygh", "FFF3DA", "white"), ("yghD", "D6C8B4", "steel"), ("yin", "221A26", "ink"), ("yto", "D9607E", "pink"), ("ycb", "B98E5C", "tan"), ("ycbD", "8C683F", "crust"),
     ("yrd", "A42E2A", "red"), ("yrdB", "96272A", "red"), ("yrdD", "6E1C1E", "darkred"), ("yrdL", "C4483E", "red"),
     ("ycr", "EFE0BE", "cream"), ("ycrB", "E6D5AF", "cream"), ("ycrD", "C6B288", "tan"), ("ycrL", "F8EED6", "cream"),
@@ -34,6 +34,7 @@ tones.FINISHES.update({
     "ycarve": (F("rough_wood", 4.4, .94, (.4, .7), 0, .6, "D9A66C", .5, True), (.3, .07, 5, -1, None)),
     "ytin": (F("metal_plate_02", 3.4, .95, (.18, .42), .6, .5, "EFEAE0", .3), (.24, .14, 5, -1, "8A6244")),
     "yiron": (F("blue_metal_plate", 5, .965, (.34, .6), .15, .5, "A4602F", .42), (.16, .14, 5, -1, None)),
+    "yhedge": (F("curly_teddy_natural", 2.2, .93, (.66, .92), 0, .5, "C9CC78", .8), (.36, .05, 5, -1, None)),                     # small leaves, lighter at their tips
     "ygranite": (F("rock_face_03", 5, .93, (.6, .9), 0, .5, "D8D0C4", .45), (.36, .07, 4.6, .2, None)),
     "ycard": (F("hessian_230", 1.4, .975, (.72, .95), 0, .4, "D8B88C", .2), (.1, .03, 6, -1, None))})
 tones.add()

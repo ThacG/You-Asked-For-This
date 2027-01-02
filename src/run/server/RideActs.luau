@@ -1053,6 +1053,11 @@ return function(tools: any): { [string]: any }
 					part:Destroy()
 				end
 			end
+			if one.house then
+				for _, part in now.map.rides.house do
+					part:Destroy()
+				end
+			end
 			if one.kind == "Vault" then -- it breaks open, so nobody ever loses what the contract asks for
 				pays(now)
 			elseif one.kind == "Stall" then
@@ -1154,6 +1159,7 @@ return function(tools: any): { [string]: any }
 				local kind = BELONGS[thing.kind]
 				if kind then
 					local one: any = { thing = i, kind = kind }
+					one.house = thing.kind == "FlumeRock" and math.abs(Rides.Flume.from - Rides.House.at - thing.z) < 15 or nil -- the rocks it stands on
 					for p, post in if thing.kind == "CoasterPost" then park.posts else {} do
 						one.post = if math.abs(post.x - thing.x) + math.abs(post.z - thing.z) < 1 then p else one.post
 					end

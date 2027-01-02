@@ -1,7 +1,8 @@
 """How the lamps of the park look in the proofs: orange around a pale core, and milky glass that lets its core shine through, as in the game."""
 import numpy as np
 
-GLOWS = {'Glow_warm': (52, 143, 238), 'Glow_core': (150, 220, 255), 'Glow_shell': (82, 174, 255), 'Glow_fire': (40, 140, 255), 'Glow_violet': (220, 110, 130), 'Glow_mint': (110, 210, 120)}
+GLOWS = {'Glow_warm': (52, 143, 238), 'Glow_core': (150, 220, 255), 'Glow_shell': (82, 174, 255), 'Glow_fire': (40, 140, 255), 'Glow_violet': (220, 110, 130), 'Glow_mint': (110, 210, 120),
+         'Puddle': (84, 62, 50), 'Damp': (120, 122, 128)}
 
 
 def milky(r):

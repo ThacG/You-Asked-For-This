@@ -52,7 +52,12 @@ return function(_: any, Field: any, theatre: any): string
 			end
 		end
 		for name, value in {
-			Fx = { Splash = none, Confetti = function()
+			Fx = { Fall = function(edge)
+				local foot = here.make("Part", "FallFoot", art)
+				foot.CFrame, foot.Size = edge.CFrame, edge.Size
+				here.make("ParticleEmitter", "Spray", foot)
+				return foot
+			end, Splash = none, Confetti = function()
 				fun += 1
 			end }, Props = Props,
 			Sfx = { at = function(_, file)
@@ -139,6 +144,16 @@ return function(_: any, Field: any, theatre: any): string
 					here.services.RunService.PreRender:Fire(1 / 30)
 				end
 			end
+			-- White water that runs down the slide, just over the water that the server has put there.
+			local function sheets(): { any }
+				local list = {}
+				for _, part in art:GetChildren() do
+					if part:FindFirstChildOfClass("Texture") then
+						table.insert(list, part)
+					end
+				end
+				return list
+			end
 			local function apart(a: any, b: any): number
 				return (a.CFrame.Position - b.Position).Magnitude
 			end
@@ -146,6 +161,23 @@ return function(_: any, Field: any, theatre: any): string
 			local bound = here.services.RunService.Bound.Rides
 			check("rides move before the camera does", bound ~= nil and bound.at < here.Enum.RenderPriority.Camera.Value)
 			check(now_("something is drawn"), #art:GetChildren() > 60)
+
+			local falling = sheets()
+			check(now_(`water falls on the slide: {#falling}`), #falling >= 3)
+			for _, sheet in falling do
+				check(now_("its front looks up and its top uphill"), -sheet.CFrame.ZVector.Y > 0.7 and sheet.CFrame.YVector.Y > 0 and sheet.CFrame.XVector:Cross(sheet.CFrame.YVector):Dot(sheet.CFrame.ZVector) > 0.99)
+				local best = math.huge
+				for _, water in group:GetDescendants() do
+					if water.Name == "TroughWater" then
+						best = math.min(best, (water.CFrame.Position - sheet.CFrame.Position).Magnitude)
+					end
+				end
+				check(now_(`it lies on the water, {best}`), best > 0.14 and best < 0.3)
+			end
+			local offset = falling[1]:FindFirstChildOfClass("Texture").OffsetStudsV
+			pass(0.2)
+			check(now_("it runs, unless effects are reduced"), (falling[1]:FindFirstChildOfClass("Texture").OffsetStudsV ~= offset) == not calm)
+			check(now_("far away there is no spray"), art:FindFirstChild("FallFoot").Spray.Enabled == ((art:FindFirstChild("FallFoot").Position - camera.CFrame.Position).Magnitude < 170))
 
 			-- Everything that moves is where the server has it.
 			local half, worst = park.track.long / 2, 0

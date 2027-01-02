@@ -13,11 +13,15 @@ PICTURE = "Concept_Park_A.png"
 rows = """
 BigWheel 52 16 56 20000 Fixed Metal C9483E
 WheelRing 52 4 52 8000 Fixed Metal E8B24A
-WheelCabin 6 6 7 1500 Fixed Metal 3F8FB5
+WheelCabin 6 6 7 1500 Fixed Metal A8362C
+WheelCabin2 6 6 7 1500 Fixed Metal E6D3AA
+WheelCabin3 6 6 7 1500 Fixed Metal 4A7168
 ParkGate 40 6 24 8000 Fixed Wood B5342C
 RideStation 30 18 15 8000 Fixed Wood B5342C
 CoasterTrain 7 11 6 8000 Fixed Metal C9483E
-CoasterTrack 8 6 3 400 Fixed Metal C9483E
+CoasterTrack 8 6 3 480 Fixed Metal C9483E
+CoasterLink 8 3 3 380 Fixed Metal C9483E
+CoasterBeam .7 10 .8 60 Fixed Wood E8E2D2
 CoasterPost 4 4 14 800 Fixed Metal E8E2D2
 CoasterFrame 4 4 8 760 Fixed Metal E8E2D2
 CoasterSkirt 8 10 3 400 Fixed Wood 7A4B34
@@ -31,6 +35,8 @@ FlumeRock 10 24 14 3000 Fixed Stone 7D7A74
 FlumePool 18 24 3 3000 Fixed Stone 8E8C88
 TeacupRide 34 34 9 8000 Fixed Wood E6C9A8
 TeaCup 6 6 4 1500 Firm Wood F1E6D2
+TeaCup2 6 6 4 1500 Firm Wood A8362C
+TeaCup3 6 6 4 1500 Firm Wood 4A7168
 CupPlate 33 33 .3 800 Fixed Wood D98C6A
 GhostFront 40 10 26 8000 Fixed Wood 4A3E5C
 GhostHall 40 40 18 8000 Fixed Wood 33303E
@@ -54,9 +60,12 @@ SignRide 12 1 3.1 2400 Light Wood 6E1C1E
 SignLong 14 1 2.5 1500 Light Wood 6E1C1E
 SignPrize 18 1 3 1700 Light Wood 6E1C1E
 BellLamp 2 2 2 700 Light Metal D9A93A
+FlumeHouse 16 19 34 6000 Fixed Wood C9483E
+ParkHedge 11 4 3.2 2600 Firm Plant 3C6B34
+ParkPuddle 11 7 .1 300 Light Glass 1A2430
 """
 SMALL = {"WheelCabin", "CoasterTrack", "CoasterPost", "CoasterFrame", "CoasterSkirt", "FlumeLog", "FlumeTrough", "FlumeBase", "FlumeRock", "TeaCup", "GhostCar", "CardboardGhost",
-         "TinPyramid", "PlushBear", "PrizeBalloon", "HeightBear", "QueuePost", "QueueRibbon", "RideLever", "RideLeverArm", "SnackCart", "BulbLamp", "SignRide", "SignLong", "SignPrize", "BellLamp"}
+         "TinPyramid", "PlushBear", "PrizeBalloon", "HeightBear", "QueuePost", "QueueRibbon", "RideLever", "RideLeverArm", "SnackCart", "BulbLamp", "SignRide", "SignLong", "SignPrize", "BellLamp", "WheelCabin2", "WheelCabin3", "TeaCup2", "TeaCup3", "CoasterLink", "CoasterBeam", "ParkHedge", "ParkPuddle"}
 
 
 def box(u, v, low, high, w, d):

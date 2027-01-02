@@ -15,7 +15,7 @@ local GREEN = Color3.fromHex("24523F") -- cast iron, like the lamp posts
 local LOOSE = { CanCollide = false, CanTouch = false, CanQuery = false, CastShadow = false }
 local HIDDEN = { CanCollide = false, CanTouch = false, CanQuery = false, CastShadow = false, Transparency = 1 }
 local IRON, TIE = Color3.fromHex("6C6561"), Color3.fromHex("5F3F28") -- the rails of the ghost train
-local RAIL, TROUGH = 6.14, 12.23 -- how long the models of the track and of the trough are
+local RAIL, LINK, TROUGH = 6.14, 3.14, 12.23 -- how long the models of the track, of its half piece and of the trough are
 -- The golden frames around the words: which model, how big the whole is, and how much room it leaves for the words. Built by fair_signs.py.
 local FRAMES = {
 	Ride = { kind = "SignRide", wide = 12, high = 3.1, inner = { 10.9, 2.15 }, plain = { 11, 2.4 } },
@@ -29,7 +29,7 @@ local RidesBuild = {}
 export type Made = {
 	folder: Folder, base: CFrame, at: (number, number, number) -> CFrame, within: (any, number, number, number) -> CFrame,
 	train: { Seat }, cars: { BasePart }, cabins: { Seat }, gondola: BasePart, log: BasePart, logs: { Seat }, cups: { Seat }, ghosts: { Seat }, ghostCars: { BasePart },
-	bumpers: { Model }, queues: { [number]: Folder }, frames: { [number]: { Instance } }, gadget: (any) -> BasePart, tins: { BasePart },
+	bumpers: { Model }, queues: { [number]: Folder }, frames: { [number]: { Instance } }, house: { BasePart }, gadget: (any) -> BasePart, tins: { BasePart },
 }
 
 function RidesBuild.build(parent: Folder, threshold: CFrame, feet: number, plan: any, block: (...any) -> Part): Made
@@ -114,13 +114,13 @@ function RidesBuild.build(parent: Folder, threshold: CFrame, feet: number, plan:
 
 	-- The rollercoaster: rails all the way round, and posts that carry them.
 	local track, rails = park.track, folder("Track")
-	local pieces = math.ceil(track.long / 6)
 	local function along(t: number): (number, number, number, number, number)
 		return Rides.track(track, t)
 	end
-	for i = 1, pieces do
-		local cf, far = Rides.laid(base, along, (i - 1) * track.long / pieces, i * track.long / pieces)
-		show(rails, "CoasterTrack", cf * CFrame.new(0, -3, 0), nil, Vector3.new(1, 1, (far + 0.14) / RAIL))
+	for _, part in Rides.pieces(track.long) do
+		local cf, far = Rides.laid(base, along, part[1], part[2])
+		local half = part[2] - part[1] < 4
+		show(rails, if half then "CoasterLink" else "CoasterTrack", cf * CFrame.new(0, -3, 0), nil, Vector3.new(1, 1, (far + 0.14) / (if half then LINK else RAIL)))
 	end
 	local frames: { [number]: { Instance } } = {}
 	for i, post in park.posts do
@@ -131,6 +131,14 @@ function RidesBuild.build(parent: Folder, threshold: CFrame, feet: number, plan:
 			for _, part in show(rails, "CoasterFrame", at(post.x, low, post.z), nil, Vector3.new(1, tall, 1)) do
 				table.insert(frames[i], part)
 			end
+		end
+	end
+	for _, one in Rides.timbers(track, park.posts) do -- a timber falls with either of its posts
+		local from, to = at(one.from[1], one.from[2], one.from[3]).Position, at(one.to[1], one.to[2], one.to[3]).Position
+		local cf = CFrame.lookAt((from + to) / 2, to, if one.spans[1] == one.spans[2] then base.ZVector else Vector3.yAxis) -- an upright looks straight up
+		for _, part in show(rails, "CoasterBeam", cf, nil, Vector3.new(1, 1, (to - from).Magnitude / 10)) do
+			table.insert(frames[one.post], part)
+			table.insert(frames[one.other], part)
 		end
 	end
 	for half = 0, 1 do
@@ -172,6 +180,8 @@ function RidesBuild.build(parent: Folder, threshold: CFrame, feet: number, plan:
 		end
 		block(stream, "TroughWater", Vector3.new(6.8, 0.3, far), cf * CFrame.new(0, 2, 0), WATER, { CanCollide = false, CanQuery = false, CastShadow = false, Transparency = 0.25, Reflectance = 0.05 })
 	end
+	local top = Rides.House
+	local house = if not ShopDress.Has("FlumeHouse") then {} else show(stream, "FlumeHouse", at(flume.x, Rides.high(Rides.Slope, top.at) - 1 - top.low, Rides.Flume.from - top.at) * CFrame.Angles(0, math.pi, 0)) -- the logs come out of its front
 	local pool = block(stream, "Water", Vector3.new(15, 0.3, 21), at(flume.x - flume.side * 4, 2.5, Rides.Flume.pool - 8), WATER, LOOSE)
 	pool.Transparency, pool.Reflectance = 0.15, 0.06
 	pool:SetAttribute("Still", true) -- the net of light on it, see OutdoorController
@@ -292,6 +302,12 @@ function RidesBuild.build(parent: Folder, threshold: CFrame, feet: number, plan:
 		block(parent, "SignPole", Vector3.new(0.5, 8.3, 0.5), within(ride, lever[1], lever[2] - 0.5, 4.15), GREEN, LOOSE)
 		lamp(parent, within(ride, lever[1], lever[2] + 2, 9), 24)
 	end
+	local rain = folder("Puddles")
+	for _, one in park.puddles or {} do
+		if ShopDress.Has("ParkPuddle") then
+			show(rain, "ParkPuddle", at(one.x, 0.03, one.z) * CFrame.Angles(0, one.turn, 0), nil, Vector3.new(one.size, 1, one.size))
+		end
+	end
 	lamp(parent, within(wheel, 0, 9, 16), 46, 1.6)
 	lamp(parent, within(cups, 0, 0, 14), 34, 1.3)
 
@@ -309,7 +325,7 @@ function RidesBuild.build(parent: Folder, threshold: CFrame, feet: number, plan:
 
 	return {
 		folder = parent, base = base, at = at, within = within, train = trainSeats, cars = cars, cabins = cabins, gondola = gondola, log = log, logs = logs, cups = cupSeats,
-		ghosts = ghostSeats, ghostCars = ghostCars, bumpers = bumpers, queues = queues, frames = frames, tins = tins,
+		ghosts = ghostSeats, ghostCars = ghostCars, bumpers = bumpers, queues = queues, frames = frames, house = house, tins = tins,
 		gadget = function(one: any): BasePart
 			local cf = at(one.x, 0, one.z) * CFrame.Angles(0, -math.atan2(one.outX, one.outZ), 0)
 			local nook = folder(one.kind)

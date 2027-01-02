@@ -14,6 +14,7 @@ export type Flume = { x: number, side: number } -- side: -1 or 1, the edge of th
 export type Plan = {
 	middle: number, side: number, rides: { Ride }, stalls: { Stall }, vault: Stall, track: Track, flume: Flume, posts: { { x: number, z: number, t: number, high: number } },
 	doors: { any }, -- where nothing else may stand
+	puddles: { { x: number, z: number, turn: number, size: number } }?, -- only looks
 }
 
 Rides.Kinds = { "Coaster", "Wheel", "Bumpers", "Flume", "Cups", "Ghost" }
@@ -184,6 +185,80 @@ function Rides.carry(high: number): (number, number)
 	return count, want / (row.post + count * row.frame)
 end
 
+-- The pieces of the track, from so many studs to so many. Where it bends up or down they are half as long, or a gap opens between their beams.
+Rides.Bend = 0.18 -- how far one piece may turn from the next, in radians
+function Rides.pieces(long: number): { { number } }
+	local list, count = {}, math.ceil(long / 6)
+	local step = long / count
+	local function slope(t: number): number
+		return math.atan((Rides.rail(t + 0.5, long / 2) - Rides.rail(t - 0.5, long / 2)))
+	end
+	for i = 0, count - 1 do
+		local from, to = i * step, (i + 1) * step
+		if math.abs(slope(to) - slope(from)) > Rides.Bend then
+			table.insert(list, { from, from + step / 2 })
+			table.insert(list, { from + step / 2, to })
+		else
+			table.insert(list, { from, to })
+		end
+	end
+	return list
+end
+
+-- The timber between neighbouring posts, one frame on either side of the track: beams that lie level, crosses between them and an upright in
+-- the middle. Nobody walks into any of it. post: the number of the one it starts at, the next one holds its other end.
+Rides.Timber = { low = 10, level = 6.4, thick = 0.8, under = 3.9, apart = 25, wide = 1.5 } -- under: how far below the top of the rails its middle ends. wide: from the middle of the track
+export type Timber = { post: number, other: number, from: { number }, to: { number }, spans: { number } } -- spans: how far along the track its ends are
+function Rides.timbers(track: Track, posts: { { x: number, z: number, t: number, high: number } }): { Timber }
+	local row, list = Rides.Timber, {}
+	for i, a in posts do
+		local other = i % #posts + 1
+		local b = posts[other]
+		local far = (b.t - a.t) % track.long
+		if far > row.apart or far < 4 then
+			continue
+		end
+		-- The line between both tops must not come up through a track that sags in between.
+		local low = 0
+		for share = 0.1, 0.9, 0.1 do
+			low = math.max(low, a.high + (b.high - a.high) * share - Rides.rail(a.t + far * share, track.long / 2))
+		end
+		local topA, topB = a.high - row.under - low, b.high - row.under - low
+		local long = math.sqrt((b.x - a.x) ^ 2 + (b.z - a.z) ^ 2)
+		local sideX, sideZ = (b.z - a.z) / long, (a.x - b.x) / long
+		-- share: 0 at this post, 1 at the next one. off: how far beside the middle of the track
+		local function beam(shareA: number, ya: number, shareB: number, yb: number, off: number)
+			table.insert(list, {
+				post = i, other = other, spans = { a.t + far * shareA, a.t + far * shareB },
+				from = { a.x + (b.x - a.x) * shareA + sideX * off, ya, a.z + (b.z - a.z) * shareA + sideZ * off },
+				to = { a.x + (b.x - a.x) * shareB + sideX * off, yb, a.z + (b.z - a.z) * shareB + sideZ * off },
+			})
+		end
+		for _, side in { -1, 1 } do
+			local y, done = row.low, false
+			while not done and y <= math.min(topA, topB) do
+				beam(0, y, 1, y, side * row.wide)
+				local nextA, nextB = math.min(y + row.level, topA), math.min(y + row.level, topB)
+				if math.min(topA, topB) - (y + row.level) < 2.5 then -- no row of its own for so little
+					nextA, nextB, done = topA, topB, true
+				end
+				if math.min(nextA, nextB) - y > 2 then
+					beam(0, y, 1, nextB, side * (row.wide + 0.3))
+					beam(0, nextA, 1, y, side * (row.wide - 0.3))
+				elseif math.max(nextA, nextB) - y > 3 then -- one post is hardly higher than this: a single brace up to the other one
+					beam(0, if nextA > nextB then nextA else y, 1, if nextA > nextB then y else nextB, side * (row.wide + 0.3))
+				end
+				y += row.level
+			end
+			local top = Rides.rail(a.t + far / 2, track.long / 2) - 2.8 -- right into the beams of the track
+			if top - row.low > 3 and far - long < 0.5 then -- not in a bend, where it would stand beside the track
+				beam(0.5, row.low, 0.5, top, side * (row.wide + 0.7))
+			end
+		end
+	end
+	return list
+end
+
 -- How much taller than its model a piece of the plan stands: posts end at the track, and the rocks reach the trough they carry.
 function Rides.grows(plan: Plan, one: { kind: string, x: number, z: number }): number?
 	if one.kind == "CoasterPost" then
@@ -316,6 +391,9 @@ function Rides.logAt(base: CFrame, flume: Flume, far: number): CFrame
 	end
 	return Rides.frame(base, flume.x, high(far) + 0.6, Rides.Flume.from - far, 0, -1, (high(far + 2) - high(far - 2)) / 4)
 end
+
+Rides.House = { at = 146, low = 17 } -- the house over its top: how many studs from the dock, and how high its floor is in the model
+Rides.Fall = { 158, 184 } -- where the water falls
 
 -- The trough under it, from so many studs to so many: shorter pieces where it bends over the top and at the bottom of the slide.
 function Rides.trough(): { { number } }

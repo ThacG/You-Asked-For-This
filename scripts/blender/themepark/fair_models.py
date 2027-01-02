@@ -10,11 +10,11 @@ HERE = Path(__file__).resolve().parent                     # the kits bring thei
 sys.path.insert(0, str(HERE))
 
 MODELS = {}
-for group in ('fair_ghosts', 'fair_stalls', 'fair_bears', 'fair_street', 'fair_signs'):
+for group in ('fair_ghosts', 'fair_stalls', 'fair_bears', 'fair_street', 'fair_signs', 'fair_corner'):
     if (HERE / f'{group}.py').exists():
         MODELS.update(importlib.import_module(group).MODELS)
 
-WHOLE = {"GhostHall", "QueueRibbon", "RideLeverArm", "CardboardGhost", "PrizeBalloon", "PrizeBell", "RideLever", "SignRide", "SignLong", "SignPrize", "BellLamp"}     # people get into it, or it moves and shows all its sides
+WHOLE = {"GhostHall", "QueueRibbon", "RideLeverArm", "CardboardGhost", "PrizeBalloon", "PrizeBell", "RideLever", "SignRide", "SignLong", "SignPrize", "BellLamp", "FlumeHouse", "ParkPuddle"}     # people get into it, or it moves and shows all its sides
 CLEAR = ("glass", "g_shell")                                # what lies behind it shows
 now = ""
 
@@ -37,6 +37,8 @@ def seen(tris, ground, reach):
 
 
 kit.shade = seen
+plain = kit.slot
+kit.slot = lambda m: {"puddle": "Puddle", "damp": "Damp"}.get(m) or plain(m)          # water gets a part of its own, see stage.py
 args = sys.argv[sys.argv.index('--') + 1:]
 for name in args[1:]:
     now = name

@@ -179,6 +179,38 @@ return function(run: any, server: any, Field: any, from: number, to: number): st
 			local cx, _, cz = Rides.track(park.track, park.track.long / 2)
 			return (ax - cx) ^ 2 + (az - cz) ^ 2 > 150 ^ 2
 		end)())
+		-- The timber between the posts is over everybody's head and under the train, and goes round most of the loop.
+		local timbers, joined = Rides.timbers(park.track, park.posts), {}
+		for _, one in timbers do
+			joined[one.post] = true
+			for share = 0, 1, 0.1 do
+				local y = one.from[2] + (one.to[2] - one.from[2]) * share
+				local rail = Rides.rail(one.spans[1] + (one.spans[2] - one.spans[1]) * share, park.track.long / 2)
+				check(say(`timber is higher than 9 studs: {y}`), y - Rides.Timber.thick / 2 > 9)
+				check(say(`and under the track: {y} of {rail}`), if one.spans[1] == one.spans[2] then y < rail - 2.7 else y + Rides.Timber.thick / 2 <= rail - 3)
+			end
+		end
+		local held = 0
+		for _ in joined do
+			held += 1
+		end
+		check(say(`most posts are tied together: {held} of {posted}, {#timbers} timbers`), held >= posted * 0.7 and #timbers < 220)
+		-- Puddles are flat and in nobody's way.
+		check(say(`a handful of puddles: {#park.puddles}`), #park.puddles >= 5 and #park.puddles <= 9)
+		for _, one in park.puddles do
+			check(say("no puddle on a ride or in a queue"), not Rides.off(park, one.x, one.z, 5))
+			check(say("and the ground is level"), math.abs(plan.height(one.x, one.z)) < 0.05 and math.abs(plan.height(one.x + 5, one.z + 5)) < 0.05)
+			for _, spots in { plan.loot, plan.food, plan.hides } do
+				for _, spot in spots do
+					check(say("nothing to find lies in a puddle"), (spot.x - one.x) ^ 2 + (spot.z - one.z) ^ 2 > 36)
+				end
+			end
+		end
+		local hedges = 0
+		for _, piece in plan.pieces do
+			hedges += if piece.kind == "ParkHedge" then 1 else 0
+		end
+		check(say(`hedges: {hedges}`), hedges == 12)
 		-- Nobody gets lost behind the flume.
 		for z = 84, 270, 8 do
 			check(say("nothing behind the flume"), foot[id(park.middle + park.side * 158, z)] == nil)

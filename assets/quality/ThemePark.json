@@ -49,7 +49,7 @@
   "CoasterTrack": {
    "picture": "Concept_Park_Models1.png",
    "class": "small",
-   "most": 400,
+   "most": 480,
    "turn": -58,
    "box": [
     0.19687,
@@ -87,6 +87,21 @@
       "bolts are small, the beams below are not in the picture"
      ],
      "stamp": "6d7af69c69b4"
+    },
+    {
+     "on": "2027-01-03",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.0,
+      "match": 7.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "the bulbs are six-sided up close, and the sheet shows no beams or bulbs"
+     ],
+     "stamp": "91c3075bcdca"
     }
    ]
   },
@@ -403,17 +418,17 @@
    ]
   },
   "WheelCabin": {
-   "picture": "Concept_Park_Models1.png",
+   "picture": "Concept_Park_A.png",
    "class": "small",
    "most": 1500,
    "turn": -8,
    "hangs": true,
    "swims": true,
    "box": [
-    0.40781,
-    0.00278,
-    0.52656,
-    0.2875
+    0.43359,
+    0.01389,
+    0.49219,
+    0.11806
    ],
    "rounds": [
     {
@@ -430,6 +445,21 @@
       "no ring on top, the brass edge has hard corners, one big stain on the roof"
      ],
      "stamp": "067c3118fc41"
+    },
+    {
+     "on": "2027-01-03",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.0,
+      "match": 7.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "the picture has thin iron ribs over the whole basket, ours are only changes of colour"
+     ],
+     "stamp": "b2d9061af4f8"
     }
    ]
   },
@@ -801,6 +831,21 @@
       "dots have seven corners, the handle is angular"
      ],
      "stamp": "434e9150c65b"
+    },
+    {
+     "on": "2027-01-03",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 7.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "china is cleaner than in the picture, dots have seven corners"
+     ],
+     "stamp": "416fcb9b5975"
     }
    ]
   },
@@ -1919,6 +1964,261 @@
       "the glass has corners close up, and the picture shows the globe of a street lamp instead of a lamp on a wall"
      ],
      "stamp": "5f8a795838ff"
+    }
+   ]
+  },
+  "FlumeHouse": {
+   "picture": "Concept_Park_A.png",
+   "class": "normal",
+   "most": 6000,
+   "turn": 28,
+   "over": 1.0,
+   "box": [
+    0.69531,
+    0.09722,
+    0.79297,
+    0.24306
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-03",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "stripes are more even and the stilts longer than in the picture, where rock hides them"
+     ],
+     "stamp": "af7aaa968ec5"
+    }
+   ]
+  },
+  "ParkHedge": {
+   "picture": "Concept_Park_A.png",
+   "class": "small",
+   "most": 2600,
+   "turn": 30,
+   "box": [
+    0.34375,
+    0.69444,
+    0.5,
+    0.86111
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-03",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "greener and less golden than in the picture, single leaves are large up close"
+     ],
+     "stamp": "feeacaf60d5e"
+    }
+   ]
+  },
+  "ParkPuddle": {
+   "picture": "Concept_Park_A.png",
+   "class": "small",
+   "most": 300,
+   "turn": 0,
+   "box": [
+    0.30078,
+    0.63889,
+    0.375,
+    0.6875
+   ]
+  },
+  "CoasterLink": {
+   "picture": "Concept_Park_A.png",
+   "class": "small",
+   "most": 380,
+   "turn": -58,
+   "hangs": true,
+   "swims": true,
+   "box": [
+    0.23438,
+    0.05556,
+    0.36719,
+    0.16667
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-03",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.0,
+      "match": 7.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "half a piece, so the joint plates stand closer together than in the picture"
+     ],
+     "stamp": "41a586ee41cb"
+    }
+   ]
+  },
+  "CoasterBeam": {
+   "picture": "Concept_Park_A.png",
+   "class": "small",
+   "most": 60,
+   "turn": -70,
+   "hangs": true,
+   "swims": true,
+   "box": [
+    0.04688,
+    0.05556,
+    0.20312,
+    0.20833
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-03",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.0,
+      "match": 8.0,
+      "detail": 7.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "one plain timber, without bolts at its ends"
+     ],
+     "stamp": "28318da9cd72"
+    }
+   ]
+  },
+  "WheelCabin2": {
+   "picture": "Concept_Park_A.png",
+   "class": "small",
+   "most": 1500,
+   "turn": -8,
+   "hangs": true,
+   "swims": true,
+   "box": [
+    0.35781,
+    0.05556,
+    0.41797,
+    0.16667
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-03",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.0,
+      "match": 7.0,
+      "detail": 8.0,
+      "surface": 7.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "no iron ribs, and the rust on the roof looks pink"
+     ],
+     "stamp": "f571835d3454"
+    }
+   ]
+  },
+  "WheelCabin3": {
+   "picture": "Concept_Park_A.png",
+   "class": "small",
+   "most": 1500,
+   "turn": -8,
+   "hangs": true,
+   "swims": true,
+   "box": [
+    0.51172,
+    0.06944,
+    0.57031,
+    0.18056
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-03",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.0,
+      "match": 7.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "no iron ribs, and greener than in the picture"
+     ],
+     "stamp": "a01509a1abcd"
+    }
+   ]
+  },
+  "TeaCup2": {
+   "picture": "Concept_Park_A.png",
+   "class": "small",
+   "most": 1500,
+   "turn": 0,
+   "over": 0.7,
+   "box": [
+    0.69922,
+    0.525,
+    0.75391,
+    0.59444
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-03",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 7.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "glaze is flat and dark in the shade, dots have seven corners"
+     ],
+     "stamp": "37d7d81fc7fe"
+    }
+   ]
+  },
+  "TeaCup3": {
+   "picture": "Concept_Park_A.png",
+   "class": "small",
+   "most": 1500,
+   "turn": 0,
+   "over": 0.7,
+   "box": [
+    0.58203,
+    0.525,
+    0.63438,
+    0.58056
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-03",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 7.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "glaze is flat, teal is deeper than in the picture"
+     ],
+     "stamp": "342703dcde9a"
     }
    ]
   }

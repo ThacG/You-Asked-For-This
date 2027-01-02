@@ -58,6 +58,18 @@ return function(run: any, Field: any, theatre: any): string
 		check(`and wheels stay on them, {i}`, math.abs(cf.Position.Y - y) < 0.25)
 	end
 	local flume, at = { x = 150, side = 1 }, 0
+	-- Where the track bends up or down its pieces are short, so that no gap opens between the beams below.
+	local till, links = 0, 0
+	for _, part in Rides.pieces(Rides.round()) do
+		check("the track has no gap", math.abs(part[1] - till) < 1e-6 and part[2] > till)
+		till = part[2]
+		links += if part[2] - part[1] < 4 then 1 else 0
+		local function slope(t: number): number
+			return math.atan(Rides.rail(t + 0.5, Rides.round() / 2) - Rides.rail(t - 0.5, Rides.round() / 2))
+		end
+		check("no piece turns far from the next", math.abs(slope(part[2]) - slope(part[1])) < 0.24)
+	end
+	check(`the track goes all the way round, with some short pieces: {links}`, math.abs(till - Rides.round()) < 1e-6 and links >= 6 and links < 70)
 	for _, part in Rides.trough() do
 		check("the trough has no gap", part[1] == at and part[2] > at)
 		local cf = Rides.laid(CF.new(), Rides.bed(flume), part[1], part[2])
