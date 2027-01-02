@@ -321,10 +321,13 @@ return function(theatre: any, Gear: any, suite: any?): string
 		Service.Use(ann, odd[1], odd[2], odd[3])
 	end
 	check("odd requests do nothing", ann:GetAttribute("Wrapped") == nil and #events(ann) == 0)
-	along[ann] = { Skill1 = { id = "ConflictOfInterest", grade = 1 } }
+	local rows = here.load("src/common/shared/Gear.luau").Rows
+	rows.Overtime.ready = false -- as if it was still being built
+	along[ann] = { Skill1 = { id = "Overtime", grade = 1 } }
 	use(ann, "Skill1", ahead)
 	use(ann, "Item2", ahead)
 	check("what is not finished or not with them does nothing", #events(ann) == 0)
+	rows.Overtime.ready = true
 	along[ann] = FULL
 	move(ann, 0, -5)
 	use(ann, "Item1", ahead)

@@ -17,6 +17,7 @@ local Espresso = require(Client:WaitForChild("GearFxEspresso"))
 local Fan = require(Client:WaitForChild("GearFxFan"))
 local Glue = require(Client:WaitForChild("GearFxGlue"))
 local Clause = require(Client:WaitForChild("GearFxClause"))
+local Conflict = require(Client:WaitForChild("GearFxConflict"))
 local Deadline = require(Client:WaitForChild("GearFxDeadline"))
 local Hits = require(Client:WaitForChild("GearFxHits"))
 local Promotion = require(Client:WaitForChild("GearFxPromotion"))
@@ -79,7 +80,7 @@ Slide.Sound, Slide.Hand, Doors.Sound, Doors.Hand, Staff.Sound, Staff.Hand = soun
 Note.Sound, Note.Hand, Drill.Sound, Drill.Hand = sound, hand, sound, hand
 Glue.Step, Paper.Step, Espresso.Step = Overtime.Step, Overtime.Step, Overtime.Step
 Espresso.Sound, Undo.Sound, Magnet.Sound, Scroll.Sound = sound, sound, sound, sound
-Away.Sound = sound
+Away.Sound, Conflict.Sound = sound, sound
 Clause.Sound, Deadline.Sound, Notice.Sound, Promotion.Sound = sound, sound, sound, sound
 Hits.Sound, Lift.Sound, Lunch.Sound, Shake.Sound, Shock.Sound, Space.Sound = sound, sound, sound, sound, sound, sound
 
@@ -189,6 +190,7 @@ GearShow.List = {
 	StaffEntrance = { Cast = Staff.Cast, Through = Staff.Through, Off = Staff.Off },
 	StaplerScroll = { Cast = Scroll.Cast, Nail = Scroll.Nail, Off = Scroll.Off },
 	CompanyMagnet = { Cast = Magnet.Cast, Pull = Magnet.Pull, Drag = Magnet.Drag, Bounce = Boss.Bounce, Off = Magnet.Off },
+	ConflictOfInterest = { Cast = Conflict.Cast, Roll = Conflict.Roll, Gone = Conflict.Gone, Fly = Shock.Fly, Bounce = Boss.Bounce, Off = Conflict.Off },
 	DeskFan = { Cast = Fan.Cast, Push = Fan.Push, Over = Fan.Over, Flat = Fan.Flat, Off = Fan.Off },
 	EmergencySlide = { Cast = Slide.Cast, Slip = Slide.Slip, Off = Slide.Off },
 	FireDrill = { Cast = Drill.Cast, Ring = Drill.Ring, Leave = Drill.Leave, Slip = Drill.Slip, Off = Drill.Off },
@@ -242,6 +244,7 @@ local flinched: { [Instance]: number } = setmetatable({}, { __mode = "k" }) :: a
 function GearShow.Start()
 	Players.PlayerRemoving:Connect(function(player)
 		Away.Gone(player)
+		Conflict.Leaves(player)
 		Wrap.Gone(player)
 		Overtime.Gone(player)
 		Espresso.Gone(player)

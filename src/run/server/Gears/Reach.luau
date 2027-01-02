@@ -121,13 +121,22 @@ function Reach.inside(at: Vector3): boolean
 	return math.abs(x) <= sheet.half and z >= 0 and z <= ((sheet.rows or sheet.side) - 1) * sheet.step
 end
 
--- Choose the far rear corner of the ground floor. Dunk finds the nearest open cell.
+-- The far rear corner of the ground floor, or from there towards the door the first place where somebody can stand. Maps may be longer than wide.
 function Reach.edge(at: Vector3): (number, number)
 	local sheet = grid()
 	local x = Floor.map(at)
 	if not sheet then return 0, 80 end
 	local side = math.max(0, sheet.half - 6)
-	return if x < 0 then side else -side, (sheet.side - 1) * sheet.step - 6
+	local across, back = if x < 0 then side else -side, ((sheet.rows or sheet.side) - 1) * sheet.step - 6
+	for i = 0, 20 do
+		local u, v = across * (1 - i / 25), back * (1 - i / 25)
+		local id = Grid.nearest(sheet, u, v)
+		if id then
+			local spot = Grid.at(sheet, id)
+			return spot.x, spot.z
+		end
+	end
+	return across, back
 end
 
 -- May somebody be put here? Inside the map, and with a way home on foot. feet: where they will stand.

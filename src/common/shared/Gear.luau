@@ -222,7 +222,12 @@ Gear.List = {
 		{ price = 25000, level = 52, wait = 100, uses = 2, words = "5 seconds, twice", range = 32, begins = 1.5, lasts = 5 },
 		{ price = 50000, level = 58, wait = 90, uses = 3, words = "6 seconds, three times", range = 32, begins = 1.5, lasts = 6 },
 	}),
-	soon("Ability", "ConflictOfInterest", "Conflict of interest", 48, 14000, { 130, 120, 110 }, "Approved and declined at once. What it touches is gone.", { "9 studs wide", "11 studs wide", "13 studs wide" }, { uses = { 2, 2, 3 } }, { begins = 1.9, still = 1.6, width = { 9, 11, 13 }, range = 90, speed = 40, lasts = 20, giant = 6 }),
+	-- begins: seconds until the ball rolls, still: from when on somebody stands, free: how long after that. lasts: seconds a monster is gone. giant: as above
+	ability("ConflictOfInterest", "Conflict of interest", "Approved and declined at once. What it touches is gone.", "A03CFF", {
+		{ price = 14000, level = 48, wait = 130, uses = 2, words = "9 studs wide", begins = 1.9, still = 1.4, free = 1.15, width = 9, range = 90, speed = 40, lasts = 20, giant = 6 },
+		{ price = 28000, level = 56, wait = 120, uses = 2, words = "11 studs wide", begins = 1.9, still = 1.4, free = 1.15, width = 11, range = 90, speed = 40, lasts = 20, giant = 6 },
+		{ price = 56000, level = 68, wait = 110, uses = 3, words = "13 studs wide, three times", begins = 1.9, still = 1.4, free = 1.15, width = 13, range = 90, speed = 40, lasts = 20, giant = 6 },
+	}),
 	-- size: how many times as tall, as far as the roof allows. stride: studs from one step to the next, for somebody of normal size
 	ability("Promotion", "Promotion", "For a few seconds you are the big one.", "D9A441", {
 		{ price = 15000, level = 50, wait = 120, uses = 1, words = "8 seconds", begins = 1, lasts = 8, shrink = 1.5, size = 6, stride = 2.8, flat = 3 },

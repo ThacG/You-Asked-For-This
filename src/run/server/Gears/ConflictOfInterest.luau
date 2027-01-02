@@ -122,7 +122,7 @@ function Conflict.step(now: number)
 				end
 				continue
 			end
-			release(p, c)
+			p:SetAttribute("ClauseSafe", math.max(p:GetAttribute("ClauseSafe") or 0, c.hit + g.free + 0.4)) -- nothing hurts somebody who cannot see it
 			c.at = root.Position + c.way * 3
 			local far = 0
 			for i = 0, g.range do
@@ -133,6 +133,7 @@ function Conflict.step(now: number)
 			c.far = far
 			Reach.tell(id, "Roll", p, c.at, c.hit, c.level, { way = c.way, stops = c.hit + far / g.speed, far = far, width = g.width })
 		end
+		if now >= c.hit + g.free then release(p, c) end
 		local distance = c.far :: number
 		sweep(p, c, now, math.min(distance, (now - c.hit) * g.speed))
 		if c.went >= distance then Conflict.drop(p, now) end

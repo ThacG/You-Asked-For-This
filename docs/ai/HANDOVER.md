@@ -33,7 +33,7 @@ Update the section below before stopping and after each milestone, since a limit
 
 **Held back outside Studio:** zoo, cruise ship, their twelve items and the ten huge monsters. `Unfinished.luau` and `scripts/publish/waiting.py` hold them until their models are uploaded.
 
-**At most one helper beside the lead from now on**, Codex included (Thac, 2 January). Heavy work goes to Codex first, Claude helpers only when it is at its limit.
+**Up to five helpers beside the lead again** (Thac, 2 January, 21:55), each in a worktree of its own. Codex still runs one job at a time.
 
 **Full test run of 1194 suites at 12:00:** five failed for real. Alien and pirate are balanced again, and those that hit by luck are played 40 times instead of ten, so that chance no longer decides.
 

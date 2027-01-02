@@ -10,7 +10,7 @@ return function(t: any): boolean
 		t.fresh()
 		local row = gear.Rows[id]
 		if not enabled[id] then
-			check(id .. " starts disabled", not row.ready or id ~= "ConflictOfInterest")
+			check(id .. " is finished", row.ready)
 			enabled[id] = true
 		end
 		row.ready = true
@@ -318,6 +318,5 @@ return function(t: any): boolean
 	step(1.7)
 	service.Drop(b)
 	check("release forms", not b:GetAttribute("FormsStill"))
-	for id in enabled do gear.Rows[id].ready = false end
 	return true
 end

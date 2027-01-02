@@ -66,6 +66,7 @@ local UNTIL = {
 	ClStop = "MirrorTurn", ClRoll = "ScrollPaper1", ClSign = "PencilTick1", ClSeal = "ContractStamp", ClWings = "TornadoFling", ClFlap = "PageFlip2", ClLand = "LootThud", ClEnd = "NinjaSmoke", ClBreak = "OrbPop",
 	NtWrite = "PencilTick1", NtFlip = "PageFlip1", NtStamp = "StSlam", NtTick = "StTick", NtHush = "MirrorTurn", NtBox = "LootThud", NtDoor = "StSlam", NtOpen = "TornadoFling", NtWave = "NinjaSmoke", NtMug = "TypeBack", NtShut = "LockerDoor",
 	AwOpen = "MirrorTurn", AwSuck = "TornadoFling", AwHit = "OrbPop", AwRipple = "WadeStep", AwBack = "NinjaSmoke", AwSpit = "OrbPop",
+	CiCharge = "TornadoFling", CiTouch = "GateBonk", CiRoll = "ProblemLava", CiWall = "SmashWall", CiGone = "OrbPop", CiShut = "MirrorTurn",
 	PrLetter = "PageFlip3", PrGrow = "GlStretch", PrBoom = "ColossusStep", PrStep = "DinosaurStep2", PrButton = "ClownPop", PrShrink = "PassageWhoosh", PrTie = "LootThud",
 	HhCap = "TypeBack", HhDash = "NinjaSmoke", HhClick = "SwClick", HhBurst = "TornadoFling", HhRain = "SlimeSplat",
 	FdHand = "CallBell", FdPipe = "StatueScrape", FdDrop = "StTick", FdBell = "RaceBell", FdRain = "TideRush", FdUmbrella = "ClownPop", FdSlip = "SlimeSplat", FdSteam = "FuseHiss", FdLast = "GateBonk",

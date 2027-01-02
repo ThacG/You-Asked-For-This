@@ -1461,6 +1461,45 @@ return function(theatre: any, Shop: any): string
 		check("nothing broke on the way: " .. tostring(here.warned[1]), #here.warned == 0)
 	end
 
+	-- Conflict of interest: two lights, one ball, and nothing left behind it
+	do
+		local function tell(what: string, by: number, more: { [string]: any }?)
+			local event: any = { kind = "ConflictOfInterest", what = what, by = by, at = V.new(0, 3, 70), when = now(), level = 1, way = V.new(0, 0, 1), width = 9 }
+			for name, value in more or {} do
+				event[name] = value
+			end
+			remote.OnClientEvent:Fire(event)
+		end
+		film(2)
+		tell("Cast", 2, { from = now(), when = now() + 1.4 })
+		film(0.5)
+		check("two lights before the ball", #folders() > 0)
+		film(0.95)
+		tell("Roll", 2, { stops = now() + 1, far = 40 })
+		film(0.3)
+		check("the ball is on its way", #folders() > 0 and here.workspace.CurrentCamera.CameraType ~= here.Enum.CameraType.Scriptable)
+		tell("Gone", 2, { subject = "Loot", pay = 30, body = 77 })
+		tell("Gone", 2, { subject = "Monster", pay = 0 })
+		film(0.7)
+		tell("Off", 2, { at = V.new(0, 3, 110) })
+		film(5)
+		check("nothing of it stays", #folders() == 0)
+		tell("Cast", 2, { from = now(), when = now() + 1.4 })
+		film(0.6)
+		tell("Off", 2)
+		film(2)
+		check("stopped before it began, it goes out", #folders() == 0)
+		tell("Cast", 1, { from = now(), when = now() + 1.4 })
+		film(1.45)
+		tell("Roll", 1, { stops = now() + 1, far = 40 })
+		film(0.4)
+		check("the own one has a short film", me:GetAttribute("GearFilm") ~= nil)
+		tell("Off", 1, { at = V.new(0, 3, 110) })
+		film(5)
+		check("and the view comes back", me:GetAttribute("GearFilm") == nil and #folders() == 0)
+		check("nothing broke in it: " .. tostring(here.warned[1]), #here.warned == 0)
+	end
+
 	assert(#failed == 0, `{checks} checks, {#failed} failed\n{table.concat(failed, "\n")}`)
 	return `{checks} checks, 0 failed`
 end

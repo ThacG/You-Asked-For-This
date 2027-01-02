@@ -88,7 +88,7 @@ local function standing(from: Vector3, way: Vector3, long: number): { Old }
 end
 
 -- What is left of a wall for a moment: a square with a round hole, and above and below it the wall as it was.
-local function frame(cast: Fx.Cast, old: Old, way: Vector3, wide: number): Frame?
+local function frame(cast: Fx.Cast, old: Old, way: Vector3, wide: number, hot: Color3?): Frame?
 	local alongX = old.size.X > old.size.Z
 	local face = if alongX then old.turn.LookVector else old.turn.RightVector
 	face = if face:Dot(way) > 0 then -face else face
@@ -115,8 +115,8 @@ local function frame(cast: Fx.Cast, old: Old, way: Vector3, wide: number): Frame
 		end
 		local turn = row[1] :: CFrame
 		local model = Shock.bring(cast, "GearDeadlineCorner", V(1, 1, 0.34), old.color, old.color)
-		local glow = Shock.bring(cast, "GearDeadlineEmber", V(1, 1, 0.3), EMBER)
-		Shock.plain(glow, EMBER, Enum.Material.Neon)
+		local glow = Shock.bring(cast, "GearDeadlineEmber", V(1, 1, 0.3), hot or EMBER)
+		Shock.plain(glow, hot or EMBER, Enum.Material.Neon)
 		table.insert(one.pieces, { model = model, glow = glow, at = stands * turn, size = V(row[2], if i > 2 then wide * 0.62 else row[3], thick / 0.32), way = row[4] })
 	end
 	for _, row in { { at.Y + high, top }, { foot, at.Y - wide * 0.62 } } do
@@ -132,6 +132,38 @@ local function frame(cast: Fx.Cast, old: Old, way: Vector3, wide: number): Frame
 	end
 	return one
 end
+
+-- Its edge gets cold, and after a while all of it comes down. u: seconds since it began to fall, less than 0 before.
+local function falls(one: Frame, u: number, hot: Color3, cold: number)
+	for k, bit in one.pieces do
+		local late = math.max(0, u - 0.07 * k)
+		if late > 0.75 then
+			Fx.hide(bit.model)
+			Fx.hide(bit.glow)
+		else
+			local falls = CF(0, -26 * late * late, 0)
+			local tips = if Fx.calm() then CFrame.identity else CFrame.fromAxisAngle(one.face, bit.way * late * 0.7) * CFrame.fromAxisAngle(one.side, late * 0.5)
+			local place = falls * CF(one.at) * tips * CF(-one.at) * bit.at
+			Fx.set(bit.model, place, bit.size, 0)
+			Fx.set(bit.glow, place, bit.size * V(1, 1, 1.02), 0)
+			for _, lump in bit.glow.pieces do
+				lump.part.Color = hot:Lerp(if hot == EMBER then Color3.fromHex("8A2A10") else Color3.fromHex("4A12B0"), math.min(1, cold * 1.6)):Lerp(COLD, math.max(0, cold * 2 - 1))
+				lump.part.Material = if cold > 0.95 then Enum.Material.SmoothPlastic else Enum.Material.Neon
+			end
+		end
+	end
+	for k, rest in one.rest do
+		local late = math.max(0, u - 0.05 * k)
+		rest.part.CFrame = CF(0, -26 * late * late, 0) * rest.at * A(0, 0, late * 0.2)
+		rest.part.Transparency = if late > 0.75 then 1 else 0
+		for _, item in rest.part:GetChildren() do
+			if item:IsA("Texture") and late > 0.75 then
+				item.Transparency = 1
+			end
+		end
+	end
+end
+GearFxDeadline.Standing, GearFxDeadline.Frame, GearFxDeadline.Falls = standing, frame, falls -- the violet ball leaves the same holes, see GearFxConflict
 
 function GearFxDeadline.Cast(event: any)
 	if Fx.far(event.at) then
@@ -626,33 +658,7 @@ function GearFxDeadline.Cast(event: any)
 		for i, one in frames do
 			local u = b - one.far / FAST - FALLS - 0.12 * i
 			local cold = span(b, 1.0, 2.2)
-			for k, bit in one.pieces do
-				local late = math.max(0, u - 0.07 * k)
-				if late > 0.75 then
-					Fx.hide(bit.model)
-					Fx.hide(bit.glow)
-				else
-					local falls = CF(0, -26 * late * late, 0)
-					local tips = if calm then CFrame.identity else CFrame.fromAxisAngle(one.face, bit.way * late * 0.7) * CFrame.fromAxisAngle(one.side, late * 0.5)
-					local place = falls * CF(one.at) * tips * CF(-one.at) * bit.at
-					Fx.set(bit.model, place, bit.size, 0)
-					Fx.set(bit.glow, place, bit.size * V(1, 1, 1.02), 0)
-					for _, lump in bit.glow.pieces do
-						lump.part.Color = EMBER:Lerp(Color3.fromHex("8A2A10"), math.min(1, cold * 1.6)):Lerp(COLD, math.max(0, cold * 2 - 1))
-						lump.part.Material = if cold > 0.95 then Enum.Material.SmoothPlastic else Enum.Material.Neon
-					end
-				end
-			end
-			for k, rest in one.rest do
-				local late = math.max(0, u - 0.05 * k)
-				rest.part.CFrame = CF(0, -26 * late * late, 0) * rest.at * A(0, 0, late * 0.2)
-				rest.part.Transparency = if late > 0.75 then 1 else 0
-				for _, item in rest.part:GetChildren() do
-					if item:IsA("Texture") and late > 0.75 then
-						item.Transparency = 1
-					end
-				end
-			end
+			falls(one, u, EMBER, cold)
 			Fx.beat(cast, u, 0.38, `falls {i}`, function()
 				heard("FdlAsh", one.at, 0.6, 90)
 				if not calm then
