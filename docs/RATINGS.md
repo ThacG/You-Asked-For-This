@@ -23,7 +23,7 @@ Everything in the game with its rating, worst first. Written by `scripts/quality
 | [Screens](#screens) | 38 | 8.7 | 38 | 0 | 0 |
 | [Effects](#effects) | 54 | 8.8 | 54 | 0 | 0 |
 | [Film](#film) | 1 | 8.0 | 1 | 0 | 0 |
-| [Sounds](#sounds) | 661 | 8.1 | 539 | 0 | 0 |
+| [Sounds](#sounds) | 700 | 8.1 | 566 | 0 | 0 |
 | [Music](#music) | 27 | 8.0 | 26 | 0 | 0 |
 | [Concept art](#concept-art) | 250 | 9.0 | 250 | 0 | 0 |
 
@@ -1000,6 +1000,7 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **6.4** | Gl Stretch | Astra: smooth granular scrape into rising rubber strain | Astra |
 | **6.6** | Bo Bang | Astra: soften woody knocks and exaggerate elastic recoil | Astra |
 | **6.6** | St Grind | Astra: separate two rotational scrapes with a clear stop | Astra |
+| **6.7** | Cl Sign | Astra: add paper grain and tiny bright glint | Astra |
 | **6.7** | Fdl Ash | Astra: lighten rubble, let delicate crackles linger | Astra |
 | **6.8** | Bo Creak | Astra: replace mechanical chatter with stretching rubber groans | Astra |
 | **6.8** | House Step | Astra: reduce metallic clang, layer grounded wooden knocks | Astra |
@@ -1018,6 +1019,8 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **7.1** | Sf Toss | Astra: separate four swishes and reduce hollow synthetic pitch | Astra |
 | **7.1** | Ship Lean | Astra: add timber creaks and bending steel | Astra |
 | **7.1** | Sp Slabs | Astra: deepen tile bodies, spread individual falls into a ring | Astra |
+| **7.2** | Aw Ripple | Astra: soften pitched attack, add fluid displacement | Astra |
+| **7.2** | Cl Land | Astra: lighten soles, extend settling feathers | Astra |
 | **7.2** | Do Build | Astra: add ratchet teeth and larger wooden resonance | Astra |
 | **7.2** | Fd Bell | Astra: add massive low brass sustain | Astra |
 | **7.2** | Gl Creep | Astra: thicken liquid, add a slow sticky spreading tail | Astra |
@@ -1029,6 +1032,7 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **7.2** | Sd Wind | Astra: connect impacts with rolling rubber friction | Astra |
 | **7.2** | Ship Spray | Astra: favour windborne mist over conspicuous underwater bubbles | Astra |
 | **7.2** | Whale Pop | Astra: connect gestures, make soot cough sputter naturally | Astra |
+| **7.3** | Cl Seal | Astra: separate physical stamp from brighter golden bloom | Astra |
 | **7.3** | Colossus Hum | Astra: deepen resonance, add subtle stone vibration | Astra |
 | **7.3** | Hydra Shuffle | Astra: emphasize flat slaps and finer feather rustles | Astra |
 | **7.3** | Lo Crash | Astra: remove brittle high clinks and extend dusty settling | Astra |
@@ -1056,7 +1060,9 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **7.5** | Robot Roll | Astra: remove conspicuous clunk, smooth rotational fluctuations | Astra |
 | **7.5** | Whale Ahh | Astra: deepen and broaden the voice for whale scale | Astra |
 | **7.5** | Whale Hic | Astra: add a deeper involuntary throat catch for whale scale | Astra |
+| **7.6** | Aw Open | Astra: reduce nasal buzz, introduce circular water movement | Astra |
 | **7.6** | Bw Tug | Astra: emphasize elastic stretching before release | Astra |
+| **7.6** | Cl Roll | Astra: sustain upward movement, soften the final knock | Astra |
 | **7.6** | Colossus Step | Astra: introduce foot contact before the boom | Astra |
 | **7.6** | Gl Snap | Astra: extend recoil slightly, reduce impact weight | Astra |
 | **7.6** | Jelly Charge | Astra: sustain irregular electrical crackles throughout | Astra |
@@ -1067,6 +1073,7 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **7.6** | Sk Plough | Astra: add gritty concrete fractures and sharper lifting cracks | Astra |
 | **7.6** | Sp Sink | Astra: make scrape less growly and more granular | Astra |
 | **7.7** | Bo Flop | Astra: give the trailing fold more rubbery bounce | Astra |
+| **7.7** | Cl End | Astra: distinguish individual feathers and clarify the descending interval | Astra |
 | **7.7** | Cz Snap | Astra: layer reversing paper flutter and a harder closure | Astra |
 | **7.7** | Df Stop | Astra: blend hiss into decaying motor | Astra |
 | **7.7** | Df Thud | Astra: add a brief metallic housing rattle | Astra |
@@ -1074,6 +1081,8 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **7.7** | Gl Dry | Astra: add a granular crumb tick | Astra |
 | **7.7** | Long Run | Astra: separate individual shoe textures and reduce crunchy congestion | Astra |
 | **7.7** | No Rip | Astra: add finer paper fibres and longer recession | Astra |
+| **7.7** | Nt Door | Astra: give the landing more floor resonance | Astra |
+| **7.7** | Nt Hush | Astra: replace electronic warbling with clockwork friction | Astra |
 | **7.7** | Pen Cross | Astra: reduce fuzzy hiss and reveal paper grain | Astra |
 | **7.7** | Sf Open | Astra: warmer, more welcoming air tail | Astra |
 | **7.7** | Ship Chandelier | Astra: give the suspension a heavier metallic strain | Astra |
@@ -1092,7 +1101,10 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **7.8** | Ship Safe Roll | Astra: add deeper chassis vibration and remove terminal impact | Astra |
 | **7.8** | Snow Roll | Astra: retain more crystalline snow crunch beneath the bass | Astra |
 | **7.8** | Whale Achoo | Astra: deepen the blast and broaden the spray | Astra |
+| **7.9** | Aw Back | Astra: give the landing two distinct footfalls | Astra |
 | **7.9** | Ba Print | Astra: vary each feed, add paper flicks | Astra |
+| **7.9** | Ci Wall | Astra: emphasise unnatural inward pull | Astra |
+| **7.9** | Cl Break | Astra: duller initial fracture, clearer rolling coin | Astra |
 | **7.9** | Cz Crumple | Astra: give knocks papery texture and diminishing weight | Astra |
 | **7.9** | Do Open | Astra: expose brass fittings and circular wind | Astra |
 | **7.9** | Gs Hook | Astra: sharpen steel bite, make debris drier | Astra |
@@ -1116,7 +1128,7 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **7.9** | St Peel | Astra: sustain elastic tension before a stronger suction release | Astra |
 | **7.9** | Whale Mill | Astra: add warmer wooden friction | Astra |
 
-<details><summary>539 sounds that are good enough</summary>
+<details><summary>566 sounds that are good enough</summary>
 
 | Mark | What | What is weak | Judged by |
 | ---: | --- | --- | --- |
@@ -1133,6 +1145,9 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **8** | Cat Yowl | Astra: expressive pitch break | Astra |
 | **8** | Ceiling Creak | Astra: pronounced initial fracture | Astra |
 | **8** | Ceiling Rumble | Astra: varied debris sizes | Astra |
+| **8** | Ci Charge | Astra: escalating tension and decisive cutoff | Astra |
+| **8** | Cl Flap | Astra: rounded air movement | Astra |
+| **8** | Cl Wings | Astra: clear successive air punches | Astra |
 | **8** | Closing Backrooms | Astra: unsettling sagging pitch and dying motor | Astra |
 | **8** | Closing Castle | Astra: expressive horn bend and recoil | Astra |
 | **8** | Clown Giggle | Astra: wonderfully unhinged pitch contour | Astra |
@@ -1180,6 +1195,9 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **8** | No Fall | Astra: convincing flutter into hollow impact | Astra |
 | **8** | No Slap | Astra: satisfying flat contact | Astra |
 | **8** | Ns Ting | Astra: satisfying comic punctuation | Astra |
+| **8** | Nt Box | Astra: satisfying secondary clatter | Astra |
+| **8** | Nt Wave | Astra: friendly curved motion | Astra |
+| **8** | Nt Write | Astra: distinct confident strokes | Astra |
 | **8** | Nut Drum | Astra: playful pitched attack | Astra |
 | **8** | Office Hum | Astra: convincing electrical fizz | Astra |
 | **8** | Office Shift | Astra: convincing distant resonance | Astra |
@@ -1192,6 +1210,7 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **8** | Peak Hic | Astra: expressive swallowed hiccup | Astra |
 | **8** | Pig Squeal | Astra: convincing frightened escalation | Astra |
 | **8** | Pin In | Astra: crisp penetration and firm stop | Astra |
+| **8** | Pr Tie | Astra: satisfying comic double movement | Astra |
 | **8** | Problem Gust | Astra: powerful swelling gust | Astra |
 | **8** | Problem Lava | Astra: convincing heat and viscosity | Astra |
 | **8** | Quiz Question | Astra: immediately readable sequence | Astra |
@@ -1246,6 +1265,7 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **8** | Worm Burst | Astra: tremendous scale | Astra |
 | **8** | Yeti Roar | Astra: imposing scale and atmospheric decay | Astra |
 | **8.1** | Alien Chatter | Astra: animated inflection and convincing final grunt | Astra |
+| **8.1** | Aw Suck | Astra: convincing comic slurp | Astra |
 | **8.1** | Bats Swarm | Astra: layered wings and distinct squeaks | Astra |
 | **8.1** | Binder Close | Astra: satisfying mechanical bite | Astra |
 | **8.1** | Binder Open | Astra: convincing bright release | Astra |
@@ -1311,6 +1331,8 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **8.1** | Plant Shut | Astra: soft, charming punctuation | Astra |
 | **8.1** | Plant Whip | Astra: excellent acceleration and snap | Astra |
 | **8.1** | Plant Yawn | Astra: expressive drowsy pitch descent | Astra |
+| **8.1** | Pr Shrink | Astra: wonderfully ridiculous rubber flutter | Astra |
+| **8.1** | Pr Step | Astra: substantial impact and convincing crunch | Astra |
 | **8.1** | Problem Flip | Astra: excellent comic landing | Astra |
 | **8.1** | Problem Swap | Astra: comical pitch reversal | Astra |
 | **8.1** | Ps Wrap | Astra: lively layered collision | Astra |
@@ -1368,6 +1390,7 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **8.2** | Card Punch | Astra: authoritative clunk and rebound | Astra |
 | **8.2** | Cat Caught | Astra: expressive nasal complaint | Astra |
 | **8.2** | Catalog Open | Astra: convincing layered paper | Astra |
+| **8.2** | Ci Gone | Astra: compact and satisfyingly hollow | Astra |
 | **8.2** | Clipboard Open | Astra: distinct fastener and sheet movement | Astra |
 | **8.2** | Closing Candyland | Astra: charming deceleration | Astra |
 | **8.2** | Closing Cavern | Astra: convincing cavernous decay | Astra |
@@ -1403,6 +1426,8 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **8.2** | Mg Off | Astra: expressive downward pitch sweep | Astra |
 | **8.2** | Ms Saved | Astra: readable upbeat resolution | Astra |
 | **8.2** | Noob Hello 3 | Astra: eager pickup and springy finish | Astra |
+| **8.2** | Nt Flip | Astra: solid board and convincing clip | Astra |
+| **8.2** | Nt Stamp | Astra: weighty strike and convincing gear slowdown | Astra |
 | **8.2** | Ot Pant | Astra: convincing physical fatigue | Astra |
 | **8.2** | Pad Step | Astra: friendly activation feedback | Astra |
 | **8.2** | Page Flip 1 | Astra: clear sweep into a light landing | Astra |
@@ -1417,6 +1442,7 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **8.2** | Pig Oink | Astra: distinct nasal texture and relaxed spacing | Astra |
 | **8.2** | Pin Out | Astra: convincing tension and release | Astra |
 | **8.2** | Plant Snap | Astra: punchy closure and juicy squeak | Astra |
+| **8.2** | Pr Boom | Astra: convincing scale and rolling decay | Astra |
 | **8.2** | Problem Meteor | Astra: excellent anticipation and debris | Astra |
 | **8.2** | Quiz Right | Astra: energetic swell and convincing finish | Astra |
 | **8.2** | Room Beach | Astra: convincing swells and receding foam | Astra |
@@ -1485,9 +1511,13 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **8.3** | Map Unfold | Astra: broad papery movement | Astra |
 | **8.3** | Monkey Scream | Astra: unmistakable escalating animal calls | Astra |
 | **8.3** | Mummy Wrap | Astra: lively rhythmic wrapping | Astra |
+| **8.3** | Nt Open | Astra: immediate peaceful reveal | Astra |
+| **8.3** | Nt Shut | Astra: emphatic mechanical full stop | Astra |
 | **8.3** | Orb Hum | Astra: luminous harmonic shimmer | Astra |
 | **8.3** | Ot Inhale | Astra: convincing urgent intake | Astra |
 | **8.3** | Padlock Open | Astra: delightful bright mechanical punctuation | Astra |
+| **8.3** | Pr Grow | Astra: Excellent comic punctuation | Astra |
+| **8.3** | Pr Letter | Astra: delightful metallic punctuation | Astra |
 | **8.3** | Problem Splash | Astra: delightful trailing droplet | Astra |
 | **8.3** | Room Graveyard | Astra: peaceful mystery and convincing owl | Astra |
 | **8.3** | Room Mansion | Astra: excellent wind movement and mechanical detail | Astra |
@@ -1513,6 +1543,8 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **8.4** | Boss Angry 3 | Astra: wonderfully indignant rasp | Astra |
 | **8.4** | Boss Page | Astra: crisp papery attack | Astra |
 | **8.4** | Card Out | Astra: convincing mechanical resistance | Astra |
+| **8.4** | Ci Touch | Astra: convincing sudden vacuum | Astra |
+| **8.4** | Cl Stop | Astra: excellent inhale and hollow resonance | Astra |
 | **8.4** | Closing Hospital | Astra: urgent alarm cadence | Astra |
 | **8.4** | Dinosaur Munch 2 | Astra: convincing wet bites and guttural exertion | Astra |
 | **8.4** | Dog Whine | Astra: expressive pitch breaks | Astra |
@@ -1530,6 +1562,7 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **8.4** | Loot Thud | Astra: compact double contact | Astra |
 | **8.4** | Mg Clank | Astra: satisfying hollow metallic bite | Astra |
 | **8.4** | Ninja Star | Astra: decisive embedded impact | Astra |
+| **8.4** | Nt Mug | Astra: wonderfully awkward settling rhythm | Astra |
 | **8.4** | Parcel Open | Astra: delightful release after tearing | Astra |
 | **8.4** | Peak Rumble | Astra: warm rolling bubbles with comic pitch movement | Astra |
 | **8.4** | Purchase Denied | Astra: friendly unmistakable denial | Astra |
@@ -1605,7 +1638,9 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **8.6** | Monkey Chatter | Astra: instantly cheeky performance | Astra |
 | **8.6** | Ninja Hiya | Astra: spirited, decisive delivery | Astra |
 | **8.6** | Noob Hello 2 | Astra: immediate springy delivery | Astra |
+| **8.6** | Nt Tick | Astra: rounded and beautifully integrated | Astra |
 | **8.6** | Offer Chime | Astra: familiar and friendly | Astra |
+| **8.6** | Pr Button | Astra: excellent comic timing | Astra |
 | **8.6** | Quiz Wrong | Astra: comically dismissive rhythm | Astra |
 | **8.6** | Race Bell | Astra: crisp strike, shimmering resonance | Astra |
 | **8.6** | Rank Up | Astra: funny office punctuation | Astra |
@@ -1619,6 +1654,7 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **8.7** | Boss Mumble 3 | Astra: excellent grumpy personality | Astra |
 | **8.7** | Chicken Caught | Astra: wonderfully escalating panic | Astra |
 | **8.7** | Chicken Cluck | Astra: unmistakable relaxed rhythm | Astra |
+| **8.7** | Ci Shut | Astra: delightful anticlimax | Astra |
 | **8.7** | Closing Moon | Astra: clean, playful electronic sweeps | Astra |
 | **8.7** | Cow Moo | Astra: unmistakable resonant vocal sweep | Astra |
 | **8.7** | Cyclops Throw | Astra: beautifully rounded acceleration | Astra |
@@ -1639,10 +1675,13 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **8.7** | Whistle | Astra: unmistakable piercing flutter | Astra |
 | **8.7** | Witch Cackle | Astra: excellent transition into sly giggles | Astra |
 | **8.8** | Air Horn | Astra: instantly identifiable buzzing brass | Astra |
+| **8.8** | Aw Hit | Astra: lovely rounded depth and spreading resonance | Astra |
+| **8.8** | Aw Spit | Astra: excellent comic timing | Astra |
 | **8.8** | Boss Surprised 3 | Astra: unmistakable upward pitch jump | Astra |
 | **8.8** | Cat Meow | Astra: instantly identifiable, endearing inflection | Astra |
 | **8.8** | Cheer Firework | Astra: satisfying crackle decay | Astra |
 | **8.8** | Chicken Startle | Astra: excellent startled inflection | Astra |
+| **8.8** | Ci Roll | Astra: immense scale and graceful recession | Astra |
 | **8.8** | Clock | Astra: convincing vintage mechanism | Astra |
 | **8.8** | Cz Mint | Astra: immediately readable friendly ascent | Astra |
 | **8.8** | Df Gust | Astra: excellent sweeping pressure | Astra |
