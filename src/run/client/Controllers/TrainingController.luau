@@ -1,6 +1,6 @@
 --!strict
 -- SKIP, for as long as the training lasts. The second press within three seconds counts, so nobody leaves by accident. It sits at the left
--- edge under their own badge, works by touch and mouse, and has a key and a button of its own, because in first person there is no pointer.
+-- edge, where the crew would be, works by touch and mouse, and has a key and a button of its own, because in first person there is no pointer.
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local UserInputService = game:GetService("UserInputService")
 
@@ -17,7 +17,7 @@ local SURE, WAY = 3, 20 -- seconds until the question is forgotten, and until so
 
 function TrainingController.Start()
 	local gui = Kit.gui("Training", 30)
-	local base = Ui.make("Frame", { Name = "Skip", AnchorPoint = Vector2.new(0, 0), Position = UDim2.fromOffset(10, 88), Size = UDim2.fromOffset(150, 46), BackgroundTransparency = 1, Visible = false }, gui)
+	local base = Ui.make("Frame", { Name = "Skip", AnchorPoint = Vector2.new(0, 0), Position = UDim2.fromOffset(10, 10), Size = UDim2.fromOffset(104, 38), BackgroundTransparency = 1, Visible = false }, gui)
 	Kit.fit(gui, base)
 	local sure, going = -math.huge, -math.huge
 	local face: TextButton
@@ -42,7 +42,7 @@ function TrainingController.Start()
 		end
 		draw()
 	end
-	face = Kit.button(base, "SKIP", 0, 0, 150, 46, Kit.CHARCOAL, Kit.IVORY, 19, press)
+	face = Kit.button(base, "SKIP", 0, 0, 104, 38, Kit.CHARCOAL, Kit.IVORY, 16, press)
 	local context, action = Instance.new("InputContext"), Instance.new("InputAction")
 	context.Name, action.Name, action.Type = "Training", "Skip", Enum.InputActionType.Bool
 	Keys.attach(action, KEY)

@@ -789,6 +789,9 @@ local function drawEnding(phase: string)
 		endTitle.TextScaled, endLine.Text = true, if result.chapter.won and type(wear) == "string" then RunText.Story.Wear:format(wear) elseif result.chapter.won then RunText.Story.DoneText else RunText.Story.OpenText
 		endTitle.Text, endTitle.TextColor3, stampLine.Color = if result.chapter.won then RunText.Story.Done else RunText.Story.Open, GREEN, GREEN
 	end
+	if State.get("Mode") == "Training" and result.kind == "Returned" then
+		endTitle.Text, endTitle.TextScaled, endLine.Text = "FIRST DAY\nDONE", true, if pay.total > 0 then "You got what you asked for. Real contracts pay more." else "You got what you asked for. Your first day is paid only once."
+	end
 	endPay[1].Text, endPay[2].Text, endPay[3].Text = RunText.money(pay.own), RunText.money(pay.share), RunText.money(pay.total)
 	local choice = State.list("After")
 	local mine = choice and choice.picks[tostring(Players.LocalPlayer.UserId)]
@@ -799,7 +802,7 @@ local function drawEnding(phase: string)
 	local lamps = if choice and choice.here > 1 then choice.here * 22 + 10 else 0
 	again.TextSize = if lamps > 0 and (result.chapter or State.get("Mode") == "Quick" or State.get("Mode") == "Monster") then 22 else 27
 	local goesOn = if result.chapter then (if result.chapter.more then RunText.Story.Next elseif result.chapter.won then RunText.Story.Replay else RunText.Story.Retry) else nil
-	again.Text = if goesOn then goesOn elseif (State.get("Mode") == "Quick" or State.get("Mode") == "Monster") then "ANOTHER SHIFT" else RunText.After.Again
+	again.Text = if goesOn then goesOn elseif State.get("Mode") == "Training" then "ONCE MORE" elseif (State.get("Mode") == "Quick" or State.get("Mode") == "Monster") then "ANOTHER SHIFT" else RunText.After.Again
 	again.Size = UDim2.new(1, -36 - lamps, 1, 0)
 	local going = 0
 	for _, one in if choice then choice.picks else {} do
