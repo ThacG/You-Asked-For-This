@@ -19,7 +19,7 @@ Everything in the game with its rating, worst first. Written by `scripts/quality
 | --- | ---: | ---: | ---: | ---: | ---: |
 | [Places](#places) | 31 | 8.5 | 31 | 0 | 0 |
 | [Characters](#characters) | 127 | 8.3 | 127 | 0 | 0 |
-| [Models](#models) | 1602 | 8.4 | 1437 | 0 | 0 |
+| [Models](#models) | 1606 | 8.4 | 1441 | 0 | 0 |
 | [Screens](#screens) | 38 | 8.7 | 38 | 0 | 0 |
 | [Effects](#effects) | 55 | 8.8 | 55 | 0 | 0 |
 | [Film](#film) | 1 | 8.0 | 1 | 0 | 0 |
@@ -837,17 +837,15 @@ Average 8.7
 
 | Mark | Models |
 | ---: | --- |
-| **8.1** | Flume Base |
-| **8.2** | Queue Ribbon, Ride Lever Arm |
-| **8.3** | Coaster Frame, Tin Pyramid |
-| **8.4** | Flume Trough, Cup Plate, Ghost Hall, Queue Post, Ride Lever |
-| **8.5** | Coaster Track, Coaster Post, Coaster Skirt, Flume Log, Flume Pool, Flume Rock, Prize Bell, Prize Balloon, Height Bear |
-| **8.6** | Low Arch, Ride Station, Wheel Cabin, Bumper Hall |
-| **8.7** | Park Gate, Teacup Ride, Tea Cup, Ghost Car, Bulb Lamp |
-| **8.8** | Cardboard Ghost, Prize Stall, Grand Stall, Snack Cart, Info Desk |
+| **8.4** | Flume Trough, Cup Plate, Queue Post, Ride Lever, Ride Lever Arm, Bell Lamp |
+| **8.5** | Coaster Skirt, Flume Log, Flume Base, Flume Pool, Flume Rock, Prize Bell, Prize Balloon, Height Bear, Queue Ribbon, Sign Ride, Sign Long, Sign Prize |
+| **8.6** | Coaster Track, Coaster Post, Coaster Frame, Low Arch, Ride Station, Wheel Cabin, Bumper Hall, Tin Pyramid |
+| **8.7** | Teacup Ride, Tea Cup, Ghost Hall, Ghost Car |
+| **8.8** | Park Gate, Cardboard Ghost, Prize Stall, Grand Stall, Snack Cart, Bulb Lamp, Info Desk |
 | **8.9** | Coaster Train, Wheel Ring |
 | **9** | Ghost Front, Plush Bear |
-| **9.1** | Big Wheel, Bumper Car, Bumper Car 1, Bumper Car 2, Bumper Car 4, Bumper Car 5, Bumper Car 6 |
+| **9.1** | Bumper Car, Bumper Car 1, Bumper Car 2, Bumper Car 4, Bumper Car 5, Bumper Car 6 |
+| **9.2** | Big Wheel |
 
 ### Zoo
 
@@ -965,7 +963,6 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **8.9** | Gear Fan | Cream lines are weak on cream sand | gate |
 | **8.9** | Gear Lift | the front of the cabin is a little dark, and the ring of dust has hard edges from close by | gate |
 | **8.9** | Gear Magnet | The lines that come down to the floor look a little like palm leaves from far away, and the robot is hidden behind them on the last studs | gate |
-| **8.9** | Gear Overtime | The tape curls less than in the picture | gate |
 | **8.9** | Gear Space | Less loose furniture hangs in the air than in the picture, and the own hand is a plain block with a block avatar | gate |
 | **8.9** | Gear Swap | The empty outline stands in front of whoever arrives and hides them for half a second | gate |
 | **8.9** | Gear Undo | The path of light on the floor stays weaker than in the picture, and far copies lose their outline in dark rooms | gate |
@@ -976,6 +973,7 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **9** | Gear Glue | The puddle floats on top of the tide at the beach | gate |
 | **9** | Gear Lunch | sounds are stand-ins, and the glass of the vault is calmer than in the picture | gate |
 | **9** | Gear Note | The crouch hardly shows on an avatar whose own way of standing is low. Sounds are stand-ins | gate |
+| **9** | Gear Overtime | The locks are finer and straighter than in the picture, and no low flames run along the track | gate |
 | **9** | Gear Scroll | Falling forms cross the view of somebody who stands at the edge. The paper bleaches a little under bright lamps. Reduced effects, two players and a phone not seen. | gate |
 | **9** | Gear Shake | The beams of light have hard edges, and long hair hides the face in the first shot | gate |
 | **9** | Gear Slide | in the sea its outline shows through the water | gate |

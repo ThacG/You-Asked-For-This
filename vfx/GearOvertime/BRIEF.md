@@ -1,6 +1,6 @@
 # Overtime
 
-Ability 1 of the [effect plan](../../docs/plans/ABILITY_EFFECTS.md). Second version, 2 January 2027. The first one, two punched paper tapes, was the oldest effect and the weakest at 8.9. Its picture (Concept_Effect_GearOvertime_A.png) shows the old story. **A new picture is still missing:** no picture tool was free on that day.
+Ability 1 of the [effect plan](../../docs/plans/ABILITY_EFFECTS.md). Second version, 2 January 2027. The first one, two punched paper tapes, was the oldest effect and the weakest at 8.9. Its picture (Concept_Effect_GearOvertime_A.png) shows the old story. The picture of this version is [Concept_Effect_GearOvertime_B.png](../../assets/previews/Concept_Effect_GearOvertime_B.png), drawn on 3 January 2027.
 
 **Story.** The clock says five. You punch in anyway, and the midnight oil catches fire on your back. You run on it, and it burns like a working night does: warm at first, then golden, and the last hour burns blue, because the last hour always burns hottest. Then the oil is gone, and you are a candle that somebody blew out.
 

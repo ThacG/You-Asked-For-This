@@ -1006,24 +1006,26 @@
  "effect/GearOvertime": {
   "kind": "effect",
   "by": "Claude Code",
-  "picture": "Concept_Effect_GearOvertime_A.png",
+  "picture": "Concept_Effect_GearOvertime_B.png",
   "faults": [
-   "The tape curls less than in the picture"
+   "The locks are finer and straighter than in the picture, and no low flames run along the track"
   ],
   "shots": [
    "assets/previews/Effect_GearOvertime_1.jpg",
    "assets/previews/Effect_GearOvertime_2.jpg",
    "assets/previews/Effect_GearOvertime_3.jpg"
   ],
-  "on": "2027-01-02",
+  "on": "2027-01-03",
   "marks": {
-   "match": 8.8,
-   "story": 9.0,
-   "timing": 9.0,
-   "readable": 9.0,
-   "clean": 8.8
+   "match": 8.6,
+   "story": 9.1,
+   "timing": 9.1,
+   "readable": 9.2,
+   "clean": 9.0
   },
-  "before": []
+  "before": [
+   8.9
+  ]
  },
  "effect/GearStapler": {
   "kind": "effect",
