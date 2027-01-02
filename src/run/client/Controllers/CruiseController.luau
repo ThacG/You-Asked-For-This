@@ -26,7 +26,7 @@ local SOUNDS = {
 	Dome = "ShipDome", Glass = "ShipPorthole", Spray = "ShipSpray", Lift = "LiftBell", Wheel = "ShipWheel", Grab = "LootThud", Swing = "ShipChandelier",
 	Pump = "ShipPump", Dry = "ShipDry", Band = "ShipEncore", Door = "ShipGuest",
 }
-local WATER, SEA, FOAM, GOLD, BRASS, STEEL = Color3.fromHex("4E8C8A"), Color3.fromHex("0E2A3C"), Color3.fromHex("DDF3F2"), Color3.fromHex("FFCA38"), Color3.fromHex("C99B3A"), Color3.fromHex("DDE3E8")
+local WATER, SEA, FOAM, GOLD, BRASS, STEEL = Color3.fromHex("4E8C8A"), Color3.fromHex("101C34"), Color3.fromHex("DDF3F2"), Color3.fromHex("FFCA38"), Color3.fromHex("C99B3A"), Color3.fromHex("DDE3E8")
 local AGAIN, OFTEN, ANSWER = 0.15, 0.2, 2 -- as on the slides of the pool
 local FAR = 160 -- studs. Further away nothing is moved
 local OPEN = 15 -- studs over the floor of the capsule: from here on one sees the sea
@@ -760,7 +760,7 @@ local function enter(new: Instance)
 	end
 	link(new.DescendantAdded, machine)
 	water, layer = sheet(Vector3.new(360, 1, 360), WATER)
-	sea = sheet(Vector3.new(2000, 1, 2000), SEA)
+	sea = sheet(Vector3.new(900, 1, 900), SEA) -- the water beside the ship. Farther out it is painted, see vfx/ShipSky
 	if sea then
 		sea.Reflectance = 0.06
 	end
