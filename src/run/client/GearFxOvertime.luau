@@ -38,9 +38,9 @@ local HANGS = { LeftShoulder = A(0.62, 0, 0.06), RightShoulder = A(0.62, 0, -0.0
 local HOURS = {
 	fire = { { "FFE2A0", "FF8A32", "4A2A86" }, { "FFF3C4", "FFBE3C", "6A3A90" }, { "E6FAFF", "2E9CFF", "1E1C86" } },
 	night = { { "6A3A7A", "33237A", "140F3C" }, { "7C4A7E", "3C2A88", "171142" }, { "3C5CC8", "1E2A92", "0C0E3E" } },
-	mane = { { "FFDC84", "FF9420", "FF7414" }, { "FFF2B4", "FFC630", "FFA216" }, { "D8F4FF", "2C98FF", "1B52F0" } },
-	core = { { "FFF8DE", "FFE7A0", "FFB63C" }, { "FFFFF4", "FFF3B4", "FFD548" }, { "FFFFFF", "CDF2FF", "55B8FF" } },
-	dusk = { { "FF9A30", "A4583C", "3A2878" }, { "FFC040", "A86C40", "3E2C80" }, { "3CA0FF", "2448C0", "12125C" } },
+	mane = { { "FFE08A", "FF7E1A", "FF430E" }, { "FFF2B4", "FFC630", "FFA216" }, { "D8F4FF", "2C98FF", "1B52F0" } },
+	core = { { "FFFFF2", "FFEDAE", "FF9A2A" }, { "FFFFF4", "FFF3B4", "FFD548" }, { "FFFFFF", "CDF2FF", "55B8FF" } },
+	dusk = { { "FF7A20", "A8402C", "3A2878" }, { "FFC040", "A86C40", "3E2C80" }, { "3CA0FF", "2448C0", "12125C" } },
 	heart = { { "FFF6DC", "FFC870", "FF8A32" }, { "FFFCEC", "FFE38C", "FFB83C" }, { "FFFFFF", "A8E6FF", "3AA4FF" } },
 } :: { [string]: { { any } } }
 for _, hours in HOURS do
@@ -141,8 +141,8 @@ local LOOKS = {
 	fire = { LightInfluence = 0, LightEmission = 0.35, Brightness = 1.55, ZOffset = 0.1 },
 	night = { LightInfluence = 0.2, LightEmission = 0, Brightness = 1, ZOffset = -0.5 },
 	heart = { LightInfluence = 0, LightEmission = 0.7, Brightness = 1.7, ZOffset = 0.45 },
-	mane = { LightInfluence = 0, LightEmission = 0.2, Brightness = 1.2, ZOffset = 0.1 }, -- hardly see-through, or there would be no mass
-	core = { LightInfluence = 0, LightEmission = 0.4, Brightness = 1.2, ZOffset = 0.5 },
+	mane = { LightInfluence = 0, LightEmission = 0.3, Brightness = 1.35, ZOffset = 0.1 }, -- hardly see-through, or there would be no mass
+	core = { LightInfluence = 0, LightEmission = 0.5, Brightness = 1.4, ZOffset = 0.5 },
 	dusk = { LightInfluence = 0.1, LightEmission = 0, Brightness = 1, ZOffset = -1.8 },
 } :: { [string]: { [string]: any } }
 local function lock(cast: Fx.Cast, kind: string, i: number, segments: number): Lock
@@ -171,7 +171,7 @@ local function lay(one: Lock, from: Vector3, to: Vector3, leaves: Vector3, comes
 	if one.hour ~= now then
 		one.hour, beam.Color = now, now
 		if one.kind == "mane" or one.kind == "core" then -- each hour burns brighter than the one before
-			beam.Brightness = LOOKS[one.kind].Brightness * (1 + 0.13 * hour)
+			beam.Brightness = LOOKS[one.kind].Brightness * (1 + 0.08 * hour)
 		end
 	end
 	if one.fade ~= fade then
