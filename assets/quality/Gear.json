@@ -7202,6 +7202,23 @@
     0.38194,
     0.38281,
     0.90278
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 9.0,
+      "detail": 8.8,
+      "surface": 8.8,
+      "clean": 9.0
+     },
+     "faults": [
+      "the back of the board is one plain dark plate"
+     ],
+     "stamp": "a5fa9c4ce419"
+    }
    ]
   },
   "GearNoticeClock": {
@@ -7215,6 +7232,23 @@
     0.01389,
     0.625,
     0.33333
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.3,
+      "match": 9.1,
+      "detail": 8.8,
+      "surface": 8.6,
+      "clean": 9.0
+     },
+     "faults": [
+      "the violet is a little darker than in the picture, a light behind it makes up for that"
+     ],
+     "stamp": "ed5369020c07"
+    }
    ]
   },
   "GearNoticeHand": {
@@ -7228,6 +7262,23 @@
     0.01389,
     0.625,
     0.33333
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 9.0,
+      "detail": 8.5,
+      "surface": 8.6,
+      "clean": 9.0
+     },
+     "faults": [
+      "the knob is six-sided and shows it from the front"
+     ],
+     "stamp": "247f963c03c9"
+    }
    ]
   },
   "GearNoticeBox": {
@@ -7241,6 +7292,23 @@
     0.45833,
     0.60547,
     0.73611
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.4,
+      "match": 9.1,
+      "detail": 9.1,
+      "surface": 8.8,
+      "clean": 9.0
+     },
+     "faults": [
+      "the leaves of the plant stop in hard points"
+     ],
+     "stamp": "9f29f9130085"
+    }
    ]
   },
   "GearNoticeMug": {
@@ -7254,6 +7322,23 @@
     0.54861,
     0.52734,
     0.61111
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.3,
+      "match": 9.0,
+      "detail": 8.7,
+      "surface": 8.8,
+      "clean": 9.0
+     },
+     "faults": [
+      "its rim is twelve-sided when somebody stands right over it"
+     ],
+     "stamp": "b4103bb1129c"
+    }
    ]
   },
   "GearClauseWingArmR": {

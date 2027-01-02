@@ -93,11 +93,11 @@ local function build()
 	make("UICorner", { CornerRadius = UDim.new(0, 12) }, plate)
 	make("UIStroke", { Color = Hardware.INK, Thickness = 3 }, plate)
 	for i, copy in { "B9E4DC", "F3BFC6", "F5DC8A" } do -- the carbon copies
-		make("Frame", { Position = UDim2.fromOffset(24 - i * 2, 12), Size = UDim2.new(1, -32 - i * 2, 1, -20), Rotation = 1.3 - i * 0.35, BackgroundColor3 = Color3.fromHex(copy), BorderSizePixel = 0 }, form)
+		make("Frame", { Position = UDim2.fromOffset(28 - i * 3, 15 - i), Size = UDim2.new(1, -36, 1, -24), Rotation = 2.1 - i * 0.55, BackgroundColor3 = Color3.fromHex(copy), BorderSizePixel = 0 }, form)
 	end
-	local back = Hardware.paper(form, 14, 9, 592, 282)
+	local back = Hardware.paper(form, 12, 8, 588, 279)
 	Hardware.clip(back, 296, 4, 92, Kit.SLATE)
-	text(back, "NOTICE OF TERMINATION", 16, 8, 270, 28, 22, VIOLET).ZIndex = 4
+	text(back, "NOTICE OF TERMINATION", 16, 9, 232, 28, 19, VIOLET).ZIndex = 4
 	timer = text(back, "", 480, 4, 92, 32, 27, Hardware.INK, Enum.TextXAlignment.Right)
 	timer.ZIndex = 4
 	text(back, "Who has to go?", 16, 38, 300, 24, 18, Kit.SLATE, nil, Kit.BOLD).ZIndex = 4

@@ -136,7 +136,7 @@ local function raise(cast: Fx.Cast, stands: CFrame, size: number): Door
 	local pane = Fx.part(cast, "Pane", V(WIDE * size, HIGH * size, 0.05), Color3.fromHex("FFF3D0"), Enum.Material.SmoothPlastic)
 	pane.CFrame, pane.Transparency = stands * CF(0, (0.15 + HIGH / 2) * size, 0.12), 1
 	local gui, view = Instance.new("SurfaceGui") :: any, Instance.new("ImageLabel")
-	gui.Face, gui.SizingMode, gui.PixelsPerStud, gui.LightInfluence, gui.Brightness = Enum.NormalId.Front, Enum.SurfaceGuiSizingMode.PixelsPerStud, PIXELS / size, 0, 1.9
+	gui.Face, gui.SizingMode, gui.PixelsPerStud, gui.LightInfluence, gui.Brightness = Enum.NormalId.Front, Enum.SurfaceGuiSizingMode.PixelsPerStud, PIXELS / size, 0, 1.15
 	gui.ClipsDescendants, gui.Active, gui.Enabled, gui.MaxDistance = true, false, false, 220
 	view.AnchorPoint, view.BackgroundTransparency, view.Image = Vector2.new(0.5, 0.5), 1, Art.of("FxNoticePark.png")
 	view.Parent, gui.Parent = gui, pane
@@ -185,7 +185,7 @@ local function swing(door: Door, s: number, calm: boolean)
 	local long = math.max(0.1, door.long * share ^ 1.5)
 	door.patch.Size, door.patch.CFrame = V(18 * size, 0.05, long), stands * CF(0, 0.2, -long / 2 - 0.3)
 	door.glow.ImageTransparency = if share < 0.03 then 1 else 1 - 0.55 * (0.55 + 0.45 * Fx.dim()) * share
-	door.lamp.Brightness, door.beam.Brightness = 0.6 * Fx.dim() * share, 6 * (0.35 + 0.65 * Fx.dim()) * share ^ 2
+	door.lamp.Brightness, door.beam.Brightness = 0.45 * Fx.dim() * share, 3.4 * (0.35 + 0.65 * Fx.dim()) * share ^ 2
 end
 
 -- The letter ----------------------------------------------------------------------------------------------------------------------------------
@@ -206,6 +206,7 @@ local function start(event: any): Letter
 	local lamp: PointLight, drip: ParticleEmitter
 	local sign: BillboardGui?, tells: TextLabel?
 	local spotlight: BasePart, spotted: Decal
+	local halo: BasePart, shines: { Decal }, shaft: Beam, lower: Attachment
 	local door: Door?
 	local hush: ColorCorrectionEffect?
 	local built, hidden, looked = false, true, 0
@@ -228,6 +229,12 @@ local function start(event: any): Letter
 		spotlight.Transparency = 1
 		spotted = Fx.picture(spotlight, "NoticeSpot", Enum.NormalId.Top)
 		spotted.Transparency = 1
+		halo = Fx.part(cast, "Halo", V(1, 1, 0.05), WHITE)
+		halo.Transparency = 1
+		shines = { Fx.picture(halo, "NoticeHalo", Enum.NormalId.Front) }
+		shines[1].Transparency = 1
+		lower = Fx.spot(cast, place)
+		shaft = Fx.beam(cast, "NoticeShaft", Fx.spot(cast, place), lower, { LightInfluence = 0, LightEmission = 0.6, Segments = 1, Enabled = false })
 		pcall(function() -- through walls, for whoever is far away
 			local gui, line, rest, edge = Instance.new("BillboardGui"), Instance.new("TextLabel"), Instance.new("TextLabel"), Instance.new("UIStroke")
 			gui.Name, gui.Size, gui.AlwaysOnTop, gui.LightInfluence, gui.MaxDistance, gui.Enabled = "Notice", UDim2.fromOffset(150, 44), true, 0, 700, false
@@ -341,6 +348,16 @@ local function start(event: any): Letter
 			local jumps = if calm then t / lasts else (math.floor(t) + over(span(x, 0, 0.16), 1.4)) / lasts
 			Fx.set(hand, look * CF(0, 0, -0.1 * size) * A(0, 0, math.pi * 2 * math.min(1, jumps) - whirls + shakes * 2), scale * V(1, 1, 1), if bursts >= 1 then 1 else 0);
 			(lamp.Parent :: Attachment).WorldPosition = look.Position + look.LookVector * 1.6
+			local shows = (1 - bursts) * soft(span(t, STAMPS - 0.02, STAMPS + 0.25))
+			local wide = 2 * 3.5 * size * (1 + 0.04 * math.sin(t * 2.2) + 0.5 * beat) -- the rim of the clock lies at half of the picture
+			halo.CFrame, halo.Size = look * CF(0, 0, 0.16 * size) * A(0, 0, 0.05 * math.sin(t * 0.9)), V(wide, wide, 0.05)
+			shines[1].Transparency = 1 - 0.95 * shows
+			local head = shaft.Attachment0 :: Attachment
+			head.WorldPosition, lower.WorldPosition = look.Position - UP * 1.1 * size, place.Position + UP * 0.1
+			shaft.Width0, shaft.Width1 = 2.2 * size, broad + 3.5
+			shaft.Transparency, shaft.Enabled = NumberSequence.new(1 - 0.62 * shows), shows > 0.02
+			spotlight.Size, spotlight.CFrame = V(broad + 4, 0.05, broad + 4), CF(place.Position + UP * 0.17)
+			spotted.Transparency = 1 - 0.5 * shows
 			lamp.Brightness = (0.45 + 1.6 * beat + (if t < STAMPS + 0.4 and Fx.flashes() then 1.2 * (1 - span(t, STAMPS, STAMPS + 0.4)) else 0)) * Fx.dim() * (1 - bursts);
 			(drip.Parent :: Attachment).WorldPosition = look * V((roll(3, math.floor(t * 5)) - 0.5) * 2.4 * size, -1.75 * size, 0)
 			drip.Enabled, drip.Rate = not calm and t > STAMPS + 0.2, if lite then 1.5 else 3 + 7 * nervous
@@ -362,12 +379,13 @@ local function start(event: any): Letter
 				heard("NtStamp", look.Position, 1, 110)
 				if not calm then
 					drops(cast, look.Position, if lite then 7 else 20, 24, 0.8 * size)
-					Fx.throw(Fx.spot(cast, CF(place.Position + UP * 0.4)), "HugeDust", if lite then 3 else 7, { Color = Shock.floor(place.Position + UP, 3):Lerp(WHITE, 0.5), EmissionDirection = Enum.NormalId.Top, Speed = N(8, 17), SpreadAngle = Vector2.new(86, 86), Drag = 3.4, Lifetime = N(0.4, 0.8), Size = Fx.swell(0.5, 1.5, 1.7, 0.3) })
+					Fx.throw(Fx.spot(cast, CF(place.Position + UP * 0.4)), "HugeDust", if lite then 3 else 6, { Color = Shock.floor(place.Position + UP, 3):Lerp(WHITE, 0.5), EmissionDirection = Enum.NormalId.Top, Speed = N(15, 24), SpreadAngle = Vector2.new(88, 88), Drag = 4, Lifetime = N(0.3, 0.55), Size = Fx.swell(0.4, 1.1, 1.3, 0.2) })
 				end
 			end)
 		else
 			Fx.hide(clock)
 			Fx.hide(hand)
+			shines[1].Transparency, shaft.Enabled = 1, false
 			lamp.Brightness, drip.Enabled = 0, false
 			if sign then
 				sign.Enabled = false
@@ -405,7 +423,7 @@ local function start(event: any): Letter
 		end)
 		local ring = (broad + 5) * (if calm then 1 else over(span(s, 0.05, 0.35), 1))
 		spotlight.Size, spotlight.CFrame = V(math.max(0.1, ring), 0.05, math.max(0.1, ring)), CF((if lives then place.Position else feet) + UP * 0.17)
-		spotted.Transparency = 1 - 0.75 * soft(span(s, 0.05, 0.3)) * (1 - soft(span(s, GOES, GOES + 0.5)))
+		spotted.Transparency = 1 - 0.7 * soft(span(s, 0.05, 0.3)) * (1 - 0.75 * soft(span(s, OPENS, OPENS + 0.4))) * (1 - soft(span(s, GOES, GOES + 0.5)))
 
 		-- Whom it looks at: nobody, then whoever looks at it, then the door
 		local looks = flat(eye - feet, own.LookVector)
@@ -428,9 +446,9 @@ local function start(event: any): Letter
 			local goes = (at - feet):Dot(way) -- studs of its way
 			local into = span(goes, far - broad * 0.62 - 0.4, far - broad * 0.2)
 			Fx.Shown[body] = if s > GOES and into > 0 then { fill = Color3.fromHex("FFE9B8"), share = 0.9 * into, line = 0, hide = into >= 1 } else nil
-			local load_ = math.clamp(broad / 3.9, 0.7, 1.8)
+			local load_ = math.clamp(broad / 3.9, 0.7, 1.8) * 0.66
 			local drop = if calm then 0 else (1 - span(s, BOX - 0.3, BOX)) ^ 1
-			local carried = CF(at + UP * (high * 0.34 + 14 * drop * drop - 0.3 * catches * load_ + 0.1 * steps)) * facing * CF(0, 0, -(math.min(broad, 6) * 0.42 + 0.75 * load_)) * A(-0.14 * hangs + 0.5 * drop, 0, waves * 0.07 * math.sin(s * 9))
+			local carried = CF(at + UP * (0.72 * load_ + high * 0.1 + 14 * drop * drop - 0.3 * catches * load_ + 0.1 * steps)) * facing * CF(-math.min(broad, 6) * 0.24 * waves, 0, -(math.min(broad, 6) * 0.42 + 0.75 * load_)) * A(-0.14 * hangs + 0.5 * drop, 0, waves * 0.07 * math.sin(s * 9))
 			if s > BOX - 0.3 and into < 1 then
 				Fx.set(box, carried, V(load_, load_ * (1 - 0.2 * math.max(0, catches)), load_) * (if calm then soft(span(s, BOX - 0.3, BOX)) else 1), 0)
 			else

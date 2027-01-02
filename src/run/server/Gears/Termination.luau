@@ -1,6 +1,8 @@
 --!strict
 -- The notice of termination: a form, a name, and when the time is up the nearest monster of that name walks out through a door. Nobody dies.
 -- What it looks like is in src/run/client/GearFxNotice, and its times have to fit the ones here.
+local Players = game:GetService("Players")
+
 local Body = require(script.Parent.Parent.Body)
 local Grid = require(script.Parent.Parent.Creatures.Grid)
 local Reach = require(script.Parent.Reach)
@@ -15,16 +17,32 @@ local writers: { [Player]: { till: number, human: Humanoid? } } = {}
 local WRITES, SAFE = 2.4, 0.4 -- seconds somebody stands still and signs, and how much longer nothing hurts them
 local STEPS, PACE, FANS = 6, 6, 16 -- studs to the door, studs a second, and the directions that are tried for it
 
--- Where the door can stand: as straight ahead of it as there is room. In map space.
+-- Where the door can stand: behind it for whoever is nearest, so that they see it go, and a little aside where there is no room. In map space.
 local function out(a: any): ({ x: number, z: number }, number)
-	local look = a.model:GetPivot().LookVector
+	local at = a.model:GetPivot()
+	local look, gap = at.LookVector, 60
+	for _, player in Players:GetPlayers() do
+		local root = Body.root(player)
+		local delta = if root then (at.Position - root.Position) * Vector3.new(1, 0, 1) else nil
+		if delta and delta.Magnitude > 1 and delta.Magnitude < gap then
+			look, gap = delta.Unit, delta.Magnitude
+		end
+	end
 	local first, mind = math.atan2(look.Z, -look.X), a.mind
 	local floor = a.world and a.world.floor
+	local function open(way: { x: number, z: number }, far: number): boolean
+		for d = 1, far + 1 do -- a crate is low enough to look over it, and still in the way
+			if not Grid.open(floor, mind.x + way.x * d, mind.z + way.z * d) then
+				return false
+			end
+		end
+		return Grid.sees(floor, mind, { x = mind.x + way.x * (far + 1), z = mind.z + way.z * (far + 1) })
+	end
 	for _, far in { STEPS, 4.5, 3 } do
 		for i = 0, FANS - 1 do
 			local turn = first + math.ceil(i / 2) * (if i % 2 == 0 then 1 else -1) * 2 * math.pi / FANS
 			local way = { x = math.cos(turn), z = math.sin(turn) }
-			if not floor or Grid.sees(floor, mind, { x = mind.x + way.x * (far + 1), z = mind.z + way.z * (far + 1) }) then
+			if not floor or open(way, far) then
 				return way, far
 			end
 		end

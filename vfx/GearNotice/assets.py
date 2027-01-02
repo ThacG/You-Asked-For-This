@@ -135,3 +135,46 @@ m = smooth(r, .93, .80)*(.72+.28*smooth(r, .2, .8))
 c = np.broadcast_to(rgb("#d9c6ff"), (S, S, 3)).copy()
 c = c*(1-smooth(r, .70, .84)[..., None])+rgb("#a980ff")*smooth(r, .70, .84)[..., None]
 save(np.dstack([c, m*.8]), out/"NoticeSpot.png", (256, 256))
+
+# The light behind the clock, with two curls of steam from the wet ink -----------------------------------------------------------------------
+S = 1024
+yy, xx = np.mgrid[0:S, 0:S].astype(np.float32)
+x, y = (xx-S/2)/(S/2), (yy-S/2)/(S/2)
+r = np.hypot(x, y)
+R = .50                                                                                # where the rim of the clock lies
+glow = np.exp(-np.maximum(r-R, 0)/.13)*(r > R)*.75+(r <= R)*(.50+.26*smooth(r, .10, R))
+glow *= smooth(r, 1., .80)
+c = rgb("#efe6ff")*(1-smooth(r, .30, R+.03)[..., None])+rgb("#9d6bff")*smooth(r, .30, R+.03)[..., None]
+m = glow
+curl = Image.new("L", (S, S), 0)
+d = ImageDraw.Draw(curl)
+for side, (sx, sy, tall, turn) in ((1, (.46, -.22, .70, 1.)), (-1, (-.48, .18, .62, .8)), (1, (.30, -.42, .46, .7))):
+    for i in range(420):
+        u = i/419
+        a_ = u*2.1*np.pi*turn
+        px = sx+side*(.10*np.sin(a_*1.1)+.20*u)
+        py = sy-tall*u*.92
+        if u > .62:                                                                    # the end rolls itself up
+            k = (u-.62)/.38
+            b = k*1.75*np.pi
+            q = .15*(1-k*.72)
+            ox, oy = sx+side*(.10*np.sin(.62*2.1*np.pi*turn*1.1)+.20*.62), sy-tall*.62*.92
+            px, py = ox+side*(q*np.sin(b)), oy-.15+q*np.cos(b)
+        w = (.052*np.sin(np.pi*min(1, u*1.12+.04))**.7+.006)*S/2
+        X, Y = S/2+px*S/2, S/2+py*S/2
+        d.ellipse((X-w, Y-w, X+w, Y+w), fill=255)
+w = smooth(blur(curl, 7), .30, .62)*.62
+lit = smooth(blur(curl, 7)-np.roll(blur(curl, 12), (6, 8), (0, 1)), .0, .25)
+tone = rgb("#8a55f0")*(1-lit[..., None])+rgb("#d9c2ff")*lit[..., None]
+c = c*(1-w[..., None])+tone*w[..., None]
+m = np.maximum(m, w)
+save(np.dstack([c, m]), out/"NoticeHalo.png", (512, 512))
+
+# The cone of light under it, top to bottom --------------------------------------------------------------------------------------------------
+x = (xx/S-.5)*2
+v = yy/S
+q = np.random.default_rng(9)
+ray = sum(q.uniform(.3, 1)*np.cos(x*n+q.uniform(0, 6)) for n in (5, 9, 14, 23))
+ray = (ray-ray.min())/(ray.max()-ray.min())
+m = smooth(np.abs(x), 1., .55)*(.45+.55*ray)*((1-v)**.8*.85+.15)*smooth(v, 0, .05)
+save(np.dstack([np.broadcast_to(rgb("#e2d2ff"), (S, S, 3)), m*.8]), out/"NoticeShaft.png", (256, 256))

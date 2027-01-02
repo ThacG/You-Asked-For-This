@@ -103,11 +103,11 @@ local function torch(pieces: { Piece }, lamp: any): Torch?
 	return { lens = lens, eyes = eyes, light = light, cone = cone, spill = spill }
 end
 
-local function shine(lamp: Torch, mode: string, clock: number, dt: number, rage: boolean)
+local function shine(lamp: Torch, mode: string, clock: number, dt: number, rage: boolean, leaves: boolean)
 	local dizzy = mode == "Stunned" and math.noise(clock * 9, 3) > -0.1
 	local goal = if ATTACKS[mode] or rage then ANGRY elseif mode == "Scan" and clock % 0.24 < 0.12 then ANGRY else WARM -- not sure yet
 	local color = lamp.light.Color:Lerp(goal, 1 - math.exp(-12 * dt))
-	local film = Players.LocalPlayer:GetAttribute("GearFilm") == true -- the film of an ability has its own light
+	local film = Players.LocalPlayer:GetAttribute("GearFilm") == true or leaves -- the film of an ability has its own light, and whoever is let go hands in its torch
 	lamp.light.Color, lamp.light.Brightness, lamp.cone.Enabled = color, if dizzy or film then 0 else 5, not dizzy and not film
 	lamp.spill.Enabled = not film
 	lamp.cone.Color, lamp.lens.Color = ColorSequence.new(color), if dizzy then Color3.fromHex("3A342A") else color
@@ -1076,7 +1076,7 @@ local function draw(animal: Animal, dt: number)
 
 	if rig then
 		if animal.torch then
-			shine(animal.torch, mode, animal.clock, dt, animal.rage)
+			shine(animal.torch, mode, animal.clock, dt, animal.rage, animal.model:GetAttribute("Leaving") == true)
 		end
 		live(animal, last, feet, speed)
 		return
@@ -1084,7 +1084,7 @@ local function draw(animal: Animal, dt: number)
 	if animal.kind == "Dinosaur" then
 		warn(animal, feet)
 		if animal.torch then
-			shine(animal.torch, mode, animal.clock, dt, animal.rage)
+			shine(animal.torch, mode, animal.clock, dt, animal.rage, animal.model:GetAttribute("Leaving") == true)
 		end
 		shake(animal, last, world(placed.Head * CFrame.new(animal.art.joints.Head.at)), feet)
 		if mode == "Stalk" and animal.clock > animal.breath then

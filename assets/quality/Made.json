@@ -1898,5 +1898,27 @@
   "before": [
    9.1
   ]
+ },
+ "effect/GearNotice": {
+  "kind": "effect",
+  "by": "Claude Code",
+  "picture": "Concept_Effect_GearNotice_A.png",
+  "faults": [
+   "while it waves, the box covers the lower half of a small monster and its face"
+  ],
+  "shots": [
+   "assets/previews/Effect_GearNotice_1.jpg",
+   "assets/previews/Effect_GearNotice_2.jpg",
+   "assets/previews/Effect_GearNotice_3.jpg"
+  ],
+  "on": "2027-01-02",
+  "marks": {
+   "match": 9.1,
+   "story": 9.5,
+   "timing": 9.0,
+   "readable": 9.1,
+   "clean": 8.9
+  },
+  "before": []
  }
 }
