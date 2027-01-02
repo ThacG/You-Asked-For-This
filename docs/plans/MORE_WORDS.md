@@ -689,7 +689,7 @@ Width, depth and height in studs. Three rows on the sheet.
 
 ## Zoo in detail
 
-**State:** rules, map, server and screen are written and tested without Studio. Different from this text: ten yards stand around the aviary, the kitchen and the treasure are two of them, its openings are 16 wide, the staff doors are at the side, and the ticket booth is called ZooBooth. New pieces are ZooWall, ZooWallHalf, ZooStaffDoor, ZooTrack and HabitatSign. **Models:** all 32 are built and rated. Three sizes changed in scripts/blender/zoo/solids.py and reach the game with `python scripts/open_pieces.py`: the lookout is 33 high so that people fit under its roof, the tyre hangs on 12 studs of rope, and the lever is measured without its arm. The arm the tyre hangs on ends 9 in front of the middle of the hut, so Zoo.Tyre.v should be 22 instead of 17.
+**State:** finished on 2 January 2027, map rated 8.7 in Studio with one player, held back until its models are uploaded. Different from this text: ten yards stand around the aviary, the kitchen and the treasure are two of them, its openings are 16 wide, the staff doors are at the side, and the ticket booth is called ZooBooth. New pieces are ZooWall, ZooWallHalf, ZooStaffDoor, ZooTrack and HabitatSign. **Models:** all 32 are built and rated. Three sizes changed in scripts/blender/zoo/solids.py and reach the game with `python scripts/open_pieces.py`: the lookout is 33 high so that people fit under its roof, the tyre hangs on 12 studs of rope, and the lever is measured without its arm. The arm the tyre hangs on ends 9 in front of the middle of the hut, so Zoo.Tyre.v should be 22 instead of 17.
 
 **The feeling:** the visitors are gone, the animals are awake, and every one of them has an opinion about you. Nothing behind a gate is dangerous. What hunts you is outside.
 
@@ -792,7 +792,7 @@ Typed as cruise ship, cruise, ship, boat, ocean liner, ferry, yacht or titanic. 
 
 ### How it is to be built
 
-**State on 2 January 2027:** rules, map, server and screen are written and tested without Studio. Nothing was seen in Studio. It is held back in `Unfinished.luau`. All 36 models are built and rated 8.4 to 9.3 (scripts/blender/cruise, `go.py --check`). The pictures for walls, floor and ceiling are drawn, not rated (scripts/materials/cruise.py). None of it is uploaded. The flights of the grand stairs are curved, in the model and in the solids, both from `Cruise.flight`. People ride on the wide ring of the chandelier. The rules are in shared/Cruise, the sizes and moving pieces of all models in shared/ShipPieces, the map in Backrooms/Ship and Maps/ShipHall, the server in CruiseActs, the screen in CruiseController.
+**State on 2 January 2027:** finished, map rated 8.8 in Studio with one player. It is held back in `Unfinished.luau` until its models are uploaded. All 36 models are built and rated 8.4 to 9.3 (scripts/blender/cruise, `go.py --check`). The pictures for walls, floor and ceiling are drawn, not rated (scripts/materials/cruise.py). None of it is uploaded. 12 of its 19 sounds pass, seven are used at their limit. The flights of the grand stairs are curved, in the model and in the solids, both from `Cruise.flight`. People ride on the wide ring of the chandelier. The rules are in shared/Cruise, the sizes and moving pieces of all models in shared/ShipPieces, the map in Backrooms/Ship and Maps/ShipHall, the server in CruiseActs, the screen in CruiseController.
 
 Different from this text:
 

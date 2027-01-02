@@ -13,7 +13,7 @@ function StateService.Init()
 	StateService.Request.Name, StateService.Request.Parent = "Request", folder
 	StateService.Look = Instance.new("UnreliableRemoteEvent") -- only used while something hunts that stops when it is looked at
 	StateService.Look.Name, StateService.Look.Parent = "Look", folder
-	StateService.Steer = Instance.new("UnreliableRemoteEvent") -- the driver of the tractor: -1 left to 1 right, or "Off", see FarmActs
+	StateService.Steer = Instance.new("UnreliableRemoteEvent") -- whoever drives the tractor or the rover: steering -1 left to 1 right, gas -1 back to 1 ahead and the number of the message. Or "Horn", or "Off" from any seat. See FarmActs and MoonActs
 	StateService.Steer.Name, StateService.Steer.Parent = "Steer", folder
 	StateService.Vine = Instance.new("RemoteEvent") -- "Grab" with the number of a vine, or "Drop". Back comes "No", see JungleActs
 	StateService.Vine.Name, StateService.Vine.Parent = "Vine", folder

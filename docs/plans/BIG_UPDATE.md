@@ -31,20 +31,20 @@ Thac's list of 2 January 2027, after playing the newest version. It replaces the
 | **Added on 2 January** | | | |
 | 21 | The tornado looks like a problem, not like a monster. Give it an identity, such as a face | It has a small face on a band (StormController), which nobody notices. Needs a new picture, rated, before anything is built | Done: new character with a face, seen in Studio. Its index picture has to be drawn again |
 | 22 | The chocolate river of Candyland carries players and items. The rivers of all other maps do nothing | Every place with flowing water or lava has to be looked at one by one. Still water stays still | Done: forest, jungle and underwater currents carry people and items. Forest and jungle seen in Studio, underwater not yet |
-| 23 | Things you walk or fall through: the stairs to the second storey of a house, roofs of some houses. Forest, jungle or moon, Thac is not sure. Check collisions thoroughly, on every map | Not looked into. Needs a check that goes over every model of every place, so that it cannot come back | Every place is checked by a test. Three stairs rebuilt and climbed in Studio. Some other houses still have to be walked |
+| 23 | Things you walk or fall through: the stairs to the second storey of a house, roofs of some houses. Forest, jungle or moon, Thac is not sure. Check collisions thoroughly, on every map | Not looked into. Needs a check that goes over every model of every place, so that it cannot come back | Done by test: every place compares models with solid parts and walks the stairs, and hunters have to reach or wait for somebody on every floor. Stairs of ranger tower, lifeguard station and research hut rebuilt. Some houses still have to be walked in Studio |
 | 24 | Lava hurts for as long as somebody stands in it. It no longer moves them away. Seen in the volcano | Found in the code: 20 health and a jump to the shore (VolcanoActs). Everything else that puts people somewhere else when they touch something has to be looked at too | Done, measured in Studio: 14 health a second, nobody is moved |
 | 25 | Thac gets lost a lot. Finding the way has to be easier | A compass strip below the clock, signs along the way home in every building and at the crossings of the city, a soft light over the capsule outdoors. See [game rules](../GAME_RULES.md#finding-the-way) | The signs and the light are done and seen in Studio. The compass is bought in the shop in four levels, because Thac does not want it as something everybody has |
-| 28 | Monsters find a way to whoever they hunt, instead of pressing against a wall | On floors joined by stairs they do. In single houses, towers and on roofs they are planned on the ground only and wait below, see [upper floors](DECKS.md) | Works: a zombie followed through a door, up the stairs and onto a roof in Studio. Other houses, big groups and time to come back down are in work |
+| 28 | Monsters find a way to whoever they hunt, instead of pressing against a wall | On floors joined by stairs they did. In single houses, towers and on roofs they were planned on the ground only and waited below, see [upper floors](DECKS.md) | Done, rule tests in every place. Doors, stairs, upper floors and roofs, two at most at once. Tall ones wait outside or walk round. Searches pause and share 3 ms a step of the server. A zombie followed up the stairs and onto a roof in Studio. Big groups in Studio and two players still open. Houses are no longer safe from monsters of a person's size |
 | **New** | | | |
 | 14 | [The red pen](#14-the-red-pen) | Picked by Thac, designed by Claude Code | Done, written with in Studio by one player, looked at on a phone. Model and sounds finished |
 | 15 | [Secret word pairs](#15-secret-word-pairs) | Picked by Thac, designed by Claude Code | Rules and code done, rule tests. Three pictures missing, none played in Studio |
 | 16 | [The excuse form](#16-the-excuse-form) | Picked by Thac, who set the rules: one for the crew, once per run, a good one lets them go on | Done, played in Studio with an answer from the AI, sounds made |
 | 17 | [The target writes a review](#17-the-target-writes-a-review) | Picked by Thac, designed by Claude Code. Numbers are proposals | Done, seen in Studio, sounds made |
-| 18 | [Items, abilities and what levels unlock](#18-items-abilities-and-levels) | Asked for by Thac, designed by Claude Code. Numbers are proposals | System and first four done, seen in Studio and rated. Glue bottle, paper storm, desk fan and swap shift are built, their effects still have to be rated. Inflatable boss and letter opener in work, ten only designed |
+| 18 | [Items, abilities and what levels unlock](#18-items-abilities-and-levels) | Asked for by Thac, designed by Claude Code. Numbers are proposals | Ten of twenty built with rules, tests, models and effects. Bubble wrap, stapler, Overtime and the stamp seen in Studio, effects rated 8.6 to 9.1. The effects of glue bottle, desk fan, paper storm, swap shift, inflatable boss and letter opener still have to be rated. Emergency slide and revolving doors in work, eight only designed |
 | 26 | More in the shop, and cosmetics that unlock by level like items and abilities | Asked for by Thac, see [section 18](#18-items-abilities-and-levels) | 40 looks by level, a better compass and ten decorations built with their models. Looks and decorations not yet seen in Studio |
-| 19 | [Huge monsters](#19-huge-monsters) | Asked for by Thac: the kaiju is nearly alone | All ten have rules. Nine have models, the sky whale's is in work. Effects done for the first seven, in work for centipede, volcano and whale. Nothing released yet |
+| 19 | [Huge monsters](#19-huge-monsters) | Asked for by Thac: the kaiju is nearly alone | All ten have rules, tests, models (9.0 or 9.1) and effects. Nine effects rated 8.6 to 9.0, the stone colossus is being rated. Held back until the models and sound pack 14 are uploaded. Frame rate, two players and indoors still have to be measured |
 | 27 | [More modes](#27-more-modes): Quick shift, Monster shift and Story | Picked by Thac on 2 January, designed by Claude Code | Quick shift and Monster shift done with one player, both need two. Story: all ten chapters built and played by one player, not rated yet |
-| 20 | [New words](#20-new-words-without-an-end) | When nothing else is open, until `/stop` | Zoo: map rated 8.7, waits for its uploads. Cruise ship: map, 36 models and sounds done, last look in Studio before its rating |
+| 20 | [New words](#20-new-words-without-an-end) | When nothing else is open, until `/stop` | Zoo finished, map 8.7. Cruise ship finished, map 8.8. Both held back, they wait for their uploads and were played by one player. Theme park: rules are being written |
 
 ## 14. The red pen
 
@@ -282,9 +282,9 @@ Not decided: a fifth blank with a rule (NOBODY MAY ___), things of lost crews th
 
 They go on with point 20, when everything else is done.
 
-- **Zoo:** rules and map exist, 8 of 32 models are built, none is rated. Thac allowed exporting and checking the eight animals again on 2 January, with the strict size check.
-- **Cruise ship:** pictures, six items and a [building plan](MORE_WORDS.md#cruise-ship-in-detail).
-- **Theme park and western town:** an idea and one picture each.
+- **Zoo and cruise ship:** finished on 2 January 2027, they wait for their uploads.
+- **Theme park:** rules are being written.
+- **Western town:** an idea and one picture.
 
 ## Extras
 
@@ -292,4 +292,6 @@ Secrets, so there are no details here: this repository is public. The plan is on
 
 ## Waiting for Thac
 
-Filled while the run is going: releases to publish, sound packs to upload, questions.
+- Say whether the three files of 1 January (Tutorial, Capsule Run, Lobby) are published, see [tester release](../TESTER_RELEASE.md). Then the servers are restarted
+- Upload sound pack 14, once it is made from the sounds of rounds 2 to 5, and send its number
+- Play together: Monster shift, Quick shift and the red pen need two real players
