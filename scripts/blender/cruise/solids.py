@@ -9,7 +9,7 @@ HERE = Path(__file__).resolve().parent
 SHEET, WIDE = "Concept_Cruise_Models1.png", "Concept_Cruise_A.png"
 # name, width, depth, height, triangle limit, how it breaks, material, colour, piece of the picture, turn it is seen at there
 rows = """
-ShipStairs 50 30 19 20000 Fixed Wood 7A3A26 4 6 292 190 0
+ShipStairs 54 30 19 20000 Fixed Wood 7A3A26 4 6 292 190 0
 ShipChandelier 20 20 18 8000 Fixed Glass F2D9A0 300 0 496 196 0
 BuffetTable 26 6 8 8000 Firm Cloth F4EFE2 510 44 778 180 0
 ShowStage 34 16 16 8000 Firm Wood 8E2F33 786 2 1050 190 0
@@ -27,7 +27,7 @@ ShipCrate 8 8 8 1500 Firm Wood A8743C 34 556 242 716 -30
 SuitcasePair 5 3 5 1500 Light Cloth 7C4A32 288 566 510 714 24
 ShipWasher 6 5 7 1500 Firm Metal DDE3E0 556 548 726 714 -18
 TowelSwans 6 4 6 1500 Light Cloth F7F4EA 782 548 1020 712 0
-ShipColumn 3 3 18 1500 Fixed Wood 8A4A2E 780 195 822 436 0
+ShipColumn 3 3 18 1500 Fixed Wood DECDAA 780 195 822 436 0
 DumbWaiter 6 3 9 1500 Fixed Metal B8BCC0 1152 286 1240 372 20
 SunPool 26 26 2.4 3000 Fixed Stone D9D2BE 255 96 504 192 0
 ShipSafe 7 6 8 3000 Fixed Metal 3E4A57 1080 378 1254 552 -12
@@ -62,11 +62,27 @@ def st(x, y, z, w, h, d, tx=0, tz=0):
     return [x, -z, y, w, d, h] + ([tx, -tz] if tx or tz else [])
 
 
+DEEP, FOOT, ARM, BEND, ACROSS = 30., 15.6, 16., 18.39, 12.            # Cruise.Stairs
+
+
+def flight(far):
+    """Cruise.flight: where a flight runs so far in front of its top. Its middle, and half its width along the steps."""
+    t, back = 1 - min(max(far / DEEP, 0), 1), BEND - (ARM - FOOT)
+    return FOOT + BEND * t - back * t * t, ACROSS / 2 * math.sqrt(1 + ((BEND - 2 * back * t) / DEEP) ** 2)
+
+
 def stairs():
-    out = []
+    out, n = [], 12
+    deep = DEEP / n
     for s in (-1, 1):
-        out.append(st(s * 18.5, 8.91, 0, 12, 1, math.hypot(30, 19), math.degrees(math.atan(19 / 30))))
-        out += [st(s * 18.5, 19 * (5 - i) / 10, -15 + (i - .5) * 6, 12, 19 * (5 - i) / 5, 6) for i in range(1, 5)]
+        for i in range(n):
+            far = (i + .5) * deep
+            m, h = flight(far)
+            out.append(st(s * m, 19 - 19 * far / 30 - .59, far - 15, h * 2 + .6, 1, math.hypot(1, 19 / 30) * deep + .1, math.degrees(math.atan(19 / 30))))
+        for i in range(1, n // 2):
+            m, h = flight((i * 2 - 1) * deep)
+            high = 19 * (1 - i * 2 / n)
+            out.append(st(s * m, high / 2, (i * 2 - 1) * deep - 15, h * 2, high, deep * 2))
         out.append(st(s * 6.8, 1.9, 0, 1, 3.8, 28))
     return out + [st(0, 1.9, -13.5, 14.6, 3.8, 1)]
 
@@ -89,8 +105,8 @@ BOX = {
 SLOPE = 19 / 30
 FREE = {
     # over the steps of both flights, room for somebody who walks up, and the hatch in the middle
-    "ShipStairs": [((s * 18.5 - 4.9, s * 18.5 + 4.9), (y, y + 2), ((y + 2 + 15) * SLOPE + .9, 24)) for s in (-1, 1) for y in range(-14, 14, 2)] + [((-5.9, 5.9), (-14.5, 12.8), (.1, 15))]
-        + [((s * 30 - 4.45, s * 30 + 4.45), (-40, 40), (0, 30)) for s in (-1, 1)] + [((-40, 40), (s * 30 - 14.45, s * 30 + 14.45), (0, 30)) for s in (-1, 1)],
+    "ShipStairs": [((s * flight(14 - y)[0] - 4.2, s * flight(14 - y)[0] + 4.2), (y, y + 2), ((y + 2 + 15) * SLOPE + .9, 24)) for s in (-1, 1) for y in range(-14, 14, 2)] + [((-5.9, 5.9), (-14.5, 12.8), (.1, 15))]
+        + [((s * 32 - 4.45, s * 32 + 4.45), (-40, 40), (0, 30)) for s in (-1, 1)] + [((-40, 40), (s * 30 - 14.45, s * 30 + 14.45), (0, 30)) for s in (-1, 1)],
     "ShowStage": [((-10.8, 10.8), (-7, 5.2), (2.15, 9.6))],
     "SunPool": [((-10.3, 10.3), (-10.3, 10.3), (.5, 3))],
 }

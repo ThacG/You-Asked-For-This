@@ -28,8 +28,25 @@ return function(maze: any, theatre: any): string
 	check("decks lie as far apart as the rules say", Styles.List.Cruise.high + 2 == Cruise.Lift)
 	check("three floors", Places.Floors.Cruise == 3)
 	local total, built = 0, 0
-	for seed = 1, 4 do
-		local flat = seed == 4 -- the last one for something that is too big for a ceiling
+	for seed = 1, 5 do
+		local flat, dressed = seed == 4, seed == 5 -- one for something that is too big for a ceiling, and the last one with its models
+		if dressed then
+			local set = here.make("Folder", "CruisePieces", here.replicated)
+			for kind in here.load("src/run/shared/ShipPieces.luau") do
+				local names = { kind }
+				for _, one in here.load("src/run/shared/Furniture.luau").List[kind].moving or {} do
+					table.insert(names, one[1])
+				end
+				for _, name in names do
+					if not set:FindFirstChild(name) and kind ~= "ShipVoid" and kind ~= "ShipHatch" then
+						local part = here.make("Part", name, set)
+						part.Size, part.CanCollide = V.one, false
+						part:SetAttribute("Centre", V.new(1, 2, 0))
+						part:SetAttribute("Surface", "Body")
+					end
+				end
+			end
+		end
 		local map = Rooms.Build(here.CFrame.new(0, 10, 0), seed, if flat then { flat = true } else nil, "Cruise")
 		built += 1
 		local net = map.plan.ship
@@ -99,7 +116,7 @@ return function(maze: any, theatre: any): string
 			for _, aside in { -4, 0, 4 } do
 				local before = 0
 				for v = 46, 4, -1 do
-					local x, z = ShipHall.at(net, side * Cruise.Stairs.arm + aside, v)
+					local x, z = ShipHall.at(net, side * (Cruise.flight(v - 10) + aside), v)
 					local y = under(x, before + 3, z)
 					check("the grand stairs have no gap and no step too high", y and y - before < 1.2 and y - before > -0.3, `seed {seed} {side} {aside} {v}: {y} after {before}`)
 					if y then
@@ -109,6 +126,15 @@ return function(maze: any, theatre: any): string
 						check("free over the stairs", not hit(x, y + 2, z) and not hit(x, y + 5, z), `seed {seed} {v}: {(hit(x, y + 5, z) or {}).name}`)
 						before = y
 					end
+				end
+				for far = 1, 29 do -- the railings stand on both sides of it
+					local middle, half = Cruise.flight(far)
+					local stopped = false
+					for off = -0.8, 0.8, 0.2 do
+						local x, z = ShipHall.at(net, side * (middle + (if aside < 0 then -half else half) + off), 10 + far)
+						stopped = stopped or hit(x, 19 - 19 * far / 30 + 2, z) ~= nil
+					end
+					check("a railing along the grand stairs", stopped, `seed {seed} {side} {aside} {far}`)
 				end
 				check("they end on the gallery", math.abs(before - 18.9) < 0.1, tostring(before))
 			end
@@ -175,7 +201,7 @@ return function(maze: any, theatre: any): string
 			check("one roof over the ballroom, and it is found from below", map.over(net.hall.x, net.hall.z) == net.hall.z + 800)
 		end
 		check("all that can be used is there", map.ship.safe and #map.ship.domes == 6 and #map.ship.holes >= 4 and map.ship.guest and map.ship.stage and #map.ship.pumps == (if flat then 0 else 2), `{#map.ship.domes} {#map.ship.pumps}`)
-		check("the whale of this hall is its chandelier", map.whale and map.whale.kind == "ShipChandelier" and map.whale.high > 15)
+		check("the whale of this hall is its chandelier", map.whale and map.whale.kind == "ShipChandelier" and map.whale.high > 10)
 
 		-- The chandelier and whoever stands on it never touch anything.
 		for offset = -Cruise.Light.wide, Cruise.Light.wide, 3 do
@@ -193,6 +219,22 @@ return function(maze: any, theatre: any): string
 					check("nothing in front of the capsule", not hit(x, y, z), `{hit(x, y, z) and hit(x, y, z).name}`)
 				end
 			end
+		end
+		if dressed then -- what moves is there, and the blocks that only stop people are not seen
+			local seen: { [string]: number } = {}
+			for _, part in map.folder:GetDescendants() do
+				if part:IsA("BasePart") then
+					seen[part.Name] = (seen[part.Name] or 0) + 1
+					if part.Name == "BuffetJelly" then
+						check("the jelly of the model trembles too", part:HasTag("ShipJelly"))
+					end
+					check("the railings of the stairs are the model's", part.Name ~= "Rail" or part.Position.Y < 9 or math.abs(-part.Position.X - net.hall.x) > 31 or math.abs(part.Position.Z - net.hall.z) > 31 or part.Transparency == 1, `{part.Position}`)
+				end
+			end
+			for _, name in { "ShipWheel", "ShipLever", "EnginePiston", "EngineCrank", "PumpHandle", "StageDrums", "StageSax", "StageBass", "BuffetJelly", "CabinLeaf", "SafeDoor", "DomeLid", "PortholeGlass", "BrassRail" } do
+				check("every moving part is on board", seen[name], name)
+			end
+			check("two levers and three pistons", seen.ShipLever == 2 * (seen.ShipWheel or 0) and seen.EnginePiston == 3 * (seen.EngineCrank or 0), `{seen.ShipLever} {seen.EnginePiston}`)
 		end
 		local home = map.gate(map.folder, map.plan.shifts[1].wall)
 		check("a door fills its opening", home:FindFirstChild("Stop") and math.max(home.Stop.Size.X, home.Stop.Size.Z) == math.max(map.plan.shifts[1].wall.w, map.plan.shifts[1].wall.d))

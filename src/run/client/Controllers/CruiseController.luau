@@ -34,7 +34,7 @@ local OPEN = 15 -- studs over the floor of the capsule: from here on one sees th
 local STUCK = { "Hidden", "Swallowed", "Frozen", "Flight", "Whirled", "Detention", "Pawed", "Bubble", "Pillowed", "Turtle", "Sheltered" }
 
 type Mine = { seat: number, since: number, sure: boolean }
-type Moving = { part: BasePart, at: CFrame, turn: number }
+type Moving = { part: BasePart, at: CFrame, turn: number, arm: CFrame? } -- arm: from where a model turns, its anchor, to the middle of its part
 
 local me = Players.LocalPlayer
 local CruiseController = {}
@@ -335,9 +335,20 @@ local function pointing(t: number, eye: Vector3, calm: boolean)
 	end
 end
 
+-- A part that turns around the anchor of its model and not around its own middle. at: where that anchor is.
+local function hinged(part: BasePart): Moving
+	local centre = part:GetAttribute("Centre")
+	local arm = if typeof(centre) == "Vector3" then CFrame.new(centre) else CFrame.identity
+	return { part = part, at = part.CFrame * arm:Inverse(), turn = 0, arm = arm }
+end
+
+local function broken(part: BasePart): boolean -- then it flies about with the rest of its piece
+	return part.Parent == nil or part.Parent:GetAttribute("Broken") ~= nil
+end
+
 local function jelly(item: Instance)
 	if item:IsA("BasePart") then
-		jellies[item] = jellies[item] or { part = item, at = item.CFrame, turn = 0 }
+		jellies[item] = jellies[item] or hinged(item)
 	end
 end
 
@@ -345,10 +356,10 @@ local function wobble(t: number, eye: Vector3, calm: boolean)
 	local what = Cruise.now(t)
 	for _, one in jellies do
 		local shakes = what ~= nil and not calm and (one.at.Position - eye).Magnitude < 90
-		if shakes or one.turn ~= 0 then
+		if (shakes or one.turn ~= 0) and not broken(one.part) then
 			one.turn = if shakes then 1 else 0
 			local much = if not shakes then 0 elseif what == "Warn" then 0.07 else 0.16
-			one.part.CFrame = one.at * CFrame.Angles(math.sin(t * 23) * much, 0, math.cos(t * 19) * much)
+			one.part.CFrame = one.at * CFrame.Angles(math.sin(t * 23) * much, 0, math.cos(t * 19) * much) * (one.arm or CFrame.identity)
 		end
 	end
 end
@@ -414,7 +425,9 @@ local function rolling(dt: number)
 		one.door = math.min(1, one.door + dt * 1.4)
 		for _, piece in one.parts do
 			if piece.part.Name == "SafeDoor" then
-				piece.part.CFrame = one.pivot * piece.at * CFrame.Angles(0, -1.9 * one.door, 0)
+				local centre = piece.part:GetAttribute("Centre")
+				local arm = if typeof(centre) == "Vector3" then CFrame.new(centre) else CFrame.identity
+				piece.part.CFrame = one.pivot * piece.at * arm:Inverse() * CFrame.Angles(0, -1.9 * one.door, 0) * arm
 			end
 		end
 	end
@@ -554,10 +567,10 @@ local function carried()
 	end
 end
 
-local NAMES = { ShipWheel = true, PumpHandle = true, EnginePiston = true, EngineCrank = true, StageDrums = true, StageSax = true, StageBass = true, CabinLeaf = true } :: { [string]: boolean }
+local NAMES = { ShipWheel = true, ShipLever = true, PumpHandle = true, EnginePiston = true, EngineCrank = true, StageDrums = true, StageSax = true, StageBass = true, CabinLeaf = true } :: { [string]: boolean }
 local function machine(item: Instance) -- pieces of the finished models that move
 	if item:IsA("BasePart") and NAMES[item.Name] and not machines[item] then
-		machines[item] = { part = item, at = item.CFrame, turn = 0 }
+		machines[item] = hinged(item)
 	end
 end
 
@@ -579,33 +592,37 @@ local function working(t: number, dt: number, eye: Vector3, calm: boolean)
 	end
 	local plays = stage and stage:GetAttribute("Band") and not calm
 	for part, one in machines do
-		if not part.Parent or not part.Anchored then
+		if broken(part) or not part.Anchored then
 			machines[part] = nil
 			continue
 		elseif (one.at.Position - eye).Magnitude > FAR then
 			continue
 		end
-		local name = part.Name
+		local name, way = part.Name, CFrame.identity
 		if name == "ShipWheel" then
 			one.turn += (wheel * 3 - one.turn) * math.min(1, dt * 3)
-			part.CFrame = one.at * CFrame.Angles(0, 0, one.turn)
+			way = CFrame.Angles(0, 0, one.turn)
+		elseif name == "ShipLever" then -- a new order for the engine with every turn of the wheel, and it hums a little
+			one.turn += (math.sin(wheel * 2.1) * 0.45 - one.turn) * math.min(1, dt * 4)
+			way = CFrame.new(0, 1, 0) * CFrame.Angles(one.turn + (if calm then 0 else math.sin(t * 31) * 0.012), 0, 0) * CFrame.new(0, -1, 0)
 		elseif name == "PumpHandle" then
 			local busy = false
 			for _, at in pumps do
 				busy = busy or (at - one.at.Position).Magnitude < 8
 			end
-			part.CFrame = one.at * CFrame.Angles(0, 0, if busy then math.sin(t * 7) * 0.3 else 0)
+			way = CFrame.Angles(0, 0, if busy then math.sin(t * 7) * 0.3 else 0)
 		elseif name == "EnginePiston" then
-			part.CFrame = one.at * CFrame.new(0, math.sin(t * 2.4 + one.at.Position.X + one.at.Position.Z) * 1.2, 0)
+			way = CFrame.new(0, math.sin(t * 2.4 + one.at.Position.X + one.at.Position.Z) * 1.2, 0)
 		elseif name == "EngineCrank" then
-			part.CFrame = one.at * CFrame.Angles(0, 0, t * 2.4 % (math.pi * 2))
+			way = CFrame.Angles(0, 0, t * 2.4 % (math.pi * 2))
 		elseif name == "CabinLeaf" then
 			local opens = guest and guest:IsA("Model") and guest.PrimaryPart and guest.PrimaryPart:GetAttribute("Opens") and part:IsDescendantOf(guest)
 			one.turn += ((if opens then 1 else 0) - one.turn) * math.min(1, dt * 4)
-			part.CFrame = one.at * CFrame.Angles(0, -1.2 * one.turn, 0)
+			way = CFrame.Angles(0, -1.2 * one.turn, 0)
 		else -- the instruments play by themselves
-			part.CFrame = one.at * CFrame.new(0, if plays then math.abs(math.sin(t * 5 + #name)) * 0.25 else 0, 0)
+			way = CFrame.new(0, if plays then math.abs(math.sin(t * 5 + #name)) * 0.25 else 0, 0)
 		end
+		part.CFrame = one.at * way * (one.arm or CFrame.identity)
 	end
 	if stage and stage:IsA("BasePart") and stage:GetAttribute("Band") and t > notes and (stage.Position - eye).Magnitude < 90 then
 		local loud = ((stage:GetAttribute("Encore") or 0) :: number) > clock()

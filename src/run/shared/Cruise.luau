@@ -26,7 +26,19 @@ Cruise.Lift = 19 -- from one deck to the next in the world
 Cruise.Hall = 80 -- the ballroom is as wide as it is deep
 Cruise.Tall = 46
 Cruise.Ring = 10 -- how wide the gallery is
-Cruise.Stairs = { wide = 50, deep = 30, arm = 18.5, across = 12 } -- arm: from the middle to the middle of one flight. Their top touches the gallery
+-- The grand stairs: two flights that swing out and back in again. foot and arm: from the middle to the middle of one flight, down here and where
+-- its top touches the gallery. bend: how hard it swings out. across: how wide a flight is, measured straight across it.
+Cruise.Stairs = { wide = 54, deep = 30, foot = 15.6, arm = 16, bend = 18.39, across = 12 }
+
+-- Where a flight runs so far in front of its top: its middle, and half its width along the steps. The steps are straight, so its height only
+-- follows from how far.
+function Cruise.flight(far: number): (number, number)
+	local row = Cruise.Stairs
+	local t, back = 1 - math.clamp(far / row.deep, 0, 1), row.bend - (row.arm - row.foot)
+	local slant = (row.bend - 2 * back * t) / row.deep
+	return row.foot + row.bend * t - back * t * t, row.across / 2 * math.sqrt(1 + slant * slant)
+end
+
 Cruise.Hatch = { w = 12, from = 12, to = 38 } -- v from the back wall. The way down starts at `to` and ends at `from`
 
 -- The swell ------------------------------------------------------------------------------------------------------------
@@ -148,8 +160,8 @@ Cruise.Horn = { hold = 0.8, reach = 8, lasts = 10, again = 90, loud = 1400, othe
 -- The chandelier ------------------------------------------------------------------------------------------------------
 
 -- It hangs from the top of the ballroom and swings across the ship. wide: how far out. ring: where people stand, from its middle. floor:
--- how high the ring is over the ballroom. period: seconds there and back. fade: until it hangs nearly still again.
-Cruise.Light = { wide = 21, rest = 1.5, ring = 8, floor = 22.5, period = 6, fade = 16, seats = 4, reach = 11, hurl = 24, again = 1, late = 1.5 }
+-- how high the ring is over the ballroom. hangs: from the ring up to the top of the model. period: seconds there and back. fade: until it hangs nearly still again.
+Cruise.Light = { wide = 21, rest = 1.5, ring = 8, floor = 22.5, hangs = 7.4, period = 6, fade = 16, seats = 4, reach = 11, hurl = 24, again = 1, late = 1.5 }
 
 -- How far across it is. since: as for Cruise.now. side: of the last swell, whose number Cruise.now gives while it leans.
 function Cruise.swing(since: number, side: number): number

@@ -6,27 +6,34 @@
 --            CruiseController moves them and says around which axis
 --   built    only a place in the plan. Maps/ShipHall builds it
 -- The anchor of every model is the middle of its foot, except ShipChandelier, which hangs from its top.
+local Cruise = require(script.Parent.Cruise)
+
 local pieces: { [string]: any } = {}
 
 local function row(kind: string, w: number, d: number, h: number, class: string, made: string, color: string, solids: { { number } }?, moving: { { any } }?)
 	pieces[kind] = { w = w, d = d, h = h, class = class, made = made, color = color, solids = solids or { { 0, h / 2, 0, w, h, d } }, moving = moving }
 end
 
-do -- two flights that rise towards the back and meet the gallery, and between them the way down into the hold, which ShipHall builds
+do -- two curved flights that rise towards the back and meet the gallery, in strips that all lie in one slope, and between them the way down into the hold, which ShipHall builds
 	local solids: { { number } } = {}
-	local tilt = math.deg(math.atan(19 / 30))
+	local tilt, strips = math.deg(math.atan(19 / 30)), 12
+	local deep = 30 / strips
 	for _, side in { -1, 1 } do
-		table.insert(solids, { side * 18.5, 8.91, 0, 12, 1, math.sqrt(30 ^ 2 + 19 ^ 2), tilt })
-		for i = 1, 5 do -- closed underneath, so that nobody gets stuck there
-			local high = 19 * (5 - i) / 5
+		for i = 1, strips do
+			local far = (i - 0.5) * deep
+			local middle, half = Cruise.flight(far)
+			table.insert(solids, { side * middle, 19 - 19 * far / 30 - 0.59, far - 15, half * 2 + 0.6, 1, math.sqrt(1 + (19 / 30) ^ 2) * deep + 0.1, tilt })
+		end
+		for i = 1, strips / 2 do -- closed underneath, so that nobody gets stuck there
+			local high, middle, half = 19 * (1 - i * 2 / strips), Cruise.flight((i * 2 - 1) * deep)
 			if high > 1 then
-				table.insert(solids, { side * 18.5, high / 2, -15 + (i - 0.5) * 6, 12, high, 6 })
+				table.insert(solids, { side * middle, high / 2, (i * 2 - 1) * deep - 15, half * 2, high, deep * 2 })
 			end
 		end
 		table.insert(solids, { side * 6.8, 1.9, 0, 1, 3.8, 28 }) -- the rail along the hatch
 	end
 	table.insert(solids, { 0, 1.9, -13.5, 14.6, 3.8, 1 })
-	row("ShipStairs", 50, 30, 19, "Fixed", "Wood", "7A3A26", solids)
+	row("ShipStairs", 54, 30, 19, "Fixed", "Wood", "7A3A26", solids)
 end
 row("ShipChandelier", 20, 20, 18, "Fixed", "Glass", "F2D9A0", {})
 row("BuffetTable", 26, 6, 8, "Firm", "Cloth", "F4EFE2", { { 0, 2, 0, 26, 4, 6 } }, { { "BuffetJelly", -9, 4, 0, 0 } })
@@ -46,7 +53,7 @@ row("SuitcasePair", 5, 3, 5, "Light", "Cloth", "7C4A32")
 row("ShipWasher", 6, 5, 7, "Firm", "Metal", "DDE3E0")
 row("TowelSwans", 6, 4, 6, "Light", "Cloth", "F7F4EA", { { 0, 1.4, 0, 6, 2.8, 4 }, { -1.5, 4.2, 0, 1.2, 3, 1.4 }, { 1.5, 4.2, 0, 1.2, 3, 1.4 } })
 -- Pieces that are not on the sheet of models: plain ones, and they can stay like this.
-row("ShipColumn", 3, 3, 18, "Fixed", "Wood", "8A4A2E")
+row("ShipColumn", 3, 3, 18, "Fixed", "Wood", "DECDAA")
 row("DumbWaiter", 6, 3, 9, "Fixed", "Metal", "B8BCC0")
 row("SunPool", 26, 26, 2.4, "Fixed", "Stone", "D9D2BE", { { 0, 1.1, 12, 26, 2.2, 2 }, { 0, 1.1, -12, 26, 2.2, 2 }, { 12, 1.1, 0, 2, 2.2, 22 }, { -12, 1.1, 0, 2, 2.2, 22 } })
 -- Models that nobody runs into: the safe and its parts move, the domes stand on the tables.

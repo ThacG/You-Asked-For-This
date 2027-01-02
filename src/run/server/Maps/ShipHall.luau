@@ -67,7 +67,8 @@ function ShipHall.height(net: Cruise.Net, x: number, z: number): number
 	local u, v = ShipHall.from(net, x, z)
 	local stairs, hatch = Cruise.Stairs, Cruise.Hatch
 	if storey == 0 then
-		if math.abs(math.abs(u) - stairs.arm) <= stairs.across / 2 and v >= 10 and v <= 10 + stairs.deep then
+		local middle, half = Cruise.flight(v - 10)
+		if math.abs(math.abs(u) - middle) <= half and v >= 10 and v <= 10 + stairs.deep then
 			return Cruise.Lift * (10 + stairs.deep - v) / stairs.deep
 		end
 	elseif math.abs(u) <= hatch.w / 2 and v >= hatch.from and v <= hatch.to then
@@ -123,26 +124,45 @@ function ShipHall.Build(home: Instance, net: Cruise.Net, low: number, tools: any
 	raise(top, tall)
 	local ceiling = block(home, "Ceiling", Vector3.new(box.w, 1, box.d), Vector3.new(box.x, tall + 0.4, box.z), colors.ceiling, { CastShadow = false })
 
-	-- The railing round the gallery, open where the stairs arrive.
+	-- The railing round the gallery, open where the stairs arrive. With the models only brass rails and the stairs are seen, and these blocks
+	-- just stop people.
 	local inner, y = Cruise.Hall / 2 - Cruise.Ring, Cruise.Lift - 0.1
-	local function bar(u1: number, u2: number, v1: number, v2: number)
+	local stairs = ShopDress.Has("ShipStairs")
+	local function bar(u1: number, u2: number, v1: number, v2: number, dressed: boolean?) -- dressed: the railing is part of the stairs
 		local one = rect(net, u1, u2, v1, v2)
-		local w, d = math.max(one.w, 0.5), math.max(one.d, 0.5)
-		block(home, "Rail", Vector3.new(w, 0.5, d), Vector3.new(one.x, y + ShipHall.Rail - 0.25, one.z), BRASS, { Material = Enum.Material.Metal })
-		block(home, "Rail", Vector3.new(w, ShipHall.Rail - 0.5, d), Vector3.new(one.x, y + (ShipHall.Rail - 0.5) / 2, one.z), MAHOGANY, { Transparency = 0.35, CastShadow = false })
+		local w, d, ready = math.max(one.w, 0.5), math.max(one.d, 0.5), if dressed then stairs else ShopDress.Has("BrassRail")
+		block(home, "Rail", Vector3.new(w, 0.5, d), Vector3.new(one.x, y + ShipHall.Rail - 0.25, one.z), BRASS, { Material = Enum.Material.Metal, Transparency = if ready then 1 else 0, CastShadow = not ready })
+		block(home, "Rail", Vector3.new(w, ShipHall.Rail - 0.5, d), Vector3.new(one.x, y + (ShipHall.Rail - 0.5) / 2, one.z), MAHOGANY, { Transparency = if ready then 1 else 0.35, CastShadow = false })
+		if ready and not dressed then
+			local alongX, long = one.w > one.d, math.max(one.w, one.d)
+			local count = math.max(1, math.round(long / 12))
+			for i = 1, count do
+				local off = (i - 0.5) * long / count - long / 2
+				ShopDress.Put(home, "BrassRail", place(Vector3.new(one.x + (if alongX then off else 0), y, one.z + (if alongX then 0 else off))) * CFrame.Angles(0, if alongX then 0 else math.pi / 2, 0), Vector3.new(long / count / 12, ShipHall.Rail / 4, 1), true)
+			end
+		end
 	end
 	bar(-inner, inner, Cruise.Hall - Cruise.Ring, Cruise.Hall - Cruise.Ring)
 	bar(-inner, -inner, Cruise.Ring, Cruise.Hall - Cruise.Ring)
 	bar(inner, inner, Cruise.Ring, Cruise.Hall - Cruise.Ring)
-	local from, to = Cruise.Stairs.arm - Cruise.Stairs.across / 2, Cruise.Stairs.arm + Cruise.Stairs.across / 2
+	local arrives, half = Cruise.flight(0)
+	local from, to = arrives - half, arrives + half
 	bar(-inner, -to, Cruise.Ring, Cruise.Ring)
-	bar(-from, from, Cruise.Ring, Cruise.Ring)
+	bar(-from, from, Cruise.Ring, Cruise.Ring, true)
 	bar(to, inner, Cruise.Ring, Cruise.Ring)
-	for _, u in { -from, from, -to, to } do -- and along the two flights. Nobody falls off sideways
-		local one = rect(net, u, u, 10, 10 + Cruise.Stairs.deep)
-		local long = math.sqrt(Cruise.Stairs.deep ^ 2 + Cruise.Lift ^ 2)
-		local rail = block(home, "Rail", Vector3.new(0.4, ShipHall.Rail - 0.4, long), Vector3.new(one.x, Cruise.Lift / 2 + 1.9, one.z), BRASS, { Transparency = 0.35, CastShadow = false })
-		rail.CFrame = place(Vector3.new(one.x, Cruise.Lift / 2 + 1.9, one.z)) * ShipHall.turn(net) * CFrame.Angles(math.atan(Cruise.Lift / Cruise.Stairs.deep), 0, 0)
+	local function edge(side: number, out: number, far: number): Vector3
+		local flight, wide = Cruise.flight(far)
+		local x, z = ShipHall.at(net, side * (flight + out * wide), 10 + far)
+		return place(Vector3.new(x, Cruise.Lift * (1 - far / Cruise.Stairs.deep) + 1.9, z)).Position
+	end
+	local steps = 10
+	for _, side in { -1, 1 } do -- and along both sides of the two flights. Nobody falls off sideways
+		for _, out in { -1, 1 } do
+			for i = 1, steps do
+				local a, b = edge(side, out, (i - 1) * Cruise.Stairs.deep / steps), edge(side, out, i * Cruise.Stairs.deep / steps)
+				block(home, "Rail", Vector3.new(0.4, ShipHall.Rail - 0.4, (a - b).Magnitude + 0.2), Vector3.zero, BRASS, { Transparency = if stairs then 1 else 0.35, CastShadow = false }).CFrame = CFrame.lookAt((a + b) / 2, b)
+			end
+		end
 	end
 
 	-- Round lamps under the gallery and under the ceiling.
@@ -172,9 +192,10 @@ function ShipHall.Build(home: Instance, net: Cruise.Net, low: number, tools: any
 		return part
 	end
 	local ring = Cruise.Light.floor - 0.6
-	local rope = piece("ShipChandelier", Vector3.new(0.4, tall - ring - 16, 0.4), Vector3.new(0, (tall + ring + 16) / 2, 0), BRASS, LOOSE)
+	local foot = if ready then Cruise.Light.floor + Cruise.Light.hangs - 0.2 else ring + 16 -- where the rope ends
+	local rope = piece("ShipChandelier", Vector3.new(0.4, tall - foot, 0.4), Vector3.new(0, (tall + foot) / 2, 0), BRASS, LOOSE)
 	if ready then
-		ShopDress.Put(light, "ShipChandelier", hang * CFrame.new(0, ring + 17.4 - tall, 0), nil, true)
+		ShopDress.Put(light, "ShipChandelier", hang * CFrame.new(0, Cruise.Light.floor + Cruise.Light.hangs - tall, 0), nil, true)
 	else
 		piece("Pole", Vector3.new(1.4, 16, 1.4), Vector3.new(0, ring + 8, 0), BRASS, LOOSE)
 		for i = 0, 7 do
@@ -193,7 +214,7 @@ function ShipHall.Build(home: Instance, net: Cruise.Net, low: number, tools: any
 
 	return {
 		bays = {}, ceiling = ceiling, loot = {}, box = box, light = light,
-		whale = { home = light, kind = "ShipChandelier", x = box.x, z = box.z, high = ring - 1, reach = 11, crush = 10, w = 20, d = 20, hall = { x = box.x, z = box.z, w = box.w, d = box.d } },
+		whale = { home = light, kind = "ShipChandelier", x = box.x, z = box.z, high = if ready then Cruise.Light.floor + Cruise.Light.hangs - Furniture.List.ShipChandelier.h else ring - 1, reach = 11, crush = 10, w = 20, d = 20, hall = { x = box.x, z = box.z, w = box.w, d = box.d } },
 	}
 end
 
@@ -217,6 +238,12 @@ function ShipHall.Fit(folder: Instance, plan: any, homes: { Folder }, hall: any,
 	local function facing(one: Cruise.Use, y: number): CFrame
 		return place(Vector3.new(one.x, y, one.z)) * CFrame.Angles(0, one.turn, 0)
 	end
+	-- The parts of a model that are models of their own. Clients turn them.
+	local function limbs(parent: Instance, kind: string, at: CFrame)
+		for _, one in Furniture.List[kind].moving or {} do
+			ShopDress.Put(parent, one[1], at * CFrame.new(one[2], one[3], one[4]) * CFrame.Angles(0, math.rad(one[5] or 0), 0), nil, true)
+		end
+	end
 	-- A model with a block as its heart, or the block alone.
 	local function thing(kind: string, at: CFrame, tag: string, solid: boolean?, index: number?): Model
 		local row, ready = Furniture.List[kind], ShopDress.Has(kind)
@@ -228,6 +255,9 @@ function ShipHall.Fit(folder: Instance, plan: any, homes: { Folder }, hall: any,
 		core.Transparency, core.CastShadow, core.CanQuery = if ready then 1 else 0, not ready, solid == true
 		core.Parent, model.PrimaryPart = model, core
 		ShopDress.Put(model, kind, at)
+		if ready then
+			limbs(model, kind, at)
+		end
 		model:SetAttribute("Index", index)
 		model.Parent = home
 		CollectionService:AddTag(model, tag)
@@ -256,7 +286,16 @@ function ShipHall.Fit(folder: Instance, plan: any, homes: { Folder }, hall: any,
 	for i, one in net.domes do
 		domes[i] = thing("SilverDome", facing(one, 3.9), "ShipDome", false, i)
 	end
-	for _, piece in plan.things do -- the jelly trembles before anybody feels the swell
+	for i, piece in plan.things do -- the jelly trembles before anybody feels the swell
+		local row = Furniture.List[piece.kind]
+		if row and row.moving and piece.turn and ShopDress.Has(piece.kind) then
+			limbs(homes[i], piece.kind, place(Vector3.new(piece.x, -0.1, piece.z)) * CFrame.Angles(0, piece.turn, 0))
+			for _, part in homes[i]:GetChildren() do
+				if part.Name == "BuffetJelly" then
+					CollectionService:AddTag(part, "ShipJelly")
+				end
+			end
+		end
 		if piece.kind == "BuffetTable" and not ShopDress.Has("BuffetJelly") then
 			local turn = piece.turn or 0
 			local jelly = block(home, "ShipJelly", Vector3.new(2, 2.6, 2), Vector3.new(piece.x + math.cos(turn) * 9, 5.2, piece.z + math.sin(turn) * 9), Color3.fromHex("58B86A"), { Transparency = 0.25, CanCollide = false, CanQuery = false, CanTouch = false, CastShadow = false })
