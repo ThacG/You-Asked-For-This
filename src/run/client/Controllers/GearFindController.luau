@@ -1,6 +1,6 @@
 --!strict
 -- A found copy on the map: the thing itself, as it lies in a hand, turning slowly over the floor in a light of its rarity. What has no model
--- is a card with its picture. GearFindService decides what lies where and who gets it. Nothing here changes the game.
+-- is a card with its picture. One in a locker is only a light behind its slits. GearFindService decides what lies where and who gets it. Nothing here changes the game.
 local CollectionService = game:GetService("CollectionService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
@@ -12,6 +12,7 @@ local Icons = require(Client:WaitForChild("Icons"))
 local Items = require(ReplicatedStorage.Common:WaitForChild("Items"))
 local Kit = require(Client:WaitForChild("Kit"))
 local Props = require(Client:WaitForChild("Props"))
+local Sfx = require(Client:WaitForChild("Sfx"))
 local Shop = require(ReplicatedStorage.Common:WaitForChild("Shop"))
 local Ui = require(Client:WaitForChild("Ui"))
 
@@ -33,12 +34,12 @@ local function show(body: Instance)
 	end
 	local lamp = Ui.make("PointLight", { Name = "FindLamp", Color = color, Range = 13, Brightness = 1.6, Shadows = false }, body)
 	local model, item, card = GearShow.Models[row.id], nil, nil
-	if model and Props.has(model) then
+	if not body:GetAttribute("Stowed") and model and Props.has(model) then
 		item = Props.make(model, SIZE, color)
 		for _, piece in (item :: Props.Prop).pieces do
 			piece.part.Parent = body -- it goes together with the find
 		end
-	else
+	elseif not body:GetAttribute("Stowed") then
 		card = Ui.make("BillboardGui", { Name = "FindCard", Size = UDim2.fromScale(2.6, 2.6), LightInfluence = 0.3, MaxDistance = 140, AlwaysOnTop = false }, body)
 		local plate = Ui.make("Frame", { Name = "Plate", Size = UDim2.fromScale(1, 1), BackgroundColor3 = Kit.IVORY, BorderSizePixel = 0 }, card)
 		Ui.make("UICorner", { CornerRadius = UDim.new(0.12, 0) }, plate)
@@ -63,6 +64,10 @@ local function hide(body: Instance)
 		return
 	end
 	shown[body :: BasePart] = nil
+	local row = Gear.get(body:GetAttribute("Copy"))
+	if row and body:GetAttribute("By") then -- somebody took it
+		Sfx.at((body :: BasePart).Position, Finds.Sounds[row.rarity], 0.7, 70)
+	end
 	for _, piece in if one.item then one.item.pieces else {} do
 		piece.part:Destroy()
 	end

@@ -577,9 +577,10 @@ Common and Uncommon things open by level. Rare and Epic ones open by level or by
 
 ### Found copies
 
-In about three of four contracts one item or ability lies somewhere far from the capsule, rarer ones farther away. Hold the button to take it. The rules are in [GearFinds.luau](../src/run/shared/GearFinds.luau).
+In about three of four contracts one item or ability lies somewhere far from the capsule, rarer ones farther away. Hold the button to take it, and everybody close by hears it. The rules are in [GearFinds.luau](../src/run/shared/GearFinds.luau).
 
 - It needs a free slot: an item slot with nothing of yours in it, or an ability slot that is open at your level. Otherwise it stays there for a colleague. Nobody can carry the same thing twice.
+- In a place with lockers to hide in, which is the school, about two of five lie in one. Its light shines out, and the button of the locker says what is in it. Getting in takes it, and hides you as always. Whoever has no free slot only hides. A locker that is smashed drops it on the floor. There are not more finds because of that, only more places.
 - It works once, in any contract of this run, at the grade you own or else the first. Then the slot is free again. Whatever is left goes when the run ends.
 - Harder contracts have rarer ones. A Legendary one lies in about one contract of fifteen, a Mythic one never.
 - It fills the page of the index, and it counts like any other use, also for what has a limit for the whole run.
