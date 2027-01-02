@@ -2,6 +2,7 @@
 -- The floor of a generated shop as points 2 studs apart: where a body can stand, what blocks a view, and how to get somewhere.
 -- Pure rules in map space, so a chase can be played out in a test without parts or players.
 local Corn = require(script.Parent.Parent.Open.Corn)
+local Turns = require(script.Parent.Parent.Turns)
 local Upstairs = require(script.Parent.Parent.Upstairs)
 local Grid = {}
 
@@ -100,8 +101,7 @@ function Grid.new(Layout: any, plan: any, body: number): Floor
 	}
 end
 
-Grid.Spent = 0 -- how many points all searches have looked at. CreatureService clears it every step, so that not everybody searches at once
-
+local NONE: { any } = {}
 local index: (floor: Floor, x: number, z: number) -> number?
 
 -- The stairs, upper floors and roofs of single buildings, for a body of this size. Only for a floor that is finished.
@@ -289,13 +289,33 @@ function Grid.search(floor: Floor, start: Point, limit: number, goal: Point?, da
 		return { cost = cost, from = from, reached = reached }
 	end
 	local side, step, blocked = floor.side, floor.step, floor.blocked
-	local last = side * (floor.rows or side)
+	local portals = floor.portals
+	local last, slant = side * (floor.rows or side), step * DIAGONAL
 	local aim = if target then Grid.at(floor, target) else nil
 	if aim and first and storey(aim.z) ~= storey(Grid.at(floor, first).z) then
 		aim = nil -- straight on means nothing across storeys
 	end
+	local fear: { [number]: number }? = nil -- how much worse a point of the ground is because of the dangers
+	if dangers and #dangers > 0 then
+		local worse: { [number]: number } = {}
+		for _, danger in dangers do
+			Turns.pause()
+			local near = danger.near
+			for row = math.max(0, math.ceil((danger.z - near) / step)), math.min(last / side - 1, math.floor((danger.z + near) / step)) do
+				for column = math.max(0, math.ceil((danger.x - near + floor.half) / step)), math.min(side - 1, math.floor((danger.x + near + floor.half) / step)) do
+					local away = math.sqrt((column * step - floor.half - danger.x) ^ 2 + (row * step - danger.z) ^ 2)
+					if away < near then
+						local id = row * side + column + 1
+						worse[id] = (worse[id] or 0) + (1 - away / near) * step * 4
+					end
+				end
+			end
+		end
+		fear = worse
+	end
 	local ids, keys, size = { first }, { 0 }, 1 -- a small heap
-	local done: { [number]: boolean } = {}
+	local done = buffer.create(math.max(#blocked, last) + (if floor.upper then #floor.upper.x else 0) + 1) -- 1 for every point that is settled
+	local count = 0
 	cost[first] = 0
 	local upper = floor.upper
 	-- How far it still is from here, about. Somebody upstairs is reached by the foot of their stairs, not through the wall below them.
@@ -305,12 +325,10 @@ function Grid.search(floor: Floor, start: Point, limit: number, goal: Point?, da
 	local foot = if house then (upper :: Upstairs.Layer).foot[house] else nil
 	local rest = if foot then (upper :: Upstairs.Layer).climb[one :: number] or 0 else 0
 	local hereX, hereZ = if foot then foot.x elseif aim then aim.x else 0, if foot then foot.z elseif aim then aim.z else 0
+	local greed = if foot then 1.15 else 1.0 -- more for a long way with a climb at its end
 	local function flat(x: number, z: number): number
 		local dx, dz = math.abs(x - hereX), math.abs(z - hereZ)
-		if foot then -- a long way with a climb at its end: how the grid really walks, and a little greedy
-			return (math.max(dx, dz) + 0.414 * math.min(dx, dz)) * 1.15 + rest
-		end
-		return math.sqrt(dx * dx + dz * dz)
+		return (if dx > dz then dx + 0.414 * dz else dz + 0.414 * dx) * greed + rest -- as the grid really walks, and a little greedy
 	end
 	local function ahead(id: number, x: number, z: number): number
 		if not aim then
@@ -328,7 +346,7 @@ function Grid.search(floor: Floor, start: Point, limit: number, goal: Point?, da
 		return flat(x, z)
 	end
 	local function stairs(to: number, far: number, id: number) -- one point of a building, or the ground at its foot
-		if far <= limit and not done[to] and (not cost[to] or far < cost[to]) then
+		if far <= limit and buffer.readu8(done, to) == 0 and (not cost[to] or far < cost[to]) then
 			cost[to], from[to] = far, id
 			local at = if aim then Grid.at(floor, to) else nil
 			local key = far + (if at then ahead(to, at.x, at.z) else 0)
@@ -358,12 +376,15 @@ function Grid.search(floor: Floor, start: Point, limit: number, goal: Point?, da
 			hole = child
 		end
 		ids[hole], keys[hole] = lastId, lastKey
-		if done[id] then
+		if buffer.readu8(done, id) == 1 then
 			continue
 		end
-		done[id] = true
-		Grid.Spent += 1
-		table.insert(reached, id)
+		buffer.writeu8(done, id, 1)
+		count += 1
+		reached[count] = id
+		if count % 16 == 0 then
+			Turns.pause()
+		end
 		if id == target then
 			break
 		end
@@ -378,7 +399,7 @@ function Grid.search(floor: Floor, start: Point, limit: number, goal: Point?, da
 					for _, other in upper.next[one] do
 						local rise = upper.up[other] - up
 						local far = math.sqrt((upper.x[other] - x) ^ 2 + (upper.z[other] - z) ^ 2 + rise * rise)
-						for _, danger in dangers or {} do
+						for _, danger in dangers or NONE do
 							local away = math.sqrt((upper.x[other] - danger.x) ^ 2 + (upper.z[other] - danger.z) ^ 2)
 							if away < danger.near then
 								far += (1 - away / danger.near) * 4
@@ -394,7 +415,8 @@ function Grid.search(floor: Floor, start: Point, limit: number, goal: Point?, da
 				end
 				continue
 			end
-			for _, one in upper.joints[id] or {} do
+			local joint = upper.joints[id]
+			for _, one in joint or NONE do
 				if not upper.fallen[upper.home[one]] and (not target or upper.home[one] == only) then
 					local at = Grid.at(floor, id)
 					stairs(upper.first + one, cost[id] + math.sqrt((at.x - upper.x[one]) ^ 2 + (at.z - upper.z[one]) ^ 2) + 0.5, id)
@@ -405,8 +427,8 @@ function Grid.search(floor: Floor, start: Point, limit: number, goal: Point?, da
 		if enough and enough(column * step - floor.half, (id - 1) // side * step) then
 			break
 		end
-		local beyond = floor.portals and floor.portals[id]
-		if beyond and not done[beyond] and base + 16 <= limit and (not cost[beyond] or base + 16 < cost[beyond]) then
+		local beyond = portals and portals[id]
+		if beyond and buffer.readu8(done, beyond) == 0 and base + 16 <= limit and (not cost[beyond] or base + 16 < cost[beyond]) then
 			cost[beyond], from[beyond] = base + 16, id
 			size += 1
 			ids[size], keys[size] = beyond, base + 16
@@ -416,36 +438,59 @@ function Grid.search(floor: Floor, start: Point, limit: number, goal: Point?, da
 				spot //= 2
 			end
 		end
-		for dx = -1, 1 do
-			for dz = -1, 1 do
-				if (dx == 0 and dz == 0) or column + dx < 0 or column + dx >= side then
-					continue
+		local px, pz = column * step - floor.half, (id - 1) // side * step
+		local west, east = column > 0 and not blocked[id - 1], column < side - 1 and not blocked[id + 1]
+		local north, south = id > side and not blocked[id - side], id + side <= last and not blocked[id + side]
+		for way = 1, 8 do
+			local free, by, dx, dz
+			if way <= 4 then
+				if way == 1 then
+					free, by, dx, dz = west, -1, -1, 0
+				elseif way == 2 then
+					free, by, dx, dz = east, 1, 1, 0
+				elseif way == 3 then
+					free, by, dx, dz = north, -side, 0, -1
+				else
+					free, by, dx, dz = south, side, 0, 1
 				end
-				local to = id + dz * side + dx
-				if to < 1 or to > last or blocked[to] or done[to] then
-					continue
-				elseif dx ~= 0 and dz ~= 0 and (blocked[id + dx] or blocked[id + dz * side]) then
-					continue -- no squeezing past a corner
+			elseif way == 5 then -- no squeezing past a corner
+				free, by, dx, dz = north and west, -side - 1, -1, -1
+			elseif way == 6 then
+				free, by, dx, dz = north and east, -side + 1, 1, -1
+			elseif way == 7 then
+				free, by, dx, dz = south and west, side - 1, -1, 1
+			else
+				free, by, dx, dz = south and east, side + 1, 1, 1
+			end
+			local to = id + by
+			if not free or buffer.readu8(done, to) == 1 or way > 4 and blocked[to] then
+				continue
+			end
+			local far = base + (if way > 4 then slant else step)
+			local x, z = px + dx * step, pz + dz * step
+			if fear then
+				far += fear[to] or 0
+			end
+			local known = cost[to]
+			if far <= limit and (not known or far < known) then
+				cost[to], from[to] = far, id
+				local key = far
+				if aim then
+					local ax, az = math.abs(x - hereX), math.abs(z - hereZ)
+					key += (if ax > az then ax + 0.414 * az else az + 0.414 * ax) * greed + rest
 				end
-				local far = base + step * (if dx ~= 0 and dz ~= 0 then DIAGONAL else 1)
-				local x, z = (to - 1) % side * step - floor.half, (to - 1) // side * step
-				for _, danger in dangers or {} do
-					local away = math.sqrt((x - danger.x) ^ 2 + (z - danger.z) ^ 2)
-					if away < danger.near then
-						far += (1 - away / danger.near) * step * 4
+				size += 1
+				local spot = size
+				while spot > 1 do
+					local above = spot // 2
+					local other = keys[above]
+					if other <= key then
+						break
 					end
+					ids[spot], keys[spot] = ids[above], other
+					spot = above
 				end
-				if far <= limit and (not cost[to] or far < cost[to]) then
-					cost[to], from[to] = far, id
-					local key = far + (if aim then flat(x, z) else 0)
-					size += 1
-					local spot = size
-					while spot > 1 and keys[spot // 2] > key do
-						ids[spot], keys[spot] = ids[spot // 2], keys[spot // 2]
-						spot //= 2
-					end
-					ids[spot], keys[spot] = to, key
-				end
+				ids[spot], keys[spot] = to, key
 			end
 		end
 	end
@@ -475,6 +520,7 @@ function Grid.way(floor: Floor, search: Search, to: number, start: Point, danger
 	local way: { Point } = {}
 	local at, i = start, 1
 	while i <= #points do
+		Turns.pause()
 		local far = i
 		for j = math.min(#points, i + (if points[i].up then 16 else 32)), i + 1, -1 do -- never from the flat across a flight of stairs
 			if (if at.up or points[j].up then floor.upper ~= nil and Upstairs.clear(floor.upper, at, points[j]) else Grid.clear(floor, at, points[j])) and not (dangers and passes(at, points[j], dangers)) then
@@ -510,8 +556,30 @@ function Grid.path(floor: Floor, a: Point, b: Point, dangers: { Danger }?): { Po
 		dangers = table.clone(dangers or {})
 		table.insert(dangers :: { Danger }, shun)
 	end
+	if not a.up and goal <= #floor.blocked and not floor.gates then -- nothing in between, so there is nothing to look for
+		local at = Grid.at(floor, goal)
+		if Grid.clear(floor, a, at) and not (dangers and passes(a, at, dangers)) then
+			return { at }
+		end
+	end
+	local fromX, fromZ = a.x, a.z
+	Turns.aim(b)
 	local found = Grid.search(floor, a, math.huge, b, dangers)
-	return if found.cost[goal] then Grid.way(floor, found, goal, a, dangers) else nil
+	local way = if found.cost[goal] then Grid.way(floor, found, goal, a, dangers) else nil
+	Turns.aim(nil)
+	if way and way[1] and (a.x ~= fromX or a.z ~= fromZ) then -- it kept walking while it looked
+		local one = way[1]
+		if not (if a.up or one.up then floor.upper ~= nil and Upstairs.clear(floor.upper, a, one) else Grid.clear(floor, a, one)) then
+			local first = Grid.nearest(floor, one.x, one.z, one.up)
+			local back = Grid.search(floor, a, 60, one, dangers)
+			if first and back.cost[first] then
+				local join = Grid.way(floor, back, first, a, dangers)
+				table.move(way, 2, #way, #join + 1, join)
+				return join
+			end
+		end
+	end
+	return way
 end
 
 return Grid

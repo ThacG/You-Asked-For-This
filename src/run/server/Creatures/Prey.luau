@@ -3,6 +3,7 @@
 -- A kind such as Chicken or Cat brings its numbers, its voice and whatever else it likes to do. Pure rules in map space.
 local Brain = require(script.Parent.Brain)
 local Grid = require(script.Parent.Grid)
+local Turns = require(script.Parent.Parent.Turns)
 
 local Prey = {}
 
@@ -72,9 +73,19 @@ local function flee(kind: Kind, mind: Mind, world: World, pace: number)
 	if kind.rolls then
 		return kind.rolls(mind, world, near, pace)
 	end
+	local away, close = nil :: Grid.Point?, math.huge -- straight away from the nearest one, for as long as it has to look for somewhere better
+	for _, danger in near do
+		local far = Brain.away(mind, danger)
+		if far < close then
+			close = far
+			away = { x = mind.x + (mind.x - danger.x) / math.max(far, 0.1) * 30, z = mind.z + (mind.z - danger.z) / math.max(far, 0.1) * 30 }
+		end
+	end
+	Turns.aim(away)
 	local found = Grid.search(floor, mind, 130, nil, near)
 	local best, bestScore = nil, -math.huge
 	for i = 1, #found.reached, 11 do
+		Turns.pause()
 		local id = found.reached[i]
 		if world.floor.blocked[id] then
 			continue
@@ -83,13 +94,17 @@ local function flee(kind: Kind, mind: Mind, world: World, pace: number)
 		local closest, hidden = 90, true
 		for _, danger in near do
 			closest = math.min(closest, Brain.away(at, danger))
+		end
+		local score = closest + 26 + found.cost[id] * 0.12 + mind.random:NextNumber(0, 22)
+		for _, danger in if score > bestScore then near else {} do -- looking is the slow part, so only where it can still matter
 			hidden = hidden and not Grid.sees(world.floor, at, danger)
 		end
-		local score = closest + (if hidden then 26 else 0) + found.cost[id] * 0.12 + mind.random:NextNumber(0, 22)
+		score -= if hidden then 0 else 26
 		if score > bestScore then
 			best, bestScore = id, score
 		end
 	end
+	Turns.aim(nil)
 	mind.planAt, mind.fledAt = world.now + (if kind.Natures[mind.nature].dash then 1 else 1.6), world.now
 	Brain.follow(mind, if best then Grid.way(floor, found, best, mind, near) else nil, pace)
 end

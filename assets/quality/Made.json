@@ -1269,5 +1269,49 @@
    "clean": 8.6
   },
   "before": []
+ },
+ "effect/HugeVolcano": {
+  "kind": "effect",
+  "by": "Claude Code",
+  "picture": "Concept_Effect_HugeVolcano_A.png",
+  "faults": [
+   "the splash of a glob hides its bright foot in high grass"
+  ],
+  "shots": [
+   "assets/previews/Effect_HugeVolcano_1.jpg",
+   "assets/previews/Effect_HugeVolcano_2.jpg",
+   "assets/previews/Effect_HugeVolcano_3.jpg"
+  ],
+  "on": "2027-01-02",
+  "marks": {
+   "match": 8.8,
+   "story": 9.2,
+   "timing": 8.8,
+   "readable": 8.8,
+   "clean": 8.6
+  },
+  "before": []
+ },
+ "effect/HugeWhale": {
+  "kind": "effect",
+  "by": "Claude Code",
+  "picture": "Concept_Effect_HugeWhale_A.png",
+  "faults": [
+   "one cloud of the sneeze can come close to the eyes"
+  ],
+  "shots": [
+   "assets/previews/Effect_HugeWhale_1.jpg",
+   "assets/previews/Effect_HugeWhale_2.jpg",
+   "assets/previews/Effect_HugeWhale_3.jpg"
+  ],
+  "on": "2027-01-02",
+  "marks": {
+   "match": 9.0,
+   "story": 9.2,
+   "timing": 9.0,
+   "readable": 9.0,
+   "clean": 8.7
+  },
+  "before": []
  }
 }

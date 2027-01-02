@@ -13,6 +13,7 @@ local Extras = require(ServerScriptService.Common.Extras)
 local PairService = require(script.Parent.PairService)
 local PaperService = require(script.Parent.PaperService)
 local PenService = require(script.Parent.PenService)
+local Ahead = require(script.Parent.Parent.Ahead)
 local Rewrite = require(script.Parent.Parent.Rewrite)
 local Perks = require(ServerScriptService.Common.Perks)
 local Blanks = require(ReplicatedStorage.Run.Blanks)
@@ -667,6 +668,7 @@ local function build(sheet: any): boolean
 		table.insert(books, Index.bonus(Perks.book(player)))
 	end
 	StorageService.Bonus = Index.crew(books)
+	Guard.wait("Houses", Ahead.ready, sheet.spec.location)
 	repeat
 		try += 1
 		if try > 1 then
@@ -1174,6 +1176,7 @@ function RunDirector.Init()
 end
 
 function RunDirector.Start()
+	Ahead.Start()
 	Depth.Bind(function(player)
 		local mate = run and Run.mate(run, player.UserId)
 		return mate ~= nil and mate.here

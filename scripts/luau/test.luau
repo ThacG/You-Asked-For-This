@@ -218,6 +218,9 @@ end
 SUITES.upstairs = function() -- hunters on stairs, upper floors and roofs: down again, broken houses, how many come up, and who cannot get there
 	return load("tests/upstairs.luau")(load)
 end
+SUITES.ahead = function() -- the houses of a place are looked over before the map is built, a little at a time
+	return load("tests/ahead.luau")(load, maze)
+end
 SUITES.solid = function()
 	return load("tests/solid.luau")(load(`{SERVER}/Shop/Decks.luau`), load(`{RUN}/Furniture.luau`), load(`{SERVER}/Open/Field.luau`), load(`{SERVER}/Open/Lands.luau`), load("tests/walker.luau"))
 end
@@ -1233,6 +1236,11 @@ end)
 later("upstairs-server", function(test) -- the real CreatureService with people upstairs
 	return test(theatre, node("src/shared"))
 end)
+for _, id in { "City", "Castle" } do -- no step of the server may take long, whatever 13 hunters look for
+	SUITES[`pace-{string.lower(id)}`] = function()
+		return load("tests/pace.luau")(theatre, node("src/shared"), id)
+	end
+end
 later("pairs-client", function(test)
 	return test(theatre)
 end)

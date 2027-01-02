@@ -19,9 +19,9 @@ Everything in the game with its rating, worst first. Written by `scripts/quality
 | --- | ---: | ---: | ---: | ---: | ---: |
 | [Places](#places) | 31 | 8.5 | 31 | 0 | 0 |
 | [Characters](#characters) | 127 | 8.3 | 127 | 0 | 0 |
-| [Models](#models) | 1546 | 8.2 | 1299 | 0 | 0 |
+| [Models](#models) | 1556 | 8.2 | 1309 | 0 | 0 |
 | [Screens](#screens) | 38 | 8.7 | 38 | 0 | 0 |
-| [Effects](#effects) | 24 | 8.5 | 24 | 0 | 0 |
+| [Effects](#effects) | 26 | 8.6 | 26 | 0 | 0 |
 | [Film](#film) | 1 | 8.0 | 1 | 0 | 0 |
 | [Sounds](#sounds) | 547 | 8.1 | 472 | 0 | 0 |
 | [Music](#music) | 27 | 8.0 | 26 | 0 | 0 |
@@ -844,10 +844,11 @@ Average 8.7
 
 | Mark | Models |
 | ---: | --- |
+| **8.3** | Trough Leaves |
 | **8.4** | Zoo Gate, Habitat Sign, Zoo Staff Door |
-| **8.5** | Monkey Tyre, Meerkat Mound, Zoo Track, Feed Bucket Fish, Feed Bucket Leaves |
+| **8.5** | Monkey Tyre, Meerkat Mound, Zoo Track, Feed Bucket Fish, Feed Bucket Leaves, Trough Fish |
 | **8.6** | Lookout Tower, Monkey Hut, Zoo Wall, Zoo Wall Half, Cage Gate Leaf, Gate Lever Arm, Zoo Wagon |
-| **8.7** | Hippo Jaw, Reptile House, Lion Cave, Ice Rock, Feed Bucket Fruit |
+| **8.7** | Hippo Jaw, Reptile House, Lion Cave, Ice Rock, Feed Bucket Fruit, Zoo Trough, Trough Fruit |
 | **8.8** | Hippo, Stone Elephant, Zoo Booth, Gate Lever |
 | **9** | Zoo Giraffe, Zoo Flamingo, Sleeping Lion, Zoo Aviary, Zoo Engine |
 | **9.1** | Giraffe Neck, Zoo Meerkat, Lion Head |
@@ -858,10 +859,10 @@ Average 8.8
 
 | Mark | Models |
 | ---: | --- |
-| **8.4** | Porthole Glass, Sun Pool, Engine Piston |
-| **8.6** | Dome Lid, Stage Bass, Porthole Panel, Engine Crank, Ship Lever, Dumb Waiter |
-| **8.7** | Buffet Table, Silver Dome, Stage Sax, Ship Column, Brass Rail, Pump Handle, Towel Swans |
-| **8.8** | Show Stage, Ship Funnel, Ship Cabin Door, Cabin Leaf, Ship Engine |
+| **8.4** | Porthole Glass, Sun Pool, Engine Piston, Ship Door Beam, Ship Party Litter, Ship Deck Litter |
+| **8.6** | Dome Lid, Stage Bass, Porthole Panel, Engine Crank, Ship Lever, Dumb Waiter, Ship Door Post |
+| **8.7** | Buffet Table, Silver Dome, Stage Sax, Ship Column, Brass Rail, Pump Handle, Towel Swans, Ship Lamp Arm |
+| **8.8** | Show Stage, Ship Funnel, Ship Cabin Door, Cabin Leaf, Ship Engine, Ship Globe Lamp |
 | **8.9** | Buffet Jelly, Lifeboat, Ship Crate, Ship Washer, Ship Bridge, Suitcase Pair |
 | **9** | Stage Drums, Ship Deck Chair, Ship Pump, Safe Door |
 | **9.1** | Ship Gauges |
@@ -944,9 +945,11 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **8.7** | Tornado | the top ends in the open sky, the picture has a cloud there; not seen on a phone | gate |
 | **8.8** | Huge Centipede | the ground slabs of the trip are dark and hard to see against the meadow | gate |
 | **8.8** | Huge Plant | the crack that runs to the place where a vine comes up is hidden by high grass | gate |
+| **8.8** | Huge Volcano | the splash of a glob hides its bright foot in high grass | gate |
 | **8.9** | Gear Overtime | The tape curls less than in the picture | gate |
 | **8.9** | Huge Hydra | the torn halves are two whole small sheds instead of one house in two pieces | gate |
 | **8.9** | Huge Jellyfish | the crown where the big spark lands is drawn with fewer details than the rest | gate |
+| **9** | Huge Whale | one cloud of the sneeze can come close to the eyes | gate |
 | **9.1** | Gear Stamp | On terrain the slabs are plainer than the ground around them | gate |
 
 ## Film
