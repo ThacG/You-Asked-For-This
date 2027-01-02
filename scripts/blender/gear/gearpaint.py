@@ -25,6 +25,7 @@ tones.WANTED.update({name: (colour, like) for name, colour, like in [
     ("gglow", "FFF1CF", "cream"), ("gpane", "E9EBE0", "glazeL"), ("gnight", "1D3A66", "blue"), ("gbrassO", "8A5C24", "brass"), ("gbrassOD", "5E3D1A", "crust"), ("gslat", "3A3836", "charcoal"), ("gslatD", "2C2A2A", "ink"), ("gcrumb", "E9CFA0", "tan"), ("gcrust", "9A5527", "brick"), ("gleaf", "7FA82E", "green"), ("gtoma", "C23A22", "red"), ("gchees", "F2A71F", "orange"),
     ("grock", "D9D4CD", "cream"), ("grockD", "9C958E", "steel"), ("gpuff", "F1ECE4", "cream"), ("ggust", "F7F4EE", "cream"), ("ggustR", "F7F4EE", "cream"), ("grockT", "CFC9C1", "cream"), ("ggustD", "3A3D4A", "ink"), ("gsafe", "F4B62A", "orange"), ("gcloud", "E9E6E6", "cream"), ("gcloth", "EFE2C8", "cream"), ("gclothD", "BFA988", "tan"),
     ("gbas", "3B3744", "charcoal"), ("gbasD", "2A2732", "ink"), ("gmud", "6B4023", "brick"), ("gmudW", "5A341C", "brick"), ("gice", "9AD0EC", "glazeL"), ("gsnow", "E9F6FD", "cream"), ("gleaf", "4FA53A", "glazeL"),
+    ("gnot", "FFD21C", "orange"), ("gnotD", "F2B60E", "orange"), ("gnotL", "FFF5D2", "paper"), ("gman", "F0E4CC", "paper"), ("gmanD", "DCCBAA", "paper"), ("gmanH", "5A5048", "ink"), ("gpen", "3A2C22", "ink"),
     ("gpetY", "FFC928", "orange"), ("gpetP", "FF7FB2", "cream"), ("gheart", "E8871A", "orange"), ("gdrop", "2FB4BE", "glazeL")]})
 F = looks.Finish
 FINISHES = {
@@ -61,6 +62,7 @@ FINISHES = {
     "food": (F("white_plaster_02", 3, .97, (.7, .9), 0, .15, "C9AE7C", .2), None),
     "form": (F("white_plaster_02", 3, .97, (.7, .9), 0, .15, "C9AE7C", .2), None),
     "stroke": (F("white_plaster_02", 3, 1, (.8, .95), 0, 0, "", .05), None),
+    "note": (F("white_plaster_02", 3, 1, (.8, .95), 0, 0, "", .05), None),
     "torn": (F("white_plaster_02", 3, 1, (.8, .95), 0, 0, "", .05), None),
     "carbon": (F("white_plaster_02", 3, .96, (.45, .7), 0, .15, "C9AE7C", .2), None),
     "stock": (F("white_plaster_02", 3, .96, (.7, .9), 0, .25, "C9AE7C", .2), None)}
@@ -1084,6 +1086,23 @@ def card_print(back=False, size=(3.1, 4.75), px=170):
             if t:
                 write(t, x, 1.3 + 3.05 * (i + .5) / 9 + (i * 37 % 5 - 2) * .008, .13, (96, 62, 190, 255), 4)
     return im.astype('f')
+
+
+def note(x, k=1.):
+    """Paper of a sticky note, folded: every facet has its own light, the folds are worn pale, and there are fibres in it."""
+    c, p, n = x['c'], x['p'] * k, x['n']
+    c[:] = rgb({'gnot': 'FFD426', 'gnotD': 'F7BC12', 'gnotL': 'FFF4D0', 'gman': 'F1E6D0', 'gmanD': 'E0D0B2', 'gmanH': '5C5149', 'gpen': '38291F'}[x['key']])
+    if x['key'] == 'gpen':
+        mix(c, '6B4A36', step(.55, .75, fbm(p * 5, 171)) * .5)
+        return
+    warm = x['key'].startswith('gnot')
+    lit = n @ np.array((-.45, -.35, .82), 'f')
+    mix(c, ('D98A06' if x['key'] != 'gnotL' else 'E8C98E') if warm else '9C8562', step(.35, -.7, lit) * .6)
+    mix(c, 'FFF0A0' if warm else 'FFFAEE', step(.45, .95, lit) * .5)
+    f = fbm(p * 3.1, 173, 3)
+    mix(c, 'FFE88A' if warm else 'FFFFFF', step(.58, .75, f) * .3)
+    mix(c, 'E89C08' if warm else 'C4AE86', step(.42, .28, f) * .25)
+    mix(c, 'FFF8D6', step(.55, .95, x['edge']) * .55)
 
 
 def torn(x, k=1.):

@@ -29,13 +29,6 @@ local function standing(root: BasePart): Vector3?
 	return Reach.ground(root.Position, DEEP)
 end
 
--- How high the middle of this body is over its feet.
-local function tall(player: Player, root: BasePart): number
-	local humanoid = Body.humanoid(player)
-	local hip = humanoid and humanoid.HipHeight or 0
-	return if hip > 0.5 then hip + root.Size.Y / 2 else HIPS
-end
-
 local function movable(beast: any): boolean
 	local mind = beast.mind
 	local kind = mind.kind
@@ -114,16 +107,6 @@ function SwapShift.use(ask: Reach.Ask): string?
 	return nil
 end
 
-local function put(player: Player, feet: Vector3)
-	local root, character = Body.root(player), player.Character
-	if root and character then
-		local high = tall(player, root)
-		Body.unseat(character)
-		character:PivotTo(CFrame.new(feet + UP * high) * root.CFrame.Rotation)
-		root.AssemblyLinearVelocity = Vector3.zero
-	end
-end
-
 local function fails(one: Cast, now: number, back: boolean)
 	local root = Body.root(one.player)
 	if back and Reach.Again then
@@ -138,9 +121,9 @@ local function trade(one: Cast, now: number)
 		fails(one, now, true)
 		return
 	end
-	put(one.player, plan.theirs)
+	Reach.put(one.player, plan.theirs)
 	if one.mate then
-		put(one.mate, plan.mine)
+		Reach.put(one.mate, plan.mine)
 	elseif one.beast == CreatureService.Prey() then
 		CreatureService.Move(plan.x, plan.z)
 	else

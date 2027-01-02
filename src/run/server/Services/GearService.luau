@@ -20,10 +20,11 @@ local Tally = require(script.Parent.Parent.Tally)
 local GearService = {}
 
 -- use: returns why not, or nil when it happened. step: some times a second. drop: this person went down or left. clear: the contract is over.
-type Act = { use: (Reach.Ask) -> string?, step: (number) -> (), drop: (Player, number) -> (), clear: () -> () }
+-- early: it may also be used while it waits, and decides by itself what then works. use gives true behind it when this was free.
+type Act = { early: boolean?, use: (Reach.Ask, boolean?) -> (string?, boolean?), step: (number) -> (), drop: (Player, number) -> (), clear: () -> () }
 local BubbleWrap = require(Gears.BubbleWrap)
 local ACTS: { [string]: Act } = {
-	BubbleWrap = BubbleWrap :: any, DeskFan = require(Gears.DeskFan) :: any, EmergencySlide = require(Gears.EmergencySlide) :: any, FirmHandshake = require(Gears.FirmHandshake) :: any, GlueBottle = require(Gears.GlueBottle) :: any, GoingUp = require(Gears.GoingUp) :: any, GrapplingStapler = require(Gears.GrapplingStapler) :: any, InflatableBoss = require(Gears.InflatableBoss) :: any, LetterOpener = require(Gears.LetterOpener) :: any, Overtime = require(Gears.Overtime) :: any, PaperStorm = require(Gears.PaperStorm) :: any, PersonalSpace = require(Gears.PersonalSpace) :: any, RevolvingDoors = require(Gears.RevolvingDoors) :: any, Stamp = require(Gears.Stamp) :: any, LunchBreak = require(Gears.LunchBreak) :: any, SwapShift = require(Gears.SwapShift) :: any,
+	BubbleWrap = BubbleWrap :: any, DeskFan = require(Gears.DeskFan) :: any, EmergencySlide = require(Gears.EmergencySlide) :: any, FirmHandshake = require(Gears.FirmHandshake) :: any, GlueBottle = require(Gears.GlueBottle) :: any, GoingUp = require(Gears.GoingUp) :: any, GrapplingStapler = require(Gears.GrapplingStapler) :: any, InflatableBoss = require(Gears.InflatableBoss) :: any, LetterOpener = require(Gears.LetterOpener) :: any, Overtime = require(Gears.Overtime) :: any, PaperStorm = require(Gears.PaperStorm) :: any, PersonalSpace = require(Gears.PersonalSpace) :: any, RevolvingDoors = require(Gears.RevolvingDoors) :: any, Stamp = require(Gears.Stamp) :: any, StickyNote = require(Gears.StickyNote) :: any, LunchBreak = require(Gears.LunchBreak) :: any, SwapShift = require(Gears.SwapShift) :: any,
 }
 
 local hands: { [number]: Rules.Hand } = {}
@@ -157,11 +158,13 @@ function GearService.Use(player: Player, slot: any, yaw: any, pitch: any)
 		return
 	end
 	hand.asked = now
-	local why = Rules.refuse(hand, one.id, one.grade, now) or unable(player, row.kind, now)
+	local why, free = Rules.refuse(hand, one.id, one.grade, now), false :: boolean?
+	local waits = why == "GearWait"
+	why = (if waits and act.early then nil else why) or unable(player, row.kind, now)
 	if not why then
 		local root = Body.root(player) :: BasePart
 		local ask: Reach.Ask = { player = player, root = root, from = root.Position + Reach.Eyes, way = way, now = now, grade = grade, level = one.grade }
-		why = act.use(ask)
+		why, free = act.use(ask, waits)
 	end
 	if why then
 		StateService.Gear:FireClient(player, { kind = one.id, what = "No", by = player.UserId, slot = slot, why = why, when = now, level = one.grade })
@@ -170,7 +173,9 @@ function GearService.Use(player: Player, slot: any, yaw: any, pitch: any)
 		end
 		return
 	end
-	Rules.spend(hand, one.id, one.grade, now)
+	if not free then
+		Rules.spend(hand, one.id, one.grade, now)
+	end
 	Tally.open(player, "G" .. one.id)
 	show(player)
 end

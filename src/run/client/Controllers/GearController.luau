@@ -178,6 +178,39 @@ local function aim()
 		say(if not one then text.GearFar elseif one.player then string.upper(one.player.DisplayName) else text.Here, one ~= nil)
 		return
 	end
+	if row.id == "StickyNote" then
+		local mine = {} :: { any }
+		local home = workspace:FindFirstChild("GearWorld")
+		for _, mark in if home then home:GetChildren() else {} do
+			if mark.Name == "Note" and mark:GetAttribute("By") == me.UserId then
+				table.insert(mine, { at = (mark :: BasePart).Position })
+			end
+		end
+		local free = #mine < grade.count
+		local body = if free then partner(from, way, Rules.Note.Reach) else nil
+		local hit = if free and not body then Sight.cast(from, way * Rules.Note.Reach) else nil
+		hit = if hit and hit.Instance.Transparency >= 1 and not hit.Instance.CanQuery then nil else hit
+		local one, act = Rules.note(mine, from, way, body ~= nil or hit ~= nil)
+		local sticks, wait_ = act == "Stick", math.ceil(waits(slot))
+		lane.Parent, ring.Parent = nil, nil
+		glow.Adornee = if sticks and body then (body.model or body.player.Character) else nil
+		dot.Parent = if (sticks and hit) or act == "Take" then workspace else nil
+		if dot.Parent then
+			dot.CFrame = CFrame.new(if one then one.at else (hit :: any).Position)
+		end
+		if sticks then
+			say(`{text.Stick} · {grade.count - #mine}`, true)
+		elseif act == "Take" then
+			say(text.Take, true)
+		elseif act == "Jump" then
+			local far = (one.at - from).Magnitude
+			local ready = wait_ <= 0 and far <= grade.range and not me:GetAttribute("Carrying")
+			say(if wait_ > 0 then string.format(text.Waits, wait_) elseif far > grade.range then text.GearFar elseif me:GetAttribute("Carrying") then RunText.Notices.GearArms[1] else `{text.Jump} · {math.floor(far)}`, ready)
+		else
+			say(text.GearFar, false)
+		end
+		return
+	end
 	local mate = colleague(from, way, grade.reach or grade.range, if row.id == "BubbleWrap" then 9 else 3)
 	local hit = if mate or row.id == "BubbleWrap" then nil else Sight.cast(from, way * grade.range)
 	lane.Parent, ring.Parent, dot.Parent, glow.Adornee = nil, nil, if hit then workspace else nil, if mate then mate.player.Character else nil
@@ -202,7 +235,7 @@ local function use(slot: string)
 	if not row or not camera or not playing() then
 		return
 	end
-	if waits(slot) > 0 then
+	if waits(slot) > 0 and not (row.early and (asked[slot] or 0) <= now()) then
 		Sfx.play("PurchaseDenied", 0.25, 1.3)
 		return
 	end
@@ -221,7 +254,7 @@ local function press(slot: string)
 	local row = what(slot)
 	if not row or not playing() then
 		return
-	elseif row.aims and waits(slot) <= 0 and me:GetAttribute(Rules.leftName(slot)) ~= 0 then
+	elseif row.aims and (waits(slot) <= 0 or row.early) and me:GetAttribute(Rules.leftName(slot)) ~= 0 then
 		aiming = slot -- a second slot while the first is held takes the aim over
 	else
 		use(slot)
@@ -540,9 +573,25 @@ local function arrive(event: GearShow.Event)
 	end
 end
 
+-- Out of a note on a wall: with the back to it, or the wall would be all there is to see.
+local function turned(event: GearShow.Event)
+	local camera, till = workspace.CurrentCamera, os.clock() + 0.5
+	local middle = root()
+	while middle and os.clock() < till and ((middle.Position - event.to) * Vector3.new(1, 0, 1)).Magnitude > 4 do
+		task.wait()
+		middle = root()
+	end
+	if middle and camera then
+		camera.CFrame = CFrame.lookAlong(camera.CFrame.Position, event.face)
+	end
+end
+
 local function hear(event: GearShow.Event)
 	if event.what == "No" then
 		asked[event.slot] = nil
+		if event.why == "GearWait" then
+			Sfx.play("PurchaseDenied", 0.25, 1.3)
+		end
 		return
 	end
 	GearShow.Play(event)
@@ -550,6 +599,10 @@ local function hear(event: GearShow.Event)
 		return
 	elseif event.what == "Pull" then
 		task.spawn(fly, event)
+	elseif event.what == "Jump" then
+		if event.face then
+			task.spawn(turned, event)
+		end
 	elseif event.what == "Through" then
 		task.spawn(arrive, event)
 	elseif event.push then

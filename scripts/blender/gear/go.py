@@ -38,6 +38,7 @@ FIT = {'GearStampGiant': (1, (0, 0, 0), None), 'GearStampHand': (5, (0, 0, 4.4),
        **{'GearLunch' + n: (1, (0, 0, 0), 'nose') for n in ('Dial', 'Long', 'Short', 'WheelA', 'WheelB', 'GlassA', 'GlassB', 'GlassC', 'GlassD', 'FloorA', 'FloorB', 'FloorC', 'Figures', 'Sweep', 'Wall', 'Hoop', 'PaneA', 'PaneB', 'PaneC', 'Leads', 'Crown', 'Clods', 'Bolt', 'Star', 'Step')},
        **{n: (1, (0, 0, 0), 'nose') for n in ('GearShockSlabA', 'GearShockSlabB', 'GearShockSlabC', 'GearShockSlabD', 'GearShockStones', 'GearShockPuffsA', 'GearShockPuffsB', 'GearShockRays', 'GearShockWind', 'GearSpaceSign', 'GearShakeNose', 'GearShakeStreaks', 'GearShakeTrough', 'GearShakeCloud', 'GearShakeRag')}, 'GearShakeCuff': (5, (0, 0, 0), 'nose'),
        **{'GearLift' + n: (1, (0, 0, 0), 'nose') for n in ('Deck', 'Frame', 'Arrow', 'ArmA', 'ArmB', 'Gate', 'Cabin', 'Lamp', 'Cable', 'Button')},
+       **{'GearNote' + n: (1, (0, 0, 0), 'nose') for n in ('', 'Streak', 'Leaf', 'Top', 'Legs')}, 'GearNotePad': (5, (0, 0, .9), None),
        **{'GearMeet' + n: (1, (0, 0, 0), 'nose') for n in ('Row', 'Crust', 'Mud', 'FlowerA', 'FlowerB', 'Hole', 'Floe', 'Drop')}, 'GearLunchWatch': (5, (0, 0, 0), 'nose'), 'GearLunchSandwich': (5, (0, -.9, 0), 'nose')}
 TURN = {None: np.eye(3), 'nose': np.diag([-1., 1, -1]), 'down': np.array([[1., 0, 0], [0, 0, -1], [0, 1, 0]])}      # rows give x, y, z of Roblox
 bake.LOCAL = gate.LOCAL
@@ -165,6 +166,8 @@ def paint(model, baked, out):
                 P.food(c)
             elif kind == 'vinyl':
                 P.vinyl(c, model.name)
+            elif kind == 'note':
+                P.note(c, k)
             elif kind == 'torn':
                 P.torn(c, k)
             elif kind == 'stock':

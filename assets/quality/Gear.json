@@ -4205,6 +4205,186 @@
      "stamp": "270dd10f0f4a"
     }
    ]
+  },
+  "GearNote": {
+   "picture": "Concept_Effect_GearNote_A.png",
+   "class": "small",
+   "most": 2000,
+   "turn": -25,
+   "hangs": true,
+   "box": [
+    0.70703,
+    0.16667,
+    0.9375,
+    0.61111
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 9.0,
+      "detail": 8.5,
+      "surface": 8.5,
+      "clean": 9.0
+     },
+     "faults": [
+      "The back is plain"
+     ],
+     "stamp": "2d2425b7d6c3"
+    }
+   ]
+  },
+  "GearNotePad": {
+   "picture": "Concept_Effect_GearNote_A.png",
+   "class": "small",
+   "most": 3000,
+   "turn": -25,
+   "hangs": true,
+   "box": [
+    0.70703,
+    0.16667,
+    0.9375,
+    0.61111
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 9.0,
+      "detail": 8.5,
+      "surface": 8.5,
+      "clean": 9.0
+     },
+     "faults": [
+      "Sheets all lie almost square"
+     ],
+     "stamp": "888e4690a4aa"
+    }
+   ]
+  },
+  "GearNoteStreak": {
+   "picture": "Concept_Effect_GearNote_A.png",
+   "class": "small",
+   "most": 1000,
+   "turn": 90,
+   "hangs": true,
+   "box": [
+    0.19922,
+    0.29861,
+    0.71094,
+    0.61111
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.5,
+      "match": 8.5,
+      "detail": 8.5,
+      "surface": 8.5,
+      "clean": 8.5
+     },
+     "faults": [
+      "Coarser than in the picture, it is seen for a third of a second"
+     ],
+     "stamp": "735356fa0ffb"
+    }
+   ]
+  },
+  "GearNoteLeaf": {
+   "picture": "Concept_Effect_GearNote_A.png",
+   "class": "small",
+   "most": 300,
+   "turn": 20,
+   "hangs": true,
+   "box": [
+    0.60156,
+    0.36111,
+    0.75781,
+    0.85417
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.5,
+      "match": 9.0,
+      "detail": 8.5,
+      "surface": 8.5,
+      "clean": 9.0
+     },
+     "faults": [
+      "All six are the same leaf"
+     ],
+     "stamp": "ae4fec25eb3f"
+    }
+   ]
+  },
+  "GearNoteTop": {
+   "picture": "Concept_Effect_GearNote_A.png",
+   "class": "small",
+   "most": 400,
+   "turn": 10,
+   "hangs": true,
+   "box": [
+    0.07422,
+    0.52083,
+    0.33594,
+    0.72222
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.5,
+      "detail": 8.5,
+      "surface": 8.5,
+      "clean": 9.0
+     },
+     "faults": [
+      "The face is simpler than in the picture"
+     ],
+     "stamp": "5931ef8a037d"
+    }
+   ]
+  },
+  "GearNoteLegs": {
+   "picture": "Concept_Effect_GearNote_A.png",
+   "class": "small",
+   "most": 200,
+   "turn": 10,
+   "hangs": true,
+   "box": [
+    0.07422,
+    0.52083,
+    0.33594,
+    0.72222
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.5,
+      "match": 8.5,
+      "detail": 8.0,
+      "surface": 8.5,
+      "clean": 9.0
+     },
+     "faults": [
+      "No pockets"
+     ],
+     "stamp": "4b078b7b2c65"
+    }
+   ]
   }
  }
 }

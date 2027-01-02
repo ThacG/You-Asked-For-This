@@ -887,6 +887,12 @@ function StorageService.At(id: number): Vector3?
 	return if item and item.place == "World" and floor[id] and floor[id].Y > -400 then floor[id].Position else nil
 end
 
+-- Where a thing is, also in somebody's pocket. Nil once it is on a shelf or gone.
+function StorageService.Trace(id: number): Vector3?
+	local item = Ledger.get(ledger, id)
+	return if item then StorageService.Where(item) else nil
+end
+
 -- Takes the thing out of somebody's hand. It is nowhere until Return puts it down.
 function StorageService.Steal(player: Player): (number?, string?)
 	local item = Ledger.drop(ledger, player.UserId, slotOf(player))

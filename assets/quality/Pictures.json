@@ -4311,5 +4311,65 @@
    "clean": 9.0
   },
   "stamp": "263cb2920675"
+ },
+ "Concept_Effect_GearNote_A.png": {
+  "kind": "effect",
+  "by": "Claude Code",
+  "faults": [
+   "The half folded body cannot be shown on a live avatar"
+  ],
+  "change": [
+   "Fold it as flat paper pieces that open around the body"
+  ],
+  "on": "2027-01-02",
+  "marks": {
+   "recognise": 9.0,
+   "brief": 9.0,
+   "style": 9.0,
+   "design": 9.0,
+   "build": 8.5,
+   "clean": 9.0
+  },
+  "stamp": "ffce27586386"
+ },
+ "Concept_Effect_GearEspresso_A.png": {
+  "kind": "effect",
+  "by": "Claude Code",
+  "faults": [
+   "Avatars keep their own face"
+  ],
+  "change": [
+   "Steam, trail and shaking carry the joke instead of the eyes"
+  ],
+  "on": "2027-01-02",
+  "marks": {
+   "recognise": 9.0,
+   "brief": 9.0,
+   "style": 9.0,
+   "design": 9.0,
+   "build": 8.5,
+   "clean": 9.0
+  },
+  "stamp": "ff7bd61dee46"
+ },
+ "Concept_Effect_GearUndo_A.png": {
+  "kind": "effect",
+  "by": "Claude Code",
+  "faults": [
+   "Broken crates do not really come back"
+  ],
+  "change": [
+   "Only paper, dust and the body run backwards"
+  ],
+  "on": "2027-01-02",
+  "marks": {
+   "recognise": 9.0,
+   "brief": 9.0,
+   "style": 9.0,
+   "design": 9.0,
+   "build": 8.5,
+   "clean": 9.0
+  },
+  "stamp": "c6beae3ebef8"
  }
 }

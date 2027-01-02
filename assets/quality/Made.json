@@ -1654,5 +1654,27 @@
    "clean": 8.6
   },
   "before": []
+ },
+ "effect/GearNote": {
+  "kind": "effect",
+  "by": "Claude Code",
+  "picture": "Concept_Effect_GearNote_A.png",
+  "faults": [
+   "The crouch hardly shows on an avatar whose own way of standing is low. Sounds are stand-ins"
+  ],
+  "shots": [
+   "assets/previews/Effect_GearNote_1.jpg",
+   "assets/previews/Effect_GearNote_2.jpg",
+   "assets/previews/Effect_GearNote_3.jpg"
+  ],
+  "on": "2027-01-02",
+  "marks": {
+   "match": 8.8,
+   "story": 9.2,
+   "timing": 9.1,
+   "readable": 9.0,
+   "clean": 8.8
+  },
+  "before": []
  }
 }

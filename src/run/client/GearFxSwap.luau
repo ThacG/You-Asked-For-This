@@ -239,7 +239,7 @@ local STARTLED = {
 } :: Poses.Pose
 
 -- The sheet that is pulled through the own view while it jumps
-local function wipe(cast: Fx.Cast): ((number) -> ())?
+local function wipe(cast: Fx.Cast, art: string?, color: Color3?): ((number) -> ())?
 	local me = Players.LocalPlayer
 	local home = me and me:FindFirstChild("PlayerGui")
 	if not home then
@@ -248,11 +248,11 @@ local function wipe(cast: Fx.Cast): ((number) -> ())?
 	local calm = Fx.calm()
 	local gui, image = Instance.new("ScreenGui"), Instance.new("ImageLabel")
 	gui.Name, gui.IgnoreGuiInset, gui.DisplayOrder, gui.ResetOnSpawn = "GearSwap", true, 2, false
-	image.AnchorPoint, image.BackgroundTransparency, image.BackgroundColor3, image.ImageTransparency = Vector2.new(0.5, 0.5), 1, INK, 1
+	image.AnchorPoint, image.BackgroundTransparency, image.BackgroundColor3, image.ImageTransparency = Vector2.new(0.5, 0.5), 1, color or INK, 1
 	if calm then
 		image.Position, image.Size = UDim2.fromScale(0.5, 0.5), UDim2.fromScale(1.1, 1.1)
 	else
-		image.Image, image.Size, image.Rotation = Art.of("FxSwapWipe.png"), UDim2.fromScale(2.1, 1.5), -7
+		image.Image, image.Size, image.Rotation = Art.of(art or "FxSwapWipe.png"), UDim2.fromScale(2.1, 1.5), -7
 		image.Position = UDim2.fromScale(-1, 0.5)
 	end
 	image.Parent, gui.Parent = gui, home
@@ -269,7 +269,8 @@ local function wipe(cast: Fx.Cast): ((number) -> ())?
 	end
 end
 
-GearFxSwap.Wipe = wipe -- the revolving doors take it too
+GearFxSwap.Wipe = wipe -- the revolving doors take it too, and the sticky note all of these
+GearFxSwap.Find, GearFxSwap.Root, GearFxSwap.Ink, GearFxSwap.Veil, GearFxSwap.Lit = find, root, ink, veil, lit
 
 type Rope = { from: Vector3, to: Vector3, over: Vector3, back: Vector3, pieces: { Fx.Model }, strips: { { beam: Beam, a: Attachment, b: Attachment, turn: number } }, fat: number, spins: number }
 

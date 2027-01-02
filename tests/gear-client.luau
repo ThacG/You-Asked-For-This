@@ -746,6 +746,48 @@ return function(theatre: any, Shop: any): string
 		check("one that never came is gone at once", #folders() == 0)
 		own.CFrame = stood
 	end
+	-- The sticky note: it hangs where its mark is and goes with it, the jump leaves nothing behind but the note
+	do
+		before = #sounds
+		local wall = V.new(20, 3, 60)
+		local part = here.make("Part", "Note", world)
+		part.CFrame = CF.new(wall)
+		for key, value in { Id = 7, By = 1, From = now(), Level = 1, Size = 0.8 } do
+			part:SetAttribute(key, value)
+		end
+		film(0.1)
+		check("a note flies from the hand", #folders() == 1 and table.find(sounds, "NoSlap", before + 1) == nil)
+		film(0.3)
+		check("and sticks with a slap", table.find(sounds, "NoSlap", before + 1) ~= nil and #folders() == 1)
+		local function word(what: string, more: { [string]: any }?)
+			local event: any = { kind = "StickyNote", what = what, by = 1, at = own.Position, when = now(), level = 1 }
+			for key, value in more or {} do
+				event[key] = value
+			end
+			remote.OnClientEvent:Fire(event)
+		end
+		word("Cast", { when = now() + 0.4, from = now() })
+		film(0.3)
+		check("the leaves fold up", #folders() == 2 and table.find(sounds, "NoFold", before + 1) ~= nil)
+		word("Off")
+		film(0.1)
+		check("and are gone when nothing comes of it", #folders() == 1)
+		word("Cast", { when = now() + 0.4, from = now() })
+		film(0.4)
+		word("Jump", { who = 1, to = wall + V.new(-3, 0, 0), note = wall, id = 7, face = V.new(-1, 0, 0) })
+		film(0.1)
+		parts = count("Part") + count("MeshPart")
+		check(`it jumps with {parts} parts`, parts <= 40 and count("PointLight") <= 2 and table.find(sounds, "NoRip", before + 1) ~= nil)
+		film(1.1)
+		check("somebody is there, and the figure falls", table.find(sounds, "NoLand", before + 1) ~= nil and table.find(sounds, "NoFall", before + 1) ~= nil)
+		film(1.2)
+		check("only the note is left", #folders() == 1)
+		part:Destroy()
+		film(0.3)
+		check("taken off, it peels", #folders() == 1 and table.find(sounds, "NoPeel", before + 1) ~= nil)
+		film(1.3)
+		check("and is gone", #folders() == 0)
+	end
 	-- The revolving doors: both at once, whoever goes through, and the way out
 	before = #sounds
 	local here1, there1 = V.new(0, 0, 50), V.new(20, 0, 62)

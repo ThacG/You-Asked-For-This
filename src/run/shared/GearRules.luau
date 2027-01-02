@@ -89,6 +89,27 @@ function Rules.pick(list: { any }, from: Vector3, way: Vector3, reach: number, w
 	return nil
 end
 
+Rules.Note = { Reach = 16, Near = 9, Wide = 7 } -- studs: how far away a note can be stuck on something, and up to where looking at one takes it back. Wide: degrees beside it that still count
+-- What the one button of the sticky note does now. notes: the own ones that hang somewhere, with their place. spot: one could be stuck here.
+-- Looking at one jumps to it, also through walls. With nothing to stick one on, or none left, it is the one closest to the view.
+function Rules.note(notes: { any }, from: Vector3, way: Vector3, spot: boolean): (any, string?)
+	local one = Rules.pick(notes, from, way, math.huge, Rules.Note.Wide)
+	if one then
+		return one, if (one.at - from).Magnitude <= Rules.Note.Near then "Take" else "Jump"
+	elseif spot then
+		return nil, "Stick"
+	end
+	local best, off = nil :: any, math.huge
+	for _, other in notes do
+		local to = other.at - from
+		local angle = if to.Magnitude > Rules.Note.Near then math.acos(math.clamp(to.Unit:Dot(way), -1, 1)) else math.huge
+		if angle < off then
+			best, off = other, angle
+		end
+	end
+	return best, if best then "Jump" else nil
+end
+
 -- The way through the air -------------------------------------------------------------------------------------------------------------
 
 -- How long a way of several points is.

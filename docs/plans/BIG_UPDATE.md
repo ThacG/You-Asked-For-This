@@ -40,7 +40,7 @@ Thac's list of 2 January 2027, after playing the newest version. It replaces the
 | 15 | [Secret word pairs](#15-secret-word-pairs) | Picked by Thac, designed by Claude Code | Rules and code done, rule tests. All twelve pictures drawn and rated, not uploaded. None played in Studio |
 | 16 | [The excuse form](#16-the-excuse-form) | Picked by Thac, who set the rules: one for the crew, once per run, a good one lets them go on | Done, played in Studio with an answer from the AI, sounds made |
 | 17 | [The target writes a review](#17-the-target-writes-a-review) | Picked by Thac, designed by Claude Code. Numbers are proposals | Done, seen in Studio, sounds made |
-| 18 | [Items, abilities and what levels unlock](#18-items-abilities-and-levels) | Asked for by Thac, designed by Claude Code. Numbers are proposals | Sixteen of 30 built with rules, tests, models and effects, all seen in Studio, effects rated 8.6 to 9.1. The newest are Personal space (8.9) and Firm handshake (9.0). Fifteen more are designed, seven of them wished for by Thac on 2 January |
+| 18 | [Items, abilities and what levels unlock](#18-items-abilities-and-levels) | Asked for by Thac, designed by Claude Code. Numbers are proposals | Seventeen of 30 built with rules, tests, models and effects, all seen in Studio, effects rated 8.6 to 9.1. The newest are Firm handshake (9.0), Going up (8.9) and Sticky note (9.0). Thirteen more are designed, seven of them wished for by Thac on 2 January |
 | 26 | More in the shop, and cosmetics that unlock by level like items and abilities | Asked for by Thac, see [section 18](#18-items-abilities-and-levels) | 40 looks by level, a better compass and ten decorations built with their models. Shop, compass levels, decorations, mugs, footprints and a cheer seen in Studio with one player. Waits for the upload of its models |
 | 19 | [Huge monsters](#19-huge-monsters) | Asked for by Thac: the kaiju is nearly alone | All ten have rules, tests, models (9.0 or 9.1) and effects (8.8 to 9.0). Held back until the models are uploaded. Frame rate on a phone, two players and indoors still have to be measured |
 | 27 | [More modes](#27-more-modes): Quick shift, Monster shift and Story | Picked by Thac on 2 January, designed by Claude Code | Quick shift and Monster shift done with one player, both need two. Story: all ten chapters built and played by one player, not rated yet |
@@ -186,7 +186,7 @@ Everything here works in a run, on monsters, loot, the map and colleagues. Frien
 | 42 | Final deadline (anime) | Charge a ball of light between your hands, the longer the bigger, and let go: a beam that goes through the whole map |
 | 46 | Lunch break (anime) | Wished for by Thac. Time stands still within 45 studs for 4 to 6 seconds, everything turns steel blue and ivory, and only you move |
 | 26 | Personal space (anime) | A shove in all directions. Everything around you flies away, colleagues too |
-| 34 | Sticky note (anime) | Stick up to three notes on walls, loot or colleagues, and be there in a blink |
+| 34 | Sticky note (anime) | Built. Stick up to three notes on walls, loot or colleagues, and be there in a blink |
 | 38 | Firm handshake (anime) | One punch. It blows a tunnel of wind through the whole street |
 | 44 | Out of office (anime) | You are not really there: through walls and through monsters. One thing can be filed away and taken out again later |
 | 48 | Conflict of interest (anime) | A red stamp and a blue one are pressed into each other. What the violet ball touches is gone, expensive loot too |

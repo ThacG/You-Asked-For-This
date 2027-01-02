@@ -68,6 +68,10 @@
   "Concept_Effect_GearLift_A.png": [
    1280,
    720
+  ],
+  "Concept_Effect_GearNote_A.png": [
+   1280,
+   720
   ]
  },
  "models": {
@@ -1795,6 +1799,84 @@
    "turn": 0,
    "hangs": true,
    "picture": "Concept_Meet_FloodVolcano_A.png"
+  },
+  "GearNote": {
+   "class": "small",
+   "most": 2000,
+   "px": [
+    905,
+    120,
+    1200,
+    440
+   ],
+   "turn": -25,
+   "hangs": true,
+   "picture": "Concept_Effect_GearNote_A.png"
+  },
+  "GearNotePad": {
+   "class": "small",
+   "most": 3000,
+   "px": [
+    905,
+    120,
+    1200,
+    440
+   ],
+   "turn": -25,
+   "hangs": true,
+   "picture": "Concept_Effect_GearNote_A.png"
+  },
+  "GearNoteStreak": {
+   "class": "small",
+   "most": 1000,
+   "px": [
+    255,
+    215,
+    910,
+    440
+   ],
+   "turn": 90,
+   "hangs": true,
+   "picture": "Concept_Effect_GearNote_A.png"
+  },
+  "GearNoteLeaf": {
+   "class": "small",
+   "most": 300,
+   "px": [
+    770,
+    260,
+    970,
+    615
+   ],
+   "turn": 20,
+   "hangs": true,
+   "picture": "Concept_Effect_GearNote_A.png"
+  },
+  "GearNoteTop": {
+   "class": "small",
+   "most": 400,
+   "px": [
+    95,
+    375,
+    430,
+    520
+   ],
+   "turn": 10,
+   "hangs": true,
+   "picture": "Concept_Effect_GearNote_A.png"
+  },
+  "GearNoteLegs": {
+   "class": "small",
+   "most": 200,
+   "px": [
+    95,
+    375,
+    430,
+    520
+   ],
+   "turn": 10,
+   "hangs": true,
+   "picture": "Concept_Effect_GearNote_A.png"
   }
  }
 }

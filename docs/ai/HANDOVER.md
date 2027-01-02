@@ -22,7 +22,7 @@ Update the section below before stopping and after each milestone, since a limit
 | Points 1 to 12, 14, 16, 17, 21, 22, 24, 25 | Done, most of it seen in Studio with one player. What was not seen stands behind each point |
 | 13, the change to the extras | Built, needs a new Capsule Run file |
 | 15, word pairs | Rules and code done. Three pictures missing, not played. Content is private |
-| 18, items and abilities | Sixteen of 30 built, seen and rated. Going up (8.9), Lunch break stops time inside a ball of 32 studs (9.0), Personal space (8.9), Firm handshake (9.0, with a film). Sounds of slide (Sd*), doors (Do*), lunch (Lb*), Personal space (Sp*) and Firm handshake (Sk*) are missing, stand-ins play. 14 are designed in the effect plan |
+| 18, items and abilities | Seventeen of 30 built, seen and rated. Sticky note (9.0), Going up (8.9), Lunch break stops time inside a ball of 32 studs (9.0), Personal space (8.9), Firm handshake (9.0, with a film). Sounds of slide (Sd*), doors (Do*), lunch (Lb*), Personal space (Sp*) Firm handshake (Sk*), Going up (Gu*) and Sticky note (No*) are missing, stand-ins play. 13 are designed in the effect plan |
 | 19, huge monsters | All ten have rules, models and effects. All effects rated 8.6 to 9.0. They wait for their upload |
 | 29, places and problems that clash | Rules, contract lines, index page and tests done (28 pairs, src/run/shared/Meets.luau). Own models and effects (MeetFx, rated 8.6 and 8.8), seen with one player |
 | 20, new places | Zoo (8.7) and cruise ship (8.8) finished, wait for uploads. Rules and map of the theme park are merged, its models and sounds are missing |
@@ -37,7 +37,7 @@ Update the section below before stopping and after each milestone, since a limit
 
 **Full test run of 1194 suites at 12:00:** five failed for real. Alien and pirate are balanced again, and those that hit by luck are played 40 times instead of ten, so that chance no longer decides.
 
-**Next:** the index page for items and abilities (30), then the 15 designed items and abilities and a new Overtime after the [film study](../VFX_WORKFLOW.md#rounds-after-the-first-version). Then look at houses and a large group of monsters in Studio.
+**Next:** the index page for items and abilities (30), then the 13 designed items and abilities and a new Overtime after the [film study](../VFX_WORKFLOW.md#rounds-after-the-first-version). Then look at houses and a large group of monsters in Studio.
 
 **Waiting for Thac**
 

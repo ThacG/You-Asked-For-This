@@ -109,9 +109,14 @@ return function(theatre: any, Gear: any): string
 	here.stand(base .. "Services/StorageService.luau", { Lying = function()
 		local list = {}
 		for id, one in loot do
+			if not one.at then
+				continue
+			end
 			table.insert(list, { id = id, position = one.at, heavy = one.heavy == true })
 		end
 		return list
+	end, Trace = function(id)
+		return loot[id] and (loot[id].at or loot[id].pocket)
 	end, At = function(id)
 		return loot[id] and loot[id].at
 	end, Float = function(id, at)
@@ -1316,6 +1321,125 @@ return function(theatre: any, Gear: any): string
 		check("one that stands stays", #marks("Lift") == 1)
 		Service.Rest()
 		check("the end of the contract takes it all away", #marks("Lift") == 0 and #marks("LiftFloor") == 0 and next(walled) == nil)
+	end
+
+	-- Sticky note --------------------------------------------------------------------------------------------------------------------------
+	do
+		local NOTE = { Skill1 = { id = "StickyNote", grade = 1 } }
+		wall.Parent = here.workspace
+		local function start()
+			fresh()
+			giants = false
+			along[ann], along[ben] = NOTE, NOTE
+			move(ann, 0, 90)
+		end
+		local function far(): number
+			return root(ann).Position.Z
+		end
+		local function press(to: any)
+			here.now += 1
+			use(ann, "Skill1", to)
+		end
+		start()
+		press(V.new(0, 5, 100))
+		local mark = marks("Note")[1]
+		check("a note hangs on the wall, and looks out of it", mark ~= nil and math.abs(mark.CFrame.Position.Z - 99.94) < 0.01 and mark.CFrame.LookVector.Z < -0.9 and mark:GetAttribute("By") == 1)
+		check("that makes nobody wait", ann:GetAttribute("ReadySkill1") == nil)
+		move(ann, 20, 40)
+		press(V.new(0, 5, 100))
+		cast = last(ben, "Cast")
+		check("looking at it from far away begins the jump", cast and math.abs(cast.when - cast.from - 0.4) < 0.01 and math.abs(cast.to.Z - 96.94) < 0.1 and far() == 40)
+		step(0.5)
+		local jumped = last(ben, "Jump")
+		check("and then they stand in front of it", jumped and math.abs(far() - 96.94) < 0.1 and root(ann).Position.Y > 2 and jumped.who == 1 and jumped.face.Z < -0.9 and math.abs(jumped.at.Z - 40) < 0.1)
+		check("now it waits", (ann:GetAttribute("ReadySkill1") or 0) > now() + 20 and #marks("Note") == 1)
+		move(ann, 0, 50)
+		press(V.new(0, 5, 100))
+		step(0.5)
+		check("no second jump before its time", far() == 50 and last(ann, "No").why == "GearWait")
+		press(V.new(4, 0, 54))
+		check("but a second note goes up at once, here on the floor", #marks("Note") == 2 and marks("Note")[2].CFrame.LookVector.Y > 0.9)
+		press(V.new(-6, 0, 54))
+		check("no third one in this grade", #marks("Note") == 2)
+		press(V.new(4, 0.06, 54))
+		check("looking at a near one takes it back", #marks("Note") == 1 and last(ben, "Take") ~= nil)
+		step(25)
+		move(ann, 0, 50)
+		along[ann] = { Skill1 = { id = "StickyNote", grade = 1 } }
+		press(V.new(0, 30, 20))
+		step(0.5)
+		check("with nothing to stick it on, any way it looks goes to the nearest one", math.abs(far() - 96.94) < 0.1)
+
+		start()
+		loot[51] = { at = V.new(3, 0.5, 95) }
+		press(V.new(3, 0.5, 95))
+		mark = marks("Note")[1]
+		check("one on loot lies on top", mark and math.abs(mark.CFrame.Position.Y - 1.1) < 0.01 and mark:GetAttribute("Size") == 0.5)
+		loot[51].at = V.new(3, 0.5, 30)
+		step(0.2)
+		check("and goes along with it", math.abs(mark.CFrame.Position.Z - 30) < 0.01)
+		loot[51].at, loot[51].pocket = nil, V.new(30, 3, 20)
+		step(0.2)
+		check("also in a pocket", mark:GetAttribute("Pocket") == true and math.abs(mark.CFrame.Position.X - 30) < 0.01)
+		press(V.new(30, 3, 20))
+		step(0.5)
+		check("so one can come along", ((root(ann).Position - V.new(30, 3, 20)) * V.new(1, 0, 1)).Magnitude < 5)
+		loot[51] = nil
+		step(0.2)
+		check("loot that is sold takes its note with it", #marks("Note") == 0)
+
+		start()
+		local dog = beast(0, 99, { power = 1 })
+		press(V.new(0, 3, 99))
+		mark = marks("Note")[1]
+		dog.model:PivotTo(CF.new(40, 2, 50))
+		step(0.2)
+		check("one on a monster runs along", mark and math.abs(mark.CFrame.Position.X - 40) < 2 and mark:FindFirstChild("Body").Value == dog.model)
+		dog.model:Destroy()
+		step(0.2)
+		check("until the monster is gone", #marks("Note") == 0)
+		move(ben, 0, 98)
+		press(V.new(0, 3, 98))
+		move(ben, -30, 60)
+		step(0.2)
+		check("one on a colleague, too", marks("Note")[1] and marks("Note")[1]:GetAttribute("Who") == 2 and math.abs(marks("Note")[1].CFrame.Position.X + 30) < 1)
+
+		for name, make in {
+			["with full arms"] = function() ann:SetAttribute("Carrying", "Chicken") end,
+			["where there is no room"] = function() blocked = true end,
+			["where nobody finds home"] = function() way = false end,
+		} do
+			start()
+			press(V.new(0, 5, 100))
+			move(ann, 0, 40)
+			make()
+			press(V.new(0, 5, 100))
+			step(0.5)
+			check(`no jump {name}`, far() == 40 and last(ann, "No") ~= nil and ann:GetAttribute("ReadySkill1") == nil)
+		end
+		start()
+		press(V.new(0, 5, 100))
+		move(ann, 0, 40)
+		press(V.new(0, 5, 100))
+		ann:SetAttribute("Frozen", true)
+		step(0.5)
+		check("somebody who is held by then stays, and it is ready again", far() == 40 and last(ben, "Off") ~= nil and ann:GetAttribute("ReadySkill1") == nil)
+		ann:SetAttribute("Frozen", nil)
+		press(V.new(0, 5, 100))
+		Service.Drop(ann)
+		step(0.5)
+		check("nobody jumps who went down, but the note stays", far() == 40 and #marks("Note") == 1)
+		wall.CanCollide = false
+		step(0.2)
+		check("a wall that breaks drops it", #marks("Note") == 0)
+		wall.CanCollide = true
+		start()
+		press(V.new(0, 5, 100))
+		move(ann, 0, -130)
+		press(V.new(0, 5, 100))
+		move(ann, 0, 40)
+		Service.Rest()
+		check("the end of the contract takes them all down", #marks("Note") == 0)
 	end
 
 	-- The end, and the next contract ------------------------------------------------------------------------------------------------

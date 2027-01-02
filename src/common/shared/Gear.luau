@@ -14,7 +14,7 @@ export type Grade = {
 	wait: number?, -- abilities: seconds from one use to the next. Items: the short breath between two
 	[string]: any, -- the numbers of its own rules
 }
-export type Row = { id: string, kind: "Item" | "Ability", name: string, text: string, color: string, rarity: string, ready: boolean, aims: boolean?, grades: { Grade } }
+export type Row = { id: string, kind: "Item" | "Ability", name: string, text: string, color: string, rarity: string, ready: boolean, aims: boolean?, early: boolean?, grades: { Grade } }
 
 local Gear = {}
 
@@ -144,7 +144,12 @@ Gear.List = {
 	}),
 	soon("Ability", "FireDrill", "Fire drill", 28, 4200, { 90, 80, 70 }, "Every monster around leaves the building in good order.", { "40 studs", "50 studs", "60 studs" }),
 	soon("Ability", "HundredHits", "Hundred-hit shift", 32, 6000, { 80, 72, 64 }, "Everywhere at once. All the hits land at the end.", { "4 monsters", "5 monsters", "6 monsters" }),
-	soon("Ability", "StickyNote", "Sticky note", 34, 6500, { 24, 22, 20 }, "Stick one somewhere. Press again, and there you are.", { "2 notes, 120 studs", "3 notes, 120 studs", "3 notes, back sooner" }),
+	-- count: how many may hang at once. range: how far away a note may be. begins: seconds from the press to the jump. Only the jump has to wait, never a new note
+	ability("StickyNote", "Sticky note", "Stick one somewhere. Press again, and there you are.", "FFD21F", {
+		{ price = 6500, level = 34, wait = 24, words = "2 notes, 120 studs", count = 2, range = 120, begins = 0.4 },
+		{ price = 13000, level = 42, wait = 22, words = "3 notes, 120 studs", count = 3, range = 120, begins = 0.4 },
+		{ price = 26000, level = 54, wait = 20, words = "3 notes, back sooner", count = 3, range = 120, begins = 0.4 },
+	}, true),
 	soon("Ability", "CtrlZ", "Ctrl+Z", 36, 7000, { 75, 68, 60 }, "Back to where you were a few seconds ago.", { "5 seconds", "6 seconds", "8 seconds" }),
 	-- begins: seconds from the press to the punch. long, wide: studs of wind. daze: seconds the one lies there who took all of it, the others less. giant: as above
 	ability("FirmHandshake", "Firm handshake", "One straight punch. The air does the rest.", "FFF1D2", {
@@ -167,6 +172,8 @@ Gear.Rows = {} :: { [string]: Row }
 for _, row in Gear.List do
 	Gear.Rows[row.id] = row
 end
+
+Gear.Rows.StickyNote.early = true -- a new note can go up while the jump still waits
 
 function Gear.get(id: any): Row?
 	return if type(id) == "string" then Gear.Rows[id] else nil

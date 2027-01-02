@@ -156,6 +156,19 @@ function Reach.able(player: Player, now: number): boolean
 	return root ~= nil and humanoid ~= nil and humanoid.SeatPart == nil and not CapsuleService.Contains(root.Position) and not CurseService.Safe(player) and not Rules.held(player, now)
 end
 
+-- Puts somebody somewhere else, with the feet on this spot. face: where they look then, the same way as before when it is left out.
+function Reach.put(player: Player, feet: Vector3, face: Vector3?)
+	local root, character = Body.root(player), player.Character
+	if root and character then
+		local humanoid = Body.humanoid(player)
+		local hip = humanoid and humanoid.HipHeight or 0
+		Body.unseat(character)
+		local at = feet + UP * (if hip > 0.5 then hip + root.Size.Y / 2 else HIPS)
+		character:PivotTo(if face then CFrame.lookAlong(at, face) else CFrame.new(at) * root.CFrame.Rotation)
+		root.AssemblyLinearVelocity = Vector3.zero
+	end
+end
+
 -- Everybody else who can be aimed at.
 function Reach.mates(but: Player?, now: number): { { player: Player, root: BasePart, at: Vector3 } }
 	local list = {}

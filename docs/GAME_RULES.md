@@ -139,6 +139,7 @@ Monsters also get faster, and hits get harder, up to twice as hard.
 
 **The excuse** (built, not online yet): once in a run a failed contract does not end it at once. The boss wants to know why, and the crew fills in WE FAILED BECAUSE OF ___ AND ___, up to three words in each blank, in 20 seconds. Two of them write one half each without seeing the other, somebody alone writes both and has 30 seconds, and when a writer leaves, their half goes to somebody else. Then his stamps fall, and four of five are enough:
 
+| Sticky note (ability) | 34, 42, 54 | $6,500, 13,000, 26,000 | every 24, 22, 20 s, sticking and taking back are free | Two, three or three notes that stick where you look, up to 16 studs away: walls, floors, loot, monsters, colleagues, vehicles. They go along with what they stick to. Look at one from afar and press, also through walls and up to 120 studs away, and after 0.4 s you stand beside it. Close up you take it back. Not with something in your arms and not where there is no room. |
 | Stamp | When |
 | --- | --- |
 | Both blanks | There is something in both, and not the same twice |
@@ -477,7 +478,7 @@ While copies of the thing run about, nobody can tell which one it is, so none of
 
 ## Active items and abilities
 
-Bought once with game money and then owned, never for Robux. Two items and one ability come along, a second ability from level 20. Each asks for a level and can be improved twice, which asks for a higher one. What somebody owns stays theirs. All numbers are in [Gear.luau](../src/common/shared/Gear.luau). Seventeen more are planned there and only shown in Studio.
+Bought once with game money and then owned, never for Robux. Two items and one ability come along, a second ability from level 20. Each asks for a level and can be improved twice, which asks for a higher one. What somebody owns stays theirs. All numbers are in [Gear.luau](../src/common/shared/Gear.luau). Thirteen more are planned there and only shown in Studio.
 
 | Thing | Level | Price | Limit | What it does |
 | --- | --- | --- | --- | --- |
