@@ -45,7 +45,7 @@ def stand():
             for y in (6.5,):
                 sweep([(g * 8.6, s * y, 13.8), (-g * 4.7, s * y, 21.2)], .17, IOT, 5, caps=False)
         with at((0, s * 6.5, 18.58), (0, 0, 0 if s < 0 else 180)):
-            lathe([(1.1, -.2), (1.1, .2), (.8, .32), (0, .32)], TL, rot=(90, 0, 0), n=10, angle=35)
+            lathe([(0, -.2), (1.1, -.2), (1.1, .2), (.8, .32), (0, .32)], TL, rot=(90, 0, 0), n=10, angle=35)
             stud(0, -.32, 0, .4, GOLD, 6)
         # the head that carries the axle
         with at((0, s * 6.5, HUB), (0, 0, 0 if s < 0 else 180)):
@@ -123,7 +123,7 @@ def ring():
             box((0, 0, 24.9), (.5, 2 * IN + .1, .5), IO, 0, seg=1)
             box((0, 0, 13.05), (.34, 2 * IN + .6, .34), IO, 0, seg=1)
     with at((0, 0, 0), (90, 0, 0)):
-        lathe([(2.6, -IN - .1), (2.6, IN + .1)], RD, n=14)
+        lathe([(3.15, -IN - .3), (3.15, IN + .3)], RD, n=16)
 
 
 def cabin():

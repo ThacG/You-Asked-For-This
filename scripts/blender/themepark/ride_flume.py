@@ -54,7 +54,7 @@ def log_():
             p = soft([(s * .5, y, 2.6 if y > -3 else 3.9), (s * .5, y, 4.3 if y < -3 else 3.35), (s * 1.9, y, 4.3 if y < -3 else 3.35), (s * 1.9, y, 2.6 if y > -3 else 3.5)], .25, 2)
             sweep(p, .11, GOLD, 4, caps=False)
     for y in (-5.6, 5.9):                                       # iron hoops
-        sweep([(2.86 * 1.06 * cos(a), y, max(.03, C + 2.2 * 1.06 * sin(a))) for a in [2 * pi * (j + .5) / n for j in range(n)]], 1, IOL, section=[(-.28, -.1), (.28, -.1), (.28, .07), (-.28, .07)], closed=True, angle=40)
+        sweep([Vector((v.x, y, v.z)) for v in (P(2, j, 1.02) for j in range(n))], 1, IOL, section=[(-.28, -.14), (.28, -.14), (.28, .07), (-.28, .07)], closed=True, angle=40)
     for s, y, z, l in ((1, 1.6, 2.3, .55), (-1, -2.4, 2.0, .6), (-1, 4.1, 2.7, .5)):      # where branches were
         with at((s * 2.75, y, z), (0, s * 72, 0)):
             lathe([(.55, -.2), (.42, l * .6), (.36, l)], BAD, n=7, angle=50)

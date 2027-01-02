@@ -65,15 +65,13 @@ def ride():
 
 def plate_():
     """Boards painted with a swirl. It lies in the edge and around the drum."""
-    n, rs = 48, (4.55, 7.4, 10.4, 13.4, 16.1)
+    n, rs = 48, (4.55, 6.3, 8.2, 10.2, 12.2, 14.2, 16.1)
     def P(r, j, z):
         a = 2 * pi * j / n + (r - 4.5) * .085
         return (r * cos(a), r * sin(a), z)
-    grid([[P(r, j, .3) for j in range(n)] for r in rs][::-1], lambda i, j: (RB, CB)[j // 4 % 2], 10, True)
-    grid([[P(16.5, j, 0) for j in range(n)], [P(16.5, j, .24) for j in range(n)], [P(16.42, j, .3) for j in range(n)], [P(16.1, j, .3) for j in range(n)]], lambda i, j: IOL if i == 0 else GOLDD, 30, True)
-    for j in range(0, n, 4):
-        with at(P(16.26, j + 2, .3), (-90, 0, 0)):
-            stud(0, 0, 0, .13, STL_, 4)
+    look = lambda i, j: ((RB, RBL, RB, RBD), (CB, CBL, CB, CBD))[j // 4 % 2][j % 4]            # one board beside the other
+    grid([[P(r, j, .3) for j in range(n)] for r in rs][::-1], look, 10, True)
+    grid([[P(16.5, j, 0) for j in range(n)], [P(16.5, j, .3) for j in range(n)], [P(16.1, j, .3) for j in range(n)]], lambda i, j: (IOL, GOLDD)[i], 30, True)
 
 
 def cup():
@@ -97,12 +95,12 @@ def cup():
         plane([(-1.9, -.4, 1.0), (1.9, -.4, 1.0), (1.97, -.4, 1.3), (-1.97, -.4, 1.3)], HIDD, FRONT)
         for a in range(15, 180, 30):                           # seams in the leather behind it
             c, d = cos(rad(a)), sin(rad(a))
-            sweep([(c * 2.02, d * 2.02, 1.5), (c * 2.2, d * 2.2, 2.4), (c * 2.36, d * 2.36, 3.9)], .05, HIDD, 3, caps=False)
+            sweep([(c * 1.99, d * 1.99, 1.5), (c * 2.17, d * 2.17, 2.9), (c * 2.35, d * 2.35, 3.95)], .07, HIDD, 3, caps=False)
         # the handle and the wheel in the middle
-        sweep(curve([(2.35, 0, 3.35), (3.05, 0, 3.55), (3.45, 0, 2.95), (3.2, 0, 2.1), (2.2, 0, 1.55)], 2), .22, GR_, 6, angle=80)
+        sweep(curve([(2.47, 0, 3.35), (3.05, 0, 3.55), (3.45, 0, 2.95), (3.2, 0, 2.1), (2.2, 0, 1.55)], 2), .22, GR_, 6, angle=80)
         sweep([(0, -1.15, 1.0), (0, -1.15, 2.95)], .11, GOLDD, 5, caps=False)
         with at((0, -1.15, 2.96)):
-            torus((0, 0, 0), .62, .1, GOLD, n=12, k=4)
+            torus((0, 0, 0), .62, .1, GOLD, n=10, k=4)
             lathe([(.2, -.06), (.2, .06), (0, .12)], GOLDL, n=8, angle=40)
             for i in range(3):
                 a = 2 * pi / 3 * i + pi / 2

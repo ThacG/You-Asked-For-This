@@ -98,12 +98,12 @@ def hall():
 def car(key):
     """A chubby little car in a fat rubber ring. key: its colour."""
     def made():
-        M, MD, ML = tone3(key, "pcoat")
+        M, MD, ML = tone3(key, "pchip")
         # the ring: outline of the car, with a fat round section
         def outline(k=0.):
             pts = []
-            for i in range(28):
-                a = 2 * pi * i / 28
+            for i in range(36):
+                a = 2 * pi * i / 36
                 c, s = cos(a), sin(a)
                 pts.append(((2.28 + k) * math.copysign(abs(c) ** .72, c), .1 + (3.18 + k) * math.copysign(abs(s) ** .78, s)))
             return pts
@@ -120,9 +120,9 @@ def car(key):
         # a steel band with rivets between the rubber and the body
         grid([[(x, y, z) for x, y in outline(k)] for k, z in ((.12, 1.6), (.15, 1.98), (.1, 2.06), (-.06, 2.06))], lambda i, j: (ST_, STL_, STL_)[i], 50, True)
         pts = outline(.14)
-        for i in range(0, 28, 2):
+        for i in range(0, 36, 2):
             x, y = pts[i]
-            u, v = Vector(pts[i - 1]), Vector(pts[(i + 1) % 28])
+            u, v = Vector(pts[i - 1]), Vector(pts[(i + 1) % 36])
             d = Vector(((v - u).y, -(v - u).x, 0)).normalized()
             e = [math.degrees(v) for v in (-d).to_track_quat("Y", "Z").to_euler()]
             with at((x, y, 1.82), e):
@@ -138,15 +138,15 @@ def car(key):
         def tone(i, j):
             if j in (4, 5) and i < 5:
                 return CL_
-            return MD if j in (0, 9) else M
-        rows = shell(Y, half, high, lambda y: 1.55, 10, M, (5, 9, 2, 8), GOLD, .13, DK, 1.45, 2.9, 50, 6, tone)
+            return MD if j in (0, 9) and i < len(Y) - 2 else M
+        rows = shell(Y, half, high, lambda y: 1.55, 10, M, (5, 9, 2, 8), STL_, .14, DK, 1.45, 2.9, 50, 7, tone)
         for j in (4, 6):
             sweep([rows[i][j] + Z * .02 for i in range(6)], .06, GOLD, 4, angle=70)
         for s, j in ((1, 1), (-1, 9)):
-            sweep([rows[i][j] + Vector((s * .02, 0, 0)) for i in range(2, 12)], .055, GOLD, 4, angle=70)
+            sweep([rows[i][j] + Vector((s * .02, 0, 0)) for i in range(2, 14)], .06, STL_, 4, angle=70)
         for s in SIDES:                                        # big round eyes of lamps
             with at((s * 1.24, -2.86, 2.42), (-14, 0, s * 20)):
-                headlamp(.52, .5, GOLD, 14)
+                headlamp(.5, .5, STL_, 18)
                 with at((0, 0, 0), (90, 0, 0)):
                     lathe([(.3, -.9), (.5, -.2), (.5, -.02)], M, n=12, angle=60)
         # the grille between them, a golden star above it
@@ -159,10 +159,10 @@ def car(key):
         # seat, steering wheel, pedal
         box((0, .45, 1.44), (4.1, 4.4, .12), DK, 0, seg=1)
         with at((0, 1.42, 2.06)):
-            armchair(3.0, 2.0, 2.0, 5, back=.4)
+            armchair(2.6, 2.0, 2.1, 5, back=.4)
         for s in SIDES:
             box((s * 1.72, .5, 2.55), (.3, 1.7, .9), HIDD, .12, seg=1)
-        steering((0, -.75, 3.55), .66, 38, RU, L=1.3)
+        steering((0, -.68, 3.72), .74, 38, RU, L=1.3)
         box((0, -1.02, 2.72), (2.7, .24, .6), IO, .08, (-20, 0, 0), seg=1)
         with at((0, -.9, 2.82), (20, 0, 180)):
             for x in (-.85, .85):

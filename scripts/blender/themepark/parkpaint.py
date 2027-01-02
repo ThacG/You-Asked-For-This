@@ -16,6 +16,7 @@ tones.WANTED.update({name: (colour, like) for name, colour, like in [
     ("paq", "4F8C88", "teal"), ("paqD", "37696A", "teal"), ("pti", "D7D6CE", "steel"), ("pfu", "B97A4A", "crust"), ("pfuL", "D7A06C", "tan"), ("pfuD", "8E5833", "crust")]})
 tones.FINISHES.update({
     "pcoat": (F("blue_metal_plate", 6, .965, (.28, .54), .02, .6, "8A7B6C", .38), (.24, .15, 5, -1, None)),            # enamel on iron, chipped down to dull steel
+    "pchip": (F("blue_metal_plate", 4.5, .95, (.24, .5), .02, 1.0, "6B5A4C", .42), (.2, .04, 5, -1, None)),               # the same on bumper cars: chipped all over
     "pthin": (F("blue_metal_plate", 5, .985, (.3, .54), .02, 0, "", .16), None),                                        # the same for thin things: even
     "pboard": (F("wood_peeling_paint_weathered", 5.5, .95, (.34, .66), 0, .7, "B98E62", .42), (.22, .1, 5, -1, None)),  # painted boards, bare wood at the edges
     "ptin": (F("box_profile_metal_sheet", 5, .97, (.3, .56), .05, .45, "9A6A4C", .3), (.26, .16, 4.5, -1, "9C6B4A")),     # roofs of tin
@@ -23,14 +24,14 @@ tones.FINISHES.update({
     "pdeck": (F("weathered_planks", 6, .9, (.55, .86), 0, .4, "C9A47C", .6), None),
     "psteel": (F("metal_plate_02", 4, .95, (.2, .46), .5, .5, "DDD7CC", .28), (.16, .12, 5, -1, "8A5C3C")),
     "piron": (F("metal_plate_02", 4, .965, (.36, .6), .3, .4, "9C9488", .3), (.18, .14, 5, -1, "8A5230")),
-    "prubber": (F("leather_white", 3, .95, (.5, .78), 0, .5, "77706A", .32), (.2, .2, 5, .15, "8A8078")),              # rubber that has been bumped for years
-    "pbrick": (F("red_brick", 6.6, .66, (.66, .94), 0, .3, "D09A7C", .8), None),
+    "prubber": (F("leather_white", 3, .95, (.5, .78), 0, .5, "77706A", .32), (.2, 0, 5, -1, None)),              # rubber that has been bumped for years
+    "pbrick": (F("red_brick", 6.6, .66, (.66, .94), 0, .3, "D09A7C", .8, True), None),
     "pconc": (F("concrete_wall_008", 6, .9, (.66, .93), 0, .5, "CFC6B6", .5), (.34, .08, 4.6, .3, "7F8450")),
     "prock": (F("rock_face_03", 7, .92, (.62, .92), 0, .55, "B9B2A6", .66), (.4, .06, 4.4, .3, "7E8448")),
     "pbarky": (F("pine_bark", 4.2, .84, (.66, .94), 0, .3, "B58A62", .9, True), None),
     "pcut": (F("rough_wood", 4.4, .95, (.5, .8), 0, .3, "F0CF9C", .4), None),
     "phide": (F("brown_leather", 2.4, .955, (.3, .56), 0, .5, "C97A62", .4), (.28, .08, 5, -1, None)),                   # red leather seats
     "pplush": (F("curly_teddy_natural", 1.6, .955, (.72, .95), 0, 0, "", .55), None),
-    "pglaze": (F("white_plaster_02", 5, .985, (.1, .28), 0, .4, "8D6A4A", .1), (.2, .05, 5, -1, "B99C78")),             # china, glazed, with a few hairline cracks
+    "pglaze": (F("white_plaster_02", 5, .985, (.1, .28), 0, .4, "8D6A4A", .1), (.2, .05, 5, -1, None)),             # china, glazed, with a few hairline cracks
     "pgloss": (F("leather_white", 3, .99, (.1, .26), 0, .2, "FFFFFF", .08), None)})
 tones.add()
