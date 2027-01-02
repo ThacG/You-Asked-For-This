@@ -20,7 +20,7 @@ local HALF_TURN = math.pi
 local pieces: { [string]: { BasePart } } = {}
 function ShopDress.Load(): boolean
 	table.clear(pieces)
-	for _, set in { "ShopPieces", "OfficePieces", "SchoolPieces", "HospitalPieces", "PrisonPieces", "MansionPieces", "StationPieces", "ForestPieces", "BeachPieces", "MuseumPieces", "CircusPieces", "CastlePieces", "DesertPieces", "CavernPieces", "GraveyardPieces", "TownPieces", "FarmPieces", "KeepPieces", "ArcticPieces", "CandyPieces", "FairPieces", "HotelPieces", "FindPieces", "VolcanoPieces", "UnderwaterPieces", "MoonPieces", "AirportPieces", "JunglePieces", "PoolPieces", "ZooPieces", "PrisonHallPieces", "StationHallPieces", "SchoolHallPieces", "HospitalHallPieces", "ManorPieces", "FlightsPieces" } do
+	for _, set in { "ShopPieces", "OfficePieces", "SchoolPieces", "HospitalPieces", "PrisonPieces", "MansionPieces", "StationPieces", "ForestPieces", "BeachPieces", "MuseumPieces", "CircusPieces", "CastlePieces", "DesertPieces", "CavernPieces", "GraveyardPieces", "TownPieces", "FarmPieces", "KeepPieces", "ArcticPieces", "CandyPieces", "FairPieces", "HotelPieces", "FindPieces", "VolcanoPieces", "UnderwaterPieces", "MoonPieces", "AirportPieces", "JunglePieces", "PoolPieces", "ZooPieces", "PrisonHallPieces", "StationHallPieces", "SchoolHallPieces", "HospitalHallPieces", "ManorPieces", "FlightsPieces", "CruisePieces" } do
 		local folder = ReplicatedStorage:FindFirstChild(set)
 		local seen: { [string]: boolean } = {} -- a later set that has a model of the same name replaces it, never both at once
 		for _, part in if folder then folder:GetChildren() else {} do

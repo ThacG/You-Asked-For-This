@@ -45,6 +45,7 @@ Smash.Rock = {
 	Keep = 4, GateHouse = 4, CornerTower = 4, RingWall = 4, RingWallBroken = 3, StableRow = 3, BlacksmithHouse = 3, -- only a giant gets through the wall
 	ClockTower = 4, BakeryHouse = 4, BarberHouse = 4, FireEscapeHouse = 4, BrownstoneHouse = 4, Cinema = 4, -- what a town is made of
 	ZooAviary = 4, LookoutTower = 3, LionCave = 3, ReptileHouse = 3, MonkeyHut = 3, IceRock = 3, ZooGate = 3, StoneElephant = 3, MeerkatMound = 2, ZooWall = 2, ZooWallHalf = 2, ZooStaffDoor = 2,
+	ShipStairs = 4, ShipFunnel = 4, ShipEngine = 3, ShipColumn = 2, SunPool = 3,
 	Lighthouse = 4, ShipWreck = 4, OldBus = 4, Pyramid = math.huge, DigMound = math.huge,
 } :: { [string]: number }
 Smash.Weight = { Light = 0, Firm = 1, Tall = 1, Fixed = 2 } :: { [string]: number }
@@ -61,8 +62,8 @@ function Smash.new(plan: any, layout: any, seed: number): State
 	return { plan = plan, layout = layout, broken = {}, watched = {}, random = Random.new(seed), walls = table.clone(plan.walls), fixed = #plan.walls, breached = false, pits = {} }
 end
 
--- Never breaks, whatever hits it: the hotel's lift, and the desk with the lever of the airport, and no animal of the zoo.
-Smash.Never = { LiftDoor = true, ControlDesk = true, Hippo = true, ZooGiraffe = true, SleepingLion = true } :: { [string]: boolean }
+-- Never breaks, whatever hits it: holes, the pumps of the ship, the hotel's lift, and the desk with the lever of the airport, and no animal of the zoo.
+Smash.Never = { LiftDoor = true, ControlDesk = true, Hippo = true, ZooGiraffe = true, SleepingLion = true, ShipVoid = true, ShipHatch = true, ShipPump = true } :: { [string]: boolean }
 
 function Smash.class(state: State, index: number): Class
 	return Smash.Class[state.plan.things[index].kind] or "Firm"

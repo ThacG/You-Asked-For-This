@@ -54,6 +54,8 @@ Places.List = {
 	-- Gates that shut behind hunters, animals that do something for a bucket, and a train. The numbers are in shared/Zoo. stun: how far from
 	-- a gate a hunter keeps it from shutting. whistle: how far the train can be heard. shuts: what a lever says
 	Zoo = { only = "Cages", least = 20, rest = 3, loud = 90, stun = 3, whistle = 70, shuts = "Shut gate" },
+	-- A ship that leans to one side now and then, and everything slides. The numbers are in shared/Cruise. rest: the doors that fall shut
+	Cruise = { only = "Swell", rest = 1, loud = 45, stun = 3 },
 } :: { [string]: Place }
 
 -- On how many floors people can walk in a place, see "Floors and time" in docs/GAME_RULES.md. A gallery with stairs counts. Terraces of open land do not, and neither does a roof nobody can reach.
@@ -65,6 +67,7 @@ Places.Floors = {
 	Candyland = 1, Underwater = 1, Moon = 1, Volcano = 1,
 	Jungle = 2, -- the platforms in the trees and the bridges between them
 	Zoo = 1,
+	Cruise = 3, -- the hold, the cabins and the sun deck
 } :: { [string]: number }
 Places.PerFloor = 0.12 -- so much longer for every floor above the first. The way to the farthest corner is in the seconds of the map already.
 

@@ -11,7 +11,7 @@ local Props = require(script.Parent:WaitForChild("Props"))
 local HugeArt = {}
 
 type Piece = { part: BasePart, at: CFrame } -- at: from its joint
-type Joint = { parent: string?, at: Vector3, pieces: { Piece }, frame: CFrame }
+type Joint = { parent: string?, at: Vector3, pieces: { Piece }, frame: CFrame, longer: number? }
 export type Rig = { kind: string, folder: Folder, joints: { [string]: Joint }, order: { string }, scale: number, parts: { BasePart }, frames: { CFrame }, sole: number } -- sole: how far the end of a lower leg is under its joint
 
 local V, NEW = Vector3.new, CFrame.new
@@ -170,6 +170,21 @@ function HugeArt.hang(rig: Rig, name: string, bend: CFrame?): CFrame
 	local above = if joint.parent then rig.joints[joint.parent].frame else CFrame.identity
 	joint.frame = above * HugeArt.rest(rig, name) * (bend or CFrame.identity)
 	return joint.frame
+end
+-- Makes the pieces of a joint longer along its +Z, for a neck or a thread that reaches. Small changes are left out.
+function HugeArt.stretch(rig: Rig, name: string, longer: number)
+	local joint = rig.joints[name]
+	longer = math.clamp(math.round(longer * 25) / 25, 0.2, 4)
+	if not joint or (joint.longer or 1) == longer then
+		return
+	end
+	local change = longer / (joint.longer or 1)
+	joint.longer = longer
+	for _, piece in joint.pieces do
+		local along = piece.at:VectorToObjectSpace(Vector3.zAxis)
+		piece.part.Size *= V(1, 1, 1) + V(math.abs(along.X), math.abs(along.Y), math.abs(along.Z)) * (change - 1)
+		piece.at = NEW(piece.at.Position * V(1, 1, change)) * piece.at.Rotation
+	end
 end
 function HugeArt.hide(rig: Rig, name: string)
 	HugeArt.set(rig, name, AWAY)

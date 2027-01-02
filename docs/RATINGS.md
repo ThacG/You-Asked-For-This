@@ -18,14 +18,14 @@ Everything in the game with its rating, worst first. Written by `scripts/quality
 | | How many | Average | Good (8 and up) | Make again (below 6) | Not judged |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | [Places](#places) | 29 | 8.5 | 29 | 0 | 0 |
-| [Characters](#characters) | 121 | 8.3 | 121 | 0 | 0 |
+| [Characters](#characters) | 122 | 8.3 | 122 | 0 | 0 |
 | [Models](#models) | 1495 | 8.2 | 1250 | 0 | 0 |
 | [Screens](#screens) | 38 | 8.7 | 38 | 0 | 0 |
 | [Effects](#effects) | 20 | 8.5 | 20 | 0 | 0 |
 | [Film](#film) | 1 | 8.0 | 1 | 0 | 0 |
-| [Sounds](#sounds) | 507 | 8.2 | 435 | 0 | 31 |
+| [Sounds](#sounds) | 507 | 8.2 | 447 | 0 | 0 |
 | [Music](#music) | 26 | 8.1 | 26 | 0 | 0 |
-| [Concept art](#concept-art) | 207 | 8.9 | 207 | 0 | 0 |
+| [Concept art](#concept-art) | 209 | 8.9 | 209 | 0 | 0 |
 
 ## Make these again first
 
@@ -195,6 +195,7 @@ Animals, monsters and things to catch. Pictures: [1](../assets/previews/sheets/C
 | **9** | Flytrap | The stem stands nearly straight where the sheet has an S, and its tendrils carry no flowers; the head is a little plain between the veins | gate |
 | **9** | Haunted House | The legs have no wood grain, flowers and moss are coarse, and there are far fewer roots than in the picture | gate |
 | **9** | Sandworm | Petals are thinner than in the picture and stand apart at their roots, the lower two cut a little into the mound | gate |
+| **9.1** | Hydra | The crests and brows are a little angular against the sky, and the body is somewhat smaller beside its heads than on the sheet | gate |
 
 ## Models
 
@@ -935,75 +936,63 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **6.6** | St Grind | Astra: separate two rotational scrapes with a clear stop | Astra |
 | **6.8** | House Step | Astra: reduce metallic clang, layer grounded wooden knocks | Astra |
 | **6.9** | Ps Drop | Astra: precede broad flat slap with suspended flutter | Astra |
+| **6.9** | Whale Spit | Astra: separate lip pop from a longer projectile whoosh | Astra |
 | **7** | Bw Wrap | Astra: reduce squelch and establish circular rhythm | Astra |
 | **7** | Rover Motor | Astra: soften sharp ticks and warm the whine | Astra |
 | **7.1** | Colossus Wake | Astra: sustain grinding strain before a relaxed release | Astra |
 | **7.1** | Jelly Hoist | Astra: emphasize tightening fibers, reduce hollow mechanical knocks | Astra |
 | **7.2** | Gl Creep | Astra: thicken liquid, add a slow sticky spreading tail | Astra |
 | **7.2** | Jelly Hum | Astra: tame eerie pitch bends and grainy background | Astra |
+| **7.2** | Long Lace | Astra: introduce braided fabric friction and a tension squeak | Astra |
 | **7.2** | Ot Go | Astra: distinguish two paper cracks and remove impact thud | Astra |
 | **7.2** | Ps Flock | Astra: stagger wingbeats and suggest circular movement | Astra |
+| **7.2** | Whale Mill | Astra: add wooden creaking and irregular brittle pepper fractures | Astra |
 | **7.3** | Colossus Hum | Astra: deepen resonance, add subtle stone vibration | Astra |
 | **7.3** | Hydra Shuffle | Astra: emphasize flat slaps and finer feather rustles | Astra |
+| **7.3** | Peak Step | Astra: emphasize foot contact, reduce explosive wash for repetition | Astra |
 | **7.3** | Plant Grow | Astra: distinguish stem growth from leaves unfolding | Astra |
 | **7.3** | Ps Fold | Astra: add distinct crease snaps after each sweep | Astra |
 | **7.3** | Worm Dive | Astra: replace repeated impacts with continuous descending friction | Astra |
+| **7.4** | Df Blow | Astra: expose a strained motor note beneath the broadband roar | Astra |
 | **7.4** | Jelly Down | Astra: soften impact, extend the deflating breath | Astra |
 | **7.4** | Ps Throw | Astra: extend airborne flutter beyond the initial thrust | Astra |
+| **7.4** | Whale Spout | Astra: sustain a forceful upward water jet | Astra |
 | **7.4** | Worm Dig | Astra: break mechanical regularity, layer cascading sand | Astra |
 | **7.5** | Cheer Pop | Astra: scatter individual confetti sounds across the tail | Astra |
+| **7.5** | Long Tap | Astra: sharpen the toe strike, add a leather creak | Astra |
+| **7.5** | Peak Burp | Astra: add molten spit, vary more than pitch across repetitions | Astra |
 | **7.5** | Plant Spit | Astra: sharpen the spit consonant and add airborne saliva | Astra |
 | **7.5** | Robot Roll | Astra: remove conspicuous clunk, smooth rotational fluctuations | Astra |
+| **7.5** | Whale Ahh | Astra: deepen and broaden the voice for whale scale | Astra |
+| **7.5** | Whale Hic | Astra: add a deeper involuntary throat catch for whale scale | Astra |
 | **7.6** | Bw Tug | Astra: emphasize elastic stretching before release | Astra |
 | **7.6** | Colossus Step | Astra: introduce foot contact before the boom | Astra |
 | **7.6** | Gl Snap | Astra: extend recoil slightly, reduce impact weight | Astra |
 | **7.6** | Jelly Charge | Astra: sustain irregular electrical crackles throughout | Astra |
+| **7.7** | Df Stop | Astra: blend hiss into decaying motor | Astra |
+| **7.7** | Df Thud | Astra: add a brief metallic housing rattle | Astra |
 | **7.7** | Gl Dry | Astra: add a granular crumb tick | Astra |
+| **7.7** | Long Run | Astra: separate individual shoe textures and reduce crunchy congestion | Astra |
 | **7.7** | Pen Cross | Astra: reduce fuzzy hiss and reveal paper grain | Astra |
 | **7.7** | Statue Scrape | Astra: reduce mechanical resonance and add crumbling grit | Astra |
+| **7.7** | Whale Suck | Astra: add swirling suction and soften the menacing vocal edge | Astra |
+| **7.8** | Peak Spew | Astra: add explosive onset, thicker viscosity and heat | Astra |
 | **7.8** | Pen Open | Astra: reduce exaggerated final swish | Astra |
 | **7.8** | Pen Word | Astra: lighten the chunky taps and sharpen nib texture | Astra |
 | **7.8** | Snow Roll | Astra: retain more crystalline snow crunch beneath the bass | Astra |
+| **7.8** | Whale Achoo | Astra: deepen the blast and broaden the spray | Astra |
 | **7.9** | Ba Print | Astra: vary each feed, add paper flicks | Astra |
 | **7.9** | Gs Hook | Astra: sharpen steel bite, make debris drier | Astra |
 | **7.9** | House Snore | Astra: add playful chimney rattles and wobblier whistle | Astra |
 | **7.9** | Hydra Tear | Astra: establish a distinct beak grip before tearing | Astra |
+| **7.9** | Long Giggle | Astra: sustain that weight through the higher giggles | Astra |
+| **7.9** | Long Puff | Astra: vary the second puff and deepen the giant's chest | Astra |
 | **7.9** | Ms Pick | Astra: bend growl upward into a grin | Astra |
+| **7.9** | Peak Dizzy | Astra: add subtle rocky throat resonance | Astra |
 | **7.9** | Plant Squeeze | Astra: layer twisting vine friction | Astra |
 | **7.9** | St Peel | Astra: sustain elastic tension before a stronger suction release | Astra |
-| **–** | Df Blow | nobody has judged it yet | computer |
-| **–** | Df Click | nobody has judged it yet | computer |
-| **–** | Df Crash | nobody has judged it yet | computer |
-| **–** | Df Gust | nobody has judged it yet | computer |
-| **–** | Df Stop | nobody has judged it yet | computer |
-| **–** | Df Thud | nobody has judged it yet | computer |
-| **–** | Long Giggle | nobody has judged it yet | computer |
-| **–** | Long Lace | nobody has judged it yet | computer |
-| **–** | Long Puff | nobody has judged it yet | computer |
-| **–** | Long Run | nobody has judged it yet | computer |
-| **–** | Long Tap | nobody has judged it yet | computer |
-| **–** | Long Trip | nobody has judged it yet | computer |
-| **–** | Long Wiggle | nobody has judged it yet | computer |
-| **–** | Peak Burp | nobody has judged it yet | computer |
-| **–** | Peak Dizzy | nobody has judged it yet | computer |
-| **–** | Peak Heave | nobody has judged it yet | computer |
-| **–** | Peak Rumble | nobody has judged it yet | computer |
-| **–** | Peak Snore | nobody has judged it yet | computer |
-| **–** | Peak Spew | nobody has judged it yet | computer |
-| **–** | Peak Splat | nobody has judged it yet | computer |
-| **–** | Peak Step | nobody has judged it yet | computer |
-| **–** | Whale Achoo | nobody has judged it yet | computer |
-| **–** | Whale Ahh | nobody has judged it yet | computer |
-| **–** | Whale Crumb | nobody has judged it yet | computer |
-| **–** | Whale Hic | nobody has judged it yet | computer |
-| **–** | Whale Mill | nobody has judged it yet | computer |
-| **–** | Whale Slurp | nobody has judged it yet | computer |
-| **–** | Whale Song | nobody has judged it yet | computer |
-| **–** | Whale Spit | nobody has judged it yet | computer |
-| **–** | Whale Spout | nobody has judged it yet | computer |
-| **–** | Whale Suck | nobody has judged it yet | computer |
 
-<details><summary>435 sounds that are good enough</summary>
+<details><summary>447 sounds that are good enough</summary>
 
 | Mark | What | What is weak | Judged by |
 | ---: | --- | --- | --- |
@@ -1027,6 +1016,7 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **8** | Cyclops Blind | Astra: expressive rising howl | Astra |
 | **8** | Daily Stamp | Astra: delightful bounce | Astra |
 | **8** | Detector Beep | Astra: lively pitch movement | Astra |
+| **8** | Df Crash | Astra: excellent secondary scrape | Astra |
 | **8** | Dinosaur Roar 2 | Thac on 30 December: 'they're all good'. No number was given, so this is the lowest mark that passes | Thac |
 | **8** | Dinosaur Snap | Astra: convincing air displacement | Astra |
 | **8** | Dinosaur Step 2 | Astra: grounded thud and settling texture | Astra |
@@ -1102,6 +1092,7 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **8** | Ui Hover 2 | Astra: short natural friction and release | Astra |
 | **8** | Ui Tap 1 | Astra: convincing layered contact | Astra |
 | **8** | Waterfall | Astra: sustained cascade with lively gurgles | Astra |
+| **8** | Whale Slurp | Astra: satisfying comic closing gulp | Astra |
 | **8** | Wolf Claws | Astra: clear accelerating gesture | Astra |
 | **8** | Worm Burst | Astra: tremendous scale | Astra |
 | **8** | Yeti Roar | Astra: imposing scale and atmospheric decay | Astra |
@@ -1143,12 +1134,15 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **8.1** | Hydra Peck | Astra: excellent comic timing | Astra |
 | **8.1** | Jelly Lift | Astra: buoyant ascent and bubble punctuation | Astra |
 | **8.1** | Laser On | Astra: clear sustained energy tone | Astra |
+| **8.1** | Long Trip | Astra: beautifully escalating chaos | Astra |
+| **8.1** | Long Wiggle | Astra: playful gathering momentum | Astra |
 | **8.1** | Ms Swap | Astra: clear playful sequence | Astra |
 | **8.1** | Net Throw | Astra: delightful weighted finish | Astra |
 | **8.1** | Ninja Smoke | Astra: rounded burst and dispersing air | Astra |
 | **8.1** | Nut Crack | Astra: satisfying splintering double crack | Astra |
 | **8.1** | Orb Pop | Astra: satisfying rupture and sparkle | Astra |
 | **8.1** | Ot Punch | Astra: satisfying two-stage punch | Astra |
+| **8.1** | Peak Snore | Astra: convincing sleepy rasp | Astra |
 | **8.1** | Pencil Tick 1 | Astra: textured strokes with clear contact | Astra |
 | **8.1** | Penguin Honk | Astra: amusing conversational phrasing | Astra |
 | **8.1** | Plant Shut | Astra: soft, charming punctuation | Astra |
@@ -1184,6 +1178,7 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **8.1** | Ui Open | Astra: convincing arrival and desk contact | Astra |
 | **8.1** | Ui Tap 2 | Astra: cohesive friction and rounded landing | Astra |
 | **8.1** | Vampire Hiss | Astra: menacing throat texture | Astra |
+| **8.1** | Whale Crumb | Astra: convincing chunky ceramic fracture | Astra |
 | **8.1** | Wizard Cast | Astra: forceful rushing discharge | Astra |
 | **8.1** | Zombie Grab | Astra: sharp aggressive surge | Astra |
 | **8.1** | Zombie Spot | Astra: expressive rising howl and ragged release | Astra |
@@ -1236,6 +1231,7 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **8.2** | Page Flip 1 | Astra: clear sweep into a light landing | Astra |
 | **8.2** | Page Flip 3 | Astra: satisfying substantial landing | Astra |
 | **8.2** | Page Flip 4 | Astra: convincing hardware and paper movement | Astra |
+| **8.2** | Peak Heave | Astra: convincing transition into queasy gurgling | Astra |
 | **8.2** | Pen Stamp | Astra: satisfying solid impact and rebound | Astra |
 | **8.2** | Pencil Tick 2 | Astra: dry grain and convincing reversal | Astra |
 | **8.2** | Pencil Tick 3 | Astra: economical two-stroke rhythm | Astra |
@@ -1335,6 +1331,7 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **8.4** | Loot Thud | Astra: compact double contact | Astra |
 | **8.4** | Ninja Star | Astra: decisive embedded impact | Astra |
 | **8.4** | Parcel Open | Astra: delightful release after tearing | Astra |
+| **8.4** | Peak Rumble | Astra: warm rolling bubbles with comic pitch movement | Astra |
 | **8.4** | Purchase Denied | Astra: friendly unmistakable denial | Astra |
 | **8.4** | Reward Pop 2 | Astra: concise cheerful punctuation | Astra |
 | **8.4** | Reward Pop 3 | Astra: clean buoyant release | Astra |
@@ -1369,6 +1366,7 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **8.5** | Ex Miss | Astra: excellent comic timing | Astra |
 | **8.5** | Film Arrive | Astra: clear mechanical storytelling | Astra |
 | **8.5** | Ghost Boo | Astra: startling entrance and spectral echo | Astra |
+| **8.5** | Peak Splat | Astra: excellent impact-to-sizzle transition | Astra |
 | **8.5** | Pirate Arr | Astra: sustained gravelly vowel with character | Astra |
 | **8.5** | Problem Whistle | Astra: authentic piercing flutter and decisive cutoff | Astra |
 | **8.5** | Reward Pop 1 | Astra: rounded playful pitch sweep | Astra |
@@ -1387,6 +1385,7 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **8.6** | Closing Beach | Astra: unmistakable sequence | Astra |
 | **8.6** | Clown Step | Astra: delightful weight-to-squeak contrast | Astra |
 | **8.6** | Deeper Lift | Astra: clear arrival sequence | Astra |
+| **8.6** | Df Click | Astra: decisive sprung clack | Astra |
 | **8.6** | Dinosaur Grunt | Astra: expressive nostrils and guttural vibration | Astra |
 | **8.6** | Dinosaur Scream 2 | Astra: impressive rising bellow and decay | Astra |
 | **8.6** | Dog Bark Tin | Astra: Regular robotic cadence and playful timbre | Astra |
@@ -1430,12 +1429,14 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **8.8** | Cheer Firework | Astra: satisfying crackle decay | Astra |
 | **8.8** | Chicken Startle | Astra: excellent startled inflection | Astra |
 | **8.8** | Clock | Astra: convincing vintage mechanism | Astra |
+| **8.8** | Df Gust | Astra: excellent sweeping pressure | Astra |
 | **8.8** | Ex Yes | Astra: decisive approval and lovely sustain | Astra |
 | **8.8** | Phone Ring | Astra: unmistakable vibrating bells | Astra |
 | **8.8** | Smash Glass | Astra: excellent cascading shard detail | Astra |
 | **8.8** | Speaker Chime | Astra: distinct melodic spacing and overlapping decay | Astra |
 | **8.8** | Surprise Chime | Astra: friendly melodic progression and ringing decay | Astra |
 | **8.8** | Surprise Rumble | Astra: sustained scale and varied structural rattles | Astra |
+| **8.8** | Whale Song | Astra: deeply calming organic glide | Astra |
 | **8.9** | Fire Loop | Astra: wonderfully irregular sparks over continuous combustion | Astra |
 | **8.9** | Problem Yawn | Astra: expressive inhale and exhausted release | Astra |
 | **9** | Dinosaur Roar | Thac on 30 December: good, and better than DinosaurRoar2. No number was given | Thac |
@@ -1540,6 +1541,7 @@ Pictures from before the gate are not listed. Every new one is rated before anyt
 | **8.8** | [Huge Centipede A](../assets/previews/Concept_Huge_Centipede_A.png) | about twenty segments instead of fourteen, and every shoe is another model, so the shoes have to repeat | gate |
 | **8.8** | [Huge Colossus A](../assets/previews/Concept_Huge_Colossus_A.png) | sits with its legs folded, so how it stands and walks is not visible; moss in loose tufts has to become flat patches | gate |
 | **8.8** | [Huge Cyclops A](../assets/previews/Concept_Huge_Cyclops_A.png) | the fingers of the raised hand touch the upper edge of the picture; the kilt hides the knees, so walking needs a wide kilt | gate |
+| **8.8** | [Huge Jellyfish Sheet](../assets/previews/Concept_Huge_Jellyfish_Sheet.png) | The shade is see-through like glass, which the game can only show with a painted shine, and the ribbons bend more than straight pieces can | gate |
 | **8.8** | [Huge Plant Sheet](../assets/previews/Concept_Huge_Plant_Sheet.png) | The flowers on the plant have closed eyes and the single one open ones, the face runs on a curved stem that cannot be put together from straight pieces, and the fringe still hangs like a row | gate |
 | **8.8** | [Huge Sandworm B](../assets/previews/Concept_Huge_Sandworm_B.png) | the petals are as thick as cushions and look stuck in the open position, the closed mouth is not visible here | gate |
 | **8.8** | [Huge Sandworm Sheet](../assets/previews/Concept_Huge_Sandworm_Sheet.png) | the petals of the closed bud are coloured differently from each other, in the model all five are the same leather | gate |
@@ -1574,6 +1576,7 @@ Pictures from before the gate are not listed. Every new one is rated before anyt
 | **8.9** | [Backrooms D](../assets/previews/Concept_Backrooms_D.png) | no furniture in it, which the game has from the older pictures | gate |
 | **8.9** | [Characters B](../assets/previews/Concept_Characters_B.png) | Coffee steam and splash touch the top edge; the diamond's glitter stars and the coffee drops hang in the air and have to be left out of the model | gate |
 | **8.9** | [Characters C](../assets/previews/Concept_Characters_C.png) | The far arm of the toilet is hidden, so the build has to follow the other arm; lids are thinner than on sheets A and B | gate |
+| **8.9** | [Huge Hydra Sheet](../assets/previews/Concept_Huge_Hydra_Sheet.png) | The sunglasses mirror palm trees that stand nowhere, and the necks are wide where they leave the body, so the joints need a collar | gate |
 | **8.9** | [Items Candyland](../assets/previews/Concept_Items_Candyland.png) | loose bubbles beside the bottle float and are left out | gate |
 | **8.9** | [Monster Shift A](../assets/previews/Concept_MonsterShift_A.png) | the red zone sits at the wrong end of the bar, in the game it is next to the door; the key on the red button says E, in the game it is the left mouse button | gate |
 | **9** | [Airport A](../assets/previews/Concept_Airport_A.png) | the belts curve in free bends, in the game they are straight pieces and quarter turns; the workers are as tall as the belts, in the game a person is 5 studs | gate |

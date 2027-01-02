@@ -36,6 +36,9 @@ Zoo.Stands = {
 Zoo.Bins = { { "Fruit", -12, 29 }, { "Fish", 0, 29 }, { "Leaves", 12, 29 } } :: { { any } } -- in the kitchen
 Zoo.Plinth = { 0, 30 } -- where the golden giraffe waits
 Zoo.Pond = { u = 0, v = 24, wide = 13 } -- of the flamingos
+Zoo.Mud = { u = 0, v = 27, wide = 15 } -- of the hippo
+Zoo.Green = { { "FernPatch", -19, 38 }, { "FernPatch", 18, 37 }, { "FernPatch", -19, 9 }, { "FernPatch", 19, 22 } } -- what grows along the walls: only to look at
+Zoo.Planted = { Hippo = 4, Monkeys = 4, Flamingos = 4, Giraffes = 0, Lion = 2, Penguins = 0, Meerkats = 2 } :: { [string]: number } -- so many of them
 Zoo.Pool = { u = 12, v = 15, wide = 8 } -- of the penguins
 Zoo.Mouth = { v = 21, wide = 11, deep = 8, high = 9 } -- of the hippo, while it is open
 Zoo.Tyre = { u = 0, v = 22, high = 4 } -- where the monkeys hang things
@@ -83,6 +86,18 @@ function Zoo.pen(park: Park, x: number, z: number): Yard? -- whose enclosure is 
 		end
 	end
 	return nil
+end
+
+-- What the ground is made of: every animal has its own, the visitors walk on paving with lawns in it, and grass grows outside the track.
+Zoo.Soils = { Hippo = "Trail", Giraffes = "Sawdust", Meerkats = "Sawdust", Lion = "Sawdust", Monkeys = "FairGrass", Flamingos = "FairGrass", Vault = "FairGrass" } :: { [string]: string }
+function Zoo.soil(park: Park, x: number, z: number, lawn: number): string? -- lawn: -1 to 1, drifts over the land
+	local yard = Zoo.pen(park, x, z)
+	if yard then
+		return Zoo.Soils[yard.kind] or "TownSquare"
+	end
+	local track = park.track
+	local within = math.abs(x - track.x) < track.half - 5 and z > track.near + 5 and z < track.far - 5
+	return if within and lawn < 0.3 then "Paving" else nil
 end
 
 function Zoo.gate(yard: Yard): Rect -- the wall that closes it

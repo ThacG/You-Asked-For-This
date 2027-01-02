@@ -46,6 +46,8 @@ Finds.Acts = {
 	Keyring = { action = "Reach for the key", hold = 0.6, uses = 1, near = 14 }, -- it floats, and one locker fits, see PoolActs
 	Whistle = { action = "Blow", hold = 0.5, uses = 1, near = 14 }, -- shuts every gate of the zoo, see ZooActs
 	Habitat = { action = "Press the button", hold = 0.3, near = 18, wait = 12, reach = 9 }, -- a voice explains whoever stands there. Who listens to the end gets something
+	Encore = { action = "Play along", hold = 12, uses = 1, near = 18 }, -- and every hunter on that deck sways, see CruiseActs
+	Breakfast = { action = "Knock with the tray", hold = 0.8, uses = 1, near = 16 }, -- the tray waits in the buffet, see CruiseActs
 	Golf = { action = "Hit it", hold = 0.3, near = 12 }, -- it flies, and pays when it comes down by the flag
 } :: { [string]: { [string]: any } }
 
@@ -109,6 +111,8 @@ Finds.List = {
 	find("BigPearl", "Underwater", 12, "Clam", "THE BIG PEARL", "It opens for a moment. Do not dawdle.", { main = "GiantClam", rank = 4, gifts = 1 }),
 	find("KeeperWhistle", "Zoo", 10, "Whistle", "KEEPER'S WHISTLE", "Forgotten under a bench. It is very strict.", { main = "LeatherBench" }),
 	find("EmptyEnclosure", "Zoo", 7, "Habitat", "EMPTY ENCLOSURE", "The sign says who lives here. It is you.", { main = "HabitatSign", set = { "ZooWallHalf", "ZooWallHalf" }, rank = 4, gifts = 3 }),
+	find("LastBand", "Cruise", 9, "Encore", "THE LAST BAND", "Nobody told them to stop. One is missing.", { built = true }),
+	find("LateGuest", "Cruise", 7, "Breakfast", "GUEST IN 217", "He never checked out. He is still hungry.", { built = true, rank = 5, gifts = 2 }),
 	find("PassingWhale", "Underwater", 6, "Whale", "PASSING WHALE", "It sings, and everybody breathes again."),
 } :: { Find }
 

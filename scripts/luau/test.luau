@@ -199,7 +199,7 @@ local SUITES: { [string]: () -> string } = {
 	end,
 }
 
-local PLACES = { "School", "Hospital", "Prison", "Mansion", "Station", "Forest", "Beach", "Museum", "Circus", "Castle", "Cavern", "Hotel", "Airport", "Pool" }
+local PLACES = { "School", "Hospital", "Prison", "Mansion", "Station", "Forest", "Beach", "Museum", "Circus", "Castle", "Cavern", "Hotel", "Airport", "Pool", "Cruise" }
 for _, id in PLACES do
 	SUITES[`maze-{string.lower(id)}`] = function()
 		return load("tests/maze.luau")(load(maze).of(id), 40, load(`{RUN}/Furniture.luau`).List)
@@ -212,7 +212,7 @@ end
 SUITES.solid = function()
 	return load("tests/solid.luau")(load(`{SERVER}/Shop/Decks.luau`), load(`{RUN}/Furniture.luau`), load(`{SERVER}/Open/Field.luau`), load(`{SERVER}/Open/Lands.luau`), load("tests/walker.luau"))
 end
-for _, id in { "School", "Hospital", "Prison", "Mansion", "Station", "Hotel", "Museum", "Cavern", "Airport", "Pool" } do -- every building with more than one storey
+for _, id in { "School", "Hospital", "Prison", "Mansion", "Station", "Hotel", "Museum", "Cavern", "Airport", "Pool", "Cruise" } do -- every building with more than one storey
 	SUITES[`storeys-{string.lower(id)}`] = function()
 		return load("tests/storeys.luau")(load(`{SERVER}/Storeys.luau`), load(maze), load(`{SERVER}/Backrooms/Secrets.luau`), load(creatures.Grid), load(creatures.Brain), load(creatures.Stimuli), load(`{RUN}/Places.luau`), id, 12, load(`{SERVER}/Toys.luau`), load(`{SERVER}/Train.luau`), load(`{SERVER}/Rolling.luau`))
 	end
@@ -235,7 +235,7 @@ for id in load(`{SERVER}/Open/Lands.luau`).List do
 	end
 end
 
-for part, ids in { [""] = { "School", "Hospital", "Museum" }, ["-b"] = { "Prison", "Mansion", "Station" }, ["-c"] = { "Forest", "City", "Beach" }, ["-d"] = { "Circus", "Castle", "Desert" }, ["-e"] = { "Cavern", "Graveyard", "Farm", "Arctic", "Hotel", "Candyland" }, ["-f"] = { "Airport" }, ["-g"] = { "Pool" } } :: { [string]: { string } } do
+for part, ids in { [""] = { "School", "Hospital", "Museum" }, ["-b"] = { "Prison", "Mansion", "Station" }, ["-c"] = { "Forest", "City", "Beach" }, ["-d"] = { "Circus", "Castle", "Desert" }, ["-e"] = { "Cavern", "Graveyard", "Farm", "Arctic", "Hotel", "Candyland" }, ["-f"] = { "Airport" }, ["-g"] = { "Pool" }, ["-h"] = { "Cruise" } } :: { [string]: { string } } do
 	SUITES[`places{part}`] = function() -- in parts, so that they can run side by side
 		local function of(id: string): any
 			return if load(`{SERVER}/Open/Lands.luau`).List[id] then load(field).of(id) else load(maze).of(id)
@@ -425,7 +425,7 @@ end
 SUITES.finds = function()
 	return load("tests/finds.luau")(node(RUN), node(SERVER), load(layout), load(maze))
 end
-for _, place in { "Supermarket", "Backrooms", "Hospital", "Prison", "Mansion", "Station", "Museum", "Circus", "Castle", "Forest", "Beach", "Desert", "Cavern", "Graveyard", "Farm", "Arctic", "Hotel", "Candyland", "Underwater", "Airport", "Pool" } do -- the plans with everything rare in them
+for _, place in { "Supermarket", "Backrooms", "Hospital", "Prison", "Mansion", "Station", "Museum", "Circus", "Castle", "Forest", "Beach", "Desert", "Cavern", "Graveyard", "Farm", "Arctic", "Hotel", "Candyland", "Underwater", "Airport", "Pool", "Cruise" } do -- the plans with everything rare in them
 	SUITES[`finds-{string.lower(place)}`] = function()
 		return load("tests/finds.luau")(node(RUN), node(SERVER), load(layout), load(maze), { place })
 	end
@@ -1347,6 +1347,20 @@ end)
 later("pool-build", function(test)
 	return test(load(maze).of("Pool"), theatre)
 end)
+later("cruise", function(test)
+	return test(node(RUN), theatre)
+end)
+later("cruise-client", function(test)
+	return test(theatre)
+end)
+later("cruise-build", function(test)
+	return test(load(maze).of("Cruise"), theatre)
+end)
+for part = 1, 5 do -- 60 ships in all
+	SUITES[`cruise-maps{part}`] = function()
+		return load("tests/cruise-maps.luau")(node(RUN), node(SERVER), part * 12 - 11, part * 12)
+	end
+end
 later("zoo", function(test)
 	return test(node(RUN), node(SERVER), load(field), theatre)
 end)
@@ -1394,7 +1408,7 @@ later("homeward", function(test) -- who may be moved by a problem or a monster, 
 	local Lands = load(`{SERVER}/Open/Lands.luau`)
 	return test(load(`{SERVER}/Homeward.luau`), load(`{SERVER}/Creatures/Grid.luau`), load(`{RUN}/Problems.luau`), load(`{RUN}/RunConfig.luau`), load(`{RUN}/Places.luau`), function(place: string): any
 		return if place == "Supermarket" then load(layout) elseif Lands.List[place] then load(`{SERVER}/Open/Field.luau`).of(place) else load(maze).of(place)
-	end, { "School", "Supermarket", "Backrooms", "Hospital", "Mansion", "Station", "Museum", "Hotel", "Forest", "City", "Castle", "Beach", "Farm", "Desert", "Cavern", "Arctic", "Airport", "Pool" }, theatre)
+	end, { "School", "Supermarket", "Backrooms", "Hospital", "Mansion", "Station", "Museum", "Hotel", "Forest", "City", "Castle", "Beach", "Farm", "Desert", "Cavern", "Arctic", "Airport", "Pool", "Cruise" }, theatre)
 end)
 later("storm-face", function(test) -- the face of the tornado, as the real script of a client draws it
 	return test(theatre)
@@ -1434,13 +1448,13 @@ end)
 later("compass-client", function(test)
 	return test(theatre)
 end)
-for _, id in { "Supermarket", "Backrooms", "School", "Hospital", "Prison", "Mansion", "Station", "Museum", "Hotel", "Airport", "Pool", "Cavern" } do
+for _, id in { "Supermarket", "Backrooms", "School", "Hospital", "Prison", "Mansion", "Station", "Museum", "Hotel", "Airport", "Pool", "Cruise", "Cavern" } do
 	SUITES[`signs-{string.lower(id)}`] = function()
 		local shop = id == "Supermarket"
 		return load("tests/signs.luau")(load(`{SERVER}/Signs.luau`), if shop then load(layout) else load(maze).of(id), if shop then nil else load(`{SERVER}/Storeys.luau`), load(`{SERVER}/Backrooms/Secrets.luau`), if shop then nil else load(`{SERVER}/Maps/Styles.luau`), id, 30)
 	end
 end
-for _, id in { "Supermarket", "Backrooms", "Mansion", "Hospital", "Airport", "Cavern", "City" } do
+for _, id in { "Supermarket", "Backrooms", "Mansion", "Hospital", "Airport", "Cruise", "Cavern", "City" } do
 	SUITES[`signs-built-{string.lower(id)}`] = function()
 		return load("tests/signs-built.luau")(theatre, id, if id == "City" then load(`{SERVER}/Open/Field.luau`).of(id) else nil)
 	end

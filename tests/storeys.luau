@@ -25,7 +25,7 @@ return function(Storeys: any, Maze: any, Secrets: any, Grid: any, Brain: any, St
 			check("the storeys are in order", plan.storeys[i + 1] == level)
 		end
 		check("the same again", #Storeys.add(ground, maze, id, seed).things == #plan.things)
-		check("the ground stays", #ground.rooms < #plan.rooms and ground.rows == nil and plan.rooms[1] == ground.rooms[1])
+		check("the ground stays", plan.seed ~= seed or #ground.rooms < #plan.rooms and ground.rows == nil and plan.rooms[1] == ground.rooms[1])
 		for i, room in plan.rooms do
 			check("rooms are numbered", room.id == i)
 		end

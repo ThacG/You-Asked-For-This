@@ -47,6 +47,11 @@ Maze.Kinds = {
 	Access = { name = "ACCESS", w = 1, h = 1, wide = false, color = "B6B4A9" },
 	Guest = { name = "GUEST", w = 1, h = 1, wide = false, color = "A8B9B4" }, -- the locked rooms of the hotel
 	Gate = { name = "GATE", w = 1, h = 1, wide = false, color = "9DB7C4" }, -- behind the gates of the airport
+	-- The other decks of the ship, see decks in Themes
+	Hold = { name = "HOLD", w = 2, h = 2, wide = true, color = "9A8C78" }, Engine = { name = "ENGINE ROOM", w = 2, h = 2, wide = true, color = "7F9485" },
+	Gallery = { name = "GALLERY", w = 2, h = 2, wide = false, color = "B59A78" }, Sundeck = { name = "SUN DECK", w = 2, h = 2, wide = true, color = "C7B48E" },
+	Bridge = { name = "BRIDGE", w = 2, h = 1, wide = true, color = "A9B8BE" }, Boats = { name = "LIFEBOATS", w = 2, h = 1, wide = true, color = "C9A98A" },
+	Funnels = { name = "FUNNEL DECK", w = 2, h = 1, wide = true, color = "C29A92" },
 } :: { [string]: Kind }
 
 type Random = any
@@ -857,6 +862,9 @@ local function dress(random: Random, rooms: { Room }, links: { Link }, walls: { 
 		if room.id == 1 then -- straight ahead when the doors open
 			table.insert(solid, { x = 0, z = 14, w = 34, d = 28 })
 		end
+		if role.track then -- the safe of the ship rolls across the middle
+			table.insert(solid, { x = box.x, z = box.z, w = (if box.w > CELL then 23 else 19.5) * 2, d = 9 })
+		end
 		for _, wall in walls do
 			if math.abs(wall.x - box.x) < (wall.w + box.w) / 2 - 1 and math.abs(wall.z - box.z) < (wall.d + box.d) / 2 - 1 then
 				table.insert(solid, wall)
@@ -955,10 +963,13 @@ local function dress(random: Random, rooms: { Room }, links: { Link }, walls: { 
 			local way = DIRS[back]
 			for _, piece in role.great :: { any } do
 				local u, v, face = piece[2], piece[3] - 40, DIRS[(back + (piece[4] or 0)) % 4]
-				if role.clear and way[1] ~= 0 then
+				if (role.clear or role.low) and way[1] ~= 0 then
 					u = -u -- so that a piece turned towards the middle stays turned there, whichever wall is the back
 				end
 				add(piece[1], box.x + way[1] * v + way[2] * u, box.z + way[2] * v + way[1] * u, face[1], face[2], not piece[5])
+			end
+			if role.low then -- only its furniture is a hall's
+				(room :: any).great, (room :: any).back = nil, back
 			end
 		end
 		if role.sets then

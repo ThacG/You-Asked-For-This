@@ -24,6 +24,7 @@ local Pool = require(ReplicatedStorage.Run.Pool)
 local PoolHall = require(script.Parent.PoolHall)
 local Secrets = require(script.Parent.Parent.Backrooms.Secrets)
 local Shine = require(script.Parent.Shine)
+local ShipHall = require(script.Parent.ShipHall)
 local ShopDress = require(script.Parent.ShopDress)
 local SignBoard = require(script.Parent.SignBoard)
 local Signs = require(script.Parent.Parent.Signs)
@@ -142,8 +143,19 @@ function Rooms.Build(threshold: CFrame, seed: number, options: Options?, id: str
 	local levels: { number } = (plan :: any).storeys or { 0 }
 	local UPPER = math.max(LAMPS, if want.sealed then FLOAT else 0) -- the walls of the other storeys
 	local base: { number } = { 0 }
+	local deep, peak = 0, 0 -- the lowest floor so far, and the highest
 	for i = 2, #levels do
-		base[i] = if levels[i] < 0 then base[i - 1] - UPPER - (if style.rock then 8 else 2) elseif i == 2 then ROOF + 2 else base[i - 1] + UPPER + 2
+		if levels[i] < 0 then
+			deep -= UPPER + (if style.rock then 8 else 2)
+			base[i] = deep
+		else
+			peak += (if peak == 0 then ROOF else UPPER) + 2
+			base[i] = peak
+		end
+	end
+	local ship = (plan :: any).ship -- the cruise ship: the ballroom through all its decks, and an open deck on top
+	local function sky(z: number): boolean
+		return ship ~= nil and ship.upper ~= nil and Storeys.of(z) == ship.upper
 	end
 	local function high(z: number): number
 		return if Storeys.of(z) == 0 then HIGH else UPPER
@@ -212,11 +224,20 @@ function Rooms.Build(threshold: CFrame, seed: number, options: Options?, id: str
 		return if alongX then Vector3.new(long, high, deep) else Vector3.new(deep, high, long)
 	end
 
+	local function skin(part: BasePart): any -- the surfaces of the deck this is on. The ballroom looks the same all the way up
+		local at = threshold:PointToObjectSpace(part.Position)
+		if ship and at.Y < -1.5 then
+			return style.below or style
+		elseif ship and at.Y > ROOF + 0.5 and (math.abs(-at.X - ship.hall.x) > ship.hall.w / 2 + 1 or math.abs(at.Z - ship.hall.z) > ship.hall.d / 2 + 1) then
+			return style.above or style
+		end
+		return style
+	end
 	local function paper(part: BasePart, alongX: boolean, tall: number?)
 		if style.matt then -- plaster and paper do not shine, so lamps leave no white spots on the walls
 			part.Material = Enum.Material.Plaster
 		end
-		cover(part, style.wall, UP, if style.rock then { Enum.NormalId.Front, Enum.NormalId.Back, Enum.NormalId.Left, Enum.NormalId.Right, Enum.NormalId.Bottom } elseif alongX then { Enum.NormalId.Front, Enum.NormalId.Back } else { Enum.NormalId.Left, Enum.NormalId.Right }, tall or HIGH, style.wobble)
+		cover(part, skin(part).wall, UP, if style.rock then { Enum.NormalId.Front, Enum.NormalId.Back, Enum.NormalId.Left, Enum.NormalId.Right, Enum.NormalId.Bottom } elseif alongX then { Enum.NormalId.Front, Enum.NormalId.Back } else { Enum.NormalId.Left, Enum.NormalId.Right }, tall or HIGH, style.wobble)
 	end
 	local lake = if style.rock then Rock.lake(plan) else nil
 	local clear: { Rock.Clear } = {} -- where a cave has to leave the wall bare
@@ -224,7 +245,8 @@ function Rooms.Build(threshold: CFrame, seed: number, options: Options?, id: str
 		table.insert(clear, { x = at.X, y = at.Y, z = at.Z, r = r })
 	end
 	local function ground(part: BasePart)
-		cover(part, style.floor, style.floor.high or style.floor.wide, { Enum.NormalId.Top }, nil, style.wobble)
+		local floor = skin(part).floor
+		cover(part, floor, floor.high or floor.wide, { Enum.NormalId.Top }, nil, style.wobble)
 	end
 
 	local shell = group("Shell")
@@ -281,11 +303,27 @@ function Rooms.Build(threshold: CFrame, seed: number, options: Options?, id: str
 				ground(part)
 				return part
 			end)
+		elseif ship and (room.kind == "Hall" or room.kind == "Gallery") then
+			around(box, if room.kind == "Hall" then ShipHall.hatch(ship, 0) else ShipHall.void(ship, ship.upper), function(rect)
+				local part = block(home, "Floor", Vector3.new(rect.w, 1, rect.d), Vector3.new(rect.x, -0.6, rect.z), FLOOR)
+				ground(part)
+				return part
+			end)
 		elseif not lake or lake.room ~= room.id then -- the bed of a lake is terrain
 			ground(block(home, "Floor", Vector3.new(box.w, 1, box.d), Vector3.new(box.x, -0.6, box.z), if style.soft then TRIM else FLOOR, { Material = if style.soft then Enum.Material.Fabric else Enum.Material.SmoothPlastic }))
 		end
 		local back = (room :: any).great :: number?
-		if back and id == "Hotel" then
+		if ship and room.kind == "Gallery" then
+			continue -- its ceiling is the one of the ballroom
+		elseif back and ship then
+			hall = ShipHall.Build(home, ship, HIGH, { place = place, block = block, paper = paper }, { edge = EDGE, trim = TRIM, glow = GLOW, ceiling = CEILING })
+			cover(hall.ceiling, style.ceiling, style.ceiling.high or style.ceiling.wide, { Enum.NormalId.Bottom })
+			table.insert(roofs, hall.ceiling)
+			if ship.upper then
+				roofAt[hall.ceiling] = { x = box.x, z = box.z + ship.upper * Storeys.Shift, w = box.w, d = box.d }
+			end
+			continue
+		elseif back and id == "Hotel" then
 			local lobby = Lobby.Build(home, box, back, HIGH, { place = place, block = block, paper = paper }, { edge = EDGE, trim = TRIM, glow = GLOW, ceiling = CEILING })
 			cover(lobby.ceiling, style.ceiling, style.ceiling.high or style.ceiling.wide, { Enum.NormalId.Bottom })
 			table.insert(roofs, lobby.ceiling)
@@ -321,10 +359,18 @@ function Rooms.Build(threshold: CFrame, seed: number, options: Options?, id: str
 				return part
 			end)
 		end
-		local ceiling = if wells then nil else block(home, "Ceiling", Vector3.new(box.w, 1, box.d), Vector3.new(box.x, ROOF + 0.4, box.z), CEILING, { CastShadow = false })
+		local open = sky(box.z)
+		if ship and room.kind == "Hold" then
+			around(box, ShipHall.hatch(ship, ship.lower), function(rect)
+				local part = block(home, "Ceiling", Vector3.new(rect.w, 1, rect.d), Vector3.new(rect.x, ROOF + 0.4, rect.z), CEILING, { CastShadow = false })
+				cover(part, style.ceiling, style.ceiling.high or style.ceiling.wide, { Enum.NormalId.Bottom })
+				return part
+			end)
+		end
+		local ceiling = if wells or (ship and room.kind == "Hold") then nil else block(home, "Ceiling", Vector3.new(box.w, 1, box.d), Vector3.new(box.x, ROOF + 0.4, box.z), CEILING, { CastShadow = false })
 		if not ceiling then
 			-- done, in pieces
-		elseif style.tops then -- nobody sees it, but nobody jumps over the trees
+		elseif style.tops or open then -- nobody sees it, but nobody jumps over the trees
 			ceiling.Transparency, ceiling.CanQuery = 1, false
 		else
 			cover(ceiling, style.ceiling, style.ceiling.high or style.ceiling.wide, { Enum.NormalId.Bottom })
@@ -364,7 +410,10 @@ function Rooms.Build(threshold: CFrame, seed: number, options: Options?, id: str
 						continue
 					end
 					local at = Vector3.new(left + spot[1], (if style.tops then LAMPS - 1.8 else LAMPS - 0.02 - (style.hung or 0)) - style.lamp.Y / 2, top + spot[2])
-					if style.hung then
+					if open then
+						at = Vector3.new(at.X, 12, at.Z)
+						ShipHall.String(home, block, left, at.Z, column == 0, column == room.w - 1)
+					elseif style.hung then
 						BaggageHall.Shade(home, at + Vector3.yAxis * (if style.round then 0.5 else 0), ROOF - 0.1, block, if style.round then PoolHall.Brass else TRIM)
 					end
 					if style.tops and i % 2 == 1 then
@@ -439,8 +488,18 @@ function Rooms.Build(threshold: CFrame, seed: number, options: Options?, id: str
 			end
 		end
 	end
+	local function inside(x: number, z: number): any -- the room at this point of the map
+		for _, room in if ship then plan.rooms else {} do
+			if math.abs(x - room.box.x) < room.box.w / 2 and math.abs(z - room.box.z) < room.box.d / 2 and room.kind ~= "Stairs" then
+				return room
+			end
+		end
+		return nil
+	end
 	for _, rect in plan.walls do
-		if pool and not (rect :: any).well and rect.z > 1 and rect.z < 390 then
+		if sky(rect.z) and not (rect :: any).well then
+			wall(shell, rect, ShipHall.wall(rect, inside, UPPER))
+		elseif pool and not (rect :: any).well and rect.z > 1 and rect.z < 390 then
 			slid("Wall", rect, 0, HIGH)
 		elseif window and rect == window.wall then
 			BaggageHall.Window(shell, rect, window.side, high(rect.z), { place = place, block = block, paper = paper }, { edge = EDGE, trim = TRIM })
@@ -471,6 +530,10 @@ function Rooms.Build(threshold: CFrame, seed: number, options: Options?, id: str
 		local from, alongX, HIGH = (OPEN :: any)[link.kind], link.along == "X", high(link.z)
 		if pool and link.z < 390 then
 			slid("Lintel", { x = link.x, z = link.z, w = if alongX then link.width else 1, d = if alongX then 1 else link.width }, from, HIGH)
+		elseif sky(link.z) and plan.rooms[link.a].kind ~= "Gallery" and plan.rooms[link.b].kind ~= "Gallery" and plan.rooms[link.a].kind ~= "Stairs" then -- under the open sky
+			local to = math.max(from + 0.5, ShipHall.Bulkhead)
+			paper(block(shell, "Lintel", flat(alongX, link.width, to - from, 1), Vector3.new(link.x, (from + to) / 2 - 0.1, link.z), EDGE), alongX)
+			block(shell, "Air", flat(alongX, link.width, HIGH - to, 1), Vector3.new(link.x, (HIGH + to) / 2, link.z), EDGE, { Transparency = 1, CanQuery = false, CastShadow = false })
 		else
 			paper(block(shell, "Lintel", flat(alongX, link.width, HIGH - from, 1), Vector3.new(link.x, (from + HIGH) / 2 - 0.1, link.z), EDGE), alongX)
 		end
@@ -640,8 +703,8 @@ function Rooms.Build(threshold: CFrame, seed: number, options: Options?, id: str
 		local model = if #look.models > 0 then look.models[random:NextInteger(1, #look.models)] else nil
 		local ready = model ~= nil and ShopDress.Has(model)
 		local row = if theme then Furniture.List[thing.kind] else nil
-		if thing.kind == "PoolBasin" then
-			continue -- only a place in the plan, see PoolHall
+		if thing.kind == "PoolBasin" or (row and row.built) then
+			continue -- only a place in the plan, see PoolHall and ShipHall
 		end
 		if thing.kind == "PictureWall" and theme then -- a piece of wall with a painting on both sides
 			local wide = thing.w > thing.d
@@ -718,6 +781,7 @@ function Rooms.Build(threshold: CFrame, seed: number, options: Options?, id: str
 		hall.height = BaggageHall.Height(net)
 	end
 
+	local fitted = if ship then ShipHall.Fit(folder, plan, homes, hall, { place = place, block = block }, { edge = EDGE, trim = TRIM, glow = GLOW, ceiling = CEILING }) else nil
 	local bath = if pool then PoolHall.Water(folder, plan, homes, { place = place, block = block, ground = ground, sign = sign }, { edge = EDGE, trim = TRIM, glow = GLOW }) else nil
 	if bath and hall then
 		hall.height = bath.height
@@ -773,6 +837,10 @@ function Rooms.Build(threshold: CFrame, seed: number, options: Options?, id: str
 			CollectionService:AddTag(home, "PlaceGate")
 			home.Parent = parent
 			return home
+		end
+	elseif ship then
+		gate = function(parent: Instance, rect: Maze.Rect): Instance
+			return ShipHall.Gate(parent, rect, if math.max(rect.w, rect.d) > 10 then OPEN.Wide else OPEN.Door, block)
 		end
 	end
 
@@ -923,11 +991,12 @@ function Rooms.Build(threshold: CFrame, seed: number, options: Options?, id: str
 	end
 	Floor.set(if hall or #levels > 1 then function(x: number, z: number): number
 		local k = Storeys.of(z)
-		return base[k + 1] + rise(x, z) + (if k == 0 and hall and hall.height then hall.height(x, z) else 0)
+		return base[k + 1] + rise(x, z) + (if ship then ShipHall.height(ship, x, z) elseif k == 0 and hall and hall.height then hall.height(x, z) else 0)
 	end else nil, if #levels > 1 then function(x: number, z: number, y: number): number
 		local best = nil :: number?
+		local air = ship and ship.upper and ShipHall.air(ship, x, z) -- inside the gallery there is no floor, only the stairs of the ballroom
 		for k = 1, #levels do -- the highest floor that is not over somebody's head
-			if y >= base[k] - 0.5 and (k == 1 or covered(k, x, z) or well(k, x, z)) and (not best or base[k] > base[best]) then
+			if y >= base[k] - 0.5 and not (air and k == ship.upper + 1) and (k == 1 or covered(k, x, z) or well(k, x, z)) and (not best or base[k] > base[best]) then
 				best = k
 			end
 		end
@@ -954,6 +1023,7 @@ function Rooms.Build(threshold: CFrame, seed: number, options: Options?, id: str
 		bays = if hall then hall.bays else nil, whale = if hall then hall.whale else nil,
 		id = id, gadgets = gadgets, gate = gate, rooms = places, hall = if hall and hall.row then hall else nil, finds = want.finds,
 		pool = bath, deck = if bath then bath.deck else nil,
+		ship = fitted, sky = if ship then sky else nil,
 		belts = belts, arches = if net then function(link: any, index: number): Folder
 			return BaggageHall.Arches(folder, link, index, { place = place, block = block })
 		end else nil,

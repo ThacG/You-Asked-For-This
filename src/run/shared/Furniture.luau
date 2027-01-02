@@ -3,12 +3,13 @@
 -- sizes, Smash with the class, and clients with the material. The older places have their own lists in Layout, Maze and Smash.
 local DeepPieces = require(script.Parent.DeepPieces)
 local OpenPieces = require(script.Parent.OpenPieces)
+local ShipPieces = require(script.Parent.ShipPieces)
 
 local Furniture = {}
 
 export type Class = "Light" | "Firm" | "Tall" | "Fixed"
 export type Made = "Metal" | "Wood" | "Glass" | "Cloth" | "Paper" | "Food" | "Stone" | "Plant"
-export type Row = { w: number, d: number, h: number, class: Class, made: Made, color: string, solids: { { number } }?, block: { number }?, square: boolean?, floor: { number }?, moving: { { any } }?, stand: boolean?, shown: number? } -- shown: how many of the solids a camera may stop at, the ones after it only carry people. floor: the numbers of the solids somebody walks on, they stay when the rest breaks. stand: the stand-in of a tall hall is drawn from its solids. The four before it only in the open places: what stops people, one box for the planner if they can walk in, only quarter turns, and parts that clients turn
+export type Row = { w: number, d: number, h: number, class: Class, made: Made, color: string, solids: { { number } }?, block: { number }?, square: boolean?, floor: { number }?, moving: { { any } }?, stand: boolean?, shown: number?, built: boolean? } -- built: only a place in the plan, somebody else builds it. shown: how many of the solids a camera may stop at, the ones after it only carry people. floor: the numbers of the solids somebody walks on, they stay when the rest breaks. stand: the stand-in of a tall hall is drawn from its solids. The four before it only in the open places: what stops people, one box for the planner if they can walk in, only quarter turns, and parts that clients turn
 
 local function row(w: number, d: number, h: number, class: Class, made: Made, color: string): Row
 	return { w = w, d = d, h = h, class = class, made = made, color = color }
@@ -96,7 +97,7 @@ Furniture.List = {
 	Stocks = row(7, 3, 6, "Firm", "Wood", "8A5C42"), SupplySacks = row(6, 4, 4, "Light", "Cloth", "D9B98A"), CannonBalls = row(4, 4, 3.2, "Light", "Metal", "2A313B"),
 } :: { [string]: Row }
 
-for _, list in { DeepPieces, OpenPieces } do -- a piece that has its model wins
+for _, list in { DeepPieces, ShipPieces, OpenPieces } do -- a piece that has its model wins
 	for kind, one in list do
 		Furniture.List[kind] = one
 	end
@@ -119,6 +120,7 @@ Furniture.Glows = {
 	LanternPost = { "FFC56B", 12, 0.8 }, MushroomRing = { "7CF5C4", 10, 0.6 },
 	DesertTent = { "FFC98A", 20, 1.1 }, MarketStallDesert = { "FFC98A", 18, 0.9 }, MarketStallBlue = { "FFC98A", 18, 0.9 }, PlaneFront = { "FFB870", 26, 1.2 }, PlaneTail = { "FFB870", 20, 0.9 },
 	GemCaseBlue = { "6FC8FF", 14, 1 }, GemCaseRed = { "FF7F8C", 14, 1 }, GemCluster = { "A56BFF", 16, 1.1 }, RocketExhibit = { "FFD9A0", 12, 0.7 }, RingedGlobe = { "9CC4FF", 12, 0.7 }, GoldCoffin = { "FFC56B", 14, 0.8 },
+	ShipBridge = { "FFD9A0", 14, 0.8 }, ShowStage = { "FFD08A", 24, 1.2 }, BuffetTable = { "FFD9A0", 14, 0.7 }, ShipEngine = { "FFB060", 18, 0.8 }, ShipGauges = { "FFC98A", 12, 0.8 },
 	StationConsole = { "5FD0FF", 14, 0.8 }, HoloTable = { "5FD0FF", 18, 1 }, Reactor = { "6FFFC8", 28, 1.6 }, PlantRack = { "B07CFF", 18, 1 }, CryoPod = { "A8ECFF", 12, 0.7 },
 	CircusTent = { "FFD08A", 52, 1.5, 21 }, Carousel = { "FFD08A", 34, 1.4, 14 }, FerrisWheel = { "FFD08A", 40, 1.2, 28, 6 }, MirrorHall = { "C9B2FF", 26, 1.1, 9 }, CircusGate = { "FFD08A", 26, 1.2, 15, 3 }, CanStall = { "FFD08A", 16, 0.9, 7, 3 }, BearStall = { "FFD08A", 16, 0.9, 7, 3 },
 	PopcornWagon = { "FFD58A", 14, 0.9, 7, 0 }, CandyFlossCart = { "FFC0D8", 14, 0.8, 7, 0 }, LightPost = { "FFD08A", 22, 1.1, 11 }, CircusLantern = { "FFB765", 20, 1.1, 9 }, StrengthTower = { "FFD08A", 16, 0.9, 12, 3 }, CaravanBlue = { "FFC27A", 16, 0.8, 8, 7 },
