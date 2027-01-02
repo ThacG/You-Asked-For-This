@@ -87,6 +87,9 @@ function HugeFx.soil(at: Vector3): Soil
 		under, kind = rest, KINDS[part:GetAttribute("SoilRestMaterial") or ""] or (if rest.G > rest.R then "Earth" else "Same")
 	end
 	local hue, full, bright = under:ToHSV()
+	if kind == "Same" and bright <= 0.6 and hue > 0.03 and hue < 0.16 and full > 0.15 then -- the brown earth of a field is no sand
+		kind = "Earth"
+	end
 	local sand = kind == "Same" and hue > 0.03 and hue < 0.16 and full > 0.15 -- warm sand and clay. In the air it is a deep orange, or it looks grey against the sky
 	local rich = if sand then Color3.fromHSV(math.max(0.055, hue - 0.018), math.clamp(full * 1.5, 0.6, 0.78), math.min(0.95, bright * 1.05)) else Color3.fromHSV(hue, math.min(1, full * 1.2), math.min(1, bright * 1.1))
 	local mid = if kind == "Earth" then EARTH:Lerp(under, 0.12) elseif kind == "Snow" then SNOW:Lerp(under, 0.4) elseif kind == "Wood" then WOOD:Lerp(under, 0.4) elseif kind == "Built" then PLASTER:Lerp(under, 0.3) else rich
@@ -96,7 +99,7 @@ function HugeFx.soil(at: Vector3): Soil
 	end
 	return {
 		top = top, material = if material == Enum.Material.Glass then Enum.Material.SmoothPlastic elseif material == Enum.Material.Sand or material == Enum.Material.Sandstone then Enum.Material.Concrete else material, pictures = pictures,
-		light = mid:Lerp(if sand then Color3.fromHex("FFDFA0") else CREAM, if sand then 0.5 else 0.38), mid = mid, dark = dark, dust = mid:Lerp(CREAM, if not sand then 0.34 elseif bright > 0.6 then 0.58 else 0.3), loose = Enum.Material.SmoothPlastic, runs = sand and bright > 0.6, -- the brown earth of a field is no sand
+		light = mid:Lerp(if sand then Color3.fromHex("FFDFA0") else CREAM, if sand then 0.5 else 0.38), mid = mid, dark = dark, dust = mid:Lerp(CREAM, if sand then 0.58 else 0.34), loose = Enum.Material.SmoothPlastic, runs = sand,
 	}
 end
 
