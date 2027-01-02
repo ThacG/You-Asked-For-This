@@ -178,10 +178,85 @@ function Funland.fixed(random: any, board: any, add: (string, number, number, nu
 		stand(stall.kind, stall, 0, 0)
 		around(stall, 0, 11, 20, 10)
 	end
+	-- Low hedges behind the cups, the wheel and the stalls and beside the gate, with ways between them.
+	local function hedge(at: any, u: number, v: number, along: boolean?)
+		local x, z = Rides.spot(at, u, v)
+		add("ParkHedge", x, z, Rides.turn(at) + (if along then math.pi / 2 else 0), room(x, z))
+	end
+	local cups, wheel = Rides.find(park, "Cups"), Rides.find(park, "Wheel")
+	for _, side in { -1, 1 } do
+		hedge(cups, side * 9, -25)
+		hedge(cups, side * 25, -9, true)
+		hedge(wheel, side * 15, -15)
+		hedge(wheel, side * 26.5, -15)
+		hedge({ x = 0, z = Funland.Gate, outX = 0, outZ = -1 }, side * 27, 0)
+	end
+	for i = 1, 2 do -- behind the third one people queue
+		hedge(park.stalls[i], 0, -9.5)
+	end
 	stand(park.vault.kind, park.vault, 0, 0)
 	stand("PrizeBell", park.vault, 19, 3)
 	around(park.vault, 6, 14, 42, 16)
 	free(0, 80, 30, 78) -- the street
+end
+
+-- Rain that stayed on the paving: near lamps and the wheel, flat on the ground, and never where somebody has something to do. Only looks.
+Funland.Puddles = { most = 9, apart = 22, wide = 6 }
+function Funland.puddles(seed: number, plan: any)
+	local row, park: Rides.Plan = Funland.Puddles, plan.rides
+	local random, list, lamps = Random.new(seed + 4711), {}, {}
+	for _, piece in plan.pieces do
+		if piece.kind == "BulbLamp" and plan.rooms[piece.room].kind ~= "Back" then
+			table.insert(lamps, { piece.x, piece.z })
+		end
+	end
+	random:Shuffle(lamps)
+	for _, u in { -14, 14, 0 } do
+		table.insert(lamps, 1, { u, Funland.Wheel - 15 })
+	end
+	local function free(x: number, z: number): boolean
+		if x == 0 or z < 8 or z > 232 or math.abs(x - park.middle) > 150 or Rides.off(park, x, z, row.wide) then
+			return false
+		end
+		for _, ride in park.rides do
+			local lx, lz = Rides.spot(ride, ride.lever[1], ride.lever[2] + 2)
+			if (lx - x) ^ 2 + (lz - z) ^ 2 < 10 ^ 2 then
+				return false
+			end
+		end
+		for _, thing in plan.things do
+			if math.abs(thing.x - x) < thing.w / 2 + row.wide - 1 and math.abs(thing.z - z) < thing.d / 2 + row.wide - 1 then
+				return false
+			end
+		end
+		for _, spots in { plan.loot, plan.food, plan.hides } do
+			for _, spot in spots do
+				if (spot.x - x) ^ 2 + (spot.z - z) ^ 2 < (row.wide + 1.5) ^ 2 then
+					return false
+				end
+			end
+		end
+		for _, one in list do
+			if (one.x - x) ^ 2 + (one.z - z) ^ 2 < row.apart ^ 2 then
+				return false
+			end
+		end
+		return true
+	end
+	for _, lamp in lamps do
+		for _ = 1, 14 do
+			if #list >= row.most then
+				break
+			end
+			local turn, far = random:NextNumber(0, 2 * math.pi), random:NextNumber(6, 13)
+			local x, z = lamp[1] + math.sin(turn) * far, lamp[2] + math.cos(turn) * far
+			if free(x, z) then
+				table.insert(list, { x = x, z = z, turn = random:NextNumber(0, 2 * math.pi), size = random:NextNumber(0.75, 1.08) })
+				break
+			end
+		end
+	end
+	park.puddles = list
 end
 
 -- May something lie here that only looks nice?

@@ -74,22 +74,23 @@ def plate_():
     grid([[P(16.5, j, 0) for j in range(n)], [P(16.5, j, .3) for j in range(n)], [P(16.1, j, .3) for j in range(n)]], lambda i, j: (IOL, GOLDD)[i], 30, True)
 
 
-def cup():
+def cup(key="pcr", dots="prd"):
+    M, D = f"{key}:pglaze", f"{dots}:pglaze"
     with at((0, 0, 0), (0, 0, 180)):
         n = 24
-        lathe([(1.9, 0), (2.95, .3), (3.0, .42), (2.86, .46), (1.9, .28), (1.1, .28)], [GR_, GOLD, GR_, GC, GC], n=n, angle=40)
+        lathe([(1.9, 0), (2.95, .3), (3.0, .42), (2.86, .46), (1.9, .28), (1.1, .28)], [D, GOLD, D, M, M], n=n, angle=40)
         body = [(1.25, .26), (1.3, .5), (1.75, .78), (2.18, 1.45), (2.38, 2.3), (2.5, 3.15), (2.6, 4.0)]
         way = lambda j: 360 * j / n - 90 - 7.5
         R = [[(r * cos(rad(way(j))), r * sin(rad(way(j))), z) for j in range(n)] for r, z in body]
         cut_ = lambda i, j: i >= 4 and j in (22, 23, 0, 1, 2)
-        grid(R, lambda i, j: GOLD if i == 0 else GC, 50, True, cut_)
+        grid(R, lambda i, j: GOLD if i == 0 else M, 50, True, cut_)
         grid([[(x * .93, y * .93, z) for x, y, z in r] for r in R[2::2]], lambda i, j: HIDL if i else HID, 50, True, lambda i, j: cut_(i * 2 + 2, j), inside=True)
         Q = lambda i, j: Vector(R[i][j % n])
         edge = [Q(6, j) * 1 for j in range(3, 23)] + [Q(5, 22), Q(4, 22), Q(4, 23), Q(4, 0), Q(4, 1), Q(4, 2), Q(4, 3), Q(5, 3)]
         sweep([Vector((p.x * .965, p.y * .965, p.z)) for p in edge], .12, GOLD, 3, closed=True, angle=80)
         for a, z in ((-45, 3.0), (-15, 1.87), (15, 3.05), (45, 1.87), (75, 3.05), (105, 1.87), (135, 3.05), (165, 1.87), (195, 3.05), (225, 1.87), (-52, 1.87), (-90, 1.87)):
-            polka(body, n, a % 360, z, .36, GR_, .035, 7)
-        lathe([(1.95, 1.0), (0, 1.0)], DECK[1], n=14)
+            polka(body, n, a % 360, z, .36, D, .035, 7)
+        lathe([(1.86, 1.0), (0, 1.0)], DECK[1], n=14)
         arc = [(2.02 * cos(rad(a)), 2.02 * sin(rad(a))) for a in range(-12, 193, 17)]      # the bench runs round the back
         plate(arc, .2, HIDL, (0, 0, 1.28))
         plane([(-1.9, -.4, 1.0), (1.9, -.4, 1.0), (1.97, -.4, 1.3), (-1.97, -.4, 1.3)], HIDD, FRONT)
@@ -97,7 +98,7 @@ def cup():
             c, d = cos(rad(a)), sin(rad(a))
             sweep([(c * 1.99, d * 1.99, 1.5), (c * 2.17, d * 2.17, 2.9), (c * 2.35, d * 2.35, 3.95)], .07, HIDD, 3, caps=False)
         # the handle and the wheel in the middle
-        sweep(curve([(2.47, 0, 3.35), (3.05, 0, 3.55), (3.45, 0, 2.95), (3.2, 0, 2.1), (2.2, 0, 1.55)], 2), .22, GR_, 6, angle=80)
+        sweep(curve([(2.47, 0, 3.35), (3.05, 0, 3.55), (3.45, 0, 2.95), (3.2, 0, 2.1), (2.2, 0, 1.55)], 2), .22, D if key == "pcr" else M, 6, angle=80)
         sweep([(0, -1.15, 1.0), (0, -1.15, 2.95)], .11, GOLDD, 5, caps=False)
         with at((0, -1.15, 2.96)):
             torus((0, 0, 0), .62, .1, GOLD, n=10, k=4)
@@ -107,4 +108,4 @@ def cup():
                 sweep([(0, 0, 0), (cos(a) * .6, sin(a) * .6, 0)], .05, GOLDD, 4, caps=False)
 
 
-MODELS = {"TeacupRide": ride, "CupPlate": plate_, "TeaCup": cup}
+MODELS = {"TeacupRide": ride, "CupPlate": plate_, "TeaCup": cup, "TeaCup2": lambda: cup("prd", "pcr"), "TeaCup3": lambda: cup("pte", "pye")}

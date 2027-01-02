@@ -588,6 +588,9 @@ function Outdoors.Build(threshold: CFrame, seed: number, options: Options?, id: 
 		home.Name, home.Parent = "Thing", places[one.room]
 		local base = if one.kind == "SlothTemple" then threshold * CFrame.new(-one.x, FEET, one.z) else place(Vector3.new(one.x, FEET, one.z)) -- it stands on the flat ground, and its floor is higher
 		local core = piece(home, one.kind, base * CFrame.Angles(0, one.turn, 0), nil, if plan.rides then Rides.grows(plan.rides, one) else nil)
+		if one.kind == "BulbLamp" and plan.rooms[one.room].kind == "Back" then
+			core:SetAttribute("Dry", true) -- it stands on grass, see Wet
+		end
 		for _, index in one.things do
 			homes[index] = home
 		end

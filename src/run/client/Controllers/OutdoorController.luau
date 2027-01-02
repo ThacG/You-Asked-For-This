@@ -257,9 +257,9 @@ local function leave()
 	map = nil
 	if air then
 		air.box:Destroy()
-		Wet.stop()
 		air = nil
 	end
+	Wet.stop()
 end
 
 local function enter(new: Instance)
@@ -280,6 +280,8 @@ local function enter(new: Instance)
 	elseif new:GetAttribute("Place") == "City" then
 		air = pour()
 		Wet.start(new, few())
+	elseif new:GetAttribute("Place") == "ThemePark" then -- it has rained, and the lamps lie on the paving
+		Wet.start(new, few(), true)
 	elseif new:GetAttribute("Place") == "Beach" then
 		flock()
 	end
@@ -322,11 +324,11 @@ function OutdoorController.Start()
 			end
 		end
 		glide(t)
+		Wet.step(workspace.CurrentCamera.CFrame.Position, t)
 		if air then
 			local eye = workspace.CurrentCamera.CFrame
 			local ahead = eye.LookVector * V(1, 0, 1)
 			if air.over then
-				Wet.step(eye.Position, t)
 				air.box.CFrame = CFrame.new(eye.Position + V(0, air.over, 0) + ahead * 26)
 				if t > dryAt then
 					dryAt = t + 0.3

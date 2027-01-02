@@ -1,5 +1,5 @@
 --!strict
--- The wet streets of the city: every lamp lies on the ground as a long streak that points at whoever looks, and lights the slabs around it.
+-- The wet streets of the city and the paving of the theme park: every lamp lies on the ground as a long streak that points at whoever looks, and lights the slabs around it.
 -- Only the nearest ones are drawn, from a small pool that moves along. Only looks, only on this client.
 local Art = require(game:GetService("ReplicatedStorage"):WaitForChild("Common"):WaitForChild("Art"))
 
@@ -7,31 +7,34 @@ local Wet = {}
 
 local FLAT = Vector3.new(1, 0, 1)
 local FAR = 130 -- further away a streak is only a few pixels
-local LAMPS: { [string]: string } = { OldStreetLamp = "FFB060", CallBox = "FF9A48" }
+local LAMPS: { [string]: string } = { OldStreetLamp = "FFB060", CallBox = "FF9A48", BulbLamp = "FFB257" }
 
-type Streak = { from: Attachment, to: Attachment, beam: Beam, light: PointLight, lamp: BasePart? }
+type Streak = { from: Attachment, to: Attachment, beam: Beam, light: PointLight?, lamp: BasePart? }
 local pool: { Streak } = {}
 local lamps: { BasePart } = {}
 local home: Part?
 local map: Instance?
 local nextLook, nextPick = 0, 0
 
-local function streak(parent: Instance): Streak
+local function streak(parent: Instance, damp: boolean): Streak
 	local from, to = Instance.new("Attachment"), Instance.new("Attachment")
 	from.Parent, to.Parent = parent, parent
 	local beam = Instance.new("Beam")
 	beam.Attachment0, beam.Attachment1, beam.FaceCamera, beam.Segments = from, to, false, 6
 	beam.Width0, beam.Width1, beam.Texture, beam.TextureMode = 3.6, 4.4, Art.of("FxGleam.png"), Enum.TextureMode.Stretch
 	beam.LightEmission, beam.LightInfluence, beam.Brightness, beam.Enabled = 1, 0, 2.6, false
-	beam.Transparency = NumberSequence.new(0.05)
+	beam.Transparency = NumberSequence.new(if damp then 0.4 else 0.05)
 	beam.Parent = parent
+	if damp then -- its lamps light the ground themselves
+		return { from = from, to = to, beam = beam, light = nil, lamp = nil }
+	end
 	local light = Instance.new("PointLight")
 	light.Range, light.Brightness, light.Shadows, light.Enabled = 24, 1.1, false, false
 	light.Parent = Instance.new("Attachment", parent)
 	return { from = from, to = to, beam = beam, light = light, lamp = nil }
 end
 
-function Wet.start(new: Instance, few: boolean)
+function Wet.start(new: Instance, few: boolean, damp: boolean?) -- damp: only the streaks, and fainter
 	Wet.stop()
 	local part = Instance.new("Part")
 	part.Name, part.Size, part.Transparency, part.CFrame = "WetStreet", Vector3.one, 1, CFrame.identity
@@ -39,7 +42,7 @@ function Wet.start(new: Instance, few: boolean)
 	part.Parent = workspace
 	home, map, nextLook, nextPick = part, new, 0, 0
 	for _ = 1, if few then 5 else 12 do
-		table.insert(pool, streak(part))
+		table.insert(pool, streak(part, damp == true))
 	end
 end
 
@@ -65,7 +68,7 @@ function Wet.step(eye: Vector3, t: number)
 		nextLook = t + 3
 		table.clear(lamps)
 		for _, item in map:GetDescendants() do
-			if LAMPS[item.Name] and item:IsA("Part") then
+			if LAMPS[item.Name] and item:IsA("Part") and not item:GetAttribute("Dry") then -- dry: it stands on grass
 				table.insert(lamps, item)
 			end
 		end
@@ -84,10 +87,16 @@ function Wet.step(eye: Vector3, t: number)
 		end)
 		for i, one in pool do
 			local lamp = near[i] and near[i].lamp
-			one.lamp, one.beam.Enabled, one.light.Enabled = lamp, lamp ~= nil, lamp ~= nil
+			one.lamp, one.beam.Enabled = lamp, lamp ~= nil
+			if one.light then
+				one.light.Enabled = lamp ~= nil
+			end
 			if lamp then
 				local color = Color3.fromHex(LAMPS[lamp.Name])
-				one.beam.Color, one.light.Color = ColorSequence.new(color), color
+				one.beam.Color = ColorSequence.new(color)
+				if one.light then
+					one.light.Color = color
+				end
 			end
 		end
 	end
@@ -102,7 +111,9 @@ function Wet.step(eye: Vector3, t: number)
 				local side = way:Cross(Vector3.yAxis)
 				one.from.WorldCFrame = CFrame.fromMatrix(foot, way, side)
 				one.to.WorldCFrame = CFrame.fromMatrix(foot + way * math.clamp(far * 0.7, 3, 30), way, side)
-				;(one.light.Parent :: Attachment).WorldPosition = foot + Vector3.yAxis * (lamp.Size.Y - 2) + way * 1.5
+				if one.light then
+					(one.light.Parent :: Attachment).WorldPosition = foot + Vector3.yAxis * (lamp.Size.Y - 2) + way * 1.5
+				end
 			end
 		end
 	end

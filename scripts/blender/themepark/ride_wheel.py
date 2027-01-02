@@ -126,8 +126,11 @@ def ring():
         lathe([(3.15, -IN - .3), (3.15, IN + .3)], RD, n=16)
 
 
-def cabin():
-    """A round basket, red and cream, with a bench for two. Open in front."""
+def cabin(key="prd"):
+    """A round basket of one colour with a bench for two. Open in front."""
+    M, MD, ML = tone3(key, "pcoat")
+    MT, MTD, MTL = tone3(key, "ptin")
+    MC = f"{key}:qcanvas"
     n = 20
     P = [(1.3, .12), (2.05, .3), (2.62, .95), (2.84, 1.75), (2.84, 2.5), (2.72, 3.1)]
     way = lambda j: 360 * j / n - 90 - 360 / n * .5           # column 0 is the front
@@ -135,7 +138,7 @@ def cabin():
     gone = lambda i, j: i >= 3 and j in (18, 19, 0, 1, 2)
     low = lambda i, j: i == 2 and j in (19, 0, 1)
     cut_ = lambda i, j: gone(i, j) or low(i, j)
-    grid(R, lambda i, j: (R_, C_)[j // 2 % 2] if i else IO, 45, True, cut_)
+    grid(R, lambda i, j: (M, ML)[j // 2 % 2] if i else IO, 45, True, cut_)
     grid([[(x * .95, y * .95, z) for x, y, z in r] for r in R], CBD, 45, True, cut_, inside=True)
     lathe([(0, 0), (1.3, .0), (1.3, .14)], IO, n=12)
     lathe([(2.3, .62), (0, .62)], DECK[0], n=12)
@@ -154,9 +157,9 @@ def cabin():
     top = [(2.95, 5.0), (2.75, 5.5), (2.2, 6.1), (1.3, 6.55), (.35, 6.72)]
     m = 16
     T = [[(r * cos(2 * pi * (j - .5) / m - pi / 2), r * sin(2 * pi * (j - .5) / m - pi / 2), z) for j in range(m)] for r, z in top]
-    grid(T, lambda i, j: (RT, CT)[j % 2], 40, True)
+    grid(T, lambda i, j: (MT, MTL)[j // 2 % 2], 40, True)
     grid([T[0], [(x * .1, y * .1, 6.3) for x, y, z in T[0]]], CBD, 40, True, inside=True)
-    scallops(T[0] + T[0][:1], .62, (CC_, RC_), lambda c: (c.x, c.y, 0), 3)
+    scallops(T[0] + T[0][:1], .62, (CCL_ if key != "pcr" else RC_, MC), lambda c: (c.x, c.y, 0), 3)
     for j in range(8):
         p = dirv(45 * j) * 2.93
         lampq((p.x, p.y, 5.1), .2, dirv(45 * j), 5)
@@ -166,4 +169,4 @@ def cabin():
             lathe([(.62, 2.2), (.62, 2.72), (.42, 2.86), (0, 2.88)], [STD_, STD_, GOLD], rot=(90, 0, 0), n=8, angle=40)
 
 
-MODELS = {"BigWheel": stand, "WheelRing": ring, "WheelCabin": cabin}
+MODELS = {"BigWheel": stand, "WheelRing": ring, "WheelCabin": cabin, "WheelCabin2": lambda: cabin("pcr"), "WheelCabin3": lambda: cabin("pte")}

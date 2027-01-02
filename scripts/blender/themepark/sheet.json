@@ -41,12 +41,40 @@
   "WheelCabin": {
    "class": "small",
    "most": 1500,
-   "picture": "Concept_Park_Models1.png",
+   "picture": "Concept_Park_A.png",
    "px": [
-    522,
-    2,
-    674,
-    207
+    555,
+    10,
+    630,
+    85
+   ],
+   "turn": 8,
+   "hangs": true,
+   "swims": true
+  },
+  "WheelCabin2": {
+   "class": "small",
+   "most": 1500,
+   "picture": "Concept_Park_A.png",
+   "px": [
+    458,
+    40,
+    535,
+    120
+   ],
+   "turn": 8,
+   "hangs": true,
+   "swims": true
+  },
+  "WheelCabin3": {
+   "class": "small",
+   "most": 1500,
+   "picture": "Concept_Park_A.png",
+   "px": [
+    655,
+    50,
+    730,
+    130
    ],
    "turn": 8,
    "hangs": true,
@@ -92,7 +120,7 @@
   },
   "CoasterTrack": {
    "class": "small",
-   "most": 400,
+   "most": 480,
    "picture": "Concept_Park_Models1.png",
    "px": [
     252,
@@ -101,6 +129,34 @@
     368
    ],
    "turn": 58
+  },
+  "CoasterLink": {
+   "class": "small",
+   "most": 380,
+   "picture": "Concept_Park_A.png",
+   "px": [
+    300,
+    40,
+    470,
+    120
+   ],
+   "turn": 58,
+   "hangs": true,
+   "swims": true
+  },
+  "CoasterBeam": {
+   "class": "small",
+   "most": 60,
+   "picture": "Concept_Park_A.png",
+   "px": [
+    60,
+    40,
+    260,
+    150
+   ],
+   "turn": 70,
+   "hangs": true,
+   "swims": true
   },
   "CoasterPost": {
    "class": "small",
@@ -265,6 +321,32 @@
    "turn": 0,
    "over": 0.7
   },
+  "TeaCup2": {
+   "class": "small",
+   "most": 1500,
+   "picture": "Concept_Park_A.png",
+   "px": [
+    895,
+    378,
+    965,
+    428
+   ],
+   "turn": 0,
+   "over": 0.7
+  },
+  "TeaCup3": {
+   "class": "small",
+   "most": 1500,
+   "picture": "Concept_Park_A.png",
+   "px": [
+    745,
+    378,
+    812,
+    418
+   ],
+   "turn": 0,
+   "over": 0.7
+  },
   "CupPlate": {
    "class": "normal",
    "most": 800,
@@ -364,6 +446,18 @@
   "BellLamp": {
    "class": "small",
    "most": 700
+  },
+  "FlumeHouse": {
+   "class": "normal",
+   "most": 6000
+  },
+  "ParkHedge": {
+   "class": "small",
+   "most": 2600
+  },
+  "ParkPuddle": {
+   "class": "small",
+   "most": 300
   },
   "BumperCar1": {
    "class": "hero",

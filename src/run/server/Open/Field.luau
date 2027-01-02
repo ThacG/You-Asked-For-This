@@ -1232,6 +1232,7 @@ function Field.attempt(seed: number, try: number, land: Lands.Land): (Plan?, str
 	end
 	if board.rides then
 		plan.height = Funland.height(seed + try * 13, land, flats)
+		Funland.puddles(seed, plan)
 		return plan, nil
 	end
 	local town = board.town

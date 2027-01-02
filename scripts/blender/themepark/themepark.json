@@ -92,7 +92,49 @@
   ],
   "weight": "Fixed",
   "material": "Metal",
-  "colour": "3F8FB5",
+  "colour": "A8362C",
+  "hides": false
+ },
+ "WheelCabin2": {
+  "size": [
+   6.0,
+   6.0,
+   7.0
+  ],
+  "solid": [
+   [
+    0,
+    0,
+    3.5,
+    6.0,
+    6.0,
+    7.0
+   ]
+  ],
+  "weight": "Fixed",
+  "material": "Metal",
+  "colour": "E6D3AA",
+  "hides": false
+ },
+ "WheelCabin3": {
+  "size": [
+   6.0,
+   6.0,
+   7.0
+  ],
+  "solid": [
+   [
+    0,
+    0,
+    3.5,
+    6.0,
+    6.0,
+    7.0
+   ]
+  ],
+  "weight": "Fixed",
+  "material": "Metal",
+  "colour": "4A7168",
   "hides": false
  },
  "ParkGate": {
@@ -249,6 +291,48 @@
   "weight": "Fixed",
   "material": "Metal",
   "colour": "C9483E",
+  "hides": false
+ },
+ "CoasterLink": {
+  "size": [
+   8.0,
+   3.0,
+   3.0
+  ],
+  "solid": [
+   [
+    0,
+    0,
+    1.5,
+    8.0,
+    3.0,
+    3.0
+   ]
+  ],
+  "weight": "Fixed",
+  "material": "Metal",
+  "colour": "C9483E",
+  "hides": false
+ },
+ "CoasterBeam": {
+  "size": [
+   0.7,
+   10.0,
+   0.8
+  ],
+  "solid": [
+   [
+    0,
+    0,
+    0.4,
+    0.7,
+    10.0,
+    0.8
+   ]
+  ],
+  "weight": "Fixed",
+  "material": "Wood",
+  "colour": "E8E2D2",
   "hides": false
  },
  "CoasterPost": {
@@ -651,6 +735,48 @@
   "weight": "Firm",
   "material": "Wood",
   "colour": "F1E6D2",
+  "hides": false
+ },
+ "TeaCup2": {
+  "size": [
+   6.0,
+   6.0,
+   4.0
+  ],
+  "solid": [
+   [
+    0,
+    0,
+    2.0,
+    6.0,
+    6.0,
+    4.0
+   ]
+  ],
+  "weight": "Firm",
+  "material": "Wood",
+  "colour": "A8362C",
+  "hides": false
+ },
+ "TeaCup3": {
+  "size": [
+   6.0,
+   6.0,
+   4.0
+  ],
+  "solid": [
+   [
+    0,
+    0,
+    2.0,
+    6.0,
+    6.0,
+    4.0
+   ]
+  ],
+  "weight": "Firm",
+  "material": "Wood",
+  "colour": "4A7168",
   "hides": false
  },
  "CupPlate": {
@@ -1199,6 +1325,69 @@
   "weight": "Light",
   "material": "Metal",
   "colour": "D9A93A",
+  "hides": false
+ },
+ "FlumeHouse": {
+  "size": [
+   16.0,
+   19.0,
+   34.0
+  ],
+  "solid": [
+   [
+    0,
+    0,
+    17.0,
+    16.0,
+    19.0,
+    34.0
+   ]
+  ],
+  "weight": "Fixed",
+  "material": "Wood",
+  "colour": "C9483E",
+  "hides": false
+ },
+ "ParkHedge": {
+  "size": [
+   11.0,
+   4.0,
+   3.2
+  ],
+  "solid": [
+   [
+    0,
+    0,
+    1.6,
+    11.0,
+    4.0,
+    3.2
+   ]
+  ],
+  "weight": "Firm",
+  "material": "Plant",
+  "colour": "3C6B34",
+  "hides": false
+ },
+ "ParkPuddle": {
+  "size": [
+   11.0,
+   7.0,
+   0.1
+  ],
+  "solid": [
+   [
+    0,
+    0,
+    0.05,
+    11.0,
+    7.0,
+    0.1
+   ]
+  ],
+  "weight": "Light",
+  "material": "Glass",
+  "colour": "1A2430",
   "hides": false
  }
 }

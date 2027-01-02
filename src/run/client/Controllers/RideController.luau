@@ -8,6 +8,7 @@ local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 
+local Art = require(ReplicatedStorage:WaitForChild("Common"):WaitForChild("Art"))
 local Client = script.Parent.Parent
 local Drift = require(Client:WaitForChild("Drift"))
 local FindController = require(script.Parent:WaitForChild("FindController")) :: any
@@ -25,6 +26,7 @@ local SHOWN = 0.9 -- seconds a mark from the wheel stays without a new word from
 local BULBS = 8 -- lamps over the sign of every ride
 local SUNK = 9.6 -- studs a cardboard ghost waits below the floor
 local STAGGER = 5 -- studs a second that somebody dizzy is carried off
+local MIST = 170 -- studs from where the spray below the slide is seen
 local MUSIC = 12 -- seconds of one turn of the barrel organ
 
 type Mark = { part: Part, gui: BillboardGui, kind: string, goal: Vector3 }
@@ -53,6 +55,8 @@ local popped: { [number]: number } = {}
 local sat: BasePart?, facing: number = nil, 0
 local told, clicks, rushed, creaked, spun, called = 0, 0, 0, 0, 0, 0
 local wet: Part?, flash: Part? = nil, nil
+local falls: { { layer: Texture, speed: number, from: number } } = {} -- the water on the slide
+local spray: BasePart?, misty = nil, true
 local glow: Props.Prop? = nil -- the lamp that climbs to the bell
 
 local function link(signal: RBXScriptSignal, act: (...any) -> ())
@@ -100,6 +104,12 @@ local function prop(key: string, name: string): Props.Prop
 		props[key] = one
 	end
 	return one
+end
+
+-- Cabins and cups come in three colours that take turns.
+local function tone(name: string, number: number): string
+	local other = if number % 3 == 1 then name else `{name}{(number - 1) % 3 + 1}`
+	return if Props.has(other) then other else name
 end
 
 local function put(key: string, name: string, at: CFrame?)
@@ -199,7 +209,7 @@ local function wheel(plan: Rides.Plan, now: number)
 	end
 	put("WheelRing", "WheelRing", if gone then nil else spot(ride, 0, 0, Rides.Wheel.hub) * CFrame.Angles(0, 0, angle))
 	for cabin = 1, Rides.Wheel.cabins do
-		put(`Cabin{cabin}`, "WheelCabin", if gone then nil else Rides.cabinAt(base, ride, Rides.cabin(angle, cabin)))
+		put(`Cabin{cabin}`, tone("WheelCabin", cabin), if gone then nil else Rides.cabinAt(base, ride, Rides.cabin(angle, cabin)))
 	end
 	sit("Wheel", function(i)
 		return Rides.cabinSeat(base, ride, angle, i)
@@ -219,6 +229,22 @@ local function flume(plan: Rides.Plan, now: number, calm: boolean)
 		spun = now
 		Sfx.at(at.Position, "FlumeRun", 0.7, 160)
 	end
+	if not calm then
+		for _, one in falls do
+			one.layer.OffsetStudsV = (one.from - now * one.speed) % one.layer.StudsPerTileV
+		end
+	end
+	if spray then
+		local near = (spray.Position - eye()).Magnitude < MIST
+		if near ~= misty then
+			misty = near
+			for _, item in spray:GetChildren() do
+				if item:IsA("ParticleEmitter") then
+					item.Enabled = near
+				end
+			end
+		end
+	end
 	local splash = get("SplashAt")
 	local left = if splash then splash + Rides.Flume.splash.lasts - now else 0
 	if wet then
@@ -234,7 +260,7 @@ local function cups(plan: Rides.Plan, now: number, calm: boolean)
 	for cup = 1, Rides.Cups.seats do
 		local u, v = Rides.cup(cup)
 		local own = if calm then 0 else turn * (if cup % 2 == 0 then -2 else 2)
-		put(`Cup{cup}`, "TeaCup", if gone then nil else spot(ride, u, v, 0.3) * CFrame.Angles(0, own, 0))
+		put(`Cup{cup}`, tone("TeaCup", cup), if gone then nil else spot(ride, u, v, 0.3) * CFrame.Angles(0, own, 0))
 	end
 	sit("Cups", function(i)
 		return Rides.cupSeat(base, ride, i, if calm then 0 else turn * (if i % 2 == 0 then -2 else 2))
@@ -587,10 +613,11 @@ local function leave()
 		item:Destroy()
 	end
 	clear()
-	for _, list in { links, made, props, seats, hooks, arms, tins, lights, gifts, popped } :: { any } do
+	for _, list in { links, made, props, seats, hooks, arms, tins, lights, gifts, popped, falls } :: { any } do
 		table.clear(list)
 	end
-	map, home, park, wet, glow, flash, sat = nil, nil, nil, nil, nil, nil, nil
+	map, home, park, wet, glow, flash, sat, spray = nil, nil, nil, nil, nil, nil, nil, nil
+	misty = true
 	told, clicks, rushed, creaked, spun, called = 0, 0, 0, 0, 0, 0
 end
 
@@ -689,6 +716,27 @@ local function decorate(plan: Rides.Plan)
 	local pool = keep(Props.plain(Vector3.new(0.15, (Rides.Flume.splash.wide + 10) * 2, (Rides.Flume.splash.wide + 10) * 2), WATER, Enum.PartType.Cylinder))
 	pool.CFrame, pool.Transparency, pool.Reflectance = base * CFrame.new(-plan.flume.x, 0.1, Rides.Flume.pool) * CFrame.Angles(0, 0, math.pi / 2), 1, 0.1
 	wet = pool
+	-- White water down the slide, on sheets that stand on their heads: their front looks up, so the picture of a waterfall runs downhill.
+	for _, part in Rides.trough() do
+		if part[1] >= Rides.Fall[1] - 0.1 and part[2] <= Rides.Fall[2] + 6 then
+			local cf, far = Rides.laid(base, Rides.bed(plan.flume), part[1], part[2])
+			local sheet = keep(Props.plain(Vector3.new(6.6, far, 0.1), WATER))
+			sheet.CFrame, sheet.Transparency = CFrame.fromMatrix((cf * CFrame.new(0, 0.62, 0)).Position, -cf.XVector, -cf.ZVector, -cf.YVector), 0.45
+			for i, row in { { 9, 22, 17, 0.1 }, { 13, 34, 27, 0.45 } } do
+				local layer = Instance.new("Texture")
+				layer.Texture, layer.Face, layer.StudsPerTileU, layer.StudsPerTileV = Art.of("PlaceSurfaceFall.png"), Enum.NormalId.Front, row[1], row[2]
+				layer.Transparency, layer.ZIndex, layer.Parent = row[4], i, sheet
+				table.insert(falls, { layer = layer, speed = row[3], from = part[1] })
+			end
+		end
+	end
+	local foot, _ = Rides.laid(base, Rides.bed(plan.flume), Rides.Fall[2] - 1, Rides.Fall[2] + 1)
+	local edge = Props.plain(Vector3.new(8, 6, 0.2), WATER) -- only says where
+	edge.CFrame = foot * CFrame.new(0, 1.5, 0)
+	local mist = Fx.Fall(edge)
+	edge:Destroy()
+	table.insert(made, mist)
+	spray = mist
 	if Props.has("BellLamp") then
 		glow = Props.make("BellLamp", 1, GOLD)
 	else

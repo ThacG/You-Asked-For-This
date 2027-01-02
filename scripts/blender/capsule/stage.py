@@ -62,6 +62,10 @@ return function()
 				part.Material, part.Color, part.Transparency = Enum.Material.Glass, Color3.fromHex("CFEFFF"), 0.7
 			elseif v.surface == "Ice" then
 				part.Material, part.Color, part.Transparency = Enum.Material.SmoothPlastic, Color3.fromHex("9FD0E6"), 0.45 -- not Glass, which hides what shines behind it
+			elseif v.surface == "Puddle" then -- rain on the ground mirrors the sky, its damp edge only darkens the stones
+				part.Material, part.Color, part.Transparency, part.Reflectance = Enum.Material.SmoothPlastic, Color3.fromHex("1B2533"), 0.12, 0.35
+			elseif v.surface == "Damp" then
+				part.Material, part.Color, part.Transparency, part.Reflectance = Enum.Material.SmoothPlastic, Color3.fromHex("2A2624"), 0.55, 0.05
 			elseif v.sheet then
 				part.Material, part.TextureID, part.Color = if v.dull then Enum.Material.Concrete else Enum.Material.SmoothPlastic, "rbxasset://textures/doubleg_run/" .. v.sheet, Color3.new(1, 1, 1) -- concrete is matt and keeps the colours
 			elseif v.surface ~= "Body" then
