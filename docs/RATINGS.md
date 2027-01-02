@@ -21,7 +21,7 @@ Everything in the game with its rating, worst first. Written by `scripts/quality
 | [Characters](#characters) | 127 | 8.3 | 127 | 0 | 0 |
 | [Models](#models) | 1556 | 8.2 | 1309 | 0 | 0 |
 | [Screens](#screens) | 38 | 8.7 | 38 | 0 | 0 |
-| [Effects](#effects) | 31 | 8.6 | 31 | 0 | 0 |
+| [Effects](#effects) | 32 | 8.6 | 32 | 0 | 0 |
 | [Film](#film) | 1 | 8.0 | 1 | 0 | 0 |
 | [Sounds](#sounds) | 547 | 8.1 | 472 | 0 | 0 |
 | [Music](#music) | 27 | 8.0 | 26 | 0 | 0 |
@@ -948,6 +948,7 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **8.8** | Huge Centipede | the ground slabs of the trip are dark and hard to see against the meadow | gate |
 | **8.8** | Huge Plant | the crack that runs to the place where a vine comes up is hidden by high grass | gate |
 | **8.8** | Huge Volcano | the splash of a glob hides its bright foot in high grass | gate |
+| **8.9** | Gear Fan | Cream lines are weak on cream sand | gate |
 | **8.9** | Gear Overtime | The tape curls less than in the picture | gate |
 | **8.9** | Gear Swap | The empty outline stands in front of whoever arrives and hides them for half a second | gate |
 | **8.9** | Huge Hydra | the torn halves are two whole small sheds instead of one house in two pieces | gate |

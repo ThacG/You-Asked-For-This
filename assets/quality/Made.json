@@ -1424,5 +1424,27 @@
    "clean": 9.0
   },
   "before": []
+ },
+ "effect/GearFan": {
+  "kind": "effect",
+  "by": "Claude Code",
+  "picture": "Concept_Effect_GearFan_A.png",
+  "faults": [
+   "Cream lines are weak on cream sand"
+  ],
+  "shots": [
+   "assets/previews/Effect_GearFan_1.jpg",
+   "assets/previews/Effect_GearFan_2.jpg",
+   "assets/previews/Effect_GearFan_3.jpg"
+  ],
+  "on": "2027-01-02",
+  "marks": {
+   "match": 9.0,
+   "story": 9.0,
+   "timing": 8.8,
+   "readable": 9.1,
+   "clean": 8.7
+  },
+  "before": []
  }
 }
