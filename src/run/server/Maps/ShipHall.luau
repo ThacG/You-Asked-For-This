@@ -166,19 +166,38 @@ function ShipHall.Build(home: Instance, net: Cruise.Net, low: number, tools: any
 		end
 	end
 
-	-- Round lamps under the gallery and under the ceiling.
-	local function lamp(u: number, high: number, v: number, range: number, bright: number)
+	-- Brass lamps in their cages: under the gallery they hang from its floor, above it from an arm on the wall.
+	local function lamp(u: number, high: number, v: number, range: number, bright: number, wall: boolean?)
 		local x, z = ShipHall.at(net, u, v)
-		local bulb = block(home, "Lamp", Vector3.one * 2, Vector3.new(x, high, z), colors.bulb or colors.glow, { Shape = Enum.PartType.Ball, Material = Enum.Material.Neon, CanCollide = false, CanQuery = false, CastShadow = false })
-		local light = Instance.new("PointLight")
-		light.Range, light.Brightness, light.Color, light.Shadows, light.Parent = range, bright, colors.glow, false, bulb
-		bulb:SetAttribute("State", "On")
-		CollectionService:AddTag(bulb, "ShopLamp")
+		local bulb: BasePart? = nil
+		if ShopDress.Has("ShipGlobeLamp") and ShopDress.Has("ShipLampArm") then
+			local at = place(Vector3.new(x, Cruise.Lift - 1.1, z)) -- right under the floor of the gallery
+			if wall then
+				local side = math.sign(u)
+				local wx, wz = ShipHall.at(net, side * (Cruise.Hall / 2 - 0.5), v)
+				local nx, nz = ShipHall.at(net, 0, v)
+				at = place(Vector3.new(wx, high + 1, wz)) * CFrame.Angles(0, math.atan2(wx - nx, nz - wz), 0)
+				ShopDress.Put(home, "ShipLampArm", at, nil, true)
+				local hook = Furniture.List.ShipLampArm.moving[1]
+				at *= CFrame.new(hook[2], hook[3], hook[4])
+			end
+			bulb = ShopDress.Put(home, "ShipGlobeLamp", at, nil, true).Glow_warm
+		end
+		if bulb then
+			CollectionService:RemoveTag(bulb, "ShopGlow") -- a lamp that goes out with the others instead
+			bulb.Name, bulb.Color = "Lamp", colors.bulb or colors.glow
+		else
+			bulb = block(home, "Lamp", Vector3.one * 2, Vector3.new(x, high, z), colors.bulb or colors.glow, { Shape = Enum.PartType.Ball, Material = Enum.Material.Neon, CanCollide = false, CanQuery = false, CastShadow = false })
+		end
+		local light, on = Instance.new("PointLight"), bulb :: BasePart
+		light.Range, light.Brightness, light.Color, light.Shadows, light.Parent = range, bright, colors.glow, false, on
+		on:SetAttribute("State", "On")
+		CollectionService:AddTag(on, "ShopLamp")
 	end
 	for _, u in { -35, 35 } do
 		for _, v in { 22, 58 } do
 			lamp(u, 15.6, v, 24, 0.9)
-			lamp(u, 33, v, 26, 0.9)
+			lamp(u, 33, v, 26, 0.9, true)
 		end
 	end
 

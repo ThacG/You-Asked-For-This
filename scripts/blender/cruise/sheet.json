@@ -438,6 +438,84 @@
    "turn": 0,
    "hangs": true,
    "swims": true
+  },
+  "ShipDoorPost": {
+   "class": "normal",
+   "most": 1500,
+   "px": [
+    555,
+    470,
+    665,
+    700
+   ],
+   "turn": 20,
+   "picture": "Concept_Cruise_A.png"
+  },
+  "ShipDoorBeam": {
+   "class": "normal",
+   "most": 1500,
+   "px": [
+    620,
+    455,
+    1240,
+    510
+   ],
+   "turn": 0,
+   "picture": "Concept_Cruise_A.png"
+  },
+  "ShipGlobeLamp": {
+   "class": "normal",
+   "most": 1500,
+   "px": [
+    410,
+    185,
+    460,
+    240
+   ],
+   "turn": 0,
+   "picture": "Concept_Cruise_A.png",
+   "hangs": true,
+   "swims": true
+  },
+  "ShipLampArm": {
+   "class": "normal",
+   "most": 800,
+   "px": [
+    740,
+    190,
+    830,
+    300
+   ],
+   "turn": 40,
+   "picture": "Concept_Cruise_A.png",
+   "hangs": true,
+   "swims": true
+  },
+  "ShipPartyLitter": {
+   "class": "normal",
+   "most": 2500,
+   "px": [
+    300,
+    360,
+    440,
+    440
+   ],
+   "turn": 20,
+   "picture": "Concept_Cruise_A.png",
+   "hangs": true
+  },
+  "ShipDeckLitter": {
+   "class": "normal",
+   "most": 2500,
+   "px": [
+    300,
+    360,
+    440,
+    440
+   ],
+   "turn": 20,
+   "picture": "Concept_Cruise_A.png",
+   "hangs": true
   }
  }
 }

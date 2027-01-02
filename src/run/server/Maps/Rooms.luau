@@ -568,7 +568,14 @@ function Rooms.Build(threshold: CFrame, seed: number, options: Options?, id: str
 		if HIGH > LAMPS and not style.rock then
 			block(shell, "Beam", flat(alongX, link.width, 0.8, 1.4), Vector3.new(link.x, LAMPS, link.z), TRIM, LOOSE)
 		end
-		if style.stone and link.kind == "Wide" then -- posts, a cornice and a keystone round every wide opening
+		if ship and link.kind == "Wide" and ShopDress.Has("ShipDoorPost") and ShopDress.Has("ShipDoorBeam") then -- the riveted cream frame of the ship
+			for _, side in { -1, 1 } do -- its model has the opening along +X, and the map runs mirrored along X
+				local spot = Vector3.new(link.x, -0.1, link.z) + (if alongX then Vector3.xAxis else Vector3.zAxis) * side * link.width / 2
+				local turn = if alongX then (if side > 0 then 0 else math.pi) else side * math.pi / 2
+				ShopDress.Put(shell, "ShipDoorPost", place(spot) * CFrame.Angles(0, turn, 0), Vector3.new(1, from / 13, 1), true)
+			end
+			ShopDress.Put(shell, "ShipDoorBeam", place(Vector3.new(link.x, from - 0.1, link.z)) * CFrame.Angles(0, if alongX then 0 else math.pi / 2, 0), Vector3.new(link.width / 26, 1, 1), true)
+		elseif style.stone and link.kind == "Wide" then -- posts, a cornice and a keystone round every wide opening
 			local tone = Color3.fromHex(style.stone)
 			for _, side in { -1, 1 } do
 				local off = side * (link.width / 2 - 0.35)
@@ -792,13 +799,16 @@ function Rooms.Build(threshold: CFrame, seed: number, options: Options?, id: str
 	local function shut(room: number): boolean -- behind a locked door, where nothing hunts, loot and feed are not wanted
 		return (plan.rooms[room] :: any).locked == true
 	end
-	for _, spot in plan.food do
+	for i, spot in plan.food do
 		if shut(spot.room) then
 			continue
 		end
-		local at = Vector3.new(spot.x, -0.1, spot.z)
-		if ShopDress.Has("Feed") then
-			ShopDress.Put(places[spot.room], "Feed", place(at) * CFrame.Angles(0, random:NextNumber(0, 6.28), 0))
+		local at, feed = Vector3.new(spot.x, -0.1, spot.z), "Feed"
+		if ship and Storeys.of(spot.z) ~= ship.lower and ShopDress.Has("ShipPartyLitter") and ShopDress.Has("ShipDeckLitter") then -- a sack of corn belongs in the hold. Elsewhere there was a party
+			feed = if i % 2 == 0 then "ShipDeckLitter" else "ShipPartyLitter"
+		end
+		if ShopDress.Has(feed) then
+			ShopDress.Put(places[spot.room], feed, place(at) * CFrame.Angles(0, random:NextNumber(0, 6.28), 0))
 		else
 			block(places[spot.room], "Food", Vector3.new(3, 0.4, 3), at, Color3.fromHex("F7D038"), LOOSE)
 		end

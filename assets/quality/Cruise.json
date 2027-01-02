@@ -1175,6 +1175,201 @@
      "stamp": "343fb3aea024"
     }
    ]
+  },
+  "ShipDoorPost": {
+   "picture": "Concept_Cruise_A.png",
+   "class": "normal",
+   "most": 1500,
+   "turn": -20,
+   "box": [
+    0.43359,
+    0.65278,
+    0.51953,
+    0.97222
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.6,
+      "match": 8.5,
+      "detail": 8.6,
+      "surface": 8.5,
+      "clean": 8.6
+     },
+     "faults": [
+      "less rust than the frames of the picture, and only the upper corner is round"
+     ],
+     "stamp": "0bbb3979a56f"
+    },
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.6,
+      "match": 8.5,
+      "detail": 8.6,
+      "surface": 8.5,
+      "clean": 8.7
+     },
+     "faults": [
+      "less rust than the frames of the picture, and only the upper corner is round"
+     ],
+     "stamp": "01fc911a59dc"
+    }
+   ]
+  },
+  "ShipDoorBeam": {
+   "picture": "Concept_Cruise_A.png",
+   "class": "normal",
+   "most": 1500,
+   "turn": 0,
+   "box": [
+    0.48438,
+    0.63194,
+    0.96875,
+    0.70833
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.2,
+      "match": 8.3,
+      "detail": 8.4,
+      "surface": 8.5,
+      "clean": 8.7
+     },
+     "faults": [
+      "a long plain bar away from its compass rose"
+     ],
+     "stamp": "e3ed8c057612"
+    }
+   ]
+  },
+  "ShipGlobeLamp": {
+   "picture": "Concept_Cruise_A.png",
+   "class": "normal",
+   "most": 1500,
+   "turn": 0,
+   "hangs": true,
+   "swims": true,
+   "box": [
+    0.32031,
+    0.25694,
+    0.35938,
+    0.33333
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.9,
+      "detail": 8.8,
+      "surface": 8.6,
+      "clean": 8.9
+     },
+     "faults": [
+      "dark spots on the brass hat are large"
+     ],
+     "stamp": "87a64f36afa2"
+    }
+   ]
+  },
+  "ShipLampArm": {
+   "picture": "Concept_Cruise_A.png",
+   "class": "normal",
+   "most": 800,
+   "turn": -40,
+   "hangs": true,
+   "swims": true,
+   "box": [
+    0.57812,
+    0.26389,
+    0.64844,
+    0.41667
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.9,
+      "match": 8.3,
+      "detail": 8.7,
+      "surface": 8.6,
+      "clean": 8.8
+     },
+     "faults": [
+      "the picture has upright glasses on its wall lamps, this one carries the caged lamp of its ceilings"
+     ],
+     "stamp": "d0f07cec6678"
+    }
+   ]
+  },
+  "ShipPartyLitter": {
+   "picture": "Concept_Cruise_A.png",
+   "class": "normal",
+   "most": 2500,
+   "turn": -20,
+   "hangs": true,
+   "box": [
+    0.23438,
+    0.5,
+    0.34375,
+    0.61111
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.7,
+      "match": 8.2,
+      "detail": 8.6,
+      "surface": 8.4,
+      "clean": 8.3
+     },
+     "faults": [
+      "the picture only shows plates, the cloth of the umbrella is coarse"
+     ],
+     "stamp": "133f457a397b"
+    }
+   ]
+  },
+  "ShipDeckLitter": {
+   "picture": "Concept_Cruise_A.png",
+   "class": "normal",
+   "most": 2500,
+   "turn": -20,
+   "hangs": true,
+   "box": [
+    0.23438,
+    0.5,
+    0.34375,
+    0.61111
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.8,
+      "match": 8.0,
+      "detail": 8.7,
+      "surface": 8.4,
+      "clean": 8.3
+     },
+     "faults": [
+      "shoe and tickets are on no picture, the end of a streamer has a kink"
+     ],
+     "stamp": "968b49186c7b"
+    }
+   ]
   }
  },
  "map": {
