@@ -39,6 +39,7 @@ local Settings = require(game:GetService("ReplicatedStorage"):WaitForChild("Comm
 local HudController = {}
 HudController.ShelfOpen = false -- the shelf panel needs the same space as the dock
 
+Kit.HEAVY = Kit.COMIC -- every headline of a run
 local make, box, text, plate, button = Ui.make, Kit.box, Kit.text, Kit.plate, Kit.button
 local INK_RED = Color3.fromHex("A62222")
 local CENTER, RIGHT = Enum.TextXAlignment.Center, Enum.TextXAlignment.Right
@@ -500,14 +501,14 @@ local function buildCarry()
 	bothName.TextScaled = true
 	make("UITextSizeConstraint", { MaxTextSize = 20 }, bothName)
 	bothNote = text(both, "", 16, 33, 168, 20, 15, Kit.CHARCOAL, nil, Kit.BOLD)
-	spreadButton = button(both, "OPEN", STEP * 4 - 158, 7, 64, 48, Kit.CHARCOAL, Kit.IVORY, 16, spread)
-	dropButton = button(both, "DROP", STEP * 4 - 88, 7, 76, 48, Kit.CHARCOAL, Kit.IVORY, 16, drop)
+	spreadButton = button(both, "OPEN", STEP * 4 - 158, 7, 64, 48, Sticker.NAVY, Kit.WHITE, 16, spread)
+	dropButton = button(both, "DROP", STEP * 4 - 88, 7, 76, 48, Sticker.NAVY, Kit.WHITE, 16, drop)
 	-- A phone has no key for it, so it gets a thumb button beside SPRINT.
 	dropTouch = Hardware.round(gui, "Drop", "Drop", 76, drop)
 	GaitController.Place(gui, dropTouch.base, "Drop")
 	pointTouch = Hardware.round(gui, "Point", "Go", 76, point)
 	GaitController.Place(gui, pointTouch.base, "Point")
-	pointKey = button(gui, "POINT", 0, 0, 128, 44, Kit.CHARCOAL, Kit.IVORY, 16, point)
+	pointKey = button(gui, "POINT", 0, 0, 128, 44, Sticker.NAVY, Kit.WHITE, 16, point)
 	local base = pointKey.Parent :: Frame
 	base.AnchorPoint, base.Position, base.Visible = Vector2.new(1, 1), UDim2.new(1, -24, 1, -24), false
 end
@@ -588,8 +589,9 @@ local function buildChoice(desk: Frame, x: number, name: string, icon: string, c
 	local face = make("TextButton", { Name = name, Position = UDim2.fromOffset(11, 8), Size = UDim2.fromOffset(236, 55), BackgroundColor3 = color, Text = "", AutoButtonColor = true }, collar)
 	make("UICorner", { CornerRadius = UDim.new(0, 28) }, face)
 	make("UIGradient", { Color = ColorSequence.new(Kit.WHITE, Color3.new(0.84, 0.84, 0.84)), Rotation = 90 }, face)
-	Hardware.icon(face, icon, UDim2.new(0, 38, 0.5, 0), 30, ink)
-	text(face, if name == "Return" then "END RUN" else "GO DEEPER", 62, 0, 166, 55, 25, ink)
+	Hardware.picture(face, icon, UDim2.new(0, 38, 0.5, 0), 44, ink)
+	local words = Sticker.words(face, if name == "Return" then "END RUN" else "GO DEEPER", 64, 2, 150, 55, 27, Kit.WHITE, nil, 2.5, 0)
+	words.base.ZIndex = 2
 	local tick = Hardware.lamp(face, UDim2.new(1, -28, 0.5, 0), 30) -- your own choice
 	tick.set(Kit.IVORY, "Tick")
 	face.Activated:Connect(function()
@@ -620,8 +622,8 @@ local function buildVote()
 		harder[i].ZIndex = 5
 	end
 	choices = {
-		Return = buildChoice(desk, 18, "Return", "House", Kit.MINT, Hardware.INK),
-		Deeper = buildChoice(desk, 294, "Deeper", "Down", Kit.RED, Kit.WHITE),
+		Return = buildChoice(desk, 18, "Return", "House", Sticker.MINT, Hardware.INK),
+		Deeper = buildChoice(desk, 294, "Deeper", if Sticker.known("Arrow") then "Arrow" else "Down", Kit.RED, Kit.WHITE),
 	}
 end
 
@@ -704,7 +706,7 @@ local function buildEnding()
 				box(row, dot * 6 + 4, 19, 2, 2, Kit.SLATE)
 			end
 		end
-		for side, item in { text(row, words, if i == 3 then 10 else 0, 0, 0, if i == 3 then 36 else 26, if i == 3 then 24 else 16, Hardware.INK), text(row, "", 0, 0, 0, if i == 3 then 36 else 26, if i == 3 then 27 else 19, Hardware.INK, RIGHT) } do
+		for side, item in { text(row, words, if i == 3 then 10 else 0, 0, 0, if i == 3 then 36 else 26, if i == 3 then 24 else 14, Hardware.INK, nil, if i == 3 then Kit.COMIC else Kit.PLAIN), text(row, "", 0, 0, 0, if i == 3 then 36 else 26, if i == 3 then 27 else 19, Hardware.INK, RIGHT) } do
 			item.AutomaticSize, item.TextTruncate, item.ZIndex = Enum.AutomaticSize.X, Enum.TextTruncate.None, 2
 			item.BackgroundColor3, item.BackgroundTransparency = Kit.IVORY, if i == 3 then 1 else 0
 			if side == 2 then
@@ -718,7 +720,7 @@ local function buildEnding()
 	endNext = text(slip, "", 24, 180, 300, 24, 15, Kit.SLATE, nil, Kit.BOLD)
 	endNext.ZIndex = 4
 	-- Nobody is sent home: another run with whoever wants to, or the lobby.
-	toLobby = button(ending, RunText.After.Lobby, 26, 276, 176, 60, Kit.CHARCOAL, Kit.IVORY, 23, function()
+	toLobby = button(ending, RunText.After.Lobby, 26, 276, 176, 60, Sticker.NAVY, Kit.WHITE, 23, function()
 		State.ask("After", "Lobby")
 	end)
 	another = button(ending, RunText.After.Again, 214, 276, 340, 60, Kit.MINT, Hardware.INK, 27, function()

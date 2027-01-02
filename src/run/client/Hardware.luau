@@ -171,8 +171,9 @@ function Hardware.steel(parent: Instance, x: number, y: number, w: number, h: nu
 	Kit.box(parent, x - 2.5, y - 2.5, w + 5, h + 6, Hardware.INK, r + 2.5).Name = "Line"
 	local body = Kit.box(parent, x, y, w, h, Color3.fromHex("3B4AA0"), r)
 	shade(body, 1, 0.86)
-	local gleam = Kit.box(body, r, 3, math.min(54, w * 0.2), 4, Kit.WHITE, 2)
-	gleam.BackgroundTransparency = 0.45
+	if h > 40 then
+		Kit.box(body, r, 3, math.min(54, w * 0.2), 4, Kit.WHITE, 2).BackgroundTransparency = 0.45
+	end
 	return body
 end
 
