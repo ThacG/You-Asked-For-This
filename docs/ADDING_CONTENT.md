@@ -38,7 +38,7 @@ Monsters find their way by the solid boxes alone, so a house needs no list of it
 - When it breaks, its folder gets the attribute `Broken`. Then nobody climbs it any more, see `Upstairs.fall`.
 - A monster that should not climb goes into `GROUNDED` in CreatureService, when its body would fit.
 
-Run `routes-<place>` and `upstairs`. Every line has to say reaches or waits. `pushes` means that something stands at a wall, `bites the air` that a hand went through a floor.
+Run `routes-<place>`, `upstairs` and `ahead`. The last one says when a house is missing in `Ahead.Own`. Every line has to say reaches or waits. `pushes` means that something stands at a wall, `bites the air` that a hand went through a floor.
 
 ## Optional modules
 
