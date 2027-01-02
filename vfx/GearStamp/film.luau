@@ -1376,7 +1376,7 @@ function scenes.volcano(eyes: string)
 		stand(who, CF.lookAlong(V(20, 3, 46), V(0, 0, -1)))
 		if eyes == "step" then
 			zone("a", "Squash", V(8, 0, 14), 2, 7, { Foot = 1 })
-			part.CFrame = CF.lookAlong(V(0, 0, 7 * math.clamp((t - 1) / 2, 0, 1)), V(0, 0, 1))
+			part.CFrame = CF.lookAlong(V(0, 0, if t > 0.5 then 14 else 0), V(0, 0, 1)) -- the server says where it will be, it follows
 		elseif eyes == "burp" then
 			for i, at in { V(18, 0, 30), V(-16, 0, 34) } do
 				zone("a" .. i, "Spew", at, 2.2 + i * 0.3, 6)
