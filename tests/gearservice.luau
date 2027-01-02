@@ -1,7 +1,7 @@
 --!strict
 -- GearService and the finished things on the pretend server: bubble wrap, grappling stapler, overtime and the stamp, against monsters,
 -- colleagues, giants and loot, with requests that cheat, in every phase, and in the next contract.
-return function(theatre: any, Gear: any): string
+return function(theatre: any, Gear: any, suite: any?): string
 	local checks, failed = 0, {} :: { string }
 	local function check(rule: string, pass: any)
 		checks += 1
@@ -32,7 +32,7 @@ return function(theatre: any, Gear: any): string
 		return nil
 	end })
 	here.stand(base .. "Creatures/Grid.luau", { new = function()
-		return {}
+		return { half = 200, side = 201, step = 2 }
 	end, nearest = function(_, x, z)
 		return { x = x, z = z }
 	end, at = function(_, id)
@@ -44,7 +44,11 @@ return function(theatre: any, Gear: any): string
 			return if way then 0 else nil
 		end }) }
 	end })
-	here.stand(base .. "Services/CreatureService.luau", { Lunch = function(a, stop) a.lunch = stop end, Noise = function(_, _, loud)
+	here.stand(base .. "Services/CreatureService.luau", { LoseSight = function() end, Dismiss = function(_, a)
+		a.gone = true
+		a.model:Destroy()
+		table.remove(beasts, table.find(beasts, a))
+	end, Lunch = function(a, stop) a.lunch = stop end, Noise = function(_, _, loud)
 		table.insert(noises, loud)
 	end, Subjects = function()
 		return beasts
@@ -95,7 +99,7 @@ return function(theatre: any, Gear: any): string
 		end
 		return giants
 	end })
-	here.stand(base .. "Services/SmashService.luau", { Watch = function() end, Crush = function(x, z, radius)
+	here.stand(base .. "Services/SmashService.luau", { Watch = function() end, Roof = function() end, Crush = function(x, z, radius)
 		table.insert(crushed, { x = x, z = z, radius = radius })
 	end, Wall = function(rect, closed)
 		walled[rect] = closed or nil
@@ -121,6 +125,12 @@ return function(theatre: any, Gear: any): string
 			table.insert(list, { id = id, position = one.at, heavy = one.heavy == true })
 		end
 		return list
+	end, Erase = function(id)
+		loot[id].lost, loot[id].at = true, nil
+		return loot[id].value
+	end, Hop = function(id) loot[id].hop = true end, File = function(id)
+		loot[id].at = nil
+		return true
 	end, Trace = function(id)
 		return loot[id] and (loot[id].at or loot[id].pocket)
 	end, At = function(id)
@@ -279,6 +289,21 @@ return function(theatre: any, Gear: any): string
 		end
 		here.now += 1
 		here.mail = {}
+	end
+
+	if suite then
+		suite({
+			here = here, check = check, service = Service, ann = ann, ben = ben, beast = beast, root = root,
+			use = use, step = step, now = now, last = last, events = events, move = move, fresh = fresh, loot = loot, flat = flat,
+			crushed = crushed, breached = breached, held = held, flinched = flinched, safe = safe,
+			equip = function(player: any, slots: any) along[player] = slots end,
+			late = function() left = 10 end,
+		})
+		Service.Unload()
+		local guard = here.load(base .. "Guard.luau")
+		check("no errors: " .. tostring(guard.Seen[1]), #guard.Seen == 0)
+		assert(#failed == 0, `{checks} checks, {#failed} failed\n{table.concat(failed, "\n")}`)
+		return `{checks} checks, 0 failed`
 	end
 
 	-- Phases and requests that cheat ------------------------------------------------------------------------------------------------

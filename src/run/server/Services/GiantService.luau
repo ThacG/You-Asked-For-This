@@ -89,7 +89,7 @@ local function people(now: Scene, clock: number): { Giant.Person }
 	local list = {}
 	local echo = if table.find(now.sheet.twists, "Echoes") then RunConfig.Echo else 1
 	for _, player in Players:GetPlayers() do
-		local root = Body.root(player)
+		local root = Body.exposed(player)
 		if not root or CapsuleService.Contains(root.Position) or player:GetAttribute("Sheltered") then
 			now.before[player] = nil
 			continue
@@ -218,10 +218,10 @@ function GiantService.Step(clock: number)
 end
 
 -- Something landed here. Gives whether one of them felt it.
-function GiantService.Flinch(x: number, z: number, radius: number, seconds: number): boolean
-	local felt, clock = HugeService.Flinch(x, z, radius, seconds), workspace:GetServerTimeNow()
+function GiantService.Flinch(x: number, z: number, radius: number, seconds: number, below: number?): boolean
+	local felt, clock = HugeService.Flinch(x, z, radius, seconds, below), workspace:GetServerTimeNow()
 	for _, beast in if scene then scene.beasts else {} do
-		if Giant.flinch(beast.mind, clock, x, z, radius, seconds) then
+		if (not below or beast.mind.shape.high < below) and Giant.flinch(beast.mind, clock, x, z, radius, seconds) then
 			felt = true
 			if beast.part then
 				beast.part:SetAttribute("Flinch", clock + seconds) -- until then it stumbles on the screens

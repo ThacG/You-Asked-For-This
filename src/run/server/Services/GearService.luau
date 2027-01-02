@@ -22,8 +22,15 @@ local GearService = {}
 -- use: returns why not, or nil when it happened. step: some times a second. drop: this person went down or left. clear: the contract is over.
 -- early: it may also be used while it waits, and decides by itself what then works. use gives true behind it when this was free.
 type Act = { early: boolean?, use: (Reach.Ask, boolean?) -> (string?, boolean?), step: (number) -> (), drop: (Player, number) -> (), clear: () -> () }
+local Clause = require(Gears.ImmortalityClause)
+local Termination = require(Gears.Termination)
 local BubbleWrap = require(Gears.BubbleWrap)
 local ACTS: { [string]: Act } = {
+	ConflictOfInterest = require(Gears.ConflictOfInterest) :: any,
+	Promotion = require(Gears.Promotion) :: any,
+	OutOfOffice = require(Gears.OutOfOffice) :: any,
+	Termination = Termination :: any,
+	ImmortalityClause = Clause :: any,
 	BubbleWrap = BubbleWrap :: any, CompanyMagnet = require(Gears.CompanyMagnet) :: any, CtrlZ = require(Gears.CtrlZ) :: any, DeskFan = require(Gears.DeskFan) :: any, EmergencySlide = require(Gears.EmergencySlide) :: any, FirmHandshake = require(Gears.FirmHandshake) :: any, GlueBottle = require(Gears.GlueBottle) :: any, GoingUp = require(Gears.GoingUp) :: any, GrapplingStapler = require(Gears.GrapplingStapler) :: any, InflatableBoss = require(Gears.InflatableBoss) :: any, LetterOpener = require(Gears.LetterOpener) :: any, Overtime = require(Gears.Overtime) :: any, PaperStorm = require(Gears.PaperStorm) :: any, PersonalSpace = require(Gears.PersonalSpace) :: any, RevolvingDoors = require(Gears.RevolvingDoors) :: any, Stamp = require(Gears.Stamp) :: any, StaffEntrance = require(Gears.StaffEntrance) :: any, StaplerScroll = require(Gears.StaplerScroll) :: any, StickyNote = require(Gears.StickyNote) :: any, LunchBreak = require(Gears.LunchBreak) :: any, SwapShift = require(Gears.SwapShift) :: any, TripleEspresso = require(Gears.TripleEspresso) :: any,
 }
 
@@ -127,7 +134,30 @@ end
 
 -- A hit is about to hurt somebody. True when something of theirs takes it.
 function GearService.Takes(player: Player, away: Vector3?): boolean
-	return player:GetAttribute("LunchBy") ~= nil or (open and BubbleWrap.pops(player, away))
+	return player:GetAttribute("AwayTill") ~= nil or workspace:GetServerTimeNow() < (player:GetAttribute("ClauseFrom") or 0)
+		or player:GetAttribute("LunchBy") ~= nil or (open and BubbleWrap.pops(player, away))
+end
+
+-- Check before TakeDamage so the crew never sees a downed colleague.
+function GearService.Damage(player: Player, humanoid: Humanoid, amount: number)
+	local now = workspace:GetServerTimeNow()
+	if player:GetAttribute("AwayTill") or now < (player:GetAttribute("ClauseFrom") or 0) then return end
+	if now < (player:GetAttribute("ClauseTill") or 0) then amount *= 0.5 end
+	local id, root = "ImmortalityClause", Body.root(player)
+	if open and amount >= humanoid.Health and humanoid.Health > 0 and root and not CapsuleService.Contains(root.Position) and Gear.Rows[id].ready then
+		local hand = handOf(player)
+		for _, one in Perks.loadout(player) do
+			if one.id == id and not Rules.refuse(hand, id, one.grade, now) then
+				Rules.spend(hand, id, one.grade, now)
+				humanoid.Health = humanoid.MaxHealth
+				show(player)
+				Tally.open(player, "G" .. id)
+				Clause.save({ player = player, root = root, from = root.Position, way = Vector3.zero, now = now, level = one.grade, grade = Gear.grade(id, one.grade) })
+				return
+			end
+		end
+	end
+	humanoid:TakeDamage(amount)
 end
 
 -- Why this person cannot use anything right now, or nil.
@@ -146,7 +176,7 @@ local function unable(player: Player, kind: string, now: number): string?
 end
 
 -- A press. slot: one of Rules.Slots. yaw, pitch: where they look. Only called while the contract runs, see RunDirector.
-function GearService.Use(player: Player, slot: any, yaw: any, pitch: any)
+local function press(player: Player, slot: any, yaw: any, pitch: any, name: string?)
 	local now, way = workspace:GetServerTimeNow(), Rules.way(yaw, pitch)
 	if not open or type(slot) ~= "string" or not way then
 		return
@@ -154,17 +184,22 @@ function GearService.Use(player: Player, slot: any, yaw: any, pitch: any)
 	local one, hand = Perks.loadout(player)[slot], handOf(player)
 	local act, row = one and ACTS[one.id], one and Gear.get(one.id)
 	local grade = one and Gear.grade(one.id, one.grade)
-	if not one or not act or not row or not row.ready or not grade or now - hand.asked < Rules.Every then
+	if (name and (not one or one.id ~= "Termination")) or not one or not act or not row or not row.ready or not grade or now - hand.asked < Rules.Every then
 		return
 	end
 	hand.asked = now
 	local why, free = Rules.refuse(hand, one.id, one.grade, now), false :: boolean?
+	if one.id == "ImmortalityClause" then why = "GearItself" end
 	local waits = why == "GearWait"
 	why = (if waits and act.early then nil else why) or unable(player, row.kind, now)
 	if not why then
 		local root = Body.root(player) :: BasePart
 		local ask: Reach.Ask = { player = player, root = root, from = root.Position + Reach.Eyes, way = way, now = now, grade = grade, level = one.grade }
-		why, free = act.use(ask, waits)
+		if name then
+			why = Termination.answer(ask, name)
+		else
+			why, free = act.use(ask, waits)
+		end
 	end
 	if why then
 		StateService.Gear:FireClient(player, { kind = one.id, what = "No", by = player.UserId, slot = slot, why = why, when = now, level = one.grade })
@@ -176,8 +211,18 @@ function GearService.Use(player: Player, slot: any, yaw: any, pitch: any)
 	if not free then
 		Rules.spend(hand, one.id, one.grade, now)
 	end
-	Tally.open(player, "G" .. one.id)
+	if one.id ~= "Termination" or not free then Tally.open(player, "G" .. one.id) end
 	show(player)
+end
+
+function GearService.Use(player: Player, slot: any, yaw: any, pitch: any)
+	press(player, slot, yaw, pitch, nil)
+end
+
+function GearService.Answer(player: Player, slot: any, name: any)
+	if type(name) == "string" and #name > 0 and #name <= 64 then
+		press(player, slot, 0, 0, name)
+	end
 end
 
 return GearService

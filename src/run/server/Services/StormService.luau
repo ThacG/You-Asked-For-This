@@ -229,7 +229,7 @@ end
 
 local function players(storm: Storm, now: number)
 	for _, player in Players:GetPlayers() do
-		local root, humanoid = Body.root(player), Body.humanoid(player)
+		local root, humanoid = Body.exposed(player), Body.humanoid(player)
 		if not root or not humanoid or player:GetAttribute("LunchBy") or rests(player, now) or humanoid.SeatPart or busy(player, root) or CapsuleService.Home(root.Position) then
 			continue
 		end

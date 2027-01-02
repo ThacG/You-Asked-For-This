@@ -79,7 +79,7 @@ end
 local function stop(c: Cast)
 	c.pin = Reach.lay("LunchBreak", CFrame.new(c.at), { From = c.hit - Lunch.Hit, Begins = c.hit, Until = c.ends, Reach = Lunch.Reach, By = c.player.UserId, Level = c.level })
 	for _, player in Players:GetPlayers() do
-		local root = Body.root(player)
+		local root = Body.exposed(player)
 		if player ~= c.player and root and Lunch.caught(c.at, root.Position) then
 			c.people[player] = { root = root, at = root.CFrame, anchored = root.Anchored, velocity = root.AssemblyLinearVelocity, spin = root.AssemblyAngularVelocity }
 			root.Anchored = true

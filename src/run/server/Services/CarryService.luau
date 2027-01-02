@@ -71,7 +71,7 @@ local function lift(one: Fallen, player: Player)
 	local root = Body.root(player)
 	if one.saved or one.carrier or not root or not Body.near(player, one.root.Position, REACH) then
 		return
-	elseif player:GetAttribute("Carrying") then
+	elseif Body.full(player) or player:GetAttribute("Carrying") then
 		StateService.Tell(player, "ArmsFull")
 		return
 	end

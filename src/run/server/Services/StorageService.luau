@@ -546,7 +546,7 @@ end
 
 -- From the floor. Whatever they pick up is what they hold next.
 function StorageService.Pocket(player: Player, item: Ledger.Item, how: (Ledger.Ledger, any, any, number?) -> (boolean, string?)): boolean
-	if player:GetAttribute("Carrying") then
+	if Body.full(player) or player:GetAttribute("Carrying") then
 		return after(player, nil, false, "ArmsFull")
 	end
 	local barred = if StorageService.Barred then StorageService.Barred(player) else nil
@@ -575,12 +575,14 @@ end
 
 -- Is there a pocket left?
 function StorageService.Free(player: Player): boolean
+	if Body.full(player) then return false end
 	local kit = if ledger.kits and ledger.kits[player.UserId] then 1 else 0
 	return #Ledger.carried(ledger, player.UserId) + kit < Ledger.hands(ledger, player.UserId) and not Ledger.heavy(ledger, player.UserId)
 end
 
 -- A pocket for a borrowed tool, the one in use when it is empty. False when all are full.
 function StorageService.Reserve(player: Player): boolean
+	if Body.full(player) then return false end
 	local slot = Ledger.reserve(ledger, player.UserId, slotOf(player))
 	if slot and not player:GetAttribute("Carrying") then
 		player:SetAttribute("Slot", slot)
@@ -820,7 +822,7 @@ local function beats(now: number)
 			continue
 		end
 		local p = Players:GetPlayerByUserId(item.owner)
-		local root = p and Body.root(p)
+		local root = p and Body.exposed(p)
 		if not p or not root or CapsuleService.Contains(root.Position) then
 			continue
 		end
@@ -905,6 +907,21 @@ function StorageService.Steal(player: Player): (number?, string?)
 	return item.id, item.kind
 end
 
+function StorageService.Hop(id: number)
+	local at = StorageService.At(id)
+	if at then tosses(id, at + Vector3.yAxis, 3) end
+end
+
+-- Keep the World ledger entry for the usual end-of-contract sweep.
+function StorageService.File(id: number): boolean
+	if not StorageService.At(id) or StorageService.Weight(id) or (bodies[id] and bodies[id]:GetAttribute("LunchStill")) then return false end
+	local item = Ledger.get(ledger, id)
+	if not item then return false end
+	floor[id] = CFrame.new(0, -500, 0)
+	show(item)
+	return true
+end
+
 function StorageService.Return(id: number, at: Vector3)
 	if bodies[id] and bodies[id]:GetAttribute("LunchStill") then return end
 	local item = Ledger.get(ledger, id)
@@ -979,6 +996,15 @@ function StorageService.Moved(id: number, at: CFrame)
 	end
 end
 
+function StorageService.Erase(id: number): number?
+	if not StorageService.At(id) then return nil end
+	local item = Ledger.ruin(ledger, id)
+	if not item then return nil end
+	show(item)
+	publish()
+	return item.value
+end
+
 function StorageService.Eat(id: number)
 	local item = Ledger.ruin(ledger, id)
 	if item then
@@ -1018,7 +1044,7 @@ function StorageService.Move(player: Player, id: any, place: any, slot: any?): b
 		if tool(item) or tool(other) then
 			return after(player, nil, false, "ToolStays")
 		elseif (place == "Hand" or other) and not Ledger.heavy(ledger, player.UserId) then -- something comes into the hands
-			local barred = if player:GetAttribute("Carrying") then "ArmsFull" elseif StorageService.Barred then StorageService.Barred(player) else nil
+			local barred = if Body.full(player) or player:GetAttribute("Carrying") then "ArmsFull" elseif StorageService.Barred then StorageService.Barred(player) else nil
 			if barred then
 				return after(player, nil, false, barred)
 			end

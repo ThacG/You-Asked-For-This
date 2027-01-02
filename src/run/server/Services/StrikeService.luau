@@ -98,9 +98,11 @@ end
 local CLOSE = { Pounce = true, Burst = true, Ambush = true } :: { [string]: boolean }
 local GROUND = { Zap = true, Wrap = true, Gulp = true, Breath = true } :: { [string]: boolean } -- along the ground, never up to the next floor of a house
 local function hurt(one: Live, clock: number)
+	local hunter = one.strike.hunter
+	if hunter and (hunter.departing or hunter.gone) then return end
 	for _, player in Players:GetPlayers() do
-		local root = Body.root(player)
-		if root and not player:GetAttribute("LunchBy") and not CapsuleService.Contains(root.Position) and StrikeService.Hit then
+		local root = Body.exposed(player)
+		if root and not (hunter and player:GetAttribute("Promoted")) and not player:GetAttribute("LunchBy") and not CapsuleService.Contains(root.Position) and StrikeService.Hit then
 			local x, z = toMap(root.Position)
 			local humanoid = Body.humanoid(player)
 			local high = root.Position.Y - Floor.at(root.Position) - (if humanoid then humanoid.HipHeight + root.Size.Y / 2 else 3)

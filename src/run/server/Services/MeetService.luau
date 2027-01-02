@@ -278,7 +278,7 @@ function Meet.step(clock: number, since: number, outside: any)
 	local seen = {}
 	for _, one in outside() do
 		local player, at = one.player, one.root.Position
-		if player:GetAttribute("LunchBy") or Stop.inside(at) then
+		if player:GetAttribute("AwayTill") or player:GetAttribute("LunchBy") or Stop.inside(at) then
 			continue
 		end
 		seen[player] = true

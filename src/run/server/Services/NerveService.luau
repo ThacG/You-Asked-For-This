@@ -264,7 +264,7 @@ function Service.Subjects(scene: any): { any }
 			table.insert(list, scene.prey)
 		end
 		for _, a in scene.hunters do
-			if not a.lunch and not Service.Down(a) and a.mind.mode ~= "Gone" then
+			if not a.lunch and not a.departing and not Service.Down(a) and a.mind.mode ~= "Gone" then
 				table.insert(list, a)
 			end
 		end

@@ -55,7 +55,7 @@ local sneezed = 0
 local function outside(): { { player: Player, root: BasePart } }
 	local list = {}
 	for _, player in Players:GetPlayers() do
-		local root = Body.root(player)
+		local root = Body.exposed(player)
 		if root and not CapsuleService.Contains(root.Position) and not player:GetAttribute("Sheltered") then
 			table.insert(list, { player = player, root = root })
 		end
@@ -66,7 +66,7 @@ end
 local CARRIED = { "Current", "Surf", "Belt" }
 local STUCK = { "Swallowed", "Frozen", "Flight", "Detention", "Pawed", "Whirled", "Bubble", "Hidden", "Sheltered", "Pillowed", "Ride" }
 local function loose(player: Player): (Model?, BasePart?)
-	local root, humanoid = Body.root(player), Body.humanoid(player)
+	local root, humanoid = Body.exposed(player), Body.humanoid(player)
 	if not root or not humanoid or humanoid.Health <= 0 or humanoid.Sit == true or root.Anchored then
 		return nil, nil
 	end
@@ -285,7 +285,7 @@ end
 local function standing(): { { player: Player, root: BasePart } }
 	local list = {}
 	for _, player in Players:GetPlayers() do
-		local root, humanoid = Body.root(player), Body.humanoid(player)
+		local root, humanoid = Body.exposed(player), Body.humanoid(player)
 		if root and humanoid and humanoid.Health > 0 then
 			table.insert(list, { player = player, root = root })
 		end
@@ -316,7 +316,7 @@ function steady.Friendship(now, clock)
 	local with, alone = (pact :: Bonds.Pact).with, (pact :: Bonds.Pact).alone
 	for _, player in Players:GetPlayers() do -- who is down has no ribbon
 		local humanoid = Body.humanoid(player)
-		if not humanoid or humanoid.Health <= 0 or not Body.root(player) then
+		if not humanoid or humanoid.Health <= 0 or not Body.exposed(player) then
 			player:SetAttribute("Ribbon", nil)
 			player:SetAttribute("RibbonAt", nil)
 			now.ties[player] = nil
@@ -509,7 +509,7 @@ function steady.Bubbles(now, clock)
 		local bubble = now.bubbles[i]
 		local player = bubble.player
 		if player then
-			local root, humanoid = Body.root(player), Body.humanoid(player)
+			local root, humanoid = Body.exposed(player), Body.humanoid(player)
 			if not root or not humanoid or humanoid.Health <= 0 or root.Anchored or clock >= bubble.over then
 				burst(now, i, clock)
 				continue
@@ -727,7 +727,7 @@ function steady.Gold(now, _)
 		local mine = gilded[player] or {}
 		gilded[player] = mine
 		local held = StorageService.Held(player)
-		local root = Body.root(player)
+		local root = Body.exposed(player)
 		-- Only the first time it is picked up out there. What has been in somebody's hands aboard never turns, and tools do not either.
 		if held and root and held.kind:sub(1, 4) ~= "Tool" and not (held :: any).golden then
 			(held :: any).golden = true
