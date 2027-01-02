@@ -185,6 +185,9 @@ function BagView.new(gui: ScreenGui, page: string, act: Act): View
 			stage:ClearAllChildren()
 			if item then
 				Icons.goods(stage, item, UDim2.fromScale(0.5, 0.5), 100)
+				if item.rarity then
+					Icons.rarity(stage, item.rarity, -4, -2)
+				end
 			end
 		end
 		if stage:FindFirstChild("Box") == nil and not item then
@@ -206,7 +209,7 @@ function BagView.new(gui: ScreenGui, page: string, act: Act): View
 			for _, id in bag(now) do
 				along = along or id == item.id
 			end
-			fact.Text = if grade and grade.uses then WORDS.Uses:format(grade.uses) elseif grade and grade.wait then WORDS.Wait:format(grade.wait) elseif have > 0 then WORDS.Have:format(have) else WORDS.Out
+			fact.Text = if grade and grade.run then WORDS.Once elseif grade and grade.uses then WORDS.Uses:format(grade.uses) elseif grade and grade.wait then WORDS.Wait:format(grade.wait) elseif have > 0 then WORDS.Have:format(have) else WORDS.Out
 			main.base.Visible = have > 0 or along
 			main.set(not waiting, if along then WORDS.Away else WORDS.Put, if along then CUT.Sky else CUT.Pine)
 		elseif item.slot then
@@ -303,7 +306,7 @@ function BagView.new(gui: ScreenGui, page: string, act: Act): View
 			end
 			shelf.set(things)
 			empty.Text = if #things > 0 then "" elseif skills then WORDS.NoSkills else WORDS.None
-			hint.Text = if skills then WORDS.SkillText elseif Gear.get(chosen) then WORDS.Again else WORDS.OneEach
+			hint.Text = if skills then WORDS.SkillText elseif Gear.get(chosen) then (if (Gear.grade(chosen, 1) :: Gear.Grade).run then WORDS.Never else WORDS.Again) else WORDS.OneEach
 			local every = #BagView.list(now, "All")
 			count.Text = `{every} {WORDS.Things}`
 			count.TextSize = Kit.size(count.Text, 108, 18)

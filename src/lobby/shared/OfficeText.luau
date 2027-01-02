@@ -190,7 +190,7 @@ OfficeText.Stuff = {
 OfficeText.Kit = {
 	Items = "MY ITEMS", Skills = "ABILITIES", Things = "THINGS", Along = "COMES ALONG ON THE NEXT RUN", Slot = "SLOT %d", Empty = "EMPTY", Level = "LEVEL %d",
 	Filters = { All = "ALL", Supplies = "FOR RUNS", Gear = "GEAR", Looks = "LOOKS" },
-	Grade = "GRADE %d", Again = "Full again in every contract.", Uses = "%d IN EACH CONTRACT", Wait = "READY AFTER %d SECONDS",
+	Grade = "GRADE %d", Again = "Full again in every contract.", Never = "Once in a run. Then it is gone until the next run.", Uses = "%d IN EACH CONTRACT", Once = "ONLY ONCE IN A RUN", Wait = "READY AFTER %d SECONDS",
 	None = "Nothing like that yet.\nThe staff shop has plenty.", Shop = "TO THE SHOP", Have = "YOU HAVE %d", OneEach = "One is used up each run.", Works = "ALWAYS ON", Out = "ALL USED UP",
 	Put = "TAKE ALONG", Away = "LEAVE AT HOME", Wear = "USE IT", Off = "TAKE OFF", Into = "INTO SLOT %d",
 	NoSkills = "No abilities yet.\nThe staff shop sells the first one from level 3.", SkillText = "Abilities get a slot of their own. They never take one from your loot or your items.",

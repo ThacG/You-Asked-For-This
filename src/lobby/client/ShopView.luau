@@ -209,6 +209,9 @@ function ShopView.new(gui: ScreenGui, act: Act): View
 			return
 		end
 		Icons.goods(stage, what, middle, 108)
+		if what.rarity then
+			Icons.rarity(stage, what.rarity, 0, 0)
+		end
 		name.Text, text.Text, text.Size = what.name:upper(), what.text, UDim2.fromOffset(W - 8, 54)
 		local have, price = Shop.has(now :: any, what.id), Shop.next(now :: any, what.id)
 		local why = Shop.refuse(now :: any, now.cash, what.id, have)

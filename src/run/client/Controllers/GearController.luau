@@ -206,7 +206,7 @@ local function use(slot: string)
 		return
 	end
 	-- At once, before the server has answered. What it refuses, the slot takes back.
-	if me:GetAttribute("ItemLeft" .. string.sub(slot, 5)) ~= 0 or row.kind == "Ability" then
+	if me:GetAttribute(Rules.leftName(slot)) ~= 0 then
 		asked[slot] = now() + 0.6
 		GearShow.Hand(me, row.id, 1)
 		HandsController.Jab(if row.id == "GrapplingStapler" then 1.6 else 0.9)
@@ -220,7 +220,7 @@ local function press(slot: string)
 	local row = what(slot)
 	if not row or not playing() then
 		return
-	elseif row.aims and waits(slot) <= 0 and me:GetAttribute("ItemLeft" .. string.sub(slot, 5)) ~= 0 then
+	elseif row.aims and waits(slot) <= 0 and me:GetAttribute(Rules.leftName(slot)) ~= 0 then
 		aiming = slot -- a second slot while the first is held takes the aim over
 	else
 		use(slot)
@@ -320,12 +320,12 @@ local function draw()
 			faces[slot] = face
 		end
 		local row, grade = what(slot)
-		local wait_, left = waits(slot), me:GetAttribute("ItemLeft" .. string.sub(slot, 5))
+		local wait_, left = waits(slot), me:GetAttribute(Rules.leftName(slot))
 		local full = if row and grade then Gear.wait(row.id, me:GetAttribute((string.gsub(slot, "%d", "Grade%0"))) or 1) else 1
 		local share = if row then math.clamp(wait_ / math.max(full, 0.6), 0, 1) else 0
 		face.shade.Size = UDim2.new(0, face.shade.Size.X.Offset, 0, (base.Size.Y.Offset - 8) * share)
 		face.clock.Text = if row and wait_ > 1 then tostring(math.ceil(wait_)) else ""
-		face.count.Text = if row and row.kind == "Item" and left then `{left}` else ""
+		face.count.Text = if row and left then `{left}` else ""
 		local input = UserInputService.PreferredInput
 		face.key.Text = if not row or input == Enum.PreferredInput.Touch then "" elseif input == Enum.PreferredInput.Gamepad then `L2 {PADS[slot][2]}` else Keys.name("Key" .. slot)
 		face.button.Visible = row ~= nil

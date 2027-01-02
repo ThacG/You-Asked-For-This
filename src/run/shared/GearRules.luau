@@ -10,23 +10,36 @@ Rules.Every = 0.15 -- seconds between two presses of one person, whatever they p
 Rules.Door = 14 -- nothing large lands this close to the capsule, as for the giants
 Rules.Late = 20 -- in the last seconds nobody is pulled away from the capsule
 
--- What somebody has used in this contract. Kept by user, so that leaving and coming back fills nothing up.
-export type Hand = { used: { [string]: number }, ready: { [string]: number }, asked: number }
+-- What somebody has used in this contract, and in the whole run. Kept by user, so that leaving and coming back fills nothing up.
+export type Hand = { used: { [string]: number }, run: { [string]: number }, ready: { [string]: number }, asked: number }
 
 function Rules.hand(): Hand
-	return { used = {}, ready = {}, asked = 0 }
+	return { used = {}, run = {}, ready = {}, asked = 0 }
+end
+
+-- The next contract: everything is full again but what counts for the whole run.
+function Rules.refill(hand: Hand): Hand
+	return { used = {}, run = hand.run, ready = {}, asked = 0 }
+end
+
+-- The attribute of a player that says how many uses a slot has left.
+function Rules.leftName(slot: string): string
+	return `{string.sub(slot, 1, -2)}Left{string.sub(slot, -1)}`
 end
 
 -- Uses left, or nil for what has none to run out of.
 function Rules.left(hand: Hand, id: string, grade: number): number?
 	local now = Gear.grade(id, grade)
-	return if now and now.uses then math.max(0, now.uses - (hand.used[id] or 0)) else nil
+	local left = if now and now.uses then now.uses - (hand.used[id] or 0) else math.huge
+	left = if now and now.run then math.min(left, now.run - (hand.run[id] or 0)) else left
+	return if left < math.huge then math.max(0, left) else nil
 end
 
 -- Why not now, or nil.
 function Rules.refuse(hand: Hand, id: string, grade: number, clock: number): string?
 	if Rules.left(hand, id, grade) == 0 then
-		return "GearEmpty"
+		local now = Gear.grade(id, grade)
+		return if now and now.run and (hand.run[id] or 0) >= now.run then "GearOver" else "GearEmpty"
 	elseif clock < (hand.ready[id] or 0) then
 		return "GearWait"
 	end
@@ -35,6 +48,7 @@ end
 
 function Rules.spend(hand: Hand, id: string, grade: number, clock: number)
 	hand.used[id] = (hand.used[id] or 0) + 1
+	hand.run[id] = (hand.run[id] or 0) + 1
 	hand.ready[id] = clock + Gear.wait(id, grade)
 end
 

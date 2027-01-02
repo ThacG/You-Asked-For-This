@@ -23,7 +23,7 @@ return function(theatre: any, Shop: any, Gear: any, Ladder: any, Rules: any, Gia
 	end
 
 	-- The catalogue -----------------------------------------------------------------------------------------------------------------
-	test("ten items and eleven abilities, each with two improvements", function()
+	test("fourteen items and sixteen abilities, each with two improvements", function()
 		local count, seen = { Item = 0, Ability = 0 }, {}
 		for _, row in Gear.List do
 			assert(not seen[row.id], row.id)
@@ -36,14 +36,27 @@ return function(theatre: any, Shop: any, Gear: any, Ladder: any, Rules: any, Gia
 				assert(grade.price % 1 == 0 and grade.price > (if old then old.price else 0), row.id .. " price")
 				assert(grade.level >= 2 and grade.level <= Ladder.Most and grade.level > (if old then old.level else 0), row.id .. " level")
 				assert(if row.kind == "Item" then grade.uses >= 1 else grade.wait >= 20, row.id .. " has no limit")
+				assert(not grade.run or row.rarity == "Mythic" or row.rarity == "Legendary", row.id .. " counts for a whole run without being that strong")
 				assert(not old or (grade.uses or 0) >= (old.uses or 0) and (grade.wait or 0) <= (old.wait or 0), row.id .. " gets worse")
 				assert(#grade.words <= 32, row.id .. " long grade")
 			end
 		end
-		eq(count.Item, 10); eq(count.Ability, 11)
+		eq(count.Item, 14); eq(count.Ability, 16)
 		for _, id in { "BubbleWrap", "DeskFan", "GlueBottle", "GrapplingStapler", "InflatableBoss", "LetterOpener", "Overtime", "PaperStorm", "Stamp", "SwapShift", "LunchBreak" } do
 			eq(Gear.get(id).ready, true)
 		end
+	end)
+	test("everything has a rarity, and abilities of every rarity can do with a waiting time alone", function()
+		local ranks = { Common = 1, Uncommon = 2, Rare = 3, Epic = 4, Legendary = 5, Mythic = 6 }
+		for _, row in Gear.List do
+			assert(ranks[row.rarity], `{row.id} has no rarity`)
+			local item = Shop.get(row.id)
+			assert(not item or item.rarity == row.rarity, row.id)
+		end
+		for id in Gear.Rarity do
+			assert(Gear.get(id), `{id} has a rarity and nothing else`)
+		end
+		eq(Gear.get("LunchBreak").grades[1].uses, 2); eq(Gear.get("Stamp").grades[1].uses, nil)
 	end)
 	test("only the finished ones are on sale, also where the others can be seen", function()
 		for _, row in Gear.List do
@@ -147,6 +160,25 @@ return function(theatre: any, Shop: any, Gear: any, Ladder: any, Rules: any, Gia
 		eq(Rules.refuse(hand, "BubbleWrap", 1, 100), "GearEmpty")
 		Rules.spend(hand, "Stamp", 1, 0)
 		eq(Rules.refuse(hand, "Stamp", 1, 49), "GearWait"); eq(Rules.refuse(hand, "Stamp", 1, 50), nil)
+	end)
+	test("a strong ability runs out as well, and is full again in the next contract", function()
+		local hand = Rules.hand()
+		Rules.spend(hand, "LunchBreak", 1, 0); Rules.spend(hand, "LunchBreak", 1, 200)
+		eq(Rules.refuse(hand, "LunchBreak", 1, 900), "GearEmpty"); eq(Rules.left(hand, "LunchBreak", 3), 1)
+		hand = Rules.refill(hand)
+		eq(Rules.left(hand, "LunchBreak", 1), 2); eq(Rules.refuse(hand, "LunchBreak", 1, 900), nil)
+	end)
+	test("what counts for a whole run stays used in the next contract", function()
+		local hand = Rules.hand()
+		eq(Rules.left(hand, "ImmortalityClause", 1), 1)
+		Rules.spend(hand, "ImmortalityClause", 1, 0)
+		eq(Rules.refuse(hand, "ImmortalityClause", 3, 900), "GearOver")
+		eq(Rules.refuse(Rules.refill(hand), "ImmortalityClause", 3, 900), "GearOver"); eq(Rules.refuse(Rules.hand(), "ImmortalityClause", 1, 900), nil)
+	end)
+	test("the name of what is left, for every slot", function()
+		for slot, want in { Item1 = "ItemLeft1", Item2 = "ItemLeft2", Skill1 = "SkillLeft1", Skill2 = "SkillLeft2" } do
+			eq(Rules.leftName(slot), want)
+		end
 	end)
 	test("only angles are angles, and both ways of writing one agree", function()
 		for _, odd in { { "1", 0 }, { 0 / 0, 0 }, { 0, 0 / 0 }, { math.huge, 0 }, { 4, 0 }, { 0, 2 }, { nil, 0 }, { {}, 0 } } :: { any } do

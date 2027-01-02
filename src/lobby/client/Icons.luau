@@ -5,6 +5,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Common = ReplicatedStorage:WaitForChild("Common")
 local Art = require(Common:WaitForChild("Art"))
 local Flair = require(Common:WaitForChild("Flair"))
+local Items = require(Common:WaitForChild("Items"))
 local Shop = require(Common:WaitForChild("Shop"))
 local Faces = require(script.Parent:WaitForChild("Faces")) :: { string }
 local Kit = require(script.Parent:WaitForChild("Kit"))
@@ -210,6 +211,27 @@ function Icons.goods(parent: Instance, item: Shop.Item, at: UDim2, size: number)
 		cell(all, "Goods", GOODS, item.id, 6, 170, middle, size)
 	end
 	return all
+end
+
+-- How rare an item or an ability is: a word on its colour, and as many points as on the cards of the index, so that nobody has to tell colours apart.
+function Icons.rarity(parent: Instance, id: string, x: number, y: number): Frame?
+	local row: Items.Rarity? = nil
+	for _, one in Items.Rarities do
+		row = if one.id == id then one else row
+	end
+	if not row then
+		return nil
+	end
+	local wide = 74
+	local tag = Kit.box(parent, x, y, wide, 26, Kit.CUT.Ink, 4)
+	tag.Name, tag.Rotation, tag.ZIndex = "Rarity", -2, 3
+	local face = Kit.box(tag, 2, 2, wide - 4, 22, row.color, 3)
+	local word = Kit.text(face, id:upper(), 0, -1, wide - 4, 15, 12, Kit.CUT.Ink, Enum.TextXAlignment.Center, Kit.COMIC)
+	word.TextSize = Kit.size(word.Text, wide - 8, 12)
+	for i = 1, row.rank do
+		Kit.box(face, (wide - 4) / 2 + (i - (row.rank + 1) / 2) * 9 - 2.5, 15, 5, 5, Kit.CUT.Ink).Rotation = 45
+	end
+	return tag
 end
 
 return Icons

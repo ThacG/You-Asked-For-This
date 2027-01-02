@@ -458,7 +458,7 @@ While copies of the thing run about, nobody can tell which one it is, so none of
 
 ## Active items and abilities
 
-Bought once with game money and then owned, never for Robux. Two items and one ability come along, a second ability from level 20. Each asks for a level and can be improved twice, which asks for a higher one. What somebody owns stays theirs. All numbers are in [Gear.luau](../src/common/shared/Gear.luau). Seven more are planned there and only shown in Studio.
+Bought once with game money and then owned, never for Robux. Two items and one ability come along, a second ability from level 20. Each asks for a level and can be improved twice, which asks for a higher one. What somebody owns stays theirs. All numbers are in [Gear.luau](../src/common/shared/Gear.luau). Seventeen more are planned there and only shown in Studio.
 
 | Thing | Level | Price | Limit | What it does |
 | --- | --- | --- | --- | --- |
@@ -473,10 +473,11 @@ Bought once with game money and then owned, never for Robux. Two items and one a
 | Paper storm (ability) | 12, 20, 32 | $1,500, 3,000, 6,000 | every 55, 50, 45 s | A flock of paper closes around you 0.6 s after the throw and hides you from every hunter and giant for 5, 6 or 7 s. |
 | Revolving doors (item) | 30, 38, 50 | $5,000, 10,000, 20,000 | 1, 2, 3 in a contract | One door where you look, up to 60, 70 or 80 studs away, the other in the nearest wall beside you, for 25, 30 or 35 s. Whoever walks into one comes out of the other. Small monsters come out dizzy for 1.6, 2 or 2.4 s. |
 | Stamp of approval (ability) | 8, 17, 29 | $900, 2,000, 4,500 | every 50, 45, 38 s | Lands where you look, up to 45 studs away, 0.9 s after its shadow. Monsters lie flat for 3.5 s, colleagues bounce, loose things break. |
-| Lunch break (ability) | 46, 52, 58 | $12,500, 25,000, 50,000 | every 110, 100, 90 s | After 1.5 s, colleagues, monsters and moving dangers within 32 studs of you stop for 4, 5 or 6 s. Giants and huge monsters move at a quarter of their pace. You can walk, carry and give each one a shove within 7 studs. They all land together at the end and hurt nobody. Whoever comes in later stays free. The contract clock keeps ticking. No breaks within 16 studs of the door, in the last 20 s or where two breaks would overlap. |
+| Lunch break (ability) | 46, 52, 58 | $12,500, 25,000, 50,000 | 2, 2, 3 in a contract, every 110, 100, 90 s | After 1.5 s, colleagues, monsters and moving dangers within 32 studs of you stop for 4, 5 or 6 s. Giants and huge monsters move at a quarter of their pace. You can walk, carry and give each one a shove within 7 studs. They all land together at the end and hurt nobody. Whoever comes in later stays free. The contract clock keeps ticking. No breaks within 16 studs of the door, in the last 20 s or where two breaks would overlap. |
 | Swap shift (ability) | 16, 24, 36 | $2,000, 4,000, 8,000 | every 50, 45, 38 s | You trade places with the colleague, the monster or the target you look at, up to 40, 50 or 60 studs away, 0.45 s after both are marked. The monster is dizzy for 1.2, 1.5 or 2 s, a large one half as long. |
 
 - Uses are full again in the next contract. Leaving and coming back fills nothing up.
+- **Rarity:** each has one of the six of the finds, Common to Mythic, shown with a word, a colour and one to six points. It says how special a thing is, never how often it can be used. Most abilities only have a waiting time. A strong one also has uses in each contract, and only what is far stronger than everything else counts for the whole run (Thac, 2 January 2027).
 - Nothing works in the capsule, on a seat, while somebody is down, or while something else holds them. Full arms hold no item, abilities still work.
 - Colleagues can be hit by all of it and it never costs them health.
 - Large monsters are stunned for about a third of the time. Giants only lose their step for a second, never an attack that was announced, and not again for 6 seconds. The target lies flat for 2 seconds at most.

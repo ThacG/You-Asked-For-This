@@ -831,7 +831,7 @@ return function(theatre: any, Shop: any): string
 		end
 		return item
 	end, focus = none })
-	stage.stand("src/lobby/client/Icons.luau", { goods = function()
+	stage.stand("src/lobby/client/Icons.luau", { rarity = function() end, goods = function()
 		return thing()
 	end, sign = thing, paper = thing, pass = thing })
 	stage.stand("src/lobby/client/GiftPage.luau", { new = function()

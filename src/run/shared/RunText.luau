@@ -189,6 +189,7 @@ RunText.Notices = {
 	PenTime = { "TIME IS UP", "The pen is still full.", "info" },
 	PenArrived = { "NEW ON THE JOB", "%s has arrived. It read the contract.", "danger" },
 	GearEmpty = { "ALL USED UP", "It is full again in the next contract.", "info" },
+	GearOver = { "ONLY ONCE", "You used it up for this run.", "info" },
 	GearNot = { "NOT NOW", "Get free first.", "info" },
 	GearInside = { "NOT IN HERE", "The boss has just cleaned the capsule.", "info" },
 	GearArms = { "ARMS FULL", "Put it down first.", "warn" },

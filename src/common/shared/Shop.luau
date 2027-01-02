@@ -20,6 +20,7 @@ export type Item = {
 	color: string?, color2: string?, words: string?, -- looks: hex colours, and what a title says
 	picture: string?, material: string?, -- looks of an office: a picture that is laid over the surface, or else a material of Roblox in color
 	needs: { stat: string, at: number }?, -- a record that has to be reached first
+	rarity: string?, -- items and abilities, see Gear.Rarity
 	level: number?, -- from this level on. What somebody owns already stays theirs
 	better: { number }?, -- the level each further step of price asks for
 	pass: string?, -- free for as long as somebody has this pass
@@ -135,7 +136,7 @@ local function active(): { Item }
 					better[i - 1] = grade.level
 				end
 			end
-			table.insert(list, { id = row.id, section = if row.kind == "Item" then "Items" else "Abilities", name = row.name, text = row.text, price = price, levels = words, color = row.color, level = row.grades[1].level, better = better })
+			table.insert(list, { id = row.id, section = if row.kind == "Item" then "Items" else "Abilities", name = row.name, text = row.text, price = price, levels = words, color = row.color, rarity = row.rarity, level = row.grades[1].level, better = better })
 			Shop.Waiting[row.id] = if row.ready then nil else true
 		end
 	end

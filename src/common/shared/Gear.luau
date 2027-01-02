@@ -1,37 +1,53 @@
 --!strict
--- Active items and abilities: all twenty of them, with every number somebody might want to change. The plan is section 18 of
+-- Active items and abilities: all thirty of them, with every number somebody might want to change. The plan is section 18 of
 -- docs/plans/BIG_UPDATE.md. Bought once with game money and then owned, each can be improved twice. Never for Robux.
--- An item has uses, which are full again in the next contract, an ability has a waiting time. Two items and one ability come along, a
+-- An item has uses, which are full again in the next contract, an ability has a waiting time. A strong ability has uses as well, and only
+-- what is stronger than everything else has run: so many in a whole run. How rare something is says nothing about that (Thac, 2 January 2027).
+-- Two items and one ability come along, a
 -- second ability from level 20, see Shop.Fits. Shop sells them, src/run/server/Gears says what they do.
 -- ready: it works, and everybody can see it. All others are only shown in Studio, as coming soon.
 export type Grade = {
 	price: number, level: number, -- of this grade: 1 is the thing itself, 2 and 3 are its improvements
 	words: string, -- what this grade does, on one line
-	uses: number?, -- items: for each contract
+	uses: number?, -- for each contract
+	run: number?, -- for the whole run
 	wait: number?, -- abilities: seconds from one use to the next. Items: the short breath between two
 	[string]: any, -- the numbers of its own rules
 }
-export type Row = { id: string, kind: "Item" | "Ability", name: string, text: string, color: string, ready: boolean, aims: boolean?, grades: { Grade } }
+export type Row = { id: string, kind: "Item" | "Ability", name: string, text: string, color: string, rarity: string, ready: boolean, aims: boolean?, grades: { Grade } }
 
 local Gear = {}
 
 Gear.Breath = 1 -- seconds between two uses of an item that says nothing else
 
+-- One of Items.Rarities. It tells how special something is and how it is come by, never how often it can be used.
+Gear.Rarity = {
+	BubbleWrap = "Common", GlueBottle = "Common", GrapplingStapler = "Uncommon", DeskFan = "Uncommon", InflatableBoss = "Rare",
+	LetterOpener = "Epic", EmergencySlide = "Rare", RevolvingDoors = "Epic", CompanyMagnet = "Epic", StaplerScroll = "Legendary",
+	TripleEspresso = "Common", StaffEntrance = "Epic", ImmortalityClause = "Mythic", Termination = "Mythic", Overtime = "Common",
+	Stamp = "Uncommon", PaperStorm = "Uncommon", SwapShift = "Rare", GoingUp = "Uncommon", FireDrill = "Rare",
+	HundredHits = "Epic", CtrlZ = "Rare", FinalDeadline = "Legendary", LunchBreak = "Legendary", Promotion = "Mythic",
+	PersonalSpace = "Rare", StickyNote = "Rare", FirmHandshake = "Epic", OutOfOffice = "Epic", ConflictOfInterest = "Legendary",
+} :: { [string]: string }
+
 local function item(id: string, name: string, text: string, color: string, grades: { Grade }, aims: boolean?): Row
-	return { id = id, kind = "Item", name = name, text = text, color = color, ready = true, aims = aims, grades = grades }
+	return { id = id, kind = "Item", name = name, text = text, color = color, rarity = Gear.Rarity[id], ready = true, aims = aims, grades = grades }
 end
 local function ability(id: string, name: string, text: string, color: string, grades: { Grade }, aims: boolean?): Row
-	return { id = id, kind = "Ability", name = name, text = text, color = color, ready = true, aims = aims, grades = grades }
+	return { id = id, kind = "Ability", name = name, text = text, color = color, rarity = Gear.Rarity[id], ready = true, aims = aims, grades = grades }
 end
 -- Not built yet. Its levels and prices are a proposal: an improvement costs twice and four times as much, 8 and 20 levels later.
-local function soon(kind: "Item" | "Ability", id: string, name: string, level: number, price: number, count: { number }, text: string, words: { string }): Row
+local function soon(kind: "Item" | "Ability", id: string, name: string, level: number, price: number, count: { number }, text: string, words: { string }, limit: { uses: { number }?, run: number? }?): Row
 	local grades: { Grade } = {}
 	for i = 1, 3 do
 		local grade: Grade = { price = price * 2 ^ (i - 1), level = level + ({ 0, 8, 20 })[i], words = words[i] }
 		grade[if kind == "Item" then "uses" else "wait"] = count[i]
+		if limit then
+			grade.uses, grade.run = if limit.uses then limit.uses[i] else grade.uses, limit.run
+		end
 		grades[i] = grade
 	end
-	return { id = id, kind = kind, name = name, text = text, color = "C9CDD2", ready = false, grades = grades }
+	return { id = id, kind = kind, name = name, text = text, color = "C9CDD2", rarity = Gear.Rarity[id], ready = false, grades = grades }
 end
 
 Gear.List = {
@@ -85,6 +101,10 @@ Gear.List = {
 	}, true),
 	soon("Item", "CompanyMagnet", "Company magnet", 40, 8000, { 1, 2, 3 }, "Calls all loot in the room, and every robot.", { "1 pull", "2 pulls", "3 pulls" }),
 	soon("Item", "StaplerScroll", "Forbidden stapler scroll", 45, 11000, { 1, 2, 2 }, "A storm of glowing staples pins down every monster.", { "1 scroll", "2 scrolls", "2 wider scrolls" }),
+	soon("Item", "TripleEspresso", "Triple espresso", 12, 1400, { 1, 2, 2 }, "Fast and never out of breath. Then you yawn.", { "1 cup, 15 seconds", "2 cups, 15 seconds", "2 cups, 18 seconds" }),
+	soon("Item", "StaffEntrance", "Staff entrance", 36, 7000, { 1, 1, 2 }, "A door straight into the capsule, for everybody. Everybody.", { "1 door, 10 seconds", "1 door, 12 seconds", "2 doors, 14 seconds" }),
+	soon("Item", "ImmortalityClause", "Immortality clause", 48, 14000, { 1, 1, 1 }, "Small print. When you go down, it puts you back up.", { "20 seconds of wings", "25 seconds of wings", "30 seconds of wings" }, { run = 1 }),
+	soon("Item", "Termination", "Notice of termination", 50, 16000, { 1, 1, 1 }, "Write a name on it. In 40 seconds somebody packs their desk.", { "1 letter in a run", "It takes 34 seconds", "It takes 28 seconds" }, { run = 1 }),
 
 	-- begins: seconds from the press until it starts. lasts, pants: seconds of running and of catching breath. fast, slow: what that does to every speed
 	ability("Overtime", "Overtime", "Run like mad. Then pay it back, breathing heavily.", "FF8A3C", {
@@ -111,16 +131,21 @@ Gear.List = {
 		{ price = 8000, level = 36, wait = 38, words = "60 studs, longer confusion", range = 60, begins = 0.45, daze = 2 },
 	}),
 	soon("Ability", "GoingUp", "Going up", 22, 3000, { 55, 50, 45 }, "A lift shoots out of the floor under you.", { "16 studs up", "20 studs up", "24 studs up" }),
+	soon("Ability", "PersonalSpace", "Personal space", 26, 3800, { 70, 62, 55 }, "Lift a hand, and everything keeps its distance.", { "26 studs", "30 studs", "34 studs" }),
 	soon("Ability", "FireDrill", "Fire drill", 28, 4200, { 90, 80, 70 }, "Every monster around leaves the building in good order.", { "40 studs", "50 studs", "60 studs" }),
 	soon("Ability", "HundredHits", "Hundred-hit shift", 32, 6000, { 80, 72, 64 }, "Everywhere at once. All the hits land at the end.", { "4 monsters", "5 monsters", "6 monsters" }),
+	soon("Ability", "StickyNote", "Sticky note", 34, 6500, { 24, 22, 20 }, "Stick one somewhere. Press again, and there you are.", { "2 notes, 120 studs", "3 notes, 120 studs", "3 notes, back sooner" }),
 	soon("Ability", "CtrlZ", "Ctrl+Z", 36, 7000, { 75, 68, 60 }, "Back to where you were a few seconds ago.", { "5 seconds", "6 seconds", "8 seconds" }),
-	soon("Ability", "FinalDeadline", "Final deadline", 42, 10000, { 100, 90, 80 }, "Charge a ball of light, let go, and mind the wall.", { "40 studs", "60 studs", "The whole map" }),
+	soon("Ability", "FirmHandshake", "Firm handshake", 38, 8000, { 95, 88, 80 }, "One straight punch. The air does the rest.", { "60 studs", "80 studs", "110 studs" }),
+	soon("Ability", "FinalDeadline", "Final deadline", 42, 10000, { 100, 90, 80 }, "Charge a ball of light, let go, and mind the wall.", { "40 studs", "60 studs", "The whole map" }, { uses = { 2, 2, 3 } }),
+	soon("Ability", "OutOfOffice", "Out of office", 44, 11500, { 85, 78, 70 }, "Nothing can touch you. You cannot touch anything either.", { "4 seconds", "5 seconds", "6 seconds" }),
 	ability("LunchBreak", "Lunch break", "Stop time within 32 studs. Shove somebody while they wait.", "E6B859", {
-		{ price = 12500, level = 46, wait = 110, words = "4 seconds", range = 32, begins = 1.5, lasts = 4 },
-		{ price = 25000, level = 52, wait = 100, words = "5 seconds", range = 32, begins = 1.5, lasts = 5 },
-		{ price = 50000, level = 58, wait = 90, words = "6 seconds", range = 32, begins = 1.5, lasts = 6 },
+		{ price = 12500, level = 46, wait = 110, uses = 2, words = "4 seconds, twice", range = 32, begins = 1.5, lasts = 4 },
+		{ price = 25000, level = 52, wait = 100, uses = 2, words = "5 seconds, twice", range = 32, begins = 1.5, lasts = 5 },
+		{ price = 50000, level = 58, wait = 90, uses = 3, words = "6 seconds, three times", range = 32, begins = 1.5, lasts = 6 },
 	}),
-	soon("Ability", "Promotion", "Promotion", 50, 15000, { 120, 110, 100 }, "For a few seconds you are the big one.", { "8 seconds", "9 seconds", "10 seconds" }),
+	soon("Ability", "ConflictOfInterest", "Conflict of interest", 48, 14000, { 130, 120, 110 }, "Approved and declined at once. What it touches is gone.", { "9 studs wide", "11 studs wide", "13 studs wide" }, { uses = { 2, 2, 3 } }),
+	soon("Ability", "Promotion", "Promotion", 50, 15000, { 120, 110, 100 }, "For a few seconds you are the big one.", { "8 seconds", "9 seconds", "10 seconds" }, { uses = { 1, 2, 2 } }),
 } :: { Row }
 
 Gear.Rows = {} :: { [string]: Row }

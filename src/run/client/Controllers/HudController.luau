@@ -23,6 +23,7 @@ local Objectives = require(ReplicatedStorage.Run:WaitForChild("Objectives"))
 local Excuse = require(ReplicatedStorage:WaitForChild("Run"):WaitForChild("Excuse"))
 local RunText = require(ReplicatedStorage.Run:WaitForChild("RunText"))
 local Tricks = require(ReplicatedStorage.Run:WaitForChild("Tricks"))
+local GearRules = require(ReplicatedStorage.Run:WaitForChild("GearRules"))
 local State = require(Client:WaitForChild("State"))
 local Ui = require(Client:WaitForChild("Ui"))
 
@@ -461,7 +462,7 @@ local function drawGear()
 		one.base.Visible = i <= many
 		one.base.Position = UDim2.fromOffset((WIDE - STEP * count) / 2 - 20 - (many - i + 1) * (GEAR + 9) + 9, if UserInputService.PreferredInput == Enum.PreferredInput.Touch then TOP - 112 else TOP + 14) -- over the walking stick
 		local id = me:GetAttribute(gearName(i))
-		local used = id ~= nil and me:GetAttribute(`ItemLeft{i}`) == 0
+		local used = id ~= nil and me:GetAttribute(GearRules.leftName(gearName(i))) == 0
 		local key = if id then `{id}{used}` else nil
 		if key ~= one.shown or one.shown == nil and #one.face:GetChildren() < 3 then
 			one.shown = key

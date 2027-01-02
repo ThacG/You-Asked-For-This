@@ -317,12 +317,16 @@ Thac's idea of 2 January 2027: strong things need limits, not everything should 
 
 Already so: an item is bought once and then owned, nobody collects several of one. Items have uses in each contract, abilities a waiting time of 20 seconds to about two minutes.
 
-| Rarity | Uses of an item | How to get it | Examples |
-| --- | --- | --- | --- |
-| Common | Several in a contract | Level and money | Bubble wrap, Triple espresso, Overtime |
-| Rare | One to three in a contract | Level and money, or a quest instead of the level | Stapler, Revolving doors, Sticky note |
-| Legendary | One in a contract | A quest, then money | Staff entrance, Lunch break, Conflict of interest |
-| Mythic | One in a run, for each player | A quest without any level | Immortality clause, Notice of termination |
+**Built on 2 January 2027:** rarity for all thirty and the three kinds of limit, in rules, slots, shop and inventory. The six rarities of the finds are used, so nobody learns a second scale. `Gear.Rarity` and the grades in Gear.luau have the numbers.
+
+| Rarity | How to get it | Examples |
+| --- | --- | --- |
+| Common, Uncommon | Level and money | Bubble wrap, Triple espresso, Overtime, Stamp |
+| Rare, Epic | Level and money, or a quest instead of the level | Inflatable boss, Sticky note, Revolving doors |
+| Legendary | A quest, then money | Lunch break, Conflict of interest, Stapler scroll |
+| Mythic | A quest without any level | Promotion, Immortality clause, Notice of termination |
+
+Counted for a whole run: only Immortality clause and Notice of termination, once each. Uses in each contract besides the waiting time: Lunch break, Final deadline, Conflict of interest and Promotion. All other abilities have a waiting time alone.
 
 - **Shown** with a word, a shape and a colour, never with colour alone. The colours of warnings keep their meaning.
 - **Finds:** single copies lie on the maps, in lockers and behind detours, rarer ones in harder contracts. They take a free slot, work once and are gone when the run ends. So everybody can try something strong before owning it, and nobody collects a stock. One find in most contracts, a Legendary in about one of fifteen, a Mythic never. A found copy counts towards the limit of its rarity.
@@ -332,7 +336,7 @@ Already so: an item is bought once and then owned, nobody collects several of on
 - **Index (Thac, 2 January 2027: everything new is in it):** items and abilities get a page of their own, filled by owning, finding or using one. Places and problems that clash (point 29) get entries too, once seen. Places, monsters, catches, objectives, problems, secrets and strange pairs are in it already, new ones come by themselves.
 - The server counts uses, finds and quests. Coming back into a run does not fill them up again.
 
-Order: limits and rarity first, they are small. Then quests, then finds.
+Order: limits and rarity are done. Next the page of the index, then quests, then finds.
 
 ## Ideas, waiting for Thac's choice
 

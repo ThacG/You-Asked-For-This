@@ -47,8 +47,8 @@ local function show(player: Player)
 		local one = along[slot]
 		local ready = if one then hand.ready[one.id] else nil
 		set(player, "Ready" .. slot, ready)
-		if one and string.sub(slot, 1, 4) == "Item" then
-			set(player, "ItemLeft" .. string.sub(slot, 5), Rules.left(hand, one.id, one.grade))
+		if one or string.sub(slot, 1, 4) ~= "Item" then -- an item slot without one of these may hold a snack, which Perks counts
+			set(player, Rules.leftName(slot), if one then Rules.left(hand, one.id, one.grade) else nil)
 		end
 	end
 end
@@ -75,12 +75,19 @@ function GearService.Unload()
 	Reach.Load(nil)
 end
 
--- A new contract: everything is full again.
+-- A new run: nobody has used anything.
+function GearService.Fresh()
+	table.clear(hands)
+end
+
+-- A new contract: everything is full again that does not count for the whole run.
 function GearService.Load(map: any)
 	GearService.Unload()
 	Reach.Load(map)
 	StateService.Set("Door", CapsuleService.Threshold.Position) -- for the colour of the aim
-	table.clear(hands)
+	for id, hand in hands do
+		hands[id] = Rules.refill(hand)
+	end
 	for _, player in Players:GetPlayers() do
 		show(player)
 	end
