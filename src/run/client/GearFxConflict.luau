@@ -202,7 +202,7 @@ function GearFxConflict.Cast(event: any)
 		if not calm then
 			local plate = Fx.part(cast, "Crumbs", V(wide * 0.9, 0.4, wide * 0.5), WHITE)
 			plate.Transparency = 1
-			skids[3] = Fx.emitter(plate, "HugeClods", { Color = tint, EmissionDirection = Enum.NormalId.Top, Speed = N(7, 16), SpreadAngle = Vector2.new(26, 26), Acceleration = UP * -45, Lifetime = N(0.35, 0.65), Size = Fx.swell(0.25, 0.7, 0.3, 0.4), RotSpeed = N(-260, 260) })
+			skids[3] = Fx.emitter(plate, "HugeClods", { Color = tint:Lerp(Color3.fromHex("3A2C62"), 0.6), EmissionDirection = Enum.NormalId.Top, Speed = N(7, 16), SpreadAngle = Vector2.new(26, 26), Acceleration = UP * -45, Lifetime = N(0.35, 0.65), Size = Fx.swell(0.25, 0.7, 0.3, 0.4), RotSpeed = N(-260, 260) })
 		end
 		if Lighting then
 			local new = Instance.new("ColorCorrectionEffect")
@@ -470,7 +470,7 @@ function GearFxConflict.Cast(event: any)
 			for s = -1, 1, 2 do
 				local spot = Fx.spot(cast, CFrame.lookAlong(foot + way * 2 + side * s * 2, (side * s + UP * 0.35).Unit))
 				Fx.throw(spot, if s == 1 then "ConflictMist" else "ConflictMistB", 7, { Color = mist, LightInfluence = 0.55, LightEmission = 0.1, EmissionDirection = Enum.NormalId.Front, Speed = N(8, 26), SpreadAngle = Vector2.new(40, 14), Drag = 3, Lifetime = N(1, 1.9), Size = Fx.swell(1.6, 4.2, 5.6, 0.35), Transparency = S({ K(0, 1), K(0.1, 0.45), K(0.5, 0.7), K(1, 1) }), RotSpeed = N(-25, 25) })
-				Fx.throw(spot, "HugeClods", 8, { Color = tint, EmissionDirection = Enum.NormalId.Front, Speed = N(16, 40), SpreadAngle = Vector2.new(36, 34), Acceleration = UP * -60, RotSpeed = N(-260, 260), Lifetime = N(0.6, 1.1), Size = Fx.swell(0.3, 0.8, 0.6, 0.3) })
+				Fx.throw(spot, "HugeClods", 8, { Color = tint:Lerp(Color3.fromHex("3A2C62"), 0.6), EmissionDirection = Enum.NormalId.Front, Speed = N(16, 40), SpreadAngle = Vector2.new(36, 34), Acceleration = UP * -60, RotSpeed = N(-260, 260), Lifetime = N(0.6, 1.1), Size = Fx.swell(0.3, 0.8, 0.6, 0.3) })
 			end
 		end)
 	end)

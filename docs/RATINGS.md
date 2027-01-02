@@ -21,7 +21,7 @@ Everything in the game with its rating, worst first. Written by `scripts/quality
 | [Characters](#characters) | 127 | 8.3 | 127 | 0 | 0 |
 | [Models](#models) | 1744 | 8.3 | 1494 | 0 | 0 |
 | [Screens](#screens) | 38 | 8.7 | 38 | 0 | 0 |
-| [Effects](#effects) | 54 | 8.8 | 54 | 0 | 0 |
+| [Effects](#effects) | 55 | 8.8 | 55 | 0 | 0 |
 | [Film](#film) | 1 | 8.0 | 1 | 0 | 0 |
 | [Sounds](#sounds) | 661 | 8.1 | 539 | 0 | 0 |
 | [Music](#music) | 27 | 8.0 | 26 | 0 | 0 |
@@ -976,6 +976,7 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **9.1** | Gear Away | The edges of the body are a little less bright than in the picture, and a whirlpool right in front of a wall is cut by it | gate |
 | **9.1** | Gear Boss | In water the legs of the balloon are only an outline | gate |
 | **9.1** | Gear Clause | The golden circle on the floor is pale on a light floor, and the seal hides behind long hair | gate |
+| **9.1** | Gear Conflict | The way behind it is a flat violet ground instead of a hollow, the stones are drawn and not modelled, and reduced effects were only tested without Studio | gate |
 | **9.1** | Gear Deadline | The core is one plain white band, and paper right under a lamp loses its lines | gate |
 | **9.1** | Gear Drill | Only one monster was in the hall, so no line of umbrellas was seen. Under a green lamp the water takes its colour | gate |
 | **9.1** | Gear Hits | Only the closest two or three monsters are in the last picture of the film, and the folded arms hide the mouth of the avatar | gate |
