@@ -47,7 +47,7 @@ function Report.Attach(gui: ScreenGui)
 			Kit.text(paper, name, 11, y, WIDE - 86, ROW, 14, color, nil, Kit.BOLD).ZIndex = 5
 			Kit.text(paper, Text.money(money), WIDE - 90, y, 80, ROW, size, color, Enum.TextXAlignment.Right, Kit.BOLD).ZIndex = 5
 		end
-		Kit.text(paper, "RECEIPT", 38, 9, 90, 18, 13, Kit.SLATE, nil, Kit.BOLD).ZIndex = 5
+		Kit.text(paper, "RECEIPT", 12, 9, 110, 18, 15, Hardware.INK).ZIndex = 5
 		for i, line in lines do
 			put(line[1], line[2], 28 + (i - 1) * row, 14, Hardware.INK)
 		end

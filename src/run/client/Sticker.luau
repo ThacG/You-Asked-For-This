@@ -11,10 +11,16 @@ local Sticker = {}
 local make = Ui.make
 local hex = Color3.fromHex
 
-Sticker.NAVY, Sticker.CREAM, Sticker.EDGE = hex("0A0D2B"), hex("FFF3DC"), hex("FFFAF0")
+Sticker.NAVY, Sticker.CREAM, Sticker.EDGE = Kit.NAVY, hex("FFF3DC"), Kit.EDGE
 Sticker.RED, Sticker.SUN, Sticker.MINT, Sticker.ORANGE = hex("FF3B47"), hex("FFD21F"), hex("3EDC97"), hex("FF9A1F")
 Sticker.PINK, Sticker.LILAC, Sticker.SKY, Sticker.TEAL, Sticker.GREY = hex("FF7FB0"), hex("9B6BFF"), hex("4DA8FF"), hex("12806E"), hex("B9C0D4")
 local NAVY, EDGE = Sticker.NAVY, Sticker.EDGE
+
+-- The colours and letters of a run, for everything that is made with Kit. Called before any screen is built. The lobby keeps its own.
+function Sticker.paint()
+	Kit.INK, Kit.CHARCOAL, Kit.WELL, Kit.SLATE, Kit.IVORY = NAVY, NAVY, NAVY, hex("3A3F66"), Sticker.CREAM
+	Kit.HEAVY, Kit.BOLD = Kit.COMIC, Kit.PLAIN
+end
 
 local function round(item: GuiObject, px: number)
 	make("UICorner", { CornerRadius = UDim.new(0, px) }, item)
@@ -101,6 +107,12 @@ function Sticker.words(parent: Instance, words: string, x: number, y: number, w:
 	}
 end
 
+-- A navy outline around words that have no box behind them.
+function Sticker.loud(label: TextLabel, wide: number?): TextLabel
+	make("UIStroke", { Color = NAVY, Thickness = wide or 2.5, LineJoinMode = Enum.LineJoinMode.Round }, label)
+	return label
+end
+
 -- A small key cap in cream, with the letter of a key.
 function Sticker.key(parent: Instance, words: string, x: number, y: number, size: number): TextLabel
 	local cap = Sticker.plate(parent, x, y, size, size, Sticker.CREAM, 4, 1.5, 2)
@@ -124,7 +136,7 @@ end
 -- Gives a label in the world chunky letters with a navy outline instead of a box.
 function Sticker.plain(label: TextLabel, color: Color3)
 	label.BackgroundTransparency, label.TextColor3, label.FontFace, label.TextStrokeTransparency = 1, color, Kit.COMIC, 1
-	make("UIStroke", { Color = NAVY, Thickness = 2.5, LineJoinMode = Enum.LineJoinMode.Round }, label)
+	Sticker.loud(label)
 end
 
 -- Turns a plain label into a speech bubble: paper with a navy line around it and a point at the bottom. It may fill its whole board.

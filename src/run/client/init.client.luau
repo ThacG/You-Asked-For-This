@@ -6,4 +6,5 @@ if not game:GetService("RunService"):IsStudio() then -- places that have not pas
 	;(require(run:WaitForChild("Blanks")) :: any).hold(unfinished)
 	;(require(run:WaitForChild("Objectives")) :: any).hold(unfinished.Objective or {})
 end
+(require(script:WaitForChild("Sticker")) :: any).paint()
 Loader.run(script:WaitForChild("Controllers"))

@@ -1,5 +1,5 @@
 --!strict
--- The excuse after a failed contract: the same clipboard as the contract form, with two halves, then the sheet on the boss's desk and his
+-- The excuse after a failed contract: the same paper as the contract form, with two halves, then the sheet on the boss's desk and his
 -- stamps one after the other. It follows assets/previews/Concept_Paper_A.jpg, like the contract form. The server decides, see ExcuseService.
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -40,26 +40,6 @@ local function mateName(id: any): string
 	return "A COLLEAGUE"
 end
 
--- Clipboard with one sheet of paper on it, as on the contract form.
-local function board(name: string, w: number, h: number): (Frame, Frame)
-	local form = make("Frame", { Name = name, AnchorPoint = Vector2.new(0.5, 0), Size = UDim2.fromOffset(w, h), BackgroundTransparency = 1, Visible = false }, gui)
-	Kit.fit(gui, form)
-	local plate = make("Frame", { Size = UDim2.fromScale(1, 1), BackgroundColor3 = Hardware.STEEL_DARK:Lerp(Hardware.STEEL, 0.4) }, form)
-	make("UICorner", { CornerRadius = UDim.new(0, 12) }, plate)
-	make("UIStroke", { Color = Hardware.INK, Thickness = 3 }, plate)
-	for i, at in { { 0, 0 }, { 1, 0 }, { 0, 1 }, { 1, 1 } } do
-		local corner = make("Frame", { AnchorPoint = Vector2.new(at[1], at[2]), Position = UDim2.new(at[1], at[1] * 6 - 3, at[2], at[2] * 6 - 3), Size = UDim2.fromOffset(26, 26), BackgroundColor3 = Hardware.STEEL }, plate)
-		make("UICorner", { CornerRadius = UDim.new(0, 7) }, corner)
-		make("UIStroke", { Color = Hardware.INK, Thickness = 2 }, corner)
-		Hardware.screw(corner, UDim2.fromScale(0.5, 0.5), 11, i * 40, 1)
-	end
-	local under = make("Frame", { Position = UDim2.fromOffset(15, 11), Size = UDim2.new(1, -28, 1, -20), Rotation = 0.6, BackgroundColor3 = Kit.IVORY:Lerp(Hardware.INK, 0.14) }, form)
-	make("UIStroke", { Color = Hardware.INK, Thickness = 1.5 }, under)
-	local back = Hardware.paper(form, 14, 9, w - 28, h - 18)
-	Hardware.clip(back, (w - 28) / 2, 4, 92, Kit.YELLOW)
-	return form, back
-end
-
 -- The form ----------------------------------------------------------------------------------------------------
 type Cell = { half: Excuse.Half, field: TextBox, rim: UIStroke, mine: boolean }
 local hint: TextLabel, send: TextButton
@@ -96,19 +76,15 @@ end
 
 local function buildForm()
 	local back: Frame
-	form, back = board("ExcuseForm", 660, 248)
+	form, back = Hardware.form(gui, "ExcuseForm", 660, 248, 14, 9, Kit.YELLOW)
 	text(back, "EXPLAIN YOURSELF", 16, 6, 250, 28, 23, Hardware.INK).ZIndex = 4
 	hint = text(back, "", 370, 9, 246, 22, 15, Kit.SLATE, RIGHT, Kit.BOLD)
 	hint.ZIndex = 4
 	for i, half in Excuse.Halves do
 		local y = 38 + (i - 1) * 52
 		text(back, LEADS[half], 10, y, 218, 44, 18, Hardware.INK, RIGHT).ZIndex = 4
-		local field = make("TextBox", {
-			Name = half, Position = UDim2.fromOffset(238, y), Size = UDim2.fromOffset(378, 44), BackgroundColor3 = Kit.WHITE, TextColor3 = Kit.CHARCOAL, PlaceholderColor3 = Kit.SLATE:Lerp(Kit.WHITE, 0.2),
-			Text = "", TextSize = 22, FontFace = Kit.HEAVY, ClearTextOnFocus = false, TextTruncate = Enum.TextTruncate.AtEnd, ZIndex = 4,
-		}, back)
-		make("UICorner", { CornerRadius = UDim.new(0, 4) }, field)
-		local rim = make("UIStroke", { Color = Hardware.INK, Thickness = 2.5, ApplyStrokeMode = Enum.ApplyStrokeMode.Border }, field)
+		local field, rim = Hardware.blank(back, half, 238, y, 378, 44, 22, Hardware.INK, "")
+		field.ZIndex = 4
 		local cell: Cell = { half = half, field = field, rim = rim, mine = false }
 		cells[i] = cell
 		field:GetPropertyChangedSignal("Text"):Connect(function()
@@ -178,7 +154,7 @@ local fallen = 0 -- stamps that are on the sheet. One more is the answer
 
 local function buildPaper()
 	local back: Frame
-	paper, back = board("ExcuseSheet", 680, 254)
+	paper, back = Hardware.form(gui, "ExcuseSheet", 680, 254, 14, 9, Kit.YELLOW)
 	title = text(back, "", 16, 6, 260, 28, 21, Hardware.INK)
 	title.ZIndex = 4
 	for i, half in Excuse.Halves do
@@ -191,7 +167,7 @@ local function buildPaper()
 		local x = 12 + (i - 1) * 126
 		local ring = make("Frame", { Name = "Place", Position = UDim2.fromOffset(x + 36, 104), Size = UDim2.fromOffset(52, 52), BackgroundTransparency = 1, ZIndex = 4 }, back)
 		make("UICorner", { CornerRadius = UDim.new(0.5, 0) }, ring)
-		make("UIStroke", { Color = Kit.SLATE:Lerp(Kit.IVORY, 0.55), Thickness = 1.5 }, ring) -- where a stamp belongs
+		make("UIStroke", { Color = Kit.SLATE:Lerp(Kit.IVORY, 0.55), Thickness = 2 }, ring) -- where a stamp belongs
 		local ink = make("Frame", { Name = "Stamp", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromOffset(50, 50), Rotation = ({ -9, 6, -4, 11, -7 })[i], BackgroundTransparency = 0.82, Visible = false, ZIndex = 5 }, ring)
 		make("UICorner", { CornerRadius = UDim.new(0.5, 0) }, ink)
 		local label = text(back, "", x - 1, 158, 126, 20, 14, Kit.SLATE, CENTER, Kit.BOLD)
@@ -201,7 +177,7 @@ local function buildPaper()
 	line = text(back, "", 12, 190, 430, 36, 16, Hardware.INK, LEFT, Kit.BOLD)
 	line.ZIndex, line.TextWrapped = 4, true
 	big = make("Frame", { Name = "Answer", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(546, 207), Size = UDim2.fromOffset(176, 40), Rotation = -4, BackgroundColor3 = Kit.IVORY, Visible = false, ZIndex = 6 }, back)
-	make("UICorner", { CornerRadius = UDim.new(0, 6) }, big)
+	make("UICorner", { CornerRadius = UDim.new(0, 10) }, big)
 	bigEdge, bigScale = make("UIStroke", { Thickness = 4 }, big), make("UIScale", {}, big)
 	bigText = text(big, "", 0, 0, 176, 40, 25, GREEN, CENTER)
 	bigText.ZIndex = 7

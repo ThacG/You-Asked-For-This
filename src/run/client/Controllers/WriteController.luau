@@ -1,6 +1,6 @@
 --!strict
 -- Writing the contract: your secret blanks with a dice for each, then the finished contract printed line by line.
--- A clipboard and a printer, after assets/previews/Concept_Paper_A.jpg. The server checks every word again, see Desk.
+-- A sheet of paper and a printer, after assets/previews/Concept_Paper_A.jpg. The server checks every word again, see Desk.
 local GuiService = game:GetService("GuiService")
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -36,7 +36,7 @@ local handedIn = false -- for the form that is open now
 
 -- The form ----------------------------------------------------------------------------------------------------
 type Cell = { base: Frame, ask: TextLabel, field: TextBox, dice: TextButton, pips: { Frame }, blank: string? }
-local form: Frame, board: Frame, back: Frame, hint: TextLabel, send: TextButton
+local form: Frame, back: Frame, hint: TextLabel, send: TextButton
 local cells: { Cell } = {}
 local PIPS = { { 5 }, { 1, 9 }, { 1, 5, 9 }, { 1, 3, 7, 9 }, { 1, 3, 5, 7, 9 }, { 1, 3, 4, 6, 7, 9 } } -- places on a 3 x 3 grid
 local focusNext: (Cell) -> ()
@@ -73,34 +73,15 @@ local function hand()
 end
 
 local function buildForm()
-	form = make("Frame", { Name = "Form", AnchorPoint = Vector2.new(0.5, 0), Size = UDim2.fromOffset(660, 268), BackgroundTransparency = 1, Visible = false }, gui)
-	Kit.fit(gui, form)
-	board = make("Frame", { Size = UDim2.fromScale(1, 1), BackgroundColor3 = Hardware.STEEL_DARK:Lerp(Hardware.STEEL, 0.4) }, form)
-	make("UICorner", { CornerRadius = UDim.new(0, 12) }, board)
-	make("UIStroke", { Color = Hardware.INK, Thickness = 3 }, board)
-	for i, at in { { 0, 0 }, { 1, 0 }, { 0, 1 }, { 1, 1 } } do
-		local corner = make("Frame", { AnchorPoint = Vector2.new(at[1], at[2]), Position = UDim2.new(at[1], at[1] * 6 - 3, at[2], at[2] * 6 - 3), Size = UDim2.fromOffset(26, 26), BackgroundColor3 = Hardware.STEEL }, board)
-		make("UICorner", { CornerRadius = UDim.new(0, 7) }, corner)
-		make("UIStroke", { Color = Hardware.INK, Thickness = 2 }, corner)
-		Hardware.screw(corner, UDim2.fromScale(0.5, 0.5), 11, i * 40, 1)
-	end
-	local under = make("Frame", { Position = UDim2.fromOffset(15, 11), Size = UDim2.new(1, -28, 1, -20), Rotation = 0.6, BackgroundColor3 = Kit.IVORY:Lerp(Hardware.INK, 0.14) }, form) -- the sheets below
-	make("UIStroke", { Color = Hardware.INK, Thickness = 1.5 }, under)
-	back = Hardware.paper(form, 14, 9, 632, 250)
+	form, back = Hardware.form(gui, "Form", 660, 268, 14, 9, Kit.YELLOW)
 	back.Size = UDim2.new(1, -28, 1, -18)
-	Hardware.clip(back, 316, 4, 92, Kit.YELLOW)
 	text(back, "FILL IN YOUR BLANKS", 16, 6, 250, 28, 23, Hardware.INK).ZIndex = 4
 	hint = text(back, "", 370, 9, 246, 22, 15, Kit.SLATE, RIGHT, Kit.BOLD)
 	hint.ZIndex = 4
 	for i = 1, #Blanks.Order do
 		local base = box(back, 0, 0, 296, 74, Kit.PAPER)
 		base.BackgroundTransparency, base.ZIndex = 1, 4
-		local field = make("TextBox", {
-			Name = "Word", Position = UDim2.fromOffset(0, 20), Size = UDim2.fromOffset(228, 44), BackgroundColor3 = Kit.WHITE, TextColor3 = Kit.CHARCOAL, PlaceholderText = "one word", PlaceholderColor3 = Kit.SLATE:Lerp(Kit.WHITE, 0.35),
-			Text = "", TextSize = 24, FontFace = Kit.HEAVY, ClearTextOnFocus = false, TextTruncate = Enum.TextTruncate.AtEnd,
-		}, base)
-		make("UICorner", { CornerRadius = UDim.new(0, 4) }, field)
-		make("UIStroke", { Color = Hardware.INK, Thickness = 2.5, ApplyStrokeMode = Enum.ApplyStrokeMode.Border }, field)
+		local field = Hardware.blank(base, "Word", 0, 20, 228, 44, 24, Hardware.INK, "one word")
 		local cell: Cell
 		local dice = button(base, "", 240, 18, 50, 50, Kit.YELLOW, Kit.CHARCOAL, 20, function()
 			roll(cell)
@@ -111,7 +92,7 @@ local function buildForm()
 		for p = 1, 9 do
 			pips[p] = box(dice, 9 + (p - 1) % 3 * 12, 6 + math.floor((p - 1) / 3) * 12, 8, 8, Hardware.INK, 4)
 		end
-		cell = { base = base, ask = text(base, "", 2, 0, 290, 20, 16, Kit.SLATE), field = field, dice = dice, pips = pips, blank = nil }
+		cell = { base = base, ask = text(base, "", 2, -4, 290, 20, 16, Kit.SLATE), field = field, dice = dice, pips = pips, blank = nil }
 		face(cell, 5)
 		cells[i] = cell
 		-- One word: a space ends it, except after the size of a monster. The rest of a sentence never even shows up.
@@ -170,7 +151,7 @@ local function drawForm()
 				cell.base.Position = UDim2.fromOffset(if #list == 1 then 168 else 16 + (i - 1) % 2 * 306, 34 + math.floor((i - 1) / 2) * 70)
 			end
 		end
-		local height = 34 + math.ceil(#list / 2) * 70 + 58
+		local height = 34 + math.ceil(#list / 2) * 70 + 63
 		form.Size = UDim2.fromOffset(660, height + 16);
 		(send.Parent :: Frame).Position = UDim2.fromOffset(176, height - 57)
 	end
@@ -196,9 +177,7 @@ local function buildPaper()
 	paper = make("Frame", { Name = "Paper", AnchorPoint = Vector2.new(0.5, 0), Size = UDim2.fromOffset(680, 340), BackgroundTransparency = 1, Visible = false }, gui)
 	Kit.fit(gui, paper)
 	local machine = Hardware.steel(paper, 0, 0, 680, 50, 12)
-	local rail = box(machine, 34, 22, 612, 20, Kit.IVORY:Lerp(Hardware.INK, 0.15), 10)
-	make("UIStroke", { Color = Hardware.INK, Thickness = 2 }, rail)
-	box(rail, 8, 8, 596, 12, Hardware.INK, 5)
+	box(machine, 34, 24, 612, 16, Hardware.INK, 8) -- where the paper comes out
 	slip = Hardware.paper(paper, 46, 38, 588, 10, 34, false)
 	slip.ZIndex, slip.ClipsDescendants = 3, false
 	for i = 1, MOST do
@@ -225,10 +204,10 @@ local function buildPaper()
 	pay = text(foot, "", 6, 11, 170, 36, 25, Hardware.INK)
 	extraNote = text(slip, "", 120, 60, 348, 64, 27, INK_RED, Enum.TextXAlignment.Center) -- stamped across the slip, only when a contract brings one
 	extraNote.Rotation, extraNote.ZIndex, extraNote.TextWrapped, extraNote.TextTruncate = -7, 9, true, Enum.TextTruncate.None
-	local depthBox = box(foot, 180, 12, 112, 34, Kit.YELLOW, 6)
+	local depthBox = box(foot, 180, 12, 112, 34, Kit.YELLOW, 10)
 	make("UIStroke", { Color = Hardware.INK, Thickness = 2 }, depthBox)
 	depthText = text(depthBox, "", 0, 0, 112, 34, 21, Hardware.INK, Enum.TextXAlignment.Center)
-	local hardBox = box(foot, 300, 12, 114, 34, Kit.PAPER, 6)
+	local hardBox = box(foot, 300, 12, 114, 34, Kit.PAPER, 10)
 	make("UIStroke", { Color = Hardware.INK, Thickness = 2 }, hardBox)
 	hardText = text(hardBox, "", 0, 0, 114, 34, 19, Hardware.INK, Enum.TextXAlignment.Center)
 	skip = button(foot, "SKIP", 422, 7, 138, 45, Kit.YELLOW, Hardware.INK, 20, function()

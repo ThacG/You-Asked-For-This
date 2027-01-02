@@ -25,7 +25,7 @@ local Sticker = require(script.Parent.Parent:WaitForChild("Sticker"))
 
 local BotherController = {}
 
-local INK, PAPER, YELLOW, MINT, RED, BLUE = Color3.fromHex("202A3A"), Color3.fromHex("F6F1E4"), Color3.fromHex("FFC93A"), Color3.fromHex("4FD6A0"), Color3.fromHex("E03A30"), Color3.fromHex("3D7BD9")
+local INK, PAPER, YELLOW, MINT, RED, BLUE = Sticker.NAVY, Sticker.CREAM, Sticker.SUN, Sticker.MINT, Color3.fromHex("E03A30"), Color3.fromHex("3D7BD9")
 local WHITE = Color3.fromHex("F4F9FF")
 local FONT = Font.new("rbxasset://fonts/families/BuilderSans.json", Enum.FontWeight.ExtraBold)
 local CENTER = Enum.TextXAlignment.Center
@@ -192,8 +192,8 @@ local pads: { Part } = {}
 local lastQuestion, lastOver = nil :: string?, nil :: string?
 
 local function card(x: number, arrow: string): { all: Frame, big: TextLabel, small: TextLabel }
-	local all = Kit.box(board, x, 92, 168, 78, PAPER, 8)
-	Ui.make("UIStroke", { Color = INK, Thickness = 2 }, all)
+	local all = Kit.box(board, x, 92, 168, 78, PAPER, 12)
+	Ui.make("UIStroke", { Color = INK, Thickness = 2.5 }, all)
 	local left = arrow == "◀"
 	Kit.text(all, arrow, if left then 4 else 132, 20, 32, 36, 30, BLUE, CENTER)
 	local big = Kit.text(all, "", if left then 36 else 4, 6, 128, 42, 32, INK, CENTER)
