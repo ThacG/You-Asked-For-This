@@ -64,12 +64,33 @@ GearSwapTwist small 3000 620 70 980 300 118
 GearSwapFigure small 800 950 35 1118 235 12
 GearSwapRag small 800 1030 255 1235 455 12
 '''
+BOSS = '''
+GearBossBody hero 3000 68 125 525 535 180
+GearBossHead hero 2500 220 28 390 140 180
+GearBossArm small 700 430 130 568 235 180
+GearBossTie small 400 240 130 345 385 180
+GearBossTape small 200 375 300 460 390 180
+GearBossPlug small 700 930 695 1160 855 110
+GearBossPack small 3000 10 635 345 895 -25
+GearBossRag small 800 355 640 630 890 215
+GearBossMoustache small 800 645 720 900 855 180
+GearBossLimp small 3000 1250 700 1550 850 180
+'''
+OPENER = '''
+GearOpenerBlade small 3000 80 85 595 440 -62
+GearOpenerSheath small 3000 670 100 1045 340 -60
+GearOpenerCrescent small 3000 30 445 595 880 180
+GearOpenerEdge small 400 30 445 595 880 180
+GearOpenerLetter small 400 645 535 985 860 180
+'''
+EIGHTH = 'Concept_Gear_Opener.png'
+SEVENTH = 'Concept_Gear_Boss.png'
 SIXTH = 'Concept_Effect_GearSwap_A.png'
 FOURTH = 'Concept_Effect_GearFan_A.png'
 THIRD, FIFTH = 'Concept_Effect_GearPaper_A.png', 'Concept_Effect_GearGlue_A.png'
-LOOSE = ('GearWrapWorn', 'GearGlueDry', 'GearPaperBird', 'GearPaperSheet', 'GearPaperCore', 'GearPaperCoat', 'GearPaperFlock', 'GearGlueCore', 'GearGlueGleam', 'GearGlueGleamB', 'GearGlueString', 'GearGlueTorn', 'GearFanBlades', 'GearFanBurst', 'GearFanCurl', 'GearSwapTwist', 'GearSwapCards')
+LOOSE = ('GearWrapWorn', 'GearGlueDry', 'GearPaperBird', 'GearPaperSheet', 'GearPaperCore', 'GearPaperCoat', 'GearPaperFlock', 'GearGlueCore', 'GearGlueGleam', 'GearGlueGleamB', 'GearGlueString', 'GearGlueTorn', 'GearFanBlades', 'GearFanBurst', 'GearFanCurl', 'GearSwapTwist', 'GearSwapCards', *(w for w in (BOSS + OPENER).split() if w.startswith('Gear')))
 models = {}
-for line in (ROWS.strip() + LATER + POOL.strip() + '\n' + PAPER.strip() + STORM + FAN.strip() + WIND + SWAP.strip() + TEAR).strip().splitlines():
+for line in (ROWS.strip() + LATER + POOL.strip() + '\n' + PAPER.strip() + STORM + FAN.strip() + WIND + SWAP.strip() + TEAR + BOSS.strip() + OPENER).strip().splitlines():
     n, kind, most, *px, turn = line.split()
-    models[n] = {'class': kind, 'most': int(most), 'px': [int(v) for v in px], 'turn': int(turn), **({'hangs': True} if n in LOOSE else {}), **({'picture': SECOND} if n in LATER + PAPER + FAN + SWAP else {'picture': SIXTH} if n in TEAR else {'picture': FIFTH} if n in POOL else {'picture': FOURTH} if n in WIND else {'picture': THIRD} if n in STORM else {})}      # it hangs on a body
-(HERE / 'sheet.json').write_text(json.dumps({'picture': SHEET, 'pixels': {SHEET: [2048, 1152], SECOND: [1280, 720], THIRD: [1280, 720], FOURTH: [1280, 720], FIFTH: [1280, 720], SIXTH: [1280, 720]}, 'models': models}, indent=1) + '\n', encoding='utf-8')
+    models[n] = {'class': kind, 'most': int(most), 'px': [int(v) for v in px], 'turn': int(turn), **({'hangs': True} if n in LOOSE else {}), **({'picture': SECOND} if n in LATER + PAPER + FAN + SWAP else {'picture': SIXTH} if n in TEAR else {'picture': SEVENTH} if n in BOSS else {'picture': EIGHTH} if n in OPENER else {'picture': FIFTH} if n in POOL else {'picture': FOURTH} if n in WIND else {'picture': THIRD} if n in STORM else {})}      # it hangs on a body
+(HERE / 'sheet.json').write_text(json.dumps({'picture': SHEET, 'pixels': {SHEET: [2048, 1152], SECOND: [1280, 720], THIRD: [1280, 720], FOURTH: [1280, 720], FIFTH: [1280, 720], SIXTH: [1280, 720], SEVENTH: [1672, 941], EIGHTH: [1672, 941]}, 'models': models}, indent=1) + '\n', encoding='utf-8')
