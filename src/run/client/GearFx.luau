@@ -31,7 +31,7 @@ GearFx.Pictures = { "GearPrint", "GearPrintDry", "GearFrame", "GearShade", "Gear
 	"FanLine", "FanBlur", "FanSweep", "FanLeaf", "SwapStrip", "SwapStripDark", "SwapMarks", "SwapDent", "SwapPaws", "SwapPunch", "SwapWipe",
 	"HugeJet", "HugeJetL", "HugePour", "HugeClods", "HugeHole", "HugeDust", "HugeDustB", "HugeStreak", "HugeOuch", "HugeStar", "HugeLeaf", "HugeCloud", "HugeCurl", "HugeRing", "HugeHit",
 	"HugeBird", "HugeBirdL", "HugeMoss", "HugeFlower", "HugeShine", "HugeFly", "HugePollen", "HugePetal",
-	"HugeScrawl", "HugeRain", "HugeDrop", "HugeSnort", "HugeBurst", "HugeBolt", "HugeCrown", "HugeHalo", "HugeGlint", "HugeScorch", "HugeShoes", "HugeShoeBox", "HugeWink", "HugeTied", "HugeLava", "HugeLavaL", "HugeErupt", "HugeGlob", "HugeSplash", "HugeEmber" }
+	"HugeScrawl", "HugeRain", "HugeDrop", "HugeSnort", "HugeBurst", "HugeBolt", "HugeCrown", "HugeHalo", "HugeGlint", "HugeScorch", "HugeShoes", "HugeShoeBox", "HugeWink", "HugeTied", "HugeLava", "HugeLavaL", "HugeErupt", "HugeGlob", "HugeSplash", "HugeEmber", "HugeWind", "HugeAchoo", "HugePoof", "HugeHic" }
 
 -- Easing ----------------------------------------------------------------------------------------------------------------------------------
 

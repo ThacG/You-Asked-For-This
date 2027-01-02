@@ -6,10 +6,10 @@ local Client = script.Parent.Parent
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
-local Fx = require(Client:WaitForChild("Fx"))
 local GearFx = require(Client:WaitForChild("GearFx"))
 local Huge = require(ReplicatedStorage:WaitForChild("Run"):WaitForChild("Huge"))
 local HugeArt = require(Client:WaitForChild("HugeArt"))
+local HugeFxWhale = require(Client:WaitForChild("HugeFxWhale"))
 local HugeThrow = require(Client:WaitForChild("HugeThrow"))
 local Poses = require(Client:WaitForChild("Poses"))
 local Sfx = require(Client:WaitForChild("Sfx"))
@@ -106,6 +106,7 @@ local function empty(own: any)
 end
 
 function SkyWhale.part(now: any)
+	HugeFxWhale.gone(now)
 	HugeThrow.clear(now.own.falls or {})
 	empty(now.own)
 end
@@ -137,6 +138,7 @@ function SkyWhale.draw(now: any, time: number, dt: number)
 		end
 		empty(own)
 		own.here = nil
+		HugeFxWhale.step(now, time, mode)
 		return
 	end
 	local goal, turn = part.Position, math.atan2(part.CFrame.LookVector.X, part.CFrame.LookVector.Z)
@@ -205,11 +207,6 @@ function SkyWhale.draw(now: any, time: number, dt: number)
 	-- What is on its way in
 	local mouth = part:GetAttribute("Mouth") :: Vector3?
 	if sucks and mouth then
-		if clock >= (own.dustAt or 0) then
-			own.dustAt = clock + 0.12
-			local angle = clock * 7
-			Fx.Step(mouth + V(math.cos(angle) * 7, 0, math.sin(angle) * 7), 0.5)
-		end
 		own.mouth = mouth
 	end
 	if clock >= now.nextAt and mode == "Swim" then
@@ -219,6 +216,7 @@ function SkyWhale.draw(now: any, time: number, dt: number)
 		now.nextAt = clock + 3.2
 		Sfx.at(body.Position, "WhaleHic", 0.7, 130, 1, CHANNEL)
 	end
+	HugeFxWhale.step(now, time, mode)
 end
 
 -- Up through the swirl, and then in their armchair with a view of the mill.
