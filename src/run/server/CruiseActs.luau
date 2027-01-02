@@ -812,6 +812,7 @@ return function(tools: any): { [string]: any }
 		end
 		local last = state.phase
 		state.phase, state.round = what, round
+		now.map.folder:SetAttribute("Leaning", if what == "Lean" then true else nil) -- for what likes it, see LootLife
 		local side = course(state, round)
 		if last == "Lean" and what ~= "Lean" then
 			unbar(now, state)

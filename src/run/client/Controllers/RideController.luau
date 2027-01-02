@@ -23,6 +23,7 @@ local GOLD, MINT, BULB, WATER = Color3.fromHex("FFC933"), Color3.fromHex("7FE0B8
 local COLD = Color3.fromHex("8A6A45") -- a bulb that is off: amber glass
 local SHOWN = 0.9 -- seconds a mark from the wheel stays without a new word from the server
 local BULBS = 8 -- lamps over the sign of every ride
+local SUNK = 9.6 -- studs a cardboard ghost waits below the floor
 local STAGGER = 5 -- studs a second that somebody dizzy is carried off
 local MUSIC = 12 -- seconds of one turn of the barrel organ
 
@@ -244,7 +245,7 @@ local function cups(plan: Rides.Plan, now: number, calm: boolean)
 	end
 end
 
-local function ghosts(plan: Rides.Plan, now: number, calm: boolean)
+local function ghosts(plan: Rides.Plan, now: number, calm: boolean, dt: number)
 	local ride, starts = Rides.find(plan, "Ghost"), get("GhostStarts")
 	local gone, since = get("GhostBroken") ~= nil, if starts then now - starts else 0
 	local cars = {}
@@ -269,7 +270,7 @@ local function ghosts(plan: Rides.Plan, now: number, calm: boolean)
 			near = near or (starts ~= nil and (at - stands.Position).Magnitude < Rides.Ghost.pops)
 		end
 		local before = popped[n] or 0
-		local up = before + ((if near then 1 else 0) - before) * 0.25
+		local up = before + ((if near then 1 else 0) - before) * (1 - math.exp(-17 * dt))
 		popped[n] = up
 		if near and before < 0.02 then
 			Sfx.at(stands.Position, "GhostHello", 0.7, 60, 0.9 + n * 0.05)
@@ -277,7 +278,7 @@ local function ghosts(plan: Rides.Plan, now: number, calm: boolean)
 			Sfx.at(stands.Position, "GhostFold", 0.4, 40)
 		end
 		local free = if real and n == which then math.min(1, (now - real) / 3) else 0 -- this one is not made of cardboard, and off it goes
-		put(`Spook{n}`, "CardboardGhost", if gone or (free >= 1) then nil else stands * CFrame.new(0, free * 9, 0) * CFrame.Angles(if calm then 0 else -math.pi / 2 * (1 - up), 0, 0))
+		put(`Spook{n}`, "CardboardGhost", if gone or (free >= 1) then nil else stands * CFrame.new(0, free * 9 - (if calm then 0 else SUNK * (1 - up)), 0) * CFrame.Angles(0, 0, if calm then 0 else math.sin(up * math.pi) * 0.12)) -- out of a slot in the floor, like a target at a fair
 	end
 end
 
@@ -762,7 +763,7 @@ local function enter(new: Instance)
 		wheel(plan, now)
 		flume(plan, now, calm)
 		cups(plan, now, calm)
-		ghosts(plan, now, calm)
+		ghosts(plan, now, calm, dt)
 		stalls(now, calm)
 		bell(plan, now)
 		swing(dt)

@@ -900,7 +900,7 @@ Typed as theme park, amusement park, rollercoaster, ferris wheel, fairground, wa
 | Bumper cars | Real steering. Whoever is bumped flies 20 studs, hunters too. They only run on their metal floor |
 | Log flume | Carries heavy things and people down to the gate, with a splash that leaves a slippery floor |
 | Teacups | Put a hunter's attention in them: whoever steps on while they turn walks in curls for 8 seconds |
-| Ghost train | A dark tunnel through the middle. Cardboard ghosts fold out at you. One of them is sometimes not cardboard |
+| Ghost train | A dark tunnel through the middle. Cardboard ghosts pop up out of the floor. One of them is sometimes not cardboard |
 
 **Prize stalls.** Three balls at a pyramid of tins. Knock it down and choose: a snack, a balloon for one high jump, or a plush bear that is taller than you. Hunters take the bear for a person, once.
 
@@ -946,7 +946,7 @@ Width, depth and height in studs. The file with the exact numbers and the solid 
 | GhostFront | 40 x 10 x 26 | 8,000 | 1 | Painted front, one way in and one way out, 15 wide each |
 | GhostHall | 40 x 40 x 18 | 3,000 | 1 | Hollow and dark, a wall in the middle. Open in front |
 | GhostCar | 6 x 8 x 5 | 3,000 | 2 | Moves. Two seats side by side |
-| CardboardGhost | 6 x 1 x 9 | 800 | 5 | Folds up from lying flat. **Hinge at its lower edge** |
+| CardboardGhost | 6 x 1 x 9 | 800 | 5 | Pops up out of a slot in the floor. **Stands on its lower edge** |
 | PrizeStall | 18 x 12 x 15 | 8,000 | 3 | Striped roof, shelves, a counter at 3.5. The tins stand on a board inside, at 4 |
 | GrandStall | 26 x 14 x 18 | 8,000 | 1 | The same in large, a gold frame for the main prize |
 | PrizeBell | 6 x 5 x 20 | 3,000 | 1 | High striker with the bell on top. The light that climbs comes from the game |
