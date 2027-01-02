@@ -59,6 +59,7 @@ local holes: { [Instance]: { part: BasePart, open: boolean, drops: number, jet: 
 local machines: { [BasePart]: Moving } = {}
 local light: { home: Instance, hang: CFrame, parts: { Moving } }? = nil
 local safe: { model: Model, pivot: CFrame, parts: { Moving }, rolls: boolean, door: number }? = nil
+local TRAY = 0.75 -- how big the dome is that somebody carries
 local trays: { [Player]: BasePart } = {}
 local water: BasePart?
 local sea: BasePart?
@@ -608,8 +609,23 @@ local function carried()
 			if not part then
 				part = Props.plain(Vector3.new(0.3, 2.8, 2.8), STEEL, Enum.PartType.Cylinder)
 				trays[player] = part
+				if Props.has("SilverDome") then -- the breakfast under its dome
+					part.Transparency = 1
+					for name, high in { SilverDome = 0, DomeLid = 0.4 } do
+						for _, piece in Props.make(name, TRAY, STEEL).pieces do
+							piece.part:SetAttribute("At", CFrame.new(0, high * TRAY, 0) * piece.at)
+							piece.part.Parent = part
+						end
+					end
+				end
 			end
-			(part :: BasePart).CFrame = root.CFrame * CFrame.new(0, 0.4, -2) * CFrame.Angles(0, 0, math.pi / 2)
+			local held = root.CFrame * CFrame.new(0, -1.1, -2)
+			part.CFrame = held * CFrame.Angles(0, 0, math.pi / 2)
+			for _, piece in part:GetChildren() do
+				if piece:IsA("BasePart") then
+					piece.CFrame = held * (piece:GetAttribute("At") :: CFrame)
+				end
+			end
 		elseif part then
 			part:Destroy()
 			trays[player] = nil
