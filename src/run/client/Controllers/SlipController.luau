@@ -30,7 +30,7 @@ local function slide(dt: number)
 	local character = Players.LocalPlayer.Character
 	local humanoid = character and character:FindFirstChildOfClass("Humanoid")
 	local root = character and character:FindFirstChild("HumanoidRootPart") :: BasePart?
-	if not map or not humanoid or not root or humanoid.Health <= 0 or humanoid.Sit or not (map:GetAttribute("Slippery") or TrickController.On("Ice", root.Position)) or inCapsule(root.Position) then
+	if not map or not humanoid or not root or humanoid.Health <= 0 or humanoid.Sit or not (map:GetAttribute("Slippery") or (Players.LocalPlayer:GetAttribute("Splashed") or 0) > workspace:GetServerTimeNow() or TrickController.On("Ice", root.Position)) or inCapsule(root.Position) then
 		drift, sliding = Vector3.zero, false
 		return
 	elseif not sliding then -- you arrive with the speed you had

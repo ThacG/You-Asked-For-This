@@ -279,6 +279,14 @@ Items.Places = {
 		{ trait = "Fragile", name = "Ostrich egg", value = 170, size = Vector3.new(1.2, 1.5, 1.2), color = hex("F2E8D0") },
 		{ trait = "Treasure", name = "The golden giraffe", value = 375, size = Vector3.new(0.9, 2, 1.1), color = hex("FFC933") },
 	},
+	ThemePark = {
+		{ trait = "Roll", name = "Coconut that never fell", value = 13, size = Vector3.new(1.3, 1.3, 1.3), color = hex("7A4E2E") },
+		{ trait = "Loud", name = "Little fairground organ", value = 27, size = Vector3.new(1.7, 1.7, 1), color = hex("B5342C") },
+		{ trait = "Glow", name = "Bulb star from the big wheel", value = 50, size = Vector3.new(1.7, 1.7, 0.6), color = hex("FFD36A") },
+		{ trait = "Heavy", name = "Bumper of a coaster car", value = 95, size = Vector3.new(2.6, 1.2, 1.3), color = hex("3F8FB5") },
+		{ trait = "Fragile", name = "Sugar glass carousel", value = 174, size = Vector3.new(1.5, 2, 1.5), color = hex("F0B4CC") },
+		{ trait = "Treasure", name = "The golden season ticket", value = 385, size = Vector3.new(1.8, 1.1, 0.3), color = hex("FFC933") },
+	},
 	Cruise = {
 		{ trait = "Roll", name = "Paper napkin swan", value = 14, size = Vector3.new(1.1, 1.3, 1.3), color = hex("F4F1E8") },
 		{ trait = "Loud", name = "Ship's dinner gong", value = 28, size = Vector3.new(1.6, 1.7, 0.6), color = hex("C99B3A") },

@@ -19,6 +19,7 @@ local Keys = require(Common:WaitForChild("Client"):WaitForChild("Keys"))
 local Moon = require(Run:WaitForChild("Moon"))
 local Obey = require(Client:WaitForChild("Obey"))
 local Pilot = require(Run:WaitForChild("Pilot"))
+local Rides = require(Run:WaitForChild("Rides"))
 local Published = require(Common:WaitForChild("Published"))
 local Sfx = require(Client:WaitForChild("Sfx"))
 local Tractor = require(Run:WaitForChild("Tractor"))
@@ -31,7 +32,7 @@ local me = Players.LocalPlayer
 local HALF = CFrame.Angles(0, math.pi, 0)
 local DEAD = 0.12 -- of a stick, before it counts
 local EYES = 0.3 -- seconds after climbing on in which the view turns to the front
-local MOTOR = { Rover = "RoverMotor", Tractor = "TractorMotor" } :: { [string]: string } -- loops that are still missing. Until then CarPass stands in
+local MOTOR = { Rover = "RoverMotor", Tractor = "TractorMotor", Bumper = "BumperHum" } :: { [string]: string } -- loops that are still missing. Until then CarPass stands in
 
 type Ground = { high: number?, nose: Vector3, left: Vector3, rise: number, last: number? }
 type Piece = { part: BasePart, at: CFrame, bed: boolean }
@@ -172,7 +173,7 @@ local function meet(model: Instance)
 		return
 	end
 	local seats = {}
-	for i = 1, #(if id == "Tractor" then Tractor.Seats else Moon.Seats) do
+	for i = 1, #(row.seats or (if id == "Tractor" then Tractor.Seats else Moon.Seats)) do
 		local seat = model:WaitForChild(`Seat{i}`, 10)
 		if not seat then
 			return
@@ -247,7 +248,7 @@ end
 
 local function wall(one: One, way: number, dt: number): (boolean, boolean) -- on its left, on its right
 	local pilot, row = one.pilot, one.row
-	if not pilot or not one.shown or (way < 0 and one.bed) then
+	if not pilot or not one.shown or (way < 0 and one.bed) or one.id == "Bumper" then -- bumper cars only know the edge of their floor
 		return false, false
 	end
 	local rig = pilot.rig
@@ -286,7 +287,7 @@ local function board(now: number)
 	local id, drives = Vehicles.of(me:GetAttribute("Ride"))
 	local found: One? = nil
 	for _, one in all do
-		if id and one.id == id then
+		if id and one.id == id and (id ~= "Bumper" or one.model:GetAttribute("Driver") == me.UserId) then -- of some there are several
 			found = one
 		end
 	end
@@ -307,7 +308,7 @@ local function board(now: number)
 		climbedAt = now
 	end
 	local rover = (found or was) :: One
-	local prompt = rover.body:FindFirstChild("Ride") -- the prompts of the tractor belong to FarmController
+	local prompt = if rover.id == "Bumper" then nil else rover.body:FindFirstChild("Ride") -- the prompts of the tractor belong to FarmController, those of bumper cars to the server
 	if prompt and prompt:IsA("ProximityPrompt") then
 		prompt.Enabled = found == nil
 	end
@@ -387,6 +388,9 @@ local function draw(one: One, now: number, dt: number)
 	local new: Pilot.Shown
 	if pilot then
 		local side, gas = wish()
+		if one.id == "Bumper" and not one.model:GetAttribute("Power") then
+			side, gas = 0, 0
+		end
 		local send = Pilot.step(pilot, now, dt, side, gas, function(way)
 			return wall(one, way, dt)
 		end)
@@ -395,6 +399,10 @@ local function draw(one: One, now: number, dt: number)
 			steer:FireServer(side, gas, send)
 		end
 		local rig = pilot.rig
+		local hall, out = one.model:GetAttribute("Hall") :: Vector3?, one.model:GetAttribute("HallOut") :: Vector3?
+		if hall and out and Rides.kerb({ x = hall.X, z = hall.Z, outX = out.X, outZ = out.Z }, rig) then -- it stays on its metal floor, as on the server
+			rig.speed *= 0.5
+		end
 		new = { x = rig.x, z = rig.z, yaw = rig.yaw, speed = rig.speed, wheel = rig.wheel, bend = rig.tyaw or 0 }
 		if one.slip ~= pilot.slip then -- it has just been taken over, a little ahead of what was seen until now
 			one.slip = pilot.slip
@@ -458,7 +466,7 @@ local function draw(one: One, now: number, dt: number)
 		wheel.part.CFrame = base * CFrame.new(wheel.at) * CFrame.Angles(0, if wheel.steers then -lock else 0, 0) * wheel.face * CFrame.Angles(wheel.way * wheel.turned, 0, 0) * wheel.centre
 	end
 	for i, seat in one.seats do -- whoever sits there is welded to it and comes along
-		local spot = if one.id == "Tractor" then Tractor.Seats[i] else Moon.Seats[i]
+		local spot = if row.seats then row.seats[i] elseif one.id == "Tractor" then Tractor.Seats[i] else Moon.Seats[i]
 		seat.CFrame = (if one.bed and i > 1 then bed else body) * CFrame.new(spot[1], spot[2], spot[3]) * HALF
 	end
 
@@ -481,10 +489,10 @@ local function draw(one: One, now: number, dt: number)
 		for _, player in Players:GetPlayers() do
 			driven = driven or player:GetAttribute("Ride") == row.drive
 		end
-		one.driven = driven
+		one.driven = if one.id == "Bumper" then one.model:GetAttribute("Driver") ~= nil else driven
 	end
 	sounds(one, now, body.Position + Vector3.yAxis * 3, new.speed)
-	if math.abs(new.speed) > 3 and now > one.puffAt then
+	if one.id ~= "Bumper" and math.abs(new.speed) > 3 and now > one.puffAt then
 		one.puffAt = now + (if calm or not Obey.look().extras then 0.6 else 0.2)
 		for _, side in { -0.75, 0.75 } do
 			Fx.Step((base * CFrame.new(side * row.half, 0.3, -row.long * 0.7 * math.sign(new.speed))).Position, 0.2 + 0.25 * math.abs(new.speed) / row.top)

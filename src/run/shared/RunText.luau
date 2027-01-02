@@ -12,7 +12,7 @@ function RunText.clock(seconds: number): string
 end
 
 -- What things are called on screens and paper, when that is not their id.
-RunText.Names = { Backrooms = "Back office", Station = "Space station", IceCream = "Ice cream", NestEgg = "Egg", ToyCar = "Toy car", LuckyBlock = "Lucky block", TrafficLight = "Traffic light", GiantCrab = "Giant crab", TreasureMap = "Treasure map", RobotDog = "Robot dog", HauntedHouse = "Haunted house", Colossus = "Stone colossus", Flytrap = "Hungry plant", Jellyfish = "Sky jellyfish", Centipede = "Giant centipede", SkyWhale = "Sky whale", WalkingVolcano = "Walking volcano" } :: { [string]: string }
+RunText.Names = { ThemePark = "Theme park", Backrooms = "Back office", Station = "Space station", IceCream = "Ice cream", NestEgg = "Egg", ToyCar = "Toy car", LuckyBlock = "Lucky block", TrafficLight = "Traffic light", GiantCrab = "Giant crab", TreasureMap = "Treasure map", RobotDog = "Robot dog", HauntedHouse = "Haunted house", Colossus = "Stone colossus", Flytrap = "Hungry plant", Jellyfish = "Sky jellyfish", Centipede = "Giant centipede", SkyWhale = "Sky whale", WalkingVolcano = "Walking volcano" } :: { [string]: string }
 RunText.Other = nil :: { [string]: string }? -- what this one contract calls them instead, from sheet.extra
 function RunText.name(id: string): string
 	return (RunText.Other and RunText.Other[id]) or RunText.Names[id] or id
@@ -592,6 +592,43 @@ RunText.Notices = {
 	PoolDiver = { "NEW RECORD", "Yellow: the best thing under water.", "good" },
 	PoolKey = { "NUMBER 74", "One locker in this building fits.", "good" },
 	PoolLocker = { "STILL PACKED", "Somebody left in a hurry in 1974.", "good" },
+	-- The theme park, see RideActs
+	RideOn = { "%s", "It runs for 40 seconds. Hunters hear the music.", "good" },
+	RideOut = { "POWER IS SHORT", "The oldest ride went dark for this one.", "warn" },
+	RideBusy = { "STILL RUNNING", "It stops by itself.", "info" },
+	RideBroken = { "OUT OF ORDER", "Somebody big was here.", "warn" },
+	RideBroke = { "%s", "Out of order. For good.", "warn" },
+	RideDark = { "NO POWER", "Pull the yellow lever first.", "info" },
+	RideSmall = { "TOO SHORT", "The bear is sorry. You have to be this tall.", "warn" },
+	RideFull = { "ALL SEATS TAKEN", "The next one comes soon.", "info" },
+	RideHeavy = { "ARMS FULL", "Too big for a seat. The log takes it.", "warn" },
+	RideCoaster = { "SIT TIGHT", "Sneak under the sign, or lose what you hold.", "info" },
+	RideLost = { "HEADS DOWN", "What you held lies down there.", "warn" },
+	RideFlash = { "SMILE", "The flash blinds whatever hunts below.", "good" },
+	RideWheel = { "GOING UP", "From the top you see everybody.", "info" },
+	RideView = { "THE WHOLE PARK", "Yellow: the target. Red: what hunts you.", "good" },
+	RideHeld = { "HELD AT THE TOP", "The wheel waits 20 seconds, then it turns on.", "info" },
+	RideBumpers = { "YOUR CAR", "Steer as you walk. Jump to get off.", "info" },
+	RideFlume = { "ALL ABOARD", "It lands by the gate, and it splashes.", "info" },
+	RideSplash = { "SPLASH", "The floor down there is slippery now.", "info" },
+	RideDizzy = { "WHICH WAY", "The floor has stopped. You have not.", "warn" },
+	RideGhost = { "IN THE DARK", "Nothing finds you in the ghost train.", "info" },
+	RideGhostGift = { "NOT CARDBOARD", "It gave you something. Say thank you.", "good" },
+	RideTorn = { "RIBBON TORN", "That queue stops nobody any more.", "warn" },
+	RideTins = { "%s OF 3", "Throw while the tins are in the middle.", "info" },
+	RideMissed = { "SO CLOSE", "Three new balls in a moment.", "info" },
+	RideEmpty = { "SOLD OUT", "This stall has nothing left.", "info" },
+	RideSnack = { "FREE SNACK", "You are quicker for 20 seconds.", "good" },
+	RideBalloon = { "A BALLOON", "Your next jump goes very high.", "good" },
+	RideBear = { "A PLUSH BEAR", "It sits on your back. Hunters fall for it once.", "good" },
+	RideBearGone = { "THEY TOOK THE BEAR", "Run. It only works once.", "good" },
+	RideBell = { "ONE RANG", "Everybody has to hit it within 3 seconds.", "info" },
+	RideBellSolo = { "TOO LOW", "Hit it while the light is at the top.", "info" },
+	RidePrize = { "MAIN PRIZE", "For once the game was honest.", "good" },
+	ParkLostNot = { "NOT YOU", "They asked for the smallest: %s.", "info" },
+	ParkPush = { "IT MOVES", "Push on. Two of you are quicker.", "info" },
+	ParkThirteen = { "CAR THIRTEEN", "It hangs on the train now. Ride it alone.", "good" },
+	ParkCompany = { "SOMEBODY SAT HERE", "The seat beside you is not empty.", "good" },
 	-- The zoo, see ZooActs
 	ZooHands = { "HANDS FULL", "A bucket takes both of them.", "warn" },
 	ZooBucketFruit = { "A BUCKET OF FRUIT", "For the hippo, the meerkats or the monkeys.", "info" },
@@ -1064,6 +1101,7 @@ RunText.PlaceTips = {
 	Pool = { "Push heavy things into the water. They float.", "All canals lead to the capsule.", "Red bell? Jump against a column. Hold on.", "Wet feet leave prints. Towels dry them.", "Run into a slide and you fly at the end.", "Two people pull the plug in three seconds.", "The whistle stops everything in the water.", "Twenty seconds of sauna make you quick.", "Nobody in the water sees who rides the duck." },
 	Jungle = { "Jump at a vine. Jump again to let go.", "Hold forward on a vine. You fly further.", "Eight planks, eight crossings. Count them.", "The fallen trunk never breaks.", "Platforms in the trees are safe. For a while.", "Lay something as heavy on the temple plate.", "Throw the plant a snack. It polishes.", "Sneak past the parrots." },
 	Zoo = { "Shut a gate behind a hunter. It is caught.", "Every enclosure has a door for staff.", "Feed the animals. They return the favour.", "The train stops for nobody.", "Meerkats point at what hunts you.", "Stand on the giraffe. Look around.", "The lion sleeps. Be loud only once.", "Two levers? Hang a bucket on one." },
+	ThemePark = { "Hunters are polite. They walk the whole queue.", "Sneak under the ribbons. Never run through.", "A yellow lever wakes a ride for 40 seconds.", "Only two rides have power at once.", "Duck when the coaster says HEADS DOWN.", "The log carries heavy things to the gate.", "See everybody from the top of the big wheel.", "Win a bear. Hunters take it for you, once.", "Main prize? Hit the bell all at once." },
 	Cruise = { "Arrow on a brass plate? Things slide there.", "A rail holds you. So does crouching.", "The wheel on the bridge turns the next swell.", "Steer, and the heavy things come home.", "Pull the horn. Nobody hears you for a while.", "Jump on the chandelier when it comes close.", "Two pumps keep the hold dry.", "Lift a silver dome. Be ready to run.", "Crouch among the towel swans.", "The safe opens on its brass mark." },
 	Moon = { "Monsters follow your footprints.", "Outside, no monster can hear you.", "Sneak: your prints are far apart.", "A big jump leaves a gap in the trail.", "The rover sweeps prints away.", "Red lamps? Get under a roof." },
 	Volcano = { "The lava climbs with the clock.", "The best things lie at the bottom.", "Turn a pump: the lava waits a while.", "Tip a barrel into a stream to cross it.", "Steam vents lift you one step up.", "The lift takes two, or one heavy thing." },

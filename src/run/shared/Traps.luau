@@ -32,6 +32,7 @@ Traps.Puddle = {
 	Underwater = { "SEAWEED", "2F6B44" }, Volcano = { "HOT TAR", "3A2620" },
 	Jungle = { "MUD HOLE", "5A3E22" }, Pool = { "WET TILES", "8FD3D6" },
 	Zoo = { "BANANA SKINS", "E8C83C" },
+	ThemePark = { "LOOSE RIBBONS", "C0392B" },
 	Cruise = { "LOOSE CARPET", "7A2436" },
 } :: { [string]: { string } }
 

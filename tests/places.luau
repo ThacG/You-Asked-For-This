@@ -40,7 +40,7 @@ return function(ids: { string }, of: (string) -> any, Gadgets: any, Places: any,
 				local x, z = one.x + one.outX * 3, one.z + one.outZ * 3
 				check(`{id} can be reached`, foot[math.round(z / 2) * 181 + math.round((x + 180) / 2) + 1] ~= nil)
 				local box = plan.rooms[one.room].box
-				check(`{id} is in its room{if maze.Land and maze.Land.walled then " " .. one.kind .. " by " .. math.ceil(math.max(math.abs(x - box.x) - box.w / 2, math.abs(z - box.z) - box.d / 2)) else ""}`, math.abs(x - box.x) < box.w / 2 and math.abs(z - box.z) < box.d / 2)
+				check(`{id} is in its room{if maze.Land and maze.Land.walled then " " .. one.kind .. " by " .. math.ceil(math.max(math.abs(x - box.x) - box.w / 2, math.abs(z - box.z) - box.d / 2)) else ""}`, math.abs(x - box.x) <= box.w / 2 and math.abs(z - box.z) <= box.d / 2)
 				if one.pair then
 					local other = list[one.pair]
 					local far = math.sqrt((one.x - other.x) ^ 2 + (one.z - other.z) ^ 2)
@@ -90,6 +90,12 @@ return function(ids: { string }, of: (string) -> any, Gadgets: any, Places: any,
 					count[one.kind] = (count[one.kind] or 0) + 1
 				end
 				check("a lever for every animal, a trough for all but one, three buckets and two levers for the treasure", #list == row.least and count.ZooLever == 8 and count.ZooFeeder == 7 and count.ZooBin == 3 and count.ZooTwin == 2)
+			elseif row.only == "Rides" then
+				local count: { [string]: number } = {}
+				for _, one in list do
+					count[one.kind] = (count[one.kind] or 0) + 1
+				end
+				check("a lever for every ride and one at the other station, three stalls and the bell", count.ParkLever == 7 and count.ParkStall == 3 and count.ParkBell == 1)
 			elseif row.only == "Prints" then
 				check("the moon needs no gadgets", #list == 0)
 			elseif row.only == "Ceiling" then

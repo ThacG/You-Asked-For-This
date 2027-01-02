@@ -19,6 +19,7 @@ Difficulty.List = {
 		Jungle = 6,
 		Zoo = 4,
 		Cruise = 6,
+		ThemePark = 5,
 	},
 	-- How hard it is to get away from, and what being caught costs. In its usual size.
 	Monster = {

@@ -365,6 +365,11 @@ end
 
 -- The levers of the zoo: the same lamp and jolt, and the big ones of the treasure say whether something holds them.
 gadgets.ZooLever = gadgets.Lever
+-- The theme park: a lamp on everything that can be used, RideController does the rest.
+function gadgets.ParkLever(part)
+	lamp(part, Color3.fromHex("FFCA38"), 10, 0.7)
+end
+gadgets.ParkStall, gadgets.ParkBell = gadgets.ParkLever, gadgets.ParkLever
 function gadgets.ZooTwin(part)
 	local light = lamp(part, Color3.fromHex("FFCA38"), 11, 0.9)
 	changed(part, "Down", function()

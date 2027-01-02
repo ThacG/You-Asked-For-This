@@ -6,6 +6,7 @@ local Canals = require(script.Parent.Canals)
 local Conveyors = require(script.Parent.Conveyors)
 local Layout = require(script.Parent.Parent.Shop.Layout)
 local Pool = require(game:GetService("ReplicatedStorage").Run.Pool)
+local Rides = require(game:GetService("ReplicatedStorage").Run.Rides)
 local Zoo = require(game:GetService("ReplicatedStorage").Run.Zoo)
 local Themes = require(script.Parent.Themes)
 
@@ -1143,6 +1144,7 @@ local function populate(plan: Plan, random: Random, foot: { [number]: number }, 
 		end
 	end
 	local zoo = (plan :: any).zoo :: Zoo.Park?
+	local fun = (plan :: any).rides :: Rides.Plan?
 	local spots: { Spot } = {}
 	local farthest = 0
 	for _, room in plan.rooms do
@@ -1165,7 +1167,7 @@ local function populate(plan: Plan, random: Random, foot: { [number]: number }, 
 				for _ = 1, if firm then 120 else 24 do -- belts leave less free floor
 					local x, z = left + random:NextInteger(2, 18) * STEP, top + random:NextInteger(2, 18) * STEP
 					local walk = foot[point(x, z)]
-					if not walk or (plan.corn and plan.corn.at(x, z)) or ((plan :: any).pool and Pool.near((plan :: any).pool, x, z, 2)) or (zoo and Zoo.off(zoo, x, z, 1)) then -- nobody would find it in there, or a train would
+					if not walk or (plan.corn and plan.corn.at(x, z)) or ((plan :: any).pool and Pool.near((plan :: any).pool, x, z, 2)) or (zoo and Zoo.off(zoo, x, z, 1)) or (fun and Rides.off(fun, x, z, 1)) then -- nobody would find it in there, or a train would
 						continue
 					end
 					local spot = { x = x, z = z, room = room.id, walk = walk }
@@ -1198,7 +1200,7 @@ local function populate(plan: Plan, random: Random, foot: { [number]: number }, 
 		if plan.rooms[spot.room].wide and away >= 160 then
 			table.insert(homes, spot)
 		end
-		if hunter[point(spot.x, spot.z)] and away >= Maze.Safe and not (zoo and Zoo.pen(zoo, spot.x, spot.z)) then
+		if hunter[point(spot.x, spot.z)] and away >= Maze.Safe and not (zoo and Zoo.pen(zoo, spot.x, spot.z)) and not (fun and Rides.off(fun, spot.x, spot.z, 4)) then
 			table.insert(dens, spot)
 		end
 	end

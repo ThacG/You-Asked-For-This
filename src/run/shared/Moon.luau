@@ -267,8 +267,8 @@ local function graze(rover: Rover, dt: number, steer: number, solid: Solid): boo
 end
 
 -- One moment of driving. steer: -1 left to 1 right. gas: -1 back to 1 ahead. Says what it did: "Still", "Drive" or "Bump".
-function Moon.drive(rover: Rover, dt: number, steer: number, gas: number, solid: Solid): string
-	local row = Vehicles.List.Rover
+function Moon.drive(rover: Rover, dt: number, steer: number, gas: number, solid: Solid, other: Vehicles.Row?): string -- other: something else that drives by the same rules
+	local row = other or Vehicles.List.Rover
 	rover.wheel = Vehicles.wheel(rover.wheel, steer, dt)
 	rover.speed = Vehicles.pace(row, rover.speed, gas, dt)
 	if gas == 0 and math.abs(rover.speed) < 0.2 then

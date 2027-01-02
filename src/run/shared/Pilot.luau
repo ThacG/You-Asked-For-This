@@ -55,7 +55,7 @@ function Pilot.step(pilot: Pilot, now: number, dt: number, steer: number, gas: n
 		side, try = math.sign(stop), math.abs(stop) - 1
 	end
 	if side ~= 0 then
-		rig.wheel, rig.speed = Vehicles.wheel(rig.wheel, steer, dt), Vehicles.pace(Vehicles.List.Rover, rig.speed, gas, dt)
+		rig.wheel, rig.speed = Vehicles.wheel(rig.wheel, steer, dt), Vehicles.pace(Vehicles.List[pilot.id], rig.speed, gas, dt)
 		Vehicles.graze(rig, side, dt, try)
 	elseif held or left or right then
 		rig.speed, rig.wheel = 0, Vehicles.wheel(rig.wheel, steer, dt)
@@ -70,7 +70,7 @@ function Pilot.step(pilot: Pilot, now: number, dt: number, steer: number, gas: n
 		end
 		Tractor.step(rig, dt, steer, gas, nothing, nothing)
 	else
-		Moon.drive(rig, dt, steer, gas, nothing)
+		Moon.drive(rig, dt, steer, gas, nothing, Vehicles.List[pilot.id])
 	end
 	Vehicles.note(pilot.track, now, spot(pilot))
 	local since = now - pilot.sentAt

@@ -6,8 +6,8 @@ take the name out here, upload, and run gate.py check."""
 import re
 
 # Every place with a set of models of its own, and the name of that set. HELD are the ones that are not finished.
-BOOKS = {"City": "Town", "Graveyard": "Graveyard", "Cavern": "Cavern", "Farm": "Farm", "Museum": "Museum", "Castle": "Keep", "Arctic": "Arctic", "Circus": "Fair", "Hotel": "Hotel", "Candyland": "Candy", "Volcano": "Volcano", "Underwater": "Underwater", "Moon": "Moon", "Airport": "Airport", "Jungle": "Jungle", "Pool": "Pool", "Zoo": "Zoo", "Cruise": "Cruise"}
-HELD: tuple[str, ...] = ("Zoo", "Cruise")
+BOOKS = {"City": "Town", "Graveyard": "Graveyard", "Cavern": "Cavern", "Farm": "Farm", "Museum": "Museum", "Castle": "Keep", "Arctic": "Arctic", "Circus": "Fair", "Hotel": "Hotel", "Candyland": "Candy", "Volcano": "Volcano", "Underwater": "Underwater", "Moon": "Moon", "Airport": "Airport", "Jungle": "Jungle", "Pool": "Pool", "Zoo": "Zoo", "Cruise": "Cruise", "ThemePark": "ThemePark"}
+HELD: tuple[str, ...] = ("Zoo", "Cruise", "ThemePark")
 PLACES = {p: BOOKS[p] for p in HELD}
 MONSTERS: list[str] = ["Sandworm", "Cyclops", "HauntedHouse", "Colossus", "Flytrap", "Hydra", "Jellyfish", "Centipede", "SkyWhale", "WalkingVolcano"]
 OBJECTIVES: list[str] = []

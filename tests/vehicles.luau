@@ -191,7 +191,7 @@ return function(run: any): string
 								local done = Tractor.step(rig, theirs.beat, theirs.steer, theirs.gas, solid, never)
 								stop = if done == "Bump" then math.sign(if was ~= 0 then was else theirs.gas) else 0
 							else
-								Moon.drive(rig, theirs.beat, theirs.steer, theirs.gas, solid)
+								Moon.drive(rig, theirs.beat, theirs.steer, theirs.gas, solid, Vehicles.List[id])
 								stop = rig.stop
 							end
 							table.insert(down, { at = t + line.lag + dice:NextNumber() * 0.015, text = Vehicles.pack({ t = t, x = rig.x, z = rig.z, yaw = rig.yaw, speed = rig.speed, wheel = rig.wheel, ack = theirs.ack, held = theirs.time - theirs.ackAt, stop = stop, bend = rig.tyaw or 0, high = 0 }) })

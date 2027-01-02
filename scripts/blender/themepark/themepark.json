@@ -1,0 +1,1120 @@
+{
+ "BigWheel": {
+  "size": [
+   52.0,
+   16.0,
+   56.0
+  ],
+  "solid": [
+   [
+    -15,
+    6.5,
+    13.5,
+    3,
+    3,
+    27
+   ],
+   [
+    -15,
+    -6.5,
+    13.5,
+    3,
+    3,
+    27
+   ],
+   [
+    15,
+    6.5,
+    13.5,
+    3,
+    3,
+    27
+   ],
+   [
+    15,
+    -6.5,
+    13.5,
+    3,
+    3,
+    27
+   ],
+   [
+    0,
+    0,
+    29.0,
+    4,
+    15,
+    4
+   ]
+  ],
+  "weight": "Fixed",
+  "material": "Metal",
+  "colour": "C9483E",
+  "hides": false,
+  "square": true
+ },
+ "WheelRing": {
+  "size": [
+   52.0,
+   4.0,
+   52.0
+  ],
+  "solid": [
+   [
+    0,
+    0,
+    26.0,
+    52.0,
+    4.0,
+    52.0
+   ]
+  ],
+  "weight": "Fixed",
+  "material": "Metal",
+  "colour": "E8B24A",
+  "hides": false
+ },
+ "WheelCabin": {
+  "size": [
+   6.0,
+   6.0,
+   7.0
+  ],
+  "solid": [
+   [
+    0,
+    0,
+    3.5,
+    6.0,
+    6.0,
+    7.0
+   ]
+  ],
+  "weight": "Fixed",
+  "material": "Metal",
+  "colour": "3F8FB5",
+  "hides": false
+ },
+ "ParkGate": {
+  "size": [
+   40.0,
+   6.0,
+   24.0
+  ],
+  "solid": [
+   [
+    -17,
+    0,
+    12.0,
+    6,
+    6,
+    24
+   ],
+   [
+    17,
+    0,
+    12.0,
+    6,
+    6,
+    24
+   ],
+   [
+    -12,
+    0,
+    2.0,
+    3,
+    5,
+    4
+   ],
+   [
+    12,
+    0,
+    2.0,
+    3,
+    5,
+    4
+   ],
+   [
+    0,
+    0,
+    20.5,
+    28,
+    3,
+    7
+   ]
+  ],
+  "weight": "Fixed",
+  "material": "Wood",
+  "colour": "B5342C",
+  "hides": false
+ },
+ "RideStation": {
+  "size": [
+   30.0,
+   18.0,
+   15.0
+  ],
+  "solid": [
+   [
+    -14,
+    8,
+    6.5,
+    2,
+    2,
+    13
+   ],
+   [
+    -14,
+    -8,
+    6.5,
+    2,
+    2,
+    13
+   ],
+   [
+    14,
+    8,
+    6.5,
+    2,
+    2,
+    13
+   ],
+   [
+    14,
+    -8,
+    6.5,
+    2,
+    2,
+    13
+   ],
+   [
+    10.5,
+    -5,
+    4.5,
+    5,
+    4,
+    9
+   ],
+   [
+    0,
+    0,
+    14.0,
+    30,
+    18,
+    2
+   ]
+  ],
+  "weight": "Fixed",
+  "material": "Wood",
+  "colour": "B5342C",
+  "hides": false
+ },
+ "CoasterTrain": {
+  "size": [
+   7.0,
+   11.0,
+   6.0
+  ],
+  "solid": [
+   [
+    0,
+    0,
+    3.0,
+    7.0,
+    11.0,
+    6.0
+   ]
+  ],
+  "weight": "Fixed",
+  "material": "Metal",
+  "colour": "C9483E",
+  "hides": false
+ },
+ "CoasterTrack": {
+  "size": [
+   8.0,
+   6.0,
+   3.0
+  ],
+  "solid": [
+   [
+    0,
+    0,
+    1.5,
+    8.0,
+    6.0,
+    3.0
+   ]
+  ],
+  "weight": "Fixed",
+  "material": "Metal",
+  "colour": "C9483E",
+  "hides": false
+ },
+ "CoasterPost": {
+  "size": [
+   4.0,
+   4.0,
+   14.0
+  ],
+  "solid": [
+   [
+    0,
+    0,
+    7.0,
+    4,
+    4,
+    14
+   ]
+  ],
+  "weight": "Fixed",
+  "material": "Metal",
+  "colour": "E8E2D2",
+  "hides": false
+ },
+ "CoasterFrame": {
+  "size": [
+   4.0,
+   4.0,
+   8.0
+  ],
+  "solid": [
+   [
+    0,
+    0,
+    4.0,
+    4.0,
+    4.0,
+    8.0
+   ]
+  ],
+  "weight": "Fixed",
+  "material": "Metal",
+  "colour": "E8E2D2",
+  "hides": false
+ },
+ "CoasterSkirt": {
+  "size": [
+   8.0,
+   10.0,
+   3.0
+  ],
+  "solid": [
+   [
+    0,
+    0,
+    1.5,
+    8,
+    10,
+    3
+   ]
+  ],
+  "weight": "Fixed",
+  "material": "Wood",
+  "colour": "7A4B34",
+  "hides": false
+ },
+ "LowArch": {
+  "size": [
+   16.0,
+   3.0,
+   12.0
+  ],
+  "solid": [
+   [
+    0,
+    0,
+    6.0,
+    16.0,
+    3.0,
+    12.0
+   ]
+  ],
+  "weight": "Fixed",
+  "material": "Wood",
+  "colour": "E8B24A",
+  "hides": false
+ },
+ "BumperHall": {
+  "size": [
+   56.0,
+   44.0,
+   18.0
+  ],
+  "solid": [
+   [
+    -26.5,
+    20.5,
+    8.0,
+    3,
+    3,
+    16
+   ],
+   [
+    -26.5,
+    -20.5,
+    8.0,
+    3,
+    3,
+    16
+   ],
+   [
+    26.5,
+    20.5,
+    8.0,
+    3,
+    3,
+    16
+   ],
+   [
+    26.5,
+    -20.5,
+    8.0,
+    3,
+    3,
+    16
+   ],
+   [
+    0,
+    0,
+    17.0,
+    56,
+    44,
+    2
+   ],
+   [
+    -16.5,
+    21,
+    1.25,
+    17,
+    1,
+    2.5
+   ],
+   [
+    -16.5,
+    -21,
+    1.25,
+    17,
+    1,
+    2.5
+   ],
+   [
+    16.5,
+    21,
+    1.25,
+    17,
+    1,
+    2.5
+   ],
+   [
+    16.5,
+    -21,
+    1.25,
+    17,
+    1,
+    2.5
+   ],
+   [
+    -27,
+    13,
+    1.25,
+    1,
+    12,
+    2.5
+   ],
+   [
+    -27,
+    -13,
+    1.25,
+    1,
+    12,
+    2.5
+   ],
+   [
+    27,
+    13,
+    1.25,
+    1,
+    12,
+    2.5
+   ],
+   [
+    27,
+    -13,
+    1.25,
+    1,
+    12,
+    2.5
+   ]
+  ],
+  "weight": "Fixed",
+  "material": "Metal",
+  "colour": "2F6E7A",
+  "hides": false,
+  "square": true
+ },
+ "BumperCar": {
+  "size": [
+   6.0,
+   8.0,
+   6.0
+  ],
+  "solid": [
+   [
+    0,
+    0,
+    3.0,
+    6.0,
+    8.0,
+    6.0
+   ]
+  ],
+  "weight": "Firm",
+  "material": "Metal",
+  "colour": "E8B24A",
+  "hides": false
+ },
+ "FlumeLog": {
+  "size": [
+   6.0,
+   13.0,
+   5.0
+  ],
+  "solid": [
+   [
+    0,
+    0,
+    2.5,
+    6.0,
+    13.0,
+    5.0
+   ]
+  ],
+  "weight": "Firm",
+  "material": "Wood",
+  "colour": "8A5A34",
+  "hides": false
+ },
+ "FlumeTrough": {
+  "size": [
+   8.0,
+   12.0,
+   5.0
+  ],
+  "solid": [
+   [
+    0,
+    0,
+    2.5,
+    8.0,
+    12.0,
+    5.0
+   ]
+  ],
+  "weight": "Fixed",
+  "material": "Wood",
+  "colour": "7A4B34",
+  "hides": false
+ },
+ "FlumeBase": {
+  "size": [
+   10.0,
+   12.0,
+   3.0
+  ],
+  "solid": [
+   [
+    0,
+    0,
+    1.5,
+    10,
+    12,
+    3
+   ]
+  ],
+  "weight": "Fixed",
+  "material": "Wood",
+  "colour": "6B4630",
+  "hides": false
+ },
+ "FlumeRock": {
+  "size": [
+   10.0,
+   24.0,
+   14.0
+  ],
+  "solid": [
+   [
+    0,
+    0,
+    7.0,
+    10,
+    24,
+    14
+   ]
+  ],
+  "weight": "Fixed",
+  "material": "Stone",
+  "colour": "7D7A74",
+  "hides": false
+ },
+ "FlumePool": {
+  "size": [
+   18.0,
+   24.0,
+   3.0
+  ],
+  "solid": [
+   [
+    0,
+    0,
+    1.2,
+    18,
+    24,
+    2.4
+   ]
+  ],
+  "weight": "Fixed",
+  "material": "Stone",
+  "colour": "8E8C88",
+  "hides": false
+ },
+ "TeacupRide": {
+  "size": [
+   34.0,
+   34.0,
+   9.0
+  ],
+  "solid": [
+   [
+    0,
+    0,
+    4.5,
+    7,
+    7,
+    9
+   ],
+   [
+    -9,
+    9,
+    1.7,
+    6,
+    6,
+    3.4
+   ],
+   [
+    -9,
+    -9,
+    1.7,
+    6,
+    6,
+    3.4
+   ],
+   [
+    9,
+    9,
+    1.7,
+    6,
+    6,
+    3.4
+   ],
+   [
+    9,
+    -9,
+    1.7,
+    6,
+    6,
+    3.4
+   ]
+  ],
+  "weight": "Fixed",
+  "material": "Wood",
+  "colour": "E6C9A8",
+  "hides": false
+ },
+ "TeaCup": {
+  "size": [
+   6.0,
+   6.0,
+   4.0
+  ],
+  "solid": [
+   [
+    0,
+    0,
+    2.0,
+    6.0,
+    6.0,
+    4.0
+   ]
+  ],
+  "weight": "Firm",
+  "material": "Wood",
+  "colour": "F1E6D2",
+  "hides": false
+ },
+ "CupPlate": {
+  "size": [
+   33.0,
+   33.0,
+   0.3
+  ],
+  "solid": [
+   [
+    0,
+    0,
+    0.15,
+    33.0,
+    33.0,
+    0.3
+   ]
+  ],
+  "weight": "Fixed",
+  "material": "Wood",
+  "colour": "D98C6A",
+  "hides": false
+ },
+ "GhostFront": {
+  "size": [
+   40.0,
+   10.0,
+   26.0
+  ],
+  "solid": [
+   [
+    -18.5,
+    0,
+    8.0,
+    3,
+    10,
+    16
+   ],
+   [
+    18.5,
+    0,
+    8.0,
+    3,
+    10,
+    16
+   ],
+   [
+    0,
+    0,
+    8.0,
+    3,
+    10,
+    16
+   ],
+   [
+    0,
+    0,
+    21.0,
+    40,
+    8,
+    10
+   ]
+  ],
+  "weight": "Fixed",
+  "material": "Wood",
+  "colour": "4A3E5C",
+  "hides": false
+ },
+ "GhostHall": {
+  "size": [
+   40.0,
+   40.0,
+   18.0
+  ],
+  "solid": [
+   [
+    -19,
+    0,
+    8.0,
+    2,
+    40,
+    16
+   ],
+   [
+    19,
+    0,
+    8.0,
+    2,
+    40,
+    16
+   ],
+   [
+    0,
+    19,
+    8.0,
+    36,
+    2,
+    16
+   ],
+   [
+    0,
+    -8,
+    8.0,
+    2,
+    24,
+    16
+   ],
+   [
+    0,
+    0,
+    17.0,
+    40,
+    40,
+    2
+   ]
+  ],
+  "weight": "Fixed",
+  "material": "Wood",
+  "colour": "33303E",
+  "hides": false,
+  "square": true
+ },
+ "GhostCar": {
+  "size": [
+   6.0,
+   8.0,
+   5.0
+  ],
+  "solid": [
+   [
+    0,
+    0,
+    2.5,
+    6.0,
+    8.0,
+    5.0
+   ]
+  ],
+  "weight": "Firm",
+  "material": "Metal",
+  "colour": "5E4B7A",
+  "hides": false
+ },
+ "CardboardGhost": {
+  "size": [
+   6.0,
+   1.0,
+   9.0
+  ],
+  "solid": [
+   [
+    0,
+    0,
+    4.5,
+    6.0,
+    1.0,
+    9.0
+   ]
+  ],
+  "weight": "Light",
+  "material": "Wood",
+  "colour": "F1EEE4",
+  "hides": false
+ },
+ "PrizeStall": {
+  "size": [
+   18.0,
+   12.0,
+   15.0
+  ],
+  "solid": [
+   [
+    0,
+    0,
+    7.5,
+    18,
+    10,
+    15
+   ]
+  ],
+  "weight": "Firm",
+  "material": "Wood",
+  "colour": "C9483E",
+  "hides": false
+ },
+ "GrandStall": {
+  "size": [
+   26.0,
+   14.0,
+   18.0
+  ],
+  "solid": [
+   [
+    0,
+    0,
+    9.0,
+    26,
+    12,
+    18
+   ]
+  ],
+  "weight": "Fixed",
+  "material": "Wood",
+  "colour": "C9483E",
+  "hides": false
+ },
+ "PrizeBell": {
+  "size": [
+   6.0,
+   5.0,
+   20.0
+  ],
+  "solid": [
+   [
+    0,
+    0,
+    10.0,
+    4,
+    4,
+    20
+   ]
+  ],
+  "weight": "Fixed",
+  "material": "Wood",
+  "colour": "E8B24A",
+  "hides": false
+ },
+ "TinPyramid": {
+  "size": [
+   4.0,
+   2.0,
+   4.0
+  ],
+  "solid": [
+   [
+    0,
+    0,
+    2.0,
+    4.0,
+    2.0,
+    4.0
+   ]
+  ],
+  "weight": "Light",
+  "material": "Metal",
+  "colour": "B9C2C6",
+  "hides": false
+ },
+ "PlushBear": {
+  "size": [
+   8.0,
+   6.0,
+   10.0
+  ],
+  "solid": [
+   [
+    0,
+    0,
+    5.0,
+    8.0,
+    6.0,
+    10.0
+   ]
+  ],
+  "weight": "Light",
+  "material": "Cloth",
+  "colour": "B97A4A",
+  "hides": false
+ },
+ "PrizeBalloon": {
+  "size": [
+   3.0,
+   3.0,
+   7.0
+  ],
+  "solid": [
+   [
+    0,
+    0,
+    3.5,
+    3.0,
+    3.0,
+    7.0
+   ]
+  ],
+  "weight": "Light",
+  "material": "Cloth",
+  "colour": "D9503F",
+  "hides": false
+ },
+ "HeightBear": {
+  "size": [
+   4.0,
+   2.0,
+   8.0
+  ],
+  "solid": [
+   [
+    0,
+    0,
+    4.0,
+    3,
+    2,
+    8
+   ]
+  ],
+  "weight": "Firm",
+  "material": "Wood",
+  "colour": "9A6238",
+  "hides": false
+ },
+ "QueuePost": {
+  "size": [
+   1.0,
+   1.0,
+   4.0
+  ],
+  "solid": [
+   [
+    0,
+    0,
+    2.0,
+    1.0,
+    1.0,
+    4.0
+   ]
+  ],
+  "weight": "Light",
+  "material": "Metal",
+  "colour": "D9A93A",
+  "hides": false
+ },
+ "QueueRibbon": {
+  "size": [
+   8.0,
+   0.2,
+   1.0
+  ],
+  "solid": [
+   [
+    0,
+    0,
+    0.5,
+    8.0,
+    0.2,
+    1.0
+   ]
+  ],
+  "weight": "Light",
+  "material": "Cloth",
+  "colour": "B5342C",
+  "hides": false
+ },
+ "RideLever": {
+  "size": [
+   4.0,
+   3.0,
+   6.0
+  ],
+  "solid": [
+   [
+    0,
+    0,
+    3.0,
+    4.0,
+    3.0,
+    6.0
+   ]
+  ],
+  "weight": "Fixed",
+  "material": "Metal",
+  "colour": "F2B92C",
+  "hides": false
+ },
+ "RideLeverArm": {
+  "size": [
+   1.0,
+   1.0,
+   4.0
+  ],
+  "solid": [
+   [
+    0,
+    0,
+    2.0,
+    1.0,
+    1.0,
+    4.0
+   ]
+  ],
+  "weight": "Light",
+  "material": "Metal",
+  "colour": "F2B92C",
+  "hides": false
+ },
+ "SnackCart": {
+  "size": [
+   9.0,
+   6.0,
+   11.0
+  ],
+  "solid": [
+   [
+    0,
+    0,
+    2.5,
+    8,
+    5,
+    5
+   ],
+   [
+    0,
+    0,
+    8.0,
+    1,
+    1,
+    6
+   ]
+  ],
+  "weight": "Firm",
+  "material": "Wood",
+  "colour": "E8B24A",
+  "hides": false
+ },
+ "BulbLamp": {
+  "size": [
+   3.0,
+   3.0,
+   15.0
+  ],
+  "solid": [
+   [
+    0,
+    0,
+    7.0,
+    1.2,
+    1.2,
+    14
+   ]
+  ],
+  "weight": "Tall",
+  "material": "Metal",
+  "colour": "2F4A44",
+  "hides": false
+ },
+ "InfoDesk": {
+  "size": [
+   9.0,
+   6.0,
+   11.0
+  ],
+  "solid": [
+   [
+    0,
+    0,
+    4.5,
+    8,
+    5,
+    9
+   ]
+  ],
+  "weight": "Firm",
+  "material": "Wood",
+  "colour": "3F8FB5",
+  "hides": false
+ }
+}
