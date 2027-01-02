@@ -1784,6 +1784,546 @@
      "stamp": "5bd56c1129c9"
     }
    ]
+  },
+  "GearDoorsCanopy": {
+   "picture": "Concept_Gear_Doors.png",
+   "class": "normal",
+   "most": 3000,
+   "turn": 0,
+   "hangs": true,
+   "box": [
+    0.67883,
+    0.02125,
+    0.97488,
+    0.22317
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.5,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.5
+     },
+     "faults": [
+      "the blue band of the picture is the seam, a model of its own"
+     ],
+     "stamp": "a33e877c0cef"
+    }
+   ]
+  },
+  "GearDoorsFoot": {
+   "picture": "Concept_Gear_Doors.png",
+   "class": "normal",
+   "most": 1500,
+   "turn": 0,
+   "hangs": true,
+   "box": [
+    0.67883,
+    0.44102,
+    0.97189,
+    0.57917
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.0,
+      "match": 8.0,
+      "detail": 7.5,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "plain in the middle, where everybody stands"
+     ],
+     "stamp": "052810b8f436"
+    }
+   ]
+  },
+  "GearDoorsHub": {
+   "picture": "Concept_Gear_Doors.png",
+   "class": "small",
+   "most": 1500,
+   "turn": 0,
+   "hangs": true,
+   "box": [
+    0.19438,
+    0.72795,
+    0.28708,
+    0.89798
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.5,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.5,
+      "clean": 8.5
+     },
+     "faults": [
+      "the inlay is brighter than in the picture, so that it is seen in the hand"
+     ],
+     "stamp": "0199c3952c7b"
+    }
+   ]
+  },
+  "GearDoorsPack": {
+   "picture": "Concept_Gear_Doors.png",
+   "class": "small",
+   "most": 3000,
+   "turn": 0,
+   "hangs": true,
+   "box": [
+    0.32895,
+    0.73326,
+    0.55024,
+    0.88735
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.5,
+      "detail": 8.0,
+      "surface": 8.5,
+      "clean": 8.5
+     },
+     "faults": [
+      "the knobs are not quite round"
+     ],
+     "stamp": "237212c22e79"
+    }
+   ]
+  },
+  "GearDoorsPane": {
+   "picture": "Concept_Gear_Doors.png",
+   "class": "small",
+   "most": 200,
+   "turn": 30,
+   "hangs": true,
+   "box": [
+    0.92404,
+    0.19129,
+    0.95993,
+    0.41977
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 7.5,
+      "match": 7.5,
+      "detail": 7.0,
+      "surface": 7.5,
+      "clean": 8.0
+     },
+     "faults": [
+      "a plain curved pane"
+     ],
+     "stamp": "ca5615c1d6fb"
+    }
+   ]
+  },
+  "GearDoorsSeam": {
+   "picture": "Concept_Gear_Doors.png",
+   "class": "small",
+   "most": 1000,
+   "turn": 0,
+   "hangs": true,
+   "box": [
+    0.67883,
+    0.1169,
+    0.97488,
+    0.54198
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 7.5,
+      "match": 7.5,
+      "detail": 7.0,
+      "surface": 7.5,
+      "clean": 8.5
+     },
+     "faults": [
+      "only two rings, they glow in the game"
+     ],
+     "stamp": "f2faefa03eaa"
+    }
+   ]
+  },
+  "GearDoorsShoe": {
+   "picture": "Concept_Gear_Doors.png",
+   "class": "small",
+   "most": 3000,
+   "turn": 62,
+   "hangs": true,
+   "box": [
+    0.58014,
+    0.68544,
+    0.7805,
+    0.9458
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 9.0,
+      "detail": 8.5,
+      "surface": 8.5,
+      "clean": 8.0
+     },
+     "faults": [
+      "the lace is thicker than in the picture"
+     ],
+     "stamp": "022166c5a5c2"
+    }
+   ]
+  },
+  "GearDoorsSide": {
+   "picture": "Concept_Gear_Doors.png",
+   "class": "normal",
+   "most": 1500,
+   "turn": 30,
+   "hangs": true,
+   "box": [
+    0.9061,
+    0.1594,
+    0.97189,
+    0.5526
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.5,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "the glass is a model of its own"
+     ],
+     "stamp": "4d6fa43bc554"
+    }
+   ]
+  },
+  "GearDoorsWhirl": {
+   "picture": "Concept_Effect_GearDoors_A.png",
+   "class": "normal",
+   "most": 3000,
+   "turn": 0,
+   "hangs": true,
+   "box": [
+    0.11663,
+    0.2763,
+    0.46053,
+    0.7864
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.5,
+      "detail": 8.5,
+      "surface": 8.5,
+      "clean": 8.0
+     },
+     "faults": [
+      "the edges of the sheets are a little regular"
+     ],
+     "stamp": "2f9b634edc13"
+    }
+   ]
+  },
+  "GearDoorsWings": {
+   "picture": "Concept_Gear_Doors.png",
+   "class": "normal",
+   "most": 3000,
+   "turn": 40,
+   "hangs": true,
+   "box": [
+    0.38577,
+    0.12752,
+    0.61603,
+    0.57386
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.5,
+      "match": 8.5,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.5
+     },
+     "faults": [
+      "two of the four wings, the glass is added by the effect"
+     ],
+     "stamp": "cf3e0881b6a1"
+    }
+   ]
+  },
+  "GearSlideBox": {
+   "picture": "Concept_Gear_Slide.png",
+   "class": "small",
+   "most": 3000,
+   "turn": -24,
+   "hangs": true,
+   "box": [
+    0.52333,
+    0.73326,
+    0.74462,
+    0.92986
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.5,
+      "match": 8.5,
+      "detail": 8.0,
+      "surface": 8.5,
+      "clean": 8.5
+     },
+     "faults": [
+      "no rivets on the back"
+     ],
+     "stamp": "fc822e04baa6"
+    }
+   ]
+  },
+  "GearSlideCase": {
+   "picture": "Concept_Gear_Slide.png",
+   "class": "small",
+   "most": 3000,
+   "turn": -24,
+   "hangs": true,
+   "box": [
+    0.27213,
+    0.62168,
+    0.47847,
+    0.92986
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 9.0,
+      "detail": 8.5,
+      "surface": 8.5,
+      "clean": 8.5
+     },
+     "faults": [
+      "the corners are squarer than in the picture"
+     ],
+     "stamp": "6284fd7af971"
+    }
+   ]
+  },
+  "GearSlideEnd": {
+   "picture": "Concept_Gear_Slide.png",
+   "class": "normal",
+   "most": 3000,
+   "turn": 38,
+   "hangs": true,
+   "box": [
+    0.34988,
+    0.06376,
+    0.66089,
+    0.48884
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.5,
+      "detail": 8.0,
+      "surface": 8.5,
+      "clean": 8.0
+     },
+     "faults": [
+      "the front of the lane is plain below"
+     ],
+     "stamp": "3434f5b40147"
+    }
+   ]
+  },
+  "GearSlideFlat": {
+   "picture": "Concept_Gear_Slide.png",
+   "class": "small",
+   "most": 1600,
+   "turn": 38,
+   "hangs": true,
+   "box": [
+    0.66089,
+    0.13284,
+    0.99282,
+    0.48884
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.0,
+      "match": 8.0,
+      "detail": 7.5,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "the rubber is stiffer than in the picture"
+     ],
+     "stamp": "86b7cbf6a0b0"
+    }
+   ]
+  },
+  "GearSlideLid": {
+   "picture": "Concept_Gear_Slide.png",
+   "class": "small",
+   "most": 3000,
+   "turn": -24,
+   "hangs": true,
+   "box": [
+    0.53828,
+    0.53135,
+    0.71471,
+    0.7492
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.5,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.5,
+      "clean": 8.5
+     },
+     "faults": [
+      "seen from outside, the picture shows its inside"
+     ],
+     "stamp": "42cdd324fabd"
+    }
+   ]
+  },
+  "GearSlideRoll": {
+   "picture": "Concept_Gear_Slide.png",
+   "class": "normal",
+   "most": 3000,
+   "turn": -52,
+   "hangs": true,
+   "box": [
+    0.01794,
+    0.60574,
+    0.24522,
+    0.93518
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "the outline shows its corners from the side"
+     ],
+     "stamp": "9d15a47ebca3"
+    }
+   ]
+  },
+  "GearSlideSegment": {
+   "picture": "Concept_Gear_Slide.png",
+   "class": "normal",
+   "most": 3000,
+   "turn": 38,
+   "hangs": true,
+   "box": [
+    0.01495,
+    0.04782,
+    0.35287,
+    0.48353
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.5,
+      "detail": 8.0,
+      "surface": 8.5,
+      "clean": 8.0
+     },
+     "faults": [
+      "the ends of the tubes are closed, they are only seen at the two ends"
+     ],
+     "stamp": "1fb7f8215432"
+    }
+   ]
+  },
+  "GearDoorsRubble": {
+   "picture": "Concept_Effect_GearDoors_A.png",
+   "class": "normal",
+   "most": 3000,
+   "turn": 180,
+   "hangs": true,
+   "box": [
+    0.04486,
+    0.0,
+    0.54127,
+    0.7492
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.5,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 8.0
+     },
+     "faults": [
+      "always the colour of plaster, whatever the wall is made of"
+     ],
+     "stamp": "db0e772f2086"
+    }
+   ]
   }
  }
 }

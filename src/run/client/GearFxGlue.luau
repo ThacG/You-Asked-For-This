@@ -183,7 +183,7 @@ local function lay(part: BasePart)
 		else
 			Fx.hide(first)
 		end
-		shade.Size, shade.CFrame = V(MADE * 2.9 * big * wide, 0.05, MADE * 2.9 * big * wide), middle * CFrame.new(0, 0.03, 0)
+		shade.Size, shade.CFrame = V(MADE * 2.9 * big * wide, 0.05, MADE * 2.9 * big * wide), middle * CFrame.new(0, 0.03, 0) * CFrame.Angles(0, math.pi, 0) -- on a top side the upper edge of a picture is at +Z
 		shaded.Color3, shaded.Transparency = Color3.fromHex("3A1E08"), 1 - 0.42 * comes * (1 - soft(span(ages, 0.9, 1.9)))
 		for i, note in notes do
 			if t < 0.3 + 0.1 * i or ages > 1.3 or (few and i == 2) then
@@ -320,7 +320,7 @@ function GearFxGlue.Cast(event: any)
 		end
 		local near = span(s, -0.38, -0.02)
 		local dark = (5.5 - 3.1 * near) * big
-		shade.Size, shade.CFrame = V(dark, 0.05, dark), floor * CFrame.new(0, 0.05, 0)
+		shade.Size, shade.CFrame = V(dark, 0.05, dark), floor * CFrame.new(0, 0.05, 0) * CFrame.Angles(0, math.pi, 0)
 		shaded.Color3, shaded.Transparency = Color3.fromHex("2A1606"), if t < 0 and s > -0.4 then 0.95 - 0.7 * near else 1
 		-- Flat in two frames, then a crown that holds still, and falls into itself
 		if t < 0 or t > 0.42 or calm then
@@ -658,7 +658,7 @@ function GearFxGlue.Hold(event: any)
 					local one = prints[steps]
 					one.at = t
 					one.part.Size = V(1.35 * wide, 0.05, 1.35 * wide)
-					one.part.CFrame = lying(hit.Position + hit.Normal * (0.03 + 0.004 * steps), hit.Normal, way) * CFrame.new((if steps % 2 == 0 then -0.5 else 0.5) * wide, 0, 0)
+					one.part.CFrame = lying(hit.Position + hit.Normal * (0.03 + 0.004 * steps), hit.Normal, way) * CFrame.new((if steps % 2 == 0 then -0.5 else 0.5) * wide, 0, 0) * CFrame.Angles(0, math.pi, 0)
 				end
 			end
 		end

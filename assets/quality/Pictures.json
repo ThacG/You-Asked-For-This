@@ -4074,5 +4074,85 @@
    "clean": 9.5
   },
   "stamp": "34dc82a10c96"
+ },
+ "Concept_Effect_GearSlide_A.png": {
+  "kind": "effect",
+  "by": "Claude Code",
+  "faults": [
+   "the ribs under it are hardly seen"
+  ],
+  "change": [
+   "nothing"
+  ],
+  "on": "2027-01-02",
+  "marks": {
+   "recognise": 9.6,
+   "brief": 9.3,
+   "style": 9.6,
+   "design": 9.4,
+   "build": 8.6,
+   "clean": 9.5
+  },
+  "stamp": "a507f634225a"
+ },
+ "Concept_Effect_GearDoors_A.png": {
+  "kind": "effect",
+  "by": "Claude Code",
+  "faults": [
+   "whoever goes in is still almost whole"
+  ],
+  "change": [
+   "nothing"
+  ],
+  "on": "2027-01-02",
+  "marks": {
+   "recognise": 9.5,
+   "brief": 9.3,
+   "style": 9.6,
+   "design": 9.5,
+   "build": 8.6,
+   "clean": 9.4
+  },
+  "stamp": "7195fe97982a"
+ },
+ "Concept_Gear_Slide.png": {
+  "kind": "models",
+  "by": "Claude Code",
+  "faults": [
+   "the piece without air keeps too much shape"
+  ],
+  "change": [
+   "nothing"
+  ],
+  "on": "2027-01-02",
+  "marks": {
+   "recognise": 9.5,
+   "brief": 9.3,
+   "style": 9.4,
+   "design": 9.2,
+   "build": 9.0,
+   "clean": 9.6
+  },
+  "stamp": "9c27f9e284e0"
+ },
+ "Concept_Gear_Doors.png": {
+  "kind": "models",
+  "by": "Claude Code",
+  "faults": [
+   "the whole door is seen almost from the front"
+  ],
+  "change": [
+   "nothing"
+  ],
+  "on": "2027-01-02",
+  "marks": {
+   "recognise": 9.6,
+   "brief": 9.3,
+   "style": 9.4,
+   "design": 9.3,
+   "build": 9.1,
+   "clean": 9.6
+  },
+  "stamp": "7ada7c71ea2c"
  }
 }

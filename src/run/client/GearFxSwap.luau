@@ -269,6 +269,8 @@ local function wipe(cast: Fx.Cast): ((number) -> ())?
 	end
 end
 
+GearFxSwap.Wipe = wipe -- the revolving doors take it too
+
 type Rope = { from: Vector3, to: Vector3, over: Vector3, back: Vector3, pieces: { Fx.Model }, strips: { { beam: Beam, a: Attachment, b: Attachment, turn: number } }, fat: number, spins: number }
 
 -- The way of a rope: a curve through four points, and how it runs there.
@@ -321,7 +323,7 @@ function GearFxSwap.Swap(event: any)
 			local part, art = plate(cast, if there.player then "SwapDent" else "SwapPaws", Enum.NormalId.Top)
 			local hit = Fx.ray(one.old + UP * 2, UP * -5)
 			local normal = if hit then hit.Normal else UP
-			local right = normal:Cross(one.out)
+			local right = normal:Cross(-one.out) -- the toes, at +Z on a top side, point to the other place
 			part.Size = V(1, 0, 1) * (there.wide + 4.5) + UP * 0.05
 			part.CFrame = CFrame.fromMatrix((if hit then hit.Position else one.old) + normal * 0.05, if right.Magnitude > 0.1 then right.Unit else Vector3.xAxis, normal)
 			dents[i] = { part = part, art = art }

@@ -116,7 +116,7 @@ local function start(event: any): Opener
 		if not calm then
 			local part = Fx.part(cast, "Stroke", V(1, 0.05, 1), Color3.new(1, 1, 1), Enum.Material.Fabric)
 			part.Transparency = 1
-			stroke, strokes = part, { Fx.picture(part, "OpenSwing", Enum.NormalId.Top), Fx.picture(part, "OpenSwing", Enum.NormalId.Bottom) }
+			stroke, strokes = part, { Fx.picture(part, "OpenSwing", Enum.NormalId.Top) }
 		end
 		lampAt = Fx.spot(cast, CF(at))
 		lamp = Fx.light(cast, LIGHT, 34)
@@ -225,7 +225,7 @@ local function start(event: any): Opener
 		-- The stroke of the blade
 		if stroke then
 			local wide = 11.5 * (0.92 + 0.16 * out(c / 0.12))
-			stroke.Size, stroke.CFrame = V(wide, 0.05, wide), CFrame.lookAlong(at + UP * 0.35, face) * A(0.05, 0, 0.16) * A(0, 0.5 * out(c / 0.14, 2) - 0.1, 0)
+			stroke.Size, stroke.CFrame = V(wide, 0.05, wide), CFrame.lookAlong(at + UP * 0.35, face) * A(0.05, 0, 0.16) * A(0, math.pi + 0.5 * out(c / 0.14, 2) - 0.1, 0) -- on a top side the upper edge of a picture is at +Z
 			local clear = if c > 0.24 then 1 else soft(span(c, 0.07, 0.24))
 			for _, art in strokes do
 				art.Transparency = clear
@@ -246,7 +246,7 @@ local function start(event: any): Opener
 				one.glow.Size, one.glow.CFrame = V(burns, 0.06, shown), one.part.CFrame + one.normal * 0.05
 				one.glow.Transparency = 1 - leaves
 				one.art.StudsPerTileU = 5.2 * snaps
-				one.art.OffsetStudsV = -(one.from + shown) % 10.4
+				one.art.OffsetStudsV = one.from % 10.4 -- counted from its near end
 				one.art.Transparency = 1 - leaves * (0.72 + 0.28 * (1 - soft(span(c, 0.2, 0.9))))
 			end
 		end

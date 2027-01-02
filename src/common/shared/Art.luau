@@ -52,6 +52,8 @@ local UNTIL = {
 	SwFlick = "PageFlip2", SwInk = "SlimeSquish", SwTear = "ErrorRip", SwPop = "NinjaSmoke", SwClick = "TypeBack",
 	BoSlap = "SlimeSquish", BoFill = "PassageWhoosh", BoCreak = "HouseTear", BoBang = "ClownPop", BoRasp = "SlimeBlorp", BoFlop = "SlimeSplat", BoTalk = "SlimeSquish",
 	LoDraw = "MirrorTurn", LoSwing = "FilmTear", LoClick = "SwitchOn", LoSlide = "HouseTear", LoCrash = "LootThud",
+	SdClick = "SwitchOn", SdUnroll = "PassageWhoosh", SdHit = "LootThud", SdRide = "SlimeSquish", SdSlip = "BoneThrow", SdLeak = "ProblemGust", SdWind = "ScrollPaper1", SdShut = "LockerDoor", SdBurp = "SnakeGulp",
+	DoClink = "TypeBack", DoBuild = "LeverPull", DoOpen = "TornadoFling", DoGo = "PassageWhoosh", DoOut = "NinjaSmoke", DoSlow = "CeilingCreak", DoFold = "StatueScrape", DoSpit = "OrbPop", DoShoe = "LootThud",
 } :: { [string]: string }
 
 -- Gives a player its sound, by name without an ending. Sounds that come with Roblox are named by their whole address.

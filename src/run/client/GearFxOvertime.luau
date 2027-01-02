@@ -222,7 +222,7 @@ local function run(player: Player, from: number, till: number, pant: number)
 			heard("OtGo", body.Position, 0.6, 60)
 			local ground = Fx.ground(feet)
 			local way = at.LookVector * V(1, 0, 1)
-			skid.CFrame = CFrame.lookAlong(feet + UP * 0.06 - way * 3.2, way) * CFrame.Angles(0, -math.pi / 2, 0)
+			skid.CFrame = CFrame.lookAlong(feet + UP * 0.06 - way * 3.2, way) * CFrame.Angles(0, math.pi / 2, 0) -- thick in front, and on a top side a picture begins at +X
 			-- A fan of toner, low and straight back
 			for i = -1, 1 do
 				Fx.throw(Fx.spot(cast, CFrame.lookAlong(feet + UP * 0.7, CFrame.Angles(0, i * 0.5, 0) * -way)), "GearToner", 4, { Color = (if i == 0 then Fx.CHAR else ground.color):Lerp(Color3.new(1, 1, 1), 0.28), EmissionDirection = Enum.NormalId.Front, Speed = NumberRange.new(9, 34), Drag = 4, SpreadAngle = Vector2.new(12, 9), Lifetime = NumberRange.new(0.5, 0.9), Size = Fx.swell(0.8, 2.6, 3, 0.3) })
@@ -240,7 +240,7 @@ local function run(player: Player, from: number, till: number, pant: number)
 			local one = prints[next_]
 			local way = -back
 			one.born = t
-			one.part.CFrame = CFrame.lookAlong(feet + back:Cross(UP) * 0.5 * foot + UP * (0.07 + 0.004 * next_) - way * 0.4, way)
+			one.part.CFrame = CFrame.lookAlong(feet + back:Cross(UP) * 0.5 * foot + UP * (0.07 + 0.004 * next_) - way * 0.4, -way) -- on a top side the upper edge of a picture is at +Z
 			if player == Players.LocalPlayer then
 				GearFxOvertime.Step(0.35)
 			end

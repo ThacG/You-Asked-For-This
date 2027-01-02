@@ -19,13 +19,13 @@ Everything in the game with its rating, worst first. Written by `scripts/quality
 | --- | ---: | ---: | ---: | ---: | ---: |
 | [Places](#places) | 31 | 8.5 | 31 | 0 | 0 |
 | [Characters](#characters) | 127 | 8.3 | 127 | 0 | 0 |
-| [Models](#models) | 1556 | 8.2 | 1309 | 0 | 0 |
+| [Models](#models) | 1382 | 8.3 | 1216 | 0 | 0 |
 | [Screens](#screens) | 38 | 8.7 | 38 | 0 | 0 |
 | [Effects](#effects) | 33 | 8.7 | 33 | 0 | 0 |
 | [Film](#film) | 1 | 8.0 | 1 | 0 | 0 |
 | [Sounds](#sounds) | 547 | 8.1 | 472 | 0 | 0 |
 | [Music](#music) | 27 | 8.0 | 26 | 0 | 0 |
-| [Concept art](#concept-art) | 221 | 9.0 | 221 | 0 | 0 |
+| [Concept art](#concept-art) | 225 | 9.0 | 225 | 0 | 0 |
 
 ## Make these again first
 
@@ -210,31 +210,41 @@ One table for each place. Models with the same mark share a row.
 
 ### Smash
 
-Average 7.0 · [picture](../assets/previews/sheets/Smash.jpg). Loose goods and wrecks with worn surfaces, looked at in Studio; the outline stays simple because hundreds of them can lie around
+Average 7.2 · [picture](../assets/previews/sheets/Smash.jpg). Loose goods and wrecks with worn surfaces, looked at in Studio; the outline stays simple because hundreds of them can lie around
 
 | Mark | Models |
 | ---: | --- |
-| **7** | Chunk Beam, Chunk Board, Chunk Box, Chunk Crate, Chunk Glass, Chunk Panel, Chunk Plank, Chunk Post, Chunk Screen, Chunk Sheet, Chunk Tile, Chunk Wall A, Chunk Wall B, Chunk Wall C, One Bottle, One Bread, One Cabbage, One Can, One Can 2, One Chair, One Duck, One Fish, One Jar, One Milk, One Roll, One Soap, One Trolley, Wreck Counter, Wreck Crate, Wreck Desk, Wreck Display, Wreck Freezer, Wreck Fridge, Wreck Locker, Wreck Pallet, Wreck Rack, Wreck Rubble, Wreck Shelf, Wreck Shelf Low, Wreck Till |
+| **7** | One Cabbage, One Chair, One Fish, One Trolley |
 | **7.5** | One Apple, One Bag, One Cereal, One Cereal 2 |
+
+### Office
+
+Average 7.4 · [picture](../assets/previews/sheets/Office.jpg). Wood, worn metal and paper, right proportions. Looked at again on 31 December with worn surfaces
+
+| Mark | Models |
+| ---: | --- |
+| **7** | One Binder, One Folder, One Paper, Wreck Office Counter, Wreck Office Desk, Wreck Table |
+| **8** | Office Chair, Water Cooler |
+| **8.1** | Copier |
+| **8.2** | Office Desk |
 
 ### Loot
 
-Average 7.5 · [picture](../assets/previews/sheets/Loot.jpg). Clear at a glance
+Average 7.7 · [picture](../assets/previews/sheets/Loot.jpg). Clear at a glance
 
 | Mark | Models |
 | ---: | --- |
-| **7** | Beans, Cat Idol, Cheese, Egg, Meat, Mug, Pizza |
+| **7** | Meat, Pizza |
 | **7.5** | Fish |
 | **8** | Briefcase, Cash, Parcel, Pineapple, Plush, Register |
 
 ### Shop
 
-Average 7.7 · [picture](../assets/previews/sheets/Shop.jpg). Looked at again on 31 December with worn surfaces: every shelf and fitting is clear at a glance, the goods stay simple from close by
+Average 7.8 · [picture](../assets/previews/sheets/Shop.jpg). Looked at again on 31 December with worn surfaces: every shelf and fitting is clear at a glance, the goods stay simple from close by
 
 | Mark | Models |
 | ---: | --- |
 | **7** | Drain, Edge Roof, Edge Wall, Floor Line, Footprint, Litter, Sign Frame, Trash Bags, Tray, Truss, Wall Grille, Wall Trim |
-| **7.4** | Arrow, Banner Fresh, Banner Run, Banner Sale, Basket, Baskets, Bin, Bunting, Can Spill, Cartons, Cone, Display Boxes, Duct, Goods Bottles A, Goods Bottles B, Goods Bottles C, Goods Bread, Goods Ducks, Goods Jars A, Goods Jars B, Goods Milk B, Goods Rolls, Goods Soap A, Goods Soap B, Hang Meat, Icon Aisles, Icon Bakery, Icon Butcher, Icon Checkouts, Icon Dock, Icon Freezers, Icon Produce, Icon Warehouse, Lamp Case, Siren, Wall Camera, Wall Clock, Wall Extinguisher, Wall Fuses, Wall Hose, Wall Pipes, Wall Thermo, Wall Tools, Wet Sign |
 | **7.5** | Bones, Goods Cans A, Goods Cans B, Goods Gap, Goods Mess, Goods Milk A, Lost Trolley, Mop |
 | **7.7** | Glass Bits, Goods Bags A, Goods Bags B, Goods Cereal A, Goods Cereal B, Goods Cereal C, Spill |
 | **7.9** | Exit Wide, Freezer Peas, Freezer Pizza, Load Wrap, Pallet Wrap |
@@ -243,17 +253,6 @@ Average 7.7 · [picture](../assets/previews/sheets/Shop.jpg). Looked at again on
 | **8.2** | Feed, Frame Door, Fridge Meat, Rack, Server Rack |
 | **8.3** | Desk Manager, Generator |
 | **8.4** | Desk Security, Fridge Drinks |
-
-### Office
-
-Average 7.8 · [picture](../assets/previews/sheets/Office.jpg). Wood, worn metal and paper, right proportions. Looked at again on 31 December with worn surfaces
-
-| Mark | Models |
-| ---: | --- |
-| **7** | One Binder, One Folder, One Paper, Wreck Office Counter, Wreck Office Desk, Wreck Table |
-| **8** | Cubicle Wall, File Boxes, Filing Cabinet, Filing Row, Meeting Table, Office Chair, Office Counter, Office Desk Bare, Office Plant, Office Rack, One Keyboard, One Mug, One Stapler, Waiting Chair, Wall Clock, Wall Notice, Wall Phone, Wall Socket, Wall Vent, Water Cooler, Wet Spot Sign, Wreck Boxes, Wreck Cabinet, Wreck Copier, Wreck Cubicle, Wreck Filing, Wreck Rack IT |
-| **8.1** | Copier |
-| **8.2** | Office Desk |
 
 ### Candy
 
@@ -275,12 +274,12 @@ Average 7.9
 
 ### Capsule
 
-Average 8.0 · [picture](../assets/previews/sheets/Capsule.jpg). Worn paint and metal since 31 December, inside and outside
+Average 7.9 · [picture](../assets/previews/sheets/Capsule.jpg). Worn paint and metal since 31 December, inside and outside
 
 | Mark | Models |
 | ---: | --- |
 | **7.5** | Cap Ceiling, Cap Floor |
-| **8** | Cap Back, Cap Cargo, Cap Console, Cap Door, Cap Front, Cap Locker, Cap Seat, Cap Side L, Cap Side R, Hull Clock, Hull Door, Hull Globe, Hull Lunchbox, Hull Stapler, Hull Tape, Top Clock, Top Globe, Top Lunchbox, Top Stapler, Top Tape |
+| **8** | Cap Front, Cap Seat, Hull Clock, Hull Globe, Hull Lunchbox, Hull Stapler, Hull Tape, Top Clock, Top Stapler |
 
 ### Hospital
 
@@ -288,7 +287,23 @@ Average 8.0 · [picture](../assets/previews/sheets/Hospital.jpg). Clean and frie
 
 | Mark | Models |
 | ---: | --- |
-| **8** | Call Button, Clinic Counter, Clinic Desk, Clinic Poster, Drip Stand, Eye Chart, Glove Boxes, Instrument Cart, Med Cabinet, Med Shelf, Plant Cast, Scanner, Soap Box, Surgery Lamp, Surgery Table, Waiting Bench, Wall Monitor, Ward Bed, Ward Curtain, Wheelchair |
+| **8** | Clinic Poster, Eye Chart, Glove Boxes, Instrument Cart, Scanner, Soap Box, Wall Monitor, Ward Bed, Wheelchair |
+
+### Prison
+
+Average 8.0 · [picture](../assets/previews/sheets/Prison.jpg). Worn steel, wooden crates, good small jokes. Looked at again on 31 December with worn surfaces
+
+| Mark | Models |
+| ---: | --- |
+| **8** | Cell Toilet, Height Chart, Laundry Machine, Rules Board, Tally Marks, Weight Bench |
+
+### School
+
+Average 8.0 · [picture](../assets/previews/sheets/School.jpg). Wood grain, scuffed lockers, clear and friendly. Looked at again on 31 December with worn surfaces
+
+| Mark | Models |
+| ---: | --- |
+| **8** | Coat Hooks, Hall Poster, School Clock, School Lockers, Skeleton, Trophy Case |
 
 ### Station
 
@@ -296,7 +311,7 @@ Average 8.0 · [picture](../assets/previews/sheets/Station.jpg). One style, scuf
 
 | Mark | Models |
 | ---: | --- |
-| **8** | Cargo Crate, Cryo Pod, Galley Unit, Holo Table, Lab Tank, Pipe Bank, Plant Rack, Reactor, Sleep Pod, Station Console, Station Kit, Station Port, Station Screen, Station Sign, Station Stool, Station Vent, Suit Locker |
+| **8** | Holo Table, Lab Tank, Reactor, Station Console, Station Screen, Station Sign, Station Vent, Suit Locker |
 
 ### Items
 
@@ -316,15 +331,6 @@ Average 8.0
 | **8.5** | Airport Fragile, Jungle Heavy, Jungle Fragile, Pool Roll, Pool Glow, Pool Heavy, Pool Fragile, Cruise Treasure |
 | **8.6** | Moon Loud, Pool Treasure |
 | **8.7** | Airport Heavy, Tool Pen |
-
-### School
-
-Average 8.1 · [picture](../assets/previews/sheets/School.jpg). Wood grain, scuffed lockers, clear and friendly. Looked at again on 31 December with worn surfaces
-
-| Mark | Models |
-| ---: | --- |
-| **8** | Coat Hooks, Hall Poster, School Clock, School Lockers, Skeleton, Trophy Case |
-| **8.2** | Ball Cart, Book Shelf, Canteen Counter, Canteen Table, Chalk Board, Fire Alarm, Globe, Lab Table, Paper Stars, Pupil Desk, School Bell, School Chair, School Locker, Teacher Desk |
 
 ### Volcano
 
@@ -391,15 +397,6 @@ Average 8.2
 | **8.6** | Fabric Lamp |
 | **8.7** | Night Table |
 | **9** | Brass Lift |
-
-### Prison
-
-Average 8.2 · [picture](../assets/previews/sheets/Prison.jpg). Worn steel, wooden crates, good small jokes. Looked at again on 31 December with worn surfaces
-
-| Mark | Models |
-| ---: | --- |
-| **8** | Cell Toilet, Height Chart, Laundry Machine, Rules Board, Tally Marks, Weight Bench |
-| **8.3** | Barrier, Bunk Bed, Cell Lever, Guard Desk, Laundry Cart, Mess Counter, Mess Table, Prison Locker, Prison Lockers, Search Light, Siren Light, Stool Bolted, Visit Booth, Wall Camera, Warehouse Crates |
 
 ### Cavern
 
@@ -476,6 +473,29 @@ Average 8.3
 | **8.8** | Door |
 | **9** | Guard Tower |
 
+### Gear
+
+Average 8.4
+
+| Mark | Models |
+| ---: | --- |
+| **7.5** | Gear Doors Pane |
+| **7.6** | Gear Doors Seam |
+| **7.8** | Gear Glue Blot |
+| **7.9** | Gear Boss Tape, Gear Boss Rag, Gear Doors Foot, Gear Slide Flat |
+| **8** | Gear Glue Lump, Gear Glue Core, Gear Glue Bubble, Gear Glue Bubble Gleam, Gear Glue String, Gear Glue Torn, Gear Paper Dust, Gear Swap Rag, Gear Boss Arm, Gear Opener Sheath, Gear Opener Edge |
+| **8.1** | Gear Swap Twist, Gear Boss Moustache, Gear Doors Side, Gear Doors Rubble |
+| **8.2** | Gear Glue Dry, Gear Glue Mound, Gear Boss Pack, Gear Opener Letter, Gear Doors Canopy, Gear Slide Roll |
+| **8.3** | Gear Swap Figure, Gear Boss Tie, Gear Boss Plug, Gear Doors Hub, Gear Doors Wings, Gear Slide Lid |
+| **8.4** | Gear Paper Bird, Gear Paper Coat, Gear Paper Flock, Gear Paper Litter, Gear Fan Burst, Gear Glue Gleam, Gear Glue Gleam B, Gear Glue Note, Gear Boss Limp, Gear Slide Box, Gear Slide End, Gear Slide Segment |
+| **8.5** | Gear Glue Blob, Gear Swap Cards, Gear Opener Blade, Gear Opener Crescent, Gear Doors Pack, Gear Doors Whirl |
+| **8.6** | Gear Wrap Worn, Gear Glue Puddle, Gear Glue Crown, Gear Paper Sheet, Gear Paper Core, Gear Fan Blades, Gear Fan Hand, Gear Fan Curl, Gear Doors Shoe |
+| **8.7** | Gear Wrap Roll, Gear Slide Case |
+| **8.8** | Gear Stapler, Gear Hook, Gear Glue Bottle, Gear Paper Stack, Gear Fan |
+| **8.9** | Gear Clip |
+| **9** | Gear Stamp Hand, Gear Clock, Gear Boss Body, Gear Boss Head |
+| **9.1** | Gear Stamp Giant, Gear Card |
+
 ### Depth
 
 Average 8.4
@@ -514,14 +534,6 @@ Average 8.4
 | Mark | Models |
 | ---: | --- |
 | **8.4** | Boss |
-
-### Mansion
-
-Average 8.4 · [picture](../assets/previews/sheets/Mansion.jpg). Rich shapes, wood grain, velvet and leather. Looked at again on 31 December with worn surfaces
-
-| Mark | Models |
-| ---: | --- |
-| **8.4** | Antlers, Armchair, Armour, Bookcase, Candle Stand, Coffer, Fern Stand, Fireplace, Folding Screen, Four Poster, Grandfather, Great Bookcase, Long Table, Oval Mirror, Piano Grand, Portrait, Secret Painting, Side Table, Tapestry, Velvet Sofa, Wall Candle, Wine Rack |
 
 ### Graveyard
 
@@ -572,27 +584,6 @@ Average 8.4 · [picture](../assets/previews/sheets/Museum.jpg)
 | **8.9** | Gold Coffin, Rocket Exhibit |
 | **9** | Marble Bust |
 | **9.1** | Rex Skeleton |
-
-### Gear
-
-Average 8.4
-
-| Mark | Models |
-| ---: | --- |
-| **7.8** | Gear Glue Blot |
-| **7.9** | Gear Boss Tape, Gear Boss Rag |
-| **8** | Gear Glue Lump, Gear Glue Core, Gear Glue Bubble, Gear Glue Bubble Gleam, Gear Glue String, Gear Glue Torn, Gear Paper Dust, Gear Swap Rag, Gear Boss Arm, Gear Opener Sheath, Gear Opener Edge |
-| **8.1** | Gear Swap Twist, Gear Boss Moustache |
-| **8.2** | Gear Glue Dry, Gear Glue Mound, Gear Boss Pack, Gear Opener Letter |
-| **8.3** | Gear Swap Figure, Gear Boss Tie, Gear Boss Plug |
-| **8.4** | Gear Paper Bird, Gear Paper Coat, Gear Paper Flock, Gear Paper Litter, Gear Fan Burst, Gear Glue Gleam, Gear Glue Gleam B, Gear Glue Note, Gear Boss Limp |
-| **8.5** | Gear Glue Blob, Gear Swap Cards, Gear Opener Blade, Gear Opener Crescent |
-| **8.6** | Gear Wrap Worn, Gear Glue Puddle, Gear Glue Crown, Gear Paper Sheet, Gear Paper Core, Gear Fan Blades, Gear Fan Hand, Gear Fan Curl |
-| **8.7** | Gear Wrap Roll |
-| **8.8** | Gear Stapler, Gear Hook, Gear Glue Bottle, Gear Paper Stack, Gear Fan |
-| **8.9** | Gear Clip |
-| **9** | Gear Stamp Hand, Gear Clock, Gear Boss Body, Gear Boss Head |
-| **9.1** | Gear Stamp Giant, Gear Card |
 
 ### Underwater
 
@@ -1766,8 +1757,11 @@ Pictures from before the gate are not listed. Every new one is rated before anyt
 | **9.3** | [Arctic A](../assets/previews/Concept_Arctic_A.png) | the station is a big detailed build and the open water at the back needs a wall of ice in front of it | gate |
 | **9.3** | [Beach Models 2](../assets/previews/Concept_Beach_Models2.png) |  | gate |
 | **9.3** | [Effect Gear Boss A](../assets/previews/Concept_Effect_GearBoss_A.png) | The wind comes out of the monster instead of a seam, and nothing shows that he is about to burst but the plug | gate |
+| **9.3** | [Effect Gear Doors A](../assets/previews/Concept_Effect_GearDoors_A.png) | whoever goes in is still almost whole | gate |
 | **9.3** | [Effect Gear Fan A](../assets/previews/Concept_Effect_GearFan_A.png) | The wind lines end in curls that are all alike | gate |
+| **9.3** | [Effect Gear Slide A](../assets/previews/Concept_Effect_GearSlide_A.png) | the ribs under it are hardly seen | gate |
 | **9.3** | [Gear Opener](../assets/previews/Concept_Gear_Opener.png) | The lining of the envelope is beige, violet in the key picture | gate |
+| **9.3** | [Gear Slide](../assets/previews/Concept_Gear_Slide.png) | the piece without air keeps too much shape | gate |
 | **9.3** | [Hotel A](../assets/previews/Concept_Hotel_A.png) | The revolving door is seen from above and hides how it is entered. Take the door from the model sheet. The dial's marks must stay without digits | gate |
 | **9.3** | [Hotel Models 1](../assets/previews/Concept_Hotel_Models1.png) | The quilt hangs to the floor, so nobody sees that there is room under the bed. Lift it on both long sides | gate |
 | **9.3** | [Items Zoo Cruise](../assets/previews/Concept_Items_ZooCruise.png) | the ship in the bottle is fine work that has to be simplified | gate |
@@ -1778,6 +1772,7 @@ Pictures from before the gate are not listed. Every new one is rated before anyt
 | **9.4** | [Circus A](../assets/previews/Concept_Circus_A.png) | The tent is one big landmark, its cloth needs a baked picture and not single folds | gate |
 | **9.4** | [Cruise Models 1](../assets/previews/Concept_Cruise_Models1.png) | funnel stands upright and short; engine lower than on the place picture | gate |
 | **9.4** | [Gear Boss](../assets/previews/Concept_Gear_Boss.png) | The belly nearly hides the legs, so his height has to come from the head and body | gate |
+| **9.4** | [Gear Doors](../assets/previews/Concept_Gear_Doors.png) | the whole door is seen almost from the front | gate |
 | **9.4** | [Loading Desert](../assets/previews/Concept_Loading_Desert.jpg) |  | gate |
 | **9.4** | [Monsters 4 A](../assets/previews/Concept_Monsters4_A.png) | long fur of capybara and tiger has to become painted colour and a few clumps, and the snowman's brows look a little fierce | gate |
 | **9.4** | [Targets 3 A](../assets/previews/Concept_Targets3_A.png) | The piano has both wheels and feet. It keeps the wheels and loses its shoes | gate |
