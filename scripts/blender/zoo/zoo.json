@@ -1041,5 +1041,53 @@
   "material": "Wood",
   "colour": "8A6540",
   "hides": false
+ },
+ "ZooTrough": {
+  "size": [
+   5.0,
+   4.0,
+   6.0
+  ],
+  "solid": [],
+  "weight": "Firm",
+  "material": "Metal",
+  "colour": "9B9C9A",
+  "hides": false
+ },
+ "TroughFruit": {
+  "size": [
+   5.0,
+   4.0,
+   2.7
+  ],
+  "solid": [],
+  "weight": "Light",
+  "material": "Plastic",
+  "colour": "D9503F",
+  "hides": false
+ },
+ "TroughFish": {
+  "size": [
+   5.0,
+   4.0,
+   2.7
+  ],
+  "solid": [],
+  "weight": "Light",
+  "material": "Plastic",
+  "colour": "7FA9C0",
+  "hides": false
+ },
+ "TroughLeaves": {
+  "size": [
+   5.0,
+   4.0,
+   2.7
+  ],
+  "solid": [],
+  "weight": "Light",
+  "material": "Plastic",
+  "colour": "6FA83C",
+  "hides": false
  }
 }

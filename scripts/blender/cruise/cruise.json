@@ -1269,5 +1269,88 @@
   "material": "Metal",
   "colour": "DDE3E8",
   "hides": false
+ },
+ "ShipDoorPost": {
+  "size": [
+   8.2,
+   2.2,
+   13.0
+  ],
+  "solid": [],
+  "weight": "Firm",
+  "material": "Wood",
+  "colour": "DECDAA",
+  "hides": false
+ },
+ "ShipDoorBeam": {
+  "size": [
+   28.0,
+   2.2,
+   1.6
+  ],
+  "solid": [],
+  "weight": "Firm",
+  "material": "Wood",
+  "colour": "DECDAA",
+  "hides": false
+ },
+ "ShipGlobeLamp": {
+  "size": [
+   2.9,
+   2.9,
+   3.0
+  ],
+  "solid": [],
+  "weight": "Light",
+  "material": "Metal",
+  "colour": "C99B3A",
+  "hides": false
+ },
+ "ShipLampArm": {
+  "size": [
+   1.6,
+   6.4,
+   1.8
+  ],
+  "solid": [],
+  "weight": "Light",
+  "material": "Metal",
+  "colour": "C99B3A",
+  "hides": false,
+  "moving": [
+   {
+    "name": "ShipGlobeLamp",
+    "at": [
+     0,
+     -2.7,
+     -0.06
+    ],
+    "turn": 0
+   }
+  ]
+ },
+ "ShipPartyLitter": {
+  "size": [
+   5.0,
+   5.0,
+   1.0
+  ],
+  "solid": [],
+  "weight": "Light",
+  "material": "Cloth",
+  "colour": "F7F4EA",
+  "hides": false
+ },
+ "ShipDeckLitter": {
+  "size": [
+   5.0,
+   5.0,
+   1.0
+  ],
+  "solid": [],
+  "weight": "Light",
+  "material": "Cloth",
+  "colour": "F7F4EA",
+  "hides": false
  }
 }

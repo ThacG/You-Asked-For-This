@@ -756,6 +756,89 @@
    "improve": "reduce apparent scale, add pad release mechanism // downsize blast and add a mechanical pad release // add mechanical pad release"
   }
  },
+ "BoBang": {
+  "kind": "sound",
+  "brief": "the rubber boss bursts: the dull round bang of a balloon as big as a car, and slack rubber that flaps, 0.5 s. Comic, nothing like a gunshot",
+  "words": "a huge rubber balloon bursting with a dull boom",
+  "kin": [
+   "a gunshot",
+   "an explosion",
+   "a cannon",
+   "a door slamming"
+  ],
+  "like": "ClownPop"
+ },
+ "BoCreak": {
+  "kind": "sound",
+  "brief": "the rubber boss is too full: seams that strain and creak higher and tighter and then stop dead, 1.05 s, because silence follows before he bursts. A warning: step back",
+  "words": "rubber stretching tighter and tighter",
+  "kin": [
+   "a door creaking",
+   "wood breaking",
+   "a person snoring"
+  ],
+  "like": "CeilingCreak"
+ },
+ "BoFill": {
+  "kind": "sound",
+  "brief": "a rubber boss three times as tall as you blows himself up: air that rushes in and rises as he gets tight, with two or three small rubber squeaks, 0.8 s. Comic",
+  "words": "air rushing into something rubber, rising",
+  "kin": [
+   "wind blowing",
+   "steam hissing",
+   "a rocket launch",
+   "a snake hissing"
+  ],
+  "like": "PassageWhoosh"
+ },
+ "BoFlop": {
+  "kind": "sound",
+  "brief": "an empty rubber skin lands: one soft limp flop with a little slack after it, 0.3 s, quiet",
+  "words": "a soft limp rubber flop",
+  "kin": [
+   "a door slamming",
+   "heavy footsteps",
+   "a drum hit"
+  ],
+  "like": "LootThud"
+ },
+ "BoRasp": {
+  "kind": "sound",
+  "brief": "the longest raspberry in the history of the company: the air shoots out of the burst boss, falling and wobbling, 1.5 s. Silly and clean",
+  "words": "a long falling wobbling raspberry",
+  "kin": [
+   "a motorcycle",
+   "a car engine revving",
+   "an insect buzzing",
+   "a duck quacking",
+   "a trombone"
+  ],
+  "like": "SlimeBlorp"
+ },
+ "BoSlap": {
+  "kind": "sound",
+  "brief": "a folded inflatable rubber boss slaps flat on the floor: one wet fat rubber slap on tiles and a tiny sticky peel, 0.4 s. Comic",
+  "words": "a wet rubber slap on tiles",
+  "kin": [
+   "a door slamming",
+   "wood breaking",
+   "a drum hit",
+   "a gunshot"
+  ],
+  "like": "SlimeSplat"
+ },
+ "BoTalk": {
+  "kind": "sound",
+  "brief": "a small monster finally tells the boss what it thinks: one short cross grumble without words, nasal and funny, 0.4 s, heard very often and quiet",
+  "words": "a short grumpy cartoon mumble",
+  "kin": [
+   "a person coughing",
+   "a pig grunting",
+   "a zombie groaning",
+   "a dog barking"
+  ],
+  "like": "ThingMumble"
+ },
  "BoneThrow": {
   "kind": "sound",
   "brief": "a heavy bone or rock thrown hard, a spinning whoosh",
@@ -10027,6 +10110,66 @@
    "improve": "replace whistle with luminous harmonic rise",
    "redo": ""
   }
+ },
+ "LoClick": {
+  "kind": "sound",
+  "brief": "the letter opener is pushed home into its sheath: one small neat firm click, 0.15 s",
+  "words": "a small firm metal click",
+  "kin": [
+   "a gunshot",
+   "a door slamming",
+   "a clock ticking"
+  ],
+  "like": "SwitchOn"
+ },
+ "LoCrash": {
+  "kind": "sound",
+  "brief": "half a wall lands on the floor: one heavy crumbling fall, bricks that tumble, and dust that settles, 0.9 s, no glass and no explosion",
+  "words": "half a stone wall falling down in dust",
+  "kin": [
+   "an explosion",
+   "wood breaking",
+   "metal crashing",
+   "glass breaking",
+   "thunder"
+  ],
+  "like": "StoneFall"
+ },
+ "LoDraw": {
+  "kind": "sound",
+  "brief": "a legendary brass letter opener leaves its sheath, like in an anime: a quick scrape and one bright brass ching that is choked at once, 0.22 s, because silence follows before the swing",
+  "words": "a small blade drawn with a bright metallic ching",
+  "kin": [
+   "keys jingling",
+   "a bell ringing",
+   "glass breaking",
+   "a small metal click"
+  ],
+  "like": "MirrorTurn"
+ },
+ "LoSlide": {
+  "kind": "sound",
+  "brief": "the upper half of a wall that has been cut slides off: stone that grinds over stone, gritty and deep, 0.6 s. A warning: something heavy comes down",
+  "words": "heavy stone grinding over stone",
+  "kin": [
+   "a door creaking",
+   "a car engine revving",
+   "thunder",
+   "a train"
+  ],
+  "like": "StatueScrape"
+ },
+ "LoSwing": {
+  "kind": "sound",
+  "brief": "one swing that opens a whole room like an envelope: one deep wide whoosh with the tearing of thick paper in it, 0.6 s, no impact",
+  "words": "a deep whoosh with a big paper tear",
+  "kin": [
+   "an explosion",
+   "thunder",
+   "a rocket launch",
+   "wind blowing"
+  ],
+  "like": "PassageWhoosh"
  },
  "LockerDoor": {
   "kind": "sound",
