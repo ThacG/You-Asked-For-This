@@ -59,7 +59,7 @@ local function choose()
 	local player = Players.LocalPlayer
 	local humanoid = player.Character and player.Character:FindFirstChildOfClass("Humanoid")
 	local film = player:GetAttribute("InCinematic") == true
-	local now = humanoid ~= nil and humanoid.Health > 0 and not film and not player:GetAttribute("Swallowed")
+	local now = humanoid ~= nil and humanoid.Health > 0 and not film and not player:GetAttribute("GearFilm") and not player:GetAttribute("Swallowed")
 	if now ~= own then
 		own = now
 		HandsController.Eyes(now)
@@ -204,7 +204,7 @@ local function clearView(dt: number)
 	local character, camera = CameraController.Watched or Players.LocalPlayer.Character, workspace.CurrentCamera
 	local head = character and character:FindFirstChild("Head") :: BasePart?
 	local map = workspace:FindFirstChild("ContractMap")
-	if not character or not head or not map or Players.LocalPlayer:GetAttribute("InCinematic") then
+	if not character or not head or not map or Players.LocalPlayer:GetAttribute("InCinematic") or Players.LocalPlayer:GetAttribute("GearFilm") then
 		pulled = 0
 		return
 	end
@@ -273,6 +273,7 @@ function CameraController.Start()
 	if player.Character then
 		watch(player.Character)
 	end
+	player:GetAttributeChangedSignal("GearFilm"):Connect(choose) -- the short film of an ability, see GearFxLunch
 	player:GetAttributeChangedSignal("InCinematic"):Connect(function()
 		local humanoid = player.Character and player.Character:FindFirstChildOfClass("Humanoid")
 		if not player:GetAttribute("InCinematic") and humanoid and humanoid.SeatPart then

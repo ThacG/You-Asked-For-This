@@ -40,7 +40,7 @@ Thac's list of 2 January 2027, after playing the newest version. It replaces the
 | 15 | [Secret word pairs](#15-secret-word-pairs) | Picked by Thac, designed by Claude Code | Rules and code done, rule tests. All twelve pictures drawn and rated, not uploaded. None played in Studio |
 | 16 | [The excuse form](#16-the-excuse-form) | Picked by Thac, who set the rules: one for the crew, once per run, a good one lets them go on | Done, played in Studio with an answer from the AI, sounds made |
 | 17 | [The target writes a review](#17-the-target-writes-a-review) | Picked by Thac, designed by Claude Code. Numbers are proposals | Done, seen in Studio, sounds made |
-| 18 | [Items, abilities and what levels unlock](#18-items-abilities-and-levels) | Asked for by Thac, designed by Claude Code. Numbers are proposals | Twelve of 29 built with rules, tests, models and effects, all seen in Studio, effects rated 8.6 to 9.1. Lunch break, which stops time, is in work. Sixteen more are designed, eight of them wished for by Thac on 2 January |
+| 18 | [Items, abilities and what levels unlock](#18-items-abilities-and-levels) | Asked for by Thac, designed by Claude Code. Numbers are proposals | Twelve of 30 built with rules, tests, models and effects, all seen in Studio, effects rated 8.6 to 9.1. Lunch break, which stops time, is in work. Seventeen more are designed, nine of them wished for by Thac on 2 January |
 | 26 | More in the shop, and cosmetics that unlock by level like items and abilities | Asked for by Thac, see [section 18](#18-items-abilities-and-levels) | 40 looks by level, a better compass and ten decorations built with their models. Shop, compass levels, decorations, mugs, footprints and a cheer seen in Studio with one player. Waits for the upload of its models |
 | 19 | [Huge monsters](#19-huge-monsters) | Asked for by Thac: the kaiju is nearly alone | All ten have rules, tests, models (9.0 or 9.1) and effects (8.8 to 9.0). Held back until the models and sound pack 14 are uploaded. Frame rate on a phone, two players and indoors still have to be measured |
 | 27 | [More modes](#27-more-modes): Quick shift, Monster shift and Story | Picked by Thac on 2 January, designed by Claude Code | Quick shift and Monster shift done with one player, both need two. Story: all ten chapters built and played by one player, not rated yet |
@@ -168,6 +168,7 @@ Everything here works in a run, on monsters, loot, the map and colleagues. Frien
 | 12 | Triple espresso (anime) | 15 seconds of endless breath and 30% more speed, then a crash: slow and yawning for 6 seconds |
 | 36 | Staff entrance (anime) | A door that stands up where you are and opens at the capsule, for 12 seconds. Once in a contract |
 | 48 | Immortality clause (anime) | Signs itself when you go down: you are up again at once and stronger for 30 seconds. Once in a run |
+| Quest | Notice of termination (anime, Mythic) | Write the name of a kind of monster on the form. 40 seconds later one of them packs its box and goes home for good. Big ones are immune. Once in a run |
 | 40 | Company magnet | Pulls loot from the whole room, and every robot and suit of armour with it |
 | 20 | Letter opener of legend (anime) | A glowing blade for one swing: a crescent of light flies through the room, cuts walls and throws everything in its way |
 | 45 | Forbidden stapler scroll (anime) | Unroll it, seals light up on the floor, and a storm of glowing staples pins down every monster in the circle |
@@ -190,6 +191,12 @@ Everything here works in a run, on monsters, loot, the map and colleagues. Frien
 | 44 | Out of office (anime) | You are not really there: through walls and through monsters. One thing can be filed away and taken out again later |
 | 48 | Conflict of interest (anime) | A red stamp and a blue one are pressed into each other. What the violet ball touches is gone, expensive loot too |
 | 50 | Promotion | For eight seconds you are a giant. Walls break, and you can push a kaiju |
+
+**They act on loot, props and the map as monsters do (Thac, 2 January 2027)**
+
+- Everything with force goes through the same breaking and pushing as the monsters. The ground, the edge of the map and the surroundings of the capsule stay, and the target is thrown but never destroyed.
+- Today only the letter opener opens walls, stamp and boss break loose things, fan and stapler move loot. **Still to add to the finished ones:** glue holds loot and props, fan and paper storm blow light props about, the stamp breaks furniture and thin upper floors, the revolving doors take loot and thrown things through, a loaded slide carries loot down.
+- Running, bubble wrap and swap shift stay without force.
 
 **More in the shop, by level (Thac, 2 January 2027)**
 
@@ -306,20 +313,23 @@ After every five new things the weakest old one is improved.
 
 Thac's idea of 2 January 2027: strong things need limits, not everything should come from levels alone, and some things could be found in the game. This is the proposal, Thac may still change it.
 
+**Decided by Thac on 2 January 2027:** abilities have a rarity like items do, but the rarity of an ability says nothing about how often it can be used. Each ability gets its own limit by how strong it is: most have a waiting time alone, strong ones also a number of uses in each contract, and only an extremely strong one is limited for the whole run. A Mythic ability with nothing but a waiting time is fine. The uses in the table are for items.
+
 Already so: an item is bought once and then owned, nobody collects several of one. Items have uses in each contract, abilities a waiting time of 20 seconds to about two minutes.
 
-| Rarity | Uses | How to get it | Examples |
+| Rarity | Uses of an item | How to get it | Examples |
 | --- | --- | --- | --- |
 | Common | Several in a contract | Level and money | Bubble wrap, Triple espresso, Overtime |
 | Rare | One to three in a contract | Level and money, or a quest instead of the level | Stapler, Revolving doors, Sticky note |
-| Legendary | One in a contract, abilities two | A quest, then money | Staff entrance, Lunch break, Conflict of interest |
-| Mythic | One in a run, for each player | A quest without any level | Immortality clause |
+| Legendary | One in a contract | A quest, then money | Staff entrance, Lunch break, Conflict of interest |
+| Mythic | One in a run, for each player | A quest without any level | Immortality clause, Notice of termination |
 
 - **Shown** with a word, a shape and a colour, never with colour alone. The colours of warnings keep their meaning.
 - **Finds:** single copies lie on the maps, in lockers and behind detours, rarer ones in harder contracts. They take a free slot, work once and are gone when the run ends. So everybody can try something strong before owning it, and nobody collects a stock. One find in most contracts, a Legendary in about one of fifteen, a Mythic never. A found copy counts towards the limit of its rarity.
 - **Quests** ask for things that happen while playing well, one or two evenings long, and can all be done alone. They count over several runs, the progress stands on the card in the shop. Examples: Lunch break, get home with less than ten seconds left, three times. Staff entrance, be the last one into the capsule ten times. Immortality clause, help a colleague up ten times, or alone get up from your last health five times.
 - **Never both** a high level and a quest for the same thing. What somebody owns already stays theirs.
 - **Never for Robux**, no random boxes, no quest that wants friends, money or daily visits.
+- **Index (Thac, 2 January 2027: everything new is in it):** items and abilities get a page of their own, filled by owning, finding or using one. Places and problems that clash (point 29) get entries too, once seen. Places, monsters, catches, objectives, problems, secrets and strange pairs are in it already, new ones come by themselves.
 - The server counts uses, finds and quests. Coming back into a run does not fill them up again.
 
 Order: limits and rarity first, they are small. Then quests, then finds.

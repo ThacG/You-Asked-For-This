@@ -702,6 +702,7 @@ return function(tools: any): { [string]: any }
 	end
 
 	local function person(now: any, state: State, player: Player, dt: number, huts: { CFrame }, heavy: { Pool.Point })
+		if player:GetAttribute("LunchBy") then return end
 		local one = state.who[player]
 		local root, x, z, low, deep = feet(state, player)
 		if not root or busy(player) then
@@ -1290,6 +1291,7 @@ return function(tools: any): { [string]: any }
 				end
 			end))
 			table.insert(state.links, StateService.Pool.OnServerEvent:Connect(function(player, what, index, fast)
+				if player:GetAttribute("LunchBy") then return end
 				if now.pool == state then
 					ask(now, player, what, index, fast)
 				end

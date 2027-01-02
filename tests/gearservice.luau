@@ -40,7 +40,7 @@ return function(theatre: any, Gear: any): string
 			return if way then 0 else nil
 		end }) }
 	end })
-	here.stand(base .. "Services/CreatureService.luau", { Noise = function(_, _, loud)
+	here.stand(base .. "Services/CreatureService.luau", { Lunch = function(a, stop) a.lunch = stop end, Noise = function(_, _, loud)
 		table.insert(noises, loud)
 	end, Subjects = function()
 		return beasts
@@ -85,7 +85,7 @@ return function(theatre: any, Gear: any): string
 	here.stand(base .. "Services/CurseService.luau", { Safe = function(player)
 		return safe[player] == true
 	end })
-	here.stand(base .. "Services/GiantService.luau", { Flinch = function(x, z, radius, seconds)
+	here.stand(base .. "Services/GiantService.luau", { Lunch = function() end, Flinch = function(x, z, radius, seconds)
 		if giants then
 			table.insert(flinched, { x = x, z = z, radius = radius, seconds = seconds })
 		end
@@ -1098,6 +1098,77 @@ return function(theatre: any, Gear: any): string
 	Service.Rest()
 	step(1)
 	check("the end of the contract takes them", #marks("Doors") == 0)
+
+	do
+		local function lunch()
+			fresh()
+			along[ann] = { Skill1 = { id = "LunchBreak", grade = 1 } }
+			along[ben] = along[ann]
+			move(ben, 5, 40)
+		end
+		lunch()
+		move(ann, 0, 10)
+		use(ann, "Skill1", ahead)
+		check("no lunch by the door", last(ann, "No").why == "GearHome")
+		move(ann, 0, 40)
+		left = 20
+		step(0.3)
+		use(ann, "Skill1", ahead)
+		check("no lunch at closing", last(ann, "No").why == "GearLate")
+		lunch()
+		local foe = beast(0, 45, { kind = { walls = true } })
+		use(ann, "Skill1", ahead)
+		use(ben, "Skill1", ahead)
+		check("one lunch at a time", last(ben, "No").why == "GearLunch")
+		step(1.1)
+		check("still winding", not root(ben).Anchored and not foe.lunch)
+		move(ann, 0, 43)
+		step(0.45)
+		local pin = marks("LunchBreak")[1]
+		check("late arrivals find the hit position", pin and pin.Position.Z == 43 and pin:GetAttribute("Reach") == 32)
+		check("lunch stops and protects", foe.lunch and root(ben).Anchored and Service.Takes(ben, nil) and not Service.Takes(ann, nil))
+		move(ben, 90, 40)
+		step(0.2)
+		check("cannot leave while stopped", root(ben).Position.X == 5)
+		Service.Drop(ann)
+		check("caster gone", not root(ben).Anchored and not foe.lunch and #marks("LunchBreak") == 0)
+		lunch()
+		use(ann, "Skill1", ahead)
+		step(1.55)
+		Service.Drop(ben)
+		check("colleague gone", not root(ben).Anchored and #marks("LunchBreak") == 1)
+		Service.Rest()
+		lunch()
+		use(ann, "Skill1", ahead)
+		step(1.55)
+		Service.Rest()
+		check("contract ends at lunch", not root(ben).Anchored and not ben:GetAttribute("LunchBy"))
+		lunch()
+		move(ben, 60, 40)
+		use(ann, "Skill1", ahead)
+		step(1.55)
+		move(ben, 5, 40)
+		step(1)
+		check("walk in free", not root(ben).Anchored)
+		Service.Rest()
+		lunch()
+		local small = beast(0, 45)
+		small.model.PrimaryPart = here.make("Part", "Body", small.model)
+		small.model.PrimaryPart.CFrame = CF.new(0, 2, 45)
+		use(ann, "Skill1", ahead)
+		step(1.55)
+		local shove = small.model.PrimaryPart:FindFirstChild("LunchShove")
+		shove.Triggered:Fire(ben)
+		check("only the caster can shove", shove.Enabled ~= false)
+		shove.Triggered:Fire(ann)
+		shove.Triggered:Fire(ann)
+		root(ben):FindFirstChild("LunchShove").Triggered:Fire(ann)
+		step(3.8)
+		check("the shoves wait", #held == 0 and root(ben).Anchored)
+		step(0.2)
+		check("the shoves land together once", #held == 1 and held[1].seconds == 2 and root(ben).AssemblyLinearVelocity.Y == 18 and not root(ben).Anchored)
+		check("the shoves cost no health", ben.Character:FindFirstChild("Humanoid").Health == 100 and #flat == 0)
+	end
 
 	-- The end, and the next contract ------------------------------------------------------------------------------------------------
 	fresh()

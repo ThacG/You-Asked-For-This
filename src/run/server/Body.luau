@@ -18,7 +18,7 @@ end
 
 function Body.near(player: Player, position: Vector3, reach: number): boolean
 	local root = Body.root(player)
-	return root ~= nil and (root.Position - position).Magnitude <= reach
+	return not player:GetAttribute("LunchBy") and root ~= nil and (root.Position - position).Magnitude <= reach
 end
 
 -- Their own device moves somebody again as soon as the seat lets go of them, and for a moment it still believes they are where the seat is.

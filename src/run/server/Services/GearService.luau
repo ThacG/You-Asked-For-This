@@ -22,7 +22,7 @@ local GearService = {}
 type Act = { use: (Reach.Ask) -> string?, step: (number) -> (), drop: (Player, number) -> (), clear: () -> () }
 local BubbleWrap = require(Gears.BubbleWrap)
 local ACTS: { [string]: Act } = {
-	BubbleWrap = BubbleWrap :: any, DeskFan = require(Gears.DeskFan) :: any, EmergencySlide = require(Gears.EmergencySlide) :: any, GlueBottle = require(Gears.GlueBottle) :: any, GrapplingStapler = require(Gears.GrapplingStapler) :: any, InflatableBoss = require(Gears.InflatableBoss) :: any, LetterOpener = require(Gears.LetterOpener) :: any, Overtime = require(Gears.Overtime) :: any, PaperStorm = require(Gears.PaperStorm) :: any, RevolvingDoors = require(Gears.RevolvingDoors) :: any, Stamp = require(Gears.Stamp) :: any, SwapShift = require(Gears.SwapShift) :: any,
+	BubbleWrap = BubbleWrap :: any, DeskFan = require(Gears.DeskFan) :: any, EmergencySlide = require(Gears.EmergencySlide) :: any, GlueBottle = require(Gears.GlueBottle) :: any, GrapplingStapler = require(Gears.GrapplingStapler) :: any, InflatableBoss = require(Gears.InflatableBoss) :: any, LetterOpener = require(Gears.LetterOpener) :: any, Overtime = require(Gears.Overtime) :: any, PaperStorm = require(Gears.PaperStorm) :: any, RevolvingDoors = require(Gears.RevolvingDoors) :: any, Stamp = require(Gears.Stamp) :: any, LunchBreak = require(Gears.LunchBreak) :: any, SwapShift = require(Gears.SwapShift) :: any,
 }
 
 local hands: { [number]: Rules.Hand } = {}
@@ -118,7 +118,7 @@ end
 
 -- A hit is about to hurt somebody. True when something of theirs takes it.
 function GearService.Takes(player: Player, away: Vector3?): boolean
-	return open and BubbleWrap.pops(player, away)
+	return player:GetAttribute("LunchBy") ~= nil or (open and BubbleWrap.pops(player, away))
 end
 
 -- Why this person cannot use anything right now, or nil.

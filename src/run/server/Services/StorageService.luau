@@ -1,5 +1,6 @@
 --!strict
 -- Shows the Ledger in the world: loot on the floor, in hands and on cargo shelves. Every change goes through the Ledger first.
+local Stop = require(script.Parent.Parent.LunchClock)
 local CollectionService = game:GetService("CollectionService")
 local Players = game:GetService("Players")
 local HttpService = game:GetService("HttpService")
@@ -660,7 +661,7 @@ end
 function StorageService.Settle(at: Vector3, reach: number)
 	for _, item in ledger.items do
 		local spot, body = floor[item.id], bodies[item.id]
-		if item.place ~= "World" or not spot or not body or hung[item.id] or spot.Y < -400 or ((spot.Position - at) * Vector3.new(1, 0, 1)).Magnitude > reach then
+		if item.place ~= "World" or not spot or not body or body:GetAttribute("LunchStill") or hung[item.id] or spot.Y < -400 or ((spot.Position - at) * Vector3.new(1, 0, 1)).Magnitude > reach then
 			continue
 		end
 		local to = laid(item, spot, spot.Position)
@@ -899,6 +900,7 @@ function StorageService.Steal(player: Player): (number?, string?)
 end
 
 function StorageService.Return(id: number, at: Vector3)
+	if bodies[id] and bodies[id]:GetAttribute("LunchStill") then return end
 	local item = Ledger.get(ledger, id)
 	if item and item.place == "World" then
 		local spot, body = CFrame.new(at + Vector3.yAxis * (high(item) / 2)), bodies[id]
@@ -924,7 +926,22 @@ function StorageService.High(id: number): number
 end
 
 -- Something carries it through the air. Its model stays the same one, so whoever is picking it up can finish.
+Stop.watch(function(inside)
+	local caught = {}
+	for _, item in StorageService.Lying() do
+		local body = bodies[item.id]
+		if body and inside(item.position) then
+			body:SetAttribute("LunchStill", true)
+			table.insert(caught, body)
+		end
+	end
+	return function()
+		for _, body in caught do body:SetAttribute("LunchStill", nil) end
+	end
+end)
+
 function StorageService.Float(id: number, at: Vector3)
+	if bodies[id] and bodies[id]:GetAttribute("LunchStill") then return end
 	local item, body = Ledger.get(ledger, id), bodies[id]
 	if item and body and item.place == "World" then
 		floor[id] = CFrame.new(at + Vector3.yAxis * (high(item) / 2)) * floor[id].Rotation
@@ -947,6 +964,7 @@ end
 
 -- Something slides it across the floor and has moved its model already.
 function StorageService.Moved(id: number, at: CFrame)
+	if bodies[id] and bodies[id]:GetAttribute("LunchStill") and floor[id] then bodies[id]:PivotTo(floor[id]) return end
 	if floor[id] then
 		floor[id] = at
 		if bodies[id] then

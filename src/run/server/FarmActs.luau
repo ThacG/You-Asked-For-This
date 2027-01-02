@@ -488,6 +488,7 @@ return function(tools: any): { [string]: any }
 				CollectionService:AddTag(model, "Vehicle")
 				model.Parent = map.folder
 				table.insert(farm.links, StateService.Steer.OnServerEvent:Connect(function(player, value, ahead, number)
+				if player:GetAttribute("LunchBy") then return end
 					steer(now, player, value, ahead, number)
 				end))
 				table.insert(farm.links, RunService.Heartbeat:Connect(function(dt)

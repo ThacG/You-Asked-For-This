@@ -5,6 +5,7 @@ local HttpService = game:GetService("HttpService")
 local Players = game:GetService("Players")
 local RunService = game:GetService("RunService")
 
+local Lunch = require(game:GetService("ReplicatedStorage").Run.LunchRules)
 local Body = require(script.Parent.Parent.Body)
 local Brain = require(script.Parent.Parent.Creatures.Brain)
 local CapsuleService = require(script.Parent.CapsuleService)
@@ -58,7 +59,7 @@ local BUDGET = 0.003 -- seconds that all of them together may think in one step.
 local GROUNDED = { Ginger = true, Whirl = true, Croc = true, Trunk = true, Baby = true, Crab = true, Troll = true, Loaf = true } :: { [string]: boolean } -- own brains that take no stairs
 local HEIGHT = 1.5 -- from the floor to the middle of the body
 local CLATTER = 70 -- how far a dropped item is heard
-type Animal = { name: string, tall: number, scale: number, brain: any, mind: Brain.Mind, world: Brain.World, model: Model, bubble: any, thinkAt: number, thought: Thought.Thought?, servedAt: number?, stolen: number?, arms: { number }?, sack: { { id: number, at: number } }?, struck: boolean?, extra: boolean?, twin: boolean?, grip: { any }?, might: number? } -- extra: head office sent it, nobody wrote it. twin: only here because of Double. grip, might: how it turns and what it breaks without any problem. sack: Santa's. arms: what an octopus holds. stolen: what a goose has in its beak
+type Animal = { lunch: number?, name: string, tall: number, scale: number, brain: any, mind: Brain.Mind, world: Brain.World, model: Model, bubble: any, thinkAt: number, thought: Thought.Thought?, servedAt: number?, stolen: number?, arms: { number }?, sack: { { id: number, at: number } }?, struck: boolean?, extra: boolean?, twin: boolean?, grip: { any }?, might: number? } -- extra: head office sent it, nobody wrote it. twin: only here because of Double. grip, might: how it turns and what it breaks without any problem. sack: Santa's. arms: what an octopus holds. stolen: what a goose has in its beak
 type Twists = { slick: boolean?, dark: boolean?, echo: boolean?, rage: boolean?, double: boolean?, pace: number?, sight: number?, loud: number? } -- the last three are factors, see Problems
 type Size = Sizes.Size -- from Fit and Sizes
 -- What a place without air does to whatever lives there, see MoonActs. hush: no noise from here carries. track: where somebody's trail leads
@@ -220,7 +221,7 @@ end
 -- A thing was dropped or thrown beside him.
 local function atSack(position: Vector3)
 	for _, hunter in if scene then scene.hunters else {} do
-		if hunter.sack then
+		if not hunter.lunch and hunter.sack then
 			local x, z = toMap(position)
 			if (x - hunter.mind.x) ^ 2 + (z - hunter.mind.z) ^ 2 <= Kinds.Santa.sack ^ 2 then
 				empty(scene :: Scene, hunter)
@@ -360,7 +361,7 @@ end
 function CreatureService.Bow(x: number, z: number, radius: number, seconds: number, again: number)
 	for _, one in if scene then scene.hunters else {} do
 		local mind, now = one.mind, (scene :: Scene).now
-		if (mind.power or 0) <= 1 and not mind.big and now >= (mind.bowed or 0) and Brain.away(mind, { x = x, z = z }) <= radius then
+		if not one.lunch and (mind.power or 0) <= 1 and not mind.big and now >= (mind.bowed or 0) and Brain.away(mind, { x = x, z = z }) <= radius then
 			mind.bowed, mind.pinned = now + again, math.max(mind.pinned or 0, now + seconds)
 			Brain.stop(mind)
 			voice(one, "Idle")
@@ -372,7 +373,7 @@ end
 function CreatureService.Want(id: number, x: number, z: number, far: number)
 	for _, one in if scene then scene.hunters else {} do
 		local mind = one.mind
-		if mind.known and ((mind.power or 0) >= 2 or mind.big) and Brain.away(mind, { x = x, z = z }) <= far then
+		if not one.lunch and mind.known and ((mind.power or 0) >= 2 or mind.big) and Brain.away(mind, { x = x, z = z }) <= far then
 			mind.known[id] = { id = id, x = x, z = z, at = (scene :: Scene).now, seen = true, gait = "Walk" }
 		end
 	end
@@ -382,7 +383,7 @@ end
 function CreatureService.Tumble(hit: (number, number) -> boolean, seconds: number)
 	for _, one in if scene then scene.hunters else {} do
 		local mind = one.mind
-		if (mind.power or 0) <= 1 and not mind.big and hit(mind.x, mind.z) then
+		if not one.lunch and (mind.power or 0) <= 1 and not mind.big and hit(mind.x, mind.z) then
 			mind.pinned = math.max(mind.pinned or 0, (scene :: Scene).now + seconds)
 			Brain.stop(mind)
 			voice(one, "Startle")
@@ -396,6 +397,7 @@ function CreatureService.Pin(seconds: number, hunter: any?)
 		return
 	end
 	for _, one in if hunter then { hunter } else scene.hunters do
+		if one.lunch then continue end
 		one.mind.pinned = math.max(one.mind.pinned or 0, scene.now + seconds)
 	end
 end
@@ -998,7 +1000,7 @@ end
 function CreatureService.Unwrap(id: number, far: number, wait: number): boolean
 	for _, hunter in if scene and scene.open then scene.hunters else {} do
 		local mind, now = hunter.mind, (scene :: Scene).now
-		if mind.mode == "Box" and now - mind.since >= wait then
+		if not hunter.lunch and mind.mode == "Box" and now - mind.since >= wait then
 			for _, person in hunter.world.people do
 				if person.id == id and Brain.away(mind, person) < far then
 					mind.target = id
@@ -1016,7 +1018,7 @@ end
 function CreatureService.Lull(x: number, z: number, radius: number, seconds: number)
 	for _, hunter in if scene then scene.hunters else {} do
 		local mind, kind = hunter.mind, hunter.mind.kind
-		if (scene :: Scene).open and mind.mode ~= "Gone" and mind.mode ~= "Air" and mind.mode ~= "Vanish" and Brain.away(mind, { x = x, z = z }) < radius then
+		if not hunter.lunch and (scene :: Scene).open and mind.mode ~= "Gone" and mind.mode ~= "Air" and mind.mode ~= "Vanish" and Brain.away(mind, { x = x, z = z }) < radius then
 			local still = if kind then "Rest" else "Stunned"
 			if mind.mode ~= still then
 				Brain.stop(mind)
@@ -1031,6 +1033,7 @@ end
 
 -- A soap bubble holds one that Hunters() gave: up it goes, and it does nothing up there.
 function CreatureService.Float(hunter: any, seconds: number, high: number)
+	if hunter.lunch then return end
 	if scene then
 		hunter.mind.pinned = math.max(hunter.mind.pinned or 0, scene.now + seconds)
 		hunter.mind.floats, hunter.mind.floatHigh = scene.now + seconds, high
@@ -1040,6 +1043,7 @@ end
 
 -- One that Hunters() gave lands somewhere else, and lies there for a while: out of the lake and onto the snow.
 function CreatureService.Dunk(hunter: any, x: number, z: number, seconds: number)
+	if hunter.lunch then return end
 	if not scene then
 		return
 	end
@@ -1058,6 +1062,7 @@ end
 
 -- One that Hunters() gave is carried along by a river: it goes where the water takes it and does nothing meanwhile.
 function CreatureService.Carry(hunter: any, x: number, z: number)
+	if hunter.lunch then return end
 	if not scene then
 		return
 	end
@@ -1074,6 +1079,7 @@ end
 
 -- The tornado has this one, a hunter or the thing to catch: it is where the wind says, this high over the floor, and does nothing meanwhile.
 function CreatureService.Lift(animal: any, x: number, z: number, high: number)
+	if animal.lunch then return end
 	if scene then
 		local mind = animal.mind
 		Brain.stop(mind)
@@ -1085,6 +1091,7 @@ end
 
 -- The wind pushes one of them a little, but never into anything.
 function CreatureService.Drift(animal: any, dx: number, dz: number)
+	if animal.lunch then return end
 	local mind = animal.mind
 	Grid.tread(animal.world.floor, mind, mind.x + dx, mind.z + dz)
 end
@@ -1094,6 +1101,7 @@ end
 -- nil: there is no way for it.
 local AGAIN = 1 -- seconds between two looks for a way
 function CreatureService.Call(hunter: any, x: number, z: number, near: number, dt: number): boolean?
+	if hunter.lunch then return nil end
 	local now = scene
 	if not now or not now.open then
 		return nil
@@ -1127,6 +1135,7 @@ end
 
 -- One that Hunters() gave is stuck where it stands, such as in caramel.
 function CreatureService.Stick(hunter: any, seconds: number)
+	if hunter.lunch then return end
 	if scene then
 		hunter.mind.pinned = math.max(hunter.mind.pinned or 0, scene.now + seconds)
 		Brain.stop(hunter.mind)
@@ -1320,6 +1329,7 @@ end
 function CreatureService.Hunters(): { any }
 	local list = {}
 	for _, hunter in if scene then scene.hunters else {} do
+		if hunter.lunch then continue end
 		local row = hunter.mind.kind
 		local kind = if type(row) == "table" then row else { body = Dinosaur.Body }
 		local mode = hunter.mind.mode
@@ -1795,6 +1805,24 @@ local function driven(now: Scene, animal: Animal): boolean
 	return true
 end
 
+function CreatureService.Lunch(animal: any, stop: boolean)
+	if not scene then return end
+	if stop then
+		animal.lunch = scene.now
+	elseif animal.lunch then
+		local dt = scene.now - animal.lunch
+		animal.lunch = nil
+		Lunch.delay(animal.mind, dt)
+		Lunch.shift(animal, dt)
+		if animal.thought then Lunch.shift(animal.thought, dt) end
+		for _, item in animal.sack or {} do
+			if type(item) == "table" and item.at then item.at += dt end
+		end
+		animal.mind.heard = scene.noises.count
+		NerveService.Resume(animal, dt)
+	end
+end
+
 local function step(now: Scene, ends: number) -- ends: until then there is time to think
 	now.now += STEP
 	NerveService.Check(now.now, now.hunters)
@@ -1881,6 +1909,7 @@ local function step(now: Scene, ends: number) -- ends: until then there is time 
 	local first, since = nil :: Animal?, math.huge -- whoever has waited longest. Most of the time is kept for it, or the last of a long list would never get a turn
 	now.turn = not now.turn
 	for _, hunter in now.hunters do
+		if hunter.lunch then continue end
 		local thought = hunter.thought -- in every other step it is the thought that began first, so that they are finished one after another. A stroll can wait
 		local waits = if not thought then hunter.thinkAt + (if now.turn then 1 else 0) elseif now.turn then thought.since + (if LAZY[hunter.mind.mode] then 3 else 0) else hunter.servedAt :: number
 		if (now.now >= waits or thought) and waits < since then
@@ -1888,6 +1917,7 @@ local function step(now: Scene, ends: number) -- ends: until then there is time 
 		end
 	end
 	for i, hunter in now.hunters do
+		if hunter.lunch then continue end
 		hunter.world.now = now.now
 		if hunter.mind.big then
 			barge(now, hunter)

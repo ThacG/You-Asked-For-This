@@ -15,6 +15,7 @@ local Fan = require(Client:WaitForChild("GearFxFan"))
 local Glue = require(Client:WaitForChild("GearFxGlue"))
 local Hands = require(Client:WaitForChild("Controllers"):WaitForChild("HandsController"))
 local Kit = require(Client:WaitForChild("Kit"))
+local Lunch = require(Client:WaitForChild("GearFxLunch"))
 local Opener = require(Client:WaitForChild("GearFxOpener"))
 local Overtime = require(Client:WaitForChild("GearFxOvertime"))
 local Paper = require(Client:WaitForChild("GearFxPaper"))
@@ -59,11 +60,14 @@ end
 Swap.Sound, Boss.Sound, Boss.Hand, Opener.Sound = sound, sound, hand, sound
 Slide.Sound, Slide.Hand, Doors.Sound, Doors.Hand = sound, hand, sound, hand
 Glue.Step, Paper.Step = Overtime.Step, Overtime.Step
+Lunch.Sound = sound
 
 -- What lies in the hand for a moment. Everybody sees it, in the first person it lies in your own hand. Plain for as long as the model is not
 -- there ---------------------------------------------------------------------------------------------------------------------------------
-local MODELS = { BubbleWrap = "GearWrapRoll", DeskFan = "GearFanHand", EmergencySlide = "GearSlideCase", GlueBottle = "GearGlueBottle", GrapplingStapler = "GearStapler", InflatableBoss = "GearBossPack", LetterOpener = "GearOpenerBlade", Overtime = "GearCard", PaperStorm = "GearPaperStack", RevolvingDoors = "GearDoorsPack", Stamp = "GearStampHand", SwapShift = "GearSwapCards" } :: { [string]: string }
-local TURNED = { LetterOpener = CFrame.new(0, -0.5, 0) * CFrame.Angles(-math.pi / 2, 0, 0) } :: { [string]: CFrame } -- a blade goes on where the arm ends
+local MODELS = { BubbleWrap = "GearWrapRoll", DeskFan = "GearFanHand", EmergencySlide = "GearSlideCase", GlueBottle = "GearGlueBottle", GrapplingStapler = "GearStapler", InflatableBoss = "GearBossPack", LetterOpener = "GearOpenerBlade", LunchBreak = "GearLunchWatch", LunchSandwich = "GearLunchSandwich", Overtime = "GearCard", PaperStorm = "GearPaperStack", RevolvingDoors = "GearDoorsPack", Stamp = "GearStampHand", SwapShift = "GearSwapCards" } :: { [string]: string }
+local TURNED = { -- a blade goes on where the arm ends, and a watch looks at whoever holds it
+	LetterOpener = CFrame.new(0, -0.5, 0) * CFrame.Angles(-math.pi / 2, 0, 0), LunchBreak = CFrame.new(0, -0.5, -0.5) * CFrame.Angles(0, math.pi, 0),
+} :: { [string]: CFrame }
 local HANDS = {
 	BubbleWrap = function(base: Part)
 		base.Size, base.Color, base.Material = V(0.9, 1.1, 0.9), WRAP, Enum.Material.SmoothPlastic
@@ -86,6 +90,12 @@ local HANDS = {
 	end,
 	LetterOpener = function(base: Part)
 		base.Size, base.Color, base.Material = V(0.3, 0.08, 3), Color3.fromHex("D9A441"), Enum.Material.Metal
+	end,
+	LunchBreak = function(base: Part)
+		base.Size, base.Color, base.Material = V(0.9, 1.2, 0.2), Color3.fromHex("B98232"), Enum.Material.Metal
+	end,
+	LunchSandwich = function(base: Part)
+		base.Size, base.Color, base.Material = V(0.85, 0.4, 0.8), Color3.fromHex("E8CFA0"), Enum.Material.SmoothPlastic
 	end,
 	Overtime = function(base: Part)
 		base.Size, base.Color, base.Material = V(0.6, 0.9, 0.12), Kit.IVORY, Enum.Material.SmoothPlastic
@@ -119,6 +129,7 @@ function GearShow.Hand(player: Player, kind: string, seconds: number)
 	local ready = set and set:FindFirstChild(MODELS[kind])
 	local part = (if ready then ready:Clone() else Instance.new("Part")) :: Part
 	part.Name, part.Anchored = "GearStandIn", false
+	part:SetAttribute("Turn", if kind == "LunchBreak" then 180 else nil) -- for the own eyes
 	if not ready then
 		make(part)
 	end
@@ -140,6 +151,10 @@ function GearShow.Hand(player: Player, kind: string, seconds: number)
 	end)
 end
 
+Lunch.Eat = function(player, seconds)
+	GearShow.Hand(player, "LunchSandwich", seconds)
+end
+
 -- The moments --------------------------------------------------------------------------------------------------------------------------
 
 GearShow.List = {
@@ -150,6 +165,7 @@ GearShow.List = {
 	GrapplingStapler = { Pull = Stapler.Pull, Loot = Stapler.Loot, Snag = Stapler.Snag },
 	InflatableBoss = { Cast = Boss.Cast, Argue = Boss.Argue, Bang = Boss.Bang, Bounce = Boss.Bounce, Off = Boss.Off },
 	LetterOpener = { Cast = Opener.Cast, Swing = Opener.Swing, Blow = Opener.Blow, Bounce = Boss.Bounce, Off = Opener.Off },
+	LunchBreak = { Cast = Lunch.Cast, Off = Lunch.Off },
 	Overtime = { Cast = Overtime.Cast, Off = Overtime.Off },
 	PaperStorm = { Cast = Paper.Cast, Torn = Paper.Torn, Off = Paper.Off },
 	RevolvingDoors = { Cast = Doors.Cast, Through = Doors.Through, Off = Doors.Off },
@@ -165,8 +181,11 @@ function GearShow.Play(event: Event)
 		return
 	end
 	local player = Players:GetPlayerByUserId(event.by)
-	if player and event.kind ~= "Overtime" and (event.what == "Cast" or event.what == "Pull" or event.what == "Loot" or event.what == "Snag") and player ~= Players.LocalPlayer then
+	if player and event.kind ~= "Overtime" and event.kind ~= "LunchBreak" and (event.what == "Cast" or event.what == "Pull" or event.what == "Loot" or event.what == "Snag") and player ~= Players.LocalPlayer then
 		GearShow.Hand(player, event.kind, HOLDS[event.kind])
+	end
+	if player and event.kind == "LunchBreak" and event.what == "Cast" then -- the watch shows how long it still is
+		GearShow.Hand(player, event.kind, math.max(0.5, (event.ends or event.when) - now()))
 	end
 	if player and event.kind == "Overtime" and event.what == "Cast" then -- the card stays in the fist for as long as it runs
 		GearShow.Hand(player, event.kind, math.max(0.5, event.stops - now()))
@@ -196,6 +215,7 @@ function GearShow.Start()
 		Boss.Watch(clock)
 		Slide.Watch(clock)
 		Doors.Watch(clock)
+		Lunch.Watch(clock)
 		local map = workspace:FindFirstChild("ContractMap")
 		for _, part in if map then map:GetChildren() else {} do
 			local till = part:GetAttribute("Flinch")

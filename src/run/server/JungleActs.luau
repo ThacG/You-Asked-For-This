@@ -879,6 +879,7 @@ return function(tools: any): { [string]: any }
 				end
 			end))
 			table.insert(state.links, StateService.Vine.OnServerEvent:Connect(function(player, what, index)
+				if player:GetAttribute("LunchBy") then return end
 				if now.jungle == state then
 					ask(now, player, what, index)
 				end

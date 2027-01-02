@@ -26,6 +26,7 @@ local Settings = require(game:GetService("ReplicatedStorage"):WaitForChild("Comm
 local Sfx = require(script.Parent.Parent:WaitForChild("Sfx"))
 local SnowCover = require(script.Parent.Parent:WaitForChild("SnowCover"))
 local Kit = require(script.Parent.Parent:WaitForChild("Kit"))
+local Still = require(script.Parent.Parent:WaitForChild("Still"))
 local Ui = require(script.Parent.Parent:WaitForChild("Ui"))
 local Obey = require(script.Parent.Parent:WaitForChild("Obey"))
 
@@ -42,6 +43,7 @@ type Animal = { climb: boolean?, gold: { [BasePart]: Color3 }?, trace: Model?, o
 	flock: { CFrame }, -- where they are right now
 	crows: { { Piece } }?, -- the birds of a scarecrow
 	net: Model?, -- hangs over it after a good shot
+	still: boolean?,
 	ink: Highlight?, -- as a cut-out of paper, see GearFx.Shown
 	reach: Reach?, -- how much room it takes in your own arms
 }
@@ -824,7 +826,20 @@ end
 
 local MonsterView = require(script.Parent.Parent:WaitForChild("MonsterView"))
 local specials: { [Model]: number } = setmetatable({}, { __mode = "k" }) :: any
+-- In stopped time it wears the blue pictures, see Still.
+local function dress(animal: Animal, cut: any)
+	local still = cut ~= nil and cut.still == true
+	if still ~= (animal.still == true) then
+		animal.still = still
+		for _, piece in animal.pieces do
+			Still.dress(piece.part, still)
+		end
+	end
+end
 local function draw(animal: Animal, dt: number)
+	if animal.still and animal.mode ~= "" and animal.model:GetAttribute("LunchBy") and GearFx.Shown[animal.model] then -- it keeps its pose and its clock. Drawn once before, so that one that has just arrived is there at all
+		return
+	end
 	local last = animal.mode
 	local mode = animal.model:GetAttribute("Mode") :: string
 	local rig = animal.rig
@@ -999,6 +1014,7 @@ local function draw(animal: Animal, dt: number)
 		(ink.Parent :: Instance):Destroy()
 		animal.ink = nil
 	end
+	dress(animal, cut)
 	if cut and ink and animal.ink then
 		ink.FillColor, ink.FillTransparency, ink.OutlineTransparency = cut.fill, 1 - cut.share, 1 - cut.line
 	end

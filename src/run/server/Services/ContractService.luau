@@ -1248,7 +1248,7 @@ end
 local function strike(player: Player, how: string, away: Vector3, share: number?, catch: boolean?) -- share: how much of the damage, from the monster's size
 	local now = workspace:GetServerTimeNow()
 	local root, humanoid = Body.root(player), Body.humanoid(player)
-	if not ContractService.IsOpen() or not root or not humanoid or now - (hitAt[player] or 0) < RunConfig.HitRest or CapsuleService.Contains(root.Position) or CurseService.Safe(player) or PairService.Spares(player, how) then
+	if player:GetAttribute("LunchBy") or not ContractService.IsOpen() or not root or not humanoid or now - (hitAt[player] or 0) < RunConfig.HitRest or CapsuleService.Contains(root.Position) or CurseService.Safe(player) or PairService.Spares(player, how) then
 		return
 	end
 	local hurts = Kinds.Hurts[how]
@@ -1284,13 +1284,35 @@ end
 
 ContractService.ShiftStrike = strike
 
+local Stop = require(script.Parent.Parent.LunchClock)
+Stop.watch(function(inside, clock)
+	local caught = {}
+	for _, threat in threats do
+		if map and inside(map.place(Threats.at(threat.path, clock)).Position) then
+			threat.path.paused = clock
+			Threats.write(threat.path, threat.part)
+			table.insert(caught, threat)
+		end
+	end
+	return function(dt)
+		for _, threat in caught do
+			local path = threat.path
+			path.paused = nil
+			path.offset -= dt / path.period
+			path.lureAt += dt
+			threat.part:SetAttribute("paused", nil)
+			Threats.write(path, threat.part)
+		end
+	end
+end)
+
 local function dangers(crew: { Player }, now: number)
 	for _, player in crew do
 		local root = Body.root(player)
 		if root and now - (hitAt[player] or 0) >= RunConfig.HitRest and not CapsuleService.Contains(root.Position) then
 			for _, threat in threats do
 				local at = map.place(Threats.at(threat.path, now) + Vector3.yAxis * 2).Position
-				if (root.Position - at).Magnitude < threat.reach then
+				if not threat.path.paused and (root.Position - at).Magnitude < threat.reach then
 					hit(player, now)
 					break
 				end
@@ -1478,7 +1500,7 @@ end
 local function crush(player: Player, damage: number, why: string, away: Vector3?)
 	local now = workspace:GetServerTimeNow()
 	local humanoid = Body.humanoid(player)
-	if ContractService.IsOpen() and humanoid and not CurseService.Safe(player) and now - (hitAt[player] or 0) >= RunConfig.HitRest and not PairService.Spares(player, why) then
+	if not player:GetAttribute("LunchBy") and ContractService.IsOpen() and humanoid and not CurseService.Safe(player) and now - (hitAt[player] or 0) >= RunConfig.HitRest and not PairService.Spares(player, why) then
 		hitAt[player] = now
 		if TrickService.Shades(player, why) then
 			StateService.Tell(player, "Shaded")
@@ -1507,7 +1529,7 @@ end
 -- The target itself did something to somebody.
 local function trick(player: Player, damage: number, why: string, away: Vector3?): boolean
 	local now, humanoid = workspace:GetServerTimeNow(), Body.humanoid(player)
-	if not ContractService.IsOpen() or not humanoid or humanoid.Health <= 0 or CurseService.Safe(player) then
+	if player:GetAttribute("LunchBy") or not ContractService.IsOpen() or not humanoid or humanoid.Health <= 0 or CurseService.Safe(player) then
 		return false
 	end
 	if now - (hitAt[player] or 0) >= RunConfig.HitRest then
@@ -1605,8 +1627,15 @@ function ContractService.Start()
 		end
 		return trick(player, damage, why, away)
 	end
-	PlaceService.Hit = trick
-	PlaceService.Burn = function(player, damage) -- bite after bite without the short mercy, until they get out or go down
+	local function sheltered(player: Player): boolean
+		local root = Body.root(player)
+		return root ~= nil and Stop.inside(root.Position)
+	end
+	PlaceService.Hit = function(player, damage, why, away)
+		return not sheltered(player) and trick(player, damage, why, away)
+	end
+	PlaceService.Burn = function(player, damage)
+		if player:GetAttribute("LunchBy") or sheltered(player) then return end
 		local humanoid = Body.humanoid(player)
 		if ContractService.IsOpen() and humanoid and humanoid.Health > 0 and not CurseService.Safe(player) and not PairService.Spares(player, "Burnt") then
 			Depth.Hurt(player)

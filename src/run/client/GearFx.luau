@@ -589,7 +589,7 @@ GearFx.Tugs = setmetatable({}, { __mode = "k" }) :: { [Model]: CFrame? }
 
 -- A monster as a cut-out of one colour: how much of the colour, 0 to 1, how much of its pale edge, and whether it is not to be seen at all.
 -- CreatureController reads it, because only it knows the pieces.
-GearFx.Shown = setmetatable({}, { __mode = "k" }) :: { [Model]: { fill: Color3, share: number, line: number, hide: boolean }? }
+GearFx.Shown = setmetatable({}, { __mode = "k" }) :: { [Model]: { fill: Color3, share: number, line: number, hide: boolean, still: boolean? }? } -- still: in the blue of stopped time, see Still
 
 -- All pictures once, or the first hit of the evening has none.
 function GearFx.ready()

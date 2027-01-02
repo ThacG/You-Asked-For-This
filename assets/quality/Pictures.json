@@ -4171,5 +4171,45 @@
    "clean": 9.2
   },
   "stamp": "c3cab8a93d64"
+ },
+ "Concept_Gear_Lunch.png": {
+  "kind": "models",
+  "by": "Claude Code",
+  "faults": [
+   "two numerals on the pocket watch are misdrawn, and the ribbon is more golden than ivory"
+  ],
+  "change": [
+   "build the numerals from the right list, and make the ribbon ivory"
+  ],
+  "on": "2027-01-02",
+  "marks": {
+   "recognise": 9.6,
+   "brief": 9.0,
+   "style": 9.3,
+   "design": 9.2,
+   "build": 9.0,
+   "clean": 8.6
+  },
+  "stamp": "95232bb11e60"
+ },
+ "Concept_Effect_GearLunch_B.png": {
+  "kind": "effect",
+  "by": "Claude Code",
+  "faults": [
+   "Two numbers on the rings are out of order, and the inside is darker than the sun on a beach will allow"
+  ],
+  "change": [
+   "Numbers in order on the model. The blue of the pictures inside made darker"
+  ],
+  "on": "2027-01-02",
+  "marks": {
+   "recognise": 9.5,
+   "brief": 9.3,
+   "style": 9.1,
+   "design": 9.4,
+   "build": 8.7,
+   "clean": 9.0
+  },
+  "stamp": "5212e9fff7d7"
  }
 }

@@ -161,6 +161,7 @@ return function(tools: any): { [string]: any }
 	end
 
 	local function person(now: any, player: Player, dt: number)
+		if player:GetAttribute("LunchBy") then return end
 		local state: Sea = now.deep
 		local one = state.who[player] or { air = Deep.Air, low = false, blown = {} }
 		state.who[player] = one
@@ -235,7 +236,7 @@ return function(tools: any): { [string]: any }
 		local list = {}
 		for player, one in (now.deep :: Sea).who do
 			local root = Body.root(player)
-			if root and not one.ride and not busy(player) then
+			if root and not player:GetAttribute("LunchBy") and not one.ride and not busy(player) then
 				table.insert(list, { one = one, at = root.Position })
 			end
 		end

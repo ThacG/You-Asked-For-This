@@ -1201,6 +1201,9 @@ end
 SUITES["huge-hands"] = function() -- and whoever came after them
 	return load("tests/huge-service.luau")(theatre, load("tests/huge-hands.luau"))
 end
+later("lunch", function(test)
+	return test(load(`{RUN}/LunchRules.luau`), theatre, node("src/shared"))
+end)
 later("gearservice", function(test) -- the same on the pretend server: requests, monsters, colleagues, giants, loot and the next contract
 	return test(theatre, load("src/common/shared/Gear.luau"))
 end)

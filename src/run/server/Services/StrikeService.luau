@@ -1,6 +1,7 @@
 --!strict
 -- Things that come down on the crew: rubble, parcels, feet, a tail, a beam. Each one is a zone that clients draw from the moment it is
 -- announced, and that hurts when its time comes. Shapes and fairness are decided in Creatures/Giant and Surprises, in map space.
+local Stop = require(script.Parent.Parent.LunchClock)
 local Players = game:GetService("Players")
 
 local Body = require(script.Parent.Parent.Body)
@@ -15,7 +16,7 @@ local StrikeService = {}
 StrikeService.Passed = nil :: ((string, number, number, number) -> ())? -- set by CurseService: something burning flies over this spot, this wide
 StrikeService.Hit = nil :: ((Player, number, string, Vector3?) -> ())? -- set by ContractService: who, how much health, the notice, and where it pulls them
 
-type Live = { strike: any, part: BasePart, landed: boolean, before: number, burnAt: number, over: number, opened: boolean }
+type Live = { born: number, strike: any, part: BasePart, landed: boolean, before: number, burnAt: number, over: number, opened: boolean }
 local live: { Live } = {}
 local map: any
 
@@ -84,7 +85,7 @@ function StrikeService.Add(strike: any, giant: number?): BasePart?
 	end
 	part:SetAttribute("Kind", strike.kind) -- last, because clients wait for this one
 	part.Parent = map.folder
-	table.insert(live, { strike = strike, part = part, landed = false, before = strike.lands, burnAt = 0, over = strike.lands + (strike.lasts or 0), opened = false })
+	table.insert(live, { born = workspace:GetServerTimeNow(), strike = strike, part = part, landed = false, before = strike.lands, burnAt = 0, over = strike.lands + (strike.lasts or 0), opened = false })
 	return part
 end
 
@@ -99,7 +100,7 @@ local GROUND = { Zap = true, Wrap = true, Gulp = true, Breath = true } :: { [str
 local function hurt(one: Live, clock: number)
 	for _, player in Players:GetPlayers() do
 		local root = Body.root(player)
-		if root and not CapsuleService.Contains(root.Position) and StrikeService.Hit then
+		if root and not player:GetAttribute("LunchBy") and not CapsuleService.Contains(root.Position) and StrikeService.Hit then
 			local x, z = toMap(root.Position)
 			local humanoid = Body.humanoid(player)
 			local high = root.Position.Y - Floor.at(root.Position) - (if humanoid then humanoid.HipHeight + root.Size.Y / 2 else 3)
@@ -356,9 +357,39 @@ local function step(one: Live, clock: number)
 	one.before = clock
 end
 
+local paused: { [Live]: boolean } = {}
+Stop.watch(function(inside, clock)
+	local caught = {}
+	for _, one in live do
+		local strike = one.strike
+		local at = one.part.Position
+		if strike.toX and strike.lasts and strike.lasts > 0 then
+			at = at:Lerp(world(strike.toX, strike.toZ), math.clamp((clock - strike.lands) / strike.lasts, 0, 1))
+		elseif strike.fromX and strike.lands > clock then
+			at = world(strike.fromX, strike.fromZ):Lerp(at, math.clamp(1 - (strike.lands - clock) / math.max(0.01, strike.lands - one.born), 0, 1))
+		end
+		if inside(at) and clock <= one.over then
+			paused[one] = true
+			table.insert(caught, one)
+		end
+	end
+	return function(dt)
+		for _, one in caught do
+			paused[one] = nil
+			one.strike.lands += dt
+			one.before += dt
+			one.over += dt
+			one.burnAt += dt
+			one.born += dt
+			one.part:SetAttribute("Lands", one.strike.lands)
+		end
+	end
+end)
+
 function StrikeService.Step(clock: number)
 	for i = #live, 1, -1 do
 		local one = live[i]
+		if paused[one] then continue end
 		step(one, clock)
 		if clock >= one.over + 3 then
 			one.part:Destroy()

@@ -20,7 +20,8 @@ tones.WANTED.update({name: (colour, like) for name, colour, like in [
     ("gtape", "E3C48C", "tan"), ("gtapeD", "D2AE74", "tan"), ("gmouth", "7A1D1A", "darkred"), ("gtongue", "D9473C", "red"),
     ("graft", "E8701E", "orange"), ("graftI", "E6D6BC", "cream"), ("graftG", "DE5A1C", "orange"), ("graftP", "EBD3A4", "tan"), ("glace", "CFA873", "tan"),
     ("gcase", "5A3226", "brick"), ("gcaseD", "7A4630", "brick"), ("gcaseI", "3A211C", "brick"), ("gshoe", "56332A", "brick"), ("gshoeD", "4A281D", "brick"), ("gsteelB", "9AA0A6", "steel"),
-    ("gwal", "6E3220", "brick"), ("gwalD", "562519", "brick"), ("ginlay", "3E8FE0", "blue"), ("gfrost", "BFD3C6", "glazeL"), ("gplas", "D3BD9C", "tan"), ("gplasD", "A98F6C", "tan")]})
+    ("gwal", "6E3220", "brick"), ("gwalD", "562519", "brick"), ("ginlay", "3E8FE0", "blue"), ("gfrost", "BFD3C6", "glazeL"), ("gplas", "D3BD9C", "tan"), ("gplasD", "A98F6C", "tan"),
+    ("gglow", "FFF1CF", "cream"), ("gpane", "E9EBE0", "glazeL"), ("gnight", "1D3A66", "blue"), ("gbrassO", "8A5C24", "brass"), ("gbrassOD", "5E3D1A", "crust"), ("gslat", "3A3836", "charcoal"), ("gslatD", "2C2A2A", "ink"), ("gcrumb", "E9CFA0", "tan"), ("gcrust", "9A5527", "brick"), ("gleaf", "7FA82E", "green"), ("gtoma", "C23A22", "red"), ("gchees", "F2A71F", "orange")]})
 F = looks.Finish
 FINISHES = {
     "lacquer": (F("dark_wood", 8, .9, (.12, .3), 0, .25, "B8743E", .45, True), None),
@@ -48,6 +49,9 @@ FINISHES = {
     "leather": (F("brown_leather", 2.2, .97, (.5, .75), 0, .2, "8A6A56", .4), None),
     "plaster": (F("white_plaster_02", 3, .96, (.8, .95), 0, .25, "F0E0C2", .4), None),
     "inlay": (F("leather_white", 3, 1, (.04, .1), 0, 0, "", .05), None),
+    "panes": (F("white_plaster_02", 3, .98, (.08, .2), 0, .1, "6FB0DC", .2), None),
+    "slate": (F("white_plaster_02", 3, .96, (.8, .95), 0, .25, "6E6A66", .4), None),
+    "food": (F("white_plaster_02", 3, .97, (.7, .9), 0, .15, "C9AE7C", .2), None),
     "form": (F("white_plaster_02", 3, .97, (.7, .9), 0, .15, "C9AE7C", .2), None),
     "stroke": (F("white_plaster_02", 3, 1, (.8, .95), 0, 0, "", .05), None),
     "torn": (F("white_plaster_02", 3, 1, (.8, .95), 0, 0, "", .05), None),
@@ -164,6 +168,11 @@ def metal(x, k=1.):
     if x['edge'] is not None:
         mix(c, 'F6D58C' if brass else 'DDD3C7', step(.15, 1, x['edge']) * (.35 + .5 * fbm(p * 1.2, 25, 3)) * (.8 if not soft else .55))
     lit = spot(n, (-.5, -.7, .5), 30) + .8 * spot(n, (.55, .65, .5), 32)
+    if 'brassO' in x['key']:                                                          # old bronze: browner, dull in its pits, bright only where hands rub it
+        c *= np.array([.90, .78, .64] if x['key'] == 'gbrassO' else [.74, .62, .52], 'f')
+        mix(c, '3A2412', step(.50, .72, fbm(p * 1.1, 47, 4)) * .28)
+        mix(c, 'E0A85A', step(.35, 1.05, x['edge'] + (fbm(p * 1.7, 49, 3) - .5) * .7) * .6)
+        lit *= .55
     mix(c, 'FFF8E0' if brass else 'FFFFFF', lit * .75)
 
 
@@ -708,9 +717,78 @@ def inlay(x):
         c[:] = rgb('C4D8CC')
         mix(c, 'F2FBF4', step(.52, .70, fbm(p * np.array([1.5, 1.5, 1.1]), 351, 4)) * .6)
         mix(c, '9DB8AC', step(.48, .34, fbm(p * 2.2, 353, 4)) * .5)
+    elif x['key'] == 'gpane':
+        c[:] = rgb('DDE3DC')
+        mix(c, 'FBFCF3', step(.50, .70, fbm(p * .9, 351, 3)) * .7)
+        mix(c, 'FFF0C4', step(.016, .004, np.abs(noise(p * .85 + 3, 359) - .5)) * .9)          # fine cracks that already glow
+    elif x['key'] == 'gglow':
+        c[:] = rgb('FFF1CF')
+        mix(c, 'F3D596', step(.52, .36, fbm(p * 1.8, 357, 3)) * .5)
     else:
         c[:] = rgb('36B0FF')
         mix(c, '2484DE', step(.5, .35, fbm(p * 2, 355, 3)) * .4)
+
+
+def glass(x):
+    """Dark blue glass of an old window: streaks, small bubbles, and a pale rim where it was cut."""
+    c, p = x['c'], x['p']
+    f = fbm(p * .55, 411, 4)
+    c[:] = rgb('17325E')
+    mix(c, '0C1C3E', step(.52, .36, f) * .8)
+    mix(c, '2F639C', step(.54, .72, f) * .8)
+    mix(c, '6FB0DC', np.exp(-((np.abs(noise(p * np.array([.5, .5, 1.6]) + 1.2 * f[:, None], 413) - .5) - .02) / .02) ** 2) * .55)
+    if x['edge'] is not None:
+        mix(c, 'A8D6EE', step(.5, 1.0, x['edge']) * .8)
+
+
+def slate(x):
+    """Broken floor of dark stone: a worn top with cracks through it, and pale chipped rims."""
+    c, p, n = x['c'], x['p'], x['n']
+    f = fbm(p * 1.3, 401, 4)
+    c[:] = rgb('3B3937' if x['key'] == 'gslat' else '2B2929')
+    mix(c, '232122', step(.52, .36, f) * .7)
+    mix(c, '57534E', step(.55, .72, f) * .6)
+    flat = step(.6, .9, n[:, 2])
+    crack = np.abs(noise(p * np.array([1.0, 1.0, .2]) + .35 * f[:, None], 403) - .5)
+    mix(c, '0E0D0E', step(.022, .006, crack) * flat * .9)
+    mix(c, '8A8176', np.exp(-((crack - .032) / .010) ** 2) * flat * .35)
+    if x['edge'] is not None:
+        mix(c, '9C8F7E', step(.55, 1.05, x['edge'] + (fbm(p * 2.6, 405, 4) - .5) * .9) * .75)
+    mix(c, '100F10', step(.1, -.9, n[:, 2]) * .5)
+
+
+def food(x):
+    """Half a sandwich, modelled five times as large as it is."""
+    c, p, n, key = x['c'], x['p'], x['n'], x['key']
+    f = fbm(p * 4.6, 411, 4)
+    if key == 'gcrumb':
+        c[:] = rgb('EBD2A4')
+        mix(c, 'D6B27A', step(.54, .38, f) * .35)
+        mix(c, 'FBEBCB', step(.55, .70, f) * .7)
+        hole = noise(p * 5.2, 413)
+        mix(c, 'B98B52', step(.74, .84, hole) * .8)
+        mix(c, 'FFF3D8', np.exp(-((hole - .70) / .02) ** 2) * .5)
+    elif key == 'gcrust':
+        c[:] = rgb('B26A32')
+        mix(c, '8A4A20', step(.55, .36, f) * .5)
+        mix(c, 'CB8444', step(.52, .72, f) * .7)
+        mix(c, 'E0A865', step(.35, .85, n[:, 2]) * .5)
+    elif key == 'gleaf':
+        c[:] = rgb('84AE30')
+        mix(c, '55801C', step(.56, .36, f) * .8)
+        mix(c, 'BEDB62', step(.52, .70, f) * .7)
+    elif key == 'gtoma':
+        c[:] = rgb('C73C22')
+        mix(c, '8E1F14', step(.54, .38, f) * .6)
+        mix(c, 'EE7A4E', step(.56, .70, f) * .6)
+    else:
+        c[:] = rgb('F4AC22')
+        mix(c, 'D98A12', step(.54, .36, f) * .5)
+        mix(c, 'FFD063', step(.55, .72, f) * .6)
+    if x['edge'] is not None:
+        mix(c, 'FFF0D0', step(.6, 1.05, x['edge'] + (f - .5) * .6) * .35)
+    mix(c, '4A2A14', step(.0, -.95, n[:, 2]) * .45)
+    mix(c, 'FFFFFF', (spot(n, (-.5, -.6, .65), 36) + .6 * spot(n, (.55, .6, .6), 40)) * (.45 if key in ('gtoma', 'gleaf', 'gchees') else .12))
 
 
 def dried(x, k=1.):

@@ -105,6 +105,36 @@ GearDoorsHub small 1500 325 685 480 845 0
 GearDoorsPack small 3000 550 690 920 835 0
 GearDoorsShoe small 3000 970 645 1305 890 62
 '''
+LUNCH = '''
+GearLunchDial hero 8000 30 0 355 385 0
+GearLunchLong small 900 415 45 490 350 0
+GearLunchShort small 800 492 152 580 350 0
+GearLunchWheelA normal 1500 620 50 832 262 0
+GearLunchWheelB normal 1100 822 78 946 200 0
+GearLunchGlassA small 300 20 410 300 685 0
+GearLunchGlassB small 300 178 420 292 522 0
+GearLunchGlassC small 300 200 512 300 640 0
+GearLunchGlassD small 300 68 570 236 682 0
+GearLunchFloorA normal 800 320 400 690 695 0
+GearLunchFloorB normal 800 320 400 690 695 0
+GearLunchFloorC normal 800 320 400 690 695 0
+GearLunchFigures normal 1500 320 400 690 695 0
+GearLunchHoop normal 8000 715 430 975 635 0
+GearLunchPaneA normal 1500 715 430 975 635 0
+GearLunchPaneB normal 1500 715 430 975 635 0
+GearLunchPaneC normal 1500 715 430 975 635 0
+GearLunchLeads normal 8000 715 430 975 635 0
+GearLunchCrown normal 2500 320 400 690 695 0
+GearLunchClods normal 2500 320 400 690 695 0
+GearLunchBolt small 600 20 410 300 685 0
+GearLunchStar small 600 715 430 975 635 0
+GearLunchStep small 300 320 400 690 695 0
+GearLunchSweep normal 1500 715 430 975 635 0
+GearLunchWall normal 1500 715 430 975 635 0
+GearLunchWatch small 3000 990 40 1262 375 0
+GearLunchSandwich small 3000 985 434 1258 676 25
+'''
+TWELFTH = 'Concept_Gear_Lunch.png'
 TENTH, ELEVENTH = 'Concept_Gear_Doors.png', 'Concept_Effect_GearDoors_A.png'
 NINTH = 'Concept_Gear_Slide.png'
 EIGHTH = 'Concept_Gear_Opener.png'
@@ -112,9 +142,9 @@ SEVENTH = 'Concept_Gear_Boss.png'
 SIXTH = 'Concept_Effect_GearSwap_A.png'
 FOURTH = 'Concept_Effect_GearFan_A.png'
 THIRD, FIFTH = 'Concept_Effect_GearPaper_A.png', 'Concept_Effect_GearGlue_A.png'
-LOOSE = ('GearWrapWorn', 'GearGlueDry', 'GearPaperBird', 'GearPaperSheet', 'GearPaperCore', 'GearPaperCoat', 'GearPaperFlock', 'GearGlueCore', 'GearGlueGleam', 'GearGlueGleamB', 'GearGlueString', 'GearGlueTorn', 'GearFanBlades', 'GearFanBurst', 'GearFanCurl', 'GearSwapTwist', 'GearSwapCards', *(w for w in (BOSS + OPENER + SLIDE + DOORS).split() if w.startswith('Gear')))
+LOOSE = ('GearWrapWorn', 'GearGlueDry', 'GearPaperBird', 'GearPaperSheet', 'GearPaperCore', 'GearPaperCoat', 'GearPaperFlock', 'GearGlueCore', 'GearGlueGleam', 'GearGlueGleamB', 'GearGlueString', 'GearGlueTorn', 'GearFanBlades', 'GearFanBurst', 'GearFanCurl', 'GearSwapTwist', 'GearSwapCards', *(w for w in (BOSS + OPENER + SLIDE + DOORS + LUNCH).split() if w.startswith('Gear')))
 models = {}
-for line in (ROWS.strip() + LATER + POOL.strip() + '\n' + PAPER.strip() + STORM + FAN.strip() + WIND + SWAP.strip() + TEAR + BOSS.strip() + OPENER.rstrip() + SLIDE.rstrip() + DOORS).strip().splitlines():
+for line in (ROWS.strip() + LATER + POOL.strip() + '\n' + PAPER.strip() + STORM + FAN.strip() + WIND + SWAP.strip() + TEAR + BOSS.strip() + OPENER.rstrip() + SLIDE.rstrip() + DOORS.rstrip() + LUNCH).strip().splitlines():
     n, kind, most, *px, turn = line.split()
-    models[n] = {'class': kind, 'most': int(most), 'px': [int(v) for v in px], 'turn': int(turn), **({'hangs': True} if n in LOOSE else {}), **({'picture': SECOND} if n in LATER + PAPER + FAN + SWAP else {'picture': SIXTH} if n in TEAR else {'picture': SEVENTH} if n in BOSS else {'picture': EIGHTH} if n in OPENER else {'picture': ELEVENTH} if n in ('GearDoorsWhirl', 'GearDoorsRubble') else {'picture': NINTH} if n in SLIDE else {'picture': TENTH} if n in DOORS else {'picture': FIFTH} if n in POOL else {'picture': FOURTH} if n in WIND else {'picture': THIRD} if n in STORM else {})}      # it hangs on a body
-(HERE / 'sheet.json').write_text(json.dumps({'picture': SHEET, 'pixels': {SHEET: [2048, 1152], SECOND: [1280, 720], THIRD: [1280, 720], FOURTH: [1280, 720], FIFTH: [1280, 720], SIXTH: [1280, 720], SEVENTH: [1672, 941], EIGHTH: [1672, 941], NINTH: [1672, 941], TENTH: [1672, 941], ELEVENTH: [1672, 941]}, 'models': models}, indent=1) + '\n', encoding='utf-8')
+    models[n] = {'class': kind, 'most': int(most), 'px': [int(v) for v in px], 'turn': int(turn), **({'hangs': True} if n in LOOSE else {}), **({'picture': SECOND} if n in LATER + PAPER + FAN + SWAP else {'picture': SIXTH} if n in TEAR else {'picture': TWELFTH} if n in LUNCH else {'picture': SEVENTH} if n in BOSS else {'picture': EIGHTH} if n in OPENER else {'picture': ELEVENTH} if n in ('GearDoorsWhirl', 'GearDoorsRubble') else {'picture': NINTH} if n in SLIDE else {'picture': TENTH} if n in DOORS else {'picture': FIFTH} if n in POOL else {'picture': FOURTH} if n in WIND else {'picture': THIRD} if n in STORM else {})}      # it hangs on a body
+(HERE / 'sheet.json').write_text(json.dumps({'picture': SHEET, 'pixels': {SHEET: [2048, 1152], SECOND: [1280, 720], THIRD: [1280, 720], FOURTH: [1280, 720], FIFTH: [1280, 720], SIXTH: [1280, 720], SEVENTH: [1672, 941], EIGHTH: [1672, 941], NINTH: [1672, 941], TENTH: [1672, 941], ELEVENTH: [1672, 941], TWELFTH: [1280, 720]}, 'models': models}, indent=1) + '\n', encoding='utf-8')

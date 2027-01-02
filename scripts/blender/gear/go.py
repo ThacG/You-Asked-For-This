@@ -33,7 +33,9 @@ FIT = {'GearStampGiant': (1, (0, 0, 0), None), 'GearStampHand': (5, (0, 0, 4.4),
        'GearBossPack': (5, (0, 0, .9), None), **{'GearBoss' + n: (1, (0, 0, 0), 'nose') for n in ('Body', 'Head', 'Arm', 'Tie', 'Tape', 'Plug', 'Rag', 'Moustache', 'Limp')},
        'GearOpenerBlade': (4, (0, .9, 0), 'nose'), 'GearOpenerSheath': (4, (0, .9, 0), 'nose'), 'GearOpenerCrescent': (1, (0, 0, 0), 'nose'), 'GearOpenerEdge': (1, (0, 0, 0), 'nose'), 'GearOpenerLetter': (2, (0, 0, 0), 'nose'),
        **{'GearSlide' + n: (1, (0, 0, 0), 'nose') for n in ('Segment', 'End', 'Flat', 'Roll')}, 'GearSlideCase': (5, (0, 0, 4.2), 'nose'), 'GearSlideBox': (1.6, (0, 0, 0), 'nose'), 'GearSlideLid': (1.6, (0, 1.65, 2.33), 'nose'),
-       **{'GearDoors' + n: (1, (0, 0, 0), 'nose') for n in ('Foot', 'Canopy', 'Side', 'Pane', 'Wings', 'Seam', 'Whirl', 'Rubble')}, 'GearDoorsHub': (3, (0, 0, 0), 'nose'), 'GearDoorsPack': (5, (0, 0, 1.2), 'nose'), 'GearDoorsShoe': (3, (0, 0, -.47), 'nose')}
+       **{'GearDoors' + n: (1, (0, 0, 0), 'nose') for n in ('Foot', 'Canopy', 'Side', 'Pane', 'Wings', 'Seam', 'Whirl', 'Rubble')}, 'GearDoorsHub': (3, (0, 0, 0), 'nose'), 'GearDoorsPack': (5, (0, 0, 1.2), 'nose'), 'GearDoorsShoe': (3, (0, 0, -.47), 'nose'),
+       **{'GearLunch' + n: (1, (0, 0, 0), 'nose') for n in ('Dial', 'Long', 'Short', 'WheelA', 'WheelB', 'GlassA', 'GlassB', 'GlassC', 'GlassD', 'FloorA', 'FloorB', 'FloorC', 'Figures', 'Sweep', 'Wall', 'Hoop', 'PaneA', 'PaneB', 'PaneC', 'Leads', 'Crown', 'Clods', 'Bolt', 'Star', 'Step')},
+       'GearLunchWatch': (5, (0, 0, 0), 'nose'), 'GearLunchSandwich': (5, (0, -.9, 0), 'nose')}
 TURN = {None: np.eye(3), 'nose': np.diag([-1., 1, -1]), 'down': np.array([[1., 0, 0], [0, 0, -1], [0, 1, 0]])}      # rows give x, y, z of Roblox
 bake.LOCAL = gate.LOCAL
 original = surface.paint
@@ -150,6 +152,12 @@ def paint(model, baked, out):
                 P.plaster(c)
             elif kind == 'inlay':
                 P.inlay(c)
+            elif kind == 'panes':
+                P.glass(c)
+            elif kind == 'slate':
+                P.slate(c)
+            elif kind == 'food':
+                P.food(c)
             elif kind == 'vinyl':
                 P.vinyl(c, model.name)
             elif kind == 'torn':

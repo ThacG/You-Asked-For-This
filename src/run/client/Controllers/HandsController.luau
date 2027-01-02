@@ -412,7 +412,7 @@ local function draw(dt: number)
 		local grip = GRIPS[item.kind] or "Palm"
 		local scale = math.min(1, 1.3 * item.room / math.max(item.size.X, item.size.Z), 1.1 * item.room / item.size.Y)
 		local size = item.size * scale
-		local turn = CFrame.Angles(0, math.rad(TURN[item.kind] or 0), 0)
+		local turn = CFrame.Angles(0, math.rad(TURN[item.kind] or item.body:GetAttribute("Turn") or 0), 0)
 		local right = arms[1]
 		if grip == "Side" then
 			local at = V(1.34, -0.84, -2.6)

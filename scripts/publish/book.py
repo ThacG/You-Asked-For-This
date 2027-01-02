@@ -91,11 +91,16 @@ def main():
     heard = {n: (packs["packs"][s["pack"]], s["from"], s["to"]) for n, s in packs["sounds"].items() if packs["packs"].get(s["pack"])}
     lines = ["--!strict", "-- Written by scripts/publish/book.py. Do not edit by hand. Pictures: file and number. Sounds: number of the pack, and from which second to which.",
              "return {", "\tPictures = {"]
-    lines += [f'\t\t["{n}"] = {i},' for n, i in sorted(pictures.items()) if not n.startswith("Sheet-") and "CreaturePalette" not in n]
+    lines += [f'\t\t["{n}"] = {i},' for n, i in sorted(pictures.items()) if not n.startswith(("Sheet-", "Still-")) and "CreaturePalette" not in n]
     lines += ["\t} :: { [string]: number },", "\tSounds = {"]
     lines += [f'\t\t["{n}"] = {{ {p}, {a}, {b} }},' for n, (p, a, b) in sorted(heard.items())]
     lines += ["\t} :: { [string]: { number } },", "}", ""]
     (ROOT / "src/common/shared/Published.luau").write_text("\n".join(lines), encoding="utf-8", newline="\n")
+    # The blue second picture of a sheet, by the number of the sheet
+    twins = {i: pictures["Still-" + n[6:]] for n, i in pictures.items() if n.startswith("Sheet-") and "Still-" + n[6:] in pictures}
+    twins |= {i: pictures["Still-" + n] for n, i in pictures.items() if n.startswith("CreaturePalette") and "Still-" + n in pictures}
+    (ROOT / "src/run/shared/Stills.luau").write_text("\n".join(["--!strict", "-- Written by scripts/publish/book.py. Do not edit by hand. The number of a sheet, and that of its steel-blue second picture, see scripts/art/still.py.",
+        "return {", *[f"\t[{a}] = {b}," for a, b in sorted(twins.items())], "} :: { [number]: number }", ""]), encoding="utf-8", newline="\n")
     from dress import item
     home = textures(FOLDERS[0])
     n = 1 + max([int(f.stem[4:]) for f in home.glob("Swap*.rbxmx")] or [0])

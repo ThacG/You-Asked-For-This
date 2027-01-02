@@ -156,6 +156,19 @@ local function show(now: Scene, beast: Beast, index: number)
 	end
 end
 
+local Lunch = require(game:GetService("ReplicatedStorage").Run.LunchRules)
+function GiantService.Lunch(at: Vector3, reach: number, list: { any })
+	HugeService.Lunch(at, reach, list)
+	if not scene then return end
+	for _, beast in scene.beasts do
+		local mind = beast.mind
+		if (scene.map.place(Vector3.new(mind.x, 0, mind.z)).Position - at).Magnitude <= reach then
+			(beast :: any).lunch = 0
+			table.insert(list, beast)
+		end
+	end
+end
+
 function GiantService.Step(clock: number)
 	HugeService.Step(clock)
 	local now = scene
@@ -170,6 +183,7 @@ function GiantService.Step(clock: number)
 	end
 	for i, beast in now.beasts do
 		local mind = beast.mind
+		if Lunch.skip(beast, THINK) then continue end
 		local others = {}
 		for j, other in now.beasts do
 			if j ~= i then

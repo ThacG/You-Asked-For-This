@@ -1,7 +1,7 @@
 --!strict
 -- Where a threat is at a given moment. The server uses it to decide hits and every client uses it to draw the same thing smoothly.
 -- A threat sweeps along one axis. Noise can lure it sideways: it drifts from LureFrom to LureTo, starting at LureAt.
-export type Threat = { kind: string, axis: "X" | "Z", from: number, to: number, period: number, offset: number, home: number, lureFrom: number, lureTo: number, lureAt: number }
+export type Threat = { paused: number?, kind: string, axis: "X" | "Z", from: number, to: number, period: number, offset: number, home: number, lureFrom: number, lureTo: number, lureAt: number }
 
 local Threats = {}
 
@@ -18,6 +18,7 @@ end
 
 -- The position on the map's floor, before the map is placed in the world.
 function Threats.at(threat: Threat, now: number): Vector3
+	now = threat.paused or now
 	local middle, reach = (threat.from + threat.to) / 2, (threat.to - threat.from) / 2
 	local along = middle + reach * math.sin((now / threat.period + threat.offset) * math.pi * 2)
 	local lane = Threats.lane(threat, now)

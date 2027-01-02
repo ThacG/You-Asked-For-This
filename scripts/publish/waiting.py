@@ -19,5 +19,5 @@ SKIES = {"Moon": "SkyLunar", "Underwater": "SkySea", "Jungle": "SkyGolden"}
 SETS, WHOS = "|".join(PLACES.values()), "|".join([*MONSTERS, *TARGETS])
 # A character's file is called after it and the piece: SnowmanBall_Body_123.mesh
 WHO = rf"^({WHOS})_?(Body|Head|Lids|Eyes|Jaw|Ball|Paw|Tail|Arm|Fore|Leg|Shin|Wing|Eye|Lid|Hand|Petal|Seg|Mound|Door|Shut|Tongue|Chimney|Ladder|Chest|Pot|Stem|Leaf|Vine|Flower|Neck|Knot|Bell|Thread|Cord|Lamp|Hook|Bubble|Rim|Rock|Thing|Shed|Shoe|Feeler|Pincer|Glasses|Lace|Vane|Fin|Fluke|Room|Ribs|Mill|Crater|Brow|Cheek|Mouth|Smoke)"
-PARTS = ([rf"({SETS})Pieces-", rf"Sheet[-_]({SETS})_"] if SETS else []) + [SKIES[p] for p in HELD if p in SKIES] + ([WHO] if WHOS else [])
+PARTS = ([rf"({SETS})Pieces-", rf"(?:Sheet|Still)[-_]({SETS})_"] if SETS else []) + [SKIES[p] for p in HELD if p in SKIES] + ([WHO] if WHOS else [])
 FILES = re.compile("|".join(PARTS) or r"(?!)")                       # with nothing waiting it fits nothing

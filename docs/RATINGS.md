@@ -25,7 +25,7 @@ Everything in the game with its rating, worst first. Written by `scripts/quality
 | [Film](#film) | 1 | 8.0 | 1 | 0 | 0 |
 | [Sounds](#sounds) | 547 | 8.1 | 472 | 0 | 0 |
 | [Music](#music) | 27 | 8.0 | 26 | 0 | 0 |
-| [Concept art](#concept-art) | 227 | 9.0 | 227 | 0 | 0 |
+| [Concept art](#concept-art) | 228 | 9.0 | 228 | 0 | 0 |
 
 ## Make these again first
 
@@ -1732,6 +1732,7 @@ Pictures from before the gate are not listed. Every new one is rated before anyt
 | **9.2** | [City A](../assets/previews/Concept_City_A.png) | Many different fronts: build six house fronts and mix them. The reflections are the wet floor we have already | gate |
 | **9.2** | [City Models 1](../assets/previews/Concept_City_Models1.png) | House windows are many small panes, so they must be drawn on a texture and not modelled one by one | gate |
 | **9.2** | [Cruise A](../assets/previews/Concept_Cruise_A.png) | decks bend, in the game they stay level and only the things move; the cabin corridor is a ramp, in the game it is a floor of its own | gate |
+| **9.2** | [Effect Gear Lunch B](../assets/previews/Concept_Effect_GearLunch_B.png) | Two numbers on the rings are out of order, and the inside is darker than the sun on a beach will allow | gate |
 | **9.2** | [Effect Gear Opener A](../assets/previews/Concept_Effect_GearOpener_A.png) | The walls are marked with a glowing line but have not slid apart yet | gate |
 | **9.2** | [Effect Gear Paper A](../assets/previews/Concept_Effect_GearPaper_A.png) | The rings of birds get very small at the back | gate |
 | **9.2** | [Effect Huge Cyclops A](../assets/previews/Concept_Effect_HugeCyclops_A.png) | the ring of dust in the smash is one wall behind the door, it should have gaps | gate |

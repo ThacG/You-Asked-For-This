@@ -474,6 +474,7 @@ return function(tools: any): { [string]: any }
 					end
 				end))
 				table.insert(state.links, StateService.Steer.OnServerEvent:Connect(function(player, value, ahead, number)
+				if player:GetAttribute("LunchBy") then return end
 					if now.moon == state then
 						steer(now, player, value, ahead, number)
 					end

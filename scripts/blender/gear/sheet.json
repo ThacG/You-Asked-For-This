@@ -44,6 +44,10 @@
   "Concept_Effect_GearDoors_A.png": [
    1672,
    941
+  ],
+  "Concept_Gear_Lunch.png": [
+   1280,
+   720
   ]
  },
  "models": {
@@ -987,6 +991,357 @@
    "turn": 62,
    "hangs": true,
    "picture": "Concept_Gear_Doors.png"
+  },
+  "GearLunchDial": {
+   "class": "hero",
+   "most": 8000,
+   "px": [
+    30,
+    0,
+    355,
+    385
+   ],
+   "turn": 0,
+   "hangs": true,
+   "picture": "Concept_Gear_Lunch.png"
+  },
+  "GearLunchLong": {
+   "class": "small",
+   "most": 900,
+   "px": [
+    415,
+    45,
+    490,
+    350
+   ],
+   "turn": 0,
+   "hangs": true,
+   "picture": "Concept_Gear_Lunch.png"
+  },
+  "GearLunchShort": {
+   "class": "small",
+   "most": 800,
+   "px": [
+    492,
+    152,
+    580,
+    350
+   ],
+   "turn": 0,
+   "hangs": true,
+   "picture": "Concept_Gear_Lunch.png"
+  },
+  "GearLunchWheelA": {
+   "class": "normal",
+   "most": 1500,
+   "px": [
+    620,
+    50,
+    832,
+    262
+   ],
+   "turn": 0,
+   "hangs": true,
+   "picture": "Concept_Gear_Lunch.png"
+  },
+  "GearLunchWheelB": {
+   "class": "normal",
+   "most": 1100,
+   "px": [
+    822,
+    78,
+    946,
+    200
+   ],
+   "turn": 0,
+   "hangs": true,
+   "picture": "Concept_Gear_Lunch.png"
+  },
+  "GearLunchGlassA": {
+   "class": "small",
+   "most": 300,
+   "px": [
+    20,
+    410,
+    300,
+    685
+   ],
+   "turn": 0,
+   "hangs": true,
+   "picture": "Concept_Gear_Lunch.png"
+  },
+  "GearLunchGlassB": {
+   "class": "small",
+   "most": 300,
+   "px": [
+    178,
+    420,
+    292,
+    522
+   ],
+   "turn": 0,
+   "hangs": true,
+   "picture": "Concept_Gear_Lunch.png"
+  },
+  "GearLunchGlassC": {
+   "class": "small",
+   "most": 300,
+   "px": [
+    200,
+    512,
+    300,
+    640
+   ],
+   "turn": 0,
+   "hangs": true,
+   "picture": "Concept_Gear_Lunch.png"
+  },
+  "GearLunchGlassD": {
+   "class": "small",
+   "most": 300,
+   "px": [
+    68,
+    570,
+    236,
+    682
+   ],
+   "turn": 0,
+   "hangs": true,
+   "picture": "Concept_Gear_Lunch.png"
+  },
+  "GearLunchFloorA": {
+   "class": "normal",
+   "most": 800,
+   "px": [
+    320,
+    400,
+    690,
+    695
+   ],
+   "turn": 0,
+   "hangs": true,
+   "picture": "Concept_Gear_Lunch.png"
+  },
+  "GearLunchFloorB": {
+   "class": "normal",
+   "most": 800,
+   "px": [
+    320,
+    400,
+    690,
+    695
+   ],
+   "turn": 0,
+   "hangs": true,
+   "picture": "Concept_Gear_Lunch.png"
+  },
+  "GearLunchFloorC": {
+   "class": "normal",
+   "most": 800,
+   "px": [
+    320,
+    400,
+    690,
+    695
+   ],
+   "turn": 0,
+   "hangs": true,
+   "picture": "Concept_Gear_Lunch.png"
+  },
+  "GearLunchFigures": {
+   "class": "normal",
+   "most": 1500,
+   "px": [
+    320,
+    400,
+    690,
+    695
+   ],
+   "turn": 0,
+   "hangs": true,
+   "picture": "Concept_Gear_Lunch.png"
+  },
+  "GearLunchHoop": {
+   "class": "normal",
+   "most": 8000,
+   "px": [
+    715,
+    430,
+    975,
+    635
+   ],
+   "turn": 0,
+   "hangs": true,
+   "picture": "Concept_Gear_Lunch.png"
+  },
+  "GearLunchPaneA": {
+   "class": "normal",
+   "most": 1500,
+   "px": [
+    715,
+    430,
+    975,
+    635
+   ],
+   "turn": 0,
+   "hangs": true,
+   "picture": "Concept_Gear_Lunch.png"
+  },
+  "GearLunchPaneB": {
+   "class": "normal",
+   "most": 1500,
+   "px": [
+    715,
+    430,
+    975,
+    635
+   ],
+   "turn": 0,
+   "hangs": true,
+   "picture": "Concept_Gear_Lunch.png"
+  },
+  "GearLunchPaneC": {
+   "class": "normal",
+   "most": 1500,
+   "px": [
+    715,
+    430,
+    975,
+    635
+   ],
+   "turn": 0,
+   "hangs": true,
+   "picture": "Concept_Gear_Lunch.png"
+  },
+  "GearLunchLeads": {
+   "class": "normal",
+   "most": 8000,
+   "px": [
+    715,
+    430,
+    975,
+    635
+   ],
+   "turn": 0,
+   "hangs": true,
+   "picture": "Concept_Gear_Lunch.png"
+  },
+  "GearLunchCrown": {
+   "class": "normal",
+   "most": 2500,
+   "px": [
+    320,
+    400,
+    690,
+    695
+   ],
+   "turn": 0,
+   "hangs": true,
+   "picture": "Concept_Gear_Lunch.png"
+  },
+  "GearLunchClods": {
+   "class": "normal",
+   "most": 2500,
+   "px": [
+    320,
+    400,
+    690,
+    695
+   ],
+   "turn": 0,
+   "hangs": true,
+   "picture": "Concept_Gear_Lunch.png"
+  },
+  "GearLunchBolt": {
+   "class": "small",
+   "most": 600,
+   "px": [
+    20,
+    410,
+    300,
+    685
+   ],
+   "turn": 0,
+   "hangs": true,
+   "picture": "Concept_Gear_Lunch.png"
+  },
+  "GearLunchStar": {
+   "class": "small",
+   "most": 600,
+   "px": [
+    715,
+    430,
+    975,
+    635
+   ],
+   "turn": 0,
+   "hangs": true,
+   "picture": "Concept_Gear_Lunch.png"
+  },
+  "GearLunchStep": {
+   "class": "small",
+   "most": 300,
+   "px": [
+    320,
+    400,
+    690,
+    695
+   ],
+   "turn": 0,
+   "hangs": true,
+   "picture": "Concept_Gear_Lunch.png"
+  },
+  "GearLunchSweep": {
+   "class": "normal",
+   "most": 1500,
+   "px": [
+    715,
+    430,
+    975,
+    635
+   ],
+   "turn": 0,
+   "hangs": true,
+   "picture": "Concept_Gear_Lunch.png"
+  },
+  "GearLunchWall": {
+   "class": "normal",
+   "most": 1500,
+   "px": [
+    715,
+    430,
+    975,
+    635
+   ],
+   "turn": 0,
+   "hangs": true,
+   "picture": "Concept_Gear_Lunch.png"
+  },
+  "GearLunchWatch": {
+   "class": "small",
+   "most": 3000,
+   "px": [
+    990,
+    40,
+    1262,
+    375
+   ],
+   "turn": 0,
+   "hangs": true,
+   "picture": "Concept_Gear_Lunch.png"
+  },
+  "GearLunchSandwich": {
+   "class": "small",
+   "most": 3000,
+   "px": [
+    985,
+    434,
+    1258,
+    676
+   ],
+   "turn": 25,
+   "hangs": true,
+   "picture": "Concept_Gear_Lunch.png"
   }
  }
 }

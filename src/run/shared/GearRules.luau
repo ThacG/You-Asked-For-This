@@ -159,7 +159,7 @@ function Rules.papered(player: Player, clock: number): boolean
 end
 
 -- Anything that keeps somebody from using their hands and head. Shared, so that the client does not ask for nothing.
-local HELD = { "Swallowed", "Frozen", "Hidden", "Flight", "Whirled", "Turtle", "Detention", "Bubble", "Frog", "Vine", "Slide", "Balloon", "Ride", "Pulled" }
+local HELD = { "LunchBy", "Swallowed", "Frozen", "Hidden", "Flight", "Whirled", "Turtle", "Detention", "Bubble", "Frog", "Vine", "Slide", "Balloon", "Ride", "Pulled" }
 function Rules.held(player: Player, clock: number): boolean
 	for _, name in HELD do
 		local value = player:GetAttribute(name)

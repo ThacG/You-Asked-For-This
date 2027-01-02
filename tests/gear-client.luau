@@ -22,6 +22,7 @@ return function(theatre: any, Shop: any): string
 	end
 	local calm, sounds, asked, hands = false, {} :: { string }, {} :: { any }, 0
 	local thrown, calmFlash = 0, false
+	local arms: any = nil
 	local meta: any = getmetatable(here.workspace) -- particles know how to be thrown in here
 	local index = meta.__index
 	meta.__index = function(item: any, name: string): any
@@ -56,6 +57,8 @@ return function(theatre: any, Shop: any): string
 	here.stand(client .. "Hardware.luau", { INK = white })
 	here.stand(client .. "Controllers/HandsController.luau", { Jab = function()
 		hands += 1
+	end, Home = function(place)
+		arms = place
 	end })
 	local slots: { [string]: any } = {}
 	for _, name in { "Item1", "Item2", "Skill1", "Skill2" } do
@@ -594,6 +597,57 @@ return function(theatre: any, Shop: any): string
 	film(3)
 	check("and goes", #folders() == 0)
 	calm = false
+	-- The lunch break: the watch, the stop, who is caught, and the way back
+	before = #sounds
+	for _, part in here.workspace:GetDescendants() do -- what the ball looks at, and the pretend parts do not have by themselves
+		if part:IsA("BasePart") then
+			part.Size, part.Color = part.Size or V.new(2, 2, 2), part.Color or Color3.new(0.8, 0.5, 0.2)
+			part.CFrame = part.CFrame or CF.new(0, 0, 0)
+		end
+	end
+	local bench = here.make("Part", "Bench", here.workspace)
+	bench.Size, bench.Color, bench.CFrame = V.new(3, 2, 2), Color3.new(0.9, 0.4, 0.1), CF.new(own.Position + V.new(6, 0, 0))
+	local post = here.make("Part", "Post", here.workspace)
+	post.Size, post.Color, post.CFrame = V.new(3, 2, 2), Color3.new(0.9, 0.4, 0.1), CF.new(own.Position + V.new(60, 0, 0))
+	local function lunch(what: string, more: { [string]: any }?)
+		local event: any = { kind = "LunchBreak", what = what, by = 1, at = own.Position, when = now(), from = now(), ends = now() + 4, level = 1 }
+		for key, value in more or {} do
+			event[key] = value
+		end
+		remote.OnClientEvent:Fire(event)
+	end
+	lunch("Cast", { when = now() + 1.5, ends = now() + 5.5 })
+	film(0.5)
+	check("light runs round whoever stops the time", #folders() == 1 and table.find(sounds, "LbWind", before + 1) ~= nil and table.find(sounds, "LbGong", before + 1) == nil)
+	lunch("Off")
+	film(0.1)
+	check("a break that never began is gone at once", #folders() == 0)
+	lunch("Cast", { when = now() + 1.5, ends = now() + 5.5 })
+	film(1)
+	local map = here.workspace:FindFirstChild("ContractMap") or here.make("Folder", "ContractMap", here.workspace)
+	shouter.Parent = map
+	shouter:SetAttribute("LunchBy", 1)
+	ben:SetAttribute("LunchBy", 1)
+	film(0.8)
+	parts = count("Part") + count("MeshPart")
+	check(`time stands still, {parts} parts`, table.find(sounds, "LbGong", before + 1) ~= nil and GearFx.Shown[shouter] ~= nil and parts <= 75 and count("PointLight") <= 2)
+	local orange = Color3.new(0.9, 0.4, 0.1)
+	check("what is near turns blue, what is outside the ball does not", bench.Color.B > bench.Color.R and post.Color == orange)
+	film(4)
+	check("and gets its own colour back", bench.Color == orange and post.Color == orange)
+	check("colours and monsters come back", GearFx.Shown[shouter] == nil and table.find(sounds, "LbBurst", before + 1) ~= nil and table.find(sounds, "LbMunch", before + 1) ~= nil)
+	film(1.5)
+	check("nothing of it stays", #folders() == 0 and arms == nil)
+	lunch("Cast", { when = now() + 0.1, ends = now() + 6 })
+	film(1)
+	lunch("Off")
+	film(0.1)
+	check("one that is cut short lets go at once", GearFx.Shown[shouter] == nil)
+	film(1.5)
+	check("and is put away", #folders() == 0)
+	shouter:SetAttribute("LunchBy", nil)
+	shouter.Parent = here.workspace
+	ben:SetAttribute("LunchBy", nil)
 	-- The revolving doors: both at once, whoever goes through, and the way out
 	before = #sounds
 	local here1, there1 = V.new(0, 0, 50), V.new(20, 0, 62)

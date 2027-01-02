@@ -26,7 +26,7 @@ StormService.Drop = nil :: ((Player) -> ())? -- set by ContractService: lets go 
 StormService.Hurt = nil :: ((Player, number) -> ())? -- set by ContractService: a landing, and how much it costs before the depth
 
 type Storm = { model: Model, mind: any, shape: Whirling.Shape, lands: number, told: boolean, rips: Whirl.Rips, took: { string }, knockAt: number, drawn: { { id: number, x: number, z: number, y: number } } }
-type Flight = {
+type Flight = { paused: boolean?,
 	what: "Player" | "Loot" | "Prey" | "Beast", storm: Storm, starts: number, seed: number, from: Vector3, to: Vector3, spot: Grid.Point, release: Vector3?,
 	turn: CFrame, animal: any, root: BasePart?, landed: number?, -- landed: they lie there already, and the next moment they may walk again
 }
@@ -136,9 +136,31 @@ local function finish(key: any, flight: Flight, now: number)
 end
 
 -- Every frame, only while something is in the air. Players are drawn by the screens, so here only their end counts.
+local Stop = require(script.Parent.Parent.LunchClock)
+Stop.watch(function(inside)
+	local caught = {}
+	for key, flight in flights do
+		local at = if flight.what == "Loot" then StorageService.At(key)
+			elseif flight.root then flight.root.Position
+			elseif flight.animal then flight.animal.model:GetPivot().Position else nil
+		if at and inside(at) then
+			flight.paused = true
+			table.insert(caught, flight)
+		end
+	end
+	return function(dt)
+		for _, flight in caught do
+			flight.paused = nil
+			flight.starts += dt
+			if flight.landed then flight.landed += dt end
+		end
+	end
+end)
+
 local function fly()
 	local now = workspace:GetServerTimeNow()
 	for key, flight in flights do
+		if flight.paused then continue end
 		local since = now - flight.starts
 		if flight.what == "Player" and (not Body.root(key) or not key.Parent) then
 			free(key, flight)
@@ -166,7 +188,7 @@ local function rests(key: any, now: number): boolean -- it flew a moment ago, or
 end
 
 local function blows(storm: Storm, now: number): boolean
-	return floor ~= nil and now >= storm.lands and storm.model.Parent ~= nil and not storm.model:GetAttribute("DownUntil")
+	return not storm.model:GetAttribute("LunchBy") and floor ~= nil and now >= storm.lands and storm.model.Parent ~= nil and not storm.model:GetAttribute("DownUntil")
 end
 
 local function count(what: string): number
@@ -208,7 +230,7 @@ end
 local function players(storm: Storm, now: number)
 	for _, player in Players:GetPlayers() do
 		local root, humanoid = Body.root(player), Body.humanoid(player)
-		if not root or not humanoid or rests(player, now) or humanoid.SeatPart or busy(player, root) or CapsuleService.Home(root.Position) then
+		if not root or not humanoid or player:GetAttribute("LunchBy") or rests(player, now) or humanoid.SeatPart or busy(player, root) or CapsuleService.Home(root.Position) then
 			continue
 		end
 		local x, z = CreatureService.Map(root.Position)

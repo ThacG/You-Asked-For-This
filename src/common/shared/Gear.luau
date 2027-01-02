@@ -115,7 +115,11 @@ Gear.List = {
 	soon("Ability", "HundredHits", "Hundred-hit shift", 32, 6000, { 80, 72, 64 }, "Everywhere at once. All the hits land at the end.", { "4 monsters", "5 monsters", "6 monsters" }),
 	soon("Ability", "CtrlZ", "Ctrl+Z", 36, 7000, { 75, 68, 60 }, "Back to where you were a few seconds ago.", { "5 seconds", "6 seconds", "8 seconds" }),
 	soon("Ability", "FinalDeadline", "Final deadline", 42, 10000, { 100, 90, 80 }, "Charge a ball of light, let go, and mind the wall.", { "40 studs", "60 studs", "The whole map" }),
-	soon("Ability", "LunchBreak", "Lunch break", 46, 12500, { 110, 100, 90 }, "The clock stops for everybody except you.", { "4 seconds", "5 seconds", "6 seconds" }),
+	ability("LunchBreak", "Lunch break", "Stop time within 32 studs. Shove somebody while they wait.", "E6B859", {
+		{ price = 12500, level = 46, wait = 110, words = "4 seconds", range = 32, begins = 1.5, lasts = 4 },
+		{ price = 25000, level = 52, wait = 100, words = "5 seconds", range = 32, begins = 1.5, lasts = 5 },
+		{ price = 50000, level = 58, wait = 90, words = "6 seconds", range = 32, begins = 1.5, lasts = 6 },
+	}),
 	soon("Ability", "Promotion", "Promotion", 50, 15000, { 120, 110, 100 }, "For a few seconds you are the big one.", { "8 seconds", "9 seconds", "10 seconds" }),
 } :: { Row }
 

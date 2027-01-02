@@ -655,6 +655,18 @@ local function show(now: Scene, beast: Beast)
 	end
 end
 
+local Lunch = require(game:GetService("ReplicatedStorage").Run.LunchRules)
+function HugeService.Lunch(at: Vector3, reach: number, list: { any })
+	if not scene then return end
+	for _, beast in scene.beasts do
+		local mind = beast.mind
+		if (scene.map.place(Vector3.new(mind.x, 0, mind.z)).Position - at).Magnitude <= reach then
+			(beast :: any).lunch = 0
+			table.insert(list, beast)
+		end
+	end
+end
+
 function HugeService.Step(clock: number)
 	local now = scene
 	if not now then
@@ -680,6 +692,7 @@ function HugeService.Step(clock: number)
 	end
 	for _, beast in now.beasts do
 		local mind = beast.mind
+		if Lunch.skip(beast, THINK) then continue end
 		local beats = mind.beats
 		if now.id == "HauntedHouse" and mind.mode == "Stir" and #beast.goods == 0 then
 			beast.goods = inside(now, beast)

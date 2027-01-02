@@ -24,6 +24,19 @@ function Service.Load(context: any)
 	table.clear(shots)
 end
 
+local Lunch = require(game:GetService("ReplicatedStorage").Run.LunchRules)
+function Service.Resume(animal: any, dt: number)
+	local s = states[animal.model]
+	if s then Lunch.shift(s, dt) end
+	for _, record in shots do
+		if record.owner == animal then
+			record.shot.lands += dt
+			record.last += dt
+			record.stop += dt
+		end
+	end
+end
+
 local function state(animal: any): Nerve.State
 	local s = states[animal.model]
 	if not s then
@@ -45,6 +58,7 @@ function Service.Forget(a: any)
 end
 
 function Service.Hit(a: any, now: number, source: string?, player: Player?): boolean
+	if a.lunch then return false end
 	a.struck = true -- something hit it, whatever it was, see Santa's sack
 	if not ctx or not ctx.live or not ctx.open then
 		return true
@@ -121,13 +135,13 @@ function Service.Check(now: number, hunters: any)
 	for i = #shots, 1, -1 do
 		local record = shots[i]
 		local a, shot = record.owner, record.shot
-		if now < shot.lands then
+		if a.lunch or now < shot.lands then
 			continue
 		end
 		if not record.done and not Service.Down(a) then
 			for _, other in hunters do
 				local m = other.mind
-				if other ~= a and not record.hit[m] and Giant.hits(shot, m.x, m.z, m.high or 0, record.last, now) then
+				if not other.lunch and other ~= a and not record.hit[m] and Giant.hits(shot, m.x, m.z, m.high or 0, record.last, now) then
 					record.hit[m] = true
 					Service.Hit(other, now, "Hunter")
 				end
@@ -250,7 +264,7 @@ function Service.Subjects(scene: any): { any }
 			table.insert(list, scene.prey)
 		end
 		for _, a in scene.hunters do
-			if not Service.Down(a) and a.mind.mode ~= "Gone" then
+			if not a.lunch and not Service.Down(a) and a.mind.mode ~= "Gone" then
 				table.insert(list, a)
 			end
 		end

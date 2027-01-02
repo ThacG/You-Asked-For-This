@@ -43,13 +43,34 @@ PlaceService.Uphill = nil :: (((number, number) -> (number?, number?)) -> ())? -
 PlaceService.Refloat = nil :: (((Vector3) -> (CFrame?, boolean?)) -> ())? -- set by ContractService: the same once it has been caught and put down
 
 type Spot = { part: BasePart, at: Gadgets.Gadget, stand: CFrame, name: string, prompt: ProximityPrompt?, readyAt: number }
-type Car = { lane: number, long: number, back: boolean, starts: number, nose: number, by: Player?, hit: { [any]: boolean }, crushed: number }
+type Car = { mark: Configuration, paused: boolean?, lane: number, long: number, back: boolean, starts: number, nose: number, by: Player?, hit: { [any]: boolean }, crushed: number }
 type Job = {
 	row: Places.Place, reward: number, map: any, seed: number, spots: { Spot }, now: number, opened: number?, lasts: number?, lava: any?, moon: any?, nextAt: number, round: number, on: any?,
 	hidden: { [Player]: { spot: number, since: number, seen: boolean } }, bill: number?, hotel: any?, airport: any?, gates: { [number]: Instance }, rings: { { spot: number, at: number } }, fires: { [number]: number }, water: any?, lanes: { Roads.Road }, cars: { Car }, random: Random,
 }
 type Act = { load: ((Job) -> ())?, step: ((Job, number) -> ())?, use: ((Job, number, Player) -> ())?, unload: ((Job) -> ())?, began: ((Job, number, Player) -> ())?, ended: ((Job, number, Player) -> ())?, action: string?, hold: number? }
+local Stop = require(script.Parent.Parent.LunchClock)
 local job: Job?
+Stop.watch(function(inside)
+	local caught = {}
+	if job then
+		for _, car in job.cars do
+			local lane = job.lanes[car.lane]
+			local x, z = Roads.at(lane, car.back, math.clamp(car.nose - car.long / 2, 0, lane.long))
+			if inside(job.map.place(Vector3.new(x, 0, z)).Position) then
+				car.paused = true
+				table.insert(caught, car)
+			end
+		end
+	end
+	return function(dt)
+		for _, car in caught do
+			car.paused = nil
+			car.starts += dt
+			car.mark:SetAttribute("Starts", car.starts)
+		end
+	end
+end)
 
 local toMap = Floor.map
 
@@ -388,8 +409,7 @@ local function drive(now: Job, index: number, back: boolean, wait: number, kind:
 	mark:SetAttribute("Starts", starts)
 	mark:SetAttribute("Speed", now.row.speed)
 	mark.Parent = now.map.folder
-	task.delay(wait + (lane.long + Roads.Long[kind]) / now.row.speed + 2, mark.Destroy, mark)
-	table.insert(now.cars, { lane = index, long = Roads.Long[kind], back = back, starts = starts, nose = 0, by = by, hit = {}, crushed = 0 })
+	table.insert(now.cars, { mark = mark, lane = index, long = Roads.Long[kind], back = back, starts = starts, nose = 0, by = by, hit = {}, crushed = 0 })
 	CreatureService.Noise("Clatter", if back then b else a, now.row.loud) -- it honks, and everything hears that
 end
 
@@ -486,6 +506,7 @@ acts.Traffic = {
 		local time = workspace:GetServerTimeNow()
 		for i = #now.cars, 1, -1 do
 			local car = now.cars[i]
+			if car.paused then continue end
 			local lane, nose = now.lanes[car.lane], (time - car.starts) * now.row.speed
 			if nose <= 0 then
 				continue
@@ -524,6 +545,7 @@ acts.Traffic = {
 			end
 			car.nose = nose
 			if nose >= lane.long + car.long then
+				car.mark:Destroy()
 				table.remove(now.cars, i)
 			end
 		end
@@ -692,7 +714,7 @@ function PlaceService.Load(map: any, id: string, seed: number, reward: number)
 			prompt.Triggered:Connect(function(player)
 				local now = job
 				local mine = now and now.hidden[player]
-				if player:GetAttribute("Swallowed") or player:GetAttribute("Frozen") or player:GetAttribute("Flight") or player:GetAttribute("Whirled") or player:GetAttribute("Turtle") then
+				if player:GetAttribute("LunchBy") or player:GetAttribute("Swallowed") or player:GetAttribute("Frozen") or player:GetAttribute("Flight") or player:GetAttribute("Whirled") or player:GetAttribute("Turtle") then
 					return -- no hands free
 				end
 				if now == new and new.opened and (mine or (new.now >= spot.readyAt and Body.near(player, hook.WorldPosition, 12))) then

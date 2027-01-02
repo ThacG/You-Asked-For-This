@@ -890,6 +890,7 @@ local function leave(player: Player)
 end
 
 local function onRequest(player: Player, action: any, first: any, second: any, third: any)
+	if player:GetAttribute("LunchBy") then return end
 	if run and run.shift and run.phase == "Contract" and run.shift.owner == player.UserId then return end
 	Perks.press(player)
 	if action == "Gait" then -- many small presses, with its own limit

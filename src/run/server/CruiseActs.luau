@@ -949,6 +949,7 @@ return function(tools: any): { [string]: any }
 				end
 			end))
 			table.insert(state.links, StateService.Cruise.OnServerEvent:Connect(function(player, what)
+				if player:GetAttribute("LunchBy") then return end
 				if now.ship == state then
 					ask(now, state, player, what)
 				end
