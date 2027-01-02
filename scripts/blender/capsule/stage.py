@@ -19,7 +19,7 @@ SETS = {"CapsulePieces": "models", "LootPieces": "Loot/models", "WindowPieces": 
         "PartyPieces": "Party/models", "FindPieces": "Finds/models", "GearPieces": "Gear/models", "DecorPieces": "Decor/models",
         **{f"{n}Pieces": f"{n}/models" for n in ("Manor", "PrisonHall", "StationHall", "SchoolHall", "HospitalHall", "Flights")}}
 NAMES = {"FarmPieces": {"StoneWell": "FarmWell"}, "ArcticPieces": {"IronBrazier": "SnowBrazier"}, "VolcanoPieces": {"StoneHead": "TickleHead", "Basket": "LiftCage"}, "MoonPieces": {"CrystalCluster": "MoonCrystals"}, "AirportPieces": {"LuggagePile": "TerminalBags"}, "JunglePieces": {"FallenTrunk": "GorgeTrunk"}, "ZooPieces": {"TicketBooth": "ZooBooth"}}  # names other places have, see scripts/open_pieces.py
-LOBBY = ["CapsuleStapler", "CapsuleClock", "CapsuleLunchbox", "CapsuleTape", "CapsuleGlobe", "Desk", "Pad", "Mug", "Monitor", "BooksA", "NoteBig", "Pencil"]  # the film borrows these
+LOBBY = ["CapsuleStapler", "CapsuleClock", "CapsuleLunchbox", "CapsuleTape", "CapsuleGlobe", "Desk", "Pad", "Mug", "Monitor", "BooksA", "NoteBig", "Pencil", "BossChair"]  # the films borrow these
 SHINY = ("Metal", "Glass")                                         # everything else is matt, or the sun makes plastic of it
 sys.path[:0] = [str(ROOT / "maps/BossDeskLobby"), str(ROOT / "scripts"), str(ROOT / "scripts/quality")]
 import gate
