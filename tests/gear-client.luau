@@ -263,7 +263,10 @@ return function(theatre: any, Shop: any): string
 	ben:SetAttribute("OverUntil", now() + 3)
 	ben:SetAttribute("PantUntil", now() + 7)
 	film(0.5)
-	check("a run that goes on already is seen", #folders() == 1 and count("Beam") == 4)
+	local locks = count("Beam")
+	check("a run that goes on already is seen, with a whole mane", #folders() == 1 and locks > 60)
+	film(2)
+	check("and makes nothing new while it lasts", #folders() == 1 and count("Beam") == locks)
 	for _, name in { "OverFrom", "OverUntil", "PantUntil" } do
 		ben:SetAttribute(name, nil)
 	end

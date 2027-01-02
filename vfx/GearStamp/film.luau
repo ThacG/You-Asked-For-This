@@ -439,7 +439,9 @@ local function need(item: any): any
 					end }, { __index = function(_, key)
 						return if key == "FindFirstChild" then function(_, child)
 							return store:FindFirstChild(child)
-						end else (store :: any)[key]
+						end elseif key == "Common" then setmetatable({}, { __index = function(_, child)
+							return token(child)
+						end }) else (store :: any)[key]
 					end })
 				end
 				return assert(services[which], which)
@@ -616,7 +618,7 @@ function scenes.overtime(eyes: string)
 	runner:SetAttribute("OverFast", 1.6)
 	play({ kind = "Overtime", what = "Cast", by = 1, who = 1, at = V(0, 3, 0), when = START + 0.35, from = START, stops = START + 6.35, ends = START + 10.35 })
 	local z, last = 0, 0
-	return { times = { 0.08, 0.16, 0.24, 0.3, 0.38, 0.42, 0.5, 0.7, 1.5, 3, 4.9, 5.6, 6.2, 6.45, 6.9, 7.1, 8.4, 9.6 }, each = function(t)
+	return { times = { 0.16, 0.24, 0.31, 0.38, 0.42, 0.46, 0.55, 0.7, 1.5, 2.3, 2.42, 2.55, 3, 4.33, 4.42, 4.6, 5.4, 5.9, 6.2, 6.45, 6.6, 7.1, 8.4, 9.1, 9.6 }, each = function(t)
 		local speed = if t < 0.35 then 0 elseif t < 6.35 then 25.6 * math.min(1, (t - 0.35) / 0.12 + 0.4) elseif t < 10.35 then 5 else 16
 		z += speed * math.max(0, t - last)
 		last = t
