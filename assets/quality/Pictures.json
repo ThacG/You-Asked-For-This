@@ -4371,5 +4371,25 @@
    "clean": 9.0
   },
   "stamp": "c6beae3ebef8"
+ },
+ "Concept_Effect_GearMagnet_A.png": {
+  "kind": "effect",
+  "by": "Claude Code",
+  "faults": [
+   "Needles by the thousand have to become bristly ribbons of mesh"
+  ],
+  "change": [
+   "nothing"
+  ],
+  "on": "2027-01-02",
+  "marks": {
+   "recognise": 9.6,
+   "brief": 9.4,
+   "style": 9.0,
+   "design": 9.4,
+   "build": 8.4,
+   "clean": 9.2
+  },
+  "stamp": "e38a4a2ed496"
  }
 }

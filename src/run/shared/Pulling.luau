@@ -20,11 +20,19 @@ Pulling.Loot = {
 	AirportLoud = true, AirportGlow = true, PoolLoud = true, PoolGlow = true, PoolHeavy = true,
 } :: { [string]: boolean }
 
+-- Who is made of iron: 1 through and through, less when they only carry some. For the company magnet, by the name of the kind.
+Pulling.Iron = { Robot = 1, RobotDog = 1, ToyCar = 1, Train = 1, Magnet = 1, Pirate = 0.5, Ninja = 0.5, Phone = 0.5 } :: { [string]: number }
+Pulling.Armour = { Armour = true, ArmourStand = true } :: { [string]: boolean } -- falls over towards it
+
 -- Light furniture of the plain shop, which is not in the Furniture list.
 Pulling.Plain = { Basket = true, Cooler = true } :: { [string]: boolean }
 
 function Pulling.metal(kind: string): boolean
 	return Pulling.Loot[kind] == true
+end
+
+function Pulling.iron(kind: string): number
+	return Pulling.Iron[kind] or 0
 end
 
 -- class and made: from Smash.Class and the row in Furniture, if it has one.

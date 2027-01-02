@@ -26,7 +26,7 @@ tones.WANTED.update({name: (colour, like) for name, colour, like in [
     ("grock", "D9D4CD", "cream"), ("grockD", "9C958E", "steel"), ("gpuff", "F1ECE4", "cream"), ("ggust", "F7F4EE", "cream"), ("ggustR", "F7F4EE", "cream"), ("grockT", "CFC9C1", "cream"), ("ggustD", "3A3D4A", "ink"), ("gsafe", "F4B62A", "orange"), ("gcloud", "E9E6E6", "cream"), ("gcloth", "EFE2C8", "cream"), ("gclothD", "BFA988", "tan"),
     ("gbas", "3B3744", "charcoal"), ("gbasD", "2A2732", "ink"), ("gmud", "6B4023", "brick"), ("gmudW", "5A341C", "brick"), ("gice", "9AD0EC", "glazeL"), ("gsnow", "E9F6FD", "cream"), ("gleaf", "4FA53A", "glazeL"),
     ("gnot", "FFD21C", "orange"), ("gnotD", "F2B60E", "orange"), ("gnotL", "FFF5D2", "paper"), ("gman", "F0E4CC", "paper"), ("gmanD", "DCCBAA", "paper"), ("gmanH", "5A5048", "ink"), ("gpen", "3A2C22", "ink"),
-    ("gkey", "F2ECDD", "paper"), ("gkeyD", "CFC7B4", "paper"), ("gnav", "1E2C55", "ink"), ("ghal", "B4D2F6", "paper"), ("ghalD", "6E9FE0", "paper"), ("ghalW", "F4F9FF", "paper"), ("gdash", "8FD2FF", "paper"), ("gcrum", "D5E6FA", "paper"), ("gplan", "B47A45", "tan"), ("gplanD", "E0B27C", "tan"),
+    ("gmred", "D8261C", "red"), ("gmste", "A8A39C", "steel"), ("gmsteL", "C4C6CA", "steel"), ("gfil", "24232A", "ink"), ("gfilL", "9AA0AA", "steel"), ("gfilE", "E8501E", "orange"), ("gfilD", "15141A", "ink"), ("gkey", "F2ECDD", "paper"), ("gkeyD", "CFC7B4", "paper"), ("gnav", "1E2C55", "ink"), ("ghal", "B4D2F6", "paper"), ("ghalD", "6E9FE0", "paper"), ("ghalW", "F4F9FF", "paper"), ("gdash", "8FD2FF", "paper"), ("gcrum", "D5E6FA", "paper"), ("gplan", "B47A45", "tan"), ("gplanD", "E0B27C", "tan"),
     ("gcof", "3E1E0E", "brick"), ("gcofA", "C8741E", "orange"), ("gcofF", "F6DDB0", "cream"), ("gcup", "F6EAD4", "paper"), ("gcupD", "CDB896", "paper"), ("gstri", "E2572B", "orange"), ("gwarn", "F7B51E", "orange"), ("gblak", "231C1E", "ink"), ("gtrou", "C7AE88", "tan"),
     ("geye", "FFFDF6", "cream"), ("gsole", "8A6B4C", "tan"), ("gbean", "4A2412", "brick"), ("gbeanD", "2A130A", "brick"),
     ("gpetY", "FFC928", "orange"), ("gpetP", "FF7FB2", "cream"), ("gheart", "E8871A", "orange"), ("gdrop", "2FB4BE", "glazeL")]})
@@ -66,6 +66,7 @@ FINISHES = {
     "form": (F("white_plaster_02", 3, .97, (.7, .9), 0, .15, "C9AE7C", .2), None),
     "stroke": (F("white_plaster_02", 3, 1, (.8, .95), 0, 0, "", .05), None),
     "note": (F("white_plaster_02", 3, 1, (.8, .95), 0, 0, "", .05), None),
+    "iron": (F("white_plaster_02", 3, 1, (.35, .6), 0, 0, "", .04), None),
     "undo": (F("white_plaster_02", 3, 1, (.55, .8), 0, 0, "", .05), None),
     "coffee": (F("leather_white", 3, 1, (.04, .1), 0, 0, "", .05), None),
     "torn": (F("white_plaster_02", 3, 1, (.8, .95), 0, 0, "", .05), None),
@@ -1167,6 +1168,48 @@ def coffee(x, k=1.):
     elif key in ('gstri', 'gwarn', 'gtrou', 'gsole'):
         mix(c, shade, step(.48, .30, f) * .35)
         mix(c, 'FFF1D0', step(.60, .78, f) * .22)
+
+
+def iron(x, k=1.):
+    """The company magnet: shining red paint that has been knocked off along every edge, bare poles with the marks of what hit them, and iron
+    filings, each dark at its foot and bright towards its point."""
+    c, p, n = x['c'], x['p'] * k, x['n']
+    key = x['key']
+    if key == 'gmsteL':                                                               # cutlery: nearly white where it mirrors a lamp, nearly black beside it
+        c[:] = rgb('A9ADB4')
+        lit = n @ np.array((-.5, -.45, .74), 'f')
+        band = np.sin(np.arctan2(n[:, 0], -n[:, 1]) * 3 + p[:, 2] * .9 + .8 * fbm(p * .7, 233, 2))
+        mix(c, '4B4F59', np.clip(step(.1, .85, band) * .75 * (1 - np.abs(n[:, 2])) + step(-.1, -.8, lit) * .5, 0, .85))
+        mix(c, 'F4F6F8', np.clip(step(-.35, -.9, band) * .85 * (1 - np.abs(n[:, 2])) + step(.55, .95, lit) * .7, 0, .95))
+        mix(c, 'E98A5E', step(-.45, -.9, n[:, 2]) * .35)
+        mix(c, 'FFFFFF', step(.25, .8, x['edge']) * .7)
+        return
+    if key == 'gmste':
+        metal({**x, 'key': 'gsteel'}, k)
+        dents = fbm(p * 2.2, 221, 3)
+        mix(c, '4A4644', step(.62, .74, dents) * .6)
+        mix(c, 'E9E4DA', step(.3, .9, x['edge']) * .6)
+        mix(c, 'F2683A', step(4.72, 4.35, x['p'][:, 2]) * .25)
+        return
+    if key == 'gmred':
+        c[:] = rgb('D2241A')
+        lit = n @ np.array((-.42, -.38, .82), 'f')
+        mix(c, '7E0F12', step(.15, -.75, lit) * .8)
+        mix(c, 'F2503A', step(.35, .9, lit) * .65)
+        rough = fbm(p * 1.9, 223, 4)
+        e = x['edge'] * .34 + (rough - .6) * 1.7
+        mix(c, '5E0C0E', step(.36, .46, e))
+        mix(c, 'B9AFA6', step(.46, .54, e))
+        mix(c, '6E6460', step(.46, .54, e) * step(.5, .7, fbm(p * 6, 225, 2)) * .7)
+        scratch = np.abs(noise(np.column_stack([p[:, 0] * .7 + p[:, 2] * .6, p[:, 1] * .6, p[:, 2] * 2.6]), 227) - .5)
+        mix(c, 'F08A72', step(.012, .003, scratch) * step(.5, .7, noise(p * .5, 229)) * .8)
+        band = np.abs(np.hypot(p[:, 0], p[:, 2] - 2.72) - 2.44)                     # one long light round the bend
+        mix(c, 'FFD9CC', step(.10, .05, band) * step(.3, .6, np.abs(n[:, 1])) * step(3.6, 2.9, p[:, 2]) * step(.30, .42, fbm(p * .7, 231, 2)) * .9)
+        return
+    c[:] = rgb({'gfil': '26252C', 'gfilL': '8E939D', 'gfilE': 'E2481A', 'gfilD': '141318'}[key])
+    lit = n @ np.array((-.45, -.3, .84), 'f')
+    mix(c, {'gfil': '5A5C66', 'gfilL': 'F1F3F6', 'gfilE': 'FFB45A', 'gfilD': '24232A'}[key], step(.1, .9, lit) * .75)
+    mix(c, {'gfil': '0F0E13', 'gfilL': '3A3C44', 'gfilE': '7E1A10', 'gfilD': '0C0B0F'}[key], step(-.1, -.8, lit) * .75)
 
 
 def undo(x, k=1.):

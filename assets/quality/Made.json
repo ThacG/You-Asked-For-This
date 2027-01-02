@@ -1720,5 +1720,27 @@
    "clean": 8.8
   },
   "before": []
+ },
+ "effect/GearMagnet": {
+  "kind": "effect",
+  "by": "Claude Code",
+  "picture": "Concept_Effect_GearMagnet_A.png",
+  "faults": [
+   "The lines that come down to the floor look a little like palm leaves from far away, and the robot is hidden behind them on the last studs"
+  ],
+  "shots": [
+   "assets/previews/Effect_GearMagnet_1.jpg",
+   "assets/previews/Effect_GearMagnet_2.jpg",
+   "assets/previews/Effect_GearMagnet_3.jpg"
+  ],
+  "on": "2027-01-02",
+  "marks": {
+   "match": 9.0,
+   "story": 9.2,
+   "timing": 8.9,
+   "readable": 8.7,
+   "clean": 8.8
+  },
+  "before": []
  }
 }

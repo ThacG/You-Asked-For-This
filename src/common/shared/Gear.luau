@@ -99,7 +99,12 @@ Gear.List = {
 		{ price = 10000, level = 38, uses = 2, wait = 2, words = "2 pairs, 70 studs", range = 70, begins = 0.72, lasts = 30, daze = 2, after = 40, radius = 3.7 },
 		{ price = 20000, level = 50, uses = 3, wait = 2, words = "3 pairs, 80 studs", range = 80, begins = 0.72, lasts = 35, daze = 2.4, after = 40, radius = 3.7 },
 	}, true),
-	soon("Item", "CompanyMagnet", "Company magnet", 40, 8000, { 1, 2, 3 }, "Calls all loot in the room, and every robot.", { "1 pull", "2 pulls", "3 pulls" }),
+	-- begins: seconds until it pulls. radius: how far, in the same room. daze: seconds a robot lies there that was dragged along
+	item("CompanyMagnet", "Company magnet", "Calls all loot in the room, and every robot.", "E5392B", {
+		{ price = 8000, level = 40, uses = 1, wait = 5, words = "1 pull, 45 studs", begins = 1, radius = 45, daze = 4 },
+		{ price = 16000, level = 48, uses = 2, wait = 5, words = "2 pulls, 50 studs", begins = 1, radius = 50, daze = 4.5 },
+		{ price = 32000, level = 60, uses = 3, wait = 5, words = "3 pulls, 60 studs", begins = 1, radius = 60, daze = 5 },
+	}),
 	soon("Item", "StaplerScroll", "Forbidden stapler scroll", 45, 11000, { 1, 2, 2 }, "A storm of glowing staples pins down every monster.", { "1 scroll", "2 scrolls", "2 wider scrolls" }),
 	-- begins: seconds until the cup is empty. lasts, pants: seconds of running and of yawning. fast, slow: what that does to every speed
 	item("TripleEspresso", "Triple espresso", "Fast and never out of breath. Then you yawn.", "C8741E", {

@@ -30,6 +30,7 @@ local Space = require(Client:WaitForChild("GearFxSpace"))
 local Stamp = require(Client:WaitForChild("GearFxStamp"))
 local Stapler = require(Client:WaitForChild("GearFxStapler"))
 local Swap = require(Client:WaitForChild("GearFxSwap"))
+local Magnet = require(Client:WaitForChild("GearFxMagnet"))
 local Undo = require(Client:WaitForChild("GearFxUndo"))
 local Wrap = require(Client:WaitForChild("GearFxWrap"))
 
@@ -68,7 +69,7 @@ Swap.Sound, Boss.Sound, Boss.Hand, Opener.Sound = sound, sound, hand, sound
 Slide.Sound, Slide.Hand, Doors.Sound, Doors.Hand = sound, hand, sound, hand
 Note.Sound, Note.Hand = sound, hand
 Glue.Step, Paper.Step, Espresso.Step = Overtime.Step, Overtime.Step, Overtime.Step
-Espresso.Sound, Undo.Sound = sound, sound
+Espresso.Sound, Undo.Sound, Magnet.Sound = sound, sound, sound
 Lift.Sound, Lunch.Sound, Shake.Sound, Shock.Sound, Space.Sound = sound, sound, sound, sound, sound
 
 -- What lies in the hand for a moment. Everybody sees it, in the first person it lies in your own hand. Plain for as long as the model is not
@@ -171,6 +172,7 @@ end
 
 GearShow.List = {
 	BubbleWrap = { Cast = Wrap.Cast, Pop = Wrap.Pop, Off = Wrap.Off },
+	CompanyMagnet = { Cast = Magnet.Cast, Pull = Magnet.Pull, Drag = Magnet.Drag, Bounce = Boss.Bounce, Off = Magnet.Off },
 	DeskFan = { Cast = Fan.Cast, Push = Fan.Push, Over = Fan.Over, Flat = Fan.Flat, Off = Fan.Off },
 	EmergencySlide = { Cast = Slide.Cast, Slip = Slide.Slip, Off = Slide.Off },
 	FirmHandshake = { Cast = Shake.Cast, Punch = Shake.Punch, Fly = Shock.Fly, Bounce = Boss.Bounce, Off = Shake.Off },

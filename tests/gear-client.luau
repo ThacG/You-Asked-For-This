@@ -822,6 +822,23 @@ return function(theatre: any, Shop: any): string
 		check("put back to sleep, nothing is left", #folders() == 0)
 		runner.CFrame = was
 	end
+	-- The company magnet: it hums, pulls, is switched off, and a teaspoon comes late
+	do
+		before = #sounds
+		remote.OnClientEvent:Fire({ kind = "CompanyMagnet", what = "Cast", by = 2, at = own.Position, from = now(), when = now() + 1, level = 1, radius = 45 })
+		film(0.9)
+		parts = count("Part") + count("MeshPart")
+		check(`it hums with {parts} parts`, parts <= 80 and count("PointLight") <= 1 and table.find(sounds, "MgHum", before + 1) ~= nil)
+		remote.OnClientEvent:Fire({ kind = "CompanyMagnet", what = "Pull", by = 2, at = own.Position, when = now(), level = 1, loot = { { from = own.Position + V.new(20, 0, 0), to = own.Position, side = V.new(0, 0, 4), high = 3, at = now(), ends = now() + 0.8 } } })
+		film(0.8)
+		check("it pulls, and things stick to it", table.find(sounds, "MgPull", before + 1) ~= nil and table.find(sounds, "MgClank", before + 1) ~= nil)
+		film(1.4)
+		check("it is switched off", table.find(sounds, "MgOff", before + 1) ~= nil)
+		film(0.9)
+		check("one teaspoon comes late", table.find(sounds, "MgTing", before + 1) ~= nil)
+		film(0.8)
+		check("and then there is nothing left", #folders() == 0)
+	end
 	-- Ctrl+Z: the keys, the way, and back along it
 	do
 		local runner = ben.Character:FindFirstChild("HumanoidRootPart")

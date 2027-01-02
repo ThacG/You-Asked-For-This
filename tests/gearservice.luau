@@ -21,6 +21,7 @@ return function(theatre: any, Gear: any): string
 	local held, giants = {} :: { any }, true
 	local breached, inner, shelf = {} :: { any }, false, nil :: number?
 	local walled = {} :: { [any]: boolean? }
+	local knocked, chairs = {} :: { any }, nil :: { any }?
 	local called, trapped = {} :: { [any]: number }, false
 	here.stand(base .. "Services/CapsuleService.luau", { Threshold = CF.new(0, 0, 0), Contains = function(at)
 		return at.Z < 0
@@ -103,7 +104,12 @@ return function(theatre: any, Gear: any): string
 		return 1
 	end, Ahead = function(x, z, dx, dz, far) -- the wall at 100 is an inner one when a test says so
 		return if inner and z < 100 and z + dz * far >= 100 then { x = x, z = 100 } else nil
+	end, Knock = function(index, x, z)
+		table.insert(knocked, { index = index, x = x, z = z })
 	end, Near = function(_, z)
+		if chairs then
+			return chairs
+		end
 		return if shelf and math.abs(z - shelf) < 3 then { { index = 1, x = 0, z = shelf, w = 4, d = 1, h = 8, need = 3 } } else {}
 	end })
 	here.stand(base .. "Services/StorageService.luau", { Lying = function()
@@ -286,7 +292,7 @@ return function(theatre: any, Gear: any): string
 		Service.Use(ann, odd[1], odd[2], odd[3])
 	end
 	check("odd requests do nothing", ann:GetAttribute("Wrapped") == nil and #events(ann) == 0)
-	along[ann] = { Item1 = { id = "CompanyMagnet", grade = 1 } }
+	along[ann] = { Item1 = { id = "StaplerScroll", grade = 1 } }
 	use(ann, "Item1", ahead)
 	use(ann, "Item2", ahead)
 	check("what is not finished or not with them does nothing", #events(ann) == 0)
@@ -467,6 +473,48 @@ return function(theatre: any, Gear: any): string
 		along[ann] = before
 	end
 
+	-- The company magnet: loot and robots of one room come, what lies behind a wall stays
+	do
+		fresh()
+		along[ann] = { Item1 = { id = "CompanyMagnet", grade = 1 } }
+		here.now += 200
+		move(ann, 0, 60)
+		move(ben, 6, 48)
+		step(0.1)
+		loot[81], loot[82], loot[83] = { at = V.new(0, 0.5, 30) }, { at = V.new(20, 0.5, 60), heavy = true }, { at = V.new(0, 0.5, 112) }
+		loot[84], loot[85] = { at = V.new(-10, 0.5, 64) }, { at = V.new(0, 0.5, 8) }
+		local robot, pirate, hen = beast(-30, 60), beast(0, 34), beast(20, 50)
+		robot.name, pirate.name, hen.name = "Robot", "Pirate", "Zombie"
+		chairs = { { index = 4, x = 0, z = 70, w = 2, d = 2, h = 3, need = 1, kind = "Nothing", class = "Light" } }
+		use(ann, "Item1", ahead)
+		local hums = last(ben, "Cast")
+		check("everybody hears it hum", hums ~= nil and hums.radius == 45)
+		step(0.8)
+		check("nothing moves before it pulls", loot[81].at.Z == 30 and robot.model:GetPivot().Position.X == -30)
+		step(2)
+		local function gap(id: number): number
+			local way = loot[id].at - root(ann).Position
+			return math.sqrt(way.X ^ 2 + way.Z ^ 2)
+		end
+		check("loot lies round whoever called it", gap(81) < 9 and gap(84) < 9 and gap(81) > 3)
+		check("a piece for two comes half the way", math.abs(loot[82].at.X - 10) < 0.5)
+		check("behind a wall it stays", loot[83].at.Z == 112)
+		check("too far away it stays", loot[85].at.Z == 8)
+		check("a robot is dragged to the feet", robot.model:GetPivot().Position.X > -8 and robot.model:GetPivot().Position.X < -5)
+		check("a hook comes half the way", pirate.model:GetPivot().Position.Z > 42 and pirate.model:GetPivot().Position.Z < 46)
+		check("a zombie does not care", hen.model:GetPivot().Position.X == 20)
+		local told: any, bounced: any = nil, nil
+		for _, event in events(ben) do
+			told = if event.what == "Pull" then event else told
+			bounced = if event.what == "Bounce" then event else bounced
+		end
+		check("every screen knows what flies", told and #told.loot == 3)
+		check("a helmet is made of steel", bounced ~= nil and bounced.who == 2)
+		check("furniture without iron stays", #knocked == 0)
+		check("loud", #noises > 0)
+		chairs = nil
+		loot[81], loot[82], loot[83], loot[84], loot[85] = nil, nil, nil, nil, nil
+	end
 	-- Ctrl+Z ------------------------------------------------------------------------------------------------------------------------------
 	do
 		local UNDO = { Skill1 = { id = "CtrlZ", grade = 1 } }

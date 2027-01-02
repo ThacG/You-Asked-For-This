@@ -77,6 +77,10 @@
    1280,
    720
   ],
+  "Concept_Effect_GearMagnet_A.png": [
+   1280,
+   720
+  ],
   "Concept_Effect_GearEspresso_A.png": [
    1280,
    720
@@ -2106,6 +2110,136 @@
    "turn": 20,
    "hangs": true,
    "picture": "Concept_Effect_GearUndo_A.png"
+  },
+  "GearMagnet": {
+   "class": "hero",
+   "most": 12000,
+   "px": [
+    465,
+    235,
+    805,
+    440
+   ],
+   "turn": -20,
+   "hangs": true,
+   "picture": "Concept_Effect_GearMagnet_A.png"
+  },
+  "GearMagnetArch": {
+   "class": "normal",
+   "most": 4000,
+   "px": [
+    270,
+    0,
+    520,
+    250
+   ],
+   "turn": 0,
+   "hangs": true,
+   "picture": "Concept_Effect_GearMagnet_A.png"
+  },
+  "GearMagnetLobe": {
+   "class": "normal",
+   "most": 4000,
+   "px": [
+    640,
+    0,
+    1000,
+    240
+   ],
+   "turn": 0,
+   "hangs": true,
+   "picture": "Concept_Effect_GearMagnet_A.png"
+  },
+  "GearMagnetFurrow": {
+   "class": "small",
+   "most": 3000,
+   "px": [
+    250,
+    450,
+    480,
+    590
+   ],
+   "turn": 20,
+   "hangs": true,
+   "picture": "Concept_Effect_GearMagnet_A.png"
+  },
+  "GearMagnetTuft": {
+   "class": "small",
+   "most": 3000,
+   "px": [
+    440,
+    165,
+    560,
+    260
+   ],
+   "turn": 20,
+   "hangs": true,
+   "picture": "Concept_Effect_GearMagnet_A.png"
+  },
+  "GearMagnetTail": {
+   "class": "small",
+   "most": 1500,
+   "px": [
+    85,
+    95,
+    200,
+    185
+   ],
+   "turn": 60,
+   "hangs": true,
+   "picture": "Concept_Effect_GearMagnet_A.png"
+  },
+  "GearMagnetSpoon": {
+   "class": "small",
+   "most": 800,
+   "px": [
+    1040,
+    630,
+    1125,
+    670
+   ],
+   "turn": 20,
+   "hangs": true,
+   "picture": "Concept_Effect_GearMagnet_A.png"
+  },
+  "GearMagnetFork": {
+   "class": "small",
+   "most": 800,
+   "px": [
+    220,
+    325,
+    295,
+    385
+   ],
+   "turn": 20,
+   "hangs": true,
+   "picture": "Concept_Effect_GearMagnet_A.png"
+  },
+  "GearMagnetPan": {
+   "class": "small",
+   "most": 1500,
+   "px": [
+    235,
+    250,
+    355,
+    320
+   ],
+   "turn": 20,
+   "hangs": true,
+   "picture": "Concept_Effect_GearMagnet_A.png"
+  },
+  "GearMagnetCan": {
+   "class": "small",
+   "most": 800,
+   "px": [
+    1140,
+    255,
+    1195,
+    320
+   ],
+   "turn": 20,
+   "hangs": true,
+   "picture": "Concept_Effect_GearMagnet_A.png"
   }
  }
 }

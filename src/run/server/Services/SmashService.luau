@@ -640,12 +640,12 @@ function SmashService.Mow(x: number, z: number, radius: number): number
 end
 
 -- Whole things within this distance of a spot, and what they are. Nothing right at the capsule.
-function SmashService.Near(x: number, z: number, reach: number): { { index: number, x: number, z: number, w: number, d: number, h: number, need: number } }
+function SmashService.Near(x: number, z: number, reach: number): { { index: number, x: number, z: number, w: number, d: number, h: number, need: number, kind: string, class: string } }
 	local list = {}
 	for _, index in if scene then Smash.touching(scene.state, x, z, reach) else {} do
 		local thing = (scene :: Scene).state.plan.things[index]
 		if Smash.class((scene :: Scene).state, index) ~= "Fixed" and math.sqrt(thing.x ^ 2 + thing.z ^ 2) > Smash.Keep then
-			table.insert(list, { index = index, x = thing.x, z = thing.z, w = thing.w, d = thing.d, h = thing.h, need = Smash.need(thing.kind) })
+			table.insert(list, { index = index, x = thing.x, z = thing.z, w = thing.w, d = thing.d, h = thing.h, need = Smash.need(thing.kind), kind = thing.kind, class = Smash.class((scene :: Scene).state, index) })
 		end
 	end
 	return list

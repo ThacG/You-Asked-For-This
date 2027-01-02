@@ -4895,6 +4895,321 @@
      "stamp": "f33791c4497c"
     }
    ]
+  },
+  "GearMagnet": {
+   "picture": "Concept_Effect_GearMagnet_A.png",
+   "class": "hero",
+   "most": 12000,
+   "turn": -20,
+   "hangs": true,
+   "box": [
+    0.36328,
+    0.32639,
+    0.62891,
+    0.61111
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.2,
+      "match": 9.1,
+      "detail": 8.9,
+      "surface": 9.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "The chips in the paint are all of one size"
+     ],
+     "stamp": "9686f2dde080"
+    }
+   ]
+  },
+  "GearMagnetArch": {
+   "picture": "Concept_Effect_GearMagnet_A.png",
+   "class": "normal",
+   "most": 4000,
+   "turn": 0,
+   "hangs": true,
+   "box": [
+    0.21094,
+    0.0,
+    0.40625,
+    0.34722
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.8,
+      "match": 9.0,
+      "detail": 9.0,
+      "surface": 8.9,
+      "clean": 8.8
+     },
+     "faults": [
+      "From far away a little like a palm leaf"
+     ],
+     "stamp": "63b17839d197"
+    }
+   ]
+  },
+  "GearMagnetLobe": {
+   "picture": "Concept_Effect_GearMagnet_A.png",
+   "class": "normal",
+   "most": 4000,
+   "turn": 0,
+   "hangs": true,
+   "box": [
+    0.5,
+    0.0,
+    0.78125,
+    0.33333
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.8,
+      "match": 9.0,
+      "detail": 9.0,
+      "surface": 8.9,
+      "clean": 8.8
+     },
+     "faults": [
+      "The inner side is darker than in the picture"
+     ],
+     "stamp": "a3f0d1641744"
+    }
+   ]
+  },
+  "GearMagnetFurrow": {
+   "picture": "Concept_Effect_GearMagnet_A.png",
+   "class": "small",
+   "most": 3000,
+   "turn": 20,
+   "hangs": true,
+   "box": [
+    0.19531,
+    0.625,
+    0.375,
+    0.81944
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 9.0,
+      "detail": 8.9,
+      "surface": 8.8,
+      "clean": 8.8
+     },
+     "faults": [
+      "All bristles have nearly the same length"
+     ],
+     "stamp": "06a6245af386"
+    }
+   ]
+  },
+  "GearMagnetTuft": {
+   "picture": "Concept_Effect_GearMagnet_A.png",
+   "class": "small",
+   "most": 3000,
+   "turn": 20,
+   "hangs": true,
+   "box": [
+    0.34375,
+    0.22917,
+    0.4375,
+    0.36111
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.7,
+      "match": 8.8,
+      "detail": 8.8,
+      "surface": 8.8,
+      "clean": 8.8
+     },
+     "faults": [
+      "Mostly hidden under the lines"
+     ],
+     "stamp": "a81821ecebcc"
+    }
+   ]
+  },
+  "GearMagnetTail": {
+   "picture": "Concept_Effect_GearMagnet_A.png",
+   "class": "small",
+   "most": 1500,
+   "turn": 60,
+   "hangs": true,
+   "box": [
+    0.06641,
+    0.13194,
+    0.15625,
+    0.25694
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.7,
+      "match": 8.8,
+      "detail": 8.7,
+      "surface": 8.7,
+      "clean": 8.8
+     },
+     "faults": [
+      "Few needles, seen close it is thin"
+     ],
+     "stamp": "9b44662f01dc"
+    }
+   ]
+  },
+  "GearMagnetSpoon": {
+   "picture": "Concept_Effect_GearMagnet_A.png",
+   "class": "small",
+   "most": 800,
+   "turn": 20,
+   "hangs": true,
+   "box": [
+    0.8125,
+    0.875,
+    0.87891,
+    0.93056
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.8,
+      "detail": 8.5,
+      "surface": 8.8,
+      "clean": 8.9
+     },
+     "faults": [
+      "Plain handle"
+     ],
+     "stamp": "02093d04a0aa"
+    },
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.8,
+      "detail": 8.5,
+      "surface": 8.8,
+      "clean": 8.9
+     },
+     "faults": [
+      "Plain handle"
+     ],
+     "stamp": "aba44ec2533d"
+    }
+   ]
+  },
+  "GearMagnetFork": {
+   "picture": "Concept_Effect_GearMagnet_A.png",
+   "class": "small",
+   "most": 800,
+   "turn": 20,
+   "hangs": true,
+   "box": [
+    0.17188,
+    0.45139,
+    0.23047,
+    0.53472
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.1,
+      "match": 8.9,
+      "detail": 8.6,
+      "surface": 8.8,
+      "clean": 8.9
+     },
+     "faults": [
+      "Plain handle"
+     ],
+     "stamp": "988b4e885eb8"
+    }
+   ]
+  },
+  "GearMagnetPan": {
+   "picture": "Concept_Effect_GearMagnet_A.png",
+   "class": "small",
+   "most": 1500,
+   "turn": 20,
+   "hangs": true,
+   "box": [
+    0.18359,
+    0.34722,
+    0.27734,
+    0.44444
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.9,
+      "detail": 8.7,
+      "surface": 8.8,
+      "clean": 8.8
+     },
+     "faults": [
+      "The lid has no rim of its own"
+     ],
+     "stamp": "643ac4746211"
+    }
+   ]
+  },
+  "GearMagnetCan": {
+   "picture": "Concept_Effect_GearMagnet_A.png",
+   "class": "small",
+   "most": 800,
+   "turn": 20,
+   "hangs": true,
+   "box": [
+    0.89062,
+    0.35417,
+    0.93359,
+    0.44444
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.9,
+      "detail": 8.7,
+      "surface": 8.8,
+      "clean": 8.8
+     },
+     "faults": [
+      "No label"
+     ],
+     "stamp": "20e93fcdb686"
+    }
+   ]
   }
  }
 }

@@ -239,6 +239,25 @@ function Rules.beside(from: Vector3, to: Vector3, feet: Vector3): (number, numbe
 	return (way - go.Unit * along).Magnitude, feet.Y - (from.Y + (to.Y - from.Y) * share), share
 end
 
+-- Spots round somebody for things that come to them: eight to a ring, each a little farther on than the last. ok: gives the ground of a spot, or
+-- nothing when it will not do. n: how many lie there already.
+function Rules.ring(feet: Vector3, n: number, ok: (Vector3) -> Vector3?): Vector3?
+	for try = 0, 5 do
+		local turn, far = n * 2.39996 + try * 1.1, 4.6 + (n // 8) * 2.3 + (try % 2) * 0.8
+		local spot = ok(feet + Vector3.new(math.sin(turn) * far, 0, math.cos(turn) * far))
+		if spot then
+			return spot
+		end
+	end
+	return nil
+end
+
+-- Where something is that a magnet pulls, t from 0 to 1: it comes loose slowly and arrives fast, and bulges to one side as iron filings do.
+function Rules.pulled(from: Vector3, to: Vector3, side: Vector3, high: number, t: number): Vector3
+	local u = t ^ 1.7
+	return from:Lerp(to, u) + side * math.sin(u * math.pi) + Vector3.yAxis * high * 4 * u * (1 - u)
+end
+
 -- Is this person inside a paper storm right now? Then nothing that hunts sees them.
 function Rules.papered(player: Player, clock: number): boolean
 	local from, till = player:GetAttribute("PaperFrom") :: number?, player:GetAttribute("PaperUntil") :: number?

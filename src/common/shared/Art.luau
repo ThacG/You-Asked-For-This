@@ -57,6 +57,7 @@ local UNTIL = {
 	SpIn = "PassageWhoosh", SpHit = "GateBonk", SpSlabs = "HouseTear", SpSign = "StSlam", SpSink = "CeilingCreak", SpThud = "LootThud",
 	SkRoll = "ScrollPaper1", SkPull = "PassageWhoosh", SkHit = "GateBonk", SkTunnel = "TornadoFling", SkPlough = "HouseTear", SkSky = "MirrorTurn",
 	GuDing = "SurpriseChime", GuBump = "GateBonk", GuBurst = "TornadoFling", GuStop = "StSlam", GuMusic = "SurpriseChime", GuDown = "StatueScrape", GuTile = "LootThud",
+	MgPop = "ClownPop", MgHum = "MirrorTurn", MgPull = "TornadoFling", MgClank = "SmashCans", MgDrop = "SmashCans", MgOff = "SwitchOn", MgTing = "OfferChime", MgDrag = "StatueScrape",
 	CzKeys = "SwClick", CzTrail = "PageFlip1", CzSnap = "PassageWhoosh", CzIn = "ScrollPaper1", CzMint = "OfferChime", CzCrumple = "PageFlip3",
 	NoSlap = "SlimeSquish", NoPeel = "PageFlip3", NoFold = "ScrollPaper1", NoRip = "ErrorRip", NoLand = "LootThud", NoFall = "PageFlip2",
 	EsGulp = "SnakeGulp", EsGo = "TornadoFling", EsSteam = "FuseHiss", EsStep = "SlimeSquish", EsDry = "PageFlip2", EsYawn = "ProblemYawn", EsPop = "OrbPop",
