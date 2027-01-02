@@ -219,11 +219,11 @@ return function(_: any, Field: any, theatre: any): string
 				end
 				return best
 			end
-			check(now_("no arrow without a hunter"), lowest("FFC933").Position.Y < -400)
+			check(now_("no arrow without a hunter"), lowest("D9941E").Position.Y < -400)
 			note:SetAttribute("Points", V.new(1, 0, 0))
 			pass(0.1)
-			local arrow = lowest("FFC933")
-			check(now_("the arrow points where the meerkats point"), arrow.Position.Y > 8 and math.abs(arrow.CFrame.LookVector.X) > 0.99)
+			local arrow = lowest("D9941E")
+			check(now_("the arrow points where the meerkats point"), arrow.Position.Y > 8 and math.abs(arrow.CFrame.LookVector.X) > 0.65) -- one of the bars of its tip
 			note:SetAttribute("Points", nil)
 
 			-- Penguins march where the server keeps hunters away.

@@ -291,11 +291,16 @@ local function animals(one: Yard)
 		for i = 1, 5 do
 			add({ model("ZooMeerkat") }, (i - 3) * 2.3, 28 - (i % 2) * 2.4, 6.5, 0)
 		end
-		local pointer = Props.plain(Vector3.new(1.2, 1.2, 9), YELLOW, Enum.PartType.Block) -- colour, shape and five meerkats say the same
-		pointer.Material = Enum.Material.Neon
-		local tip = Props.plain(Vector3.new(1.2, 3.4, 3.4), YELLOW, Enum.PartType.Block)
-		tip.Material = Enum.Material.Neon
-		table.insert(one.more, { pieces = { { part = pointer, at = CFrame.identity }, { part = tip, at = CFrame.new(0, 0, 5) * CFrame.Angles(math.pi / 4, 0, 0) } }, scale = 1 })
+		local pieces = {} -- an arrow with a dark rim. Colour, shape and five meerkats say the same
+		for _, rim in { true, false } do
+			local more = if rim then 0.5 else 0
+			for _, bar in { { 7, CFrame.new(0, 0, -0.5) }, { 5.4, CFrame.new(1.6, 0, 2.4) * CFrame.Angles(0, -math.pi / 4, 0) }, { 5.4, CFrame.new(-1.6, 0, 2.4) * CFrame.Angles(0, math.pi / 4, 0) } } :: { { any } } do
+				local part = Props.plain(Vector3.new(1.3 + more, if rim then 0.7 else 1, bar[1] + more), if rim then Color3.fromHex("2A2320") else Color3.fromHex("D9941E"), Enum.PartType.Block)
+				part.Material = if rim then Enum.Material.SmoothPlastic else Enum.Material.Neon
+				table.insert(pieces, { part = part, at = bar[2] })
+			end
+		end
+		table.insert(one.more, { pieces = pieces, scale = 1 })
 	elseif kind == "Monkeys" then
 		table.insert(one.more, model("MonkeyTyre"))
 		for _, at in { { -7, 13, 0 }, { 6, 12, 0 }, { 9, 19, 0 }, { 3, 30, 18 } } do
@@ -387,7 +392,7 @@ local function graze(one: Yard, t: number, dt: number, calm: boolean)
 		local lift = if roar < 2.5 then math.sin(math.clamp(roar / 2.5, 0, 1) * math.pi) * 0.6 elseif calm then 0 else math.sin(t * 1.1) * 0.05
 		Props.put(one.more[1], within(yard, stand[2], stand[3], 0) * CFrame.new(4, 3, 3) * CFrame.Angles(-lift, 0, 0) * CFrame.new(0, -2.5, 1.5))
 	elseif kind == "Meerkats" then
-		Props.put(one.more[1], if points then CFrame.lookAlong(within(yard, 0, 28, 15).Position, -points) else nil)
+		Props.put(one.more[1], if points then CFrame.lookAlong(within(yard, 0, 28, 14.5 + (if calm then 0 else math.sin(t * 2.6) * 0.5)).Position, -points) * CFrame.Angles(0, 0, 0.5) else nil)
 	elseif kind == "Monkeys" then
 		local high = Zoo.Tyre.high + 9
 		local wide = if calm then 0 else math.sin(t * 1.5) * 0.16

@@ -21,6 +21,26 @@ function Body.near(player: Player, position: Vector3, reach: number): boolean
 	return root ~= nil and (root.Position - position).Magnitude <= reach
 end
 
+-- Their own device moves somebody again as soon as the seat lets go of them, and for a moment it still believes they are where the seat is.
+-- Measured in Studio: whoever is put somewhere else in the same step is back at the seat .2 seconds later. So this puts them there again.
+local function hold(character: Model, root: BasePart, from: Vector3)
+	local to = character:GetPivot()
+	if (to.Position - from).Magnitude < 4 then
+		return
+	end
+	for _ = 1, 6 do
+		task.wait(0.1)
+		local humanoid = character:FindFirstChildOfClass("Humanoid")
+		if not root.Parent or not humanoid or humanoid.SeatPart or humanoid.Health <= 0 then
+			return
+		end
+		local back = (root.Position - from).Magnitude
+		if back < 15 and back < (root.Position - to.Position).Magnitude then
+			character:PivotTo(to)
+		end
+	end
+end
+
 -- Call before moving a character by script. Whoever still sits is welded to the seat and would take it along.
 function Body.unseat(character: Model)
 	local humanoid = character:FindFirstChildOfClass("Humanoid")
@@ -28,6 +48,10 @@ function Body.unseat(character: Model)
 	local weld = seat and seat:FindFirstChild("SeatWeld")
 	if weld then
 		weld:Destroy()
+		local root = character:FindFirstChild("HumanoidRootPart") :: BasePart?
+		if root then
+			task.defer(hold, character, root, root.Position) -- by then it is where the caller wants it
+		end
 	end
 	if humanoid then
 		humanoid.Sit = false
