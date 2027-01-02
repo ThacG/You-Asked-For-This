@@ -631,7 +631,7 @@ end
 -- The camera tips a little with the ship. Never with reduced effects.
 local function tilt()
 	local camera = workspace.CurrentCamera
-	if not home or not camera or Ui.calm() then
+	if not home or not camera or camera.CameraType == Enum.CameraType.Scriptable or Ui.calm() then -- in a film nobody sets the camera back, the tilt would add up
 		return
 	end
 	local t = since()

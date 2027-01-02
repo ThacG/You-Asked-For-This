@@ -37,6 +37,7 @@ local Rooms = {}
 local DOCK = 26 -- walls around the capsule
 local FLOAT = 24 -- the lowest ceiling when a whole contract has low gravity: people jump 15 studs, see RunConfig.LowGravityJump
 local INK, PAPER, MINT = Color3.fromHex("2A2A22"), Color3.fromHex("F3EBC8"), Color3.fromHex("4FD6A0")
+local FLIGHTS = { Cavern = "Mine", Cruise = "Hotel", Airport = "Station", Pool = "Hospital" } :: { [string]: string } -- whose stairs a place uses, where it has none of its own
 local FRAME = Color3.fromHex("2F8F68") -- neon burns brighter than its colour
 local FONT = Font.new("rbxasset://fonts/families/BuilderSans.json", Enum.FontWeight.ExtraBold)
 local GONE = Color3.fromHex("17170F") -- a lamp nobody replaced
@@ -624,7 +625,7 @@ function Rooms.Build(threshold: CFrame, seed: number, options: Options?, id: str
 		for _, one in { { -18, from }, { 18, to } } do
 			ground(put("Floor", WIDE, 1, 4, 0, one[2] - 0.6, one[1], FLOOR))
 		end
-		local flight = `Flight{if id == "Cavern" then "Mine" else id}`
+		local flight = `Flight{FLIGHTS[id] or id}`
 		local ready = ShopDress.Has(flight)
 		local ramp = put("Ramp", WIDE, 1, math.sqrt(32 ^ 2 + (to - from) ^ 2) + 0.6, 0, (from + to) / 2, 0, if ready then EDGE else TRIM, { Transparency = if ready then 1 else 0, CastShadow = not ready })
 		ramp.CFrame *= if alongX then CFrame.Angles(-math.atan2(to - from, 32) * stair.dz, 0, 0) else CFrame.Angles(0, 0, -math.atan2(to - from, 32) * stair.dx)
@@ -914,7 +915,7 @@ function Rooms.Build(threshold: CFrame, seed: number, options: Options?, id: str
 				Great.Paint(shell, name, face * CFrame.new(0, 0, 0.25), random)
 			elseif name == "BrassWallLamp" then
 				ShopDress.Put(shell, name, face * CFrame.new(0, 0, 1.45), nil, true)
-				local bulb = block(shell, "Bulb", Vector3.new(0.9, 1.2, 0.9), at + into * 1.5 + Vector3.yAxis * 1.4, BULB, { Material = Enum.Material.Neon, CanCollide = false, CanQuery = false, CastShadow = false })
+				local bulb = block(shell, "Bulb", Vector3.one * 0.9, at + into * 2.2 + Vector3.yAxis * 0.45, BULB, { Shape = Enum.PartType.Ball, Material = Enum.Material.Neon, CanCollide = false, CanQuery = false, CastShadow = false })
 				local light = Instance.new("PointLight")
 				light.Range, light.Brightness, light.Color, light.Shadows, light.Parent = 22, 0.8, GLOW, false, bulb
 			elseif name == "FabricLamp" then

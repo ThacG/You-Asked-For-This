@@ -378,7 +378,7 @@ function ShipHall.Fit(folder: Instance, plan: any, homes: { Folder }, hall: any,
 			end
 		end
 		for _, side in { -1, 1 } do
-			lay("Rail", side * (half + 0.3), (hatch.from + hatch.to) / 2, Cruise.Lift / 2 + 1.6, Vector3.new(0.5, ShipHall.Rail, long), slope, BRASS, { Transparency = 0.35, CastShadow = false })
+			lay("Rail", side * (half + 0.3), (hatch.from + hatch.to) / 2, Cruise.Lift / 2 + 1.6, Vector3.new(0.5, ShipHall.Rail, long), slope, BRASS, { Transparency = if ShopDress.Has("ShipStairs") then 1 else 0.35, CastShadow = false })
 		end
 	end
 
