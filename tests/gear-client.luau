@@ -99,8 +99,10 @@ return function(theatre: any, Shop: any): string
 	local state = here.make("Configuration", "RunState", here.replicated)
 	local remote = here.make("RemoteEvent", "Gear", state)
 	local frames = {} :: { () -> () }
-	here.services.RunService.BindToRenderStep = function(_, _, _, act)
+	local lift: any
+	here.services.RunService.BindToRenderStep = function(_, name, at, act)
 		table.insert(frames, act)
+		lift = if name == "GearLift" then { at = at, act = act } else lift
 	end
 	here.services.Debris = { AddItem = none }
 	local ground = here.make("Part", "Ground")
@@ -725,9 +727,10 @@ return function(theatre: any, Shop: any): string
 		local function ride(seconds: number)
 			for _ = 1, math.ceil(seconds * 20) do
 				film(0.05)
-				here.services.RunService.Heartbeat:Fire(0.05)
+				lift.act(0.05)
 			end
 		end
+		check("it lifts you before the camera looks at you", lift.at < here.Enum.RenderPriority.Camera.Value)
 		local foot_ = own.Position.Y
 		local mark = called(0.7, 3)
 		word("Cast", { when = now() + 0.7 })

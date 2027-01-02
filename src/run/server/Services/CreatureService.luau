@@ -139,6 +139,7 @@ local function makeBody(name: string, tall: number, scale: number): (Model, any)
 	body.Name, body.Size, body.Transparency = "Body", Vector3.new(3, HEIGHT * 2, 3), 1
 	body.Anchored, body.CanCollide, body.CanTouch, body.CanQuery, body.Massless, body.CastShadow = true, false, false, false, true, false
 	body.Parent, model.PrimaryPart = model, body
+	body:AddTag("Glide") -- it is moved in steps, by whoever moves it, and what hangs on it goes along
 	local bubble = Instance.new("BillboardGui")
 	bubble.Name, bubble.Size, bubble.StudsOffset, bubble.LightInfluence, bubble.Enabled = "Bubble", UDim2.fromScale(9, 1.7), Vector3.new(0, tall * scale, 0), 0, false
 	bubble.MaxDistance = RunConfig.LabelReach.Speech

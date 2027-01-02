@@ -452,6 +452,7 @@ local function blow(now: Job, clock: number)
 	local ground = now.map.place(Vector3.new(spot.X, 0, spot.Z)).Position
 	local floor = Floor.at(ground + Vector3.yAxis * 3)
 	part.Position = Vector3.new(ground.X, floor + 3, ground.Z)
+	part:AddTag("Glide")
 	part.Parent = now.map.folder
 	table.insert(now.bubbles, { part = part, x = spot.X, z = spot.Z, dx = math.sin(turn), dz = math.cos(turn), over = clock + rules.lives, high = 0, floor = floor })
 end
@@ -473,6 +474,7 @@ local function catch(now: Job, bubble: Bubble, clock: number)
 		local high = Problems.rise(headroom(player, root))
 		if high then
 			bubble.player, bubble.over, bubble.high = player, clock + rules.lifts, high
+			bubble.part:SetAttribute("Around", player.UserId) -- screens keep it round them, see GlideController
 			local way = now.map.place(Vector3.new(bubble.x + bubble.dx, 0, bubble.z + bubble.dz)).Position - now.map.place(Vector3.new(bubble.x, 0, bubble.z)).Position
 			player:SetAttribute("BubbleHigh", root.Position.Y + high)
 			player:SetAttribute("BubbleWay", way * rules.drift)

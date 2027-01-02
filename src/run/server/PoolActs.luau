@@ -921,6 +921,7 @@ return function(tools: any): { [string]: any }
 		local ring = part(state.home, "PoolKey", Vector3.new(4, 1, 4), CFrame.new(world(x, -Pool.Top, z)), Color3.fromHex("D2564C"))
 		ring.Transparency = 1
 		CollectionService:AddTag(ring, "PoolRing")
+		ring:AddTag("Glide")
 		local act, row = Finds.Acts.Keyring, Finds.Rows.LostKey
 		local reach = prompt(ring, ring.Position + Vector3.yAxis, row.name, act.action, act.hold, 8)
 		state.key = { part = ring, x = x, z = z, met = false }
@@ -1097,6 +1098,7 @@ return function(tools: any): { [string]: any }
 				local ring = part(state.home, "PoolRingGold", Vector3.new(5, 1.4, 5), CFrame.new(world(b.x, -Pool.Top, b.z + 3)), Color3.fromHex("F2C02E"))
 				ring.Transparency = 1
 				CollectionService:AddTag(ring, "PoolRing")
+				ring:AddTag("Glide")
 				state.ring = ring
 			end
 		end

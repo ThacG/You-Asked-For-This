@@ -20,6 +20,7 @@ return function(theatre: any): string
 	end
 	local door, still = here.make("Part", "Door", here.workspace), here.make("Part", "Still", here.workspace)
 	door.CFrame, still.CFrame = CF.new(0, 5, 0), CF.new(50, 5, 0)
+	door.Anchored, still.Anchored = true, true -- what stands on its own feet is left alone, see the suite carried
 	here.tag(door, "Glide")
 	here.tag(still, "Glide")
 	here.load("src/run/client/Controllers/GlideController.luau").Start()

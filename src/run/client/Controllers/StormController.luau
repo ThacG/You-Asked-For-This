@@ -245,7 +245,7 @@ local function draw(storm: Storm, dt: number)
 		return
 	end
 	local foot = storm.body.Position - Vector3.yAxis * 1.5
-	storm.eye = if (foot - storm.eye).Magnitude > 40 then foot else storm.eye:Lerp(foot, 1 - math.exp(-9 * dt))
+	storm.eye = if (foot - storm.eye).Magnitude > 40 then foot else storm.eye:Lerp(foot, 1 - math.exp(-16 * dt))
 	local eye, away = storm.eye, ((workspace.CurrentCamera.CFrame.Position - storm.eye) * FLAT).Magnitude
 	local down, calm = storm.model:GetAttribute("DownUntil") ~= nil, Ui.calm()
 	local near = math.clamp(1 - away / 220, 0, 1)
@@ -464,7 +464,7 @@ function StormController.Start()
 		map(item)
 	end
 	RunService.Stepped:Connect(pose)
-	RunService.PreRender:Connect(function(dt)
+	RunService:BindToRenderStep("Storms", Enum.RenderPriority.Camera.Value - 5, function(dt) -- whoever it whirls is there before the camera looks at them
 		for model, storm in storms do
 			if model:IsDescendantOf(workspace) and storm.body.Parent then
 				draw(storm, dt)

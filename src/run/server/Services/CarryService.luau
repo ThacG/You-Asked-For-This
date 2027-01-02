@@ -107,6 +107,7 @@ function CarryService.Down(player: Player, at: CFrame)
 		end
 	end
 	root.RootPriority = -10
+	root:AddTag("Glide") -- belts, rivers and rising lava move whoever lies there in steps
 	local prompt = Instance.new("ProximityPrompt")
 	prompt.Name, prompt.ObjectText, prompt.ActionText = "Carry", player.DisplayName, "Carry"
 	prompt.HoldDuration, prompt.MaxActivationDistance, prompt.RequiresLineOfSight = 0.5, 8, false
@@ -134,6 +135,7 @@ function CarryService.Clear(player: Player)
 	local one = fallen[player]
 	if one then
 		release(one)
+		one.root:RemoveTag("Glide")
 		one.prompt:Destroy()
 		fallen[player] = nil
 	end

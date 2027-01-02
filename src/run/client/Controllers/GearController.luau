@@ -685,7 +685,7 @@ function GearController.Start()
 	RunService.Heartbeat:Connect(blow)
 	RunService.Heartbeat:Connect(charging)
 	RunService.Heartbeat:Connect(ride)
-	RunService.Heartbeat:Connect(lift)
+	RunService:BindToRenderStep("GearLift", Enum.RenderPriority.Camera.Value - 5, lift) -- the body goes up in the same frame as the platform under it, and before the camera
 	local remote = ReplicatedStorage:WaitForChild("RunState"):WaitForChild("Gear") :: RemoteEvent
 	remote.OnClientEvent:Connect(hear)
 	task.spawn(GearShow.Start)

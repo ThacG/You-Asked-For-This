@@ -268,7 +268,7 @@ local function blue(list: { { part: BasePart, at: CFrame } })
 	end
 end
 
-local function creatures(time: number)
+local function creatures(time: number, dt: number)
 	for _, who in Players:GetPlayers() do
 		local root = who.Character and who.Character:FindFirstChild("HumanoidRootPart") :: BasePart?
 		local rides = map ~= nil and root ~= nil and who:GetAttribute("Turtle") ~= nil
@@ -310,7 +310,7 @@ local function creatures(time: number)
 		pearl.CFrame = CFrame.new(part.Position + Vector3.yAxis * 3.2)
 		local lid = lids[part]
 		if lid then
-			local up = lid.up + ((if what == "Shut" then 0 else 0.75) - lid.up) * 0.12
+			local up = lid.up + ((if what == "Shut" then 0 else 0.75) - lid.up) * (1 - math.exp(-7.7 * dt))
 			if math.abs(up - lid.up) > 0.0005 then
 				lid.up = up
 				lid.part.CFrame = lid.foot * HINGE * CFrame.Angles(up, 0, 0) * HINGE:Inverse() * lid.centre
@@ -396,7 +396,7 @@ local function enter(new: Instance)
 	swarm()
 end
 
-local function frame()
+local function frame(dt: number)
 	if not map then
 		return
 	end
@@ -404,7 +404,7 @@ local function frame()
 	read()
 	water(eye, time)
 	light(eye, time)
-	creatures(time)
+	creatures(time, dt)
 	breathe()
 end
 

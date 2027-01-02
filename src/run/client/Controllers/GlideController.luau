@@ -1,79 +1,115 @@
 --!strict
--- What the server moves a little at a time glides on your screen: the doors of the capsule, platforms that sink, moving walls of the story.
--- The server writes 15 to 30 positions a second, and a part jumps from one to the next. Here every tagged part is drawn between the last
--- positions that arrived, a moment late. Both ends stay exactly what the server said. Tag a part with "Glide" and it is smooth.
--- What everybody can work out from a rule, such as a ride, does not belong here: its controller places it itself before the camera moves.
+-- What the server moves a little at a time glides on your screen: the doors of the capsule, platforms that sink, monsters, moving walls of the story.
+-- The server writes 10 to 30 positions a second, and a part jumps from one to the next. Here every part with the tag "Glide" is drawn between
+-- the last positions that arrived, a moment late, see Steps. Both ends stay exactly what the server said. Tag a part with "Glide" and it is smooth.
+-- A part with the tag "Trip" has a way that is known from its first moment, so it is drawn exactly where it is right now, see Trip.
+-- With the attribute Around, a UserId, a part is where that person is: a soap bubble with somebody in it.
+-- What follows a rule of its own, such as a ride, does not belong here: its controller places it itself before the camera moves.
 local CollectionService = game:GetService("CollectionService")
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 
-local LATE = 0.09 -- seconds behind the server. two or three positions have arrived by then
-local JUMP = 14 -- studs. whoever moves that far at once is meant to be there at once
-local KEPT = 8 -- positions of one part
+local Steps = require(script.Parent.Parent:WaitForChild("Steps")) :: any
+local Trip = require(ReplicatedStorage:WaitForChild("Run"):WaitForChild("Trip")) :: any
 
-type Word = { at: number, cframe: CFrame }
-type One = { part: BasePart, words: { Word }, shown: CFrame }
+type One = { track: any, shown: CFrame }
 
 local GlideController = {}
 local all: { [BasePart]: One } = {}
+local trips: { [BasePart]: boolean } = {}
 
--- Where it is drawn at that moment, between the words before and after it.
-function GlideController.between(words: { { at: number, cframe: CFrame } }, moment: number): CFrame
+-- It is no longer moved from here. What the server said last counts, not how far the picture had got.
+local function let(part: BasePart, one: One)
+	local words = one.track.words
 	local last = words[#words]
-	if moment >= last.at then
-		return last.cframe
+	if last and part.CFrame == one.shown and (part.Anchored or part.AssemblyRootPart == part) then
+		part.CFrame = last.cframe
 	end
-	for i = #words - 1, 1, -1 do
-		local a, b = words[i], words[i + 1]
-		if moment >= a.at then
-			return a.cframe:Lerp(b.cframe, (moment - a.at) / math.max(b.at - a.at, 1e-4))
+	Steps.forget(one.track, part.CFrame)
+	one.shown = part.CFrame
+end
+
+local function glide(part: BasePart, one: One, now: number)
+	if not part.Anchored then -- in somebody's arms, or on its own feet
+		if #one.track.words > 0 then
+			let(part, one)
 		end
+		one.shown = part.CFrame
+		return
 	end
-	return words[1].cframe
+	local around = part:GetAttribute("Around")
+	local who = if type(around) == "number" then Players:GetPlayerByUserId(around) else nil
+	local root = who and who.Character and who.Character.PrimaryPart
+	if root then
+		Steps.forget(one.track, root.CFrame)
+		part.CFrame = part.CFrame.Rotation + root.Position
+		one.shown = part.CFrame
+		return
+	end
+	local said = part.CFrame
+	if said ~= one.shown then -- not from here, so the server has spoken
+		Steps.hear(one.track, said, one.shown, now)
+	end
+	local at = Steps.at(one.track, now)
+	if at and said ~= at then
+		part.CFrame = at
+	end
+	one.shown = part.CFrame
 end
 
 local function step()
-	local now = os.clock()
+	local now, clock = os.clock(), workspace:GetServerTimeNow()
 	for part, one in all do
-		local words = one.words
-		local said = part.CFrame
-		if said ~= one.shown then -- not from here, so the server has spoken
-			if (said.Position - one.shown.Position).Magnitude > JUMP then
-				table.clear(words)
-			elseif #words == 0 then
-				table.insert(words, { at = now - LATE, cframe = one.shown })
+		if not trips[part] then
+			glide(part, one, now)
+		end
+	end
+	for part in trips do
+		local who = if part.Name == "HumanoidRootPart" then Players:GetPlayerFromCharacter(part.Parent :: any) else nil
+		if part.Anchored and not (who and who:GetAttribute("LunchBy")) then -- time stands still for somebody in a lunch break
+			local at = Trip.of(part, clock)
+			if at and part.CFrame ~= at then
+				part.CFrame = at
 			end
-			table.insert(words, { at = now, cframe = said })
-			if #words > KEPT then
-				table.remove(words, 1)
-			end
 		end
-		if #words == 0 then
-			continue
+		local one = all[part]
+		if one then
+			Steps.forget(one.track, part.CFrame)
+			one.shown = part.CFrame
 		end
-		local at = GlideController.between(words, now - LATE)
-		if part.CFrame ~= at then
-			part.CFrame = at
+	end
+end
+
+local function tagged(tag: string, come: (BasePart) -> (), go: (BasePart) -> ())
+	CollectionService:GetInstanceAddedSignal(tag):Connect(function(item)
+		if item:IsA("BasePart") then
+			come(item)
 		end
-		one.shown = part.CFrame
-		if now - LATE >= words[#words].at then -- it rests
-			table.clear(words)
+	end)
+	CollectionService:GetInstanceRemovedSignal(tag):Connect(go :: any)
+	for _, item in CollectionService:GetTagged(tag) do
+		if item:IsA("BasePart") then
+			come(item)
 		end
 	end
 end
 
 function GlideController.Start()
-	local function meet(item: Instance)
-		if item:IsA("BasePart") and not all[item] then
-			all[item] = { part = item, words = {}, shown = item.CFrame }
+	tagged("Glide", function(part)
+		all[part] = all[part] or { track = Steps.new(part.CFrame, os.clock()), shown = part.CFrame }
+	end, function(part)
+		local one = all[part]
+		all[part] = nil
+		if one and part:IsDescendantOf(workspace) then
+			let(part, one)
 		end
-	end
-	CollectionService:GetInstanceAddedSignal("Glide"):Connect(meet)
-	CollectionService:GetInstanceRemovedSignal("Glide"):Connect(function(item)
-		all[item :: any] = nil
 	end)
-	for _, item in CollectionService:GetTagged("Glide") do
-		meet(item)
-	end
+	tagged(Trip.Tag, function(part)
+		trips[part] = true
+	end, function(part)
+		trips[part] = nil
+	end)
 	RunService:BindToRenderStep("Glide", Enum.RenderPriority.Camera.Value - 6, step) -- before whoever rides on it, and before the camera
 	RunService.Stepped:Connect(step) -- and before physics, so that nobody stands on a place it has already left
 end

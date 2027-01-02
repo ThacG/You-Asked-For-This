@@ -290,6 +290,36 @@ return function(maze: any, Halls: any, Furniture: any, Gadgets: any, seeds: numb
 		check("a new round starts with a bell that works", #wards == 1)
 		Acts.unload()
 		check("unload leaves nothing behind", #wards == 0 and smash.Broke == nil and smash.Landed == nil)
+		-- The grip bar of the station pulls in steps. Every screen can draw the way in between, and nothing stays behind.
+		do
+			local Trip, station = here.load("src/run/shared/Trip.luau"), Halls.List.Station
+			hall.row, hall.way = station, V.new(0, 0, 1)
+			local rooms = here.make("Model", "Room", folder)
+			rooms:SetAttribute("Gravity", "Off")
+			map.rooms = { [2] = rooms }
+			Acts.load(map, tools)
+			Acts.open(400)
+			for round = 1, 2 do
+				local starts = 400 + round * 10
+				root.Anchored, root.CFrame = false, CF.new(24, 5, 9.6)
+				Acts.step(starts)
+				for _, bar in folder:GetChildren() do
+					if bar.Name == "GripBar" and bar.Position.X == 24 and bar.Position.Y == 5 then
+						bar:GetChildren()[1].Triggered:Fire(player)
+					end
+				end
+				check("the bar pulls", root.Anchored == true and root:HasTag("Trip"))
+				for part = 1, 5 do
+					local t = starts + station.pull * part / 6
+					Acts.step(t)
+					local drawn = Trip.of(root, t)
+					check("every screen can draw the pull", drawn ~= nil and (drawn.Position - root.CFrame.Position).Magnitude < 0.01)
+				end
+				Acts.step(starts + station.pull + 0.1)
+				check("and lets go again", root.Anchored == false and root:GetAttribute("Trip") == nil and not root:HasTag("Trip"))
+			end
+			Acts.unload()
+		end
 		check(`no errors: {here.errors[1]}`, #here.errors == 0)
 	end
 

@@ -11,6 +11,7 @@ local SmashService = require(script.Parent.Services.SmashService)
 local StateService = require(script.Parent.Services.StateService)
 local StorageService = require(script.Parent.Services.StorageService)
 local Treasures = require(ReplicatedStorage.Run.Treasures)
+local Trip = require(ReplicatedStorage.Run.Trip)
 local Grid = require(script.Parent.Creatures.Grid)
 local Stop = require(script.Parent.LunchClock)
 local Meets = require(ReplicatedStorage.Run.Meets)
@@ -310,9 +311,17 @@ return function(tools: any): { [string]: any }
 		local t = math.clamp((now.now - lift.since) / Volcano.Lift, 0, 1)
 		local x, z = way.x + (way.topX - way.x) * t, way.z + (way.topZ - way.z) * t
 		local up = Volcano.floor(4) * (1 - t) + 0.5
+		local first, moved = not lift.basket:GetAttribute("Trip"), level(now, x, z, up) - ground(now, way.x, way.z, 0.5)
+		local goes = level(now, way.topX, way.topZ, 0.5) - level(now, way.x, way.z, Volcano.floor(4) + 0.5)
+		local function trip(part: BasePart, from: CFrame) -- so that every screen draws the steps in between
+			if first then
+				Trip.start(part, from, from + goes, lift.since, Volcano.Lift)
+			end
+		end
+		trip(lift.basket, CFrame.new(ground(now, way.x, way.z, 0.5) + state.off))
 		lift.basket.CFrame = CFrame.new(level(now, x, z, up) + state.off)
-		local moved = lift.basket.Position - state.off - ground(now, way.x, way.z, 0.5)
 		for part, home in state.cage do
+			trip(part, home)
 			part.CFrame = home + moved
 		end
 		for i, player in lift.riders do
@@ -320,8 +329,10 @@ return function(tools: any): { [string]: any }
 			local character = player.Character
 			if root and humanoid and character then
 				character:PivotTo(CFrame.new(level(now, x + (i - 1.5) * 2.4, z, up + humanoid.HipHeight + root.Size.Y / 2 + 0.3) + state.off))
+				trip(root, CFrame.new(level(now, way.x + (i - 1.5) * 2.4, way.z, Volcano.floor(4) + 0.5 + humanoid.HipHeight + root.Size.Y / 2 + 0.3) + state.off))
 				root.Anchored = t < 1
 				if t >= 1 then
+					Trip.stop(root)
 					put(now, player, x + (i - 1.5) * 4, z + 6)
 				end
 			end
@@ -333,8 +344,10 @@ return function(tools: any): { [string]: any }
 			end
 		end
 		if t >= 1 then
+			Trip.stop(lift.basket)
 			lift.basket.CFrame = CFrame.new(ground(now, way.x, way.z, 0.5) + state.off)
 			for part, home in state.cage do
+				Trip.stop(part)
 				part.CFrame = home
 			end
 			state.lift = nil
@@ -603,6 +616,7 @@ return function(tools: any): { [string]: any }
 				for _, player in if state.lift then state.lift.riders else {} do
 					local root = Body.root(player)
 					if root then
+						Trip.stop(root)
 						root.Anchored = false
 					end
 				end

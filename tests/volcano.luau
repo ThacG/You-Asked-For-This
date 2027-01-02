@@ -258,11 +258,26 @@ return function(run: any, server: any, Field: any, theatre: any): string
 		return -at.X, at.Z
 	end
 	local clock = 0
+	local Trip, rode, off = here.load("src/run/shared/Trip.luau"), 0, 0 -- what the screens draw in between has to be where the server is
+	local function rides()
+		local list = folder:GetDescendants()
+		for _, player in here.players:GetChildren() do
+			table.insert(list, player.Character.PrimaryPart)
+		end
+		for _, part in list do
+			local at = Trip.of(part, now.now)
+			if at then
+				rode += 1
+				off = math.max(off, (at.Position - part.CFrame.Position).Magnitude)
+			end
+		end
+	end
 	local function pass(seconds: number)
 		for _ = 1, math.floor(seconds * 10 + 0.5) do
 			clock += 0.1
 			here.now, now.now = clock, clock
 			act.step(now, clock)
+			rides()
 		end
 	end
 	local low, top = crew(1, 0, 290), crew(2, 0, 30)
@@ -333,6 +348,7 @@ return function(run: any, server: any, Field: any, theatre: any): string
 		check("never below the ground on the way", rider.Character:FindFirstChild("HumanoidRootPart").Position.Y > Volcano.height(land, rx, rz) - 0.1 + 2)
 	end
 	pass(2)
+	check(`every screen can draw the way of the lift, {rode}, {off}`, rode > 20 and off < 0.01 and rider.Character.PrimaryPart:GetAttribute("Trip") == nil)
 	check("the lift ends at the top", select(2, where(rider)) < 80 and not rider.Character:FindFirstChild("HumanoidRootPart").Anchored)
 	act.unload(now)
 

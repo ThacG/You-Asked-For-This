@@ -185,11 +185,26 @@ return function(run: any, server: any, Field: any, theatre: any): string
 		return player.Character:FindFirstChild("HumanoidRootPart").Anchored
 	end
 	local clock = 0
+	local Trip, rode, off = here.load("src/run/shared/Trip.luau"), 0, 0 -- what the screens draw in between has to be where the server is
+	local function rides()
+		local list = {} :: { any }
+		for _, player in here.players:GetChildren() do
+			table.insert(list, player.Character.PrimaryPart)
+		end
+		for _, part in list do
+			local at = Trip.of(part, now.now)
+			if at then
+				rode += 1
+				off = math.max(off, (at.Position - part.CFrame.Position).Magnitude)
+			end
+		end
+	end
 	local function pass(seconds: number)
 		for _ = 1, math.floor(seconds * 10 + 0.5) do
 			clock += 0.1
 			here.now, now.now = clock, clock
 			act.step(now, clock)
+			rides()
 		end
 	end
 	local function heard(player: any, why: string): number
@@ -263,6 +278,7 @@ return function(run: any, server: any, Field: any, theatre: any): string
 	end
 	check("set down at the nearest bell, from the far edge", far == best)
 	check("on the ground, and free to go", not anchored(diver) and diver:GetAttribute("Turtle") == nil and near(diver.Character:FindFirstChild("HumanoidRootPart").Position.Y, 3.2, 0.3))
+	check(`every screen can draw the turtle's way, {rode}, {off}`, rode > 20 and off < 0.01 and diver.Character.PrimaryPart:GetAttribute("Trip") == nil)
 	check("it costs no health", hurt == 0 and diver.Character:FindFirstChildOfClass("Humanoid").Health > 0)
 	pass(0.1)
 	check("and there it is full again in no time", diver:GetAttribute("Air") >= 30)

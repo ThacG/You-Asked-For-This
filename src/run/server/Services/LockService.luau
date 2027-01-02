@@ -181,6 +181,7 @@ function Service.Build(bird: Model, prompt: ProximityPrompt, release: () -> ())
 			if hunter then
 				local card = objective("HunterCard", hunter.model:GetPivot() * CFrame.new(0, 1, 2), Vector3.new(1, 1.5, 0.2), "Keycard")
 				ctx.card, ctx.guard = card, hunter
+				card:AddTag("Glide")
 				World.prompt(ctx, card, "Hunter card", "Swipe", 0.4, function(p)
 					local root = Body.root(p)
 					if not root then

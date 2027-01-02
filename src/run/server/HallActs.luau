@@ -13,6 +13,7 @@ local Halls = require(ReplicatedStorage.Run.Halls)
 local SmashService = require(script.Parent.Services.SmashService)
 local StateService = require(script.Parent.Services.StateService)
 local StorageService = require(script.Parent.Services.StorageService)
+local Trip = require(ReplicatedStorage.Run.Trip)
 
 local HallActs = {}
 
@@ -99,9 +100,11 @@ rules.Search = {
 		disc.Shape, disc.Material, disc.Transparency = Enum.PartType.Cylinder, Enum.Material.Neon, 0.6
 		disc.CFrame = CFrame.new(disc.Position) * CFrame.Angles(0, 0, math.pi / 2)
 		now.spot = disc
+		disc:AddTag("Glide")
 		local beam = part(now, "SearchBeam", Vector3.new(0.6, 0.6, 1), world(now, 0, 30, 40), Color3.fromHex("FFF1B8"))
 		beam.Material, beam.Transparency = Enum.Material.Neon, 0.75
 		now.beam = beam
+		beam:AddTag("Glide")
 		local lever = part(now, "TowerLever", Vector3.new(3, 6, 2), world(now, 0, 3, 50), Color3.fromHex("B9343A"))
 		if now.hall.has("TowerLever") then
 			lever.Transparency = 1
@@ -143,6 +146,7 @@ rules.Search = {
 			for _, item in lamp.home:GetDescendants() do
 				if item:IsA("BasePart") then
 					table.insert(head, { part = item, home = item.CFrame })
+					item:AddTag("Glide")
 					sum, count = sum + item.Position, count + 1
 				end
 			end
@@ -183,6 +187,7 @@ rules.Search = {
 -- School ----------------------------------------------------------------------------------------------------------
 
 local RADIUS = 1.2
+local ARC = 12 -- how high a throw goes
 
 local function home(now: State, ball: any)
 	ball.flight = nil
@@ -217,6 +222,7 @@ rules.Basket = {
 					to = { math.clamp(entry.at[1] + du / long * 16, -36, 36), math.clamp(entry.at[2] + dv / long * 16, 24, 76), RADIUS }
 				end
 				entry.flight = { from = ball.Position, to = world(now, to[1], to[3], to[2]), at = to, hoop = hoop, start = now.now, by = player }
+				Trip.start(ball, CFrame.new(ball.Position), CFrame.new(entry.flight.to), now.now, now.row.flight, ARC)
 				entry.prompt.Enabled = false
 			end)
 			now.balls[i] = entry
@@ -234,9 +240,10 @@ rules.Basket = {
 			end
 			local share = (now.now - flight.start) / row.flight
 			if share < 1 then
-				ball.part.CFrame = CFrame.new(flight.from:Lerp(flight.to, share) + Vector3.yAxis * math.sin(share * math.pi) * 12)
+				ball.part.CFrame = Trip.at(CFrame.new(flight.from), CFrame.new(flight.to), share, ARC)
 			elseif not flight.landed then
 				flight.landed = true
+				Trip.stop(ball.part)
 				ball.part.CFrame = CFrame.new(flight.to)
 				ball.at = { flight.at[1], flight.at[2] }
 				if flight.hoop then
@@ -269,6 +276,9 @@ local function let(now: State, player: Player)
 	local pull = now.pulls[player]
 	now.pulls[player] = nil
 	local root = Body.root(player)
+	if root then
+		Trip.stop(root)
+	end
 	if pull and root and not (player:GetAttribute("Swallowed") or player:GetAttribute("Flight") or player:GetAttribute("Detention") or player:GetAttribute("Pawed")) then -- those hold them now
 		root.Anchored = false
 		root.AssemblyLinearVelocity = Vector3.zero
@@ -305,7 +315,9 @@ rules.Grip = {
 					u, v, y = bars[next][1], 5, Halls.Gallery + 3.2
 				end
 				root.Anchored = true
-				now.pulls[player] = { from = root.CFrame, to = CFrame.new(world(now, u, y, v)) * root.CFrame.Rotation, start = now.now }
+				local pull = { from = root.CFrame, to = CFrame.new(world(now, u, y, v)) * root.CFrame.Rotation, start = now.now }
+				now.pulls[player] = pull
+				Trip.start(root, pull.from, pull.to, pull.start, now.row.pull)
 			end)
 		end
 	end,

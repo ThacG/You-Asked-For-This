@@ -45,6 +45,7 @@ type Animal = { climb: boolean?, gold: { [BasePart]: Color3 }?, trace: Model?, o
 	crows: { { Piece } }?, -- the birds of a scarecrow
 	net: Model?, -- hangs over it after a good shot
 	still: boolean?,
+	off: Vector3?, -- how far from its body it is still drawn
 	ink: Highlight?, -- as a cut-out of paper, see GearFx.Shown
 	reach: Reach?, -- how much room it takes in your own arms
 }
@@ -881,12 +882,14 @@ local function draw(animal: Animal, dt: number)
 	if mode ~= animal.mode then
 		animal.mode, animal.since = mode, animal.clock
 	end
-	-- The body arrives about 20 times a second, so glide after it. In somebody's arms it moves with them.
+	-- The body goes evenly by itself, see GlideController. Only what it was away from it, as a statue or in somebody's hands, fades out.
 	if driven or mode == "Carried" or riding or (goal.Position - before.Position).Magnitude > 15 then
 		animal.at = goal
 	else
-		animal.at = before:Lerp(goal, 1 - math.exp(-14 * dt))
+		local left = math.exp(-14 * dt)
+		animal.at = before:Lerp(goal, 1 - left).Rotation + (if still then before.Position else goal.Position + (animal.off or Vector3.zero) * left)
 	end
+	animal.off = animal.at.Position - animal.body.Position
 	local gone = animal.at.Position - before.Position
 	local speed = if mode == "Carried" or riding then 0 else (if rig then Vector3.new(gone.X, 0, gone.Z) else gone).Magnitude / math.max(dt, 1e-3)
 	animal.phase += if mode == "Carried" then dt * 13 else speed * dt * animal.art.pace / (if animal.model:GetAttribute("Size") then animal.scale else 1) -- long legs take slow steps

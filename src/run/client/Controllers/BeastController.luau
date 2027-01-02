@@ -14,11 +14,12 @@ local Kit = require(Client:WaitForChild("Kit")) :: any
 local Props = require(Client:WaitForChild("Props"))
 local Sfx = require(Client:WaitForChild("Sfx"))
 local State = require(Client:WaitForChild("State"))
+local Steps = require(Client:WaitForChild("Steps")) :: any
 local Sticker = require(script.Parent.Parent:WaitForChild("Sticker"))
 
 local BeastController = {}
 
-type Orb = { ball: Part, shell: Part, at: Vector3, hum: number }
+type Orb = { ball: Part, shell: Part, at: Vector3, track: any, hum: number }
 type Eaten = { parts: { BasePart }, sparks: { ParticleEmitter }, model: Model, sign: BillboardGui? }
 local wizards: { [Model]: Orb | boolean } = {}
 local iced: { [Player]: { BasePart } } = {}
@@ -40,13 +41,13 @@ local function orbs(now: number, dt: number)
 			trail.Texture, trail.Rate, trail.Lifetime, trail.Speed = Art.of("FxSpark.png"), 26, NumberRange.new(0.4, 0.9), NumberRange.new(0.5, 2)
 			trail.SpreadAngle, trail.Size, trail.LightEmission, trail.LightInfluence = Vector2.new(180, 180), NumberSequence.new(0.9, 0), 1, 0
 			trail.Color, trail.Parent = ColorSequence.new(Color3.fromHex("C9A8FF"), Color3.fromHex("7FE6FF")), ball
-			local new: Orb = { ball = ball, shell = shell, at = aim, hum = 0 }
+			local new: Orb = { ball = ball, shell = shell, at = aim, track = Steps.new(CFrame.new(aim), os.clock()), hum = 0 }
 			wizards[model], one = new, new
 			Sfx.at(aim + Vector3.yAxis * 3, "WizardCast", 0.9, 120, nil, "Creatures")
 		end
 		if type(one) == "table" then
 			if aim and model.Parent then
-				one.at = one.at:Lerp(aim, 1 - math.exp(-18 * dt))
+				one.at = one.at:Lerp(Steps.follow(one.track, CFrame.new(aim), os.clock()).Position, 1 - math.exp(-18 * dt))
 				local at = one.at + Vector3.yAxis * (2.7 + math.sin(now * 6) * 0.2)
 				local size = 1 + math.sin(now * 19) * 0.08
 				one.ball.Size, one.ball.CFrame = Vector3.one * 2 * size, CFrame.new(at)
@@ -243,6 +244,30 @@ local function chalk(player: Player)
 	end
 end
 
+-- In the paw of a tiger, see CurseService. The server puts them there ten times a second. Every screen does it in every frame, or whoever
+-- looks out of those eyes sees everything jerk.
+local function dangle()
+	for _, player in Players:GetPlayers() do
+		local name = player:GetAttribute("Pawed")
+		local map = if name then workspace:FindFirstChild("ContractMap") else nil
+		local root = if map and player.Character then player.Character:FindFirstChild("HumanoidRootPart") :: BasePart? else nil
+		if not map or not root or not root.Anchored or player:GetAttribute("LunchBy") then
+			continue
+		end
+		local best: BasePart?, near = nil, 20
+		for _, model in map:GetChildren() do -- two of them may have the same name
+			local body = if model.Name == name and model:GetAttribute("Creature") then model:FindFirstChild("Body") :: BasePart? else nil
+			local away = if body then (body.Position - root.Position).Magnitude else math.huge
+			if away < near then
+				best, near = body, away
+			end
+		end
+		if best then
+			root.CFrame = best.CFrame * CFrame.new(0, 1, -3.5)
+		end
+	end
+end
+
 function BeastController.Start()
 	local function look(item: Instance)
 		if item:IsA("Model") and item:GetAttribute("Creature") == "Wizard" then
@@ -282,6 +307,7 @@ function BeastController.Start()
 			end
 		end
 	end)
+	RunService:BindToRenderStep("InPaws", Enum.RenderPriority.Camera.Value - 5, dangle) -- after the tiger has moved, see GlideController, and before the camera
 	RunService.PreRender:Connect(function(dt)
 		local now = workspace:GetServerTimeNow()
 		orbs(now, dt)

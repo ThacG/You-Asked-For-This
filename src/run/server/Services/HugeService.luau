@@ -501,6 +501,7 @@ function HugeService.Load(map: any, sheet: any): boolean
 		part:SetAttribute("High", high)
 		part:SetAttribute("Scale", monster.scale or 1)
 		part:SetAttribute("Open", field.open)
+		part:AddTag("Glide")
 		local beast: Beast = { mind = mind, part = part, shown = "", index = i, solid = nil, prompt = nil, rewarded = false, emptied = false, goods = {}, rattled = 0, own = {} }
 		if monster.id == "HauntedHouse" then
 			local prompt = Instance.new("ProximityPrompt")

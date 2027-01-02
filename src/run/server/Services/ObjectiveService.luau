@@ -72,6 +72,7 @@ local function figure(name: string, scale: number, mode: string): (Model, BasePa
 	body.Name, body.Size, body.Transparency = "Body", Vector3.new(3, 3, 3), 1
 	body.Anchored, body.CanCollide, body.CanTouch, body.CanQuery, body.Massless, body.CastShadow = true, false, false, false, true, false
 	body.Parent, model.PrimaryPart = model, body
+	body:AddTag("Glide")
 	return model, body
 end
 

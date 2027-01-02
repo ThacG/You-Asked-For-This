@@ -140,6 +140,7 @@ local function show(now: Scene, beast: Beast, index: number)
 		part:SetAttribute("Build", now.sheet.monster.build)
 		part:SetAttribute("FootR", foot(1))
 		part:SetAttribute("FootL", foot(-1))
+		part:AddTag("Glide")
 		beast.part = part
 	end
 	local body = part :: BasePart

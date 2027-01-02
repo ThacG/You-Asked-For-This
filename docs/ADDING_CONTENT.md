@@ -57,6 +57,16 @@ ServerScriptService.Extras may hold modules called `Talk`, `Run` and `Lobby`. Th
 - If a map cannot be built three times, its sheet turns into an ordinary contract.
 - Tests: `reel` checks the rules of films, `extras` uses made-up modules. Modules that bring a tests folder are tested as `extras-<name>`.
 
+## Anything that moves
+
+The server writes 10 to 30 positions a second, and its words arrive after a frame has been drawn. Without help a thing jerks, and a camera that follows it jerks far worse.
+
+- **An anchored part the server moves in steps:** give it the tag `Glide`. GlideController draws it evenly, a moment late.
+- **A way that is known from its first moment** (a lift, a pull, a throw): `Trip.start` and `Trip.stop` in src/run/shared/Trip.luau. Every screen draws it exactly.
+- **A ride with a rule of its own, or somebody who is held:** the client places it with `RunService:BindToRenderStep` at `Camera - 5`. Never in PreRender: the camera has already looked by then.
+- **Only reading such a position:** `Steps.follow` in src/run/client/Steps.luau. Easing always uses `1 - math.exp(-rate * dt)`.
+- The suite `carried` lets the words of the server arrive in the middle of a frame. A new ride belongs in there.
+
 ## Traps found the hard way
 
 - **Never use a rounded number as a text key.** `math.round(-0.3)` prints as `-0`, which is another key than `0`. That filled half of the middle of every cavern with rock, from the door of the capsule on. Use a whole number as the key, such as `cell` in [Rock.luau](../src/run/server/Maps/Rock.luau), or add 0 first.
