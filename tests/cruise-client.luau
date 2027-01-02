@@ -105,8 +105,11 @@ return function(theatre: any): string
 				return here.make("Part", "Art", here.workspace)
 			end, burst = none },
 			Poses = { apply = none, Hang = {} },
+			Obey = { look = function()
+				return { particles = 1 }
+			end },
 		} :: { [string]: any } do
-			here.stand(`{if name == "Ui" then "src/lobby/client/" else client}{name}.luau`, value)
+			here.stand(`{if name == "Ui" or name == "Obey" then "src/lobby/client/" else client}{name}.luau`, value)
 		end
 		here.stand("src/common/shared/Art.luau", { of = function()
 			return ""

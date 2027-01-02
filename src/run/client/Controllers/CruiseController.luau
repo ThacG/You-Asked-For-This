@@ -16,6 +16,7 @@ local Art = require(ReplicatedStorage:WaitForChild("Common"):WaitForChild("Art")
 local Cruise = require(ReplicatedStorage:WaitForChild("Run"):WaitForChild("Cruise"))
 local Drift = require(Client:WaitForChild("Drift"))
 local Fx = require(Client:WaitForChild("Fx"))
+local Obey = require(Client:WaitForChild("Obey"))
 local Poses = require(Client:WaitForChild("Poses"))
 local Props = require(Client:WaitForChild("Props"))
 local Sfx = require(Client:WaitForChild("Sfx"))
@@ -49,10 +50,12 @@ local mine: Mine? = nil
 local pressed, asked = 0, 0
 local phase: string? = nil
 
+type Jet = { part: BasePart, beams: { Beam } } -- the sea that comes in through a broken porthole
+
 local arrows: { [Instance]: { at: Vector3, bars: { { part: BasePart, x: number, z: number } } } } = {}
 local jellies: { [Instance]: Moving } = {}
 local domes: { [Instance]: { model: Model, parts: { Moving }, up: number } } = {}
-local holes: { [Instance]: { part: BasePart, open: boolean, drops: number } } = {}
+local holes: { [Instance]: { part: BasePart, open: boolean, drops: number, jet: Jet? } } = {}
 local machines: { [BasePart]: Moving } = {}
 local light: { home: Instance, hang: CFrame, parts: { Moving } }? = nil
 local safe: { model: Model, pivot: CFrame, parts: { Moving }, rolls: boolean, door: number }? = nil
@@ -475,12 +478,12 @@ local function porthole(model: Instance)
 	if not part or holes[model] then
 		return
 	end
-	local one = { part = part, open = part:GetAttribute("Broken") ~= nil, drops = 0 }
+	local one: { part: BasePart, open: boolean, drops: number, jet: Jet? } = { part = part, open = part:GetAttribute("Broken") ~= nil, drops = 0 }
 	holes[model] = one
 	local function glass()
 		for _, item in if one.open and home then home:GetDescendants() else {} do
 			if item:IsA("BasePart") and (item.Name == "PortholeGlass" or item.Name == "Glass") and (item.Position - part.Position).Magnitude < 4 then
-				item.Transparency = 0.9
+				item.Transparency = 1
 			end
 		end
 	end
@@ -493,11 +496,67 @@ local function porthole(model: Instance)
 	end)
 end
 
+-- It falls in an arc onto the tiles, with foam where it lands. Two layers of the drawn water, the bright one in front and faster.
+local JET = { { wide = 4.4, long = 7, speed = 1.5, tone = "5FB9CC", clear = 0.05 }, { wide = 3, long = 5, speed = 2.1, tone = "DDF8FC", clear = 0.1 } }
+
+local function gush(hole: BasePart): Jet
+	local into = -hole.CFrame.LookVector
+	local window = hole.Position + Vector3.yAxis * 0.6 + into * 0.5
+	local lands = Vector3.new(window.X, hole.Position.Y - 5.2, window.Z) + into * 7.5
+	local part = Props.plain(Vector3.new(2.6, 0.4, 2.6), FOAM)
+	part.Transparency, part.CFrame = 1, CFrame.new(lands)
+	local beams = {}
+	for i, look in JET do
+		local from, to, beam = Instance.new("Attachment"), Instance.new("Attachment"), Instance.new("Beam")
+		from.Parent, to.Parent = part, part
+		from.WorldCFrame = CFrame.fromMatrix(window, into, Vector3.yAxis)
+		to.WorldCFrame = CFrame.fromMatrix(lands, -Vector3.yAxis, into)
+		beam.Attachment0, beam.Attachment1, beam.CurveSize0, beam.CurveSize1, beam.FaceCamera, beam.Segments = from, to, 4.6, 3.4, true, 16
+		beam.Width0, beam.Width1 = look.wide * 0.62, look.wide
+		beam.Texture, beam.TextureMode, beam.TextureLength, beam.TextureSpeed = Art.of("FxHugePour.png"), Enum.TextureMode.Wrap, look.long, if Ui.calm() then look.speed / 3 else look.speed
+		beam.Color, beam.LightInfluence, beam.LightEmission, beam.ZOffset = ColorSequence.new(Color3.fromHex(look.tone)), 0.25, 0, i * 0.1
+		beam.Transparency = NumberSequence.new(look.clear, look.clear + 0.1)
+		beam.Parent = part
+		beams[i] = beam
+	end
+	local less = Obey.look().particles * (if Ui.calm() then 0.4 else 1)
+	for _, foam in { true, false } do
+		local bit = Instance.new("ParticleEmitter")
+		bit.Texture, bit.Rate, bit.EmissionDirection = Art.of(if foam then "FxHugeDust.png" else "FxHugeDrop.png"), (if foam then 12 else 9) * less, Enum.NormalId.Top
+		bit.Speed, bit.SpreadAngle = if foam then NumberRange.new(2, 5) else NumberRange.new(8, 14), if foam then Vector2.new(75, 75) else Vector2.new(50, 50)
+		bit.Acceleration, bit.Lifetime = Vector3.yAxis * (if foam then -8 else -42), if foam then NumberRange.new(0.5, 0.8) else NumberRange.new(0.35, 0.6)
+		bit.Size = NumberSequence.new({ NumberSequenceKeypoint.new(0, 0.3), NumberSequenceKeypoint.new(0.3, if foam then 1.7 else 0.45), NumberSequenceKeypoint.new(1, 0) })
+		bit.Color, bit.LightInfluence = if foam then ColorSequence.new(Color3.fromHex("D8F6FB")) else bit.Color, 0.25
+		if foam then
+			bit.FlipbookLayout, bit.FlipbookMode = Enum.ParticleFlipbookLayout.Grid4x4, Enum.ParticleFlipbookMode.OneShot
+		end
+		bit.Parent = part
+	end
+	return { part = part, beams = beams }
+end
+
+local function stop(one: { jet: Jet? })
+	local jet = one.jet
+	if jet then
+		jet.part:Destroy()
+		one.jet = nil
+	end
+end
+
 local function spraying(t: number, eye: Vector3, calm: boolean)
 	for _, one in holes do
+		local near = one.open and (one.part.Position - eye).Magnitude < 90
+		if near and not one.jet then
+			one.jet = gush(one.part)
+		elseif one.jet and not near then
+			stop(one)
+		end
+		for i, beam in if one.jet and not calm then one.jet.beams else {} do -- the sea comes in waves, not as from a tap
+			local wide = JET[i].wide * (1 + 0.22 * math.sin(t * 5.1 + one.part.Position.X) + 0.1 * math.sin(t * 13))
+			beam.Width0, beam.Width1 = wide * 0.62, wide
+		end
 		if one.open and t > one.drops and (one.part.Position - eye).Magnitude < 70 then
 			one.drops = t + (if calm then 2.5 else 0.9)
-			Fx.Splash(one.part.Position + one.part.CFrame.LookVector * -2 - Vector3.yAxis * 3)
 			Sfx.at(one.part.Position, SOUNDS.Spray, 0.3, 45)
 		end
 	end
@@ -689,6 +748,9 @@ local function drop(item: Instance) -- it streams out, or it is over
 			bar.part:Destroy()
 		end
 	end
+	if holes[item] then
+		stop(holes[item])
+	end
 	arrows[item], jellies[item], domes[item], holes[item] = nil, nil, nil, nil
 	if light and light.home == item then
 		light = nil
@@ -704,6 +766,9 @@ local function leave()
 		one:Disconnect()
 	end
 	RunService:UnbindFromRenderStep("ShipLean")
+	for _, one in holes do
+		stop(one)
+	end
 	for _, list in { made, trays } :: { any } do
 		for _, item in list do
 			item:Destroy()

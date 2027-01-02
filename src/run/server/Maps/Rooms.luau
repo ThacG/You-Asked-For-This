@@ -248,6 +248,24 @@ function Rooms.Build(threshold: CFrame, seed: number, options: Options?, id: str
 			part.Material = Enum.Material.Plaster
 		end
 		cover(part, skin(part).wall, UP, if style.rock then { Enum.NormalId.Front, Enum.NormalId.Back, Enum.NormalId.Left, Enum.NormalId.Right, Enum.NormalId.Bottom } elseif alongX then { Enum.NormalId.Front, Enum.NormalId.Back } else { Enum.NormalId.Left, Enum.NormalId.Right }, tall or HIGH, style.wobble)
+		local out = threshold:VectorToWorldSpace(if alongX then Vector3.zAxis else Vector3.xAxis)
+		local at = threshold:PointToObjectSpace(part.Position)
+		if ship and ship.upper and style.above and at.Y > ROOF + 0.5 then -- seen from the open deck the ballroom is a white deckhouse, not a room turned inside out
+			local off = if alongX then at.Z - ship.hall.z else -at.X - ship.hall.x
+			if math.abs(math.abs(off) - (if alongX then ship.hall.d else ship.hall.w) / 2) < 1.5 then
+				local away = out * (if alongX then math.sign(off) else -math.sign(off))
+				for _, face in if alongX then { Enum.NormalId.Front, Enum.NormalId.Back } else { Enum.NormalId.Left, Enum.NormalId.Right } do
+					if part.CFrame:VectorToWorldSpace(Vector3.fromNormalId(face)):Dot(away) > 0.5 then
+						for _, art in part:GetChildren() do
+							if art:IsA("Texture") and art.Face == face then
+								art:Destroy()
+							end
+						end
+						cover(part, (style.above :: any).wall, (style.above :: any).wall.high, { face }, tall or HIGH)
+					end
+				end
+			end
+		end
 	end
 	local lake = if style.rock then Rock.lake(plan) else nil
 	local clear: { Rock.Clear } = {} -- where a cave has to leave the wall bare
