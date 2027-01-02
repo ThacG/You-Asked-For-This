@@ -11,6 +11,7 @@ local Fx = require(Client:WaitForChild("Fx"))
 local GearFx = require(Client:WaitForChild("GearFx"))
 local Huge = require(ReplicatedStorage:WaitForChild("Run"):WaitForChild("Huge"))
 local HugeArt = require(Client:WaitForChild("HugeArt"))
+local HugeThrow = require(Client:WaitForChild("HugeThrow"))
 local HugeFxCyclops = require(Client:WaitForChild("HugeFxCyclops"))
 local HugeFxHouse = require(Client:WaitForChild("HugeFxHouse"))
 local HugeFxWorm = require(Client:WaitForChild("HugeFxWorm"))
@@ -68,37 +69,6 @@ end
 local function along(at: Vector3, way: Vector3): CFrame
 	local up = if math.abs(way.Unit.Y) > 0.98 then Vector3.xAxis else Vector3.yAxis
 	return CFrame.lookAlong(at, way, up) * CFrame.Angles(0, math.pi, 0)
-end
-
--- Something in a hand or in the air: a rock, a bathtub, or a garden shed. Each model is one mesh around its own middle. Blocks without them.
-local THROWN = { House = "CyclopsShed", Thing = "CyclopsThing" } :: { [string]: string }
-local GROWN = { CyclopsShed = 1.35, CyclopsThing = 1.7, CyclopsRock = 1.5 } :: { [string]: number } -- its fist hides anything smaller
-local function lump(what: string?): BasePart
-	local set = ReplicatedStorage:FindFirstChild("CreaturePieces")
-	local ready = set and set:FindFirstChild(what and THROWN[what] or "CyclopsRock")
-	if ready and ready:IsA("BasePart") then
-		local model = ready:Clone()
-		model.Size *= GROWN[model.Name]
-		model.Anchored, model.CanCollide, model.CanTouch, model.CanQuery = true, false, false, false
-		model.Parent = workspace
-		return model
-	end
-	local part = Instance.new("Part")
-	part.Name, part.Material = "Lump", Enum.Material.SmoothPlastic
-	part.Anchored, part.CanCollide, part.CanTouch, part.CanQuery = true, false, false, false
-	if what == "House" then
-		part.Size, part.Color = Vector3.new(12, 9, 12), Color3.fromHex("B08A5E")
-		local roof = Instance.new("SpecialMesh")
-		roof.MeshType, roof.Scale, roof.Parent = Enum.MeshType.Brick, Vector3.one, part
-	elseif what == "Thing" then
-		part.Size, part.Color, part.Material = Vector3.new(7, 6, 7), Color3.fromHex("9A6B3F"), Enum.Material.WoodPlanks
-	else
-		part.Size, part.Color, part.Material = Vector3.new(8, 7, 7.5), Color3.fromHex("7C8286"), Enum.Material.Slate
-		local round = Instance.new("SpecialMesh")
-		round.MeshType, round.Parent = Enum.MeshType.Sphere, part
-	end
-	part.Parent = workspace
-	return part
 end
 
 -- The sandworm --------------------------------------------------------------------------------------------------
@@ -303,7 +273,7 @@ local function cyclops(now: Shown, time: number, dt: number)
 	if thrown then
 		local zone = thrown :: BasePart
 		local lands = zone:GetAttribute("Lands") :: number
-		local item = now.holding or lump(zone:GetAttribute("Holds") :: string?)
+		local item = now.holding or HugeThrow.lump(zone:GetAttribute("Holds") :: string?)
 		local one: Throw = { part = item, from = palm(item).Position, to = zone.Position, start = time + 0.18, lands = lands, spin = CFrame.Angles(0, math.random() * 6, 0) }
 		throws[zone] = one
 		one.fx = HugeFxCyclops.throw(now, one, zone:GetAttribute("Holds") or "Rock", zone:GetAttribute("Radius") or 7.5, function(t)
@@ -313,7 +283,7 @@ local function cyclops(now: Shown, time: number, dt: number)
 		Sfx.at(now.at, "CyclopsThrow", 1, 260, 1, CHANNEL)
 	elseif holds and time > (part:GetAttribute("Until") or 0) - 0.5 then -- it has reached the ground
 		if not now.holding then
-			now.holding, now.holds, now.own.got = lump(holds), holds, time
+			now.holding, now.holds, now.own.got = HugeThrow.lump(holds), holds, time
 			HugeFxCyclops.pick(now, Vector3.new(hand.X, part.Position.Y, hand.Z), function()
 				return now.holding and now.holding.Position
 			end)

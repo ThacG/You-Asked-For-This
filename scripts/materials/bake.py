@@ -20,6 +20,7 @@ import numpy as np
 import atlas
 import hides
 import crag
+import nightskin
 import plates
 import looks
 import palette
@@ -32,6 +33,7 @@ petals.add()
 hides.add()
 plates.add()
 crag.add()
+nightskin.add()
 
 cv2.setNumThreads(2)
 MAPS = ("color","normal","rough","metal")

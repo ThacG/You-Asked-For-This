@@ -116,7 +116,7 @@ local function spew(now: any, fx: any, zone: Instance, at: Vector3, lands: numbe
 		GearFx.beat(cast, t, 0, "Splat", function()
 			local low, size = HugeFx.level(at), radius * 3 * scale
 			if not GearFx.far(low) then
-				GearFx.throw(GearFx.spot(cast, NEW(low + UP * size * 0.36)), "HugeSplash", 1, { Lifetime = N(if calm then 0.9 else 0.62), RotSpeed = N(0), LightInfluence = 0, ZOffset = 2, Size = S({ K(0, size * 0.8), K(0.2, size), K(1, size * 1.05) }) })
+				GearFx.throw(GearFx.spot(cast, NEW(low + UP * size * 0.46)), "HugeSplash", 1, { Lifetime = N(if calm then 0.9 else 0.62), RotSpeed = N(0), LightInfluence = 0, ZOffset = 2, Size = S({ K(0, size * 0.8), K(0.2, size), K(1, size * 1.05) }) })
 			end
 			embers(cast, NEW(low + UP * 2), 6, 30, 50, 1.9 * scale)
 		end)
@@ -170,10 +170,12 @@ local HICCUPS = { -2.55, -1.9, -1.35, -0.92, -0.58, -0.32 }
 HugeFxVolcano.Hiccups = HICCUPS -- its body makes the sound to each
 -- turn from the right of these eyes, how far out, how high, how wide, when, how long, how slantwise. They fan out, or all of it looks like a mushroom
 local TONGUES = { { 0.15, 40, 17, 16, 0, 1.3, 1.5 }, { 2.95, 30, 27, 17, 0.06, 1.1, 0.9 }, { 1.2, 13, 38, 17, 0.14, 1.2, 0.3 }, { 3.3, 42, 13, 14, 0.2, 1.2, 1.9 }, { -0.1, 24, 31, 15, 0.27, 1.1, 0.6 } }
+-- Three clouds fly apart with open sky between them, never one cap on a stalk: to the right of these eyes, how high, how wide, when, which picture
+local CLOUDS = { { -37, 15, 35, 0.06, 1 }, { -13, 41, 27, 0.2, 0 }, { 36, 25, 43, 0.12, 3 } }
 local function heave(now: any, lands: number)
 	local calm, hard, scale = GearFx.calm(), GearFx.flashes(), now.scale
 	local cast: GearFx.Cast
-	local soil, tongues, cloud, stones, light, glow
+	local soil, tongues, clouds, stones, light, glow
 	cast = GearFx.start(name(now, "Heave"), lands, 5, function(t)
 		soil = soil or HugeFx.soil(now.at + V(0, 0, 16))
 		for k, when in HICCUPS do
@@ -203,7 +205,11 @@ local function heave(now: any, lands: number)
 					tongues[i] = one
 				end
 			end
-			cloud = HugeFx.sign(cast, "HugeErupt")
+			clouds = {}
+			for i = 1, #CLOUDS do
+				clouds[i] = HugeFx.sign(cast, "HugeCloud", 2)
+				clouds[i].image.ImageColor3, clouds[i].gui.LightInfluence = SMOKE[1]:Lerp(SMOKE[2], 0.3 + i * 0.15), 0.4
+			end
 			local rock: HugeFx.Soil = { top = hex("FF8A2A"), material = Enum.Material.Neon, pictures = {}, light = hex("7A625A"), mid = hex("6B5148"), dark = hex("3F302F"), dust = PALE, loose = Enum.Material.Slate }
 			stones = HugeFx.clods(cast, rock, if calm then 4 else 7, at, 3 * scale, 26 * scale, 30, 4 * scale)
 			glow = GearFx.spot(cast, NEW(at + UP * 8))
@@ -219,12 +225,17 @@ local function heave(now: any, lands: number)
 		HugeFx.fly(stones, t)
 		glow.WorldCFrame = NEW(at + UP * 8)
 		light.Brightness = (if hard then 5 else 1.7) * soft(span(t, 0, if hard then 0.12 else 0.5)) * (1 - soft(span(t, 0.8, 1.9)))
-		-- The cloud stands behind the tongues, and the wind takes it along
+		-- The clouds stand behind the tongues, and the wind takes them along
 		local camera = workspace.CurrentCamera
 		local back = if camera then (at - camera.CFrame.Position) * V(1, 0, 1) else Vector3.zero
-		local grow = (if calm then soft(span(t, 0.1, 0.8)) else over(span(t, 0.08, 0.36), 1.4)) * (1 - soft(span(t, 1.95, 2.2)))
-		local head = at + (UP * (29 + 9 * soft(span(t, 0, 1.4))) + (if camera then camera.CFrame.RightVector else Vector3.xAxis) * (5 + 9 * span(t, 0, 2.2))) * scale + (if back.Magnitude > 1 then back.Unit * 7 else Vector3.zero)
-		HugeFx.show(cloud, head, (70 + 3 * math.sin(t * 2.4)) * scale * grow, if calm then 0 else 2.5 * math.sin(t * 2.1))
+		local right = if camera then camera.CFrame.RightVector else Vector3.xAxis
+		local heads = {}
+		for i, row in CLOUDS do
+			local grow = (if calm then soft(span(t, 0.1, 0.8)) else over(span(t, row[4], row[4] + 0.28), 1.5)) * (1 - soft(span(t, 1.95, 2.2)))
+			local flies = 0.35 + 0.65 * (1 - (1 - span(t, row[4], row[4] + 0.9)) ^ 3) -- out of the crater, fast at first
+			heads[i] = at + (UP * (row[2] * flies + 4 * span(t, 0.6, 2.2)) + right * (row[1] * flies + 7 * span(t, 0, 2.2))) * scale + (if back.Magnitude > 1 then back.Unit * 7 else Vector3.zero)
+			HugeFx.show(clouds[i], heads[i], row[3] * 1.25 * (1 + 0.04 * math.sin(t * 3 + i * 2)) * scale * grow, if calm then 0 else 4 * math.sin(t * 1.9 + i), row[5])
+		end
 		GearFx.beat(cast, t, 0, "Out", function()
 			embers(cast, NEW(at), 9, 52, 40, 2.6 * scale)
 			HugeFx.dust(cast, soil, HugeFx.level(now.at), 17 * scale, 10, 6 * scale, 12)
@@ -233,9 +244,9 @@ local function heave(now: any, lands: number)
 			embers(cast, NEW(at), 6, 44, 36, 2.2 * scale)
 		end)
 		GearFx.beat(cast, t, 2, "Gone", function() -- it breaks up and drifts off
-			for i = -1, 2 do
+			for i, head in heads do
 				if not GearFx.far(head) then
-					GearFx.throw(GearFx.spot(cast, NEW(head + (if camera then camera.CFrame.RightVector else Vector3.xAxis) * (i - 0.5) * 16 * scale + UP * (i % 2) * 5)), "HugeCloud", 1, { Speed = N(3, 6), Drag = 0.6, Acceleration = V(1.2, 1.4, 0.4), Lifetime = N(1.7, 2.4), RotSpeed = N(-10, 10), Size = S({ K(0, 22 * scale, 4), K(0.5, 20 * scale, 4), K(1, 0) }), Color = ColorSequence.new(SMOKE[2]:Lerp(SMOKE[1], 0.5)), LightInfluence = 0.5 })
+					GearFx.throw(GearFx.spot(cast, NEW(head)), "HugeCloud", if i == 3 then 2 else 1, { Speed = N(3, 6), Drag = 0.6, Acceleration = V(1.2, 1.4, 0.4), Lifetime = N(1.7, 2.4), RotSpeed = N(-10, 10), Size = S({ K(0, 22 * scale, 4), K(0.5, 20 * scale, 4), K(1, 0) }), Color = ColorSequence.new(SMOKE[2]:Lerp(SMOKE[1], 0.5)), LightInfluence = 0.5 })
 				end
 			end
 		end)

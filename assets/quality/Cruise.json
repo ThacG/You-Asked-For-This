@@ -1176,5 +1176,32 @@
     }
    ]
   }
+ },
+ "map": {
+  "picture": "Concept_Cruise_A.png",
+  "rounds": [
+   {
+    "on": "2027-01-02",
+    "by": "Claude Code",
+    "marks": {
+     "recognise": 9.3,
+     "match": 8.6,
+     "landmarks": 9.1,
+     "life": 8.7,
+     "light": 8.7,
+     "ground": 8.6,
+     "play": 8.4
+    },
+    "faults": [
+     "Litter of the supermarket lies on the carpets, the brown door posts are plain blocks, the lamps of the ballroom galleries are bare white balls"
+    ],
+    "shots": [
+     "assets/previews/Cruise_Play1.jpg",
+     "assets/previews/Cruise_Play2.jpg",
+     "assets/previews/Cruise_Play3.jpg",
+     "assets/previews/Cruise_Play4.jpg"
+    ]
+   }
+  ]
  }
 }
