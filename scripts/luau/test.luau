@@ -981,6 +981,16 @@ local function theatre(studio: boolean): any
 		end)(),
 		RunService = {
 			Heartbeat = signal(), PreSimulation = signal(), Stepped = signal(), PreRender = signal(), -- the last three for scripts of a client
+			Bound = {}, -- what runs at a place of its own in a frame, by name: where it stands, and the link that fires it with PreRender
+			BindToRenderStep = function(self: any, name: string, at: any, act: any)
+				self.Bound[name] = { at = at, link = self.PreRender:Connect(act) }
+			end,
+			UnbindFromRenderStep = function(self: any, name: string)
+				if self.Bound[name] then
+					self.Bound[name].link:Disconnect()
+					self.Bound[name] = nil
+				end
+			end,
 			IsStudio = function()
 				return studio
 			end,
@@ -1491,6 +1501,9 @@ later("city", function(test)
 end)
 later("farm", function(test)
 	return test(node(RUN), node(SERVER), load(field), theatre)
+end)
+later("glide-parts", function(test) -- what the server moves a little at a time: doors, sinking platforms
+	return test(theatre)
 end)
 later("glide", function(test) -- loot that the server moves: drops, throws, the river
 	return test(load(`{RUN}/Glide.luau`), theatre, function(pretend: any): any -- the client's side, in a world of its own

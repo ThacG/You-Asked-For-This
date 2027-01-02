@@ -391,6 +391,7 @@ local function stage(now: Live): any
 		end
 		local at = now.map.place(Vector3.new(x, high + part.Size.Y / 2, z)) * CFrame.Angles(0, math.rad(turn or 0), 0)
 		if seconds then
+			CollectionService:AddTag(part, "Glide")
 			TweenService:Create(part, TweenInfo.new(seconds, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut), { CFrame = at }):Play()
 		else
 			part.CFrame = at

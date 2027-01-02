@@ -274,6 +274,7 @@ local function build(now: Scene, post: Rules.Post, name: string, size: number)
 		if kind == "Sweet" then -- out of the pinata and across the floor
 			local to = body.CFrame
 			body:PivotTo(where(now, now.state.home.x, 3, now.state.home.z))
+			CollectionService:AddTag(body, "Glide")
 			TweenService:Create(body, TweenInfo.new(Rules.Roll, Enum.EasingStyle.Bounce), { CFrame = to }):Play()
 			item.shown = `{post.on}/{post.done}/{post.by}/0/{post.needs}/false/{math.round(post.x)}/{math.round(post.z)}`
 		end

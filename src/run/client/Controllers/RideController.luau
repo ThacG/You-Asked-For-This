@@ -554,6 +554,7 @@ local function forget(item: Instance) -- it has streamed out
 end
 
 local function leave()
+	RunService:UnbindFromRenderStep("Rides")
 	for _, one in links do
 		one:Disconnect()
 	end
@@ -731,7 +732,8 @@ local function enter(new: Instance)
 		stagger(dt)
 	end)
 	local looked = 0
-	link(RunService.PreRender, function(dt)
+	-- Before the camera of this frame. The server writes the seats too, and a camera that is placed first would follow an old one.
+	RunService:BindToRenderStep("Rides", Enum.RenderPriority.Camera.Value - 5, function(dt)
 		local now, calm = workspace:GetServerTimeNow(), Ui.calm()
 		if now > looked + 1 then
 			looked = now
