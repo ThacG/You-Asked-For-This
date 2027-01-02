@@ -222,7 +222,7 @@ local function slick(at: Vector3, radius: number, lasts: number, now: number)
 	part.CFrame = CFrame.new(at + Vector3.yAxis * 0.05)
 	part:SetAttribute("Radius", radius)
 	part:SetAttribute("Lasts", lasts)
-	part:SetAttribute("Kind", "Ice") -- last, because clients wait for this one
+	part:SetAttribute("Kind", "Water") -- last, because clients wait for this one
 	part.Parent = map.folder
 	local x, z = CreatureService.Map(at)
 	table.insert(slicks, { part = part, x = x, z = z, radius = radius, over = now + lasts })

@@ -66,7 +66,7 @@ local function legs()
 		local _, far, time = nearest(root.Position)
 		caught, since = far < RULES.far and not humanoid.Sit and not aboard(root.Position), time
 		local map = workspace:FindFirstChild("ContractMap")
-		if caught and not Songs.Goes(since) and not (map and map:GetAttribute("Slippery")) and not TrickController.On("Ice", root.Position) then -- on ice nobody can stop on the beat
+		if caught and not Songs.Goes(since) and not (map and map:GetAttribute("Slippery")) and not TrickController.Slips(root.Position) then -- on ice nobody can stop on the beat
 			humanoid:Move(Vector3.zero, false)
 		end
 	end

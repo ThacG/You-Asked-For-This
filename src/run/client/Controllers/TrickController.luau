@@ -22,7 +22,7 @@ local Sticker = require(script.Parent.Parent:WaitForChild("Sticker"))
 
 local TrickController = {}
 
-local ICE, CREAM, SKIN = Color3.fromHex("BFEFFF"), Color3.fromHex("F9B8CC"), Color3.fromHex("FFE14A")
+local ICE, WATER, CREAM, SKIN = Color3.fromHex("BFEFFF"), Color3.fromHex("6FB9DE"), Color3.fromHex("F9B8CC"), Color3.fromHex("FFE14A")
 local spots: { [BasePart]: boolean } = {} -- everything that lies about right now
 local white: Frame?
 
@@ -52,6 +52,29 @@ function looks.Ice(zone, radius)
 	for i = 1, 3 do -- scratches from its belly
 		local turn = at.X * 3 + i * 1.1
 		plain(zone, Vector3.new(0.07, 0.02, radius * (0.6 + i % 2 * 0.3)), CFrame.new(at + Vector3.new(math.sin(turn) * radius * 0.35, 0.13, math.cos(turn) * radius * 0.35)) * CFrame.Angles(0, turn * 1.7, 0), Color3.new(1, 1, 1))
+	end
+end
+
+-- Spilt water: the puddle of the fire drill, never twice the same way round, which runs out over the floor
+function looks.Water(zone, radius)
+	local at = zone.Position
+	local set = ReplicatedStorage:FindFirstChild("GearPieces")
+	local ready = if set then set:FindFirstChild("GearDrillPuddle") else nil
+	if ready and ready:IsA("BasePart") then
+		local part = ready:Clone()
+		local k = radius * 2 / math.max(ready.Size.X, ready.Size.Z)
+		local full = Vector3.new(ready.Size.X * k, math.min(ready.Size.Y, 0.16), ready.Size.Z * k)
+		part.Name, part.Anchored, part.CanCollide, part.CanTouch, part.CanQuery, part.CastShadow = "MessArt", true, false, false, false, false
+		part.Transparency, part.Reflectance = 0.3, 0.12
+		part.Size, part.CFrame = full * Vector3.new(0.35, 1, 0.35), CFrame.new(at + Vector3.yAxis * 0.05) * CFrame.Angles(0, at.X * 3 + at.Z, 0)
+		part.Parent = zone
+		TweenService:Create(part, TweenInfo.new(0.5, Enum.EasingStyle.Quint, Enum.EasingDirection.Out), { Size = full }):Play()
+		return
+	end
+	disc(zone, at, radius * 0.8, 0.07, WATER, 0.25)
+	for i = 1, 6 do
+		local turn, far = i * 1.05 + at.X, radius * (0.6 + i % 3 * 0.12)
+		disc(zone, at + Vector3.new(math.sin(turn) * far, 0, math.cos(turn) * far), radius * (0.2 + i % 2 * 0.1), 0.06 + i * 0.002, WATER, 0.25)
 	end
 end
 
@@ -123,6 +146,10 @@ function TrickController.On(kind: string, at: Vector3): boolean
 		end
 	end
 	return false
+end
+
+function TrickController.Slips(at: Vector3): boolean -- nobody can stop here
+	return TrickController.On("Ice", at) or TrickController.On("Water", at)
 end
 
 -- Only whoever looks at it. A soft white that fades, never a strobe, and much weaker with reduced motion.

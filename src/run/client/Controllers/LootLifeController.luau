@@ -10,12 +10,12 @@ local LootLifeController = {}
 local MINT, RED = Color3.fromHex("4FD6A0"), Color3.fromHex("F0455A")
 local LASTS = 5 -- seconds that something shines through the walls
 
-local shows = {} :: { [string]: (Vector3, Vector3) -> () }
+local shows = {} :: { [string]: (Vector3, Vector3, boolean) -> () } -- where, which way, and whether somebody aims it
 function shows.Confetti(at, way)
 	Fx.Confetti(at, (way + Vector3.yAxis * 0.6).Unit)
 end
-function shows.Sparkle(at)
-	Fx.Sparkle(at + Vector3.yAxis)
+function shows.Sparkle(at, way, aimed)
+	Fx.Sparkle(at + Vector3.yAxis + (if aimed then way * 6 else Vector3.zero)) -- in front of whoever holds it up, not in their eyes
 end
 function shows.Heal(at)
 	Fx.Heal(at)
@@ -57,7 +57,7 @@ local function act(what: any)
 		Sfx.at(if typeof(what.from) == "Vector3" then what.from else at, what.sound, if what.quiet then 0.35 else 0.75, if what.quiet then 50 else 110)
 	end
 	if what.show and shows[what.show] then
-		shows[what.show](at, way)
+		shows[what.show](at, way, what.way ~= nil)
 	end
 	if typeof(what.from) == "Vector3" then
 		Fx.Sparkle(what.from)
