@@ -1,6 +1,6 @@
 --!strict
--- The strip below the clock that turns with the camera. It shows the way to the capsule, the task once the crew has found it, colleagues
--- and whatever somebody pointed out. What a client may know comes from the server, see CompassService. Every mark has a shape of its own
+-- The strip below the clock that turns with the camera, for who bought a compass in the lobby. Level by level it shows the way to the
+-- capsule, colleagues and whatever somebody pointed out, the task once the crew has found it, and side jobs, see Shop.Strip. What a client may know comes from the server, see CompassService. Every mark has a shape of its own
 -- as well as a colour, and whatever is out of view waits at the end of the strip behind an arrow.
 local HttpService = game:GetService("HttpService")
 local Players = game:GetService("Players")
@@ -12,6 +12,7 @@ local Compass = require(ReplicatedStorage:WaitForChild("Run"):WaitForChild("Comp
 local Hardware = require(Client:WaitForChild("Hardware"))
 local Kit = require(Client:WaitForChild("Kit"))
 local Settings = require(ReplicatedStorage:WaitForChild("Common"):WaitForChild("Settings"))
+local Shop = require(ReplicatedStorage:WaitForChild("Common"):WaitForChild("Shop"))
 local State = require(Client:WaitForChild("State"))
 local Ui = require(Client:WaitForChild("Ui"))
 
@@ -165,7 +166,8 @@ end
 local function draw(dt: number)
 	local camera = workspace.CurrentCamera
 	local root = me.Character and me.Character.PrimaryPart
-	local on = State.get("Phase") == "Contract" and root ~= nil and camera ~= nil and camera.CameraType ~= Enum.CameraType.Scriptable
+	local rank = me:GetAttribute("PerkCompass") or 0
+	local on = State.get("Phase") == "Contract" and rank >= Shop.Strip.Home and root ~= nil and camera ~= nil and camera.CameraType ~= Enum.CameraType.Scriptable
 		and me:GetAttribute("Sheltered") ~= true and me:GetAttribute("Watching") == nil and not me:GetAttribute("Zoom") and Settings.of(me, "Compass") ~= false
 	board.Visible = on
 	if not on or not root then
@@ -192,8 +194,9 @@ local function draw(dt: number)
 		local one = put("Home", "Lamp", turn, Compass.far(far), level);
 		(one.set :: any)(Kit.MINT, "House")
 	end
-	local task_, unsure = known.task, known.task ~= nil and not known.task.sure
-	if not task_ then -- the closest place of the job
+	local knows = rank >= Shop.Strip.Task
+	local task_, unsure = if knows then known.task else nil, known.task ~= nil and not known.task.sure
+	if knows and not task_ then -- the closest place of the job
 		local least = math.huge
 		for _, goal in goals do
 			local _, far = aim(Vector3.new(goal.x, goal.y, goal.z))
@@ -210,7 +213,7 @@ local function draw(dt: number)
 		zone(facing)
 	end
 	for _, mate in known.crew or {} do
-		if mate.id ~= me.UserId then
+		if mate.id ~= me.UserId and (mate.d or rank >= Shop.Strip.Crew) then -- who is down is on every compass
 			local key, at = `Mate{mate.id}`, Vector3.new(mate.x, mate.y, mate.z)
 			local was = shown[key]
 			if was and (was - at).Magnitude < 30 then
@@ -224,7 +227,7 @@ local function draw(dt: number)
 			(one.set :: any)(if mate.d then Kit.RED else MATES[((seat or 1) - 1) % #MATES + 1], if mate.d then "Bang" else "Person")
 		end
 	end
-	local job = me:GetAttribute("CompassJob") -- the nosy compass from the shop
+	local job = me:GetAttribute("CompassJob") -- only on the best compass
 	local spot = if type(job) == "string" then string.split(job, ",") else {}
 	local x, y, z = tonumber(spot[1]), tonumber(spot[2]), tonumber(spot[3])
 	if x and y and z then
@@ -233,7 +236,7 @@ local function draw(dt: number)
 		(one.set :: any)(Kit.YELLOW, "Tick")
 	end
 	local now = workspace:GetServerTimeNow()
-	for i, ping in known.pings or {} do
+	for i, ping in if rank >= Shop.Strip.Crew then known.pings or {} else {} do
 		if ping.e > now then
 			local turn, _, level = aim(Vector3.new(ping.x, ping.y, ping.z))
 			local one = put(`Ping{i}`, "Lamp", turn, "", level);

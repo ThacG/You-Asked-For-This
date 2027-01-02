@@ -78,6 +78,7 @@ Shop.Cabin = { "Glow", "Desk", "Wall" } -- slots that dress the capsule for the 
 Shop.Room = { "OfficeWall", "OfficeFloor", "OfficeDesk", "OfficeLamp" } -- slots that dress the own office in the lobby
 Shop.Stack = 9 -- of one kind of supply
 Shop.Fits = { Items = 2, Skills = { 1, 20 } } -- what fits into a run beside the loot: items, and the level at which each ability slot opens
+Shop.Strip = { Home = 1, Crew = 2, Task = 3, Jobs = 4 } -- from which level of the compass on that is on the strip
 Shop.Moments = { "Biscuit", "WakeCall", "SpareTool" } -- supplies that wait for their moment, as the attribute "Bag" .. id
 
 -- base: without any help. limit: never better than this. Up or down, whichever way is better.
@@ -90,7 +91,7 @@ Shop.Perks = {
 	PerkCarry = { base = 1, limit = 1.15 }, -- walking speed with full arms
 	PerkHands = { base = 0, limit = 1 }, -- extra pockets
 	PerkHaggle = { base = 1, limit = 1.1 }, -- what the buyer pays
-	PerkCompass = { base = 0, limit = 1 }, -- a mark on the strip for the nearest side job that is still open
+	PerkCompass = { base = 0, limit = 4 }, -- what the strip below the clock shows, see Shop.Strip. 0: there is none
 } :: { [string]: { base: number, limit: number } }
 
 -- Shown as COMING SOON and not for sale, because nothing in the game shows or uses them yet. Take an ID out as soon as it works.
@@ -152,7 +153,7 @@ Shop.List = {
 	gear("Gloves", "Moving gloves", "Heavy things slow you down less.", "PerkCarry", { 250, 900, 2500 }, { 0.05, 0.1, 0.15 }, { "5% faster", "10% faster", "15% faster" }),
 	gear("Manners", "Good manners", "The buyer pays a little more for what you bring home.", "PerkHaggle", { 300, 900, 2400, 5000, 9000 }, { 0.02, 0.04, 0.06, 0.08, 0.1 }, { "+2% pay", "+4% pay", "+6% pay", "+8% pay", "+10% pay" }),
 	gear("Pocket", "Extra pocket", "You can carry one more thing.", "PerkHands", { 7500 }, { 1 }, { "+1 pocket" }),
-	gear("Compass", "Nosy compass", "A second needle points to the nearest side job that is still open.", "PerkCompass", { 600 }, { 1 }, { "Side jobs on your strip" }), -- everybody has the way home for free
+	gear("Compass", "Compass", "A strip below the clock that shows you the way. Better ones know more.", "PerkCompass", { 150, 400, 900, 1600 }, { 1, 2, 3, 4 }, { "The way home", "+ your crew", "+ the task", "+ side jobs" }), -- without it there are the signs on the walls
 
 	-- Supplies: used up on the run they come along to
 	supply("EnergyBar", "Energy bar", "You catch your breath 25% faster for a whole run.", 35, "PerkRefill", 0.25),

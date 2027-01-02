@@ -52,6 +52,9 @@ return function(theatre: any): string
 	put(ben, 0, 3, 20)
 	put(cid, 0, 3, -5)
 	local target = V.new(137, 3, 283)
+	for _, player in crew do
+		player:SetAttribute("PerkCompass", 3)
+	end
 	local function step(now: number, at: any, open: boolean?)
 		Service.Step(crew, now, at, open == true, folder)
 	end
@@ -75,11 +78,12 @@ return function(theatre: any): string
 		check("three numbers, and a wide one", #string.split(zone, ",") == 3 and tonumber(string.split(zone, ",")[2]) :: number >= 35)
 		check("still no word of the target", not string.find(state.Compass, "task"))
 		check("none inside the capsule is fine too", cid:GetAttribute("CompassZone") ~= nil)
-		ann:SetAttribute("PerkCompass", 1)
-		ben:SetAttribute("PerkCompass", 0)
+		ann:SetAttribute("PerkCompass", 4)
+		ben:SetAttribute("PerkCompass", 2)
 		job = V.new(12.4, 3, 60)
 		step(start + 61.5, target)
-		check("a side job only for who bought the nosy compass", ann:GetAttribute("CompassJob") == "12,3,60" and ben:GetAttribute("CompassJob") == nil)
+		check("no zone on a lesser compass", ann:GetAttribute("CompassZone") ~= nil and ben:GetAttribute("CompassZone") == nil)
+		check("a side job only on the best compass", ann:GetAttribute("CompassJob") == "12,3,60" and ben:GetAttribute("CompassJob") == nil)
 		job = nil
 		doubles, sees = 2, true
 		step(start + 62, target)

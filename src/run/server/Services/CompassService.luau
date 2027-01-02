@@ -14,6 +14,7 @@ local Floor = require(script.Parent.Parent.Floor)
 local JobService = require(script.Parent.JobService)
 local Pings = require(script.Parent.Parent.Pings)
 local Seeking = require(script.Parent.Parent.Seeking)
+local Shop = require(game:GetService("ReplicatedStorage").Common.Shop)
 local StateService = require(script.Parent.StateService)
 
 local CompassService = {}
@@ -81,12 +82,13 @@ function CompassService.Step(crew: { Player }, now: number, target: Vector3?, op
 	end
 	for _, player in Players:GetPlayers() do
 		local root = if table.find(crew, player) then Body.root(player) else nil
-		local zone = if root then Seeking.zone(mine, player.UserId, place(root.Position)) else nil
+		local rank = player:GetAttribute("PerkCompass") or 0 -- the compass is bought in the lobby, see Shop.Strip
+		local zone = if root and rank >= Shop.Strip.Task then Seeking.zone(mine, player.UserId, place(root.Position)) else nil
 		local text = if zone then `{zone.way},{zone.half},{zone.level}` else nil
 		if player:GetAttribute("CompassZone") ~= text then
 			player:SetAttribute("CompassZone", text)
 		end
-		local job = if root and player:GetAttribute("PerkCompass") == 1 then JobService.Nearest(root.Position) else nil -- only for who bought it
+		local job = if root and rank >= Shop.Strip.Jobs then JobService.Nearest(root.Position) else nil
 		local way = if job then `{math.round(job.X)},{math.round(job.Y)},{math.round(job.Z)}` else nil
 		if player:GetAttribute("CompassJob") ~= way then
 			player:SetAttribute("CompassJob", way)

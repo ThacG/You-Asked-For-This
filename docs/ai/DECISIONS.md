@@ -25,6 +25,7 @@ Add new entries at the top. To reverse one, add an entry that explains why.
 | 2027-01-01 | Every place gets a closing sound of its own, made and rated by Astra while ElevenLabs has no credits | Requested by Thac |
 | 2027-01-01 | The capsule gets no marker on the screen | Thac: finding the way back should be harder. The column of light and the HOME signs outdoors stay until Thac says otherwise. |
 | 2027-01-02 | The capsule is on a compass strip after all. Replaces the row above. The target only shows once somebody has seen it, before that a wide zone after a minute | Thac gets lost a lot, point 25 of the big update |
+| 2027-01-02 | The compass is gear from the office shop in four levels (way home, crew, task, side jobs), nobody has it at the start | Thac: it should be an upgrade, not something everybody has |
 | 2027-01-01 | Whoever is down watches a teammate and can switch, with `< NAME >` at the bottom | Thac: being down should not be boring |
 | 2027-01-01 | A failing rule never stops the round. It is reported once and skipped. | In the published game the clock stood at 0 and LEAVE did nothing. One error in one rule used to end the loop for everybody. |
 | 2027-01-01 | One hearing by Astra of 8 or more is enough for a sound. Replaces the average of three. | Thac: three hearings are too strict. A sound is never heard again unchanged to get a better mark. If the same file ever got a much lower mark, it has failed and is made again. |

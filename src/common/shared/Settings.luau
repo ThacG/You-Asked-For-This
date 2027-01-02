@@ -86,7 +86,7 @@ Settings.List = {
 	switch("Bob", "Comfort", "Head bob", "The view moves with every step.", true, "Run"),
 	switch("ClockCard", "Comfort", "Time clock", "Your card shows by itself once a day.", true, "Lobby"),
 	choice("Text", "Comfort", "Text size", "Makes the panels and their words larger.", "Both", { { "Normal", "Normal" }, { "Large", "Large" }, { "Largest", "Largest" } }),
-	switch("Compass", "Comfort", "Compass", "The strip below the clock with the way back and your colleagues.", true, "Run"),
+	switch("Compass", "Comfort", "Compass", "The strip below the clock, if you bought one in the shop.", true, "Run"),
 	switch("Hints", "Comfort", "Tips", "Advice from head office while you work.", true, "Run"),
 
 	{ id = "Pace", section = "Controls", kind = "Number", name = "Lobby speed", text = "How fast you walk in the lobby and the offices. Runs stay the same.", default = 24, place = "Lobby", min = 10, max = 50, step = 2 },

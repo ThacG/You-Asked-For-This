@@ -77,6 +77,9 @@ return function(theatre: any): string
 		end
 	end
 	draw()
+	check("nobody has one for free", not board.Visible)
+	me:SetAttribute("PerkCompass", 1)
+	draw()
 	check("it shows", board.Visible and find("Home") and math.abs(find("Home").Position.X.Offset - 231) < 1)
 	check("its distance", find("Home"):FindFirstChildWhichIsA("TextLabel").Text == "100 m")
 	check("only the capsule", not find("Task") and not find("Zone").Visible)
@@ -89,6 +92,7 @@ return function(theatre: any): string
 	camera.CFrame = CF.lookAt(V.new(0, 3, 100), V.new(100, 3, 100))
 	draw()
 	check("on the left hand", side("Home") == "left")
+	me:SetAttribute("PerkCompass", 3)
 	me:SetAttribute("CompassZone", "270,40,1")
 	draw()
 	check("a wide zone", find("Zone").Visible and find("Zone").Size.X.Offset > 200)
@@ -98,7 +102,15 @@ return function(theatre: any): string
 	sent = { task = { x = 100, y = 30, z = 100, sure = true }, crew = { { id = 1, x = 0, y = 3, z = 100 }, { id = 2, x = 10, y = 3, z = 90 }, { id = 3, x = 20, y = 3, z = 0, d = true } }, pings = { { x = 5, y = 3, z = 5, e = 1e12 }, { x = 5, y = 3, z = 5, e = -1 } } }
 	draw()
 	check("the task", find("Task") and find("Task"):FindFirstChildWhichIsA("TextLabel").Text == "100 m" and find("Task"):FindFirstChild("Down").Visible)
-	check("no side job without the nosy compass", not find("Job"))
+	check("no side job yet", not find("Job"))
+	for rank, want in { "Home Mate3", "Home Mate2 Mate3 Ping1", "Home Mate2 Mate3 Ping1 Task" } do
+		me:SetAttribute("PerkCompass", rank)
+		draw()
+		for _, name in { "Home", "Mate2", "Mate3", "Ping1", "Task" } do
+			check(`compass {rank}: {name}`, (find(name) ~= nil) == (string.find(want, name) ~= nil))
+		end
+	end
+	me:SetAttribute("PerkCompass", 4)
 	me:SetAttribute("CompassJob", "40,3,100")
 	draw()
 	check("the nearest side job", find("Job") and find("Job"):FindFirstChildWhichIsA("TextLabel").Text == "40 m")
