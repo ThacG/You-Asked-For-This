@@ -3943,5 +3943,56 @@
    "clean": 9.1
   },
   "stamp": "b3387615a39a"
+ },
+ "Concept_Effect_HugeCentipede_A.png": {
+  "kind": "effect",
+  "by": "Codex image tool",
+  "faults": [
+   "the knot is drawn rounder than the real pose, which lies stretched out along its way"
+  ],
+  "on": "2027-01-02",
+  "marks": {
+   "recognise": 9.3,
+   "brief": 9.0,
+   "style": 9.2,
+   "design": 9.0,
+   "build": 9.0,
+   "clean": 9.0
+  },
+  "stamp": "8dc718ce4cee"
+ },
+ "Concept_Effect_HugeVolcano_A.png": {
+  "kind": "effect",
+  "by": "Codex image tool",
+  "faults": [
+   "six stones around it are spaced a little too evenly"
+  ],
+  "on": "2027-01-02",
+  "marks": {
+   "recognise": 9.5,
+   "brief": 9.2,
+   "style": 9.3,
+   "design": 9.2,
+   "build": 9.0,
+   "clean": 9.1
+  },
+  "stamp": "fff4c329a553"
+ },
+ "Concept_Effect_HugeWhale_A.png": {
+  "kind": "effect",
+  "by": "Codex image tool",
+  "faults": [
+   "the chimney smokes during the sneeze, in the game it pops"
+  ],
+  "on": "2027-01-02",
+  "marks": {
+   "recognise": 9.5,
+   "brief": 9.2,
+   "style": 9.3,
+   "design": 9.2,
+   "build": 9.0,
+   "clean": 9.1
+  },
+  "stamp": "f47c6c016ec1"
  }
 }

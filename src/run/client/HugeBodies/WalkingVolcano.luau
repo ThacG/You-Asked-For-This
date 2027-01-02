@@ -5,10 +5,10 @@
 local Client = script.Parent.Parent
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
-local Fx = require(Client:WaitForChild("Fx"))
 local GearFx = require(Client:WaitForChild("GearFx"))
 local Huge = require(ReplicatedStorage:WaitForChild("Run"):WaitForChild("Huge"))
 local HugeArt = require(Client:WaitForChild("HugeArt"))
+local HugeFxVolcano = require(Client:WaitForChild("HugeFxVolcano"))
 local MoodController = require(Client:WaitForChild("Controllers"):WaitForChild("MoodController"))
 local Sfx = require(Client:WaitForChild("Sfx"))
 
@@ -91,6 +91,7 @@ local function blobs(now: any, time: number)
 end
 
 function WalkingVolcano.part(now: any)
+	HugeFxVolcano.gone(now)
 	for _, one in now.own.blobs or {} do
 		one.part:Destroy()
 	end
@@ -117,6 +118,7 @@ function WalkingVolcano.draw(now: any, time: number, dt: number)
 			HugeArt.hide(rig, name)
 		end
 		own.feet = nil
+		HugeFxVolcano.step(now, time, mode)
 		return
 	end
 	local goal, turn = part.Position, math.atan2(part.CFrame.LookVector.X, part.CFrame.LookVector.Z)
@@ -206,14 +208,11 @@ function WalkingVolcano.draw(now: any, time: number, dt: number)
 		spot.CFrame = rim.at:Inverse() * CFrame.new(0, 6 * scale, 0)
 		own.light = light
 	end
-	if mode == "Heave" and clock >= (own.dustAt or 0) then
-		own.dustAt = clock + 0.25
-		Fx.Step(now.at, 0.6)
-	end
 	if clock >= now.nextAt then
 		now.nextAt = clock + (if naps then 5 else 7)
 		Sfx.at(now.at + Vector3.yAxis * 24, if naps then "PeakSnore" else "PeakRumble", if naps then 0.8 else 0.45, 120, 1, CHANNEL)
 	end
+	HugeFxVolcano.step(now, time, mode)
 end
 
 return WalkingVolcano

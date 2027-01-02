@@ -27,7 +27,7 @@ local HEAVY = { Step = true, Bite = true } :: { [string]: boolean }
 
 local VOICE = { Squash = "PeakStep", Spew = "PeakSplat", Inhale = "WhaleSlurp", Crumb = "WhaleCrumb", Spout = "WhaleSpout", Tap = "LongTap", Flop = "LongTrip", Crash = "HouseTear", Erupt = "WormBurst", Dive = "WormDive", Boulder = "BoulderLand", Tread = "HouseStep", Sit = "HouseSit", Lean = "HouseSit", Stomp = "ColossusStep", Shock = "JellyShock", Hoist = "JellyHoist", Cargo = "BoulderLand", Peck = "HydraPeck", Belly = "HydraShuffle", Tear = "HydraTear", Scrap = "BoulderLand", Sprout = "PlantGrow", Snatch = "PlantWhip", Snap = "PlantSnap", Squeeze = "PlantSqueeze" } :: { [string]: string } -- those of HugeController
 
-local DRAWN = { Erupt = true, Dive = true, Boulder = true, Tread = true, Sit = true, Lean = true, Stomp = true, Sprout = true, Snatch = true, Snap = true, Squeeze = true, Peck = true, Belly = true, Tear = true, Scrap = true, Shock = true, Hoist = true, Cargo = true } :: { [string]: boolean } -- HugeFxWorm, HugeFxCyclops, HugeFxHouse, HugeFxColossus, HugeFxFlytrap, HugeFxHydra and HugeFxJellyfish show what happens there
+local DRAWN = { Erupt = true, Dive = true, Boulder = true, Tread = true, Sit = true, Lean = true, Stomp = true, Sprout = true, Snatch = true, Snap = true, Squeeze = true, Peck = true, Belly = true, Tear = true, Scrap = true, Shock = true, Hoist = true, Cargo = true, Tap = true, Flop = true, Crash = true, Squash = true, Spew = true, Inhale = true, Crumb = true, Spout = true } :: { [string]: boolean } -- HugeFxWorm, HugeFxCyclops, HugeFxHouse, HugeFxColossus, HugeFxFlytrap, HugeFxHydra, HugeFxJellyfish, HugeFxCentipede, HugeFxVolcano and HugeFxWhale show what happens there
 
 local LANES = { Roll = true, Beam = true, Zap = true, Bone = true, Bats = true, Star = true, Wrap = true, Breath = true, Snowball = true, Gulp = true } :: { [string]: boolean } -- marked as a strip
 local QUIET = { Abduct = true, Brew = true, Ball = true, Ambush = true, Hurl = true, Ring = true } :: { [string]: boolean } -- what happens there is drawn by CurseController
@@ -247,7 +247,6 @@ local function crash(fall: Fall)
 		mark:Destroy()
 	end
 	if fall.kind == "March" then -- its body shows that it is there
-		Fx.Step(fall.at, 0.8)
 		return
 	elseif fall.kind == "Pounce" then
 		Fx.Step(fall.at, 0.9)

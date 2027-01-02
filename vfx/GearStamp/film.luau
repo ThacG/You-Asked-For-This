@@ -512,7 +512,7 @@ local function stand(player: any, at: any, runs: number?) -- runs: how far the s
 end
 
 -- The pieces of a huge monster, as big as the stage script makes them
-local GROWN, DOWN = { Sandworm = 4.4, Cyclops = 4.45, HauntedHouse = 3.6, Sandworm_Mound = 2.6, CyclopsRock = 1, CyclopsThing = 1, CyclopsShed = 1, Colossus = 4, Flytrap = 4, FlytrapVine = 4, Hydra = 2, Jellyfish = 2 } :: { [string]: number }, { HauntedHouse = 4.51, Colossus = 5.25 } :: { [string]: number }
+local GROWN, DOWN = { Sandworm = 4.4, Cyclops = 4.45, HauntedHouse = 3.6, Sandworm_Mound = 2.6, CyclopsRock = 1, CyclopsThing = 1, CyclopsShed = 1, Colossus = 4, Flytrap = 4, FlytrapVine = 4, Hydra = 2, Jellyfish = 2, Centipede = 2, WalkingVolcano = 2, SkyWhale = 2 } :: { [string]: number }, { HauntedHouse = 4.51, Colossus = 5.25 } :: { [string]: number }
 local function herd(kind: string)
 	for _, word in process.args do
 		if string.sub(word, 1, 10) == "creatures=" then
@@ -1287,6 +1287,167 @@ function scenes.jelly(eyes: string)
 end
 
 -- The film --------------------------------------------------------------------------------------------------------------------------------
+-- The centipede on a way that bends. Its length is 121, so its nose starts far along it.
+function scenes.centipede(eyes: string)
+	field("grass")
+	local who = person(1, CF.lookAlong(V(14, 3, 34), V(0, 0, -1)))
+	me = who
+	local roof = if eyes == "roof" then 15 else 0
+	local way, spots, s, last = {}, {} :: { any }, 0, nil :: any
+	for i = 0, 50 do
+		local d = i * 6 - 150
+		local at = if eyes == "wall" then V(6 * math.sin(d / 30), 0, d + 22) else V(-d * 0.2 + 12 * math.sin(d / 34) - 4, 0, 0) + V(d, 0, 0) * 0.96 + V(0, 0, 10 * math.sin(d / 40))
+		if roof > 0 and math.abs(at.X) < 9 then
+			at += V(0, roof, 0)
+		end
+		s += if last then (at - last).Magnitude else 0
+		last = at
+		table.insert(spots, { s = s, at = at })
+		table.insert(way, string.format("%.1f,%.1f,%.1f,%.1f", s, at.X, at.Y, at.Z))
+	end
+	local stops = eyes ~= "run" and eyes ~= "stop" and eyes ~= "start" and eyes ~= "roof" and eyes ~= "wall"
+	local along = if stops or eyes == "start" then 152 elseif eyes == "stop" then 131 else 110
+	local function shell(i: number): any -- the ground under this one while it stands
+		for k = 2, #spots do
+			if spots[k].s >= along - 2 - i * 7 then
+				return spots[k].at
+			end
+		end
+		return last
+	end
+	local part = huge("Centipede", { Scale = 1, Mode = if stops or eyes == "start" then "Rest" else "Run", Open = eyes ~= "wall", Trail = table.concat(way, ";"), Pace = if stops then 0 else 21, GoAt = START + (if eyes == "start" then 1.9 else 0), Along = along })
+	part.CFrame = CF.lookAlong(V(0, 0, 0), V(0, 0, 1))
+	local zone = zones(part)
+	local house: any = if eyes == "roof" then solid(V(18, 15, 18), V(0, 7.5, 2), "B98A5E") else nil
+	local walls: any = if eyes == "wall" then solid(V(90, 26, 2), V(0, 13, 14), "D9CDB4") else nil
+	local times = { run = { 1, 2, 2.1, 2.2, 2.6, 3, 3.4, 5 }, start = { 0.5, 1.6, 1.95, 2.1, 2.3, 2.6, 3, 3.5 }, stop = { 0.8, 1.05, 1.15, 1.3, 1.45, 1.7, 2, 2.4 }, rest = { 0.2, 0.5, 1, 1.5, 2, 2.6, 3.2, 4 }, lace = { 0.9, 1.05, 1.12, 1.2, 1.35, 1.6, 2, 2.4 }, tap = { 1, 1.4, 1.9, 2.02, 2.1, 2.25, 2.5, 3 }, trip = { 1.2, 2, 2.6, 3, 3.15, 3.25, 3.35, 3.5, 3.7, 4, 4.4, 5, 6, 8 }, roof = { 2, 3, 3.1, 3.25, 3.5, 3.9, 4.4, 5 }, wall = { 0.5, 1.6, 2, 2.1, 2.3, 2.6, 3, 3.6 } } :: { [string]: { number } }
+	return { times = times[eyes], each = function(t)
+		stand(who, CF.lookAlong(V(14, 3, 34), V(0, 0, -1)))
+		if eyes == "rest" or eyes == "stop" or eyes == "lace" or eyes == "tap" or eyes == "trip" then
+			part:SetAttribute("Lace1", 3)
+			part:SetAttribute("Lace2", 5)
+			part:SetAttribute("Lace3", 9)
+			if (eyes == "lace" or eyes == "trip") and t > 1 then
+				part:SetAttribute("Tied1", true)
+				part:SetAttribute("Knock", START + 1)
+			end
+		end
+		if eyes == "stop" and t > 1 then
+			part:SetAttribute("Mode", "Rest")
+			part:SetAttribute("Pace", 0)
+			part:SetAttribute("Along", 152)
+		elseif eyes == "start" then
+			part:SetAttribute("Mode", if t < 0.1 then "Rest" else "Run")
+		elseif eyes == "tap" then
+			zone("a", "Tap", shell(4) + V(0, 0, 7), 2, 5, { Foot = 4 })
+		elseif eyes == "trip" and t > 1 then
+			for i = 1, 3 do
+				part:SetAttribute("Lace" .. i, nil)
+				part:SetAttribute("Tied" .. i, nil)
+			end
+			part:SetAttribute("Mode", if t < 3.2 then "Trip" else "Knot")
+			for i = 1, 16, 2 do
+				zone("f" .. i, "Flop", shell(i), 3.2, 8.5, { Foot = i })
+			end
+		elseif eyes == "roof" then
+			zone("a", "Crash", V(0, 0, 2), 3, 14)
+			if t > 3 then
+				house.Transparency = 1
+			end
+		elseif eyes == "wall" then
+			zone("a", "Lean", V(0, 0, 21), 2, 8)
+		end
+		camera.FieldOfView = 70
+		camera.CFrame = if eyes == "lace" then CF.lookAt(V(20, 8, 32), V(20, 5, 8)) elseif eyes == "tap" then CF.lookAt(V(20, 8, 38), V(16, 5, 8)) elseif eyes == "trip" then CF.lookAt(V(14, 17, 66), V(6, 9, 4)) elseif eyes == "wall" then CF.lookAt(V(30, 9, 56), V(0, 9, 18)) elseif eyes == "roof" then CF.lookAt(V(20, 16, 56), V(0, 9, 4)) elseif eyes == "rest" or eyes == "stop" then CF.lookAt(V(40, 9, 42), V(28, 8, 6)) elseif eyes == "run" then CF.lookAt(V(-4, 24, 52), V(-2, 2, 2)) else CF.lookAt(V(6, 9, 46), V(4, 8, 4))
+	end }
+end
+
+-- The volcano with a bad stomach. Its front is +Z, its feet stand 7.5 to each side.
+function scenes.volcano(eyes: string)
+	field("grass")
+	local who = person(1, CF.lookAlong(V(20, 3, 46), V(0, 0, -1)))
+	me = who
+	local part = huge("WalkingVolcano", { Scale = 1, Mode = "Walk", Open = true, Leg1 = V(7.5, 0, 0), Leg2 = V(-7.5, 0, 0), Since = START - 20, Turned = 0 })
+	part.CFrame = CF.lookAlong(V(0, 0, 0), V(0, 0, 1))
+	local zone = zones(part)
+	local walls: any
+	local times = { step = { 1, 1.7, 1.95, 2.05, 2.15, 2.3, 2.6, 3.2 }, burp = { 1.1, 1.3, 1.6, 1.9, 2.2, 2.45, 2.55, 2.65, 2.8, 3, 3.6, 5 }, heave = { 0.3, 1, 1.6, 2.1, 2.5, 2.75, 2.85, 2.95, 3.1, 3.35, 3.7, 4.2, 4.65, 4.9, 5.4, 6.4 }, daze = { 0.5, 1.2, 1.8, 2.6, 3.4, 3.8, 4.25, 4.35, 4.5, 4.8, 5.4, 6.5, 8.6, 9.4 }, wall = { 1.2, 1.9, 2.05, 2.2, 2.6, 3.2 } } :: { [string]: { number } }
+	return { times = times[eyes], each = function(t)
+		stand(who, CF.lookAlong(V(20, 3, 46), V(0, 0, -1)))
+		if eyes == "step" then
+			zone("a", "Squash", V(8, 0, 14), 2, 7, { Foot = 1 })
+			part.CFrame = CF.lookAlong(V(0, 0, if t > 0.5 then 14 else 0), V(0, 0, 1)) -- the server says where it will be, it follows
+		elseif eyes == "burp" then
+			for i, at in { V(18, 0, 30), V(-16, 0, 34) } do
+				zone("a" .. i, "Spew", at, 2.2 + i * 0.3, 6)
+				if t > 0.5 then
+					zone("b" .. i, "Lava", at, 2.3 + i * 0.3, 6, { Lasts = 12 })
+				end
+			end
+		elseif eyes == "heave" then
+			part:SetAttribute("Mode", if t < 0.2 then "Walk" elseif t < 2.8 then "Heave" else "Sit")
+			if t > 2.8 then
+				zone("s", "Sit", V(0, 0, 0), 4.8, 15)
+				for i, at in { V(18, 0, 34), V(-26, 0, 30), V(38, 0, 8), V(-40, 0, 12), V(4, 0, 50), V(30, 0, 52) } do
+					zone("a" .. i, "Spew", at, 4.4 + i * 0.3, 6)
+					zone("b" .. i, "Lava", at, 4.5 + i * 0.3, 6, { Lasts = 12 })
+				end
+			end
+		elseif eyes == "daze" then
+			part:SetAttribute("Turned", if t < 2 then t / 2 else 0)
+			part:SetAttribute("Mode", if t < 2 then "Walk" elseif t < 4.2 then "Daze" else "Nap")
+			if t > 2 then
+				zone("s", "Sit", V(0, 0, 0), 4.2, 15)
+			end
+		elseif eyes == "wall" then
+			walls = walls or solid(V(90, 26, 2), V(0, 13, 18), "D9CDB4")
+			part:SetAttribute("Open", nil)
+			part:SetAttribute("Mode", if t < 2 then "Lean" else "Look")
+			zone("a", "Lean", V(0, 0, 25), 2, 8)
+		end
+		camera.FieldOfView = 70
+		camera.CFrame = if eyes == "step" then CF.lookAt(V(24, 7, 44), V(6, 9, 12)) elseif eyes == "burp" then CF.lookAt(V(6, 10, 78), V(0, 18, 10)) elseif eyes == "heave" then CF.lookAt(V(14, 12, 96), V(0, 45, 0)) elseif eyes == "daze" then CF.lookAt(V(20, 14, 82), V(0, 24, 0)) else CF.lookAt(V(16, 8, 58), V(0, 9, 20))
+	end }
+end
+
+-- The whale in the evening sky. The floor of its room lies 44 high, its nose looks at +Z.
+function scenes.whale(eyes: string)
+	field("grass")
+	local who = person(1, CF.lookAlong(V(18, 3, 40), V(0, 0, -1)))
+	me = who
+	local part = huge("SkyWhale", { Scale = 1, Mode = "Swim", Open = true, Belly = "House,Thing" })
+	part.CFrame = CF.lookAlong(V(0, 0, 0), V(0, 0, 1))
+	local zone = zones(part)
+	local times = { swim = { 1, 2.5, 3.2, 4, 6, 8 }, suck = { 0.6, 1.1, 1.6, 2, 2.5, 2.9, 3.05, 3.15, 3.3, 3.6, 4, 4.6 }, crumb = { 0.9, 1.2, 1.6, 1.9, 2.02, 2.1, 2.3, 2.8 }, sneeze = { 0.5, 1, 1.5, 2, 2.4, 2.55, 2.62, 2.7, 2.8, 3, 3.4, 4, 4.85, 5, 5.2, 6 }, hic = { 1, 3.3, 3.5, 4, 5, 6.3, 6.6, 7.4 }, mill = { 1, 1.1, 1.3, 1.6 }, peek = { 0.5, 1, 1.5, 2.2, 2.6, 3.2 } } :: { [string]: { number } }
+	return { times = times[eyes], each = function(t)
+		stand(who, CF.lookAlong(V(18, 3, 40), V(0, 0, -1)))
+		if eyes == "suck" and t > 0.5 then
+			part:SetAttribute("Mode", if t < 3 then "Suck" else "Swim")
+			part:SetAttribute("Mouth", if t < 3 then V(4, 0, 22) else nil)
+			zone("a", "Inhale", V(4, 0, 22), 3, 10.5)
+		elseif eyes == "crumb" then
+			zone("a", "Crumb", V(6, 0, 14), 2, 5)
+		elseif eyes == "sneeze" then
+			part:SetAttribute("Mode", if t < 0.5 then "Swim" elseif t < 2.5 then "Sneeze" else "Dizzy")
+			if t > 2.5 then
+				part:SetAttribute("Belly", "")
+				zone("a", "Spout", V(-20, 0, 36), 4.9, 9.5, { Holds = "House" })
+				zone("b", "Spout", V(26, 0, 20), 5.15, 6.5, { Holds = "Thing" })
+			end
+		elseif eyes == "hic" then
+			part:SetAttribute("Mode", "Dizzy")
+		elseif eyes == "mill" and t > 1 then
+			part:SetAttribute("Knock", START + 1)
+		elseif eyes == "peek" then
+			part:SetAttribute("Open", nil)
+			part:SetAttribute("Mode", "Peek")
+			zone("a", "Peek", V(0, 0, 0), 2.4, 14)
+		end
+		camera.FieldOfView = 70
+		camera.CFrame = if eyes == "suck" then CF.lookAt(V(30, 9, 74), V(2, 27, 14)) elseif eyes == "crumb" then CF.lookAt(V(22, 7, 42), V(4, 14, 12)) elseif eyes == "sneeze" then CF.lookAt(V(74, 10, 62), V(0, 38, 26)) elseif eyes == "mill" then CF.lookAt(V(5, 50, 6), V(0, 47, -1)) elseif eyes == "peek" then CF.lookAt(V(18, 7, 40), V(0, 22, 0)) else CF.lookAt(V(40, 10, 70), V(0, 46, 4))
+	end }
+end
+
 local function list3(v: any): { number }
 	return { v.X, v.Y, v.Z }
 end
