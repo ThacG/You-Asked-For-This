@@ -1513,6 +1513,9 @@ end)
 later("farm", function(test)
 	return test(node(RUN), node(SERVER), load(field), theatre)
 end)
+later("flop", function(test) -- whoever trips lies down, and gets up again
+	return test(load("src/run/client/Flop.luau"))
+end)
 later("glide-parts", function(test) -- what the server moves a little at a time: doors, sinking platforms
 	return test(theatre)
 end)

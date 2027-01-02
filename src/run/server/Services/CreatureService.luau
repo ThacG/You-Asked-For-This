@@ -1013,6 +1013,8 @@ function CreatureService.Trip(x: number, z: number, radius: number, seconds: num
 			letGo(scene :: Scene, hunter)
 			empty(scene :: Scene, hunter)
 			mind.until_, any = (scene :: Scene).now + (seconds or 2.4), true
+			hunter.model:SetAttribute("FlatFrom", workspace:GetServerTimeNow()) -- every screen lays it down, see Flop
+			hunter.model:SetAttribute("FlatUntil", workspace:GetServerTimeNow() + (seconds or 2.4))
 			Brain.become(mind, (scene :: Scene).now, if kind then "Rest" else "Stunned")
 		end
 	end

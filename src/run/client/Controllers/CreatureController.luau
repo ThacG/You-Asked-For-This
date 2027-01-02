@@ -16,6 +16,7 @@ local DepthPieces = require(Run:WaitForChild("DepthPieces"))
 
 local Doubles = require(script.Parent.Parent:WaitForChild("Doubles"))
 local Songs = require(script.Parent.Parent:WaitForChild("Songs"))
+local Flop = require(script.Parent.Parent:WaitForChild("Flop"))
 local Fx = require(script.Parent.Parent:WaitForChild("Fx"))
 local GearFx = require(script.Parent.Parent:WaitForChild("GearFx"))
 local HandsController = require(script.Parent:WaitForChild("HandsController"))
@@ -45,6 +46,7 @@ type Animal = { climb: boolean?, gold: { [BasePart]: Color3 }?, trace: Model?, o
 	crows: { { Piece } }?, -- the birds of a scarecrow
 	net: Model?, -- hangs over it after a good shot
 	still: boolean?,
+	fell: number?, shape: Flop.Shape?, -- how far it has gone over after it tripped
 	off: Vector3?, -- how far from its body it is still drawn
 	ink: Highlight?, -- as a cut-out of paper, see GearFx.Shown
 	reach: Reach?, -- how much room it takes in your own arms
@@ -631,11 +633,12 @@ local function shake(animal: Animal, before: string, head: CFrame, feet: CFrame)
 			MoodController.Thump(math.clamp(1.3 - (workspace.CurrentCamera.CFrame.Position - feet.Position).Magnitude / 60, 0, 1))
 		end
 	end
-	local dizzy = mode == "Stunned" and animal.clock - animal.since > 0.35
+	local flat = (animal.fell or 0) > 0.8
+	local dizzy = flat or mode == "Stunned" and animal.clock - animal.since > 0.35
 	if dizzy then
 		local stars = animal.stars or Fx.Stars()
 		animal.stars = stars
-		stars.turn(head * CFrame.new(0, 1, 1.4), animal.clock)
+		stars.turn(if flat then CFrame.new(head.Position + Vector3.yAxis * 1.7) else head * CFrame.new(0, 1, 1.4), animal.clock)
 	elseif animal.stars then
 		animal.stars.done()
 		animal.stars = nil
@@ -959,6 +962,31 @@ local function draw(animal: Animal, dt: number)
 			animal.over = top
 		end
 		feet *= CFrame.new(0, animal.over * scale, 0) * CFrame.Angles(0, 0, math.pi)
+	else -- it tripped, and lies there
+		local lies = (mode == "Rest" or mode == "Stunned") and not riding
+		local was = animal.fell or 0
+		local down = if lies then Flop.down(animal.model:GetAttribute("FlatFrom") :: number?, animal.model:GetAttribute("FlatUntil") :: number?, workspace:GetServerTimeNow(), Ui.calm()) else 0
+		down = math.max(down, was - dt * 4) -- whoever is called away gets up first
+		if down > 0 then
+			if not animal.shape then
+				local parts = {}
+				for _, piece in animal.pieces do
+					table.insert(parts, { at = placed[piece.joint] * piece.offset, size = piece.size / animal.first })
+				end
+				animal.shape = Flop.shape(parts, scale)
+			end
+			local shape = animal.shape :: Flop.Shape
+			local floor = feet
+			feet = Flop.lay(feet, shape, down, scale, animal.clock)
+			if was < 0.9 and down >= 0.9 and was < down and shape.most > 1 then -- it hits the floor
+				Fx.Step((floor * CFrame.new(1, 0, -shape.top * scale * 0.5)).Position, 0.9)
+				Fx.Step((floor * CFrame.new(-1, 0, -shape.top * scale * 0.2)).Position, 0.7)
+				Sfx.at(floor.Position, "ZombieStep", 0.9, 80, 0.7, "Creatures")
+			end
+			animal.fell = down
+		else
+			animal.fell, animal.shape = nil, nil
+		end
 	end
 	local tall = pose.tall or 1
 	local wide = (animal.model:GetAttribute("Build") or 1) :: number / math.sqrt(tall)
