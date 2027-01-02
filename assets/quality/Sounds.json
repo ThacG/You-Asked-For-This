@@ -608,6 +608,54 @@
    "redo": ""
   }
  },
+ "BalloonUp": {
+  "kind": "sound",
+  "brief": "a balloon squeaks between fingers and then lifts you softly into the air with a rising whoosh, 1.5 s. Comic",
+  "words": "a rubber balloon squeaking and rising",
+  "kin": [
+   "a balloon popping",
+   "a whoosh",
+   "a small bird chirping"
+  ],
+  "like": "ClownPop",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "4d877dee6816",
+   "mark": 7.4,
+   "marks": {
+    "recognise": 7.3,
+    "mood": 8.2,
+    "body": 6.8,
+    "shape": 7.1,
+    "clean": 7.4
+   },
+   "heard": "squeaky toy followed by a swoosh",
+   "good": "funny rubber squeal",
+   "improve": "soften and extend the lift"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "4d877dee6816",
+   "marks": {
+    "recognise": 7,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like steam hissing 30%, not like a rubber balloon squeaking and rising"
+   ]
+  },
+  "limit": {
+   "stamp": "4d877dee6816",
+   "tries": 6,
+   "stopped": true,
+   "on": "2027-01-02"
+  }
+ },
  "BasketDrop": {
   "kind": "sound",
   "words": "something dropped in a basket",
@@ -826,6 +874,54 @@
    "improve": "distinguish two paw contacts // distinguish paired paw contacts // distinguish both paws"
   }
  },
+ "BearSorry": {
+  "kind": "sound",
+  "brief": "a big wooden bear that shows how tall you must be says it is sorry without words: a low friendly mm-mm with a creak of wood, 2 s",
+  "words": "a friendly bear humming a low apologetic no",
+  "kin": [
+   "a bear growling",
+   "a person talking",
+   "a door creaking"
+  ],
+  "like": "ClosingCircus",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "5f5cbd1bb4f1",
+   "mark": 7.3,
+   "marks": {
+    "recognise": 7.1,
+    "mood": 7.4,
+    "body": 7.5,
+    "shape": 7.2,
+    "clean": 7.4
+   },
+   "heard": "sleepy creature grunting twice beside a door",
+   "good": "expressive downward inflection",
+   "improve": "warmer nasal hum, clearer timber"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "5f5cbd1bb4f1",
+   "marks": {
+    "recognise": 3,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like a pig grunting 97%, not like a friendly bear humming a low apologetic no"
+   ]
+  },
+  "limit": {
+   "stamp": "5f5cbd1bb4f1",
+   "tries": 9,
+   "stopped": true,
+   "on": "2027-01-02"
+  }
+ },
  "BeesAngry": {
   "kind": "sound",
   "brief": "a swarm of angry bees attacking",
@@ -900,6 +996,45 @@
    "good": "convincing overlapping wing pitches",
    "improve": "add individual close flybys",
    "redo": ""
+  }
+ },
+ "BellRing": {
+  "kind": "sound",
+  "brief": "the bell at the top of a high striker at the fair is hit: one big bright brass DING that rings out, 2 s",
+  "words": "a loud brass bell hit once",
+  "kin": [
+   "a bell ringing",
+   "a gong"
+  ],
+  "like": "GateBonk",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "e1c15ff45a30",
+   "mark": 8.2,
+   "marks": {
+    "recognise": 8.8,
+    "mood": 8.3,
+    "body": 7.6,
+    "shape": 8.2,
+    "clean": 8.1
+   },
+   "heard": "bright metal bell struck once",
+   "good": "immediate brilliant attack",
+   "improve": "richer brass resonance and more natural decay"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "e1c15ff45a30",
+   "marks": {
+    "recognise": 9.5,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
   }
  },
  "BinderClose": {
@@ -2301,6 +2436,101 @@
    "heard": "goofy bass singer scatting over accordion chops / deep comic nonsense singing with accordion punches / rubbery bass singer doing comic accordion scat",
    "good": "distinct rhythmic punctuation",
    "improve": "more nasal delivery, clearer consistent claps // make claps unambiguous on all sixteen beats // clap every beat, not just alternating accents"
+  }
+ },
+ "BumperHit": {
+  "kind": "sound",
+  "brief": "two bumper cars hit each other: a fat rubber bump, the body rattles and one little electric spark, 0.6 s",
+  "words": "two bumper cars colliding with a rubber thud",
+  "kin": [
+   "a drum hit",
+   "a bass drum",
+   "a slap"
+  ],
+  "like": "CarBump",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "a9c182680033",
+   "mark": 7.3,
+   "marks": {
+    "recognise": 6.8,
+    "mood": 7.4,
+    "body": 7.1,
+    "shape": 7.5,
+    "clean": 7.8
+   },
+   "heard": "punch followed by electrical crackle",
+   "good": "satisfying compact impact",
+   "improve": "add elastic rebound and distinct chassis rattle"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "a9c182680033",
+   "marks": {
+    "recognise": 3,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like heavy footsteps 66%, not like two bumper cars colliding with a rubber thud"
+   ]
+  },
+  "limit": {
+   "stamp": "a9c182680033",
+   "tries": 6,
+   "stopped": true,
+   "on": "2027-01-02"
+  }
+ },
+ "BumperHum": {
+  "kind": "loop",
+  "brief": "the electric motor of a bumper car while it drives, a warm buzzing hum, 4 s, a loop",
+  "words": "an electric bumper car motor humming",
+  "kin": [
+   "a machine humming",
+   "an insect buzzing",
+   "a fan"
+  ],
+  "like": "RoverMotor",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "5bc6ef3344d6",
+   "mark": 6.2,
+   "marks": {
+    "recognise": 5.5,
+    "mood": 6.0,
+    "body": 6.4,
+    "shape": 5.2,
+    "clean": 8.1
+   },
+   "heard": "sustained electric razor drone",
+   "good": "warm harmonic buzz",
+   "improve": "add motor load fluctuations and rolling vibration"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "5bc6ef3344d6",
+   "marks": {
+    "recognise": 6,
+    "loud": 8.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like a synthesizer chord 85%, not like an electric bumper car motor humming"
+   ]
+  },
+  "limit": {
+   "stamp": "5bc6ef3344d6",
+   "tries": 10,
+   "on": "2027-01-02"
   }
  },
  "BwPip": {
@@ -5155,6 +5385,47 @@
    ]
   }
  },
+ "ClosingThemePark": {
+  "kind": "sound",
+  "brief": "an old loudspeaker in a park: a gong, then a friendly tired announcer: The park is now closing. Please get off all rides. 5 s",
+  "words": "a loudspeaker announcement that the park is closing",
+  "kin": [
+   "a person talking",
+   "a bell ringing"
+  ],
+  "like": "ClosingCircus",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "d9102844014d",
+   "mark": 8.2,
+   "marks": {
+    "recognise": 8.7,
+    "mood": 7.6,
+    "body": 8.1,
+    "shape": 8.5,
+    "clean": 8.3
+   },
+   "heard": "vintage station closing announcement",
+   "good": "convincing PA echo and diction",
+   "improve": "tire the delivery, replace electronic chime with gong"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "d9102844014d",
+   "marks": {
+    "recognise": 3,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like an electric guitar 100%, not like a loudspeaker announcement that the park is closing"
+   ]
+  }
+ },
  "ClosingUnderwater": {
   "kind": "sound",
   "words": "a submarine dive alarm",
@@ -5429,6 +5700,211 @@
    "heard": "heavy step on a squeaky toy",
    "good": "delightful weight-to-squeak contrast",
    "improve": "soften second squeak slightly"
+  }
+ },
+ "CoasterBrake": {
+  "kind": "sound",
+  "brief": "a rollercoaster train brakes in the station: a short squeak of the brakes, then a hiss of compressed air, 2 s",
+  "words": "train brakes squeaking and compressed air hissing",
+  "kin": [
+   "steam hissing",
+   "a train",
+   "a door creaking"
+  ],
+  "like": "CeilingCreak",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "07fa7f47f1e8",
+   "mark": 8.2,
+   "marks": {
+    "recognise": 8.8,
+    "mood": 7.6,
+    "body": 8.0,
+    "shape": 8.5,
+    "clean": 8.1
+   },
+   "heard": "squealing brakes releasing compressed air",
+   "good": "convincing mechanical sequence",
+   "improve": "tame shrill squeal, add settling wheel rumble"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "07fa7f47f1e8",
+   "marks": {
+    "recognise": 9,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
+ },
+ "CoasterCheer": {
+  "kind": "sound",
+  "brief": "four grown-ups with their hands up in a rollercoaster cheer happily at the drop, WOOO, 2 s. Only joy, no fear",
+  "words": "four adults cheering woo happily on a rollercoaster",
+  "kin": [
+   "a crowd cheering",
+   "a man shouting",
+   "a woman laughing"
+  ],
+  "like": "WinnerFanfare",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "21451a890043",
+   "mark": 8.6,
+   "marks": {
+    "recognise": 9.0,
+    "mood": 9.1,
+    "body": 8.1,
+    "shape": 8.5,
+    "clean": 8.2
+   },
+   "heard": "several adults whooping together",
+   "good": "lively overlapping voices",
+   "improve": "vary sustained pitches to reduce rehearsed quality"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "21451a890043",
+   "marks": {
+    "recognise": 3,
+    "loud": 8.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like a wolf howling 85%, not like four adults cheering woo happily on a rollercoaster"
+   ]
+  }
+ },
+ "CoasterFlash": {
+  "kind": "sound",
+  "brief": "an old photo camera takes the ride picture: a click with a pop of the flash, then the thin rising whine while it charges, 1 s",
+  "words": "an old camera flash going off with a charging whine",
+  "kin": [
+   "a small metal click",
+   "a robot beeping"
+  ],
+  "like": "SwitchOn",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "6c6bed30d441",
+   "mark": 8.2,
+   "marks": {
+    "recognise": 8.6,
+    "mood": 8.5,
+    "body": 7.5,
+    "shape": 8.4,
+    "clean": 8.2
+   },
+   "heard": "camera shutter and cartoon charging whistle",
+   "good": "excellent mechanical timing",
+   "improve": "less birdlike modulation on recharge"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "6c6bed30d441",
+   "marks": {
+    "recognise": 9,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
+ },
+ "CoasterLift": {
+  "kind": "sound",
+  "brief": "one clank of the chain that pulls a rollercoaster up its hill, 0.5 s, heard again and again on the way up",
+  "words": "one clank of a rollercoaster chain lift",
+  "kin": [
+   "a chain rattling",
+   "a small metal click",
+   "metal crashing"
+  ],
+  "like": "CrabScuttle",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "dffa02b46800",
+   "mark": 7.7,
+   "marks": {
+    "recognise": 7.8,
+    "mood": 7.4,
+    "body": 8.0,
+    "shape": 7.7,
+    "clean": 7.8
+   },
+   "heard": "heavy sliding bolt locking",
+   "good": "convincing mechanical resistance",
+   "improve": "distinguish individual chain links more clearly"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "dffa02b46800",
+   "marks": {
+    "recognise": 9.5,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  },
+  "limit": {
+   "stamp": "dffa02b46800",
+   "tries": 10,
+   "on": "2027-01-02"
+  }
+ },
+ "CoasterRush": {
+  "kind": "sound",
+  "brief": "a rollercoaster train rushes past: steel wheels roar on steel rails, come near and go away, 3 s",
+  "words": "a rollercoaster train rushing past on steel rails",
+  "kin": [
+   "a train",
+   "a whoosh"
+  ],
+  "like": "PassageWhoosh",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "b918032b0b1b",
+   "mark": 8.4,
+   "marks": {
+    "recognise": 8.8,
+    "mood": 8.0,
+    "body": 8.5,
+    "shape": 8.7,
+    "clean": 8.2
+   },
+   "heard": "train rattling past at speed",
+   "good": "convincing approach and recession",
+   "improve": "brighter wheel squeal near closest pass"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "b918032b0b1b",
+   "marks": {
+    "recognise": 9,
+    "loud": 9.5,
+    "real": 9.5,
+    "clean": 9.5
+   },
+   "faults": []
   }
  },
  "CoinJingle": {
@@ -5845,6 +6321,53 @@
     "clean": 9.5
    },
    "faults": []
+  }
+ },
+ "CupSpin": {
+  "kind": "sound",
+  "brief": "a teacup ride turns: the wooden floor rumbles round and round and big cups clink on their saucers, 3 s",
+  "words": "wooden floor rolling round and porcelain cups clinking",
+  "kin": [
+   "a small metal click",
+   "a bell ringing"
+  ],
+  "like": "PassageWhoosh",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "78494bd7018d",
+   "mark": 7.8,
+   "marks": {
+    "recognise": 7.6,
+    "mood": 8.5,
+    "body": 7.8,
+    "shape": 7.5,
+    "clean": 7.7
+   },
+   "heard": "crockery bouncing on a rolling cart",
+   "good": "delightful ceramic chatter",
+   "improve": "clearer circular movement and periodic floor strain"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "78494bd7018d",
+   "marks": {
+    "recognise": 3,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like an electric guitar 49%, not like wooden floor rolling round and porcelain cups clinking"
+   ]
+  },
+  "limit": {
+   "stamp": "78494bd7018d",
+   "tries": 5,
+   "stopped": true,
+   "on": "2027-01-02"
   }
  },
  "CyclopsBlind": {
@@ -9968,6 +10491,93 @@
    "redo": ""
   }
  },
+ "FlumeRun": {
+  "kind": "sound",
+  "brief": "a log boat shoots down a water slide: water rushes and roars along the wooden hull, faster and faster, 3 s",
+  "words": "a log boat rushing down a water slide",
+  "kin": [
+   "water splashing",
+   "water pouring",
+   "ocean waves"
+  ],
+  "like": "TideRush",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "56a559c3b443",
+   "mark": 7.6,
+   "marks": {
+    "recognise": 7.7,
+    "mood": 7.5,
+    "body": 7.7,
+    "shape": 8.0,
+    "clean": 7.2
+   },
+   "heard": "accelerating rush of turbulent water",
+   "good": "convincing gathering speed",
+   "improve": "distinct wooden hull vibration beneath the spray"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "56a559c3b443",
+   "marks": {
+    "recognise": 8,
+    "loud": 9.5,
+    "real": 9.5,
+    "clean": 9.5
+   },
+   "faults": []
+  },
+  "limit": {
+   "stamp": "56a559c3b443",
+   "tries": 5,
+   "stopped": true,
+   "on": "2027-01-02"
+  }
+ },
+ "FlumeSplash": {
+  "kind": "sound",
+  "brief": "a log boat hits the pool at the end of the water slide: one huge splash, then drops rain back into the water, 2 s",
+  "words": "a huge water splash with drops falling back",
+  "kin": [
+   "water splashing",
+   "ocean waves"
+  ],
+  "like": "ProblemSplash",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "234b3140bd88",
+   "mark": 8.3,
+   "marks": {
+    "recognise": 8.5,
+    "mood": 8.2,
+    "body": 8.6,
+    "shape": 8.4,
+    "clean": 8.0
+   },
+   "heard": "something massive crashing into water",
+   "good": "weighty impact and distinct returning droplets",
+   "improve": "tame the explosive opening crack"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "234b3140bd88",
+   "marks": {
+    "recognise": 3,
+    "loud": 9.5,
+    "real": 9.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like bubbles 100%, not like a huge water splash with drops falling back"
+   ]
+  }
+ },
  "Forest": {
   "kind": "music",
   "brief": "mysterious folk music in a moonlit forest, a loop",
@@ -10184,6 +10794,132 @@
    "good": "startling entrance and spectral echo",
    "improve": "add a brief materialisation rush",
    "redo": ""
+  }
+ },
+ "GhostFold": {
+  "kind": "sound",
+  "brief": "a big cardboard figure folds away: a quick flap of thick cardboard and a clap as it shuts, 0.5 s",
+  "words": "cardboard folding shut with a clap",
+  "kin": [
+   "rustling paper",
+   "a slap",
+   "a door slamming"
+  ],
+  "like": "PageFlip1",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "19197be51a83",
+   "mark": 7.5,
+   "marks": {
+    "recognise": 7.2,
+    "mood": 7.2,
+    "body": 7.3,
+    "shape": 7.7,
+    "clean": 8.0
+   },
+   "heard": "heavy flap slamming shut",
+   "good": "decisive closure",
+   "improve": "introduce corrugated flex before impact to distinguish cardboard from wood"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "19197be51a83",
+   "marks": {
+    "recognise": 9,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  },
+  "limit": {
+   "stamp": "19197be51a83",
+   "tries": 5,
+   "stopped": true,
+   "on": "2027-01-02"
+  }
+ },
+ "GhostGift": {
+  "kind": "sound",
+  "brief": "a shy little ghost gives you a present: a small soft chime that comes up carefully, a few quiet notes, 2 s",
+  "words": "a shy little magical chime",
+  "kin": [
+   "a bell ringing",
+   "a piano",
+   "a synthesizer chord"
+  ],
+  "like": "ChestLoot",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "4cce9492df1d",
+   "mark": 8.0,
+   "marks": {
+    "recognise": 7.8,
+    "mood": 8.2,
+    "body": 7.7,
+    "shape": 8.0,
+    "clean": 8.3
+   },
+   "heard": "delicate music-box notification",
+   "good": "tender melodic resolution",
+   "improve": "gentler opening, add faint ghostly breath"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "4cce9492df1d",
+   "marks": {
+    "recognise": 9,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
+ },
+ "GhostHello": {
+  "kind": "sound",
+  "brief": "a cardboard ghost in the ghost train says boo through a cardboard tube: one friendly silly BOO, grown-up voice, 1 s",
+  "words": "a friendly funny ghost saying boo",
+  "kin": [
+   "a man shouting",
+   "a cow mooing",
+   "a person talking"
+  ],
+  "like": "ClosingCircus",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "ee83c495269a",
+   "mark": 8.0,
+   "marks": {
+    "recognise": 8.1,
+    "mood": 8.4,
+    "body": 7.1,
+    "shape": 8.0,
+    "clean": 8.2
+   },
+   "heard": "man playfully pretending to scare someone",
+   "good": "charming vocal pitch bend",
+   "improve": "stronger tube coloration, distinguish from previous take"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "ee83c495269a",
+   "marks": {
+    "recognise": 9,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
   }
  },
  "GhostMoan": {
@@ -17576,6 +18312,47 @@
    ]
   }
  },
+ "ParkVoice": {
+  "kind": "sound",
+  "brief": "an old loudspeaker in a park: two notes of a gong, then a friendly tired announcer: Would the smallest member of the crew please come to the information desk. 5 s",
+  "words": "a loudspeaker announcement in a park",
+  "kin": [
+   "a person talking",
+   "a bell ringing"
+  ],
+  "like": "ClosingCircus",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "9b8f5bbccca8",
+   "mark": 8.1,
+   "marks": {
+    "recognise": 8.6,
+    "mood": 7.5,
+    "body": 8.0,
+    "shape": 8.2,
+    "clean": 8.1
+   },
+   "heard": "vintage public-address paging announcement",
+   "good": "intelligible speech, convincing distance",
+   "improve": "use metallic gong notes, more weary warmth"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "9b8f5bbccca8",
+   "marks": {
+    "recognise": 3,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like an electric guitar 100%, not like a loudspeaker announcement in a park"
+   ]
+  }
+ },
  "PassageWhoosh": {
   "kind": "sound",
   "brief": "a short rush of air as you slip through a secret passage to somewhere else",
@@ -19942,6 +20719,96 @@
    "redo": ""
   }
  },
+ "QueueSigh": {
+  "kind": "sound",
+  "brief": "a very large monster has to wait in a queue: one long, bored, huffing sigh through a big nose, 1.5 s. Comic",
+  "words": "a huge creature sighing, bored",
+  "kin": [
+   "a horse neighing",
+   "wind blowing",
+   "a person snoring"
+  ],
+  "like": "ClosingCircus",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "afde16423063",
+   "mark": 8.5,
+   "marks": {
+    "recognise": 8.6,
+    "mood": 8.2,
+    "body": 8.7,
+    "shape": 8.5,
+    "clean": 8.6
+   },
+   "heard": "huge creature exhaling wearily",
+   "good": "convincing breath and fatigue",
+   "improve": "exaggerate nasal flutter for comedy"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "afde16423063",
+   "marks": {
+    "recognise": 3,
+    "loud": 9.5,
+    "real": 9.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like a bear growling 98%, not like a huge creature sighing, bored"
+   ]
+  }
+ },
+ "QueueTear": {
+  "kind": "sound",
+  "brief": "a velvet ribbon of a queue tears and the brass post it hung on topples and rings on the ground, 0.8 s",
+  "words": "cloth tearing and a brass post falling over",
+  "kin": [
+   "rustling paper",
+   "metal crashing",
+   "a bell ringing"
+  ],
+  "like": "ErrorRip",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "0bae65a0f376",
+   "mark": 7.5,
+   "marks": {
+    "recognise": 7.6,
+    "mood": 7.8,
+    "body": 6.7,
+    "shape": 7.7,
+    "clean": 7.8
+   },
+   "heard": "fabric ripping followed by metal bouncing",
+   "good": "tactile tear and distinct impact",
+   "improve": "deepen post impact and sustain brass ring"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "0bae65a0f376",
+   "marks": {
+    "recognise": 3,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like glass breaking 100%, not like cloth tearing and a brass post falling over"
+   ]
+  },
+  "limit": {
+   "stamp": "0bae65a0f376",
+   "tries": 5,
+   "stopped": true,
+   "on": "2027-01-02"
+  }
+ },
  "QuizQuestion": {
   "kind": "sound",
   "words": "a short quiz show jingle and then a ticking clock for the time to answer",
@@ -20298,6 +21165,204 @@
    "faults": [
     "sounds like bubbles 100%, not like a cheerful pop"
    ]
+  }
+ },
+ "RideLever": {
+  "kind": "sound",
+  "brief": "a heavy iron lever in the booth of a fairground ride is thrown over: a short ratchet, then a solid clunk with a click, 0.8 s",
+  "words": "a heavy metal lever pulled with a clunk",
+  "kin": [
+   "a small metal click",
+   "metal crashing",
+   "a door slamming"
+  ],
+  "like": "LeverPull",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "5ab1d01efcd4",
+   "mark": 8.3,
+   "marks": {
+    "recognise": 8.4,
+    "mood": 8.0,
+    "body": 8.3,
+    "shape": 8.5,
+    "clean": 8.2
+   },
+   "heard": "heavy mechanical handle being thrown",
+   "good": "convincing travel and decisive stop",
+   "improve": "articulate individual ratchet teeth more clearly"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "5ab1d01efcd4",
+   "marks": {
+    "recognise": 9,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
+ },
+ "RideMusic": {
+  "kind": "loop",
+  "brief": "a cheerful fairground barrel organ, a waltz, slightly out of tune, 12 s that go round without a gap",
+  "words": "a cheerful fairground barrel organ playing a waltz",
+  "kin": [
+   "a whistle",
+   "a trombone",
+   "a flute"
+  ],
+  "like": "RoverMotor",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "383043275977",
+   "mark": 8.2,
+   "marks": {
+    "recognise": 9.0,
+    "mood": 8.5,
+    "body": 7.5,
+    "shape": 8.0,
+    "clean": 8.0
+   },
+   "heard": "wheezy carnival organ playing a waltz",
+   "good": "charming crooked rhythm",
+   "improve": "add bellows noise and pipe articulation"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "383043275977",
+   "marks": {
+    "recognise": 9.5,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
+ },
+ "RideOutOfOrder": {
+  "kind": "sound",
+  "brief": "a fairground ride breaks for good: metal bends with a groan, a spring flies off with a boing and one light bulb pops and tinkles at the end, 3 s. Comic",
+  "words": "metal bending, a spring boing and a light bulb breaking",
+  "kin": [
+   "metal crashing",
+   "glass breaking",
+   "a door creaking"
+  ],
+  "like": "SmashCans",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "5d9069609263",
+   "mark": 8.1,
+   "marks": {
+    "recognise": 8.1,
+    "mood": 9.0,
+    "body": 7.2,
+    "shape": 8.4,
+    "clean": 7.8
+   },
+   "heard": "cartoon machine wheezing, springing apart and popping",
+   "good": "excellent comic timing",
+   "improve": "make opening more metallic and extend glass tinkle"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "5d9069609263",
+   "marks": {
+    "recognise": 9,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
+ },
+ "RideStart": {
+  "kind": "sound",
+  "brief": "a tired old fairground ride wakes up: two cheerful rings of a fairground bell while a big electric motor winds up, 2 s",
+  "words": "a fairground bell ringing twice and an electric motor starting",
+  "kin": [
+   "a bell ringing",
+   "a machine humming"
+  ],
+  "like": "SurpriseChime",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "182d2a87294e",
+   "mark": 8.5,
+   "marks": {
+    "recognise": 9.0,
+    "mood": 8.7,
+    "body": 8.3,
+    "shape": 8.5,
+    "clean": 8.1
+   },
+   "heard": "two bells and an engine starting",
+   "good": "cheerful unmistakable startup",
+   "improve": "more aged mechanical hesitation before steady rotation"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "182d2a87294e",
+   "marks": {
+    "recognise": 8,
+    "loud": 9.5,
+    "real": 9.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
+ },
+ "RideStop": {
+  "kind": "sound",
+  "brief": "the power of a fairground ride goes off: a relay clicks and the big motor hums down and dies, 2 s",
+  "words": "an electric motor powering down",
+  "kin": [
+   "a machine humming",
+   "a small metal click"
+  ],
+  "like": "SwitchOff",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "de54db2eba91",
+   "mark": 8.5,
+   "marks": {
+    "recognise": 9.0,
+    "mood": 8.0,
+    "body": 8.5,
+    "shape": 8.8,
+    "clean": 8.4
+   },
+   "heard": "switch clicking and machinery winding down",
+   "good": "convincing descending motor inertia",
+   "improve": "slightly more mechanical detail near silence"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "de54db2eba91",
+   "marks": {
+    "recognise": 9,
+    "loud": 8.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
   }
  },
  "RobotAlarm": {
@@ -21191,6 +22256,53 @@
    "heard": "enclosed spacecraft engine room / spacecraft engine room with circulating machinery / spacecraft engine room with circulating air",
    "good": "layered rotating machinery and convincing airflow",
    "improve": "soften crackly transients, vary motor cycles // introduce independent ventilation fluctuations // smooth fluttering texture, vary mechanical cycles"
+  }
+ },
+ "RoomThemePark": {
+  "kind": "room",
+  "brief": "an empty fairground at night: light bulbs hum, wind goes over the iron, very far away one crooked organ plays, 30 s, a loop",
+  "words": "an empty fairground at night with wind and a distant organ",
+  "kin": [
+   "wind blowing",
+   "a machine humming",
+   "a flute"
+  ],
+  "like": "RoomCircus",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "90339a577695",
+   "mark": 7.0,
+   "marks": {
+    "recognise": 7.2,
+    "mood": 6.3,
+    "body": 7.5,
+    "shape": 6.4,
+    "clean": 7.6
+   },
+   "heard": "haunted carnival organ emerging through industrial wind",
+   "good": "evocative metallic resonance",
+   "improve": "push organ farther away, soften menace, add bulb hum"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "90339a577695",
+   "marks": {
+    "recognise": 3,
+    "loud": 9.5,
+    "real": 9.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like a trombone 100%, not like an empty fairground at night with wind and a distant organ"
+   ]
+  },
+  "limit": {
+   "stamp": "90339a577695",
+   "tries": 10,
+   "on": "2027-01-02"
   }
  },
  "RoverMotor": {
@@ -25389,6 +26501,171 @@
    "faults": []
   }
  },
+ "StallMiss": {
+  "kind": "sound",
+  "brief": "a cloth ball misses the tins and hits the cloth at the back of the stall: a dull soft flop, 0.5 s",
+  "words": "a soft ball hitting a cloth curtain",
+  "kin": [
+   "a slap",
+   "a drum hit",
+   "a bass drum"
+  ],
+  "like": "LootThud",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "9701246a4efe",
+   "mark": 7.5,
+   "marks": {
+    "recognise": 7.8,
+    "mood": 7.4,
+    "body": 7.6,
+    "shape": 7.5,
+    "clean": 7.2
+   },
+   "heard": "beanbag hitting a cushion",
+   "good": "soft yielding impact",
+   "improve": "reduce airy rumble, add subtle cloth tension"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "9701246a4efe",
+   "marks": {
+    "recognise": 3,
+    "loud": 9.5,
+    "real": 9.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like bubbles 56%, not like a soft ball hitting a cloth curtain"
+   ]
+  },
+  "limit": {
+   "stamp": "9701246a4efe",
+   "tries": 7,
+   "stopped": true,
+   "on": "2027-01-02"
+  }
+ },
+ "StallThrow": {
+  "kind": "sound",
+  "brief": "somebody throws a light cloth ball at the fair: a small quick whoosh, 0.4 s",
+  "words": "a small ball thrown with a quick whoosh",
+  "kin": [
+   "a whoosh"
+  ],
+  "like": "PassageWhoosh",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "06a8d1ec69b7",
+   "mark": 8.2,
+   "marks": {
+    "recognise": 8.4,
+    "mood": 8.0,
+    "body": 7.8,
+    "shape": 8.4,
+    "clean": 8.2
+   },
+   "heard": "quick airy swish",
+   "good": "immediate sense of speed",
+   "improve": "soften hiss and add slight fabric texture"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "06a8d1ec69b7",
+   "marks": {
+    "recognise": 9.5,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
+ },
+ "StallTins": {
+  "kind": "sound",
+  "brief": "a cloth ball hits a pyramid of six empty tin cans and all of them clatter down onto a wooden board, 1.2 s",
+  "words": "a pyramid of tin cans knocked over",
+  "kin": [
+   "metal crashing",
+   "a drum hit"
+  ],
+  "like": "SmashCans",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "36454bc15b14",
+   "mark": 8.5,
+   "marks": {
+    "recognise": 9.1,
+    "mood": 8.7,
+    "body": 8.3,
+    "shape": 8.6,
+    "clean": 8.0
+   },
+   "heard": "metal cans knocked down in a cascade",
+   "good": "distinct tumbling pitches",
+   "improve": "clearer initial ball strike and wooden landing"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "36454bc15b14",
+   "marks": {
+    "recognise": 9,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
+ },
+ "StallWin": {
+  "kind": "sound",
+  "brief": "somebody won at a fairground stall: a short happy fanfare of a little fairground organ with a bell, 2 s",
+  "words": "a short happy fairground fanfare",
+  "kin": [
+   "a trombone",
+   "a bell ringing",
+   "a whistle"
+  ],
+  "like": "WinnerFanfare",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "aa81fbd2a9a3",
+   "mark": 8.2,
+   "marks": {
+    "recognise": 8.3,
+    "mood": 8.7,
+    "body": 7.2,
+    "shape": 8.4,
+    "clean": 8.7
+   },
+   "heard": "cheerful electronic organ victory jingle",
+   "good": "memorable celebratory cadence",
+   "improve": "add audible bell and more wheezy fairground character"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "aa81fbd2a9a3",
+   "marks": {
+    "recognise": 9.5,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
+ },
  "Stapler": {
   "kind": "sound",
   "brief": "a giant stapler working once",
@@ -28445,6 +29722,52 @@
   "limit": {
    "stamp": "25f856fd3928",
    "tries": 7,
+   "stopped": true,
+   "on": "2027-01-02"
+  }
+ },
+ "WheelCreak": {
+  "kind": "sound",
+  "brief": "the iron of a big old ferris wheel creaks slowly and deeply while it turns, 2 s",
+  "words": "a huge old iron ferris wheel creaking slowly",
+  "kin": [
+   "a door creaking"
+  ],
+  "like": "CeilingCreak",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "adbaf3c79d03",
+   "mark": 7.6,
+   "marks": {
+    "recognise": 7.4,
+    "mood": 7.8,
+    "body": 8.0,
+    "shape": 7.3,
+    "clean": 7.5
+   },
+   "heard": "large rusty mechanism grinding and groaning",
+   "good": "convincing strained weight",
+   "improve": "establish slower rotational rhythm and clearer metallic squeal"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "adbaf3c79d03",
+   "marks": {
+    "recognise": 3,
+    "loud": 9.5,
+    "real": 9.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like a cannon 100%, not like a huge old iron ferris wheel creaking slowly"
+   ]
+  },
+  "limit": {
+   "stamp": "adbaf3c79d03",
+   "tries": 6,
    "stopped": true,
    "on": "2027-01-02"
   }
