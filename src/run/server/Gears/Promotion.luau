@@ -42,7 +42,7 @@ function Promotion.use(ask: Reach.Ask): string?
 	local human = Body.humanoid(p)
 	if human then Body.hold(human, "Promotion") end
 	p:SetAttribute("FormsStill", true)
-	p:SetAttribute("AwayTill", hit + 0.6)
+	p:SetAttribute("AwayTill", hit + STILL)
 	casts[p] = { character = character, scale = scale, hit = hit, stops = hit + g.lasts, grade = g, level = ask.level,
 		size = size, high = high, human = human, still = true, at = feet, distance = 0, foot = 1, grown = false, next = hit }
 	Reach.tell("Promotion", "Cast", p, feet, hit, ask.level, { from = ask.now, stops = hit + g.lasts, size = size, high = high * size, scale = scale, over = math.clamp((Reach.high(feet) - 0.5) / (high * size), 1, 1.12), stride = g.stride * size })
@@ -127,7 +127,6 @@ function Promotion.step(now: number)
 			free(p, c)
 			Reach.tell("Promotion", "Shrink", p, root.Position, now, c.level, { ends = c.ends })
 		elseif feet then
-			if now >= c.hit + 0.6 and p:GetAttribute("AwayTill") and c.still then p:SetAttribute("AwayTill", nil) end
 			if now >= c.hit + STILL then free(p, c) end
 			c.distance += ((feet - c.at) * flat).Magnitude
 			c.at = feet

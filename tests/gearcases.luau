@@ -59,6 +59,27 @@ return function(t: any): boolean
 	service.Damage(a, human, 20)
 	check("the wings are gone, and whoever signs is still safe", a:GetAttribute("ClauseTill") == nil and human.Health == 100)
 
+	use = setup("Promotion")
+	use(a, "Promotion")
+	step(2) -- it has begun to grow at 1 s, and the film is over at 2.3 s
+	check("whoever still stands there growing cannot be touched", a:GetAttribute("FormsStill") ~= nil and a:GetAttribute("AwayTill") ~= nil)
+	step(0.6)
+	check("and walks on after that", a:GetAttribute("FormsStill") == nil and a:GetAttribute("AwayTill") == nil and a:GetAttribute("Promoted") == 6)
+
+	use = setup("OutOfOffice")
+	a:SetAttribute("Carrying", "Ben")
+	use(a, "OutOfOffice")
+	step(1)
+	check("nobody walks through walls with a colleague or a cupboard in their arms", last(a, "Out") == nil and a:GetAttribute("AwayTill") == nil)
+	a:SetAttribute("Carrying", nil)
+	use = setup("OutOfOffice")
+	use(a, "OutOfOffice")
+	step(0.2)
+	a:SetAttribute("Carrying", "Ben")
+	step(1)
+	check("nor after picking one up in the last moment", last(a, "Out") == nil and a:GetAttribute("AwayTill") == nil)
+	a:SetAttribute("Carrying", nil)
+
 	-- Counting ------------------------------------------------------------------------------------------------------------------------
 	local tally = here.load("src/run/server/Tally.luau")
 	local was, opened = tally.open, 0
@@ -270,5 +291,19 @@ return function(t: any): boolean
 			break
 		end
 	end
+
+	-- Somebody leaves the game for good. Last, because nobody comes back ------------------------------------------------------------------
+	use = setup("OutOfOffice")
+	table.clear(t.loot)
+	move(b, 0, 40)
+	t.loot[1] = { at = V.new(0, 1, 55) }
+	use(b, "OutOfOffice", t.loot[1].at)
+	step(8)
+	check("it lies in the drawer, also when its owner is back", t.loot[1].at == nil and not b:GetAttribute("AwayTill"))
+	service.Drop(b)
+	here.quit(b)
+	step(0.5)
+	local at = t.loot[1].at
+	check("whoever leaves the game leaves what they filed to the others", at ~= nil and math.abs(at.Z - 40) < 3)
 	return true
 end
