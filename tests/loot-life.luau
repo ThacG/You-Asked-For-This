@@ -14,13 +14,13 @@ return function(LootLife: any, Items: any, Treasures: any, Published: any, theat
 	end
 
 	-- The table ---------------------------------------------------------------------------------------------------
-	test("every general kind and the epic one of every place has a habit, and nothing else", function()
+	test("every kind has a habit, except those that stay plain and the mythic ones, which have their catch", function()
 		local want = {}
 		for kind in Items.General do
 			want[kind] = true
 		end
 		for kind, row in Treasures.Rows do
-			if Items.rank(kind) == 4 and not row.catch then
+			if not row.catch and not LootLife.Plain[kind] then
 				want[kind] = true
 			end
 		end
@@ -74,7 +74,7 @@ return function(LootLife: any, Items: any, Treasures: any, Published: any, theat
 	end, at = function()
 		return 0
 	end })
-	here.stand(S .. "CapsuleService.luau", { Contains = function(at)
+	here.stand(S .. "CapsuleService.luau", { Threshold = CF.new(0, 0, 0), Contains = function(at)
 		return at.Z < 0
 	end, Parts = function()
 		return {}
@@ -115,7 +115,7 @@ return function(LootLife: any, Items: any, Treasures: any, Published: any, theat
 		end
 	end
 	here.stand(S .. "CreatureService.luau", {
-		Map = function(at)
+		Stick = note("Stick"), Map = function(at)
 			return -at.X, at.Z
 		end,
 		World = function(x, z)
@@ -184,6 +184,7 @@ return function(LootLife: any, Items: any, Treasures: any, Published: any, theat
 		local player = here.join(number, `Worker{number}`, V.new(x, 3, 50))
 		player.Character.PrimaryPart.AssemblyLinearVelocity = V.new(0, 0, 0)
 		player.Character.PrimaryPart.Size = V.new(2, 2, 1)
+		player.Character:FindFirstChildOfClass("Humanoid").Sit = false
 		player:SetAttribute("Slot", 1)
 		table.insert(crew, player)
 		return player
@@ -242,6 +243,9 @@ return function(LootLife: any, Items: any, Treasures: any, Published: any, theat
 				human.Health = 10
 				if act.air then
 					player:SetAttribute("Air", 20)
+				end
+				if act.hears then
+					beast(0, 65)
 				end
 				if act.shows or act.reel then
 					Storage.Spawn("Mug", 10, CF.new(0, 0.5, 62), nil, true)
@@ -348,14 +352,14 @@ return function(LootLife: any, Items: any, Treasures: any, Published: any, theat
 		assert(friend:GetAttribute("LootUses") == 2 and player:GetAttribute("LootUses") == nil, "three again")
 	end)
 	test("down, gone or put away: nothing stays behind", function()
-		for _, kind in { "PrisonHeavy", "Parachute", "BeachHeavy", "CruiseHeavy", "Plant" } do
+		for _, kind in { "PrisonHeavy", "Parachute", "BeachHeavy", "CruiseHeavy", "Plant", "HotelGlow", "MoonGlow", "ArcticGlow", "CircusRoll" } do
 			local player, item = begin(kind)
 			if kind == "Plant" then
 				use(player, item)
 				assert(player:GetAttribute("LootHidden"), "not hidden")
 			end
 			local function clean()
-				for _, name in { "LootPace", "LootGlide", "LootWade", "LootAnchor", "LootHidden", "LootReady", "LootUses", "LootCost" } do
+				for _, name in { "LootPace", "LootGlide", "LootWade", "LootAnchor", "LootHidden", "LootReady", "LootUses", "LootCost", "LootHush", "LootSoft", "LootWarm" } do
 					assert(player:GetAttribute(name) == nil, `{kind}: {name} stays`)
 				end
 			end
@@ -491,6 +495,228 @@ return function(LootLife: any, Items: any, Treasures: any, Published: any, theat
 		put(player, V.new(0, 3, -10))
 		go(60)
 		assert(item.value == 100, "it ripens in the capsule")
+	end)
+	-- What the place has to do for it. Nothing happens without it.
+	local human, body = nil :: any, nil :: any
+	local function moves(speed: number, gait: string): (any) -> ()
+		return function(player)
+			body.AssemblyLinearVelocity = V.new(speed, 0, 0)
+			player:SetAttribute("Gait", gait)
+		end
+	end
+	local function has(name: string, value: any): (any) -> ()
+		return function(player)
+			player:SetAttribute(name, value)
+		end
+	end
+	local makes: { [string]: (any) -> () } = {
+		Hunted = function()
+			beast(0, 65)
+		end,
+		Together = function()
+			join(5)
+		end,
+		Still = moves(0, "Walk"), Walks = moves(12, "Walk"), Runs = moves(20, "Sprint"), Sneaks = moves(7, "Sneak"),
+		Floats = function()
+			human.FloorMaterial = here.Enum.Material.Air
+		end,
+		Wades = has("Wade", 0.6), Stream = has("Stream", V.new(1, 0, 0)), Belt = has("Belt", true), Rides = has("Ride", "Train"), Vine = has("Vine", 2), Cold = has("Warmth", 30),
+		Rush = function(player)
+			player:SetAttribute("Rush", clock() + 1000)
+		end,
+		Hot = function()
+			map.folder:SetAttribute("LavaLevel", -4)
+		end,
+		Leans = function()
+			map.folder:SetAttribute("Leaning", true)
+		end,
+	}
+	local seen: { [string]: boolean } = {}
+	for kind, row in LootLife.Rows do
+		if row.gains then
+			test(`{kind}: {row.gains.when} makes it dearer, ten times at most, and nothing else does`, function()
+				local gains = row.gains
+				seen[gains.when] = true
+				local player, item = begin(kind)
+				local function calm()
+					human, body = player.Character:FindFirstChildOfClass("Humanoid"), player.Character.PrimaryPart
+					human.FloorMaterial = here.Enum.Material.Wood
+					map.folder:SetAttribute("LavaLevel", nil)
+					map.folder:SetAttribute("Leaning", nil)
+				end
+				calm()
+				if gains.when == "Still" or gains.when == "Together" then
+					moves(12, "Walk")(player)
+				end
+				go(gains.every * 2.5)
+				assert(item.value == 100, `{item.value} without it`)
+				makes[gains.when](player)
+				go(gains.every + 1)
+				assert(item.value > 100, "nothing")
+				go(gains.every * 14 + 5)
+				assert(item.value == 100 + 10 * LootLife.more(100, gains.share) and item.grown == 10, `{item.value}`)
+				assert(item.value <= 200, "too much")
+				Life.Open(map)
+				go(gains.every * 3)
+				assert(item.value == 100 + 10 * LootLife.more(100, gains.share), "for ever")
+				calm()
+			end)
+		end
+	end
+	test("everything a place can do for a thing is done for one", function()
+		for when in makes do
+			assert(seen[when], `{when} makes nothing dearer`)
+		end
+	end)
+	test("alone, the sandcastle is content when you stand still. In a crew it wants a colleague", function()
+		local player, item = begin("BeachFragile")
+		go(11)
+		assert(item.value == 105 and player)
+		player, item = begin("BeachFragile")
+		join(60)
+		go(30)
+		assert(item.value == 100, "too far away")
+	end)
+	test("lava: on the ground over it, and neither in it nor far up", function()
+		local player, item = begin("VolcanoGlow")
+		for _, level in { 1, -12 } do
+			map.folder:SetAttribute("LavaLevel", level)
+			go(12)
+			assert(item.value == 100, `lava at {level}`)
+		end
+		map.folder:SetAttribute("LavaLevel", -4)
+		player:SetAttribute("Wade", 0.6)
+		go(12)
+		assert(item.value == 100, "in the lava")
+		map.folder:SetAttribute("LavaLevel", nil)
+	end)
+	test("flame, fish and thermometer turn red for a monster, and back", function()
+		for kind, row in LootLife.Rows do
+			if row.tells then
+				local player = begin(kind)
+				go(0.5)
+				local lamp = Storage.Shown(player):FindFirstChildOfClass("PointLight")
+				local calm = lamp.Color
+				beast(0, 50 + row.tells - 5)
+				go(0.5)
+				assert(lamp.Color ~= calm, `{kind} sees nothing`)
+				table.clear(beasts)
+				go(0.5)
+				assert(lamp.Color == calm and #made("Noise") == 0, `{kind} stays red`)
+			end
+		end
+	end)
+	test("the pool lamp shines far in water only", function()
+		local player = begin("PoolGlow")
+		local lamp = Storage.Shown(player):FindFirstChildOfClass("PointLight")
+		assert(lamp.Range == 12)
+		player:SetAttribute("Wade", 0.6)
+		go(0.5)
+		assert(lamp.Range == 40)
+	end)
+	test("a disguise may walk and not run, a statue may do neither", function()
+		local player, item = begin("MansionFragile")
+		use(player, item)
+		body = player.Character.PrimaryPart
+		put(player, V.new(6, 3, 50))
+		go(1)
+		assert(player:GetAttribute("LootHidden"), "a disguise that falls off")
+		moves(20, "Sprint")(player)
+		go(0.5)
+		assert(not player:GetAttribute("LootHidden"), "nobody runs in a moustache")
+		player, item = begin("MuseumFragile")
+		use(player, item)
+		put(player, V.new(6, 3, 50))
+		go(0.5)
+		assert(not player:GetAttribute("LootHidden"), "a statue that walks")
+	end)
+	test("the way home goes home, and nobody else sees it", function()
+		local player, item = begin("BackroomsGlow")
+		local friend = join(3)
+		use(player, item)
+		local spots = nil
+		for _, one in told do
+			if one.reason == "LootAct" and one.detail.spots then
+				assert(one.player == player and not spots and friend)
+				spots = one.detail.spots
+			end
+		end
+		assert(#spots == 4 and spots[4].Z < spots[1].Z and spots[4].Z > 0, "the wrong way")
+	end)
+	test("tape and carousel hold whoever is near, and the curse works in the hand, four times", function()
+		local player, item = begin("BackroomsRoll")
+		beast(0, 56)
+		beast(0, 90)
+		use(player, item)
+		assert(#made("Stick") == 1 and made("Stick")[1].args[2] == 3)
+		player, item = begin("MuseumGlow")
+		beast(0, 54)
+		go(120)
+		assert(#made("Lull") == 4, `{#made("Lull")}`)
+		player, item = begin("MuseumGlow")
+		Storage.Drop(player, 1)
+		beast(0, 50)
+		go(30)
+		assert(#made("Lull") == 0, "on the floor as well")
+	end)
+	test("the sun only dazzles those in front of you", function()
+		local player, item = begin("DesertGlow")
+		use(player, item)
+		local call = made("Lull")[1]
+		assert(call.args[2] == 62 and call.args[3] == 12)
+	end)
+	test("a cone cracks where it lands", function()
+		local player, item = begin("ForestRoll")
+		use(player, item)
+		assert(made("Noise")[1].args[2].Z > 70)
+	end)
+	test("knees and crystal give breath back, the pillow only to whoever stands", function()
+		local player = begin("HospitalRoll")
+		tire(player)
+		go(5)
+		assert(Gait.Energy(player) > 0.25)
+		player = begin("CavernFragile")
+		local friend = join(5)
+		tire(player)
+		tire(friend)
+		go(5)
+		assert(Gait.Energy(friend) > 0.3 and Gait.Energy(player) > 0.3)
+		player = begin("AirportRoll")
+		player.Character.PrimaryPart.AssemblyLinearVelocity = V.new(12, 0, 0)
+		tire(player)
+		go(5)
+		assert(Gait.Energy(player) == 0, "naps while walking")
+		player.Character.PrimaryPart.AssemblyLinearVelocity = V.new(0, 0, 0)
+		go(5)
+		assert(Gait.Energy(player) > 0.5)
+	end)
+	test("the clown wheel is a little faster and honks for it", function()
+		local player = begin("CircusRoll")
+		Gait.Ask(player, "Walk")
+		assert(math.abs(player.Character:FindFirstChildOfClass("Humanoid").WalkSpeed - 17.6) < 0.01)
+		player.Character.PrimaryPart.AssemblyLinearVelocity = V.new(12, 0, 0)
+		go(7)
+		assert(#made("Noise") >= 2)
+	end)
+	test("the locker: nothing works in there, no uses come back, and the ripening waits", function()
+		local player, item = begin("Mug")
+		tire(player)
+		use(player, item)
+		item.place, item.slot = "Locker", 1 -- as Ledger.move does it
+		Storage.Publish()
+		go(5)
+		assert(player:GetAttribute("LootReady") == nil and item.value == 75, "the button stays")
+		tire(player)
+		assert(not Life.Use(player, item.id, 0) and item.value == 75, "used through the door")
+		item.place, item.slot = "Hand", 1
+		Storage.Publish()
+		go(3)
+		assert(player:GetAttribute("LootUses") == 2, `{player:GetAttribute("LootUses")} uses`)
+		player, item = begin("Cheese")
+		item.place, item.slot = "Locker", 1
+		Storage.Publish()
+		go(60)
+		assert(item.value == 100, "it ripens in the locker")
 	end)
 	test("the printer runs out of paper for good", function()
 		local player, item = begin("Printer")

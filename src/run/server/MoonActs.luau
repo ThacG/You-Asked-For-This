@@ -288,7 +288,7 @@ return function(tools: any): { [string]: any }
 		local inside = CapsuleService.Contains(root.Position) or Moon.within(moon.air, x, z)
 		player:SetAttribute("Airless", if inside then nil else true)
 		local high = root.Position.Y - ground(now, x, z, 0).Y - humanoid.HipHeight - root.Size.Y / 2
-		local silent = inside or z < 0 or high > Moon.Lifted or player:GetAttribute("Ride") ~= nil or busy(player) or Moon.within(moon.hard, x, z) or not Grid.open(state.floor, x, z)
+		local silent = inside or player:GetAttribute("LootSoft") == true or z < 0 or high > Moon.Lifted or player:GetAttribute("Ride") ~= nil or busy(player) or Moon.within(moon.hard, x, z) or not Grid.open(state.floor, x, z)
 		Moon.walk(state.prints, player.UserId, x, z, now.now, player:GetAttribute("Gait") == "Sneak", silent)
 	end
 

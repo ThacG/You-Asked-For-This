@@ -47,6 +47,8 @@ local function apply(player: Player, mine: Legs)
 		if player:GetAttribute("Carrying") and not player:GetAttribute("Light") then
 			speed = math.min(speed, RunConfig.Speed.Carry * (player:GetAttribute("PerkCarry") or 1)) -- Perk…: from the office shop, see Perks
 			speed = math.max(speed, math.min(RunConfig.Speed.Walk, speed * (player:GetAttribute("LootPace") or 1))) -- what rolls or got lighter, see LootLife
+		else
+			speed *= player:GetAttribute("LootPace") or 1
 		end
 		speed *= ProblemService.Legs(player) * (player:GetAttribute("Pace") or 1) -- Pace: from the target nearby, see TrickService
 		if player:GetAttribute("Frog") then

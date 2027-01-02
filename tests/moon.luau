@@ -375,6 +375,13 @@ return function(run: any, server: any, Field: any, theatre: any): string
 			pass(0.1)
 		end
 		check("a jump leaves none", count(marks) == before)
+		one:SetAttribute("LootSoft", true)
+		for i = 1, 4 do
+			move(one, wx + i * 5, wz)
+			pass(0.1)
+		end
+		check("a sock over the boot leaves none", count(marks) == before)
+		one:SetAttribute("LootSoft", nil)
 		local mind = { x = wx, z = wz + 8 }
 		check("a monster finds the trail", airless.track(mind) ~= nil)
 		check("no noise carries out here", airless.hush(wx, wz))

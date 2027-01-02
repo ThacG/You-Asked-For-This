@@ -23,16 +23,17 @@ local LootLifeService = {}
 local TICK = 0.2
 local FLAT = Vector3.new(1, 0, 1)
 local FEET = 2.9 -- studs from the middle of a body to the floor, as in StorageService
+local RED = Color3.fromHex("FF3B3B")
 local HEARD = 140 -- studs to whoever is told of a sound
 
 -- One thing in this contract. holder: whose hands it is in. owner: who had it last. left: uses. spent: uses so far.
 type Life = {
 	kind: string, base: number, left: number, spent: number, ready: number,
-	holder: Player?, owner: Player?, since: number, beat: number, held: number, lost: number?, count: number,
+	holder: Player?, owner: Player?, since: number, beat: number, held: number, lost: number?, count: number, gained: number,
 }
 type Slick = { part: BasePart, x: number, z: number, radius: number, over: number }
 type Later = { at: number, player: Player, where: Vector3, loud: number, stays: boolean?, sound: string }
-type Hiding = { id: number, at: Vector3, till: number }
+type Hiding = { id: number, at: Vector3, till: number, walks: boolean? }
 
 local lives: { [number]: Life } = {}
 local slicks: { Slick } = {}
@@ -42,7 +43,7 @@ local pressed: { [Player]: number } = {}
 local map: any
 local stepped = 0
 
-local OWN = { "LootReady", "LootUses", "LootCost", "LootPace", "LootGlide", "LootWade", "LootAnchor", "LootHidden" }
+local OWN = { "LootReady", "LootUses", "LootCost", "LootPace", "LootGlide", "LootWade", "LootAnchor", "LootHidden", "LootHush", "LootSoft", "LootWarm" }
 local BUSY = { "LunchBy", "Swallowed", "Frozen", "Hidden", "Sheltered", "Flight", "Whirled", "Turtle", "Detention", "Pawed", "Bubble", "Watching", "Frog" }
 
 local function set(player: Player, name: string, value: any)
@@ -84,7 +85,7 @@ local function lifeOf(item: Ledger.Item, now: number): Life
 		if use and use.grows then
 			uses = math.clamp(LootLife.Most - grown(item), 0, uses)
 		end
-		life = { kind = item.kind, base = item.value, left = uses, spent = 0, ready = 0, since = now, beat = 0, held = 0, count = 0 }
+		life = { kind = item.kind, base = item.value, left = uses, spent = 0, ready = 0, since = now, beat = 0, held = 0, count = 0, gained = 0 }
 		lives[item.id] = life
 	end
 	return life
@@ -139,6 +140,55 @@ local function hunters(at: Vector3, radius: number): { any }
 		end
 	end
 	return list
+end
+
+-- Is it so right now for whoever holds it? See LootLife.When.
+local function so(when: string?, player: Player, root: BasePart): boolean
+	if not when then
+		return true
+	end
+	local speed, gait = (root.AssemblyLinearVelocity * FLAT).Magnitude, player:GetAttribute("Gait")
+	if when == "Still" then
+		return speed < 1
+	elseif when == "Walks" then
+		return speed > 4 and gait ~= "Sprint"
+	elseif when == "Runs" then
+		return speed > 4 and gait == "Sprint"
+	elseif when == "Sneaks" then
+		return speed > 2 and gait == "Sneak"
+	elseif when == "Hunted" then
+		return #hunters(root.Position, 30) > 0
+	elseif when == "Together" then
+		local others = false
+		for _, mate in Players:GetPlayers() do
+			if mate ~= player then
+				others = true
+				local other = Body.exposed(mate)
+				if other and (other.Position - root.Position).Magnitude < 12 then
+					return true
+				end
+			end
+		end
+		return not others and speed < 1
+	elseif when == "Floats" then
+		local human = Body.humanoid(player)
+		return human ~= nil and human.FloorMaterial == Enum.Material.Air and human.Sit ~= true and not player:GetAttribute("Ride") and not player:GetAttribute("Vine")
+	elseif when == "Wades" or when == "Stream" or when == "Belt" or when == "Vine" then
+		return player:GetAttribute(if when == "Wades" then "Wade" else when) ~= nil
+	elseif when == "Rides" then
+		return player:GetAttribute("Ride") ~= nil
+	elseif when == "Cold" then
+		return (player:GetAttribute("Warmth") or 100) < 50
+	elseif when == "Rush" then
+		return (player:GetAttribute("Rush") or 0) > workspace:GetServerTimeNow()
+	elseif when == "Hot" then
+		local lava = map.folder:GetAttribute("LavaLevel")
+		local over = if lava then root.Position.Y - FEET - CapsuleService.Threshold.Y - lava else 0
+		return over > 0.2 and over < 8 and not player:GetAttribute("Wade") -- in it is too late
+	elseif when == "Leans" then
+		return map.folder:GetAttribute("Leaning") == true
+	end
+	return false
 end
 
 -- The first hunter on a straight way over the floor falls over.
@@ -262,16 +312,33 @@ local function act(player: Player, root: BasePart, item: Ledger.Item, life: Life
 	if use.reel and #ids == 0 then
 		return "Nothing loose in sight."
 	end
-	if use.shows then
-		local where, body = best(at, use.shows)
+	if use.home then
+		local way = (CapsuleService.Threshold.Position - at) * FLAT
+		local spots = {}
+		for i = 1, 4 do
+			if way.Magnitude > i * 8 then
+				table.insert(spots, at + way.Unit * i * 8)
+			end
+		end
+		if #spots == 0 then
+			return "You are as good as home."
+		end
+		StateService.Tell(player, "LootAct", { at = at, spots = spots })
+	end
+	local hears = use.hears or if use.hunters then use.shows else nil
+	if use.shows or hears then
+		local where: Vector3?, body: Instance? = nil, nil
+		if use.shows then
+			where, body = best(at, use.shows)
+		end
 		local marks: { any } = { body }
 		local spots: { Vector3 } = { where :: any }
-		for _, one in if use.hunters then hunters(at, use.shows) else {} do
+		for _, one in if hears then hunters(at, hears) else {} do
 			table.insert(marks, one.hunter.model)
 			table.insert(spots, CreatureService.World(one.x, one.z) :: any)
 		end
 		if #spots == 0 then
-			return "Nothing worth mentioning near here."
+			return if use.shows then "Nothing worth mentioning near here." else "Nothing hunts near here."
 		end
 		StateService.Tell(player, "LootAct", { at = at, marks = marks, spots = spots })
 	end
@@ -293,12 +360,15 @@ local function act(player: Player, root: BasePart, item: Ledger.Item, life: Life
 		CreatureService.LoseSight(player)
 	end
 	if use.hide then
-		hiding[player] = { id = item.id, at = at, till = now + use.hide }
+		hiding[player] = { id = item.id, at = at, till = now + use.hide, walks = use.walks }
 		set(player, "LootHidden", true)
 	end
 	if use.lull then
-		local x, z = CreatureService.Map(at)
+		local x, z = CreatureService.Map(at + way * (use.lull.ahead or 0))
 		CreatureService.Lull(x, z, use.lull.reach, use.lull.lasts)
+	end
+	for _, one in if use.stick then hunters(at, use.stick.reach) else {} do
+		CreatureService.Stick(one.hunter, (use.stick :: any).lasts)
 	end
 	if use.push then
 		local close: { [any]: boolean } = {}
@@ -333,7 +403,7 @@ local function act(player: Player, root: BasePart, item: Ledger.Item, life: Life
 	if use.grows then
 		grow(item, life, use.grows)
 	end
-	local where = if use.ahead then at + way * use.ahead else at
+	local where = if use.ahead then at + way * use.ahead elseif use.lands and spot then spot else at
 	show.from = if use.ahead then where else nil
 	noise(where, use.loud)
 	if use.later then
@@ -395,6 +465,46 @@ function LootLifeService.Use(player: Player, id: any, yaw: any): boolean
 	return true
 end
 
+-- The light of the thing in somebody's hand. What shines anyway has one already, see StorageService.
+local function shine(player: Player, item: Ledger.Item, range: number, red: boolean)
+	local body = StorageService.Shown(player)
+	if not body then
+		return
+	end
+	local lamp = body:FindFirstChildOfClass("PointLight")
+	if not lamp then
+		lamp = Instance.new("PointLight")
+		lamp.Name, lamp.Brightness, lamp.Shadows, lamp.Parent = "LootLamp", 1.4, false, body
+	end
+	local color = if red then RED else RunConfig.Loot[item.kind].color
+	if lamp.Range ~= range or lamp.Color ~= color then
+		lamp.Range, lamp.Color = range, color
+	end
+end
+
+-- Whatever hunts and comes near stops in front of it, or falls over it, a few times in a contract.
+local function stops(life: Life, row: LootLife.Row, at: Vector3, now: number)
+	local block = row.guard or row.stumble
+	if not block or now < life.beat or life.count >= block.most then
+		return
+	end
+	local one = hunters(at, block.reach)[1]
+	if not one then
+		return
+	end
+	local worked = true
+	if row.guard then
+		CreatureService.Lull(one.x, one.z, 2, block.lasts)
+	else
+		worked = CreatureService.Trip(one.x, one.z, 2, block.lasts, nil, life.owner)
+	end
+	life.beat = now + block.again
+	if worked then
+		life.count += 1
+		tell(at, { sound = "GateBonk", show = "Punch" })
+	end
+end
+
 -- What a thing does while somebody has it in their hands out there.
 local function carried(player: Player, root: BasePart, item: Ledger.Item, life: Life, row: LootLife.Row, now: number, dt: number)
 	life.held += dt
@@ -415,18 +525,31 @@ local function carried(player: Player, root: BasePart, item: Ledger.Item, life: 
 			tell(at, { show = "Smell" })
 		end
 	end
-	if row.warm then
-		local body = StorageService.Shown(player)
-		if body then
-			local lamp = body:FindFirstChild("LootLamp") :: PointLight?
-			local range = math.floor(row.warm.most * math.min(1, life.held / row.warm.after) / 2) * 2
-			if not lamp then
-				local new = Instance.new("PointLight")
-				new.Name, new.Color, new.Brightness, new.Range, new.Shadows, new.Parent = "LootLamp", RunConfig.Loot[item.kind].color, 1.4, range, false, body
-			elseif lamp.Range ~= range then
-				lamp.Range = range
+	if row.gains and so(row.gains.when, player, root) then
+		life.gained += dt
+		if life.gained >= row.gains.every then
+			life.gained = 0
+			if grow(item, life, row.gains.share) then
+				tell(at, { sound = "CoinJingle", show = "Sparkle", quiet = true })
 			end
 		end
+	end
+	if row.breath and so(row.breath.when, player, root) then
+		GaitService.Boost(player, row.breath.energy * dt)
+	end
+	for _, mate in if row.cheers then mates(player, at, row.cheers.reach) else {} do
+		GaitService.Boost(mate, (row.cheers :: any).energy * dt)
+	end
+	if row.guard and row.guard.held then
+		stops(life, row, at, now)
+	end
+	if row.warm then
+		shine(player, item, math.floor(row.warm.most * math.min(1, life.held / row.warm.after) / 2) * 2, false)
+	elseif row.tells then
+		local near = #hunters(at, row.tells) > 0
+		shine(player, item, if near then 18 else 12, near)
+	elseif row.light then
+		shine(player, item, if so(row.light.when, player, root) then row.light.range else 12, false)
 	end
 end
 
@@ -443,22 +566,8 @@ local function lying(item: Ledger.Item, life: Life, row: LootLife.Row, at: Vecto
 			end
 		end
 	end
-	local block = row.guard or row.stumble
-	if block and now >= life.beat and life.count < block.most then
-		local one = hunters(at, block.reach)[1]
-		if one then
-			local worked = true
-			if row.guard then
-				CreatureService.Lull(one.x, one.z, 2, block.lasts)
-			else
-				worked = CreatureService.Trip(one.x, one.z, 2, block.lasts, nil, life.owner)
-			end
-			life.beat = now + block.again
-			life.count += if worked then 1 else 0
-			if worked then
-				tell(at, { sound = "GateBonk", show = "Punch" })
-			end
-		end
+	if not (row.guard and row.guard.held) then
+		stops(life, row, at, now)
 	end
 	if row.decoy and now < life.since + row.decoy.lasts and now >= life.beat then
 		life.beat = now + row.decoy.every
@@ -509,6 +618,9 @@ function LootLifeService.Show(player: Player)
 	set(player, "LootGlide", row.glides)
 	set(player, "LootWade", row.wade)
 	set(player, "LootAnchor", row.anchor)
+	set(player, "LootHush", row.hush)
+	set(player, "LootSoft", row.soft)
+	set(player, "LootWarm", row.warms)
 	if player:GetAttribute("LootHidden") and not hiding[player] then
 		set(player, "LootHidden", nil)
 	end
@@ -548,7 +660,7 @@ function LootLifeService.Step(now: number)
 			end
 		end
 		local hides = hiding[player]
-		if hides and (not root or not item or item.id ~= hides.id or now >= hides.till or (root.Position - hides.at).Magnitude > 1.5) then
+		if hides and (not root or not item or item.id ~= hides.id or now >= hides.till or (if hides.walks then so("Runs", player, root) else (root.Position - hides.at).Magnitude > 1.5)) then
 			hiding[player] = nil
 		end
 		LootLifeService.Show(player)

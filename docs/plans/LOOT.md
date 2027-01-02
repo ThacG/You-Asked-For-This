@@ -33,11 +33,20 @@ Several pages (the Fandom wikis, Game8, Destructoid, Droid Gamers) could not be 
 - What makes monsters stumble is limited to a few times, because each stumble costs them nerve and the last one gives a trophy.
 - The mythic piece of a place keeps its catch and gets nothing else. The weights of a lock do nothing.
 
+## Things of a place
+
+The first round did the epic piece of each place, the second one the other four kinds, and the button is not the point of them: 52 of the 115 have none.
+
+- **The place is the other half.** Sixteen conditions stand in `LootLife.When`: on a belt, on a ride, on a vine, in the waves, in a current, just over the lava, while the ship leans, in the cold, in a sugar rush, with a monster near, beside a colleague, running, walking, sneaking, standing still, in the air. A thing that likes one of them grows dearer meanwhile. So the question is never only "carry it home?" but "carry it home now, or go round once more?".
+- **The trait stays and belongs to it.** Loud things call, warn or chase away. Glowing ones show something: the way, a monster, the best find. Round ones roll, and most of them roll into somebody. Fragile ones are never thrown, because they would break. They want to be carried somewhere.
+- **Nothing gets cheaper by itself.** What the place does to a thing is always a gain that somebody may leave.
+- **A warning without a sound** is a light that turns red. A warning with one is heard by people only.
+
 ## Left out
 
 - Loot that only two can carry: with one player on the server it would be out of reach.
 - Loot that takes health, or that wakes monsters for good: that would punish whoever does not know it yet.
-- A second habit for the other four kinds of each place. They keep their trait. Worth doing once the epic ones have been played.
+- The mythic piece of each place and the lost collar stud of the hotel. 30 of 174 things of places stay plain.
 
 ## New sounds worth having
 
