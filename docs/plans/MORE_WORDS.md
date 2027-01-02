@@ -860,7 +860,7 @@ Width, depth and height in studs, four rows on the sheet.
 
 ## Theme park in detail
 
-**State, 2 January 2027:** rules, map, server and screen are written and tested without Studio, with a [picture of the whole place](../../assets/previews/Concept_Park_A.png) that passed the gate. Nobody has seen it in Studio. It is held back through Unfinished.luau. Missing: the sheet of models, the 39 models, the pictures and models of its six items, its sounds. Thac has not seen the picture yet.
+**State, 2 January 2027:** rules, map, server and screen are written and tested without Studio, with a [picture of the whole place](../../assets/previews/Concept_Park_A.png) that passed the gate. Nobody has seen it in Studio. It is held back through Unfinished.luau. Its 31 sounds are made and wait for their upload as Pack17. Missing: the sheet of models, the 39 models, the pictures and models of its six items. Thac has not seen the picture yet.
 
 Code: src/run/shared/Rides.luau (rules), src/run/server/Open/Funland.luau (layout), Maps/RidesBuild.luau, RideActs.luau, src/run/client/Controllers/RideController.luau. Bumper cars use Vehicles.luau and VehicleController. Suites: themepark, themepark-client, themepark-finds, themepark-map1 to 4, field-themepark, places-themepark, finds-themepark, routes-themepark, open-themepark-*.
 
@@ -966,7 +966,7 @@ Items, each with picture and model: ThemePark items in src/common/shared/Items.l
 
 ### Sounds
 
-Until they exist, published ones stand in, see UNTIL in src/common/shared/Art.luau.
+All 31 are made and rated (2 January 2027). 19 passed with 8.0 to 8.6. 12 are at their limit and used with their real mark: CupSpin 7.8, CoasterLift 7.7, WheelCreak and FlumeRun 7.6, GhostFold, QueueTear and StallMiss 7.5, BalloonUp 7.4, BumperHit and BearSorry 7.3, RoomThemePark 7.0, BumperHum 6.2. They are in Pack17.ogg. Until Thac has uploaded it, published ones stand in, see UNTIL in src/common/shared/Art.luau. Then book them in the main folder with the Python of assets/.local/Tools/ears: `assets/.local/SoundRound_2027-01-03a/book17.py Pack17 <number>`.
 
 | Name | Seconds | What it is |
 | --- | ---: | --- |

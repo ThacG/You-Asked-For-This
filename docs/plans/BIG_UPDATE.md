@@ -364,7 +364,7 @@ Not decided: a fifth blank with a rule (NOBODY MAY ___), things of lost crews th
 They go on with point 20, when everything else is done.
 
 - **Zoo and cruise ship:** finished on 2 January 2027, they wait for their uploads.
-- **Theme park:** rules are being written.
+- **Theme park:** rules, map, rides and sounds are done. The sounds wait as Pack17 for their upload, the models are missing.
 - **Western town:** an idea and one picture.
 
 ## Extras
