@@ -162,8 +162,8 @@ function Shift.walk(grid: any, floor: any, m: any, dx: number, dz: number, dista
 	for _ = 1, steps do
 		local step = distance / steps
 		local x, z = m.x + dx * step, m.z + dz * step
-		if grid.open(floor, x, m.z) then m.x = x end
-		if grid.open(floor, m.x, z) then m.z = z end
+		grid.tread(floor, m, x, m.z)
+		grid.tread(floor, m, m.x, z)
 		m.z += grid.through(floor, m.x, m.z) or 0
 	end
 end

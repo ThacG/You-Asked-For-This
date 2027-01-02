@@ -10,6 +10,7 @@ local ShopDress = require(script.Parent.ShopDress)
 local Shine = require(script.Parent.Shine)
 local SignBoard = require(script.Parent.SignBoard)
 local Signs = require(script.Parent.Parent.Signs)
+local Upstairs = require(script.Parent.Parent.Upstairs)
 
 local BigShop = {}
 
@@ -110,7 +111,7 @@ end
 
 -- The staff loft: an office on top of a locked store, see Shop/Decks. It is made of plain parts and the furniture of the offices.
 type Block = (Instance, string, Vector3, Vector3, Color3, { [string]: any }?) -> Part
-local function loft(one: Decks.Loft, homes: { Folder }, threshold: CFrame, block: Block, dressed: boolean)
+local function loft(plan: any, one: Decks.Loft, homes: { Folder }, threshold: CFrame, block: Block, dressed: boolean)
 	local at = threshold * CFrame.new(-one.x, -0.1, one.z) * CFrame.Angles(0, math.atan2(-one.intoX, one.intoZ), 0)
 	local top = Decks.Loft.top
 	local function part(home: Instance, name: string, x: number, y: number, z: number, w: number, h: number, d: number, color: Color3, props: { [string]: any }?): Part
@@ -181,6 +182,9 @@ local function loft(one: Decks.Loft, homes: { Folder }, threshold: CFrame, block
 		bar.CFrame *= CFrame.Angles(0, 0, math.atan2(top, to - from))
 	end
 	Decks.fall(above, (at * CFrame.new(6, 0, 5.5)).Position, 12)
+	above:GetAttributeChangedSignal("Broken"):Once(function()
+		Upstairs.fall(plan, one.x, one.z)
+	end)
 end
 
 -- lamps: share of the usual lamps that still work. sealed: nobody may jump over the walls. slick: freshly mopped.
@@ -394,7 +398,7 @@ function BigShop.Build(threshold: CFrame, seed: number, options: Options?): any
 		block(home, thing.kind, Vector3.new(thing.w, thing.h, thing.d), Vector3.new(thing.x, thing.h / 2 - 0.1, thing.z), CORES[thing.kind], { Transparency = if dressed then 1 else 0, CastShadow = not dressed })
 	end
 	if upstairs then
-		loft(upstairs, homes, threshold, block, dressed)
+		loft(plan, upstairs, homes, threshold, block, dressed)
 	end
 	if dressed then
 		ShopDress.Build({ plan = plan, places = places, homes = homes, shell = shell, threshold = threshold, random = Random.new(seed + 23), roof = ROOF, floor = -0.1 }, exits)

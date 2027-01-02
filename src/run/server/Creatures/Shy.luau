@@ -73,11 +73,14 @@ function Shy.step(mind: any, wards: { Ward }, floor: Grid.Floor, dt: number, now
 		local to = trip.way[1]
 		local far = math.sqrt((to.x - x) ^ 2 + (to.z - z) ^ 2)
 		if far <= left then
-			x, z = to.x, to.z
+			x, z, mind.up = to.x, to.z, to.up
 			left -= far
 			table.remove(trip.way, 1)
 		else
 			x, z = x + (to.x - x) / far * left, z + (to.z - z) / far * left
+			if mind.up or to.up then
+				mind.up = (mind.up or 0) + ((to.up or 0) - (mind.up or 0)) * left / far
+			end
 			left = 0
 		end
 	end

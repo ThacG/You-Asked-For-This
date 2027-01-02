@@ -2,7 +2,7 @@
 -- The one list of noises in a contract. Loudness is how many studs away it can still be heard. Every creature reads the same list.
 local Stimuli = {}
 
-export type Noise = { x: number, z: number, loud: number, kind: string, by: any?, at: number, id: number, sprint: boolean? }
+export type Noise = { x: number, z: number, loud: number, kind: string, by: any?, at: number, id: number, sprint: boolean?, up: number? }
 export type List = { noises: { Noise }, count: number, echo: number?, hush: ((number, number) -> boolean)? } -- echo: every noise carries this many times as far. hush: here nothing carries
 
 local KEEP = 3
@@ -11,7 +11,7 @@ function Stimuli.new(): List
 	return { noises = {}, count = 0 }
 end
 
-function Stimuli.add(list: List, now: number, kind: string, x: number, z: number, loud: number, by: any?, sprint: boolean?)
+function Stimuli.add(list: List, now: number, kind: string, x: number, z: number, loud: number, by: any?, sprint: boolean?, up: number?)
 	if list.hush and list.hush(x, z) then
 		return
 	end
@@ -19,7 +19,7 @@ function Stimuli.add(list: List, now: number, kind: string, x: number, z: number
 		table.remove(list.noises, 1)
 	end
 	list.count += 1
-	table.insert(list.noises, { x = x, z = z, loud = loud * (list.echo or 1), kind = kind, by = by, at = now, id = list.count, sprint = sprint })
+	table.insert(list.noises, { x = x, z = z, loud = loud * (list.echo or 1), kind = kind, by = by, at = now, id = list.count, sprint = sprint, up = up })
 end
 
 -- Everything new that reaches this spot. Returns the last id looked at, to pass in next time.

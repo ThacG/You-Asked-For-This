@@ -2,10 +2,11 @@
 -- The floor of a generated shop as points 2 studs apart: where a body can stand, what blocks a view, and how to get somewhere.
 -- Pure rules in map space, so a chase can be played out in a test without parts or players.
 local Corn = require(script.Parent.Parent.Open.Corn)
+local Upstairs = require(script.Parent.Parent.Upstairs)
 local Grid = {}
 
-export type Floor = { rows: number?, portals: { [number]: number }?, gates: { { Point } }?, corn: Corn.Corn?, blocked: { boolean }, tall: { boolean }, low: { boolean }, step: number, side: number, half: number }
-export type Point = { x: number, z: number }
+export type Floor = { rows: number?, portals: { [number]: number }?, gates: { { Point } }?, corn: Corn.Corn?, blocked: { boolean }, tall: { boolean }, low: { boolean }, step: number, side: number, half: number, upper: Upstairs.Layer? } -- upper: stairs, floors and roofs of single buildings. Their points have numbers after those of the ground
+export type Point = { x: number, z: number, up: number? } -- up: how high over the ground, for whoever is on some stairs or an upper floor
 export type Danger = { x: number, z: number, near: number } -- paths go around it, within this many studs
 export type Search = { cost: { [number]: number }, from: { [number]: number }, reached: { number } }
 
@@ -99,7 +100,33 @@ function Grid.new(Layout: any, plan: any, body: number): Floor
 	}
 end
 
-local function index(floor: Floor, x: number, z: number): number?
+Grid.Spent = 0 -- how many points all searches have looked at. CreatureService clears it every step, so that not everybody searches at once
+
+local index: (floor: Floor, x: number, z: number) -> number?
+
+-- The stairs, upper floors and roofs of single buildings, for a body of this size. Only for a floor that is finished.
+function Grid.raise(floor: Floor, plan: any, body: number, tall: number)
+	floor.upper = Upstairs.layer(plan, #floor.blocked, body, tall, function(x: number, z: number): number?
+		local id = index(floor, x, z)
+		return if id and not floor.blocked[id] then id else nil
+	end)
+end
+
+-- How high the floor is that somebody stands on, or nothing on the ground. high: how far their feet are over the ground. floor: where people
+-- can walk. Somebody in the middle of a jump still belongs to the floor below, and on a roof without a way up nothing is as high as they are.
+function Grid.height(floor: Floor, x: number, z: number, high: number): number?
+	local upper = floor.upper
+	if high < 0.5 or not upper then
+		return if high > Upstairs.Apart + 2 then high else nil
+	end
+	local id = Upstairs.near(upper, x, z, high, 1, 1.2) or Upstairs.near(upper, x, z, high - 4, 1, 4)
+	if id then
+		return if upper.up[id] > 0.3 then upper.up[id] else nil
+	end
+	return if high > Upstairs.Apart + 2 then high else nil
+end
+
+function index(floor: Floor, x: number, z: number): number?
 	local column, row = math.round((x + floor.half) / floor.step), math.round(z / floor.step)
 	if column < 0 or row < 0 or column >= floor.side or row >= (floor.rows or floor.side) then
 		return nil
@@ -108,6 +135,11 @@ local function index(floor: Floor, x: number, z: number): number?
 end
 
 function Grid.at(floor: Floor, id: number): Point
+	local upper = floor.upper
+	if upper and id > upper.first then
+		id -= upper.first
+		return { x = upper.x[id], z = upper.z[id], up = upper.up[id] }
+	end
 	return { x = (id - 1) % floor.side * floor.step - floor.half, z = (id - 1) // floor.side * floor.step }
 end
 
@@ -122,8 +154,35 @@ function Grid.solid(floor: Floor, x: number, z: number): boolean
 	return id ~= nil and floor.low[id] == true
 end
 
--- The closest point a body can stand on.
-function Grid.nearest(floor: Floor, x: number, z: number): number?
+-- Moves a body to this spot if it can stand there, also up and down some stairs. Says whether it did.
+function Grid.tread(floor: Floor, mind: any, x: number, z: number): boolean
+	local upper, up = floor.upper, mind.up
+	if not up and Grid.open(floor, x, z) then
+		mind.x, mind.z = x, z
+		return true
+	elseif not upper then
+		return false
+	end
+	local id = Upstairs.near(upper, x, z, (up or 0) + 0.8, 0.6, 2.4) -- rather up the first tread than into it
+	if id then
+		mind.x, mind.z, mind.up = x, z, upper.up[id]
+		return true
+	elseif up and up <= Upstairs.Low + 0.4 and Grid.open(floor, x, z) then
+		mind.x, mind.z, mind.up = x, z, nil
+		return true
+	end
+	return false
+end
+
+-- The closest point a body can stand on. up: the same floor of a building, where there is one.
+function Grid.nearest(floor: Floor, x: number, z: number, up: number?): number?
+	local upper = floor.upper
+	if upper and ((up or 0) > 0.3 or not Grid.open(floor, x, z)) then
+		local id = Upstairs.near(upper, x, z, up or 0, if (up or 0) > Upstairs.High then 4 else 1.5)
+		if id then
+			return upper.first + id
+		end
+	end
 	local best, near = nil, math.huge
 	for ring = 0, 8 do
 		for dx = -ring, ring do
@@ -196,6 +255,13 @@ function Grid.sees(floor: Floor, a: Point, b: Point, crouched: boolean?): boolea
 	if Grid.hidden(floor, a, b) then
 		return false
 	end
+	local upper = floor.upper
+	if upper and ((a.up or 0) > Upstairs.High or (b.up or 0) > Upstairs.High) then
+		return Upstairs.sees(upper, a, b, crouched, function(x: number, z: number): boolean
+			local id = index(floor, x, z)
+			return id == nil or floor.tall[id]
+		end)
+	end
 	local map = if crouched then floor.low else floor.tall
 	local here, there = storey(a.z), storey(b.z)
 	if here ~= there then -- only through the opening at the end of the stairs
@@ -215,9 +281,9 @@ function Grid.sees(floor: Floor, a: Point, b: Point, crouched: boolean?): boolea
 end
 
 -- Spreads out from a point, cheapest first, until it reaches the goal, enough says yes, or it has gone as far as the limit.
-function Grid.search(floor: Floor, start: Point, limit: number, goal: Point?, dangers: { Danger }?, enough: ((number, number) -> boolean)?): Search
-	local first = Grid.nearest(floor, start.x, start.z)
-	local target = if goal then Grid.nearest(floor, goal.x, goal.z) else nil
+function Grid.search(floor: Floor, start: Point, limit: number, goal: Point?, dangers: { Danger }?, enough: ((number, number, number?) -> boolean)?): Search
+	local first = Grid.nearest(floor, start.x, start.z, start.up)
+	local target = if goal then Grid.nearest(floor, goal.x, goal.z, goal.up) else nil
 	local cost: { [number]: number }, from: { [number]: number }, reached: { number } = {}, {}, {}
 	if not first then
 		return { cost = cost, from = from, reached = reached }
@@ -231,6 +297,50 @@ function Grid.search(floor: Floor, start: Point, limit: number, goal: Point?, da
 	local ids, keys, size = { first }, { 0 }, 1 -- a small heap
 	local done: { [number]: boolean } = {}
 	cost[first] = 0
+	local upper = floor.upper
+	-- How far it still is from here, about. Somebody upstairs is reached by the foot of their stairs, not through the wall below them.
+	local one = if upper and target and target > upper.first and upper.up[target - upper.first] > Upstairs.High then target - upper.first else nil
+	local house = if one then (upper :: Upstairs.Layer).home[one :: number] else nil
+	local only = if upper and target and target > upper.first then upper.home[target - upper.first] else nil -- it goes into no other building on its way
+	local foot = if house then (upper :: Upstairs.Layer).foot[house] else nil
+	local rest = if foot then (upper :: Upstairs.Layer).climb[one :: number] or 0 else 0
+	local hereX, hereZ = if foot then foot.x elseif aim then aim.x else 0, if foot then foot.z elseif aim then aim.z else 0
+	local function flat(x: number, z: number): number
+		local dx, dz = math.abs(x - hereX), math.abs(z - hereZ)
+		if foot then -- a long way with a climb at its end: how the grid really walks, and a little greedy
+			return (math.max(dx, dz) + 0.414 * math.min(dx, dz)) * 1.15 + rest
+		end
+		return math.sqrt(dx * dx + dz * dz)
+	end
+	local function ahead(id: number, x: number, z: number): number
+		if not aim then
+			return 0
+		elseif upper and id > upper.first then
+			local node = id - upper.first
+			local home, climb = upper.home[node], upper.climb[node]
+			if foot and home == house and climb then
+				return math.max(math.sqrt((x - aim.x) ^ 2 + (z - aim.z) ^ 2), math.abs(rest - climb))
+			elseif climb and upper.up[node] > Upstairs.High then
+				local down = upper.foot[home]
+				return climb + math.sqrt((down.x - hereX) ^ 2 + (down.z - hereZ) ^ 2) + rest
+			end
+		end
+		return flat(x, z)
+	end
+	local function stairs(to: number, far: number, id: number) -- one point of a building, or the ground at its foot
+		if far <= limit and not done[to] and (not cost[to] or far < cost[to]) then
+			cost[to], from[to] = far, id
+			local at = if aim then Grid.at(floor, to) else nil
+			local key = far + (if at then ahead(to, at.x, at.z) else 0)
+			size += 1
+			local spot = size
+			while spot > 1 and keys[spot // 2] > key do
+				ids[spot], keys[spot] = ids[spot // 2], keys[spot // 2]
+				spot //= 2
+			end
+			ids[spot], keys[spot] = to, key
+		end
+	end
 	while size > 0 do
 		local id = ids[1]
 		local lastId, lastKey = ids[size], keys[size]
@@ -252,9 +362,44 @@ function Grid.search(floor: Floor, start: Point, limit: number, goal: Point?, da
 			continue
 		end
 		done[id] = true
+		Grid.Spent += 1
 		table.insert(reached, id)
 		if id == target then
 			break
+		end
+		if upper then
+			if id > upper.first then
+				local one = id - upper.first
+				local x, z, up, base = upper.x[one], upper.z[one], upper.up[one], cost[id]
+				if enough and enough(x, z, up) then
+					break
+				end
+				if not upper.fallen[upper.home[one]] then
+					for _, other in upper.next[one] do
+						local rise = upper.up[other] - up
+						local far = math.sqrt((upper.x[other] - x) ^ 2 + (upper.z[other] - z) ^ 2 + rise * rise)
+						for _, danger in dangers or {} do
+							local away = math.sqrt((upper.x[other] - danger.x) ^ 2 + (upper.z[other] - danger.z) ^ 2)
+							if away < danger.near then
+								far += (1 - away / danger.near) * 4
+							end
+						end
+						stairs(upper.first + other, base + far, id)
+					end
+				end
+				local ground = upper.feet[one]
+				if ground and not blocked[ground] then
+					local at = Grid.at(floor, ground)
+					stairs(ground, base + math.sqrt((at.x - x) ^ 2 + (at.z - z) ^ 2), id)
+				end
+				continue
+			end
+			for _, one in upper.joints[id] or {} do
+				if not upper.fallen[upper.home[one]] and (not target or upper.home[one] == only) then
+					local at = Grid.at(floor, id)
+					stairs(upper.first + one, cost[id] + math.sqrt((at.x - upper.x[one]) ^ 2 + (at.z - upper.z[one]) ^ 2) + 0.5, id)
+				end
+			end
 		end
 		local base, column = cost[id], (id - 1) % side
 		if enough and enough(column * step - floor.half, (id - 1) // side * step) then
@@ -292,7 +437,7 @@ function Grid.search(floor: Floor, start: Point, limit: number, goal: Point?, da
 				end
 				if far <= limit and (not cost[to] or far < cost[to]) then
 					cost[to], from[to] = far, id
-					local key = far + (if aim then math.sqrt((x - aim.x) ^ 2 + (z - aim.z) ^ 2) else 0)
+					local key = far + (if aim then flat(x, z) else 0)
 					size += 1
 					local spot = size
 					while spot > 1 and keys[spot // 2] > key do
@@ -331,8 +476,8 @@ function Grid.way(floor: Floor, search: Search, to: number, start: Point, danger
 	local at, i = start, 1
 	while i <= #points do
 		local far = i
-		for j = math.min(#points, i + 32), i + 1, -1 do
-			if Grid.clear(floor, at, points[j]) and not (dangers and passes(at, points[j], dangers)) then
+		for j = math.min(#points, i + (if points[i].up then 16 else 32)), i + 1, -1 do -- never from the flat across a flight of stairs
+			if (if at.up or points[j].up then floor.upper ~= nil and Upstairs.clear(floor.upper, at, points[j]) else Grid.clear(floor, at, points[j])) and not (dangers and passes(at, points[j], dangers)) then
 				far = j
 				break
 			end
@@ -356,9 +501,14 @@ function Grid.way(floor: Floor, search: Search, to: number, start: Point, danger
 end
 
 function Grid.path(floor: Floor, a: Point, b: Point, dangers: { Danger }?): { Point }?
-	local goal = Grid.nearest(floor, b.x, b.z)
+	local goal = Grid.nearest(floor, b.x, b.z, b.up)
 	if not goal then
 		return nil
+	end
+	local shun = (a :: any).shun -- where it got stuck a moment ago, see Siege
+	if shun then
+		dangers = table.clone(dangers or {})
+		table.insert(dangers :: { Danger }, shun)
 	end
 	local found = Grid.search(floor, a, math.huge, b, dangers)
 	return if found.cost[goal] then Grid.way(floor, found, goal, a, dangers) else nil
