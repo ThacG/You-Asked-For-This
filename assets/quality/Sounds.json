@@ -3411,6 +3411,48 @@
    "faults": []
   }
  },
+ "ClosingCruise": {
+  "kind": "sound",
+  "brief": "all ashore: three blasts of a ship's steam whistle, the last one longest, 4 s. It tells the crew to run back now",
+  "words": "three blasts of a steam whistle",
+  "kin": [
+   "a train",
+   "a whistle",
+   "a car horn",
+   "a trombone",
+   "steam hissing"
+  ],
+  "like": "AirHorn",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "879744fa4be1",
+   "mark": 8.3,
+   "marks": {
+    "recognise": 8.5,
+    "mood": 8.6,
+    "body": 7.6,
+    "shape": 8.5,
+    "clean": 8.5
+   },
+   "heard": "steam train whistle calling three times",
+   "good": "urgent unmistakable rhythm",
+   "improve": "add steam breath and maritime depth"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "879744fa4be1",
+   "marks": {
+    "recognise": 9,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
+ },
  "ClosingDesert": {
   "kind": "sound",
   "words": "an iron triangle being rung",
@@ -9995,8 +10037,7 @@
   },
   "limit": {
    "stamp": "289233a6b7a4",
-   "tries": 8,
-   "stopped": true,
+   "tries": 10,
    "on": "2027-01-02"
   }
  },
@@ -12332,22 +12373,22 @@
    "on": "2027-01-02",
    "listened": true,
    "redo": "",
-   "stamp": "c4d621da1222",
-   "mark": 7.3,
+   "stamp": "5638eacf79fe",
+   "mark": 7.9,
    "marks": {
-    "recognise": 7.0,
-    "mood": 6.8,
-    "body": 8.1,
-    "shape": 7.2,
-    "clean": 7.5
+    "recognise": 8.0,
+    "mood": 7.8,
+    "body": 7.5,
+    "shape": 8.2,
+    "clean": 8.0
    },
-   "heard": "small explosion scattering rubble",
-   "good": "convincing rocky weight",
-   "improve": "emphasize foot contact, reduce explosive wash for repetition"
+   "heard": "a heavy stomp breaking brittle ground",
+   "good": "compact impact and crumbling tail",
+   "improve": "extend low stone resonance"
   },
   "heard": {
    "on": "2027-01-02",
-   "stamp": "c4d621da1222",
+   "stamp": "5638eacf79fe",
    "marks": {
     "recognise": 9,
     "loud": 9.5,
@@ -12357,9 +12398,8 @@
    "faults": []
   },
   "limit": {
-   "stamp": "c4d621da1222",
-   "tries": 4,
-   "stopped": true,
+   "stamp": "5638eacf79fe",
+   "tries": 10,
    "on": "2027-01-02"
   }
  },
@@ -14767,6 +14807,56 @@
    "improve": "thin traffic density for nighttime isolation"
   }
  },
+ "RoomCruise": {
+  "kind": "room",
+  "brief": "inside an old cruise ship at night: engines far below, distant music from the ballroom, soft creaking, calm, a loop",
+  "words": "the inside of an old ship with engines far below",
+  "kin": [
+   "a machine humming",
+   "a train",
+   "a truck driving",
+   "a helicopter",
+   "a door creaking",
+   "a fan"
+  ],
+  "like": "RoomStation",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "57230f60cc6f",
+   "mark": 7.0,
+   "marks": {
+    "recognise": 6.8,
+    "mood": 6.5,
+    "body": 7.2,
+    "shape": 7.1,
+    "clean": 7.5
+   },
+   "heard": "submarine rumble with ghostly distant jazz",
+   "good": "convincing musical distance",
+   "improve": "soften ominous turbulence, add distinct wooden creaks"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "57230f60cc6f",
+   "marks": {
+    "recognise": 6,
+    "loud": 9.5,
+    "real": 9.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like a piano 57%, not like the inside of an old ship with engines far below"
+   ]
+  },
+  "limit": {
+   "stamp": "57230f60cc6f",
+   "tries": 10,
+   "on": "2027-01-02"
+  }
+ },
  "RoomDesert": {
   "kind": "room",
   "brief": "a wide desert, dry wind and blowing sand, a loop",
@@ -15679,6 +15769,752 @@
    "heard": "something enormous burrowing through rock",
    "good": "powerful subterranean displacement",
    "improve": "sharpen the leading edge and soften the bass wobble"
+  }
+ },
+ "ShipBand": {
+  "kind": "music",
+  "brief": "a sleepy trio that has played in the ballroom of an old cruise ship for years, piano, clarinet and double bass, slightly out of tune, a loop that comes out of the room itself. Warm and faintly funny. The file is exactly one round of the loop, so full level at its end is right",
+  "words": "a sleepy old ballroom waltz",
+  "kin": [
+   "a piano"
+  ],
+  "like": "Mansion",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "108b7bd4fb01",
+   "mark": 7.7,
+   "marks": {
+    "recognise": 8.0,
+    "mood": 8.2,
+    "body": 7.1,
+    "shape": 7.4,
+    "clean": 7.6
+   },
+   "heard": "sleepy cartoon lounge trio",
+   "good": "charmingly tipsy melody",
+   "improve": "soften synthetic reed transitions, give bass more woody pluck"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "108b7bd4fb01",
+   "marks": {
+    "recognise": 9,
+    "loud": 8.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "8 of our other tracks fit 'a sleepy old ballroom waltz' better"
+   ]
+  },
+  "limit": {
+   "stamp": "108b7bd4fb01",
+   "tries": 7,
+   "stopped": true,
+   "on": "2027-01-02"
+  }
+ },
+ "ShipChandelier": {
+  "kind": "sound",
+  "brief": "a huge crystal chandelier swings through a ballroom: a sweep of tinkling crystal and a creaking chain, 2 s, heard every 45 s",
+  "words": "a crystal chandelier swinging",
+  "kin": [
+   "glass breaking",
+   "keys jingling",
+   "a chain rattling",
+   "a bell ringing",
+   "a door creaking"
+  ],
+  "like": "PassageWhoosh",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "41b2140089de",
+   "mark": 7.7,
+   "marks": {
+    "recognise": 7.5,
+    "mood": 8.2,
+    "body": 6.8,
+    "shape": 8.0,
+    "clean": 8.1
+   },
+   "heard": "glass wind chimes swinging",
+   "good": "lovely cascading sparkle",
+   "improve": "give the suspension a heavier metallic strain"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "41b2140089de",
+   "marks": {
+    "recognise": 3,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like plastic bag crinkling 100%, not like a crystal chandelier swinging"
+   ]
+  },
+  "limit": {
+   "stamp": "41b2140089de",
+   "tries": 6,
+   "stopped": true,
+   "on": "2027-01-02"
+  }
+ },
+ "ShipDome": {
+  "kind": "sound",
+  "brief": "a silver dome is lifted off a plate at a buffet: a light scrape and a bright ring, 1 s, what is below is a surprise",
+  "words": "a silver lid lifted off a plate",
+  "kin": [
+   "a bell ringing",
+   "metal crashing",
+   "a sword",
+   "keys jingling"
+  ],
+  "like": "DetectorBeep",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "1c8ca1181684",
+   "mark": 7.6,
+   "marks": {
+    "recognise": 7.9,
+    "mood": 8.0,
+    "body": 7.2,
+    "shape": 7.6,
+    "clean": 7.3
+   },
+   "heard": "squeaky metal lid popping off",
+   "good": "tangible separation",
+   "improve": "soften squeal and deepen hollow resonance"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "1c8ca1181684",
+   "marks": {
+    "recognise": 9.5,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  },
+  "limit": {
+   "stamp": "1c8ca1181684",
+   "tries": 9,
+   "stopped": true,
+   "on": "2027-01-02"
+  }
+ },
+ "ShipDry": {
+  "kind": "sound",
+  "brief": "the last water leaves the hold of a ship: a swirl, a big comic gulp and a plop, 3 s. A reward after pumping",
+  "words": "the last water going down a drain",
+  "kin": [
+   "a toilet flushing",
+   "water pouring",
+   "bubbles",
+   "slime squishing"
+  ],
+  "like": "ToiletFlush",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "e3b91de59e90",
+   "mark": 8.0,
+   "marks": {
+    "recognise": 8.3,
+    "mood": 8.5,
+    "body": 8.0,
+    "shape": 8.5,
+    "clean": 7.0
+   },
+   "heard": "a cartoon monster swallowing a drainful of water",
+   "good": "comic gulp and punctuation",
+   "improve": "tame distorted growling"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "e3b91de59e90",
+   "marks": {
+    "recognise": 3,
+    "loud": 9.5,
+    "real": 9.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like a bear growling 97%, not like the last water going down a drain"
+   ]
+  }
+ },
+ "ShipEncore": {
+  "kind": "sound",
+  "brief": "the grand finish of an old ballroom trio after a player has played along, proud and a little out of tune, 6 s. A reward",
+  "words": "a grand finish of a small ballroom band",
+  "kin": [
+   "a piano",
+   "a trombone",
+   "a violin",
+   "a crowd cheering",
+   "a flute"
+  ],
+  "like": "WinnerFanfare",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "59c8ec9fcde8",
+   "mark": 8.4,
+   "marks": {
+    "recognise": 8.5,
+    "mood": 8.8,
+    "body": 8.0,
+    "shape": 8.2,
+    "clean": 8.4
+   },
+   "heard": "jaunty jazz trio playing a closing flourish",
+   "good": "playful phrasing",
+   "improve": "grander cadence, more charmingly imperfect tuning"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "59c8ec9fcde8",
+   "marks": {
+    "recognise": 9.5,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
+ },
+ "ShipGlasses": {
+  "kind": "sound",
+  "brief": "many glasses on a tray ring softly against each other because an old ship begins to lean, 2 s, heard every 45 s, a quiet hint",
+  "words": "glasses ringing on a tray",
+  "kin": [
+   "glass breaking",
+   "keys jingling",
+   "a bell ringing"
+  ],
+  "like": "SurpriseChime",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "db617d19ab06",
+   "mark": 8.5,
+   "marks": {
+    "recognise": 9.0,
+    "mood": 8.0,
+    "body": 8.5,
+    "shape": 8.5,
+    "clean": 8.5
+   },
+   "heard": "a handful of wineglasses rattling together",
+   "good": "convincing cascading collisions",
+   "improve": "soften brightest strikes for subtlety"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "db617d19ab06",
+   "marks": {
+    "recognise": 9.5,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
+ },
+ "ShipGuest": {
+  "kind": "sound",
+  "brief": "an old cabin door opens and a friendly old gentleman hums two pleased notes, no words, 2 s. A reward for bringing him his dinner",
+  "words": "a door opening and a pleased hum",
+  "kin": [
+   "a door creaking",
+   "a door slamming",
+   "a person talking",
+   "a cow mooing"
+  ],
+  "like": "LockerDoor",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "c451639e530a",
+   "mark": 8.1,
+   "marks": {
+    "recognise": 8.5,
+    "mood": 8.5,
+    "body": 7.5,
+    "shape": 8.0,
+    "clean": 8.0
+   },
+   "heard": "a squeaky door opening before an approving hum",
+   "good": "clear comic exchange",
+   "improve": "give gentleman more age and breath"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "c451639e530a",
+   "marks": {
+    "recognise": 3,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like a crocodile hissing 96%, not like a door opening and a pleased hum"
+   ]
+  }
+ },
+ "ShipHorn": {
+  "kind": "sound",
+  "brief": "a player pulls the rope of the big horn on the deck of a cruise ship: very loud and proud, with an echo over the sea, 5 s",
+  "words": "a big ship's horn",
+  "kin": [
+   "a trombone",
+   "a car horn",
+   "a train",
+   "an elephant trumpeting",
+   "a siren"
+  ],
+  "like": "AirHorn",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "53d8ee260cdf",
+   "mark": 8.5,
+   "marks": {
+    "recognise": 9.0,
+    "mood": 8.0,
+    "body": 8.5,
+    "shape": 8.5,
+    "clean": 8.5
+   },
+   "heard": "a deep ship horn echoing across open water",
+   "good": "expansive echo and authority",
+   "improve": "add rope tug and valve attack"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "53d8ee260cdf",
+   "marks": {
+    "recognise": 6,
+    "loud": 9.5,
+    "real": 9.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like a cannon 90%, not like a big ship's horn"
+   ]
+  }
+ },
+ "ShipLean": {
+  "kind": "sound",
+  "brief": "an old cruise ship of steel and wood leans over to one side: a long low groan, 6 s, heard every 45 s, heavy but cosy",
+  "words": "an old ship groaning",
+  "kin": [
+   "a door creaking",
+   "a whale singing",
+   "a building collapsing"
+  ],
+  "like": "CeilingCreak",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "f4f33a353aff",
+   "mark": 7.1,
+   "marks": {
+    "recognise": 6.1,
+    "mood": 6.5,
+    "body": 8.1,
+    "shape": 7.8,
+    "clean": 8.0
+   },
+   "heard": "large engine revving beneath a floor",
+   "good": "convincing mass",
+   "improve": "add timber creaks and bending steel"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "f4f33a353aff",
+   "marks": {
+    "recognise": 9,
+    "loud": 9.5,
+    "real": 9.5,
+    "clean": 9.5
+   },
+   "faults": []
+  },
+  "limit": {
+   "stamp": "f4f33a353aff",
+   "tries": 9,
+   "stopped": true,
+   "on": "2027-01-02"
+  }
+ },
+ "ShipPorthole": {
+  "kind": "sound",
+  "brief": "the thick round window of a ship's cabin breaks, 1.5 s",
+  "words": "thick glass breaking",
+  "kin": [
+   "glass breaking"
+  ],
+  "like": "FlaskSmash",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "185c2e162f75",
+   "mark": 8.0,
+   "marks": {
+    "recognise": 8.5,
+    "mood": 7.8,
+    "body": 8.1,
+    "shape": 8.2,
+    "clean": 7.5
+   },
+   "heard": "pane shattering under a heavy blow",
+   "good": "substantial impact and cascading shards",
+   "improve": "tame harsh upper frequencies"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "185c2e162f75",
+   "marks": {
+    "recognise": 9.5,
+    "loud": 8.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
+ },
+ "ShipPump": {
+  "kind": "sound",
+  "brief": "a player works an old hand pump in the flooded hold of a ship: a squeaking handle and gurgling water in a steady rhythm, 8 s",
+  "words": "an old hand pump with gurgling water",
+  "kin": [
+   "water pouring",
+   "bubbles",
+   "a door creaking",
+   "a toilet flushing",
+   "water splashing"
+  ],
+  "like": "WadeStep",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "f89f4bcf3867",
+   "mark": 8.3,
+   "marks": {
+    "recognise": 9.2,
+    "mood": 8.3,
+    "body": 8.1,
+    "shape": 8.5,
+    "clean": 7.6
+   },
+   "heard": "squeaky pump repeatedly sucking water",
+   "good": "excellent mechanical and liquid interplay",
+   "improve": "vary identical squeaks between strokes"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "f89f4bcf3867",
+   "marks": {
+    "recognise": 3,
+    "loud": 9.5,
+    "real": 9.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like a huge dinosaur roaring 59%, not like an old hand pump with gurgling water"
+   ]
+  }
+ },
+ "ShipSafeOpen": {
+  "kind": "sound",
+  "brief": "a ship's safe opens: the dial ticks, the bolt clunks, the heavy door swings open, 2 s. A reward",
+  "words": "a safe being opened",
+  "kin": [
+   "a small metal click",
+   "a door creaking",
+   "a door slamming",
+   "a clock ticking"
+  ],
+  "like": "ChestLoot",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "7d775e97018f",
+   "mark": 8.4,
+   "marks": {
+    "recognise": 9.0,
+    "mood": 8.0,
+    "body": 8.5,
+    "shape": 8.6,
+    "clean": 8.1
+   },
+   "heard": "combination lock releasing a heavy vault door",
+   "good": "distinct mechanical stages",
+   "improve": "soften explosive bolt, extend hinge movement"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "7d775e97018f",
+   "marks": {
+    "recognise": 3,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like a cannon 100%, not like a safe being opened"
+   ]
+  }
+ },
+ "ShipSafeRoll": {
+  "kind": "sound",
+  "brief": "a heavy steel safe rolls across a ballroom floor on small wheels because the ship leans, 3 s. A warning to step aside",
+  "words": "a heavy safe rolling on wheels",
+  "kin": [
+   "a train",
+   "a truck driving",
+   "a machine humming",
+   "thunder"
+  ],
+  "like": "StatueScrape",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "b5f531e88625",
+   "mark": 7.8,
+   "marks": {
+    "recognise": 7.8,
+    "mood": 8.1,
+    "body": 7.1,
+    "shape": 8.2,
+    "clean": 7.8
+   },
+   "heard": "wheeled trolley accelerating into something",
+   "good": "playful escalating wheel chatter",
+   "improve": "add deeper chassis vibration and remove terminal impact"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "b5f531e88625",
+   "marks": {
+    "recognise": 9,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  },
+  "limit": {
+   "stamp": "b5f531e88625",
+   "tries": 4,
+   "stopped": true,
+   "on": "2027-01-02"
+  }
+ },
+ "ShipSafeStop": {
+  "kind": "sound",
+  "brief": "a rolling steel safe hits the wall and stops: one dull heavy bang, under 1 s",
+  "words": "a heavy metal safe hitting a wall",
+  "kin": [
+   "metal crashing",
+   "a door slamming",
+   "a drum hit",
+   "a bass drum"
+  ],
+  "like": "SurpriseCrash",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "8136a28caaac",
+   "mark": 8.6,
+   "marks": {
+    "recognise": 8.8,
+    "mood": 8.2,
+    "body": 8.7,
+    "shape": 8.8,
+    "clean": 8.7
+   },
+   "heard": "heavy metal object slamming shut",
+   "good": "decisive weight and short resonance",
+   "improve": "add slight wall vibration"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "8136a28caaac",
+   "marks": {
+    "recognise": 9.5,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
+ },
+ "ShipSpray": {
+  "kind": "sound",
+  "brief": "a gust of sea spray blows in through a broken round window of a ship, 1 s, heard again and again, quiet",
+  "words": "a gust of sea spray",
+  "kin": [
+   "water splashing",
+   "ocean waves",
+   "rain",
+   "steam hissing",
+   "a whoosh"
+  ],
+  "like": "ProblemSplash",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "b9435e9de218",
+   "mark": 7.2,
+   "marks": {
+    "recognise": 6.7,
+    "mood": 7.8,
+    "body": 6.8,
+    "shape": 7.2,
+    "clean": 7.5
+   },
+   "heard": "quick splash with cartoon bubbling",
+   "good": "lively liquid detail",
+   "improve": "favour windborne mist over conspicuous underwater bubbles"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "b9435e9de218",
+   "marks": {
+    "recognise": 3,
+    "loud": 9.5,
+    "real": 9.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like bubbles 97%, not like a gust of sea spray"
+   ]
+  },
+  "limit": {
+   "stamp": "b9435e9de218",
+   "tries": 5,
+   "stopped": true,
+   "on": "2027-01-02"
+  }
+ },
+ "ShipWarn": {
+  "kind": "sound",
+  "brief": "an old cruise ship warns that it will lean over in five seconds: one deep tired ship's horn from inside the hull, 3 s, heard every 45 s. A calm warning, not frightening",
+  "words": "a deep tired ship's horn",
+  "kin": [
+   "a whale singing",
+   "a trombone",
+   "a cow mooing",
+   "a car horn",
+   "an elephant trumpeting"
+  ],
+  "like": "TideHorn",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "de0df561a378",
+   "mark": 8.7,
+   "marks": {
+    "recognise": 9.1,
+    "mood": 8.7,
+    "body": 8.4,
+    "shape": 8.6,
+    "clean": 8.5
+   },
+   "heard": "distant mournful foghorn",
+   "good": "tired pitch and gentle decay",
+   "improve": "add subtle enclosed hull resonance"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "de0df561a378",
+   "marks": {
+    "recognise": 9.5,
+    "loud": 8.5,
+    "real": 9.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
+ },
+ "ShipWheel": {
+  "kind": "sound",
+  "brief": "the big wooden steering wheel of a ship is spun fast, with a ratchet that slows down, 1.5 s",
+  "words": "a wooden ship's wheel spinning",
+  "kin": [
+   "a small metal click",
+   "a clock ticking",
+   "a door creaking",
+   "a machine humming"
+  ],
+  "like": "LeverPull",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "00601ab8ae20",
+   "mark": 8.1,
+   "marks": {
+    "recognise": 8.3,
+    "mood": 8.2,
+    "body": 7.8,
+    "shape": 8.3,
+    "clean": 8.1
+   },
+   "heard": "wooden wheel spinning against a pawl",
+   "good": "tactile clacks and convincing slowdown",
+   "improve": "add slight axle strain"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "00601ab8ae20",
+   "marks": {
+    "recognise": 9.5,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
   }
  },
  "ShopClosing": {
@@ -19837,36 +20673,35 @@
    "on": "2027-01-02",
    "listened": true,
    "redo": "",
-   "stamp": "87239c66bb6c",
-   "mark": 7.2,
+   "stamp": "65260f2523c5",
+   "mark": 7.9,
    "marks": {
-    "recognise": 6.8,
-    "mood": 7.4,
-    "body": 6.5,
-    "shape": 7.8,
-    "clean": 7.6
+    "recognise": 8.1,
+    "mood": 7.8,
+    "body": 7.7,
+    "shape": 8.0,
+    "clean": 7.7
    },
-   "heard": "ratchet rapidly clicking",
-   "good": "crunchy rotational rhythm",
-   "improve": "add wooden creaking and irregular brittle pepper fractures"
+   "heard": "hand grinder crushing something brittle",
+   "good": "granular crunch and rotational movement",
+   "improve": "add warmer wooden friction"
   },
   "heard": {
    "on": "2027-01-02",
-   "stamp": "87239c66bb6c",
+   "stamp": "65260f2523c5",
    "marks": {
     "recognise": 3,
-    "loud": 9.5,
+    "loud": 8.5,
     "real": 7.5,
     "clean": 9.5
    },
    "faults": [
-    "sounds like a bear growling 100%, not like a pepper mill being turned"
+    "sounds like a chain rattling 51%, not like a pepper mill being turned"
    ]
   },
   "limit": {
-   "stamp": "87239c66bb6c",
-   "tries": 7,
-   "stopped": true,
+   "stamp": "65260f2523c5",
+   "tries": 10,
    "on": "2027-01-02"
   }
  },
@@ -19967,22 +20802,22 @@
    "on": "2027-01-02",
    "listened": true,
    "redo": "",
-   "stamp": "53a4c172ae69",
-   "mark": 6.9,
+   "stamp": "f19cc9e16143",
+   "mark": 8.1,
    "marks": {
-    "recognise": 6.7,
-    "mood": 8.0,
-    "body": 6.1,
-    "shape": 6.8,
-    "clean": 7.0
+    "recognise": 8.3,
+    "mood": 8.9,
+    "body": 7.1,
+    "shape": 8.5,
+    "clean": 8.1
    },
-   "heard": "short sputtering raspberry",
-   "good": "comic wet attack",
-   "improve": "separate lip pop from a longer projectile whoosh"
+   "heard": "cartoon projectile spat out with a whistle",
+   "good": "excellent punchline and departing pitch",
+   "improve": "add wetter mouth detail and deeper throat resonance"
   },
   "heard": {
    "on": "2027-01-02",
-   "stamp": "53a4c172ae69",
+   "stamp": "f19cc9e16143",
    "marks": {
     "recognise": 3,
     "loud": 9.5,
@@ -19990,7 +20825,7 @@
     "clean": 9.5
    },
    "faults": [
-    "sounds like an electric zap 77%, not like something big spitting"
+    "sounds like a synthesizer chord 100%, not like something big spitting"
    ]
   },
   "limit": {
