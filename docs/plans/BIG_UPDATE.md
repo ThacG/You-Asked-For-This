@@ -40,10 +40,11 @@ Thac's list of 2 January 2027, after playing the newest version. It replaces the
 | 15 | [Secret word pairs](#15-secret-word-pairs) | Picked by Thac, designed by Claude Code | Rules and code done, rule tests. All twelve pictures drawn and rated, not uploaded. None played in Studio |
 | 16 | [The excuse form](#16-the-excuse-form) | Picked by Thac, who set the rules: one for the crew, once per run, a good one lets them go on | Done, played in Studio with an answer from the AI, sounds made |
 | 17 | [The target writes a review](#17-the-target-writes-a-review) | Picked by Thac, designed by Claude Code. Numbers are proposals | Done, seen in Studio, sounds made |
-| 18 | [Items, abilities and what levels unlock](#18-items-abilities-and-levels) | Asked for by Thac, designed by Claude Code. Numbers are proposals | Ten of twenty built with rules, tests, models and effects, all seen in Studio, effects rated 8.6 to 9.1. Emergency slide and revolving doors are in work, eight more are designed |
+| 18 | [Items, abilities and what levels unlock](#18-items-abilities-and-levels) | Asked for by Thac, designed by Claude Code. Numbers are proposals | Twelve of 21 built with rules, tests, models and effects, all seen in Studio, effects rated 8.6 to 9.1. Nine more are designed, the newest is Lunch break, which stops time |
 | 26 | More in the shop, and cosmetics that unlock by level like items and abilities | Asked for by Thac, see [section 18](#18-items-abilities-and-levels) | 40 looks by level, a better compass and ten decorations built with their models. Shop, compass levels, decorations, mugs, footprints and a cheer seen in Studio with one player. Waits for the upload of its models |
 | 19 | [Huge monsters](#19-huge-monsters) | Asked for by Thac: the kaiju is nearly alone | All ten have rules, tests, models (9.0 or 9.1) and effects (8.8 to 9.0). Held back until the models and sound pack 14 are uploaded. Frame rate on a phone, two players and indoors still have to be measured |
 | 27 | [More modes](#27-more-modes): Quick shift, Monster shift and Story | Picked by Thac on 2 January, designed by Claude Code | Quick shift and Monster shift done with one player, both need two. Story: all ten chapters built and played by one player, not rated yet |
+| 29 | [Places and problems that clash](#29-places-and-problems-that-clash) | Asked by Thac on 2 January, designed by Claude Code. Two problems that spoil each other are never picked together, but a place and a problem are not compared: flood lays one flat sheet of water over the whole crater of the volcano | Designed |
 | 20 | [New words](#20-new-words-without-an-end) | When nothing else is open, until `/stop` | Zoo finished, map 8.7. Cruise ship finished, map 8.8. Both held back, they wait for their uploads and were played by one player. Theme park: rules, map and rides built and tested without Studio, its 39 models come next |
 
 ## 14. The red pen
@@ -178,6 +179,7 @@ Everything here works in a run, on monsters, loot, the map and colleagues. Frien
 | 36 | Ctrl+Z | You are back where you were six seconds ago, with the health you had then |
 | 32 | Hundred-hit shift (anime) | You blink from monster to monster with afterimages, and all the hits land at once at the end |
 | 42 | Final deadline (anime) | Charge a ball of light between your hands, the longer the bigger, and let go: a beam that goes through the whole map |
+| 46 | Lunch break (anime) | Wished for by Thac. Time stands still within 45 studs for 4 to 6 seconds, everything turns steel blue and ivory, and only you move |
 | 50 | Promotion | For eight seconds you are a giant. Walls break, and you can push a kaiju |
 
 **More in the shop, by level (Thac, 2 January 2027)**
@@ -197,7 +199,7 @@ Everything here works in a run, on monsters, loot, the map and colleagues. Frien
 - **Levels that bring nothing special today** get one of these, spread from level 2 to 50 and closest together at the beginning. Shop, level bar and the screen for a new level show what comes next. The numbers go into [progression](PROGRESSION.md).
 - First bubble wrap, stapler, Overtime and the stamp, complete and played. What is not fun is changed before the next four.
 
-**Done when** all twenty were used in a contract in Studio against a monster, a colleague and a giant, each passes the gate, and a new player reaches the first item within the first hour.
+**Done when** all 21 were used in a contract in Studio against a monster, a colleague and a giant, each passes the gate, and a new player reaches the first item within the first hour.
 
 ## 19. Huge monsters
 
@@ -262,6 +264,23 @@ About 10 chapters of 10 to 15 minutes for 1 to 4 players, with films, saved prog
 - Chapters open one after another, and each opens for everybody who was in the crew. They can be played again.
 - Each brings money, experience and something to wear that exists nowhere else. Nothing in Endless needs it.
 - **What happens in it, the titles of the chapters and its texts are never written down in this repository.** They lie with the other extras in the private folder, and the game builds and runs without them.
+
+## 29. Places and problems that clash
+
+A word is never refused. Where a problem and a place contradict each other in real life, they meet, and that is the joke and the rule.
+
+| Problem | Place | What happens |
+| --- | --- | --- |
+| Flood | Volcano | Water runs down the terraces. Where it meets lava it turns to steam that hides everybody, and the lava hardens into black stones that hold for 8 seconds |
+| Flood | Moon | The water floats about in large balls. Going through one makes you slow and wet |
+| Flood | Underwater | It is wet already: currents in a new direction every 20 seconds |
+| Flood | Desert | The sand drinks it. Mud holes that slow you down, and flowers |
+| Snow | Volcano | Grey ash falls. Snow lies only on the terraces far from the lava and melts as the lava climbs |
+| Snow | Desert, beach | It melts in the sun and stays in the shade |
+| The floor is lava | Underwater, pool, cruise ship | Puddles hiss and harden after 4 instead of 11 seconds, with bubbles rising |
+| The floor is lava | Arctic | Each puddle melts a hole that stays as cold water |
+
+Every pair gets a line on the contract that says so, its difficulty follows the mixture, and a test goes through all places with all problems and names those nobody has thought about.
 
 ## 20. New words without an end
 

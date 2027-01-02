@@ -13,12 +13,13 @@ HALF = 46                                                                       
 
 
 def foot():
-    lathe([(0, 0), (3.72, 0), (3.84, .06), (3.84, .20), (3.72, .30), (3.50, .34), (3.47, .31), (3.27, .31), (3.24, .35), (2.6, .36), (0, .37)], BRASS, n=30, angle=40)
+    lathe([(3.84, 0), (3.84, .20), (3.68, .32), (3.47, .32), (3.24, .36), (0, .36)], BRASS, n=48, angle=30)
     for i in range(8):
         screw((2.95 * sin(rad(22 + i * 45)), 2.95 * cos(rad(22 + i * 45)), .36), .11, 'up', BRASSD, 6, False)
     for i in range(4):      # a mat of curved ribs against slipping, two rings in quarters
         for r, q in ((2.28, 36), (1.5, 30)):
-            bent(i * 90 + 45 - q, i * 90 + 45 + q, r - .2, r + .2, .3, .405, WOODD, 4, .03)
+            A = [rad(i * 90 + 45 + q * (k / 4 - 1)) for k in range(9)]
+            grid([[(s * cos(a), s * sin(a), z) for s, z in ((r - .2, .34), (r - .15, .42), (r + .15, .42), (r + .2, .34))] for a in A], WOODD, 35)
 
 
 def canopy():

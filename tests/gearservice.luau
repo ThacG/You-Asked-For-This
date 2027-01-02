@@ -1018,6 +1018,12 @@ return function(theatre: any, Gear: any): string
 	end
 	cast = pair()
 	check("one stands in front of the wall, the other beside them", cast and math.abs(cast.at.Z - 97.2) < 0.1 and cast.face.Z < -0.99 and math.abs(math.abs(cast.to.X) - 6.5) < 0.1 and math.abs(cast.to.Z - 70) < 0.1 and #marks("Doors") == 1)
+	gone()
+	move(ann, 0, 97)
+	use(ann, "Item2", V.new(0, 0, 60))
+	cast = last(ben, "Cast")
+	check("with the back to a wall the near one does not swallow whoever put it there", cast and math.abs(cast.to.Z - 97.2) < 0.1 and math.abs(cast.to.X) >= 5.2 and cast.turn.Z < -0.99)
+	cast = pair()
 	local side_ = cast.to
 	move(ben, 0, 96)
 	step(0.5)

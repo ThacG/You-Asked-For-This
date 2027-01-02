@@ -23,7 +23,7 @@ return function(theatre: any, Shop: any, Gear: any, Ladder: any, Rules: any, Gia
 	end
 
 	-- The catalogue -----------------------------------------------------------------------------------------------------------------
-	test("twenty things, half of them items, each with two improvements", function()
+	test("ten items and eleven abilities, each with two improvements", function()
 		local count, seen = { Item = 0, Ability = 0 }, {}
 		for _, row in Gear.List do
 			assert(not seen[row.id], row.id)
@@ -40,7 +40,7 @@ return function(theatre: any, Shop: any, Gear: any, Ladder: any, Rules: any, Gia
 				assert(#grade.words <= 32, row.id .. " long grade")
 			end
 		end
-		eq(count.Item, 10); eq(count.Ability, 10)
+		eq(count.Item, 10); eq(count.Ability, 11)
 		for _, id in { "BubbleWrap", "DeskFan", "GlueBottle", "GrapplingStapler", "InflatableBoss", "LetterOpener", "Overtime", "PaperStorm", "Stamp", "SwapShift" } do
 			eq(Gear.get(id).ready, true)
 		end

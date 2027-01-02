@@ -117,7 +117,7 @@ end
 -- The revolving doors: one where somebody looks, and the other in the nearest wall beside them. A door stands in front of its wall with its
 -- back a little inside of it, or on its own where there is none. face: the way out of it.
 export type Door = { at: Vector3, face: Vector3 }
-Sight.Doors = { Deep = 2.8, Beside = 13, Apart = 12, Radius = 3.7, Out = 5.6 } -- from the wall to its middle, how far away the near wall may be, studs between the two, how wide one is, and from its middle to where somebody comes out
+Sight.Doors = { Deep = 2.8, Beside = 13, Apart = 12, Radius = 3.7, Out = 5.6, Room = 5.2 } -- from the wall to its middle, how far away the near wall may be, studs between the two, how wide one is, from its middle to where somebody comes out, and how far it stays from whoever puts it there, so that it does not swallow them
 local function against(from: Vector3, hit: Hit): Door?
 	local flat = hit.Normal * FLAT
 	if math.abs(hit.Normal.Y) > 0.35 or (hit.Instance.Transparency >= 1 and not hit.Instance.CanQuery) then
@@ -151,6 +151,18 @@ function Sight.doors(middle: Vector3, way: Vector3, range: number): (Door?, Door
 		local to = flat * math.cos(turn) + flat:Cross(UP) * math.sin(turn)
 		local wall = Sight.cast(middle, to * Sight.Doors.Beside)
 		local door = if wall then against(from, wall) else nil
+		if wall and door and ((door.at - middle) * FLAT).Magnitude < Sight.Doors.Room then -- too close to the wall: a step to the side along it
+			local along = door.face:Cross(UP) * (Sight.Doors.Room + 0.6)
+			if along:Dot(flat) > 0 then
+				along = -along
+			end
+			door = nil
+			for _, aside in { along, -along } do
+				local from2 = middle + aside
+				local there = if door or not Sight.clear(middle, from2) then nil else Sight.cast(from2, -(wall.Normal * FLAT).Unit * Sight.Doors.Beside)
+				door = if there then against(from2 + Sight.Eyes, there) else door
+			end
+		end
 		local far = if wall then (wall.Position - middle).Magnitude + math.max(0, math.cos(turn)) * 4 else 0 -- rather behind or beside than in front
 		if door and far < near and (door.at - first.at).Magnitude >= Sight.Doors.Apart and own and math.abs(door.at.Y - own.Y) < 3 then
 			best, near = door, far

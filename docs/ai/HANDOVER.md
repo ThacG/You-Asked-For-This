@@ -22,8 +22,9 @@ Update the section below before stopping and after each milestone, since a limit
 | Points 1 to 12, 14, 16, 17, 21, 22, 24, 25 | Done, most of it seen in Studio with one player. What was not seen stands behind each point |
 | 13, the change to the extras | Built, needs a new Capsule Run file |
 | 15, word pairs | Rules and code done. Three pictures missing, not played. Content is private |
-| 18, items and abilities | Ten of twenty built, seen and rated. Emergency slide and revolving doors are in work in a helper's worktree, stopped until the weekly limit resets today at 23:00 |
+| 18, items and abilities | Twelve of 21 built, seen and rated. Sounds of slide (Sd*) and doors (Do*) are missing, stand-ins play. New wish of Thac: Lunch break, an ability that stops time, designed in the effect plan |
 | 19, huge monsters | All ten have rules, models and effects. All effects rated 8.6 to 9.0. They wait for their upload |
+| 29, places and problems that clash | Designed in the list, nothing built |
 | 20, new places | Zoo (8.7) and cruise ship (8.8) finished, wait for uploads. Rules and map of the theme park are merged, its models and sounds are missing |
 | 23 and 28, houses and stairs | Every place tested without Studio. Monsters follow people upstairs, two at once at most, tall ones wait outside. **Houses are no longer safe** from monsters of a person's size. Their searches pause and are shared out over several steps of the server |
 | 26, looks and decorations | 40 looks and ten decorations built and seen in Studio by one player |

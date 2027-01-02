@@ -436,7 +436,7 @@ local function start(name: string, given: { from: Vector3, to: Vector3, pressed:
 		end
 		lie(t, u, s, o, ends ~= nil and ends.flat)
 		lightAt.WorldCFrame = base * CF(-7, 7, -long * (0.3 + 0.35 * soft(span(u, ROLLS, 0))))
-		light.Brightness, light.Enabled = 2 * soft(span(u, ROLLS, -0.1)) * (1 - soft(span(o, 0, 0.6))), not lite
+		light.Brightness, light.Enabled = 2 * Fx.dim() * soft(span(u, ROLLS, -0.1)) * (1 - soft(span(o, 0, 0.6))), not lite
 	end)
 	one = { cast = cast, from = from, to = to, begins = given.begins, stops = given.stops, part = given.part, over = nil }
 	slides[name] = one

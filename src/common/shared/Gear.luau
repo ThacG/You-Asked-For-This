@@ -115,6 +115,7 @@ Gear.List = {
 	soon("Ability", "HundredHits", "Hundred-hit shift", 32, 6000, { 80, 72, 64 }, "Everywhere at once. All the hits land at the end.", { "4 monsters", "5 monsters", "6 monsters" }),
 	soon("Ability", "CtrlZ", "Ctrl+Z", 36, 7000, { 75, 68, 60 }, "Back to where you were a few seconds ago.", { "5 seconds", "6 seconds", "8 seconds" }),
 	soon("Ability", "FinalDeadline", "Final deadline", 42, 10000, { 100, 90, 80 }, "Charge a ball of light, let go, and mind the wall.", { "40 studs", "60 studs", "The whole map" }),
+	soon("Ability", "LunchBreak", "Lunch break", 46, 12500, { 110, 100, 90 }, "The clock stops for everybody except you.", { "4 seconds", "5 seconds", "6 seconds" }),
 	soon("Ability", "Promotion", "Promotion", 50, 15000, { 120, 110, 100 }, "For a few seconds you are the big one.", { "8 seconds", "9 seconds", "10 seconds" }),
 } :: { Row }
 

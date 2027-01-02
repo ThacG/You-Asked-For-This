@@ -400,6 +400,10 @@ function GearFx.light(cast: Cast, color: Color3, range: number): PointLight
 	light.Color, light.Range, light.Brightness, light.Shadows, light.Parent = color, math.min(range, 60), 0, false, cast.anchor
 	return light
 end
+-- How much a light that burns for long is needed: all of it in a hall, hardly any under the sun, where it would bleach the whole floor.
+function GearFx.dim(): number
+	return 0.12 + 0.88 * math.clamp((1.2 - (if Lighting then Lighting.Brightness or 0 else 0)) / 0.8, 0, 1)
+end
 function GearFx.knock(light: PointLight, t: number, steps: { number })
 	local bright = 0
 	if GearFx.flashes() then

@@ -1474,5 +1474,49 @@
    "clean": 8.6
   },
   "before": []
+ },
+ "effect/GearSlide": {
+  "kind": "effect",
+  "by": "Claude Code",
+  "picture": "Concept_Effect_GearSlide_A.png",
+  "faults": [
+   "in the sea its outline shows through the water"
+  ],
+  "shots": [
+   "assets/previews/Effect_GearSlide_1.jpg",
+   "assets/previews/Effect_GearSlide_2.jpg",
+   "assets/previews/Effect_GearSlide_3.jpg"
+  ],
+  "on": "2027-01-02",
+  "marks": {
+   "match": 9.0,
+   "story": 9.2,
+   "timing": 8.8,
+   "readable": 9.0,
+   "clean": 8.8
+  },
+  "before": []
+ },
+ "effect/GearDoors": {
+  "kind": "effect",
+  "by": "Claude Code",
+  "picture": "Concept_Effect_GearDoors_A.png",
+  "faults": [
+   "from behind the whirl is darker than in the picture"
+  ],
+  "shots": [
+   "assets/previews/Effect_GearDoors_1.jpg",
+   "assets/previews/Effect_GearDoors_2.jpg",
+   "assets/previews/Effect_GearDoors_3.jpg"
+  ],
+  "on": "2027-01-02",
+  "marks": {
+   "match": 9.0,
+   "story": 9.0,
+   "timing": 8.8,
+   "readable": 8.7,
+   "clean": 8.8
+  },
+  "before": []
  }
 }

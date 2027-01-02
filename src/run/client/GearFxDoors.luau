@@ -14,6 +14,7 @@ local GearFxDoors = {}
 local V, CF, A, S, K, N = Vector3.new, CFrame.new, CFrame.Angles, NumberSequence.new, NumberSequenceKeypoint.new, NumberRange.new
 local UP, FLAT = Vector3.yAxis, Vector3.new(1, 0, 1)
 local WOOD, BRASS, BLUE, VIOLET, LILAC, SHADOW = Color3.fromHex("5A2E22"), Color3.fromHex("C9953A"), Color3.fromHex("1FA4FF"), Color3.fromHex("7B36D9"), Color3.fromHex("B98CFF"), Color3.fromHex("35186B")
+local GLOW = Color3.fromHex("0E56E8") -- shining things come out brighter and greener than their colour, and mint is the way home
 local BEGINS = 0.72 -- seconds between the press and doors that turn
 local LANDS, BUILDS, BREATH = -0.6, -0.56, -0.12
 local RISES = 7.4 -- where the canopy begins, as it was modelled
@@ -130,7 +131,7 @@ local function start(name: string, given: { at: Vector3, face: Vector3, to: Vect
 		door.hub = bring("GearDoorsHub", V(2, 0.6, 2), V(0, 0.3, 0), BRASS)
 		door.seam = bring("GearDoorsSeam", V(7.6, 0.1, 7.6), V(0, 0.35, 0), BLUE, true)
 		for _, piece in door.seam.pieces do
-			piece.part.Material, piece.part.Color = Enum.Material.Neon, BLUE
+			piece.part.Material, piece.part.Color = Enum.Material.Neon, GLOW
 			if piece.part:IsA("MeshPart") then
 				(piece.part :: any).TextureID = "" -- or it would glow in the colours of its picture
 			end
@@ -271,7 +272,7 @@ local function start(name: string, given: { at: Vector3, face: Vector3, to: Vect
 		end
 		-- Its light
 		local hit = if Fx.flashes() then keys(t, { 0, 3.4, 0.06, 2.2, 0.2, 1.1, 0.4, 0 }) else 0
-		door.light.Brightness = if t < 0 then 0.5 * up else (0.9 + hit + 0.9 * quick) * slows * (if o >= 0 then 1 - span(o, 0, 0.3) else 1)
+		door.light.Brightness = if t < 0 then 0.5 * up else (0.6 * Fx.dim() + hit + 0.9 * quick * Fx.dim()) * slows * (if o >= 0 then 1 - span(o, 0, 0.3) else 1)
 		door.light.Enabled = not calm and (not lite or i == 1) and door.light.Brightness > 0.02
 	end
 

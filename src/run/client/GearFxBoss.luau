@@ -282,7 +282,7 @@ local function start(name: string, given: { at: Vector3, face: Vector3, from: nu
 		if still and (at - workspace.CurrentCamera.CFrame.Position).Magnitude < 45 then
 			Fx.push(-2.5, 0)
 		end
-		light.Brightness, light.Enabled = (0.9 + 0.8 * strain) * soft(span(u, -0.6, 0)), not lite
+		light.Brightness, light.Enabled = (0.9 + 0.8 * strain) * Fx.dim() * soft(span(u, -0.6, 0)), not lite
 	end
 
 	-- After it. b: seconds since the bang
