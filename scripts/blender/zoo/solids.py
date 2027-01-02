@@ -43,8 +43,12 @@ ZooWallHalf 8 2 8 900 Fixed Stone 9A968C 60 170 360 330 20
 ZooStaffDoor 8 2 10 1200 Fixed Stone 9A968C 1040 0 1260 160 25
 ZooTrack 9 10 .6 600 Fixed Metal 6A6058 430 560 960 660 30
 HabitatSign 6 2 6 1500 Firm Wood 8A6540 300 510 415 670 20
+ZooTrough 5 4 6 1500 Firm Metal 9B9C9A 1100 112 1170 160 30
+TroughFruit 5 4 2.7 1800 Light Plastic D9503F 1040 88 1110 140 30
+TroughFish 5 4 2.7 2200 Light Plastic 7FA9C0 1100 112 1170 160 30
+TroughLeaves 5 4 2.7 1800 Light Plastic 6FA83C 1050 84 1092 110 30
 """
-FROM_A = ("ZooWall", "ZooWallHalf", "ZooStaffDoor", "ZooTrack", "HabitatSign")
+FROM_A = ("ZooTrough", "TroughFruit", "TroughFish", "TroughLeaves", "ZooWall", "ZooWallHalf", "ZooStaffDoor", "ZooTrack", "HabitatSign")
 
 
 def st(x, y, z, w, h, d, tx=0, tz=0):
@@ -109,9 +113,10 @@ BLOCK = {"LookoutTower": st(0, 16.5, 0, 14, 33, 14), "Hippo": st(0, 6.5, 0, 15, 
 # Where the parts with a life of their own are on the model they belong to, in Studio axes as in ZooController: the hinge, the turn around X in
 # radians (the pose of the pictures) and the way from the hinge to the origin of the part.
 HINGES = {"HippoJaw": ("Hippo", (0, 5, 4), -.95, (0, 0, 5.5)), "GiraffeNeck": ("ZooGiraffe", (0, 13, 5), .35, (0, 0, 0)), "LionHead": ("SleepingLion", (4, 3, 3), 0, (0, -2.5, 1.5)),
-          "MonkeyTyre": ("MonkeyHut", (0, 13, 9), 0, (0, -12, 0)), "GateLeverArm": ("GateLever", (0, 2, 0), .6, (0, 0, 0))}
+          "MonkeyTyre": ("MonkeyHut", (0, 13, 9), 0, (0, -12, 0)), "GateLeverArm": ("GateLever", (0, 2, 0), .6, (0, 0, 0)), "TroughFruit": ("ZooTrough", (0, 0, 0), 0, (0, 0, 0))}
 SQUARE = ("ZooAviary",)
-HANGS = (*HINGES, "ZooFlamingo")
+FEED = ("TroughFruit", "TroughFish", "TroughLeaves")                       # lies in a trough, see ZooBuild
+HANGS = (*HINGES, "ZooFlamingo", *FEED)
 # what has to stay empty, measured in the finished mesh by go.py --audit: (x0, x1), (y0, y1), (z0, z1) in Blender axes
 FREE = {"LionCave": [((-8.3, 8.3), (-8, 3.5), (.9, 9)), ((-7.5, 7.5), (-11, 3.5), (.9, 8.5)), ((-5, 5), (-9, 2), (.9, 9.8))], "ReptileHouse": [((-7.5, 7.5), (-7.6, 5.3), (.3, 6.3)), ((-4.6, 4.6), (-7.6, 5), (.3, 9)), ((-15.7, 15.7), (-5.4, 5), (.3, 9))],
         "LookoutTower": [((3.9, 5.1), (-7.6, -4), (1, 6.5)), ((-5.9, 5.9), (-5.9, 5.9), (24.3, 28.5))], "ZooGate": [((-8.7, 8.7), (-3, 3), (.1, 12.3))], "ZooStaffDoor": [((-2.9, 2.9), (-1.5, 1.5), (.1, 8.6))],
@@ -127,7 +132,7 @@ for line in rows.strip().splitlines():
     if n in SQUARE:
         made[n]["square"] = True
     book[n] = {"class": "hero" if n == "ZooAviary" else "normal", "most": int(most), "px": [int(v) for v in px], "turn": int(turn), **({"picture": WIDE} if n in FROM_A else {}),
-               **({"hangs": True, "swims": True} if n in HANGS else {})}
+               **({"hangs": True, "swims": n not in FEED} if n in HANGS else {})}
 if __name__ == "__main__":
     (HERE / "zoo.json").write_text(json.dumps(made, indent=1) + "\n", encoding="utf-8")
     (HERE / "sheet.json").write_text(json.dumps({"picture": SHEET, "pixels": {SHEET: [1280, 720], WIDE: [1280, 720]}, "models": book}, indent=1) + "\n", encoding="utf-8")

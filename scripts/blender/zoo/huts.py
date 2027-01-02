@@ -272,6 +272,9 @@ def reptiles():
     grid_ = [[(-16.5 + (6.7 - r) * .75, -r, z), (16.5 - (6.7 - r) * .75, -r, z)] for r, z in inner] + [[(-16.5 + (6.7 - r) * .75, r, z), (16.5 - (6.7 - r) * .75, r, z)] for r, z in reversed(inner)]
     for a, b in zip(grid_, grid_[1:]):
         skin([((a[0], a[1], b[1], b[0]), Vector((0, 0, -1)))], GPD, 40)
+    for s_ in SIDES:                                           # and the two gables, so that nobody sees the sky from inside
+        g = [[Vector((s_ * (16.5 - (6.7 - r) * .75), y * r, z)) for y in SIDES] for r, z in inner]
+        skin([((a[0], a[1], b[1], b[0]), Vector((-s_, 0, -.5))) for a, b in zip(g, g[1:])], GPD, 40)
     for k in range(25):                                        # the crest
         if abs(k - 12) > 1:
             lathe([(.07, 0), (.17, .3), (0, .62)], IR, (-12.3 + 1.025 * k, 0, 12.7), n=3)

@@ -429,6 +429,21 @@
       "The middle bay is the open way into the dark room, so only two lit windows face the front instead of three"
      ],
      "stamp": "eabb8ff1f2ea"
+    },
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.9,
+      "match": 8.4,
+      "detail": 8.7,
+      "surface": 8.8,
+      "clean": 8.8
+     },
+     "faults": [
+      "The middle bay is the open way into the dark room, so only two lit windows face the front instead of three"
+     ],
+     "stamp": "9d53598a72b0"
     }
    ]
   },
@@ -955,6 +970,128 @@
       "The sheet only shows the bucket with fruit, the leaves are made up, and the zinc has almost no rust"
      ],
      "stamp": "d20bc30fe6ee"
+    }
+   ]
+  },
+  "ZooTrough": {
+   "picture": "Concept_Zoo_A.png",
+   "class": "normal",
+   "most": 1500,
+   "turn": -30,
+   "box": [
+    0.85938,
+    0.15556,
+    0.91406,
+    0.22222
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.8,
+      "match": 8.3,
+      "detail": 8.8,
+      "surface": 8.7,
+      "clean": 8.7
+     },
+     "faults": [
+      "the picture has a closed steel box without the hatch behind it"
+     ],
+     "stamp": "fb73b006a70e"
+    }
+   ]
+  },
+  "TroughFruit": {
+   "picture": "Concept_Zoo_A.png",
+   "class": "normal",
+   "most": 1800,
+   "turn": -30,
+   "hangs": true,
+   "swims": false,
+   "box": [
+    0.8125,
+    0.12222,
+    0.86719,
+    0.19444
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.2,
+      "match": 8.5,
+      "detail": 8.7,
+      "surface": 8.5,
+      "clean": 8.6
+     },
+     "faults": [
+      "apples and oranges have few sides from close up"
+     ],
+     "stamp": "6ca21849eef7"
+    }
+   ]
+  },
+  "TroughFish": {
+   "picture": "Concept_Zoo_A.png",
+   "class": "normal",
+   "most": 2200,
+   "turn": -30,
+   "hangs": true,
+   "swims": false,
+   "box": [
+    0.85938,
+    0.15556,
+    0.91406,
+    0.22222
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.8,
+      "match": 8.5,
+      "detail": 8.3,
+      "surface": 8.5,
+      "clean": 8.4
+     },
+     "faults": [
+      "lumps of ice are all alike"
+     ],
+     "stamp": "8d12bf616e6a"
+    }
+   ]
+  },
+  "TroughLeaves": {
+   "picture": "Concept_Zoo_A.png",
+   "class": "normal",
+   "most": 1800,
+   "turn": -30,
+   "hangs": true,
+   "swims": false,
+   "box": [
+    0.82031,
+    0.11667,
+    0.85313,
+    0.15278
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.3,
+      "match": 8.1,
+      "detail": 8.3,
+      "surface": 8.4,
+      "clean": 8.4
+     },
+     "faults": [
+      "leaves are large and simple, more a hedge than cut branches from the side"
+     ],
+     "stamp": "dc3338792d6c"
     }
    ]
   }
