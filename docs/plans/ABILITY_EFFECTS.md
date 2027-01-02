@@ -180,7 +180,7 @@ You do not run back. The world takes back what you did, one clumsy step after an
 - **You see:** a stack of your last views as framed paper pictures at the edges, and a wipe of 0.08 s at HIT. **Others see:** a fan of blue paper copies that closes towards one point.
 - **Reduced:** three copies, fade of 0.2 s. **Budget:** 10 / 50 / 2 / 1. **Flare:** `shader` for halftone copies that dissolve, `geo.sweep_ribbon` for the dotted path, own crumpled paper.
 
-### 9. Final deadline (anime) · charge 0.6 to 3 s, beam 0.9 s, end 2.2 s
+### 9. Final deadline (anime) · charge 0.6 to 3 s, beam 1.2 s, end 4 s · built, see [brief](../../vfx/GearDeadline/BRIEF.md)
 
 You gather every late form in the room between your hands until the paper begins to glow. It does not want to be held. You let go, and the deadline passes through everything. Times from the release R. Charge steps at 1, 2 and 3 s make the ball 1.5, 2.6 and 4 studs and the beam 4, 7 and 10 wide.
 

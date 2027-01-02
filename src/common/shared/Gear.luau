@@ -195,7 +195,12 @@ Gear.List = {
 		{ price = 16000, level = 46, wait = 88, words = "80 studs", begins = 0.95, long = 80, wide = 14, daze = 5, giant = 2 },
 		{ price = 32000, level = 56, wait = 80, words = "110 studs", begins = 0.95, long = 110, wide = 14, daze = 6, giant = 2.5 },
 	}),
-	soon("Ability", "FinalDeadline", "Final deadline", 42, 10000, { 100, 90, 80 }, "Charge a ball of light, let go, and mind the wall.", { "40 studs", "60 studs", "The whole map" }, { uses = { 2, 2, 3 } }),
+	-- steps: seconds of charging until each of the three sizes. width, throws: studs for each of them. giant: as above
+	ability("FinalDeadline", "Final deadline", "Hold it, let go, and mind the wall.", "FF8A3C", {
+		{ price = 10000, level = 42, wait = 100, uses = 2, words = "40 studs", range = 40, steps = { 0.6, 1.5, 2.5 }, width = { 4, 7, 10 }, throws = { 18, 26, 34 }, daze = 5, giant = 2.5 },
+		{ price = 20000, level = 50, wait = 90, uses = 2, words = "60 studs", range = 60, steps = { 0.6, 1.5, 2.5 }, width = { 4, 7, 10 }, throws = { 18, 26, 34 }, daze = 5, giant = 2.5 },
+		{ price = 40000, level = 62, wait = 80, uses = 3, words = "The whole map", range = 400, steps = { 0.6, 1.5, 2.5 }, width = { 4, 7, 10 }, throws = { 18, 26, 34 }, daze = 6, giant = 3 },
+	}),
 	soon("Ability", "OutOfOffice", "Out of office", 44, 11500, { 85, 78, 70 }, "Nothing can touch you. You cannot touch anything either.", { "4 seconds", "5 seconds", "6 seconds" }, nil, { begins = 0.6, lasts = { 4, 5, 6 }, range = 30 }),
 	ability("LunchBreak", "Lunch break", "Stop time within 32 studs. Shove somebody while they wait.", "E6B859", {
 		{ price = 12500, level = 46, wait = 110, uses = 2, words = "4 seconds, twice", range = 32, begins = 1.5, lasts = 4 },
@@ -211,6 +216,7 @@ for _, row in Gear.List do
 	Gear.Rows[row.id] = row
 end
 
+Gear.Rows.FinalDeadline.early = true -- the second press lets go
 Gear.Rows.StickyNote.early = true -- a new note can go up while the jump still waits
 
 function Gear.get(id: any): Row?

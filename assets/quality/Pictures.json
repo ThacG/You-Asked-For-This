@@ -4471,5 +4471,125 @@
    "clean": 9.2
   },
   "stamp": "26160dd6199a"
+ },
+ "Concept_Effect_GearDeadline_A.png": {
+  "kind": "effect",
+  "by": "Claude Code",
+  "faults": [
+   "The sheets close to the hands cover the start of the ribbons, and the furrow is high enough to hide the feet of whoever stands behind it"
+  ],
+  "change": [
+   "Keep the first three studs of the beam free of sheets, and the furrow under knee height"
+  ],
+  "on": "2027-01-02",
+  "marks": {
+   "recognise": 9.3,
+   "brief": 9.2,
+   "style": 9.2,
+   "design": 9.3,
+   "build": 8.8,
+   "clean": 9.1
+  },
+  "stamp": "371be89f0e34"
+ },
+ "Concept_Effect_GearPromotion_A.png": {
+  "kind": "effect",
+  "by": "Claude Code",
+  "faults": [
+   "The warning is a bare foot, the giant wears boots"
+  ],
+  "change": [
+   "Draw the warning as the sole of a boot"
+  ],
+  "on": "2027-01-02",
+  "marks": {
+   "recognise": 9.5,
+   "brief": 9.2,
+   "style": 9.3,
+   "design": 9.4,
+   "build": 8.8,
+   "clean": 9.2
+  },
+  "stamp": "8230e2499e8a"
+ },
+ "Concept_Effect_GearClause_A.png": {
+  "kind": "effect",
+  "by": "Claude Code",
+  "faults": [
+   "The seal behind the head is close to a halo"
+  ],
+  "change": [
+   "Keep the seal between the shoulders, with its ribbons, never as a ring above the head"
+  ],
+  "on": "2027-01-02",
+  "marks": {
+   "recognise": 9.5,
+   "brief": 9.4,
+   "style": 9.3,
+   "design": 9.5,
+   "build": 8.9,
+   "clean": 9.3
+  },
+  "stamp": "a65d7517884e"
+ },
+ "Concept_Effect_GearNotice_A.png": {
+  "kind": "effect",
+  "by": "Claude Code",
+  "faults": [
+   "Readable words on the form and a bright landscape behind the door"
+  ],
+  "change": [
+   "Only light behind the door, words of the form from the game"
+  ],
+  "on": "2027-01-02",
+  "marks": {
+   "recognise": 9.5,
+   "brief": 9.1,
+   "style": 9.3,
+   "design": 9.4,
+   "build": 9.0,
+   "clean": 8.8
+  },
+  "stamp": "b75d497b53fb"
+ },
+ "Concept_Effect_GearAway_A.png": {
+  "kind": "effect",
+  "by": "Claude Code",
+  "faults": [
+   "The crate hangs from thin strings, and the hole points aside"
+  ],
+  "change": [
+   "Stretch the whole crate towards the swirl, look through the hole along the chest"
+  ],
+  "on": "2027-01-02",
+  "marks": {
+   "recognise": 9.3,
+   "brief": 9.2,
+   "style": 9.2,
+   "design": 9.3,
+   "build": 8.9,
+   "clean": 9.0
+  },
+  "stamp": "f5e56cb74c8a"
+ },
+ "Concept_Effect_GearConflict_A.png": {
+  "kind": "effect",
+  "by": "Claude Code",
+  "faults": [
+   "The tunnel stands beside the ball and not behind it"
+  ],
+  "change": [
+   "Put the cuts exactly along the way the ball has rolled"
+  ],
+  "on": "2027-01-02",
+  "marks": {
+   "recognise": 9.4,
+   "brief": 9.3,
+   "style": 9.3,
+   "design": 9.5,
+   "build": 8.8,
+   "clean": 9.1
+  },
+  "stamp": "640ec533ca94"
  }
 }

@@ -15,6 +15,7 @@ local Lift = require(Client:WaitForChild("GearFxLift"))
 local Espresso = require(Client:WaitForChild("GearFxEspresso"))
 local Fan = require(Client:WaitForChild("GearFxFan"))
 local Glue = require(Client:WaitForChild("GearFxGlue"))
+local Deadline = require(Client:WaitForChild("GearFxDeadline"))
 local Hits = require(Client:WaitForChild("GearFxHits"))
 local Hands = require(Client:WaitForChild("Controllers"):WaitForChild("HandsController"))
 local Kit = require(Client:WaitForChild("Kit"))
@@ -74,6 +75,7 @@ Slide.Sound, Slide.Hand, Doors.Sound, Doors.Hand, Staff.Sound, Staff.Hand = soun
 Note.Sound, Note.Hand, Drill.Sound, Drill.Hand = sound, hand, sound, hand
 Glue.Step, Paper.Step, Espresso.Step = Overtime.Step, Overtime.Step, Overtime.Step
 Espresso.Sound, Undo.Sound, Magnet.Sound, Scroll.Sound = sound, sound, sound, sound
+Deadline.Sound = sound
 Hits.Sound, Lift.Sound, Lunch.Sound, Shake.Sound, Shock.Sound, Space.Sound = sound, sound, sound, sound, sound, sound
 
 -- What lies in the hand for a moment. Everybody sees it, in the first person it lies in your own hand. Plain for as long as the model is not
@@ -185,6 +187,7 @@ GearShow.List = {
 	DeskFan = { Cast = Fan.Cast, Push = Fan.Push, Over = Fan.Over, Flat = Fan.Flat, Off = Fan.Off },
 	EmergencySlide = { Cast = Slide.Cast, Slip = Slide.Slip, Off = Slide.Off },
 	FireDrill = { Cast = Drill.Cast, Ring = Drill.Ring, Leave = Drill.Leave, Slip = Drill.Slip, Off = Drill.Off },
+	FinalDeadline = { Cast = Deadline.Cast, Loose = Deadline.Loose, Beam = Deadline.Beam, Fly = Shock.Fly, Bounce = Boss.Bounce, Off = Deadline.Off },
 	FirmHandshake = { Cast = Shake.Cast, Punch = Shake.Punch, Fly = Shock.Fly, Bounce = Boss.Bounce, Off = Shake.Off },
 	GlueBottle = { Cast = Glue.Cast, Hold = Glue.Hold, Giant = Glue.Giant, Off = Glue.Off },
 	GoingUp = { Cast = Lift.Cast, Fly = Shock.Fly, Shake = Lift.Shake, Down = Lift.Down, Off = Lift.Off },

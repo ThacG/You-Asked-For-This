@@ -93,6 +93,14 @@
    1280,
    720
   ],
+  "Concept_Effect_GearDeadline_A.png": [
+   1280,
+   720
+  ],
+  "Concept_Effect_GearPromotion_A.png": [
+   1280,
+   720
+  ],
   "Concept_Effect_GearHits_A.png": [
    1280,
    720
@@ -2750,6 +2758,266 @@
    "turn": 0,
    "hangs": true,
    "picture": "Concept_Effect_GearHits_A.png"
+  },
+  "GearDeadlineBall": {
+   "class": "normal",
+   "most": 5000,
+   "px": [
+    165,
+    320,
+    325,
+    490
+   ],
+   "turn": 0,
+   "hangs": true,
+   "picture": "Concept_Effect_GearDeadline_A.png"
+  },
+  "GearDeadlineInk": {
+   "class": "normal",
+   "most": 6000,
+   "px": [
+    320,
+    235,
+    760,
+    470
+   ],
+   "turn": 0,
+   "hangs": true,
+   "picture": "Concept_Effect_GearDeadline_A.png"
+  },
+  "GearDeadlineVein": {
+   "class": "small",
+   "most": 3000,
+   "px": [
+    320,
+    235,
+    760,
+    470
+   ],
+   "turn": 0,
+   "hangs": true,
+   "picture": "Concept_Effect_GearDeadline_A.png"
+  },
+  "GearDeadlineCore": {
+   "class": "small",
+   "most": 1500,
+   "px": [
+    300,
+    290,
+    720,
+    390
+   ],
+   "turn": 0,
+   "hangs": true,
+   "picture": "Concept_Effect_GearDeadline_A.png"
+  },
+  "GearDeadlineInkMouth": {
+   "class": "normal",
+   "most": 5000,
+   "px": [
+    270,
+    250,
+    560,
+    470
+   ],
+   "turn": 0,
+   "hangs": true,
+   "picture": "Concept_Effect_GearDeadline_A.png"
+  },
+  "GearDeadlineVeinMouth": {
+   "class": "small",
+   "most": 3000,
+   "px": [
+    270,
+    250,
+    560,
+    470
+   ],
+   "turn": 0,
+   "hangs": true,
+   "picture": "Concept_Effect_GearDeadline_A.png"
+  },
+  "GearDeadlineCoreMouth": {
+   "class": "small",
+   "most": 1500,
+   "px": [
+    270,
+    290,
+    480,
+    390
+   ],
+   "turn": 0,
+   "hangs": true,
+   "picture": "Concept_Effect_GearDeadline_A.png"
+  },
+  "GearDeadlineSheetA": {
+   "class": "small",
+   "most": 1500,
+   "px": [
+    415,
+    365,
+    520,
+    500
+   ],
+   "turn": 0,
+   "hangs": true,
+   "picture": "Concept_Effect_GearDeadline_A.png"
+  },
+  "GearDeadlineSheetB": {
+   "class": "small",
+   "most": 1500,
+   "px": [
+    500,
+    235,
+    585,
+    310
+   ],
+   "turn": 0,
+   "hangs": true,
+   "picture": "Concept_Effect_GearDeadline_A.png"
+  },
+  "GearDeadlineScrap": {
+   "class": "small",
+   "most": 300,
+   "px": [
+    320,
+    225,
+    370,
+    255
+   ],
+   "turn": 0,
+   "hangs": true,
+   "picture": "Concept_Effect_GearDeadline_A.png"
+  },
+  "GearDeadlineCorner": {
+   "class": "normal",
+   "most": 3000,
+   "px": [
+    840,
+    90,
+    1060,
+    290
+   ],
+   "turn": 0,
+   "hangs": true,
+   "picture": "Concept_Effect_GearDeadline_A.png"
+  },
+  "GearDeadlineEmber": {
+   "class": "small",
+   "most": 1500,
+   "px": [
+    740,
+    130,
+    1000,
+    385
+   ],
+   "turn": 0,
+   "hangs": true,
+   "picture": "Concept_Effect_GearDeadline_A.png"
+  },
+  "GearPromotionBadge": {
+   "class": "normal",
+   "most": 3000,
+   "px": [
+    320,
+    100,
+    395,
+    205
+   ],
+   "turn": 0,
+   "hangs": true,
+   "picture": "Concept_Effect_GearPromotion_A.png"
+  },
+  "GearPromotionTie": {
+   "class": "small",
+   "most": 1500,
+   "px": [
+    440,
+    20,
+    520,
+    90
+   ],
+   "turn": 0,
+   "hangs": true,
+   "picture": "Concept_Effect_GearPromotion_A.png"
+  },
+  "GearPromotionTip": {
+   "class": "small",
+   "most": 1500,
+   "px": [
+    510,
+    10,
+    565,
+    75
+   ],
+   "turn": 0,
+   "hangs": true,
+   "picture": "Concept_Effect_GearPromotion_A.png"
+  },
+  "GearPromotionKnot": {
+   "class": "small",
+   "most": 2500,
+   "px": [
+    300,
+    85,
+    350,
+    135
+   ],
+   "turn": 0,
+   "hangs": true,
+   "picture": "Concept_Effect_GearPromotion_A.png"
+  },
+  "GearPromotionCloudA": {
+   "class": "small",
+   "most": 3000,
+   "px": [
+    95,
+    155,
+    260,
+    245
+   ],
+   "turn": 0,
+   "hangs": true,
+   "picture": "Concept_Effect_GearPromotion_A.png"
+  },
+  "GearPromotionCloudB": {
+   "class": "small",
+   "most": 3000,
+   "px": [
+    60,
+    165,
+    155,
+    240
+   ],
+   "turn": 0,
+   "hangs": true,
+   "picture": "Concept_Effect_GearPromotion_A.png"
+  },
+  "GearPromotionButton": {
+   "class": "small",
+   "most": 1500,
+   "px": [
+    140,
+    120,
+    165,
+    150
+   ],
+   "turn": 0,
+   "hangs": true,
+   "picture": "Concept_Effect_GearPromotion_A.png"
+  },
+  "GearPromotionLetter": {
+   "class": "small",
+   "most": 1500,
+   "px": [
+    30,
+    165,
+    80,
+    200
+   ],
+   "turn": 0,
+   "hangs": true,
+   "picture": "Concept_Effect_GearPromotion_A.png"
   }
  }
 }

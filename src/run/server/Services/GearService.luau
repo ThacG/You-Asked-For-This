@@ -21,12 +21,13 @@ local GearService = {}
 
 -- use: returns why not, or nil when it happened. step: some times a second. drop: this person went down or left. clear: the contract is over.
 -- early: it may also be used while it waits, and decides by itself what then works. use gives true behind it when this was free.
-type Act = { early: boolean?, use: (Reach.Ask, boolean?) -> (string?, boolean?), step: (number) -> (), drop: (Player, number) -> (), clear: () -> () }
+-- holds: this person is in the middle of it, so a press always gets through, also when that was the last one.
+type Act = { early: boolean?, holds: ((Player) -> boolean)?, use: (Reach.Ask, boolean?) -> (string?, boolean?), step: (number) -> (), drop: (Player, number) -> (), clear: () -> () }
 local Clause = require(Gears.ImmortalityClause)
 local Termination = require(Gears.Termination)
 local BubbleWrap = require(Gears.BubbleWrap)
 local ACTS: { [string]: Act } = {
-	BubbleWrap = BubbleWrap :: any, CompanyMagnet = require(Gears.CompanyMagnet) :: any, CtrlZ = require(Gears.CtrlZ) :: any, DeskFan = require(Gears.DeskFan) :: any, EmergencySlide = require(Gears.EmergencySlide) :: any, FireDrill = require(Gears.FireDrill) :: any, FirmHandshake = require(Gears.FirmHandshake) :: any, GlueBottle = require(Gears.GlueBottle) :: any, GoingUp = require(Gears.GoingUp) :: any, GrapplingStapler = require(Gears.GrapplingStapler) :: any, HundredHits = require(Gears.HundredHits) :: any, InflatableBoss = require(Gears.InflatableBoss) :: any, LetterOpener = require(Gears.LetterOpener) :: any, Overtime = require(Gears.Overtime) :: any, PaperStorm = require(Gears.PaperStorm) :: any, PersonalSpace = require(Gears.PersonalSpace) :: any, RevolvingDoors = require(Gears.RevolvingDoors) :: any, Stamp = require(Gears.Stamp) :: any, StaffEntrance = require(Gears.StaffEntrance) :: any, StaplerScroll = require(Gears.StaplerScroll) :: any, StickyNote = require(Gears.StickyNote) :: any, LunchBreak = require(Gears.LunchBreak) :: any, SwapShift = require(Gears.SwapShift) :: any, TripleEspresso = require(Gears.TripleEspresso) :: any,
+	BubbleWrap = BubbleWrap :: any, CompanyMagnet = require(Gears.CompanyMagnet) :: any, CtrlZ = require(Gears.CtrlZ) :: any, DeskFan = require(Gears.DeskFan) :: any, EmergencySlide = require(Gears.EmergencySlide) :: any, FireDrill = require(Gears.FireDrill) :: any, FinalDeadline = require(Gears.FinalDeadline) :: any, FirmHandshake = require(Gears.FirmHandshake) :: any, GlueBottle = require(Gears.GlueBottle) :: any, GoingUp = require(Gears.GoingUp) :: any, GrapplingStapler = require(Gears.GrapplingStapler) :: any, HundredHits = require(Gears.HundredHits) :: any, InflatableBoss = require(Gears.InflatableBoss) :: any, LetterOpener = require(Gears.LetterOpener) :: any, Overtime = require(Gears.Overtime) :: any, PaperStorm = require(Gears.PaperStorm) :: any, PersonalSpace = require(Gears.PersonalSpace) :: any, RevolvingDoors = require(Gears.RevolvingDoors) :: any, Stamp = require(Gears.Stamp) :: any, StaffEntrance = require(Gears.StaffEntrance) :: any, StaplerScroll = require(Gears.StaplerScroll) :: any, StickyNote = require(Gears.StickyNote) :: any, LunchBreak = require(Gears.LunchBreak) :: any, SwapShift = require(Gears.SwapShift) :: any, TripleEspresso = require(Gears.TripleEspresso) :: any,
 	ConflictOfInterest = require(Gears.ConflictOfInterest) :: any, ImmortalityClause = Clause :: any, OutOfOffice = require(Gears.OutOfOffice) :: any, Promotion = require(Gears.Promotion) :: any, Termination = Termination :: any,
 }
 
@@ -61,6 +62,7 @@ end
 Reach.Again = function(player, id)
 	local hand = handOf(player)
 	hand.ready[id] = nil
+	hand.used[id], hand.run[id] = math.max(0, (hand.used[id] or 0) - 1), math.max(0, (hand.run[id] or 0) - 1) -- it did not count
 	show(player)
 end
 
@@ -186,7 +188,7 @@ local function press(player: Player, slot: any, yaw: any, pitch: any, name: stri
 	hand.asked = now
 	local why, free = Rules.refuse(hand, one.id, one.grade, now), false :: boolean?
 	if one.id == "ImmortalityClause" then why = "GearItself" end
-	local waits = why == "GearWait"
+	local waits = why == "GearWait" or (why ~= nil and act.holds ~= nil and act.holds(player))
 	why = (if waits and act.early then nil else why) or unable(player, row.kind, now)
 	if not why then
 		local root = Body.root(player) :: BasePart

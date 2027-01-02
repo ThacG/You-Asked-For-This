@@ -6365,6 +6365,470 @@
      "stamp": "3890e6f82daa"
     }
    ]
+  },
+  "GearDeadlineBall": {
+   "picture": "Concept_Effect_GearDeadline_A.png",
+   "class": "normal",
+   "most": 5000,
+   "turn": 0,
+   "hangs": true,
+   "box": [
+    0.12891,
+    0.44444,
+    0.25391,
+    0.68056
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 9.0,
+      "detail": 9.0,
+      "surface": 9.0,
+      "clean": 8.8
+     },
+     "faults": [
+      "The folds are a little even"
+     ],
+     "stamp": "cf9dfeea3491"
+    }
+   ]
+  },
+  "GearDeadlineInk": {
+   "picture": "Concept_Effect_GearDeadline_A.png",
+   "class": "normal",
+   "most": 6000,
+   "turn": 0,
+   "hangs": true,
+   "box": [
+    0.25,
+    0.32639,
+    0.59375,
+    0.65278
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 9.0,
+      "detail": 8.9,
+      "surface": 9.0,
+      "clean": 8.9
+     },
+     "faults": [
+      "Strands end bluntly at the joint, hidden by the turning"
+     ],
+     "stamp": "d9124dcce9de"
+    }
+   ]
+  },
+  "GearDeadlineVein": {
+   "picture": "Concept_Effect_GearDeadline_A.png",
+   "class": "small",
+   "most": 3000,
+   "turn": 0,
+   "hangs": true,
+   "box": [
+    0.25,
+    0.32639,
+    0.59375,
+    0.65278
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.8,
+      "match": 9.0,
+      "detail": 8.8,
+      "surface": 8.8,
+      "clean": 9.0
+     },
+     "faults": [
+      "Plain by itself, only a glow between the strands"
+     ],
+     "stamp": "462afafdd7c3"
+    }
+   ]
+  },
+  "GearDeadlineCore": {
+   "picture": "Concept_Effect_GearDeadline_A.png",
+   "class": "small",
+   "most": 1500,
+   "turn": 0,
+   "hangs": true,
+   "box": [
+    0.23438,
+    0.40278,
+    0.5625,
+    0.54167
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.6,
+      "match": 8.8,
+      "detail": 8.5,
+      "surface": 8.6,
+      "clean": 9.0
+     },
+     "faults": [
+      "A plain tube, all its life comes from the ink round it"
+     ],
+     "stamp": "938e80479928"
+    }
+   ]
+  },
+  "GearDeadlineInkMouth": {
+   "picture": "Concept_Effect_GearDeadline_A.png",
+   "class": "normal",
+   "most": 5000,
+   "turn": 0,
+   "hangs": true,
+   "box": [
+    0.21094,
+    0.34722,
+    0.4375,
+    0.65278
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 9.1,
+      "detail": 9.0,
+      "surface": 9.0,
+      "clean": 8.9
+     },
+     "faults": [
+      "Seen from behind the opening is a little round"
+     ],
+     "stamp": "60ccc35b566b"
+    }
+   ]
+  },
+  "GearDeadlineVeinMouth": {
+   "picture": "Concept_Effect_GearDeadline_A.png",
+   "class": "small",
+   "most": 3000,
+   "turn": 0,
+   "hangs": true,
+   "box": [
+    0.21094,
+    0.34722,
+    0.4375,
+    0.65278
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.8,
+      "match": 9.0,
+      "detail": 8.8,
+      "surface": 8.8,
+      "clean": 9.0
+     },
+     "faults": [
+      "Plain by itself"
+     ],
+     "stamp": "c4d2f27d8e9a"
+    }
+   ]
+  },
+  "GearDeadlineCoreMouth": {
+   "picture": "Concept_Effect_GearDeadline_A.png",
+   "class": "small",
+   "most": 1500,
+   "turn": 0,
+   "hangs": true,
+   "box": [
+    0.21094,
+    0.40278,
+    0.375,
+    0.54167
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.6,
+      "match": 8.8,
+      "detail": 8.5,
+      "surface": 8.6,
+      "clean": 9.0
+     },
+     "faults": [
+      "A plain tube"
+     ],
+     "stamp": "a3424798fab6"
+    }
+   ]
+  },
+  "GearDeadlineSheetA": {
+   "picture": "Concept_Effect_GearDeadline_A.png",
+   "class": "small",
+   "most": 1500,
+   "turn": 0,
+   "hangs": true,
+   "box": [
+    0.32422,
+    0.50694,
+    0.40625,
+    0.69444
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.1,
+      "match": 9.0,
+      "detail": 9.0,
+      "surface": 9.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "The burnt edge is a little thick"
+     ],
+     "stamp": "1efe89cabbf1"
+    }
+   ]
+  },
+  "GearDeadlineSheetB": {
+   "picture": "Concept_Effect_GearDeadline_A.png",
+   "class": "small",
+   "most": 1500,
+   "turn": 0,
+   "hangs": true,
+   "box": [
+    0.39062,
+    0.32639,
+    0.45703,
+    0.43056
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.2,
+      "match": 9.0,
+      "detail": 9.0,
+      "surface": 9.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "The rings at the top are small"
+     ],
+     "stamp": "44855b2d9432"
+    }
+   ]
+  },
+  "GearDeadlineScrap": {
+   "picture": "Concept_Effect_GearDeadline_A.png",
+   "class": "small",
+   "most": 300,
+   "turn": 0,
+   "hangs": true,
+   "box": [
+    0.25,
+    0.3125,
+    0.28906,
+    0.35417
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.6,
+      "match": 8.8,
+      "detail": 8.5,
+      "surface": 8.8,
+      "clean": 9.0
+     },
+     "faults": [
+      "Only a scrap, 36 triangles"
+     ],
+     "stamp": "572d671a45fc"
+    }
+   ]
+  },
+  "GearDeadlineCorner": {
+   "picture": "Concept_Effect_GearDeadline_A.png",
+   "class": "normal",
+   "most": 3000,
+   "turn": 0,
+   "hangs": true,
+   "box": [
+    0.65625,
+    0.125,
+    0.82812,
+    0.40278
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.9,
+      "match": 9.0,
+      "detail": 8.8,
+      "surface": 8.8,
+      "clean": 8.9
+     },
+     "faults": [
+      "The broken edge shows bricks also in walls of plaster"
+     ],
+     "stamp": "f6ec2b9b2668"
+    }
+   ]
+  },
+  "GearDeadlineEmber": {
+   "picture": "Concept_Effect_GearDeadline_A.png",
+   "class": "small",
+   "most": 1500,
+   "turn": 0,
+   "hangs": true,
+   "box": [
+    0.57812,
+    0.18056,
+    0.78125,
+    0.53472
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.8,
+      "match": 8.9,
+      "detail": 8.7,
+      "surface": 8.8,
+      "clean": 9.0
+     },
+     "faults": [
+      "One colour, it cools as a whole"
+     ],
+     "stamp": "933390401a72"
+    }
+   ]
+  },
+  "GearPromotionBadge": {
+   "picture": "Concept_Effect_GearPromotion_A.png",
+   "class": "normal",
+   "most": 3000,
+   "turn": 0,
+   "hangs": true,
+   "box": [
+    0.25,
+    0.13889,
+    0.30859,
+    0.28472
+   ]
+  },
+  "GearPromotionTie": {
+   "picture": "Concept_Effect_GearPromotion_A.png",
+   "class": "small",
+   "most": 1500,
+   "turn": 0,
+   "hangs": true,
+   "box": [
+    0.34375,
+    0.02778,
+    0.40625,
+    0.125
+   ]
+  },
+  "GearPromotionTip": {
+   "picture": "Concept_Effect_GearPromotion_A.png",
+   "class": "small",
+   "most": 1500,
+   "turn": 0,
+   "hangs": true,
+   "box": [
+    0.39844,
+    0.01389,
+    0.44141,
+    0.10417
+   ]
+  },
+  "GearPromotionKnot": {
+   "picture": "Concept_Effect_GearPromotion_A.png",
+   "class": "small",
+   "most": 2500,
+   "turn": 0,
+   "hangs": true,
+   "box": [
+    0.23438,
+    0.11806,
+    0.27344,
+    0.1875
+   ]
+  },
+  "GearPromotionCloudA": {
+   "picture": "Concept_Effect_GearPromotion_A.png",
+   "class": "small",
+   "most": 3000,
+   "turn": 0,
+   "hangs": true,
+   "box": [
+    0.07422,
+    0.21528,
+    0.20312,
+    0.34028
+   ]
+  },
+  "GearPromotionCloudB": {
+   "picture": "Concept_Effect_GearPromotion_A.png",
+   "class": "small",
+   "most": 3000,
+   "turn": 0,
+   "hangs": true,
+   "box": [
+    0.04688,
+    0.22917,
+    0.12109,
+    0.33333
+   ]
+  },
+  "GearPromotionButton": {
+   "picture": "Concept_Effect_GearPromotion_A.png",
+   "class": "small",
+   "most": 1500,
+   "turn": 0,
+   "hangs": true,
+   "box": [
+    0.10938,
+    0.16667,
+    0.12891,
+    0.20833
+   ]
+  },
+  "GearPromotionLetter": {
+   "picture": "Concept_Effect_GearPromotion_A.png",
+   "class": "small",
+   "most": 1500,
+   "turn": 0,
+   "hangs": true,
+   "box": [
+    0.02344,
+    0.22917,
+    0.0625,
+    0.27778
+   ]
   }
  }
 }

@@ -19,13 +19,13 @@ Everything in the game with its rating, worst first. Written by `scripts/quality
 | --- | ---: | ---: | ---: | ---: | ---: |
 | [Places](#places) | 31 | 8.5 | 31 | 0 | 0 |
 | [Characters](#characters) | 127 | 8.3 | 127 | 0 | 0 |
-| [Models](#models) | 1706 | 8.3 | 1456 | 0 | 0 |
+| [Models](#models) | 1718 | 8.3 | 1468 | 0 | 0 |
 | [Screens](#screens) | 38 | 8.7 | 38 | 0 | 0 |
-| [Effects](#effects) | 49 | 8.8 | 49 | 0 | 0 |
+| [Effects](#effects) | 50 | 8.8 | 50 | 0 | 0 |
 | [Film](#film) | 1 | 8.0 | 1 | 0 | 0 |
-| [Sounds](#sounds) | 547 | 8.1 | 472 | 0 | 0 |
+| [Sounds](#sounds) | 661 | 8.1 | 472 | 0 | 114 |
 | [Music](#music) | 27 | 8.0 | 26 | 0 | 0 |
-| [Concept art](#concept-art) | 241 | 9.0 | 241 | 0 | 0 |
+| [Concept art](#concept-art) | 247 | 9.0 | 247 | 0 | 0 |
 
 ## Make these again first
 
@@ -801,10 +801,10 @@ Average 8.6
 | **8.4** | Gear Paper Bird, Gear Paper Coat, Gear Paper Flock, Gear Paper Litter, Gear Fan Burst, Gear Glue Gleam, Gear Glue Gleam B, Gear Glue Note, Gear Boss Limp, Gear Slide Box, Gear Slide End, Gear Slide Segment, Gear Shock Slab A, Gear Shock Slab B, Gear Shock Slab C, Gear Shock Slab D, Gear Shock Puffs A, Gear Shock Puffs B, Gear Shock Wind, Gear Shake Nose, Gear Shake Streaks, Gear Shake Trough, Gear Shake Cloud, Gear Meet Hole, Gear Espresso Wheel |
 | **8.5** | Gear Glue Blob, Gear Swap Cards, Gear Opener Blade, Gear Opener Crescent, Gear Doors Pack, Gear Doors Whirl, Gear Lunch Sweep, Gear Lunch Wall, Gear Lunch Crown, Gear Lunch Clods, Gear Lunch Bolt, Gear Lunch Star, Gear Lunch Step, Gear Lift Lamp, Gear Lift Cable, Gear Note Streak, Gear Note Legs |
 | **8.6** | Gear Wrap Worn, Gear Glue Puddle, Gear Glue Crown, Gear Paper Sheet, Gear Paper Core, Gear Fan Blades, Gear Fan Hand, Gear Fan Curl, Gear Doors Shoe, Gear Lunch Long, Gear Lunch Short, Gear Lunch Glass A, Gear Lunch Glass B, Gear Lunch Glass C, Gear Lunch Glass D, Gear Shock Rays, Gear Space Sign, Gear Meet Row, Gear Meet Mud, Gear Meet Flower A, Gear Meet Flower B, Gear Meet Floe, Gear Meet Drop, Gear Lift Frame, Gear Espresso Wave, Gear Undo Board, Gear Drill Knee |
-| **8.7** | Gear Wrap Roll, Gear Slide Case, Gear Lunch Pane A, Gear Lunch Pane B, Gear Lunch Pane C, Gear Lunch Leads, Gear Lift Arrow, Gear Lift Button, Gear Note Leaf, Gear Note Top, Gear Undo Dots, Gear Undo Ball, Gear Magnet Tail, Gear Staff Lens, Gear Drill Strap, Gear Drill Man, Gear Drill Arc, Gear Drill Puddle, Gear Hits Edge, Gear Hits Drop |
-| **8.8** | Gear Stapler, Gear Hook, Gear Glue Bottle, Gear Paper Stack, Gear Fan, Gear Lunch Wheel A, Gear Lunch Wheel B, Gear Lunch Floor A, Gear Lunch Floor B, Gear Lunch Floor C, Gear Lunch Hoop, Gear Meet Crust, Gear Lift Arm A, Gear Lift Arm B, Gear Lift Gate, Gear Lift Cabin, Gear Espresso Drop, Gear Espresso Eye, Gear Espresso Bean, Gear Undo Keys, Gear Undo Key A, Gear Undo Key B, Gear Undo Fall, Gear Magnet Tuft, Gear Magnet Spoon, Gear Magnet Pan, Gear Magnet Can, Gear Scroll Shadow, Gear Scroll Crack, Gear Scroll Streaks, Gear Staff Handle, Gear Drill Hammer, Gear Drill Pipe |
-| **8.9** | Gear Clip, Gear Lunch Figures, Gear Lunch Watch, Gear Lunch Sandwich, Gear Lift Deck, Gear Note, Gear Note Pad, Gear Undo Run A, Gear Undo Run B, Gear Undo Stand, Gear Magnet Arch, Gear Magnet Lobe, Gear Magnet Furrow, Gear Magnet Fork, Gear Scroll Band A, Gear Scroll Band B, Gear Scroll Sign, Gear Scroll Ticks, Gear Scroll Seal, Gear Scroll Page, Gear Staff Lamp, Gear Drill Head, Gear Hits Torn, Gear Hits Receipt, Gear Hits Man C, Gear Hits Man D |
-| **9** | Gear Stamp Hand, Gear Clock, Gear Boss Body, Gear Boss Head, Gear Espresso Cup, Gear Espresso Crown, Gear Magnet, Gear Scroll Roller, Gear Staff Frame, Gear Staff Leaf, Gear Drill Bell, Gear Drill Umbrella, Gear Drill Handbell, Gear Hits Cap, Gear Hits Man B |
+| **8.7** | Gear Wrap Roll, Gear Slide Case, Gear Lunch Pane A, Gear Lunch Pane B, Gear Lunch Pane C, Gear Lunch Leads, Gear Lift Arrow, Gear Lift Button, Gear Note Leaf, Gear Note Top, Gear Undo Dots, Gear Undo Ball, Gear Magnet Tail, Gear Staff Lens, Gear Drill Strap, Gear Drill Man, Gear Drill Arc, Gear Drill Puddle, Gear Hits Edge, Gear Hits Drop, Gear Deadline Core, Gear Deadline Core Mouth, Gear Deadline Scrap |
+| **8.8** | Gear Stapler, Gear Hook, Gear Glue Bottle, Gear Paper Stack, Gear Fan, Gear Lunch Wheel A, Gear Lunch Wheel B, Gear Lunch Floor A, Gear Lunch Floor B, Gear Lunch Floor C, Gear Lunch Hoop, Gear Meet Crust, Gear Lift Arm A, Gear Lift Arm B, Gear Lift Gate, Gear Lift Cabin, Gear Espresso Drop, Gear Espresso Eye, Gear Espresso Bean, Gear Undo Keys, Gear Undo Key A, Gear Undo Key B, Gear Undo Fall, Gear Magnet Tuft, Gear Magnet Spoon, Gear Magnet Pan, Gear Magnet Can, Gear Scroll Shadow, Gear Scroll Crack, Gear Scroll Streaks, Gear Staff Handle, Gear Drill Hammer, Gear Drill Pipe, Gear Deadline Ember |
+| **8.9** | Gear Clip, Gear Lunch Figures, Gear Lunch Watch, Gear Lunch Sandwich, Gear Lift Deck, Gear Note, Gear Note Pad, Gear Undo Run A, Gear Undo Run B, Gear Undo Stand, Gear Magnet Arch, Gear Magnet Lobe, Gear Magnet Furrow, Gear Magnet Fork, Gear Scroll Band A, Gear Scroll Band B, Gear Scroll Sign, Gear Scroll Ticks, Gear Scroll Seal, Gear Scroll Page, Gear Staff Lamp, Gear Drill Head, Gear Hits Torn, Gear Hits Receipt, Gear Hits Man C, Gear Hits Man D, Gear Deadline Vein, Gear Deadline Vein Mouth, Gear Deadline Corner |
+| **9** | Gear Stamp Hand, Gear Clock, Gear Boss Body, Gear Boss Head, Gear Espresso Cup, Gear Espresso Crown, Gear Magnet, Gear Scroll Roller, Gear Staff Frame, Gear Staff Leaf, Gear Drill Bell, Gear Drill Umbrella, Gear Drill Handbell, Gear Hits Cap, Gear Hits Man B, Gear Deadline Ball, Gear Deadline Ink, Gear Deadline Ink Mouth, Gear Deadline Sheet A, Gear Deadline Sheet B |
 | **9.1** | Gear Stamp Giant, Gear Card, Gear Lunch Dial, Gear Scroll Staple, Gear Hits Pen, Gear Hits Man A |
 | **9.2** | Gear Hits Stroke |
 
@@ -974,6 +974,7 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **9** | Gear Staff | the light on a wet floor is weaker than in the picture, the sounds are stand-ins | gate |
 | **9** | Huge Whale | one cloud of the sneeze can come close to the eyes | gate |
 | **9.1** | Gear Boss | In water the legs of the balloon are only an outline | gate |
+| **9.1** | Gear Deadline | The core is one plain white band, and paper right under a lamp loses its lines | gate |
 | **9.1** | Gear Drill | Only one monster was in the hall, so no line of umbrellas was seen. Under a green lamp the water takes its colour | gate |
 | **9.1** | Gear Hits | Only the closest two or three monsters are in the last picture of the film, and the folded arms hide the mouth of the avatar | gate |
 | **9.1** | Gear Stamp | On terrain the slabs are plainer than the ground around them | gate |
@@ -1063,6 +1064,120 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **7.9** | Plant Squeeze | Astra: layer twisting vine friction | Astra |
 | **7.9** | St Peel | Astra: sustain elastic tension before a stronger suction release | Astra |
 | **7.9** | Whale Mill | Astra: add warmer wooden friction | Astra |
+| **–** | Cz Crumple | nobody has judged it yet | computer |
+| **–** | Cz In | nobody has judged it yet | computer |
+| **–** | Cz Keys | nobody has judged it yet | computer |
+| **–** | Cz Mint | nobody has judged it yet | computer |
+| **–** | Cz Snap | nobody has judged it yet | computer |
+| **–** | Cz Trail | nobody has judged it yet | computer |
+| **–** | Do Build | nobody has judged it yet | computer |
+| **–** | Do Clink | nobody has judged it yet | computer |
+| **–** | Do Fold | nobody has judged it yet | computer |
+| **–** | Do Go | nobody has judged it yet | computer |
+| **–** | Do Open | nobody has judged it yet | computer |
+| **–** | Do Out | nobody has judged it yet | computer |
+| **–** | Do Shoe | nobody has judged it yet | computer |
+| **–** | Do Slow | nobody has judged it yet | computer |
+| **–** | Do Spit | nobody has judged it yet | computer |
+| **–** | Es Dry | nobody has judged it yet | computer |
+| **–** | Es Go | nobody has judged it yet | computer |
+| **–** | Es Gulp | nobody has judged it yet | computer |
+| **–** | Es Pop | nobody has judged it yet | computer |
+| **–** | Es Steam | nobody has judged it yet | computer |
+| **–** | Es Step | nobody has judged it yet | computer |
+| **–** | Es Yawn | nobody has judged it yet | computer |
+| **–** | Fd Bell | nobody has judged it yet | computer |
+| **–** | Fd Drop | nobody has judged it yet | computer |
+| **–** | Fd Hand | nobody has judged it yet | computer |
+| **–** | Fd Last | nobody has judged it yet | computer |
+| **–** | Fd Pipe | nobody has judged it yet | computer |
+| **–** | Fd Rain | nobody has judged it yet | computer |
+| **–** | Fd Slip | nobody has judged it yet | computer |
+| **–** | Fd Steam | nobody has judged it yet | computer |
+| **–** | Fd Umbrella | nobody has judged it yet | computer |
+| **–** | Fdl Ash | nobody has judged it yet | computer |
+| **–** | Fdl Beam | nobody has judged it yet | computer |
+| **–** | Fdl Crumple | nobody has judged it yet | computer |
+| **–** | Fdl Late | nobody has judged it yet | computer |
+| **–** | Fdl Roar | nobody has judged it yet | computer |
+| **–** | Fdl Step | nobody has judged it yet | computer |
+| **–** | Fdl Suck | nobody has judged it yet | computer |
+| **–** | Gu Bump | nobody has judged it yet | computer |
+| **–** | Gu Burst | nobody has judged it yet | computer |
+| **–** | Gu Ding | nobody has judged it yet | computer |
+| **–** | Gu Down | nobody has judged it yet | computer |
+| **–** | Gu Music | nobody has judged it yet | computer |
+| **–** | Gu Stop | nobody has judged it yet | computer |
+| **–** | Gu Tile | nobody has judged it yet | computer |
+| **–** | Hh Burst | nobody has judged it yet | computer |
+| **–** | Hh Cap | nobody has judged it yet | computer |
+| **–** | Hh Click | nobody has judged it yet | computer |
+| **–** | Hh Dash | nobody has judged it yet | computer |
+| **–** | Hh Rain | nobody has judged it yet | computer |
+| **–** | Lb Burst | nobody has judged it yet | computer |
+| **–** | Lb Crack | nobody has judged it yet | computer |
+| **–** | Lb Freeze | nobody has judged it yet | computer |
+| **–** | Lb Gong | nobody has judged it yet | computer |
+| **–** | Lb Hum | nobody has judged it yet | computer |
+| **–** | Lb Munch | nobody has judged it yet | computer |
+| **–** | Lb Tick | nobody has judged it yet | computer |
+| **–** | Lb Wind | nobody has judged it yet | computer |
+| **–** | Mg Clank | nobody has judged it yet | computer |
+| **–** | Mg Drag | nobody has judged it yet | computer |
+| **–** | Mg Drop | nobody has judged it yet | computer |
+| **–** | Mg Hum | nobody has judged it yet | computer |
+| **–** | Mg Off | nobody has judged it yet | computer |
+| **–** | Mg Pop | nobody has judged it yet | computer |
+| **–** | Mg Pull | nobody has judged it yet | computer |
+| **–** | Mg Ting | nobody has judged it yet | computer |
+| **–** | No Fall | nobody has judged it yet | computer |
+| **–** | No Fold | nobody has judged it yet | computer |
+| **–** | No Land | nobody has judged it yet | computer |
+| **–** | No Peel | nobody has judged it yet | computer |
+| **–** | No Rip | nobody has judged it yet | computer |
+| **–** | No Slap | nobody has judged it yet | computer |
+| **–** | Ns Rip | nobody has judged it yet | computer |
+| **–** | Ns Slap | nobody has judged it yet | computer |
+| **–** | Ns Staple | nobody has judged it yet | computer |
+| **–** | Ns Still | nobody has judged it yet | computer |
+| **–** | Ns Strain | nobody has judged it yet | computer |
+| **–** | Ns Ting | nobody has judged it yet | computer |
+| **–** | Ns Unroll | nobody has judged it yet | computer |
+| **–** | Ns Write | nobody has judged it yet | computer |
+| **–** | Sd Burp | nobody has judged it yet | computer |
+| **–** | Sd Click | nobody has judged it yet | computer |
+| **–** | Sd Hit | nobody has judged it yet | computer |
+| **–** | Sd Leak | nobody has judged it yet | computer |
+| **–** | Sd Ride | nobody has judged it yet | computer |
+| **–** | Sd Shut | nobody has judged it yet | computer |
+| **–** | Sd Slip | nobody has judged it yet | computer |
+| **–** | Sd Unroll | nobody has judged it yet | computer |
+| **–** | Sd Wind | nobody has judged it yet | computer |
+| **–** | Sf Blink | nobody has judged it yet | computer |
+| **–** | Sf Fall | nobody has judged it yet | computer |
+| **–** | Sf Go | nobody has judged it yet | computer |
+| **–** | Sf Lamp | nobody has judged it yet | computer |
+| **–** | Sf Lock | nobody has judged it yet | computer |
+| **–** | Sf Open | nobody has judged it yet | computer |
+| **–** | Sf Out | nobody has judged it yet | computer |
+| **–** | Sf Shake | nobody has judged it yet | computer |
+| **–** | Sf Shut | nobody has judged it yet | computer |
+| **–** | Sf Slam | nobody has judged it yet | computer |
+| **–** | Sf Stop | nobody has judged it yet | computer |
+| **–** | Sf Ting | nobody has judged it yet | computer |
+| **–** | Sf Toss | nobody has judged it yet | computer |
+| **–** | Sk Hit | nobody has judged it yet | computer |
+| **–** | Sk Plough | nobody has judged it yet | computer |
+| **–** | Sk Pull | nobody has judged it yet | computer |
+| **–** | Sk Roll | nobody has judged it yet | computer |
+| **–** | Sk Sky | nobody has judged it yet | computer |
+| **–** | Sk Tunnel | nobody has judged it yet | computer |
+| **–** | Sp Hit | nobody has judged it yet | computer |
+| **–** | Sp In | nobody has judged it yet | computer |
+| **–** | Sp Sign | nobody has judged it yet | computer |
+| **–** | Sp Sink | nobody has judged it yet | computer |
+| **–** | Sp Slabs | nobody has judged it yet | computer |
+| **–** | Sp Thud | nobody has judged it yet | computer |
 
 <details><summary>472 sounds that are good enough</summary>
 
@@ -1751,11 +1866,16 @@ Pictures from before the gate are not listed. Every new one is rated before anyt
 | **9.2** | [City A](../assets/previews/Concept_City_A.png) | Many different fronts: build six house fronts and mix them. The reflections are the wet floor we have already | gate |
 | **9.2** | [City Models 1](../assets/previews/Concept_City_Models1.png) | House windows are many small panes, so they must be drawn on a texture and not modelled one by one | gate |
 | **9.2** | [Cruise A](../assets/previews/Concept_Cruise_A.png) | decks bend, in the game they stay level and only the things move; the cabin corridor is a ramp, in the game it is a floor of its own | gate |
+| **9.2** | [Effect Gear Away A](../assets/previews/Concept_Effect_GearAway_A.png) | The crate hangs from thin strings, and the hole points aside | gate |
+| **9.2** | [Effect Gear Conflict A](../assets/previews/Concept_Effect_GearConflict_A.png) | The tunnel stands beside the ball and not behind it | gate |
+| **9.2** | [Effect Gear Deadline A](../assets/previews/Concept_Effect_GearDeadline_A.png) | The sheets close to the hands cover the start of the ribbons, and the furrow is high enough to hide the feet of whoever stands behind it | gate |
 | **9.2** | [Effect Gear Hits A](../assets/previews/Concept_Effect_GearHits_A.png) | One of the paper people holds the pen like a spear, and the pen in the hand is open in the middle | gate |
 | **9.2** | [Effect Gear Lunch B](../assets/previews/Concept_Effect_GearLunch_B.png) | Two numbers on the rings are out of order, and the inside is darker than the sun on a beach will allow | gate |
 | **9.2** | [Effect Gear Magnet A](../assets/previews/Concept_Effect_GearMagnet_A.png) | Needles by the thousand have to become bristly ribbons of mesh | gate |
+| **9.2** | [Effect Gear Notice A](../assets/previews/Concept_Effect_GearNotice_A.png) | Readable words on the form and a bright landscape behind the door | gate |
 | **9.2** | [Effect Gear Opener A](../assets/previews/Concept_Effect_GearOpener_A.png) | The walls are marked with a glowing line but have not slid apart yet | gate |
 | **9.2** | [Effect Gear Paper A](../assets/previews/Concept_Effect_GearPaper_A.png) | The rings of birds get very small at the back | gate |
+| **9.2** | [Effect Gear Promotion A](../assets/previews/Concept_Effect_GearPromotion_A.png) | The warning is a bare foot, the giant wears boots | gate |
 | **9.2** | [Effect Huge Cyclops A](../assets/previews/Concept_Effect_HugeCyclops_A.png) | the ring of dust in the smash is one wall behind the door, it should have gaps | gate |
 | **9.2** | [Effect Huge House A](../assets/previews/Concept_Effect_HugeHouse_A.png) | the skirt of dust should be wider than the house on every side | gate |
 | **9.2** | [Effect Huge Jellyfish A](../assets/previews/Concept_Effect_HugeJellyfish_A.png) | The last spark at the chain is only three short lines, and the blue rings are warnings that SurpriseController draws in its own red. In the game the spark at the chain is the biggest of all | gate |
@@ -1793,6 +1913,7 @@ Pictures from before the gate are not listed. Every new one is rated before anyt
 | **9.3** | [Arctic A](../assets/previews/Concept_Arctic_A.png) | the station is a big detailed build and the open water at the back needs a wall of ice in front of it | gate |
 | **9.3** | [Beach Models 2](../assets/previews/Concept_Beach_Models2.png) |  | gate |
 | **9.3** | [Effect Gear Boss A](../assets/previews/Concept_Effect_GearBoss_A.png) | The wind comes out of the monster instead of a seam, and nothing shows that he is about to burst but the plug | gate |
+| **9.3** | [Effect Gear Clause A](../assets/previews/Concept_Effect_GearClause_A.png) | The seal behind the head is close to a halo | gate |
 | **9.3** | [Effect Gear Doors A](../assets/previews/Concept_Effect_GearDoors_A.png) | whoever goes in is still almost whole | gate |
 | **9.3** | [Effect Gear Drill A](../assets/previews/Concept_Effect_GearDrill_A.png) | the bell covers the ceiling, in low rooms it has to be smaller | gate |
 | **9.3** | [Effect Gear Fan A](../assets/previews/Concept_Effect_GearFan_A.png) | The wind lines end in curls that are all alike | gate |

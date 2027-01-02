@@ -31,6 +31,8 @@ tones.WANTED.update({name: (colour, like) for name, colour, like in [
     ("gmred", "D8261C", "red"), ("gmste", "A8A39C", "steel"), ("gmsteL", "C4C6CA", "steel"), ("gfil", "24232A", "ink"), ("gfilL", "9AA0AA", "steel"), ("gfilE", "E8501E", "orange"), ("gfilD", "15141A", "ink"), ("gkey", "F2ECDD", "paper"), ("gkeyD", "CFC7B4", "paper"), ("gnav", "1E2C55", "ink"), ("ghal", "B4D2F6", "paper"), ("ghalD", "6E9FE0", "paper"), ("ghalW", "F4F9FF", "paper"), ("gdash", "8FD2FF", "paper"), ("gcrum", "D5E6FA", "paper"), ("gplan", "B47A45", "tan"), ("gplanD", "E0B27C", "tan"),
     ("gcof", "3E1E0E", "brick"), ("gcofA", "C8741E", "orange"), ("gcofF", "F6DDB0", "cream"), ("gcup", "F6EAD4", "paper"), ("gcupD", "CDB896", "paper"), ("gstri", "E2572B", "orange"), ("gwarn", "F7B51E", "orange"), ("gblak", "231C1E", "ink"), ("gtrou", "C7AE88", "tan"),
     ("geye", "FFFDF6", "cream"), ("gsole", "8A6B4C", "tan"), ("gbean", "4A2412", "brick"), ("gbeanD", "2A130A", "brick"),
+    ("gdlP", "F4E9CF", "paper"), ("gdlQ", "D9C2FF", "paper"), ("gdlS", "F4E9CF", "paper"), ("gdlK", "F4E9CF", "paper"), ("gdlI", "15131C", "ink"), ("gdlV", "A06BFF", "violet"), ("gdlC", "FFF6E0", "paper"), ("gdlA", "1C1612", "ink"), ("gdlE", "FF8A2A", "orange"), ("gdlF", "FFB03A", "orange"), ("gdlL", "3A3430", "charcoal"), ("gdlW", "DAD5CE", "paper"), ("gdlX", "8F8982", "charcoal"),
+    ("gprG", "E8B23C", "brass"), ("gprD", "B07A22", "brass"), ("gprT", "28305A", "ink"), ("gprP", "F6ECD6", "paper"), ("gprQ", "E6D9C0", "paper"), ("gprR", "C8322E", "red"), ("gprW", "D8452E", "red"), ("gprL", "4A3410", "ink"),
     ("ghtI", "15131C", "ink"), ("ghtE", "A06BFF", "violet"), ("ghtP", "F2E6CB", "paper"), ("ghtL", "201D27", "ink"), ("ghtW", "FFF8E8", "paper"), ("ghtG", "D69A35", "brass"), ("ghtK", "1B1920", "ink"), ("ghtD", "0E0D12", "ink"), ("ghtR", "FBF3DF", "paper"),
     ("gpetY", "FFC928", "orange"), ("gpetP", "FF7FB2", "cream"), ("gheart", "E8871A", "orange"), ("gdrop", "2FB4BE", "glazeL")]})
 F = looks.Finish
@@ -73,6 +75,8 @@ FINISHES = {
     "drill": (F("white_plaster_02", 3, 1, (.35, .6), 0, 0, "", .04), None),
     "hits": (F("white_plaster_02", 3, 1, (.35, .6), 0, 0, "", .04), None),
     "scroll": (F("white_plaster_02", 3, 1, (.6, .85), 0, 0, "", .05), None),
+    "promo": (F("white_plaster_02", 3, 1, (.35, .6), 0, 0, "", .04), None),
+    "late": (F("white_plaster_02", 3, 1, (.6, .85), 0, 0, "", .05), None),
     "undo": (F("white_plaster_02", 3, 1, (.55, .8), 0, 0, "", .05), None),
     "coffee": (F("leather_white", 3, 1, (.04, .1), 0, 0, "", .05), None),
     "torn": (F("white_plaster_02", 3, 1, (.8, .95), 0, 0, "", .05), None),
@@ -1364,6 +1368,124 @@ def hits(x, k=1.):
     c[:] = rgb('A878FF' if key == 'ghtE' else '0E0D12')
     if key == 'ghtE':
         mix(c, 'E6D6FF', step(.45, .70, fbm(p * 1.4, 413, 2)) * .7)
+
+
+def late(x, k=1.):
+    """The final deadline: ink twisted round a light, so it is lit from the inside, crumpled and burning paper, and a wall without a colour of its own."""
+    c, p, n = x['c'], x['p'], x['n']
+    key = x['key']
+    lit = n @ np.array((-.40, -.45, .80), 'f')
+    if key == 'gdlI':                                                                 # the beam lies along y
+        c[:] = rgb('14111C')
+        r = np.hypot(p[:, 0], p[:, 2]) + 1e-5
+        inwards = -(n[:, 0] * p[:, 0] + n[:, 2] * p[:, 2]) / r
+        a = np.arctan2(p[:, 2], p[:, 0]) + 2 * np.pi * p[:, 1] / 10.                   # goes along with the twist
+        hair = fbm(np.column_stack([np.cos(a) * 7., np.sin(a) * 7., p[:, 1] * .5]), 501, 3)
+        mix(c, '3A2470', step(.30, .55, hair) * .75)
+        mix(c, '6A45C4', step(.56, .70, hair) * .85)                                   # wet streaks
+        mix(c, '9C78F0', step(.66, .76, hair) * step(.1, .7, lit) * .8)
+        mix(c, '8A5BF0', step(-.1, .75, inwards) * .9)                                 # the light of the core on its inner side
+        mix(c, 'F0E2FF', step(.55, 1., inwards) * step(.50, .62, hair) * .7)
+        return
+    if key in ('gdlP', 'gdlQ', 'gdlS', 'gdlK'):
+        sheet_ = key in ('gdlS', 'gdlK')
+        c[:] = rgb('B79BEA' if key == 'gdlQ' else 'F6ECD4')
+        grain = fbm(p * 6., 503, 3)
+        mix(c, 'D8C49C', step(.52, .74, grain) * .4)
+        mix(c, '9A86C4', step(.0 if sheet_ else .25, -.9, lit) * (.35 if sheet_ else .75))                                    # the folds: every facet has its own light
+        mix(c, 'FFFCF0', step(.55, .95, lit) * .8)
+        if key == 'gdlP':                                                              # lines of a form, here and there
+            row = p[:, 2] * 5.2 + .25 * fbm(p * 2., 505, 2)
+            pen = step(.17, .08, np.abs(np.mod(row, 1) - .5)) * step(.46, .52, fbm(np.column_stack([p[:, 0] * 5, np.floor(row) * 3.1, p[:, 1]]), 507, 2))
+            mix(c, '4A4250', pen * step(.80, .55, np.abs(n[:, 2])) * .7)
+        if key == 'gdlS':                                                              # a box to tick and a line of writing in each row
+            row = np.round(p[:, 2] / .27)
+            dz = p[:, 2] - row * .27
+            wave = .025 * np.sin(p[:, 0] * 38 + row * 5) * step(.0, .1, p[:, 0] + .28)
+            pen = step(.030, .016, np.abs(dz - wave)) * (p[:, 0] > -.28) * (p[:, 0] < .42 + .18 * np.sin(row * 2.7))
+            box_ = np.maximum(np.abs(p[:, 0] + .50), np.abs(dz))
+            pen = np.maximum(pen, step(.022, .010, np.abs(box_ - .085)))
+            tick = step(.030, .014, np.abs(dz + .02 - np.abs(p[:, 0] + .52) * 1.1)) * (p[:, 0] > -.57) * (p[:, 0] < -.38) * (np.mod(row, 3) != 1)
+            mix(c, '4A4250', np.maximum(pen, tick) * .88)
+        if key == 'gdlK':                                                              # the days of a month, most of them crossed out
+            gx, gz = np.mod(p[:, 0] + .12, .24) - .12, np.mod(p[:, 2] + .12, .24) - .12
+            inside_ = (np.abs(p[:, 0]) < .72) * (p[:, 2] < .60)
+            mix(c, '5A5266', step(.022, .010, .12 - np.maximum(np.abs(gx), np.abs(gz))) * inside_ * .85)
+            day = np.round(p[:, 0] / .24) * 7 + np.round(p[:, 2] / .24) * 3
+            cross = np.minimum(np.abs(gx - gz), np.abs(gx + gz)) / 1.41
+            mix(c, 'D2452E', step(.022, .010, cross) * (np.maximum(np.abs(gx), np.abs(gz)) < .075) * (np.mod(day, 5) != 0) * inside_ * .9)
+        if x['edge'] is not None and not sheet_:
+            mix(c, 'FFFDF6', step(.5, .9, x['edge']) * .5)
+        return
+    if key == 'gdlA':                                                                  # burnt: brown, then black, with sparks in it
+        c[:] = rgb('1B1411')
+        mix(c, '5A3418', step(.48, .66, fbm(p * 4., 509, 3)) * .8)
+        mix(c, 'FF7A1E', step(.66, .74, fbm(p * 9., 511, 2)) * .95)
+        return
+    if key == 'gdlF':
+        c[:] = rgb('FF8418')
+        mix(c, 'FFC23A', step(.40, .62, fbm(p * 3.5, 513, 2)))
+        mix(c, 'FFF0A8', step(.62, .78, fbm(p * 3.5, 513, 2)) * .9)
+        return
+    if key in ('gdlW', 'gdlX'):                                                        # the game gives it the colour of the wall it was
+        c[:] = rgb('DDD8D0' if key == 'gdlW' else '8B857E')
+        hole = np.hypot(p[:, 0], p[:, 2]) - .84
+        mix(c, 'B9B2A9', step(.52, .36, fbm(p * 6., 515, 4)) * .7)
+        mix(c, 'F8F4EE', step(.56, .72, fbm(p * 7., 517, 4)) * .6)
+        mix(c, 'A29B92', step(.0, -.5, lit) * .6)
+        if x['edge'] is not None:
+            mix(c, 'FFFCF6', step(.55, 1., x['edge'] + (fbm(p * 12., 519, 3) - .5) * .8) * .7)
+        soot = hole + (fbm(p * 5., 521, 3) - .5) * .16
+        mix(c, '3E3630', step(.17, .03, soot) * .85)                                   # blackened round the hole
+        mix(c, '14100E', step(.06, -.02, soot) * .95)
+        return
+    c[:] = rgb({'gdlV': 'A878FF', 'gdlC': 'FFF6E0', 'gdlE': 'FF8A2A', 'gdlL': '3A3430'}[key])
+    if key == 'gdlE':
+        mix(c, 'FFD25A', step(.45, .70, fbm(p * 5., 523, 2)) * .8)
+
+
+def promo(x, k=1.):
+    """The promotion: brass lit from above, a tie with stripes that go on in the next piece, paper torn into clouds."""
+    c, p, n = x['c'], x['p'], x['n']
+    key = x['key']
+    lit = n @ np.array((-.40, -.45, .80), 'f')
+    if key in ('gprG', 'gprD'):
+        c[:] = rgb('E2A42E' if key == 'gprG' else 'A56C1C')
+        mix(c, '8A5414', step(.15, -.8, lit) * .85)
+        mix(c, 'FFD56A', step(.25, .7, lit) * .9)
+        mix(c, 'FFF3C4', step(.72, .95, lit) * .9)
+        mix(c, '9C6A1E', step(.56, .72, fbm(p * 5., 601, 4)) * .45)
+        mix(c, 'FFE9A0', step(.030, .012, np.abs(np.mod(p[:, 0] * 3. + p[:, 2] * 2.2 + .4 * fbm(p * 3., 603, 2), 1.) - .5)) * step(.5, .7, fbm(p * 8., 605, 2)) * .5)   # scratches
+        if x['edge'] is not None:
+            mix(c, 'FFF0B8', step(.5, .95, x['edge']) * .7)
+        return
+    if key == 'gprT':                                                                  # one stripe and a half to a piece, and it fits below itself
+        s = np.mod(p[:, 2] * 2 + p[:, 0] * 1.5, 1.)
+        c[:] = rgb('27305C')
+        weave = np.sin(p[:, 0] * 130) * np.sin(p[:, 2] * 130)
+        mix(c, '35407A', step(.1, .6, weave) * .35)
+        red = step(.20, .235, s) * step(.66, .625, s)
+        mix(c, 'D2332E', red)
+        mix(c, 'F0584A', red * step(.1, .6, weave) * .35)
+        gold = np.maximum(step(.10, .115, s) * step(.16, .145, s), step(.70, .715, s) * step(.76, .745, s))
+        mix(c, 'F2C24A', gold)
+        mix(c, '12152C', step(-.1, -.9, lit) * .45)
+        mix(c, 'FFFFFF', step(.45, .1, np.abs(p[:, 0] + .22)) * step(.5, .9, -n[:, 1]) * .10)   # silk
+        if x['edge'] is not None:
+            mix(c, 'FFE9D8', step(.6, 1., x['edge']) * .25)
+        return
+    if key in ('gprP', 'gprQ'):
+        c[:] = rgb('F8EFDA' if key == 'gprP' else 'E4D4B8')
+        mix(c, 'CDB892', step(.50, .74, fbm(p * 2.2, 607, 4)) * .45)
+        mix(c, 'FFFDF4', step(.3, .9, lit) * .6)
+        mix(c, 'A795B4', step(.0, -.9, lit) * .5)
+        mix(c, 'FFFFFF', step(.6, 1., 1 - np.abs(n[:, 1])) * .75)                       # the torn rim is white
+        line = step(.030, .014, np.abs(np.mod(p[:, 2] * 2.4, 1.) - .5)) * step(.45, .52, fbm(np.column_stack([p[:, 0] * 2.2, np.floor(p[:, 2] * 2.4) * 3.7, p[:, 1]]), 609, 2))
+        mix(c, '8A7C74', line * np.abs(n[:, 1]) * .55)
+        return
+    c[:] = rgb({'gprR': 'CB342E', 'gprW': 'DB4A2E', 'gprL': '4A3410'}[key])
+    mix(c, '7E1A1C', step(.1, -.7, lit) * .6)
+    mix(c, 'FF8A6A', step(.5, .9, lit) * .6)
 
 
 def scroll(x, k=1.):

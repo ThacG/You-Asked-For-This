@@ -74,6 +74,7 @@ local function apply(player: Player, mine: Legs)
 			speed *= Rides.Snack.pace
 		end
 		speed *= player:GetAttribute("Glue") or 1 -- a puddle, see TrapService
+		speed *= player:GetAttribute("Deadline") or 1 -- charging the final deadline
 		speed *= math.sqrt(player:GetAttribute("Promoted") or 1)
 		speed *= GearRules.legs(player, workspace:GetServerTimeNow()) -- Overtime and the espresso, and what comes after them
 		if player:GetAttribute("FormsStill") or player:GetAttribute("Frozen") or math.max(player:GetAttribute("Pinned") or 0, player:GetAttribute("Hugged") or 0, player:GetAttribute("Stuck") or 0) > workspace:GetServerTimeNow() then

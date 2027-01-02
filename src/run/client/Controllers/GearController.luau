@@ -250,10 +250,40 @@ local function use(slot: string)
 	State.ask("Gear", slot, yaw, pitch)
 end
 
+-- The final deadline is held: pressing begins it, letting go lets it go. Who only taps the button taps it a second time. Shortly before it
+-- would burst out by itself it goes where they look.
+local charge: { slot: string, from: number, last: boolean }?
+local TAP, FULL = 0.35, 2.95
+local function let(slot: string)
+	local camera = workspace.CurrentCamera
+	if camera and playing() then
+		State.ask("Gear", slot, Rules.angles(camera.CFrame.LookVector))
+	end
+end
+local function charging()
+	local one = charge
+	if one then
+		local long = now() - one.from
+		if long > 0.8 and not me:GetAttribute("Deadline") then
+			charge = nil
+		elseif long >= FULL and not one.last then
+			one.last = true
+			let(one.slot)
+		end
+	end
+end
+
 local function press(slot: string)
 	local row = what(slot)
 	if not row or not playing() then
 		return
+	elseif row.id == "FinalDeadline" and charge then
+		let(slot)
+	elseif row.id == "FinalDeadline" then
+		if waits(slot) <= 0 and me:GetAttribute(Rules.leftName(slot)) ~= 0 then
+			charge = { slot = slot, from = now(), last = false }
+		end
+		use(slot)
 	elseif row.aims and (waits(slot) <= 0 or row.early) and me:GetAttribute(Rules.leftName(slot)) ~= 0 then
 		aiming = slot -- a second slot while the first is held takes the aim over
 	else
@@ -262,6 +292,9 @@ local function press(slot: string)
 end
 
 local function release(slot: string)
+	if charge and charge.slot == slot and now() - charge.from >= TAP then
+		let(slot)
+	end
 	if aiming == slot then
 		aiming = nil
 		hide()
@@ -589,6 +622,7 @@ end
 local function hear(event: GearShow.Event)
 	if event.what == "No" then
 		asked[event.slot] = nil
+		charge = if charge and charge.slot == event.slot then nil else charge
 		if event.why == "GearWait" then
 			Sfx.play("PurchaseDenied", 0.25, 1.3)
 		end
@@ -630,6 +664,7 @@ function GearController.Start()
 	bind(gui)
 	RunService:BindToRenderStep("GearAim", Enum.RenderPriority.Camera.Value + 1, aim)
 	RunService.Heartbeat:Connect(blow)
+	RunService.Heartbeat:Connect(charging)
 	RunService.Heartbeat:Connect(ride)
 	RunService.Heartbeat:Connect(lift)
 	local remote = ReplicatedStorage:WaitForChild("RunState"):WaitForChild("Gear") :: RemoteEvent

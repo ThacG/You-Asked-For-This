@@ -1830,5 +1830,27 @@
    "clean": 8.9
   },
   "before": []
+ },
+ "effect/GearDeadline": {
+  "kind": "effect",
+  "by": "Claude Code",
+  "picture": "Concept_Effect_GearDeadline_A.png",
+  "faults": [
+   "The core is one plain white band, and paper right under a lamp loses its lines"
+  ],
+  "shots": [
+   "assets/previews/Effect_GearDeadline_1.jpg",
+   "assets/previews/Effect_GearDeadline_2.jpg",
+   "assets/previews/Effect_GearDeadline_3.jpg"
+  ],
+  "on": "2027-01-02",
+  "marks": {
+   "match": 9.0,
+   "story": 9.3,
+   "timing": 9.1,
+   "readable": 9.1,
+   "clean": 8.8
+  },
+  "before": []
  }
 }

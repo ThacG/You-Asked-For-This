@@ -40,6 +40,8 @@ FIT = {'GearStampGiant': (1, (0, 0, 0), None), 'GearStampHand': (5, (0, 0, 4.4),
        **{'GearLift' + n: (1, (0, 0, 0), 'nose') for n in ('Deck', 'Frame', 'Arrow', 'ArmA', 'ArmB', 'Gate', 'Cabin', 'Lamp', 'Cable', 'Button')},
        **{'GearNote' + n: (1, (0, 0, 0), 'nose') for n in ('', 'Streak', 'Leaf', 'Top', 'Legs')}, 'GearNotePad': (5, (0, 0, .9), None), **{'GearUndo' + n: (1, (0, 0, 0), None) for n in ('KeyA', 'KeyB', 'RunA', 'RunB', 'Fall', 'Stand', 'Dots', 'Ball', 'Board')}, 'GearUndoKeys': (5, (0, 0, .7), None),
        **{'GearDrill' + n: (1, (0, 0, 0), 'nose') for n in ('Bell', 'Hammer', 'Strap', 'Pipe', 'Knee', 'Head', 'Umbrella', 'Man', 'Arc', 'Puddle')}, 'GearDrillHandbell': (5, (0, 0, -1.5), None), **{'GearHits' + n: (1, (0, 0, 0), 'nose') for n in ('Stroke', 'Torn', 'Edge', 'Drop', 'Receipt', 'ManA', 'ManB', 'ManC', 'ManD')}, **{'GearHits' + n: (5, (0, 0, 0), 'nose') for n in ('Pen', 'Cap')},
+       **{'GearPromotion' + n: (1, (0, 0, 0), 'nose') for n in ('Badge', 'Tie', 'Tip', 'Knot', 'CloudA', 'CloudB', 'Button', 'Letter')},
+       **{'GearDeadline' + n: (1, (0, 0, 0), 'nose') for n in ('Ball', 'Ink', 'Vein', 'Core', 'InkMouth', 'VeinMouth', 'CoreMouth', 'SheetA', 'SheetB', 'Scrap', 'Corner', 'Ember')},
        **{'GearStaff' + n: (1, (0, 0, 0), 'nose') for n in ('Frame', 'Leaf', 'Handle', 'Lamp', 'Lens')},
        **{'GearScroll' + n: (1, (0, 0, 0), 'nose' if n in ('Shadow', 'Page') else None) for n in ('BandA', 'BandB', 'Roller', 'Sign', 'Ticks', 'Seal', 'Staple', 'Page', 'Shadow', 'Crack', 'Streaks')},
        **{'GearMagnet' + n: (1, (0, 0, 0), 'nose' if n == 'Tail' else None) for n in ('', 'Arch', 'Lobe', 'Furrow', 'Tuft', 'Tail', 'Spoon', 'Fork', 'Pan', 'Can')}, 'GearEspressoCup': (5, (0, 0, 2.6), None), **{'GearEspresso' + n: (1, (0, 0, 0), 'nose') for n in ('Wave', 'Crown', 'Drop', 'Wheel', 'Eye', 'Bean')},
@@ -178,6 +180,10 @@ def paint(model, baked, out):
                 P.drill(c, k)
             elif kind == 'hits':
                 P.hits(c, k)
+            elif kind == 'promo':
+                P.promo(c, k)
+            elif kind == 'late':
+                P.late(c, k)
             elif kind == 'scroll':
                 P.scroll(c, k)
             elif kind == 'undo':
@@ -247,7 +253,7 @@ def local(model, tri, w, seen):
 
 
 surface.paint = paint
-TINTED = re.compile('GearShock(Slab|Stones|Puffs)|GearShakeTrough')     # these take the colour of the floor, so stage.py paints their sheets in several
+TINTED = re.compile('GearShock(Slab|Stones|Puffs)|GearShakeTrough|GearDeadlineCorner')     # these take the colour of the floor, so stage.py paints their sheets in several
 batches = bake.atlas.batches
 
 

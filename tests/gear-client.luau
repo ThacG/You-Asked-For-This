@@ -979,6 +979,38 @@ return function(theatre: any, Shop: any): string
 	shift("Off")
 	film(0.1)
 	check("nothing stays when the contract ends in between", #folders() == 0 and GearFx.Tugs[shouter] == nil)
+	-- The final deadline: a ball of paper that grows, goes dark, and then the beam
+	before = #sounds
+	local function deadline(what: string, more: { [string]: any }?)
+		local event: any = { kind = "FinalDeadline", what = what, by = 2, at = V.new(0, 3, 30), when = now(), level = 1 }
+		for key, value in more or {} do
+			event[key] = value
+		end
+		remote.OnClientEvent:Fire(event)
+	end
+	local function charge()
+		deadline("Cast", { from = now(), when = now() + 3.25, steps = { 0.6, 1.5, 2.5 }, widths = { 4, 7, 10 } })
+	end
+	charge()
+	film(1.7)
+	check("paper is pulled in and it grows in steps", #folders() == 1 and count("Beam") >= 4 and table.find(sounds, "FdlCrumple", before + 1) ~= nil and table.find(sounds, "FdlStep", before + 1) ~= nil and table.find(sounds, "FdlBeam", before + 1) == nil)
+	deadline("Loose", { from = now(), began = now() - 1.7, when = now() + 0.45, way = V.new(0, 0, 1), stage = 2, width = 7, range = 60, stops = now() + 1.65 })
+	film(0.3)
+	check("it shrinks before it goes", table.find(sounds, "FdlSuck", before + 1) ~= nil and table.find(sounds, "FdlBeam", before + 1) == nil)
+	film(0.2)
+	deadline("Beam", { way = V.new(0, 0, 1), long = 60, width = 7, stage = 2, stops = now() + 1.1, walls = {} })
+	film(0.4)
+	parts = count("Part") + count("MeshPart")
+	check(`the beam stands, {parts} parts`, table.find(sounds, "FdlBeam", before + 1) ~= nil and parts <= 190 and count("PointLight") <= 3)
+	film(1.4)
+	check("one word is left", table.find(sounds, "FdlLate", before + 1) ~= nil)
+	film(4.5)
+	check("and then nothing is left of it", #folders() == 0)
+	charge()
+	film(1)
+	deadline("Off", { fizz = true })
+	film(1.5)
+	check("who drops it drops paper", #folders() == 0 and table.find(sounds, "FdlAsh", before + 1) ~= nil)
 	-- The staff entrance: the handle first, then the door, then it opens. At the end it locks itself and loses its handle
 	before = #sounds
 	local there2 = V.new(10, 0, 9)
