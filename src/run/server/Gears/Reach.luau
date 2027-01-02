@@ -106,6 +106,30 @@ local function grid(): Grid.Floor?
 	return floor
 end
 
+-- Phasing and the rolling ball may cross walls, but never the outside edge.
+function Reach.inside(at: Vector3): boolean
+	local sheet = grid()
+	local x, z = Floor.map(at)
+	if not sheet then
+		local ground = map and map.folder and map.folder:FindFirstChild("Floor")
+		if ground and ground:IsA("BasePart") then
+			local localAt = ground.CFrame:PointToObjectSpace(at)
+			return math.abs(localAt.X) <= ground.Size.X / 2 and math.abs(localAt.Z) <= ground.Size.Z / 2
+		end
+		return z >= 0 and Reach.home(at)
+	end
+	return math.abs(x) <= sheet.half and z >= 0 and z <= ((sheet.rows or sheet.side) - 1) * sheet.step
+end
+
+-- Choose the far rear corner of the ground floor. Dunk finds the nearest open cell.
+function Reach.edge(at: Vector3): (number, number)
+	local sheet = grid()
+	local x = Floor.map(at)
+	if not sheet then return 0, 80 end
+	local side = math.max(0, sheet.half - 6)
+	return if x < 0 then side else -side, (sheet.side - 1) * sheet.step - 6
+end
+
 -- May somebody be put here? Inside the map, and with a way home on foot. feet: where they will stand.
 function Reach.home(feet: Vector3): boolean
 	local sheet = grid()

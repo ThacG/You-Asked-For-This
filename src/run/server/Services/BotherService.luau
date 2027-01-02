@@ -85,7 +85,7 @@ local function horn(now: Job, x: number, z: number): BasePart
 	prompt.MaxActivationDistance, prompt.HoldDuration, prompt.RequiresLineOfSight = Bothers.Loud.reach, 0.6, false
 	prompt.Parent = part
 	prompt.Triggered:Connect(function(player: Player)
-		local root = Body.root(player)
+		local root = Body.exposed(player)
 		if job ~= now or now.turned or not now.last or not root or not free(player, root) or not Body.near(player, part.Position, Bothers.Loud.reach + 3) then
 			return
 		end
@@ -491,7 +491,7 @@ end
 -- The button on the screen. second: the other one, which hangs up. Nothing else comes from a client.
 function BotherService.Press(player: Player, second: boolean)
 	local now = job
-	local root = Body.root(player)
+	local root = Body.exposed(player)
 	if not now or not now.last or not root then
 		return
 	end

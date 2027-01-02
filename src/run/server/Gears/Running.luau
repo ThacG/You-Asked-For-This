@@ -10,7 +10,10 @@ function Running.of(id: string, names: { from: string, till: string, paid: strin
 	local act = {}
 	local on: { [Player]: { ends: number, level: number } } = {}
 
-	local function off(player: Player)
+	local function off(player: Player, now: number?)
+		if now then
+			Reach.tell(id, "Off", player, Vector3.zero, now, on[player].level, { who = player.UserId })
+		end
 		on[player] = nil
 		for _, name in names do
 			player:SetAttribute(name, nil)
@@ -34,7 +37,7 @@ function Running.of(id: string, names: { from: string, till: string, paid: strin
 	function act.step(now: number)
 		for player, one in on do
 			if now >= one.ends then
-				off(player)
+				off(player, if id == "ImmortalityClause" then now else nil)
 			end
 		end
 	end
@@ -42,14 +45,13 @@ function Running.of(id: string, names: { from: string, till: string, paid: strin
 	function act.drop(player: Player, now: number)
 		local one = on[player]
 		if one then
-			off(player)
-			Reach.tell(id, "Off", player, Vector3.zero, now, one.level, { who = player.UserId })
+			off(player, now)
 		end
 	end
 
 	function act.clear()
 		for player in on do
-			off(player)
+			off(player, if id == "ImmortalityClause" then workspace:GetServerTimeNow() else nil)
 		end
 	end
 	return act

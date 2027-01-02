@@ -164,6 +164,7 @@ local function place(player: Player?, at: CFrame?)
 	CareService.Moved(carrier, player, delivered)
 	local body = bird and bird.PrimaryPart
 	if carrier then
+		carrier:SetAttribute("HasTarget", nil)
 		carrier:SetAttribute("Carrying", nil)
 		carrier:SetAttribute("Heft", nil)
 		StorageService.Refresh(carrier)
@@ -187,6 +188,7 @@ local function place(player: Player?, at: CFrame?)
 	CreatureService.Held(player ~= nil)
 	local root = player and Body.root(player)
 	if player and root then
+		player:SetAttribute("HasTarget", true)
 		player:SetAttribute("Carrying", bird.Name)
 		player:SetAttribute("Heft", Toughness.of(sheet.spec.target).carry)
 		StorageService.Refresh(player)
@@ -243,7 +245,7 @@ local function catcherFor(thrower: Player, from: BasePart): Player?
 	local best, near = nil, Tricks.List.Potato.throw
 	for _, other in Players:GetPlayers() do
 		local root, humanoid = Body.root(other), Body.humanoid(other)
-		if other ~= thrower and root and humanoid and humanoid.Health > 0 and not other:GetAttribute("Carrying") and not CurseService.Safe(other) then
+		if other ~= thrower and root and humanoid and humanoid.Health > 0 and not Body.full(other) and not other:GetAttribute("Carrying") and not CurseService.Safe(other) then
 			local way = root.Position - from.Position
 			if way.Magnitude < near and way.Magnitude > 0.1 and way.Unit:Dot(from.CFrame.LookVector) > 0.6 then
 				best, near = other, way.Magnitude
@@ -321,7 +323,7 @@ function throw(player: Player, to: Vector3, catcher: Player?)
 			deliver()
 		end
 		local root = catcher and Body.root(catcher)
-		if root and carrier == nil and bird == mine and not delivered and not (catcher :: Player):GetAttribute("Carrying") and (root.Position - goal.Position).Magnitude < 10 then
+		if root and carrier == nil and bird == mine and not delivered and not Body.full(catcher :: Player) and not (catcher :: Player):GetAttribute("Carrying") and (root.Position - goal.Position).Magnitude < 10 then
 			place(catcher)
 		end
 	end)
@@ -750,7 +752,7 @@ function ContractService.Catch(player: Player): boolean
 	local body = bird and bird.PrimaryPart
 	if Depth.Locked() or not ObjectiveService.Catchable() or not ContractService.IsOpen() or now >= round.deadline or carrier or delivered or not body or not Body.near(player, body.Position, 11) then
 		return false
-	elseif player:GetAttribute("Carrying") then
+	elseif Body.full(player) or player:GetAttribute("Carrying") then
 		StateService.Tell(player, "ArmsFull")
 		return false
 	end
@@ -1234,7 +1236,7 @@ local function hit(player: Player, now: number)
 	popped(player) -- before anybody is moved
 	local dropped = StorageService.Lose(player.UserId, root.CFrame, player:GetAttribute("Slot") or 0)
 	Depth.Hurt(player)
-	humanoid:TakeDamage(pain(RunConfig.HitDamage))
+	GearService.Damage(player, humanoid, pain(RunConfig.HitDamage))
 	if humanoid.Health > 0 then
 		local back = if round.phase == "search" then map.setback.near else map.setback.far
 		local character = player.Character :: Model
@@ -1246,6 +1248,7 @@ end
 
 -- A creature got somebody. It costs health and nothing else, except that a charge also throws you.
 local function strike(player: Player, how: string, away: Vector3, share: number?, catch: boolean?) -- share: how much of the damage, from the monster's size
+	if player:GetAttribute("Promoted") then return end
 	local now = workspace:GetServerTimeNow()
 	local root, humanoid = Body.root(player), Body.humanoid(player)
 	if player:GetAttribute("LunchBy") or not ContractService.IsOpen() or not root or not humanoid or now - (hitAt[player] or 0) < RunConfig.HitRest or CapsuleService.Contains(root.Position) or CurseService.Safe(player) or PairService.Spares(player, how) then
@@ -1263,7 +1266,7 @@ local function strike(player: Player, how: string, away: Vector3, share: number?
 	if hurts[1] > 0 then -- a howl is only a howl
 		hitAt[player] = now
 		Depth.Hurt(player)
-		humanoid:TakeDamage(if catch then humanoid.Health else pain(hurts[1] * (share or 1)))
+		GearService.Damage(player, humanoid, if catch then humanoid.Health else pain(hurts[1] * (share or 1)))
 	end
 	if hurts.slow then
 		player:SetAttribute("SlowUntil", now + hurts.slow)
@@ -1331,7 +1334,7 @@ local function chatter(crew: { Player }, now: number)
 	local best: BasePart?, near = nil, math.huge
 	for _, player in crew do
 		local root = Body.root(player)
-		if root and not CapsuleService.Contains(root.Position) and (root.Position - from).Magnitude < near then
+		if root and not player:GetAttribute("AwayTill") and not CapsuleService.Contains(root.Position) and (root.Position - from).Magnitude < near then
 			best, near = root, (root.Position - from).Magnitude
 		end
 	end
@@ -1513,7 +1516,7 @@ local function crush(player: Player, damage: number, why: string, away: Vector3?
 			return
 		end
 		Depth.Hurt(player)
-		humanoid:TakeDamage(pain(damage))
+		GearService.Damage(player, humanoid, pain(damage))
 		popped(player)
 		local hurts = Kinds.Hurts[why]
 		if hurts and hurts.slow then
@@ -1538,7 +1541,7 @@ local function trick(player: Player, damage: number, why: string, away: Vector3?
 			return true
 		end
 		Depth.Hurt(player)
-		humanoid:TakeDamage(math.min(damage, humanoid.Health - 1)) -- catching something never kills
+		GearService.Damage(player, humanoid, math.min(damage, humanoid.Health - 1)) -- catching something never kills
 		if damage > 0 then
 			popped(player)
 		end
@@ -1576,9 +1579,9 @@ function ContractService.Start()
 			ContractService.PutDown(player)
 		end
 	end
-	CreatureService.Strike = function(one, power)
+	CreatureService.Strike = function(one, power, hunter)
 		StrikeService.Add({
-			kind = one.kind, x = one.x, z = one.z, toX = one.toX, toZ = one.toZ, radius = one.radius, lands = workspace:GetServerTimeNow() + one.wait,
+			hunter = hunter, kind = one.kind, x = one.x, z = one.z, toX = one.toX, toZ = one.toZ, radius = one.radius, lands = workspace:GetServerTimeNow() + one.wait,
 			hurts = Kinds.Hurts[one.why][1] * (one.share or 1), why = one.why, power = power, lasts = one.lasts, fromX = one.fromX, fromZ = one.fromZ, thing = one.thing, gap = one.gap, half = one.half,
 		})
 	end
@@ -1600,7 +1603,7 @@ function ContractService.Start()
 				return
 			end
 			Depth.Hurt(player)
-			humanoid:TakeDamage(Whirl.hurt(humanoid.Health, pain(hurts)))
+			GearService.Damage(player, humanoid, Whirl.hurt(humanoid.Health, pain(hurts)))
 			popped(player)
 		end
 	end
@@ -1639,7 +1642,7 @@ function ContractService.Start()
 		local humanoid = Body.humanoid(player)
 		if ContractService.IsOpen() and humanoid and humanoid.Health > 0 and not CurseService.Safe(player) and not PairService.Spares(player, "Burnt") then
 			Depth.Hurt(player)
-			humanoid:TakeDamage(pain(damage))
+			GearService.Damage(player, humanoid, pain(damage))
 		end
 	end
 	PlaceService.Uphill = function(way)

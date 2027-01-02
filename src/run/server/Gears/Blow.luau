@@ -8,6 +8,8 @@ local GlueBottle = require(script.Parent.GlueBottle)
 local Reach = require(script.Parent.Reach)
 local StorageService = require(script.Parent.Parent.Services.StorageService)
 
+local Rules = require(game:GetService("ReplicatedStorage").Run.GearRules)
+
 local Blow = {}
 
 local UP = Vector3.yAxis
@@ -39,6 +41,13 @@ function Blow.beast(beast: any, way: Vector3, far: number, by: Player, kind: str
 		event[key] = value
 	end
 	Reach.tell(kind, "Fly", by, beast.at, now, level, event)
+end
+
+-- A sideways shove becomes a hop when the door is about to shut.
+function Blow.mate(kind: string, by: Player, mate: { player: Player, at: Vector3 }, way: Vector3, level: number, now: number)
+	local left = Reach.Left
+	local hop = (left and left(now) <= Rules.Late) or not Reach.safe(mate.at + way * 6, 0)
+	Reach.tell(kind, "Bounce", by, mate.at, now, level, { who = mate.player.UserId, push = UP * 32 + (if hop then Vector3.zero else way * 36) })
 end
 
 -- The farthest spot this way where loot can land, a stud off the wall.

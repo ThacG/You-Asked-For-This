@@ -135,7 +135,7 @@ function HugeService.Settle(player: Player)
 end
 
 local function take(now: Scene, player: Player, beast: Beast): Hold?
-	local root, humanoid = Body.root(player), Body.humanoid(player)
+	local root, humanoid = Body.exposed(player), Body.humanoid(player)
 	if not root or not humanoid or humanoid.Health <= 0 or holds[player] or root.Anchored or StormService.Flying(player) or CapsuleService.Contains(root.Position) then
 		return nil
 	end
@@ -170,7 +170,7 @@ end
 -- It came up right under somebody, see CurseService.Struck.
 function HugeService.Swallow(player: Player, why: string?)
 	local now = scene
-	local root = Body.root(player)
+	local root = Body.exposed(player)
 	local hand = if now then HANDS[now.id] else nil
 	if now and hand and hand.grab and why then
 		hand.grab(now, player, why, HugeService.Host)
@@ -203,7 +203,7 @@ end
 -- The house or the belly moves, and whoever is in there with it. On their own screen it is smooth, see HugeController.
 local function keep(now: Scene, clock: number)
 	for player, hold in table.clone(holds) do
-		local root, humanoid = Body.root(player), Body.humanoid(player)
+		local root, humanoid = Body.exposed(player), Body.humanoid(player)
 		if not player.Parent or root ~= hold.root or not humanoid or humanoid.Health <= 0 then
 			free(player, hold)
 		elseif not hold.flyAt and clock - hold.since > (if HANDS[hold.what] then HANDS[hold.what].most or 30 else 30) then -- never, but nobody stays in there
@@ -323,7 +323,7 @@ local function treat(now: Scene, beast: Beast)
 end
 
 local function knock(now: Scene, beast: Beast, player: Player)
-	local root, humanoid, clock = Body.root(player), Body.humanoid(player), workspace:GetServerTimeNow()
+	local root, humanoid, clock = Body.exposed(player), Body.humanoid(player), workspace:GetServerTimeNow()
 	local hold, mind = holds[player], beast.mind
 	if scene ~= now or not root or not humanoid or humanoid.Health <= 0 or clock < (knocked[player] or 0) then
 		return
@@ -356,7 +356,7 @@ end
 
 -- May this player use something of it from here? reach: from this spot, in map space. Nothing when they are held, hurt or too quick.
 local function near(player: Player, x: number, z: number, reach: number): boolean
-	local root, humanoid, clock = Body.root(player), Body.humanoid(player), workspace:GetServerTimeNow()
+	local root, humanoid, clock = Body.exposed(player), Body.humanoid(player), workspace:GetServerTimeNow()
 	if not root or not humanoid or humanoid.Health <= 0 or clock < (knocked[player] or 0) or holds[player] then
 		return false
 	end
@@ -467,7 +467,7 @@ function HugeService.Load(map: any, sheet: any): boolean
 	local hand = HANDS[monster.id]
 	local crew = {} -- whoever is out there already, because the red pen wrote it
 	for _, player in Players:GetPlayers() do
-		local root = Body.root(player)
+		local root = Body.exposed(player)
 		if root and not CapsuleService.Contains(root.Position) then
 			local x, z = Floor.map(root.Position)
 			table.insert(crew, { x = x, z = z })
@@ -498,6 +498,7 @@ function HugeService.Load(map: any, sheet: any): boolean
 		part.Anchored, part.CanCollide, part.CanTouch, part.CanQuery, part.CastShadow = true, false, false, false, false
 		part:SetAttribute("Index", i)
 		part:SetAttribute("Creature", monster.id)
+		part:SetAttribute("High", high)
 		part:SetAttribute("Scale", monster.scale or 1)
 		part:SetAttribute("Open", field.open)
 		local beast: Beast = { mind = mind, part = part, shown = "", index = i, solid = nil, prompt = nil, rewarded = false, emptied = false, goods = {}, rattled = 0, own = {} }
@@ -550,7 +551,7 @@ local function people(now: Scene, clock: number): ({ Common.Person }, boolean)
 		end
 	end
 	for _, player in Players:GetPlayers() do
-		local root, humanoid = Body.root(player), Body.humanoid(player)
+		local root, humanoid = Body.exposed(player), Body.humanoid(player)
 		if not root or not humanoid or humanoid.Health <= 0 or CapsuleService.Contains(root.Position) then
 			now.before[player] = nil
 			continue
@@ -779,11 +780,11 @@ function HugeService.Flash(at: Vector3, aim: Vector3): boolean
 end
 
 -- Something heavy landed here. Gives whether one of them felt it.
-function HugeService.Flinch(x: number, z: number, radius: number, seconds: number): boolean
+function HugeService.Flinch(x: number, z: number, radius: number, seconds: number, below: number?): boolean
 	local felt, clock = false, workspace:GetServerTimeNow()
 	local now = scene
 	for _, beast in if now then now.beasts else {} do
-		if (now :: Scene).kind.flinch(beast.mind, clock, x, z, radius, seconds) then
+		if (not below or beast.part:GetAttribute("High") < below) and (now :: Scene).kind.flinch(beast.mind, clock, x, z, radius, seconds) then
 			felt = true
 			beast.part:SetAttribute("Flinch", clock + seconds)
 		end

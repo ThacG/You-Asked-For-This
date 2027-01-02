@@ -59,7 +59,7 @@ local BUDGET = 0.003 -- seconds that all of them together may think in one step.
 local GROUNDED = { Ginger = true, Whirl = true, Croc = true, Trunk = true, Baby = true, Crab = true, Troll = true, Loaf = true } :: { [string]: boolean } -- own brains that take no stairs
 local HEIGHT = 1.5 -- from the floor to the middle of the body
 local CLATTER = 70 -- how far a dropped item is heard
-type Animal = { lunch: number?, name: string, tall: number, scale: number, brain: any, mind: Brain.Mind, world: Brain.World, model: Model, bubble: any, thinkAt: number, thought: Thought.Thought?, servedAt: number?, stolen: number?, arms: { number }?, sack: { { id: number, at: number } }?, struck: boolean?, extra: boolean?, twin: boolean?, grip: { any }?, might: number? } -- extra: head office sent it, nobody wrote it. twin: only here because of Double. grip, might: how it turns and what it breaks without any problem. sack: Santa's. arms: what an octopus holds. stolen: what a goose has in its beak
+type Animal = { departing: boolean?, bounce: number?, lunch: number?, name: string, tall: number, scale: number, brain: any, mind: Brain.Mind, world: Brain.World, model: Model, bubble: any, thinkAt: number, thought: Thought.Thought?, servedAt: number?, stolen: number?, arms: { number }?, sack: { { id: number, at: number } }?, struck: boolean?, extra: boolean?, twin: boolean?, grip: { any }?, might: number? } -- extra: head office sent it, nobody wrote it. twin: only here because of Double. grip, might: how it turns and what it breaks without any problem. sack: Santa's. arms: what an octopus holds. stolen: what a goose has in its beak
 type Twists = { slick: boolean?, dark: boolean?, echo: boolean?, rage: boolean?, double: boolean?, pace: number?, sight: number?, loud: number? } -- the last three are factors, see Problems
 type Size = Sizes.Size -- from Fit and Sizes
 -- What a place without air does to whatever lives there, see MoonActs. hush: no noise from here carries. track: where somebody's trail leads
@@ -82,7 +82,7 @@ CreatureService.Drive = nil :: ((any, number, number) -> boolean)? -- set by Pai
 CreatureService.Golden = nil :: ((Player) -> boolean)? -- set by ContractService: does this monster turn to gold at their touch?
 CreatureService.Apart = nil :: ((BasePart, number, number, number) -> boolean)? -- set by JungleActs: is somebody too far above or below a monster that stands at x, z and is this big?
 CreatureService.Drop = nil :: ((Player) -> ())? -- set by ContractService: lets go of what the contract has them carry
-CreatureService.Strike = nil :: ((Hunter.Strike, number) -> ())? -- set by ContractService: an attack that is marked on the floor, and how strong it is
+CreatureService.Strike = nil :: ((Hunter.Strike, number, Animal) -> ())? -- set by ContractService: an attack that is marked on the floor, and how strong it is
 CreatureService.Landed = nil :: ((Vector3, Player?) -> ())? -- set by PyramidService: something thrown came down here
 CreatureService.Overlooked = nil :: ((Player) -> boolean)? -- set by ZooActs: nobody that hunts notices them right now
 CreatureService.Louder = nil :: ((number, number) -> number)? -- set by ZooActs: how much farther a noise carries from there
@@ -113,6 +113,12 @@ local function show(now: Scene, animal: Animal)
 			mind.far = 0
 		end
 		mind.hung = hop
+	end
+	local bounce = animal.bounce
+	if bounce then
+		local t = math.clamp((now.now - bounce) / 0.6, 0, 1)
+		hop += 12 * t * (1 - t)
+		if t == 1 then animal.bounce = nil end
 	end
 	local ground = CreatureService.Ground
 	if ground then -- one step up and one step down again
@@ -174,6 +180,7 @@ end
 
 -- A goose takes what somebody holds, unless it was paid for or belongs to a lock. It is out of reach until the goose lets go of it.
 local function snatch(now: Scene, animal: Animal, player: Player)
+	if player:GetAttribute("AwayTill") then return end
 	local held = StorageService.Held(player)
 	if not held or not takable(held) then
 		return
@@ -244,7 +251,7 @@ end
 
 -- Empty hands get the oldest thing out of the sack, or else a little money, once a contract.
 local function gives(animal: Animal, player: Player)
-	local root = Body.root(player)
+	local root = Body.exposed(player)
 	if not root or not scene then
 		return
 	end
@@ -331,7 +338,7 @@ local function offerArm(animal: Animal)
 	prompt.Enabled = false -- only while she asks, see step
 	prompt.Parent = animal.model.PrimaryPart
 	prompt.Triggered:Connect(function(player: Player)
-		local root, humanoid = Body.root(player), Body.humanoid(player)
+		local root, humanoid = Body.exposed(player), Body.humanoid(player)
 		if scene and scene.open and animal.model.Parent and root and humanoid and humanoid.Health > 0 and not CapsuleService.Contains(root.Position)
 			and Body.near(player, (animal.model.PrimaryPart :: BasePart).Position, 10) then
 			if Granny.take(animal.mind, player.UserId, scene.now) then
@@ -510,7 +517,7 @@ end
 local function lonely(now: Scene, x: number, z: number): number
 	local at, near = now.map.place(Vector3.new(x, 2, z)).Position, math.huge
 	for _, player in Players:GetPlayers() do
-		local root = Body.root(player)
+		local root = Body.exposed(player)
 		if root then
 			near = math.min(near, (root.Position - at).Magnitude)
 		end
@@ -710,14 +717,14 @@ function CreatureService.Bring(want: Size, seed: number, extra: boolean?, late: 
 end
 
 -- The red pen. Whatever was written hunts no more: it gives back everything and is gone. Head office's own stay. twins: only what Double added.
-function CreatureService.Dismiss(twins: boolean?)
+function CreatureService.Dismiss(twins: boolean?, only: any?)
 	local now = scene
 	if not now then
 		return
 	end
 	for i = #now.hunters, 1, -1 do
 		local animal = now.hunters[i]
-		if not animal.extra and (not twins or animal.twin) then
+		if animal == only or (not only and not animal.extra and (not twins or animal.twin)) then
 			letGo(now, animal)
 			if animal.sack then
 				for n, one in animal.sack :: any do
@@ -736,7 +743,7 @@ function CreatureService.Dismiss(twins: boolean?)
 			table.remove(now.hunters, i)
 		end
 	end
-	if now.lamps and not twins then
+	if now.lamps and not twins and not only then
 		now.lamps:Destroy()
 		now.lamps = nil
 	end
@@ -888,6 +895,19 @@ local function wards(): { { x: number, z: number, wide: number } }
 	local list = table.clone(CreatureService.Wards)
 	table.insert(list, CreatureService.Glow)
 	return list
+end
+
+-- Drop the last sighting too, or a chase can continue on memory alone.
+function CreatureService.LoseSight(player: Player)
+	last[player] = nil
+	for _, hunter in if scene then scene.hunters else {} do
+		local mind = hunter.mind
+		if mind.known then mind.known[player.UserId] = nil end
+		if mind.target == player.UserId then
+			mind.target = nil
+			Brain.stop(mind)
+		end
+	end
 end
 
 -- Is something close after this player right now?
@@ -1059,6 +1079,7 @@ function CreatureService.Dunk(hunter: any, x: number, z: number, seconds: number
 	letGo(scene, hunter)
 	mind.x, mind.z, mind.up, mind.until_ = at.x, at.z, nil, scene.now + seconds
 	Brain.become(mind, scene.now, if mind.kind then "Rest" else "Stunned")
+	show(scene, hunter)
 end
 
 -- One that Hunters() gave is carried along by a river: it goes where the water takes it and does nothing meanwhile.
@@ -1332,7 +1353,7 @@ end
 function CreatureService.Hunters(): { any }
 	local list = {}
 	for _, hunter in if scene then scene.hunters else {} do
-		if hunter.lunch then continue end
+		if hunter.lunch or hunter.departing then continue end
 		local row = hunter.mind.kind
 		local kind = if type(row) == "table" then row else { body = Dinosaur.Body }
 		local mode = hunter.mind.mode
@@ -1358,7 +1379,7 @@ end
 
 -- Which way somebody looks, in map space.
 function CreatureService.Facing(player: Player): (number, number)
-	local root, seen = Body.root(player), looks[player]
+	local root, seen = Body.exposed(player), looks[player]
 	if seen and os.clock() - seen.at < 0.7 then
 		return seen.x, seen.z
 	end
@@ -1439,7 +1460,7 @@ end
 local function people(clock: number, dark: boolean?): { Brain.Person }
 	local list = {}
 	for _, player in Players:GetPlayers() do
-		local root = Body.root(player)
+		local root = Body.exposed(player)
 		if root and not CapsuleService.Contains(root.Position) and not (CreatureService.Overlooked and CreatureService.Overlooked(player)) and not GearRules.papered(player, workspace:GetServerTimeNow()) and not player:GetAttribute("Hidden") and not player:GetAttribute("Sheltered") and not player:GetAttribute("Swallowed") and not player:GetAttribute("Frozen") and not player:GetAttribute("Flight") and not player:GetAttribute("Detention") and not player:GetAttribute("Pawed") and not player:GetAttribute("Whirled") and not player:GetAttribute("Bubble") and not player:GetAttribute("Turtle") then
 			local x, z = toMap(root.Position)
 			local look = CapsuleService.Threshold:VectorToObjectSpace(root.CFrame.LookVector)
@@ -1522,7 +1543,7 @@ local function events(animal: Animal)
 			voice(animal, "Knock")
 		elseif event[1] == "Steal" then
 			local player = Players:GetPlayerByUserId(event[2])
-			if player and Body.root(player) then
+			if player and Body.exposed(player) then
 				local id = StorageService.Steal(player)
 				if id then
 					animal.arms = animal.arms or {}
@@ -1537,7 +1558,7 @@ local function events(animal: Animal)
 			end
 		elseif event[1] == "Take" or event[1] == "Gift" then
 			local player = Players:GetPlayerByUserId(event[2])
-			if player and Body.root(player) then
+			if player and Body.exposed(player) then
 				(if event[1] == "Take" then takes else gives)(animal, player)
 			end
 		elseif event[1] == "Stash" then
@@ -1566,7 +1587,7 @@ local function events(animal: Animal)
 			end
 		elseif event[1] == "Hit" then
 			local player = Players:GetPlayerByUserId(event[2])
-			local root = player and Body.root(player)
+			local root = player and Body.exposed(player)
 			if player and root and CreatureService.Hit then
 				local x, z = toMap(root.Position)
 				local feet, mine = stands(player), { x = mind.x, z = mind.z, up = mind.up }
@@ -1748,7 +1769,7 @@ end
 
 -- It touched somebody, and now it looks like them.
 function CreatureService.Wear(player: Player)
-	local root = Body.root(player)
+	local root = Body.exposed(player)
 	if scene and root then
 		local x, z = toMap(root.Position)
 		local mind = CreatureService.Closest("Doppelganger", x, z)
@@ -1903,7 +1924,7 @@ local function step(now: Scene, ends: number) -- ends: until then there is time 
 	-- Between two thoughts they still have to know where everyone really is, or a charge would miss.
 	for _, person in if now.hunters[1] then prey.world.people else {} do -- the same ones that every hunter looks at
 		local player = if type(person.id) == "number" then Players:GetPlayerByUserId(person.id) else nil -- the target sees hunters as people too
-		local root = player and Body.root(player)
+		local root = player and Body.exposed(player)
 		if root then
 			person.x, person.z = toMap(root.Position)
 			person.up = upstairs(player :: Player, root, person.x, person.z, now.now)
@@ -1912,7 +1933,7 @@ local function step(now: Scene, ends: number) -- ends: until then there is time 
 	local first, since = nil :: Animal?, math.huge -- whoever has waited longest. Most of the time is kept for it, or the last of a long list would never get a turn
 	now.turn = not now.turn
 	for _, hunter in now.hunters do
-		if hunter.lunch then continue end
+		if hunter.lunch or hunter.departing then continue end
 		local thought = hunter.thought -- in every other step it is the thought that began first, so that they are finished one after another. A stroll can wait
 		local waits = if not thought then hunter.thinkAt + (if now.turn then 1 else 0) elseif now.turn then thought.since + (if LAZY[hunter.mind.mode] then 3 else 0) else hunter.servedAt :: number
 		if (now.now >= waits or thought) and waits < since then
@@ -1920,7 +1941,7 @@ local function step(now: Scene, ends: number) -- ends: until then there is time 
 		end
 	end
 	for i, hunter in now.hunters do
-		if hunter.lunch then continue end
+		if hunter.lunch or hunter.departing then continue end
 		hunter.world.now = now.now
 		if hunter.mind.big then
 			barge(now, hunter)
@@ -2036,7 +2057,7 @@ local function step(now: Scene, ends: number) -- ends: until then there is time 
 				(one :: any).share = mind.share
 				NerveService.Mark(hunter, one, now.now)
 				if CreatureService.Strike then
-					CreatureService.Strike(one, mind.power)
+					CreatureService.Strike(one, mind.power, hunter)
 				end
 			end
 			table.clear(mind.strikes)
@@ -2067,7 +2088,7 @@ function CreatureService.Start()
 	end
 	StorageService.Landed = function(position, player)
 		atSack(position)
-		local root = player and Body.root(player)
+		local root = player and Body.exposed(player)
 		if scene then -- small things fall over when something is thrown at them
 			local x, z = toMap(position)
 			local fromX, fromZ = x, z - 1

@@ -183,7 +183,7 @@ end
 
 -- Overtime and the triple espresso ---------------------------------------------------------------------------------------------------------
 
-local RUNS = { { "OverFrom", "OverUntil", "PantUntil", "OverFast", "OverSlow" }, { "EspFrom", "EspUntil", "YawnUntil", "EspFast", "EspSlow" } }
+local RUNS = { { "ClauseFrom", "ClauseTill", "ClausePaid", "ClauseFast", "ClauseSlow" }, { "OverFrom", "OverUntil", "PantUntil", "OverFast", "OverSlow" }, { "EspFrom", "EspUntil", "YawnUntil", "EspFast", "EspSlow" } }
 -- What they do to every speed right now: the faster one counts, and as long as one of them runs the other sends no bill. The times are
 -- attributes of the player, in the time of the server.
 function Rules.legs(player: Player, clock: number): number
@@ -265,7 +265,7 @@ function Rules.papered(player: Player, clock: number): boolean
 end
 
 -- Anything that keeps somebody from using their hands and head. Shared, so that the client does not ask for nothing.
-local HELD = { "LunchBy", "Swallowed", "Frozen", "Hidden", "Flight", "Whirled", "Turtle", "Detention", "Bubble", "Frog", "Vine", "Slide", "Balloon", "Ride", "Pulled" }
+local HELD = { "AwayTill", "LunchBy", "Swallowed", "Frozen", "Hidden", "Flight", "Whirled", "Turtle", "Detention", "Bubble", "Frog", "Vine", "Slide", "Balloon", "Ride", "Pulled" }
 function Rules.held(player: Player, clock: number): boolean
 	for _, name in HELD do
 		local value = player:GetAttribute(name)

@@ -1209,6 +1209,9 @@ end
 later("lunch", function(test)
 	return test(load(`{RUN}/LunchRules.luau`), theatre, node("src/shared"))
 end)
+later("gearrules2", function(test)
+	return load("tests/gearservice.luau")(theatre, load("src/common/shared/Gear.luau"), test)
+end)
 later("gearservice", function(test) -- the same on the pretend server: requests, monsters, colleagues, giants, loot and the next contract
 	return test(theatre, load("src/common/shared/Gear.luau"))
 end)

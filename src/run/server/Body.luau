@@ -16,9 +16,17 @@ function Body.humanoid(player: Player): Humanoid?
 	return if Body.root(player) then (player.Character :: Model):FindFirstChildOfClass("Humanoid") else nil
 end
 
+function Body.exposed(player: Player): BasePart?
+	return if player:GetAttribute("AwayTill") then nil else Body.root(player)
+end
+
+function Body.full(player: Player): boolean
+	return player:GetAttribute("AwayTill") ~= nil or player:GetAttribute("Promoted") ~= nil
+end
+
 function Body.near(player: Player, position: Vector3, reach: number): boolean
 	local root = Body.root(player)
-	return not player:GetAttribute("LunchBy") and root ~= nil and (root.Position - position).Magnitude <= reach
+	return not player:GetAttribute("AwayTill") and not player:GetAttribute("LunchBy") and root ~= nil and (root.Position - position).Magnitude <= reach
 end
 
 -- Their own device moves somebody again as soon as the seat lets go of them, and for a moment it still believes they are where the seat is.

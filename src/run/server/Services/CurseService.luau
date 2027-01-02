@@ -314,7 +314,7 @@ end
 
 -- Nothing else hurts somebody who is inside a snake or a block of ice.
 function CurseService.Safe(player: Player): boolean
-	return bellies[player] ~= nil or iced[player] ~= nil or pupils[player] ~= nil or toys[player] ~= nil or StormService.Flying(player) or player:GetAttribute("Turtle") ~= nil
+	return player:GetAttribute("AwayTill") ~= nil or bellies[player] ~= nil or iced[player] ~= nil or pupils[player] ~= nil or toys[player] ~= nil or StormService.Flying(player) or player:GetAttribute("Turtle") ~= nil
 		or (CurseService.Held ~= nil and CurseService.Held(player))
 end
 

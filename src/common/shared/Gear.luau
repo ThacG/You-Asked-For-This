@@ -37,13 +37,16 @@ local function ability(id: string, name: string, text: string, color: string, gr
 	return { id = id, kind = "Ability", name = name, text = text, color = color, rarity = Gear.Rarity[id], ready = true, aims = aims, grades = grades }
 end
 -- Not built yet. Its levels and prices are a proposal: an improvement costs twice and four times as much, 8 and 20 levels later.
-local function soon(kind: "Item" | "Ability", id: string, name: string, level: number, price: number, count: { number }, text: string, words: { string }, limit: { uses: { number }?, run: number? }?): Row
+local function soon(kind: "Item" | "Ability", id: string, name: string, level: number, price: number, count: { number }, text: string, words: { string }, limit: { uses: { number }?, run: number? }?, numbers: { [string]: number | { number } }?): Row
 	local grades: { Grade } = {}
 	for i = 1, 3 do
 		local grade: Grade = { price = price * 2 ^ (i - 1), level = level + ({ 0, 8, 20 })[i], words = words[i] }
 		grade[if kind == "Item" then "uses" else "wait"] = count[i]
 		if limit then
 			grade.uses, grade.run = if limit.uses then limit.uses[i] else grade.uses, limit.run
+		end
+		for name, value in numbers or {} do
+			grade[name] = if type(value) == "table" then value[i] else value
 		end
 		grades[i] = grade
 	end
@@ -123,8 +126,8 @@ Gear.List = {
 		{ price = 14000, level = 44, uses = 1, wait = 2, words = "1 door, 12 seconds", begins = 2, lasts = 12, daze = 1.6, after = 40 },
 		{ price = 28000, level = 56, uses = 2, wait = 2, words = "2 doors, 14 seconds", begins = 2, lasts = 14, daze = 2, after = 40 },
 	}),
-	soon("Item", "ImmortalityClause", "Immortality clause", 48, 14000, { 1, 1, 1 }, "Small print. When you go down, it puts you back up.", { "20 seconds of wings", "25 seconds of wings", "30 seconds of wings" }, { run = 1 }),
-	soon("Item", "Termination", "Notice of termination", 50, 16000, { 1, 1, 1 }, "Write a name on it. In 40 seconds somebody packs their desk.", { "1 letter in a run", "It takes 34 seconds", "It takes 28 seconds" }, { run = 1 }),
+	soon("Item", "ImmortalityClause", "Immortality clause", 48, 14000, { 1, 1, 1 }, "Small print. When you go down, it puts you back up.", { "20 seconds of wings", "25 seconds of wings", "30 seconds of wings" }, { run = 1 }, { begins = 1, lasts = { 20, 25, 30 }, fast = 1.2, pants = 0, slow = 1, radius = 12 }),
+	soon("Item", "Termination", "Notice of termination", 50, 16000, { 1, 1, 1 }, "Write a name on it. In 40 seconds somebody packs their desk.", { "1 letter in a run", "It takes 34 seconds", "It takes 28 seconds" }, { run = 1 }, { lasts = { 40, 34, 28 }, form = 15, pause = 3 }),
 
 	-- begins: seconds from the press until it starts. lasts, pants: seconds of running and of catching breath. fast, slow: what that does to every speed
 	ability("Overtime", "Overtime", "Run like mad. Then pay it back, breathing heavily.", "FF8A3C", {
@@ -188,14 +191,14 @@ Gear.List = {
 		{ price = 32000, level = 56, wait = 80, words = "110 studs", begins = 0.95, long = 110, wide = 14, daze = 6, giant = 2.5 },
 	}),
 	soon("Ability", "FinalDeadline", "Final deadline", 42, 10000, { 100, 90, 80 }, "Charge a ball of light, let go, and mind the wall.", { "40 studs", "60 studs", "The whole map" }, { uses = { 2, 2, 3 } }),
-	soon("Ability", "OutOfOffice", "Out of office", 44, 11500, { 85, 78, 70 }, "Nothing can touch you. You cannot touch anything either.", { "4 seconds", "5 seconds", "6 seconds" }),
+	soon("Ability", "OutOfOffice", "Out of office", 44, 11500, { 85, 78, 70 }, "Nothing can touch you. You cannot touch anything either.", { "4 seconds", "5 seconds", "6 seconds" }, nil, { begins = 0.6, lasts = { 4, 5, 6 }, range = 30 }),
 	ability("LunchBreak", "Lunch break", "Stop time within 32 studs. Shove somebody while they wait.", "E6B859", {
 		{ price = 12500, level = 46, wait = 110, uses = 2, words = "4 seconds, twice", range = 32, begins = 1.5, lasts = 4 },
 		{ price = 25000, level = 52, wait = 100, uses = 2, words = "5 seconds, twice", range = 32, begins = 1.5, lasts = 5 },
 		{ price = 50000, level = 58, wait = 90, uses = 3, words = "6 seconds, three times", range = 32, begins = 1.5, lasts = 6 },
 	}),
-	soon("Ability", "ConflictOfInterest", "Conflict of interest", 48, 14000, { 130, 120, 110 }, "Approved and declined at once. What it touches is gone.", { "9 studs wide", "11 studs wide", "13 studs wide" }, { uses = { 2, 2, 3 } }),
-	soon("Ability", "Promotion", "Promotion", 50, 15000, { 120, 110, 100 }, "For a few seconds you are the big one.", { "8 seconds", "9 seconds", "10 seconds" }, { uses = { 1, 2, 2 } }),
+	soon("Ability", "ConflictOfInterest", "Conflict of interest", 48, 14000, { 130, 120, 110 }, "Approved and declined at once. What it touches is gone.", { "9 studs wide", "11 studs wide", "13 studs wide" }, { uses = { 2, 2, 3 } }, { begins = 1.9, still = 1.6, width = { 9, 11, 13 }, range = 90, speed = 40, lasts = 20, giant = 6 }),
+	soon("Ability", "Promotion", "Promotion", 50, 15000, { 120, 110, 100 }, "For a few seconds you are the big one.", { "8 seconds", "9 seconds", "10 seconds" }, { uses = { 1, 2, 2 } }, { begins = 1, lasts = { 8, 9, 10 }, shrink = 1.5, size = 6, stride = 2.2, flat = 3 }),
 } :: { Row }
 
 Gear.Rows = {} :: { [string]: Row }

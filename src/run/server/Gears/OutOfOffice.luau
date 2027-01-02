@@ -1,0 +1,107 @@
+--!strict
+local Body = require(script.Parent.Parent.Body)
+local Capsule = require(script.Parent.Parent.Services.CapsuleService)
+local Creatures = require(script.Parent.Parent.Services.CreatureService)
+local Storage = require(script.Parent.Parent.Services.StorageService)
+local Reach = require(script.Parent.Reach)
+local Rules = require(game:GetService("ReplicatedStorage").Run.GearRules)
+
+local Away = {}
+local up = Vector3.yAxis
+type Cast = { hit: number, stops: number, level: number, good: Vector3, id: number?, range: number, active: boolean, next: number }
+local casts: { [Player]: Cast } = {}
+local drawer: { [number]: number } = {}
+
+local function free(at: Vector3): Vector3?
+	local feet = Reach.ground(at, 14)
+	if feet and Reach.inside(feet) and not Capsule.Contains(feet + up * 3) and Reach.free(feet + up * 3) and Reach.home(feet) then
+		return feet
+	end
+	return nil
+end
+
+local function nearest(at: Vector3, fallback: Vector3): Vector3
+	local here = free(at)
+	if here then return here end
+	for radius = 2, 12, 2 do
+		for n = 1, 8 do
+			local angle = n * math.pi / 4
+			local spot = free(at + Vector3.new(math.sin(angle), 0, math.cos(angle)) * radius)
+			if spot then return spot end
+		end
+	end
+	return fallback
+end
+
+function Away.use(ask: Reach.Ask): string?
+	local p, root = ask.player, ask.root
+	if p:GetAttribute("HasTarget") then return "GearArms" end
+	if p:GetAttribute("Promoted") then return "GearNot" end
+	local good = free(root.Position)
+	if not good then return "GearRoom" end
+	local list = {}
+	for _, item in Storage.Lying() do
+		if not item.heavy and not Storage.Weight(item.id) then
+			table.insert(list, { id = item.id, at = item.position })
+		end
+	end
+	local pick = Rules.pick(list, ask.from, ask.way, ask.grade.range, 6, function(one)
+		return Reach.clear(ask.from, one.at)
+	end)
+	local id = drawer[p.UserId]
+	if id then
+		local to = Reach.beside(root, root.Position + root.CFrame.LookVector, 4, true)
+		if not to or not Reach.home(to) then return "GearRoom" end
+		Storage.Return(id, to)
+		drawer[p.UserId] = nil
+		Reach.tell("OutOfOffice", "Back", p, root.Position, ask.now, ask.level, { to = to, id = id })
+	end
+	local hit = ask.now + ask.grade.begins
+	casts[p] = { hit = hit, stops = hit + ask.grade.lasts, level = ask.level, good = good, id = pick and pick.id, range = ask.grade.range, active = false, next = hit }
+	Reach.tell("OutOfOffice", "Cast", p, root.Position, hit, ask.level, { from = ask.now, stops = hit + ask.grade.lasts, filed = pick and pick.at, id = pick and pick.id })
+	return nil
+end
+
+function Away.drop(p: Player, now: number)
+	local c = casts[p]
+	casts[p] = nil
+	p:SetAttribute("AwayTill", nil)
+	if not c then return end
+	local root = Body.root(p)
+	local to = if root and c.active and Reach.inside(root.Position) and not Capsule.Contains(root.Position) then nearest(root.Position, c.good) else c.good
+	if root and c.active then Reach.put(p, to) end
+	Reach.tell("OutOfOffice", "Back", p, to, now, c.level, { to = to, id = drawer[p.UserId] })
+end
+
+function Away.step(now: number)
+	for p, c in casts do
+		if now < c.next and now < c.stops then continue end
+		c.next = now + 0.099
+		local root = Body.root(p)
+		if not root or now >= c.stops or p:GetAttribute("HasTarget") then
+			Away.drop(p, now)
+			continue
+		end
+		if not c.active then
+			if p:GetAttribute("Promoted") or not Reach.able(p, now) then Away.drop(p, now) continue end
+			c.active = true
+			p:SetAttribute("AwayTill", c.stops)
+			Creatures.LoseSight(p)
+			local at = c.id and Storage.At(c.id)
+			if c.id and at and (at - root.Position - Reach.Eyes).Magnitude <= c.range and Storage.File(c.id) then drawer[p.UserId] = c.id end
+			Reach.tell("OutOfOffice", "Out", p, root.Position, now, c.level, { to = root.Position })
+		end
+		if Capsule.Contains(root.Position) or not Reach.inside(root.Position) or root.Position.Y < c.good.Y - 30 then
+			Reach.put(p, c.good)
+		else
+			c.good = free(root.Position) or c.good
+		end
+	end
+end
+
+function Away.clear()
+	for p in casts do Away.drop(p, workspace:GetServerTimeNow()) end
+	table.clear(drawer)
+end
+
+return Away
