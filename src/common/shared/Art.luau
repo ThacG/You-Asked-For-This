@@ -72,6 +72,9 @@ local UNTIL = {
 	FdHand = "CallBell", FdPipe = "StatueScrape", FdDrop = "StTick", FdBell = "RaceBell", FdRain = "TideRush", FdUmbrella = "ClownPop", FdSlip = "SlimeSplat", FdSteam = "FuseHiss", FdLast = "GateBonk",
 	SfToss = "NinjaSmoke", SfStop = "StTick", SfSlam = "StSlam", SfShake = "GateBonk", SfLamp = "SwitchOn", SfOpen = "TornadoFling", SfBlink = "StTick", SfShut = "StSlam", SfLock = "LeverPull", SfTing = "OfferChime", SfFall = "StatueScrape", SfGo = "PassageWhoosh", SfOut = "NinjaSmoke",
 	DoClink = "TypeBack", DoBuild = "LeverPull", DoOpen = "TornadoFling", DoGo = "PassageWhoosh", DoOut = "NinjaSmoke", DoSlow = "CeilingCreak", DoFold = "StatueScrape", DoSpit = "OrbPop", DoShoe = "LootThud",
+	-- The habits of loot and Overtime, pack 18.
+	LtHop = "RabbitSqueak", LtTrolley = "SkeletonRattle", LtTin = "SmashCans", LtPine = "SnowRoll", LtCurl = "SnowRoll", LtWinch = "WrenchTurn", LtChute = "NetThrow", LtTill = "CoinJingle", LtApplause = "WinnerFanfare", LtLava = "WhaleBubble", LtCamel = "WhaleSpit",
+	LtHug = "RabbitSqueak", LtSign = "ProblemSplash", LtGongHouse = "LbGong", LtGongShip = "LbGong", LtPeacock = "ElephantTrumpet", LtCanary = "RabbitSqueak", LtTape = "NetThrow", LtChalk = "NinjaSmoke", LtOrgan = "WinnerFanfare", OtSurge = "FireLight", OtSnuff = "OtRip",
 } :: { [string]: string }
 
 -- Gives a player its sound, by name without an ending. Sounds that come with Roblox are named by their whole address.

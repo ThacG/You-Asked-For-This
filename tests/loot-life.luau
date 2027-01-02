@@ -1,7 +1,7 @@
 --!strict
 -- What loot does, see shared/LootLife: every kind once with the real pockets and the real legs, what it costs, two people, cheating
 -- calls, putting away, and the next contract. Monsters are pretended and write down what was done to them.
-return function(LootLife: any, Items: any, Treasures: any, Published: any, theatre: any): string
+return function(LootLife: any, Items: any, Treasures: any, heard: (string) -> boolean, theatre: any): string
 	local log, failed, passed = {}, 0, 0
 	local function test(name: string, run: () -> ())
 		local ok, err = pcall(run)
@@ -41,7 +41,7 @@ return function(LootLife: any, Items: any, Treasures: any, Published: any, theat
 			for _, part in row do
 				if type(part) == "table" then
 					for _, one in { part, part.later } do
-						assert(one.sound == nil or Published.Sounds[one.sound], `{kind}: there is no {one.sound}`)
+						assert(one.sound == nil or heard(one.sound), `{kind}: there is no {one.sound}`)
 					end
 				end
 			end
@@ -735,6 +735,7 @@ return function(LootLife: any, Items: any, Treasures: any, Published: any, theat
 		local find = Storage.Spawn("Mug", 10, CF.new(3, 0.5, 50), nil, true)
 		assert(Storage.Grab(friend, find.id))
 		assert(item.value == 104, `{item.value}`)
+		assert(said(player, "LootAct").sound == "LtTill", "no cha-ching")
 		friend:SetAttribute("Slot", friend:GetAttribute("Slot"))
 		Storage.Drop(friend, friend:GetAttribute("Slot"))
 		assert(Storage.Grab(friend, find.id))
@@ -746,6 +747,13 @@ return function(LootLife: any, Items: any, Treasures: any, Published: any, theat
 	end)
 	test("the stapler comes after whoever left it, three times, and never aboard", function()
 		local player, item = begin("Stapler")
+		local function hops(): number
+			local all = 0
+			for _, one in told do
+				all += if one.reason == "LootAct" and one.detail.sound == "LtHop" then 1 else 0
+			end
+			return all
+		end
 		Storage.Drop(player, 1)
 		put(player, V.new(0, 3, -10))
 		go(20)
@@ -756,6 +764,7 @@ return function(LootLife: any, Items: any, Treasures: any, Published: any, theat
 			local gap = math.abs(Storage.At(item.id).Z - (50 + i * 25))
 			assert((gap < 6) == (i < 4), `{gap} studs away, time {i}`)
 		end
+		assert(hops() == 3, `{hops()} hops are heard`)
 	end)
 	test("put down, the sign and the angel stop monsters, the doorstop fells them, all a few times only", function()
 		for kind, name in { Parking = "Lull", GraveyardHeavy = "Lull", JungleHeavy = "Trip" } do
@@ -829,6 +838,35 @@ return function(LootLife: any, Items: any, Treasures: any, Published: any, theat
 		go(40)
 		local lamp = Storage.Shown(player):FindFirstChild("LootLamp")
 		assert(lamp and lamp.Range == 26, `{lamp and lamp.Range}`)
+		local bubbles = 0
+		for _, one in told do
+			if one.reason == "LootAct" and one.detail.sound == "LtLava" then
+				bubbles += 1
+				assert(one.detail.quiet, "it bubbles louder than it should")
+			end
+		end
+		assert(bubbles >= 5 and bubbles <= 7, `{bubbles} bubbles in 40 seconds`)
+	end)
+	test("the parachute opens once for each fall, and not for a hop", function()
+		local player = begin("Parachute")
+		local root = player.Character.PrimaryPart
+		local function opened(): number
+			local all = 0
+			for _, one in told do
+				all += if one.reason == "LootAct" and one.detail.sound == "LtChute" then 1 else 0
+			end
+			return all
+		end
+		root.AssemblyLinearVelocity = V.new(0, -8, 0)
+		go(1)
+		assert(opened() == 0, "it opens on a step")
+		for i = 1, 2 do
+			root.AssemblyLinearVelocity = V.new(0, -12, 0)
+			go(4)
+			assert(opened() == i, `{opened()} times in fall {i}`)
+			root.AssemblyLinearVelocity = V.new(0, 0, 0)
+			go(2)
+		end
 	end)
 	test("legs: the trolley rolls at a walk, the trunk gets lighter, waves give up", function()
 		local player, item = begin("PrisonHeavy")

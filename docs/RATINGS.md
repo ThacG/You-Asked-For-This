@@ -19,11 +19,11 @@ Everything in the game with its rating, worst first. Written by `scripts/quality
 | --- | ---: | ---: | ---: | ---: | ---: |
 | [Places](#places) | 31 | 8.5 | 31 | 0 | 0 |
 | [Characters](#characters) | 127 | 8.3 | 127 | 0 | 0 |
-| [Models](#models) | 1602 | 8.4 | 1437 | 0 | 0 |
+| [Models](#models) | 1606 | 8.4 | 1441 | 0 | 0 |
 | [Screens](#screens) | 38 | 8.7 | 38 | 0 | 0 |
 | [Effects](#effects) | 55 | 8.8 | 55 | 0 | 0 |
 | [Film](#film) | 1 | 8.0 | 1 | 0 | 0 |
-| [Sounds](#sounds) | 731 | 8.1 | 585 | 0 | 0 |
+| [Sounds](#sounds) | 753 | 8.1 | 600 | 0 | 0 |
 | [Music](#music) | 27 | 8.0 | 26 | 0 | 0 |
 | [Concept art](#concept-art) | 256 | 9.0 | 256 | 0 | 0 |
 
@@ -837,17 +837,15 @@ Average 8.7
 
 | Mark | Models |
 | ---: | --- |
-| **8.1** | Flume Base |
-| **8.2** | Queue Ribbon, Ride Lever Arm |
-| **8.3** | Coaster Frame, Tin Pyramid |
-| **8.4** | Flume Trough, Cup Plate, Ghost Hall, Queue Post, Ride Lever |
-| **8.5** | Coaster Track, Coaster Post, Coaster Skirt, Flume Log, Flume Pool, Flume Rock, Prize Bell, Prize Balloon, Height Bear |
-| **8.6** | Low Arch, Ride Station, Wheel Cabin, Bumper Hall |
-| **8.7** | Park Gate, Teacup Ride, Tea Cup, Ghost Car, Bulb Lamp |
-| **8.8** | Cardboard Ghost, Prize Stall, Grand Stall, Snack Cart, Info Desk |
+| **8.4** | Flume Trough, Cup Plate, Queue Post, Ride Lever, Ride Lever Arm, Bell Lamp |
+| **8.5** | Coaster Skirt, Flume Log, Flume Base, Flume Pool, Flume Rock, Prize Bell, Prize Balloon, Height Bear, Queue Ribbon, Sign Ride, Sign Long, Sign Prize |
+| **8.6** | Coaster Track, Coaster Post, Coaster Frame, Low Arch, Ride Station, Wheel Cabin, Bumper Hall, Tin Pyramid |
+| **8.7** | Teacup Ride, Tea Cup, Ghost Hall, Ghost Car |
+| **8.8** | Park Gate, Cardboard Ghost, Prize Stall, Grand Stall, Snack Cart, Bulb Lamp, Info Desk |
 | **8.9** | Coaster Train, Wheel Ring |
 | **9** | Ghost Front, Plush Bear |
-| **9.1** | Big Wheel, Bumper Car, Bumper Car 1, Bumper Car 2, Bumper Car 4, Bumper Car 5, Bumper Car 6 |
+| **9.1** | Bumper Car, Bumper Car 1, Bumper Car 2, Bumper Car 4, Bumper Car 5, Bumper Car 6 |
+| **9.2** | Big Wheel |
 
 ### Zoo
 
@@ -1068,6 +1066,8 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **7.5** | Ghost Fold | Astra: introduce corrugated flex before impact to distinguish cardboard from wood | Astra |
 | **7.5** | Gu Tile | Astra: sharpen stone attack, add a tiny uneven rattle | Astra |
 | **7.5** | Long Tap | Astra: sharpen the toe strike, add a leather creak | Astra |
+| **7.5** | Lt Curl | Astra: clearer launch, finer hiss, less roughness | Astra |
+| **7.5** | Lt Sign | Astra: lengthen hinge creak, distinguish both feet | Astra |
 | **7.5** | Ns Still | Astra: thin the cheerful bell tone | Astra |
 | **7.5** | Ns Unroll | Astra: add rolling bass and successive paper flaps | Astra |
 | **7.5** | Peak Burp | Astra: add molten spit, vary more than pitch across repetitions | Astra |
@@ -1114,6 +1114,7 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **7.8** | Gu Stop | Astra: exaggerate spring bounce and gate chatter | Astra |
 | **7.8** | Lb Tick | Astra: extend brass after-ring slightly | Astra |
 | **7.8** | Long Shoes | Astra: vary sole textures and sharpen slaps | Astra |
+| **7.8** | Lt Chalk | Astra: soften woody impacts with felt | Astra |
 | **7.8** | Ns Staple | Astra: articulate second click and stone contact | Astra |
 | **7.8** | Peak Spew | Astra: add explosive onset, thicker viscosity and heat | Astra |
 | **7.8** | Pen Open | Astra: reduce exaggerated final swish | Astra |
@@ -1136,6 +1137,10 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **7.9** | Long Giggle | Astra: sustain that weight through the higher giggles | Astra |
 | **7.9** | Long Puff | Astra: vary the second puff and deepen the giant's chest | Astra |
 | **7.9** | Long Stop | Astra: clarify individual late bumps, make chirp rubberier | Astra |
+| **7.9** | Lt Camel | Astra: more nasal camel, audible cheek buildup | Astra |
+| **7.9** | Lt Peacock | Astra: vary the repeated cry, soften the clipped tails | Astra |
+| **7.9** | Lt Pine | Astra: add icy clicks and continuous rolling friction | Astra |
+| **7.9** | Lt Winch | Astra: clearer ratchet teeth, audible rope tension | Astra |
 | **7.9** | Ms Pick | Astra: bend growl upward into a grin | Astra |
 | **7.9** | No Land | Astra: give opening leaves more breadth | Astra |
 | **7.9** | Ns Rip | Astra: give final snap more elastic recoil | Astra |
@@ -1149,7 +1154,7 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **7.9** | St Peel | Astra: sustain elastic tension before a stronger suction release | Astra |
 | **7.9** | Whale Mill | Astra: add warmer wooden friction | Astra |
 
-<details><summary>585 sounds that are good enough</summary>
+<details><summary>600 sounds that are good enough</summary>
 
 | Mark | What | What is weak | Judged by |
 | ---: | --- | --- | --- |
@@ -1339,6 +1344,7 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **8.1** | Lb Munch | Astra: convincing mouth movement | Astra |
 | **8.1** | Long Trip | Astra: beautifully escalating chaos | Astra |
 | **8.1** | Long Wiggle | Astra: playful gathering momentum | Astra |
+| **8.1** | Lt Hug | Astra: expressive release | Astra |
 | **8.1** | Mg Hum | Astra: warm hypnotic swell and decay | Astra |
 | **8.1** | Ms Swap | Astra: clear playful sequence | Astra |
 | **8.1** | Net Throw | Astra: delightful weighted finish | Astra |
@@ -1450,6 +1456,8 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **8.2** | Kaiju Roar | Astra: cavernous growl and distant decay | Astra |
 | **8.2** | Lb Gong | Astra: rich blooming resonance | Astra |
 | **8.2** | Level Up | Astra: immediately readable melodic ascent | Astra |
+| **8.2** | Lt Chute | Astra: distinct rush and inflation | Astra |
+| **8.2** | Lt Tin | Astra: believable decaying wobble | Astra |
 | **8.2** | Lunchbox | Astra: satisfying metallic closure | Astra |
 | **8.2** | Machine Wake | Astra: charming mechanical sequence | Astra |
 | **8.2** | Mg Off | Astra: expressive downward pitch sweep | Astra |
@@ -1458,6 +1466,7 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **8.2** | Nt Flip | Astra: solid board and convincing clip | Astra |
 | **8.2** | Nt Stamp | Astra: weighty strike and convincing gear slowdown | Astra |
 | **8.2** | Ot Pant | Astra: convincing physical fatigue | Astra |
+| **8.2** | Ot Snuff | Astra: punchy puff and distinct hiss | Astra |
 | **8.2** | Pad Step | Astra: friendly activation feedback | Astra |
 | **8.2** | Page Flip 1 | Astra: clear sweep into a light landing | Astra |
 | **8.2** | Page Flip 3 | Astra: satisfying substantial landing | Astra |
@@ -1595,6 +1604,10 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **8.4** | Index New | Astra: satisfying playful payoff | Astra |
 | **8.4** | Key Wind | Astra: believable hand repositioning | Astra |
 | **8.4** | Loot Thud | Astra: compact double contact | Astra |
+| **8.4** | Lt Applause | Astra: wonderful mechanical cue and enthusiasm | Astra |
+| **8.4** | Lt Gong House | Astra: rich descending shimmer | Astra |
+| **8.4** | Lt Lava | Astra: thick rounded movement | Astra |
+| **8.4** | Lt Tape | Astra: continuous sticky rasp and decisive tear | Astra |
 | **8.4** | Mg Clank | Astra: satisfying hollow metallic bite | Astra |
 | **8.4** | Ninja Star | Astra: decisive embedded impact | Astra |
 | **8.4** | Nt Mug | Astra: wonderfully awkward settling rhythm | Astra |
@@ -1675,6 +1688,7 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **8.6** | Fdl Crumple | Astra: forceful compression and convincing creases | Astra |
 | **8.6** | Kaiju Step | Astra: secondary rattles establish scale | Astra |
 | **8.6** | Lift Bell | Astra: elegant ringing decay | Astra |
+| **8.6** | Lt Trolley | Astra: excellent layered tray chatter | Astra |
 | **8.6** | Monkey Chatter | Astra: instantly cheeky performance | Astra |
 | **8.6** | Ninja Hiya | Astra: spirited, decisive delivery | Astra |
 | **8.6** | Noob Hello 2 | Astra: immediate springy delivery | Astra |
@@ -1703,8 +1717,13 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **8.7** | Flask Smash | Astra: delightful descending bubbles | Astra |
 | **8.7** | Grave Bell | Astra: solemn strike and lingering overtones | Astra |
 | **8.7** | House Knock | Astra: immediate believable knocking | Astra |
+| **8.7** | Lt Canary | Astra: lively pitch changes and urgent finish | Astra |
+| **8.7** | Lt Gong Ship | Astra: lively overlapping metallic resonance | Astra |
+| **8.7** | Lt Hop | Astra: perfectly timed boing and landing | Astra |
+| **8.7** | Lt Organ | Astra: infectious melody and satisfying resolution | Astra |
 | **8.7** | Mutation Sparkle | Astra: funny pitch distortion and sparkle | Astra |
 | **8.7** | Noob Hello 1 | Astra: playful pitch bounce | Astra |
+| **8.7** | Ot Surge | Astra: powerful ignition and textured flare | Astra |
 | **8.7** | Purchase Done | Astra: satisfying mechanical sequence and bell | Astra |
 | **8.7** | Sd Slip | Astra: excellent comic timing | Astra |
 | **8.7** | Ship Warn | Astra: tired pitch and gentle decay | Astra |
@@ -1736,6 +1755,7 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **8.9** | Problem Yawn | Astra: expressive inhale and exhausted release | Astra |
 | **9** | Dinosaur Roar | Thac on 30 December: good, and better than DinosaurRoar2. No number was given | Thac |
 | **9** | Dog Bark | Astra: unmistakable natural cadence | Astra |
+| **9** | Lt Till | Astra: excellent mechanical detail and timing | Astra |
 | **9.1** | Door Knock | Astra: restrained rhythm and hollow resonance | Astra |
 | **9.1** | Duck Quack | Astra: instantly readable nasal rasp | Astra |
 

@@ -15212,6 +15212,871 @@
    "stamp": "492d845c3e52"
   }
  },
+ "LtApplause": {
+  "kind": "sound",
+  "brief": "an old applause machine from a circus is switched on: a click, then a full hall claps and cheers warmly and it stops, 3 s",
+  "words": "an audience applauding and cheering",
+  "kin": [
+   "a crowd cheering",
+   "rain"
+  ],
+  "like": "WinnerFanfare",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-03",
+   "listened": true,
+   "redo": "",
+   "stamp": "426e3796f53f",
+   "mark": 8.4,
+   "marks": {
+    "recognise": 9.0,
+    "mood": 8.6,
+    "body": 8.2,
+    "shape": 8.5,
+    "clean": 7.6
+   },
+   "heard": "switch triggering a cheering crowd",
+   "good": "wonderful mechanical cue and enthusiasm",
+   "improve": "smooth the grainy crowd wash"
+  },
+  "heard": {
+   "on": "2027-01-03",
+   "stamp": "426e3796f53f",
+   "marks": {
+    "recognise": 3,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like steam hissing 41%, not like an audience applauding and cheering"
+   ]
+  }
+ },
+ "LtCamel": {
+  "kind": "sound",
+  "brief": "a grumpy camel grunts, gathers it in its cheeks and spits, ptoo, with a small wet splat, 1.5 s. Funny, never disgusting",
+  "words": "a camel grunting and spitting",
+  "kin": [
+   "a cow mooing",
+   "a person coughing",
+   "slime squishing",
+   "a pig grunting"
+  ],
+  "like": "WhaleSpit",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-03",
+   "listened": true,
+   "redo": "",
+   "stamp": "279227be9dd2",
+   "mark": 7.9,
+   "marks": {
+    "recognise": 7.3,
+    "mood": 8.5,
+    "body": 7.4,
+    "shape": 8.1,
+    "clean": 8.2
+   },
+   "heard": "cow grunting then cartoon spit",
+   "good": "hilarious wet punctuation",
+   "improve": "more nasal camel, audible cheek buildup"
+  },
+  "heard": {
+   "on": "2027-01-03",
+   "stamp": "279227be9dd2",
+   "marks": {
+    "recognise": 3,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like a crocodile hissing 99%, not like a camel grunting and spitting"
+   ]
+  },
+  "limit": {
+   "stamp": "279227be9dd2",
+   "tries": 6,
+   "stopped": true,
+   "on": "2027-01-03"
+  }
+ },
+ "LtCanary": {
+  "kind": "sound",
+  "brief": "a small canary in a cage sings a quick bright warning trill, 1.5 s",
+  "words": "a canary singing a bright trill",
+  "kin": [
+   "a small bird chirping",
+   "a whistle"
+  ],
+  "like": "RabbitSqueak",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-03",
+   "listened": true,
+   "redo": "",
+   "stamp": "35d55fa7c67d",
+   "mark": 8.7,
+   "marks": {
+    "recognise": 9.0,
+    "mood": 8.7,
+    "body": 8.2,
+    "shape": 8.8,
+    "clean": 8.6
+   },
+   "heard": "small bird whistling and trilling",
+   "good": "lively pitch changes and urgent finish",
+   "improve": "soften the initial whistle slightly"
+  },
+  "heard": {
+   "on": "2027-01-03",
+   "stamp": "35d55fa7c67d",
+   "marks": {
+    "recognise": 9,
+    "loud": 8.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
+ },
+ "LtChalk": {
+  "kind": "sound",
+  "brief": "two chalky blackboard erasers are clapped together twice and a soft cloud of dust puffs out, 1 s",
+  "words": "two dusty blackboard erasers being clapped together",
+  "kin": [
+   "a slap",
+   "a drum hit",
+   "a whoosh"
+  ],
+  "like": "NinjaSmoke",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-03",
+   "listened": true,
+   "redo": "",
+   "stamp": "c8197faba92d",
+   "mark": 7.8,
+   "marks": {
+    "recognise": 7.5,
+    "mood": 7.6,
+    "body": 7.3,
+    "shape": 8.2,
+    "clean": 8.3
+   },
+   "heard": "two hollow knocks with a dusty burst",
+   "good": "convincing second puff",
+   "improve": "soften woody impacts with felt"
+  },
+  "heard": {
+   "on": "2027-01-03",
+   "stamp": "c8197faba92d",
+   "marks": {
+    "recognise": 7,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like a gunshot 87%, not like two dusty blackboard erasers being clapped together"
+   ]
+  },
+  "limit": {
+   "stamp": "c8197faba92d",
+   "tries": 6,
+   "stopped": true,
+   "on": "2027-01-03"
+  }
+ },
+ "LtChute": {
+  "kind": "sound",
+  "brief": "a small parachute opens overhead: silk rushes out of the pack, then one soft fat whump as it fills with air, and it flutters, 1.2 s",
+  "words": "a parachute opening with a flap and a whump of cloth",
+  "kin": [
+   "a whoosh",
+   "wind blowing",
+   "a slap",
+   "a drum hit"
+  ],
+  "like": "NetThrow",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-03",
+   "listened": true,
+   "redo": "",
+   "stamp": "11d3c9372cbd",
+   "mark": 8.2,
+   "marks": {
+    "recognise": 8.3,
+    "mood": 8.0,
+    "body": 8.2,
+    "shape": 8.5,
+    "clean": 7.8
+   },
+   "heard": "fabric unfurling with a heavy flap",
+   "good": "distinct rush and inflation",
+   "improve": "extend delicate trailing flutter"
+  },
+  "heard": {
+   "on": "2027-01-03",
+   "stamp": "11d3c9372cbd",
+   "marks": {
+    "recognise": 9.5,
+    "loud": 9.5,
+    "real": 9.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
+ },
+ "LtCurl": {
+  "kind": "sound",
+  "brief": "a heavy polished curling stone glides away over ice: a push, then a long smooth scraping hum with a fine hiss, and it drifts off, 2.4 s",
+  "words": "a heavy curling stone sliding over ice",
+  "kin": [
+   "a whoosh",
+   "wind blowing",
+   "rocks falling",
+   "a train"
+  ],
+  "like": "SnowRoll",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-03",
+   "listened": true,
+   "redo": "",
+   "stamp": "bca334e4d8e7",
+   "mark": 7.5,
+   "marks": {
+    "recognise": 6.8,
+    "mood": 7.4,
+    "body": 7.5,
+    "shape": 7.9,
+    "clean": 7.8
+   },
+   "heard": "something heavy sliding through snow",
+   "good": "sustained friction and recession",
+   "improve": "clearer launch, finer hiss, less roughness"
+  },
+  "heard": {
+   "on": "2027-01-03",
+   "stamp": "bca334e4d8e7",
+   "marks": {
+    "recognise": 3,
+    "loud": 9.5,
+    "real": 9.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like a flamethrower 100%, not like a heavy curling stone sliding over ice"
+   ]
+  },
+  "limit": {
+   "stamp": "bca334e4d8e7",
+   "tries": 8,
+   "stopped": true,
+   "on": "2027-01-03"
+  }
+ },
+ "LtGongHouse": {
+  "kind": "sound",
+  "brief": "the dinner gong in the hall of an old mansion is struck once with a soft mallet: dark, warm and dignified, with a long shimmering tail, 3 s",
+  "words": "an old dinner gong struck once with a soft mallet",
+  "kin": [
+   "a gong",
+   "a bell ringing"
+  ],
+  "like": "LbGong",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-03",
+   "listened": true,
+   "redo": "",
+   "stamp": "233234e86f24",
+   "mark": 8.4,
+   "marks": {
+    "recognise": 8.4,
+    "mood": 8.2,
+    "body": 8.6,
+    "shape": 8.6,
+    "clean": 8.2
+   },
+   "heard": "metal bell struck over a deep gong",
+   "good": "rich descending shimmer",
+   "improve": "soften the piercing initial ping"
+  },
+  "heard": {
+   "on": "2027-01-03",
+   "stamp": "233234e86f24",
+   "marks": {
+    "recognise": 9.5,
+    "loud": 9.5,
+    "real": 9.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
+ },
+ "LtGongShip": {
+  "kind": "sound",
+  "brief": "the steward of a cruise ship strikes a small bright hand gong three times quickly, dinner is served, 2.2 s. Friendly",
+  "words": "a small bright gong struck three times",
+  "kin": [
+   "a gong",
+   "a bell ringing",
+   "metal crashing"
+  ],
+  "like": "LbGong",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-03",
+   "listened": true,
+   "redo": "",
+   "stamp": "30867fbb35f5",
+   "mark": 8.7,
+   "marks": {
+    "recognise": 9.1,
+    "mood": 8.5,
+    "body": 8.6,
+    "shape": 8.8,
+    "clean": 8.3
+   },
+   "heard": "three quick small gong strikes",
+   "good": "lively overlapping metallic resonance",
+   "improve": "brighten the slightly hollow decay"
+  },
+  "heard": {
+   "on": "2027-01-03",
+   "stamp": "30867fbb35f5",
+   "marks": {
+    "recognise": 9.5,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
+ },
+ "LtHop": {
+  "kind": "sound",
+  "brief": "a stapler that follows its owner hops once over the office floor: the spring clacks, a tiny boing, and it lands with a small click of metal, 0.6 s. Comic",
+  "words": "a metal stapler clacking and hopping with a little spring boing",
+  "kin": [
+   "a small metal click",
+   "a slap",
+   "a sword",
+   "metal crashing"
+  ],
+  "like": "RabbitSqueak",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-03",
+   "listened": true,
+   "redo": "",
+   "stamp": "7425b7761391",
+   "mark": 8.7,
+   "marks": {
+    "recognise": 8.5,
+    "mood": 9.0,
+    "body": 8.1,
+    "shape": 9.0,
+    "clean": 8.7
+   },
+   "heard": "little metal gadget bouncing on a spring",
+   "good": "perfectly timed boing and landing",
+   "improve": "slightly beefier stapler mechanism"
+  },
+  "heard": {
+   "on": "2027-01-03",
+   "stamp": "7425b7761391",
+   "marks": {
+    "recognise": 9.5,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
+ },
+ "LtHug": {
+  "kind": "sound",
+  "brief": "a soft plush toy is hugged tightly: the cloth rustles and a little squeaker inside gives one happy squeak, in and out, 0.9 s. Cute",
+  "words": "a squeaky plush toy being hugged",
+  "kin": [
+   "a small bird chirping",
+   "a small metal click"
+  ],
+  "like": "RabbitSqueak",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-03",
+   "listened": true,
+   "redo": "",
+   "stamp": "a13fb8844600",
+   "mark": 8.1,
+   "marks": {
+    "recognise": 8.1,
+    "mood": 8.3,
+    "body": 7.4,
+    "shape": 8.4,
+    "clean": 8.2
+   },
+   "heard": "rubber toy being squeezed and released",
+   "good": "expressive release",
+   "improve": "soften shrill edge, bring out plush fabric"
+  },
+  "heard": {
+   "on": "2027-01-03",
+   "stamp": "a13fb8844600",
+   "marks": {
+    "recognise": 3,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like a duck quacking 50%, not like a squeaky plush toy being hugged"
+   ]
+  }
+ },
+ "LtLava": {
+  "kind": "sound",
+  "brief": "one or two thick slow bubbles rise in a lava lamp and go blup behind the glass, 1.2 s, quiet and cosy",
+  "words": "thick slow bubbles in a lava lamp",
+  "kin": [
+   "bubbles",
+   "water dripping",
+   "slime squishing"
+  ],
+  "like": "WhaleBubble",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-03",
+   "listened": true,
+   "redo": "",
+   "stamp": "1c29d8168a04",
+   "mark": 8.4,
+   "marks": {
+    "recognise": 8.5,
+    "mood": 8.5,
+    "body": 8.7,
+    "shape": 8.3,
+    "clean": 8.2
+   },
+   "heard": "deep underwater bubbles rising and popping",
+   "good": "thick rounded movement",
+   "improve": "tame the initial low rumble"
+  },
+  "heard": {
+   "on": "2027-01-03",
+   "stamp": "1c29d8168a04",
+   "marks": {
+    "recognise": 9.5,
+    "loud": 9.5,
+    "real": 9.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
+ },
+ "LtOrgan": {
+  "kind": "sound",
+  "brief": "a little fairground organ plays one short cheerful tune and ends on a clear last note, 3.2 s",
+  "words": "a little fairground organ playing a short cheerful tune",
+  "kin": [
+   "a whistle",
+   "a trombone",
+   "a flute"
+  ],
+  "like": "WinnerFanfare",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-03",
+   "listened": true,
+   "redo": "",
+   "stamp": "cbe23ffbf058",
+   "mark": 8.7,
+   "marks": {
+    "recognise": 9.0,
+    "mood": 9.1,
+    "body": 7.7,
+    "shape": 9.2,
+    "clean": 9.3
+   },
+   "heard": "bright electronic carnival organ jingle",
+   "good": "infectious melody and satisfying resolution",
+   "improve": "soften synthetic edges, add pipe texture"
+  },
+  "heard": {
+   "on": "2027-01-03",
+   "stamp": "cbe23ffbf058",
+   "marks": {
+    "recognise": 9,
+    "loud": 8.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
+ },
+ "LtPeacock": {
+  "kind": "sound",
+  "brief": "a peacock calls out, offended and loud, two long rising cries, 2.2 s. From the recorded guide of a zoo",
+  "words": "a peacock calling loudly",
+  "kin": [
+   "a cat meowing",
+   "a rooster crowing",
+   "a monkey screaming",
+   "a duck quacking"
+  ],
+  "like": "ElephantTrumpet",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-03",
+   "listened": true,
+   "redo": "",
+   "stamp": "d64ed29d98ec",
+   "mark": 7.9,
+   "marks": {
+    "recognise": 8.2,
+    "mood": 8.6,
+    "body": 7.4,
+    "shape": 7.8,
+    "clean": 7.6
+   },
+   "heard": "catlike peacock squawking twice",
+   "good": "wonderfully indignant rasp",
+   "improve": "vary the repeated cry, soften the clipped tails"
+  },
+  "heard": {
+   "on": "2027-01-03",
+   "stamp": "d64ed29d98ec",
+   "marks": {
+    "recognise": 9.5,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  },
+  "limit": {
+   "stamp": "d64ed29d98ec",
+   "tries": 10,
+   "on": "2027-01-03"
+  }
+ },
+ "LtPine": {
+  "kind": "sound",
+  "brief": "a frozen pineapple is bowled over the floor: a heavy knock, then the knobbly lump of ice rolls and bumps away, 1.6 s",
+  "words": "a heavy knobbly frozen lump rolling and bumping over the floor",
+  "kin": [
+   "a drum hit",
+   "rocks falling",
+   "a bass drum"
+  ],
+  "like": "SnowRoll",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-03",
+   "listened": true,
+   "redo": "",
+   "stamp": "5ef3a203b853",
+   "mark": 7.9,
+   "marks": {
+    "recognise": 7.0,
+    "mood": 7.8,
+    "body": 8.0,
+    "shape": 8.1,
+    "clean": 8.5
+   },
+   "heard": "heavy wooden object bouncing across a floor",
+   "good": "convincing uneven momentum",
+   "improve": "add icy clicks and continuous rolling friction"
+  },
+  "heard": {
+   "on": "2027-01-03",
+   "stamp": "5ef3a203b853",
+   "marks": {
+    "recognise": 3,
+    "loud": 9.5,
+    "real": 8.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like bubbles 94%, not like a heavy knobbly frozen lump rolling and bumping over the floor"
+   ]
+  },
+  "limit": {
+   "stamp": "5ef3a203b853",
+   "tries": 4,
+   "stopped": true,
+   "on": "2027-01-03"
+  }
+ },
+ "LtSign": {
+  "kind": "sound",
+  "brief": "a plastic floor sign is folded open and put down: a hinge creaks, a click, and both plastic feet clap on the wet tiles, 0.8 s",
+  "words": "a plastic folding sign being opened and put on the floor",
+  "kin": [
+   "a door slamming",
+   "a small metal click",
+   "a slap"
+  ],
+  "like": "ProblemSplash",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-03",
+   "listened": true,
+   "redo": "",
+   "stamp": "61c444c1f3b3",
+   "mark": 7.5,
+   "marks": {
+    "recognise": 7.1,
+    "mood": 7.6,
+    "body": 7.2,
+    "shape": 7.8,
+    "clean": 8.0
+   },
+   "heard": "plastic latch opening and snapping shut",
+   "good": "hollow plastic articulation",
+   "improve": "lengthen hinge creak, distinguish both feet"
+  },
+  "heard": {
+   "on": "2027-01-03",
+   "stamp": "61c444c1f3b3",
+   "marks": {
+    "recognise": 3,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like wood breaking 100%, not like a plastic folding sign being opened and put on the floor"
+   ]
+  },
+  "limit": {
+   "stamp": "61c444c1f3b3",
+   "tries": 6,
+   "stopped": true,
+   "on": "2027-01-03"
+  }
+ },
+ "LtTape": {
+  "kind": "sound",
+  "brief": "a long strip of parcel tape is pulled off its roll in one go with a loud sticky crackling screech, then torn off, 1.3 s",
+  "words": "sticky tape being pulled off a roll",
+  "kin": [
+   "rustling paper",
+   "a sword",
+   "static noise"
+  ],
+  "like": "NetThrow",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-03",
+   "listened": true,
+   "redo": "",
+   "stamp": "283518a549a1",
+   "mark": 8.4,
+   "marks": {
+    "recognise": 8.8,
+    "mood": 8.1,
+    "body": 8.3,
+    "shape": 8.7,
+    "clean": 8.2
+   },
+   "heard": "packing tape ripping off a dispenser",
+   "good": "continuous sticky rasp and decisive tear",
+   "improve": "slightly more adhesive crackle"
+  },
+  "heard": {
+   "on": "2027-01-03",
+   "stamp": "283518a549a1",
+   "marks": {
+    "recognise": 3,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like an electric zap 98%, not like sticky tape being pulled off a roll"
+   ]
+  }
+ },
+ "LtTill": {
+  "kind": "sound",
+  "brief": "an old shop cash register opens: cha-ching, the keys clack, the bright bell rings once and the drawer with the coins shoots out, 1.2 s. Cheerful",
+  "words": "an old cash register ringing cha-ching and its drawer opening",
+  "kin": [
+   "a bell ringing",
+   "keys jingling",
+   "a small metal click"
+  ],
+  "like": "CoinJingle",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-03",
+   "listened": true,
+   "redo": "",
+   "stamp": "aceaf4117f53",
+   "mark": 9.0,
+   "marks": {
+    "recognise": 9.5,
+    "mood": 9.0,
+    "body": 8.8,
+    "shape": 9.0,
+    "clean": 8.9
+   },
+   "heard": "cash register opening with loose coins rattling",
+   "good": "excellent mechanical detail and timing",
+   "improve": "tame brittle final clatter"
+  },
+  "heard": {
+   "on": "2027-01-03",
+   "stamp": "aceaf4117f53",
+   "marks": {
+    "recognise": 3,
+    "loud": 8.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like a chain rattling 95%, not like an old cash register ringing cha-ching and its drawer opening"
+   ]
+  }
+ },
+ "LtTin": {
+  "kind": "sound",
+  "brief": "a full tin can is rolled down the aisle of a shop: a tap, then the thin metal rolls and wobbles away over the tiles, 1.8 s",
+  "words": "a tin can rolling over a hard floor",
+  "kin": [
+   "metal crashing",
+   "a small metal click"
+  ],
+  "like": "SmashCans",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-03",
+   "listened": true,
+   "redo": "",
+   "stamp": "2a262347aee3",
+   "mark": 8.2,
+   "marks": {
+    "recognise": 8.3,
+    "mood": 7.8,
+    "body": 8.0,
+    "shape": 8.6,
+    "clean": 8.1
+   },
+   "heard": "metal container knocked over and rolling away",
+   "good": "believable decaying wobble",
+   "improve": "smoother rolling bed between bumps"
+  },
+  "heard": {
+   "on": "2027-01-03",
+   "stamp": "2a262347aee3",
+   "marks": {
+    "recognise": 3,
+    "loud": 9.5,
+    "real": 9.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like bubbles 79%, not like a tin can rolling over a hard floor"
+   ]
+  }
+ },
+ "LtTrolley": {
+  "kind": "sound",
+  "brief": "a steel prison meal trolley is pushed in a hurry: small hard wheels roll on the floor and the metal frame and trays rattle the whole time, 2.6 s, heard again and again while it is pushed",
+  "words": "a metal trolley rattling while it is pushed over the floor",
+  "kin": [
+   "metal crashing",
+   "a train",
+   "a chain rattling",
+   "keys jingling"
+  ],
+  "like": "SkeletonRattle",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-03",
+   "listened": true,
+   "redo": "",
+   "stamp": "d6529fcb869d",
+   "mark": 8.6,
+   "marks": {
+    "recognise": 9.1,
+    "mood": 8.3,
+    "body": 9.0,
+    "shape": 8.5,
+    "clean": 8.2
+   },
+   "heard": "heavy metal service cart rushing along a corridor",
+   "good": "excellent layered tray chatter",
+   "improve": "even out wheel rhythm for looping"
+  },
+  "heard": {
+   "on": "2027-01-03",
+   "stamp": "d6529fcb869d",
+   "marks": {
+    "recognise": 9.5,
+    "loud": 8.5,
+    "real": 8.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
+ },
+ "LtWinch": {
+  "kind": "sound",
+  "brief": "somebody cranks the big old winch of a castle: the ratchet clacks tooth after tooth and the rope creaks under the load, 2 s",
+  "words": "a big old hand winch with a clacking ratchet",
+  "kin": [
+   "a clock ticking",
+   "a door creaking",
+   "a chain rattling",
+   "a small metal click"
+  ],
+  "like": "WrenchTurn",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-03",
+   "listened": true,
+   "redo": "",
+   "stamp": "7f7092fbeb6f",
+   "mark": 7.9,
+   "marks": {
+    "recognise": 7.8,
+    "mood": 8.0,
+    "body": 8.2,
+    "shape": 7.8,
+    "clean": 7.7
+   },
+   "heard": "heavy gear mechanism rattling as it turns",
+   "good": "substantial mechanical rhythm",
+   "improve": "clearer ratchet teeth, audible rope tension"
+  },
+  "heard": {
+   "on": "2027-01-03",
+   "stamp": "7f7092fbeb6f",
+   "marks": {
+    "recognise": 3,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like an electric guitar 100%, not like a big old hand winch with a clacking ratchet"
+   ]
+  },
+  "limit": {
+   "stamp": "7f7092fbeb6f",
+   "tries": 7,
+   "stopped": true,
+   "on": "2027-01-03"
+  }
+ },
  "Lunchbox": {
   "kind": "sound",
   "brief": "a metal lunch box snapping shut",
@@ -17934,6 +18799,89 @@
    "faults": [
     "sounds like slime squishing 95%, not like thick paper being ripped"
    ]
+  }
+ },
+ "OtSnuff": {
+  "kind": "sound",
+  "brief": "a big flame is blown out like the candle of a giant: one strong puff of breath, the fire flutters and is gone, a thin hiss of smoke is left, 1 s",
+  "words": "a big flame being blown out with a puff",
+  "kin": [
+   "a flamethrower",
+   "a whoosh",
+   "wind blowing",
+   "steam hissing",
+   "fire crackling"
+  ],
+  "like": "OtRip",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-03",
+   "listened": true,
+   "redo": "",
+   "stamp": "1d5c01e8a0c5",
+   "mark": 8.2,
+   "marks": {
+    "recognise": 7.6,
+    "mood": 8.0,
+    "body": 8.1,
+    "shape": 8.7,
+    "clean": 8.5
+   },
+   "heard": "forceful air blast followed by escaping steam",
+   "good": "punchy puff and distinct hiss",
+   "improve": "add brief dying flame flutter"
+  },
+  "heard": {
+   "on": "2027-01-03",
+   "stamp": "1d5c01e8a0c5",
+   "marks": {
+    "recognise": 8,
+    "loud": 8.5,
+    "real": 9.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
+ },
+ "OtSurge": {
+  "kind": "sound",
+  "brief": "a big flame of overtime jumps up to the next level: a deep whoomp of fire that flares and roars for a moment and settles, 1.1 s. Powerful, used twice, the second time a little higher",
+  "words": "a big flame flaring up with a deep whoomp",
+  "kin": [
+   "fire crackling",
+   "a flamethrower",
+   "a whoosh",
+   "an explosion"
+  ],
+  "like": "FireLight",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-03",
+   "listened": true,
+   "redo": "",
+   "stamp": "84aba8262827",
+   "mark": 8.7,
+   "marks": {
+    "recognise": 8.8,
+    "mood": 8.8,
+    "body": 9.0,
+    "shape": 8.5,
+    "clean": 8.2
+   },
+   "heard": "explosive fireball bursting into a short roar",
+   "good": "powerful ignition and textured flare",
+   "improve": "soften explosive attack, extend settling crackle"
+  },
+  "heard": {
+   "on": "2027-01-03",
+   "stamp": "84aba8262827",
+   "marks": {
+    "recognise": 9,
+    "loud": 8.5,
+    "real": 9.5,
+    "clean": 9.5
+   },
+   "faults": []
   }
  },
  "OtTick": {

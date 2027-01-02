@@ -29,7 +29,7 @@ Update the section below before stopping and after each milestone, since a limit
 | 23 and 28, houses and stairs | Every place tested without Studio. Monsters follow people upstairs, two at once at most, tall ones wait outside. **Houses are no longer safe** from monsters of a person's size. Their searches pause and are shared out over several steps of the server |
 | 26, looks and decorations | 40 looks and ten decorations built and seen in Studio by one player |
 | 27, modes | Quick shift and Monster shift tried with one player. Story: all ten chapters built and played by one player, not rated. They are private |
-| Sounds | Packs 13 and 14 are uploaded and booked. None failed, 76 are used at their limit |
+| Sounds | Packs 13 and 14 are uploaded and booked. Packs 15 to 18 wait for the upload by Thac. Pack18 holds 20 sounds for [what loot does](../plans/LOOT.md#the-sounds-of-the-habits) and OtSurge and OtSnuff for Overtime, book it with assets/.local/SoundRound_2027-01-03b/book18.py. None failed, 154 are used at their limit |
 
 **Held back outside Studio:** zoo, cruise ship, their twelve items and the ten huge monsters. `Unfinished.luau` and `scripts/publish/waiting.py` hold them until their models are uploaded.
 

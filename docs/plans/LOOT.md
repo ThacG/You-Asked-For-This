@@ -48,6 +48,10 @@ The first round did the epic piece of each place, the second one the other four 
 - Loot that takes health, or that wakes monsters for good: that would punish whoever does not know it yet.
 - The mythic piece of each place and the lost collar stud of the hotel. 30 of 174 things of places stay plain.
 
-## New sounds worth having
+## The sounds of the habits
 
-Everything uses sounds that are already in the game. These moments would deserve their own: the stapler hopping after you, the trolley of the prison rattling along (a loop), the parachute opening, the cash register, the applause machine, the lava lamp bubbling, a tin and a pineapple rolling, the curling stone with the fish, the winch, the camel spitting, the hug of the plush, the sign being put up.
+20 habits have a sound of their own (3 January 2027): the stapler hopping (LtHop), the trolley of the prison rattling, one rattle running into the next (LtTrolley), the parachute opening, once for each fall (LtChute), the cash register (LtTill), the applause machine (LtApplause), the lava lamp bubbling quietly every seven seconds (LtLava), the tin and the pineapple rolling (LtTin, LtPine), the curling stone (LtCurl), the winch (LtWinch), the camel spitting (LtCamel), the plush being hugged (LtHug), the sign put up (LtSign), the gong of the mansion and that of the ship (LtGongHouse, LtGongShip), the peacock (LtPeacock), the canary (LtCanary), the tape (LtTape), the chalk (LtChalk) and the little organ (LtOrgan).
+
+13 passed with 8.1 to 9.0. Seven are at their limit and used with their real mark: LtPine, LtCamel, LtWinch and LtPeacock 7.9, LtChalk 7.8, LtCurl and LtSign 7.5. They are in Pack18.ogg together with OtSurge and OtSnuff. Until Thac has uploaded it, the published sounds named in `Art.luau` stand in for them.
+
+Silent on purpose: what only shines or smells, whatever rests, hides or hushes, and the ball of the station, which slows a fall without a sound. The gong of the airport is the one that the game already had, and the stone of the volcano hops with StoneFall.
