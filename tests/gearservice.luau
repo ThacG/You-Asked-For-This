@@ -901,6 +901,10 @@ return function(theatre: any, Gear: any): string
 	move(ann, 0, 24)
 	use(ann, "Item2", V.new(0, 3, 0))
 	check("never towards the door", (last(ann, "No") or {}).why == "GearHome")
+	move(ann, 0, 50)
+	here.now += 1
+	use(ann, "Item2", V.new(0, 3, 99))
+	check("and a refused swing costs nothing", last(ann, "Cast") ~= nil and ann:GetAttribute("ItemLeft2") == Gear.grade("LetterOpener", 2).uses - 1)
 	boss()
 	move(ann, 0, 50)
 	use(ann, "Item2", V.new(0, 3, 0))

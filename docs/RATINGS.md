@@ -25,7 +25,7 @@ Everything in the game with its rating, worst first. Written by `scripts/quality
 | [Film](#film) | 1 | 8.0 | 1 | 0 | 0 |
 | [Sounds](#sounds) | 525 | 8.2 | 460 | 0 | 0 |
 | [Music](#music) | 27 | 8.0 | 26 | 0 | 0 |
-| [Concept art](#concept-art) | 216 | 9.0 | 216 | 0 | 0 |
+| [Concept art](#concept-art) | 218 | 9.0 | 218 | 0 | 0 |
 
 ## Make these again first
 
@@ -1712,6 +1712,7 @@ Pictures from before the gate are not listed. Every new one is rated before anyt
 | **9.3** | [Beach Models 2](../assets/previews/Concept_Beach_Models2.png) |  | gate |
 | **9.3** | [Effect Gear Boss A](../assets/previews/Concept_Effect_GearBoss_A.png) | The wind comes out of the monster instead of a seam, and nothing shows that he is about to burst but the plug | gate |
 | **9.3** | [Effect Gear Fan A](../assets/previews/Concept_Effect_GearFan_A.png) | The wind lines end in curls that are all alike | gate |
+| **9.3** | [Gear Opener](../assets/previews/Concept_Gear_Opener.png) | The lining of the envelope is beige, violet in the key picture | gate |
 | **9.3** | [Hotel A](../assets/previews/Concept_Hotel_A.png) | The revolving door is seen from above and hides how it is entered. Take the door from the model sheet. The dial's marks must stay without digits | gate |
 | **9.3** | [Hotel Models 1](../assets/previews/Concept_Hotel_Models1.png) | The quilt hangs to the floor, so nobody sees that there is room under the bed. Lift it on both long sides | gate |
 | **9.3** | [Items Zoo Cruise](../assets/previews/Concept_Items_ZooCruise.png) | the ship in the bottle is fine work that has to be simplified | gate |
@@ -1721,6 +1722,7 @@ Pictures from before the gate are not listed. Every new one is rated before anyt
 | **9.4** | [Arctic Models 1](../assets/previews/Concept_Arctic_Models1.png) | the mammoth fills its block, so the ice needs a clear part of its own in the game | gate |
 | **9.4** | [Circus A](../assets/previews/Concept_Circus_A.png) | The tent is one big landmark, its cloth needs a baked picture and not single folds | gate |
 | **9.4** | [Cruise Models 1](../assets/previews/Concept_Cruise_Models1.png) | funnel stands upright and short; engine lower than on the place picture | gate |
+| **9.4** | [Gear Boss](../assets/previews/Concept_Gear_Boss.png) | The belly nearly hides the legs, so his height has to come from the head and body | gate |
 | **9.4** | [Loading Desert](../assets/previews/Concept_Loading_Desert.jpg) |  | gate |
 | **9.4** | [Monsters 4 A](../assets/previews/Concept_Monsters4_A.png) | long fur of capybara and tiger has to become painted colour and a few clumps, and the snowman's brows look a little fierce | gate |
 | **9.4** | [Targets 3 A](../assets/previews/Concept_Targets3_A.png) | The piano has both wheels and feet. It keeps the wheels and loses its shoes | gate |
