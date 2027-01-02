@@ -46,6 +46,12 @@ return function(maze: any, theatre: any): string
 					end
 				end
 			end
+			for _, name in { "ShipDoorPost", "ShipDoorBeam", "ShipGlobeLamp", "ShipLampArm", "ShipPartyLitter", "ShipDeckLitter", "Feed" } do
+				local part = here.make("Part", name, set)
+				part.Size, part.CanCollide = V.one, false
+				part:SetAttribute("Centre", V.new(0, 0, 0))
+				part:SetAttribute("Surface", if name == "ShipGlobeLamp" then "Glow_warm" else "Body")
+			end
 		end
 		local map = Rooms.Build(here.CFrame.new(0, 10, 0), seed, if flat then { flat = true } else nil, "Cruise")
 		built += 1
@@ -219,6 +225,50 @@ return function(maze: any, theatre: any): string
 					check("nothing in front of the capsule", not hit(x, y, z), `{hit(x, y, z) and hit(x, y, z).name}`)
 				end
 			end
+		end
+		if dressed then -- the frames of the openings, the lamps and the litter of the ship, all the right way round
+			local found: { [string]: { any } } = {}
+			for _, part in map.folder:GetDescendants() do
+				if part:IsA("BasePart") then
+					found[part.Name] = found[part.Name] or {}
+					table.insert(found[part.Name], part)
+				end
+			end
+			local wide = 0
+			for _, link in map.plan.links do
+				wide += if link.kind == "Wide" then 1 else 0
+			end
+			check("a frame round every wide opening", wide > 0 and #(found.ShipDoorBeam or {}) == wide and #(found.ShipDoorPost or {}) == wide * 2 and not found.Post)
+			for _, post in found.ShipDoorPost or {} do
+				local near = math.huge
+				for _, beam in found.ShipDoorBeam or {} do
+					local way = beam.Position - post.Position
+					if math.abs(way.Y) < 14 and math.abs(way.Y) > 11 and V.new(way.X, 0, way.Z).Magnitude < 14 then
+						near = math.min(near, (V.new(way.X, 0, way.Z).Unit - post.CFrame.RightVector).Magnitude)
+					end
+				end
+				check("the post of an opening looks into it", near < 0.05)
+			end
+			check("four lamps on the wall of the gallery", #(found.ShipLampArm or {}) == 4)
+			local heart = V.new(-net.hall.x, 0, net.hall.z)
+			for _, arm in found.ShipLampArm or {} do
+				local way = heart - arm.Position
+				check("they look into the ballroom", -arm.CFrame.LookVector:Dot(way) > 38)
+			end
+			local hung = 0
+			for _, lamp in found.Lamp or {} do
+				hung += if lamp:FindFirstChildOfClass("PointLight") and math.abs(lamp.Position.X - heart.X) < 41 and math.abs(lamp.Position.Z - heart.Z) < 41 and lamp.Size.Y == 1 then 1 else 0
+			end
+			check("eight lamps shine in the ballroom", hung >= 8, `{hung}`)
+			for _, one in found.Feed or {} do
+				check("the sack of corn is only in the hold", one.Position.Y < 5)
+			end
+			for _, name in { "ShipPartyLitter", "ShipDeckLitter" } do
+				for _, one in found[name] or {} do
+					check("the party was not in the hold", one.Position.Y > 5)
+				end
+			end
+			check("the ship has its own litter", #(found.ShipPartyLitter or {}) + #(found.ShipDeckLitter or {}) > 0)
 		end
 		if dressed then -- what moves is there, and the blocks that only stop people are not seen
 			local seen: { [string]: number } = {}

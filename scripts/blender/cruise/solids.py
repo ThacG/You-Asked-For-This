@@ -45,14 +45,21 @@ EngineCrank 9.4 1.8 4.7 1500 Light Metal 8C8680 220 456 290 548 0
 PumpHandle 9 2 4 800 Light Wood 7A3B22 618 380 768 490 0
 SafeDoor 12 2.4 6.2 1500 Light Metal 3E4A57 1120 412 1250 532 -12
 DomeLid 2.7 2.7 2 500 Light Metal DDE3E8 1068 574 1256 690 0
+ShipDoorPost 8.2 2.2 13 1500 Firm Wood DECDAA 555 470 665 700 20
+ShipDoorBeam 28 2.2 1.6 1500 Firm Wood DECDAA 620 455 1240 510 0
+ShipGlobeLamp 2.9 2.9 3 1500 Light Metal C99B3A 410 185 460 240 0
+ShipLampArm 1.6 6.4 1.8 800 Light Metal C99B3A 740 190 830 300 40
+ShipPartyLitter 5 5 1 2500 Light Cloth F7F4EA 300 360 440 440 20
+ShipDeckLitter 5 5 1 2500 Light Cloth F7F4EA 300 360 440 440 20
 """
-FROM_A = ("ShipColumn", "DumbWaiter", "SunPool")            # on no sheet, so after the picture of the whole ship
+LOOKS = ("ShipDoorPost", "ShipDoorBeam", "ShipGlobeLamp", "ShipLampArm", "ShipPartyLitter", "ShipDeckLitter")  # ShipHall puts them up, and nobody runs into them
+FROM_A = ("ShipColumn", "DumbWaiter", "SunPool", *LOOKS)            # on no sheet, so after the picture of the whole ship
 HEROES = ("ShipStairs", "ShipChandelier", "ShipWheel", "ShipSafe")
 # the parts with a life of their own, in Studio axes: name, x, y, z
 MOVING = {"BuffetTable": [("BuffetJelly", -9, 4, 0)], "ShowStage": [("StageDrums", 0, 2, -3), ("StageSax", 8, 2, 0), ("StageBass", -8, 2, 0)],
           "ShipBridge": [("ShipWheel", 0, 5.4, 2.8), ("ShipLever", 6, 4, 1.6), ("ShipLever", -6, 4, 1.6)], "ShipCabinDoor": [("CabinLeaf", -2.6, 0, .5)],
           "PortholePanel": [("PortholeGlass", 0, 4.6, .3)], "ShipEngine": [("EnginePiston", -8, 14, 0), ("EnginePiston", 0, 14, 0), ("EnginePiston", 8, 14, 0), ("EngineCrank", 0, 5, 6.6)],
-          "ShipPump": [("PumpHandle", 0, 5, 0)], "ShipSafe": [("SafeDoor", -2.8, 1, 3)], "SilverDome": [("DomeLid", 0, .4, 0)]}
+          "ShipPump": [("PumpHandle", 0, 5, 0)], "ShipSafe": [("SafeDoor", -2.8, 1, 3)], "SilverDome": [("DomeLid", 0, .4, 0)], "ShipLampArm": [("ShipGlobeLamp", 0, -.06, 2.7)]}
 TALL = {"ShipStairs": 4.9}                                 # the rails on the last steps reach over the floor of the gallery they lead to. FREE keeps the sides strict
 PARTS = {m[0] for list_ in MOVING.values() for m in list_}
 
@@ -115,11 +122,11 @@ made, book = {}, {}
 for line in rows.strip().splitlines():
     n, w, d, h, most, weight, material, colour, *px, turn = line.split()
     w, d, h = float(w), float(d), float(h)
-    made[n] = dict(size=[w, d, h], solid=[] if n in PARTS else [[round(v, 2) for v in b] for b in BOX.get(n, [[0, 0, h / 2, w, d, h]])], weight=weight, material=material, colour=colour, hides=False)
+    made[n] = dict(size=[w, d, h], solid=[] if n in PARTS or n in LOOKS else [[round(v, 2) for v in b] for b in BOX.get(n, [[0, 0, h / 2, w, d, h]])], weight=weight, material=material, colour=colour, hides=False)
     if n in MOVING:
         made[n]["moving"] = [dict(name=m, at=[x, -z, y], turn=0) for m, x, y, z in MOVING[n]]
     book[n] = {"class": "hero" if n in HEROES else "normal", "most": int(most), "px": [int(v) for v in px], "turn": int(turn), **({"over": TALL[n]} if n in TALL else {}), **({"picture": WIDE} if n in FROM_A else {}),
-               **({"hangs": True, "swims": True} if n in PARTS or n == "ShipChandelier" else {})}
+               **({"hangs": True, "swims": True} if n in PARTS or n in ("ShipChandelier", "ShipLampArm") else {}), **({"hangs": True} if "Litter" in n else {})}
 if __name__ == "__main__":
     (HERE / "cruise.json").write_text(json.dumps(made, indent=1) + "\n", encoding="utf-8")
     (HERE / "sheet.json").write_text(json.dumps({"picture": SHEET, "pixels": {SHEET: [1280, 720], WIDE: [1280, 720]}, "models": book}, indent=1) + "\n", encoding="utf-8")

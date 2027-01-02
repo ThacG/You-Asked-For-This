@@ -248,8 +248,15 @@ function ZooBuild.build(parent: Folder, threshold: CFrame, feet: number, plan: a
 				end
 				return on
 			end
-			local on = block(home, "Hatch", Vector3.new(4, 1, 2), cf * CFrame.new(0, 1.4, -0.2), IRON, LOOSE) -- a trough in front of the wall, with the colour of what goes into it
-			block(home, "HatchFood", Vector3.new(3.4, 0.3, 1.4), cf * CFrame.new(0, 1.95, -0.2), Color3.fromHex(FOOD[Zoo.Likes[park.yards[one.yard].kind]]), LOOSE)
+			-- a trough in front of the wall, with what goes into it
+			local food, ready = Zoo.Likes[park.yards[one.yard].kind], ShopDress.Has("ZooTrough")
+			local on = block(home, "Hatch", Vector3.new(4, 1, 2), cf * CFrame.new(0, 1.4, -0.2), IRON, if ready then HIDDEN else LOOSE)
+			if ready then
+				show(home, "ZooTrough", cf * CFrame.new(0, 0, 0.25))
+				show(home, "Trough" .. food, cf * CFrame.new(0, 0, 0.25))
+			else
+				block(home, "HatchFood", Vector3.new(3.4, 0.3, 1.4), cf * CFrame.new(0, 1.95, -0.2), Color3.fromHex(FOOD[food]), LOOSE)
+			end
 			return on
 		end,
 	}

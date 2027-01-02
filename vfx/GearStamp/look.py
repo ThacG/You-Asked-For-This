@@ -155,8 +155,9 @@ class Shot:
         self.triangle(p[[0, 1, 2]], uv[[0, 1, 2]], normal, *rest, **more)
         self.triangle(p[[0, 2, 3]], uv[[0, 2, 3]], normal, *rest, **more)
 
-    # corners of each face, seen from outside: top left, top right, bottom right, bottom left, as Roblox lays a Decal on them
-    FACES = {"Top": ([(-1, 1, -1), (1, 1, -1), (1, 1, 1), (-1, 1, 1)], (0, 1, 0)), "Bottom": ([(1, -1, -1), (-1, -1, -1), (-1, -1, 1), (1, -1, 1)], (0, -1, 0)),
+    # corners of each face, seen from outside: top left, top right, bottom right, bottom left, as Roblox lays a Decal on them.
+    # On a top side the upper edge of a picture is at +Z, measured in Studio. The bottom side has not been measured.
+    FACES = {"Top": ([(1, 1, 1), (-1, 1, 1), (-1, 1, -1), (1, 1, -1)], (0, 1, 0)), "Bottom": ([(1, -1, -1), (-1, -1, -1), (-1, -1, 1), (1, -1, 1)], (0, -1, 0)),
              "Front": ([(1, 1, -1), (-1, 1, -1), (-1, -1, -1), (1, -1, -1)], (0, 0, -1)), "Back": ([(-1, 1, 1), (1, 1, 1), (1, -1, 1), (-1, -1, 1)], (0, 0, 1)),
              "Right": ([(1, 1, 1), (1, 1, -1), (1, -1, -1), (1, -1, 1)], (1, 0, 0)), "Left": ([(-1, 1, -1), (-1, 1, 1), (-1, -1, 1), (-1, -1, -1)], (-1, 0, 0))}
 

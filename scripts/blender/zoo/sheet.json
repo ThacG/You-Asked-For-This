@@ -379,6 +379,60 @@
    ],
    "turn": 20,
    "picture": "Concept_Zoo_A.png"
+  },
+  "ZooTrough": {
+   "class": "normal",
+   "most": 1500,
+   "px": [
+    1100,
+    112,
+    1170,
+    160
+   ],
+   "turn": 30,
+   "picture": "Concept_Zoo_A.png"
+  },
+  "TroughFruit": {
+   "class": "normal",
+   "most": 1800,
+   "px": [
+    1040,
+    88,
+    1110,
+    140
+   ],
+   "turn": 30,
+   "picture": "Concept_Zoo_A.png",
+   "hangs": true,
+   "swims": false
+  },
+  "TroughFish": {
+   "class": "normal",
+   "most": 2200,
+   "px": [
+    1100,
+    112,
+    1170,
+    160
+   ],
+   "turn": 30,
+   "picture": "Concept_Zoo_A.png",
+   "hangs": true,
+   "swims": false
+  },
+  "TroughLeaves": {
+   "class": "normal",
+   "most": 1800,
+   "px": [
+    1050,
+    84,
+    1092,
+    110
+   ],
+   "turn": 30,
+   "picture": "Concept_Zoo_A.png",
+   "hangs": true,
+   "swims": false
   }
  }
 }

@@ -372,7 +372,7 @@ local function start(name: string, given: { at: Vector3, face: Vector3, from: nu
 					strip.part:SetAttribute("Normal", if hit then hit.Normal else UP)
 				end
 				local normal = strip.part:GetAttribute("Normal") :: Vector3
-				strip.part.CFrame = lying(strip.part:GetAttribute("At") :: Vector3 + normal * (0.035 + 0.003 * i), normal, face) * CF(0, 0, strip.long / 2 - shown / 2)
+				strip.part.CFrame = lying(strip.part:GetAttribute("At") :: Vector3 + normal * (0.035 + 0.003 * i), normal, face) * CF(0, 0, strip.long / 2 - shown / 2) * A(0, math.pi, 0) -- on a top side the upper edge of a picture is at +Z
 				strip.art.StudsPerTileU, strip.art.StudsPerTileV = broad, long
 				strip.art.OffsetStudsV = long - strip.from - shown
 				strip.art.Transparency = 1 - 0.9 * leftover * (1 - soft(span(s, 1, FADES - 0.1)))

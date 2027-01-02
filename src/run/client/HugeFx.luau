@@ -96,7 +96,7 @@ function HugeFx.soil(at: Vector3): Soil
 	end
 	return {
 		top = top, material = if material == Enum.Material.Glass then Enum.Material.SmoothPlastic elseif material == Enum.Material.Sand or material == Enum.Material.Sandstone then Enum.Material.Concrete else material, pictures = pictures,
-		light = mid:Lerp(if sand then Color3.fromHex("FFDFA0") else CREAM, if sand then 0.5 else 0.38), mid = mid, dark = dark, dust = mid:Lerp(CREAM, if sand then 0.58 else 0.42), loose = Enum.Material.SmoothPlastic, runs = sand,
+		light = mid:Lerp(if sand then Color3.fromHex("FFDFA0") else CREAM, if sand then 0.5 else 0.38), mid = mid, dark = dark, dust = mid:Lerp(CREAM, if not sand then 0.34 elseif bright > 0.6 then 0.58 else 0.3), loose = Enum.Material.SmoothPlastic, runs = sand and bright > 0.6, -- the brown earth of a field is no sand
 	}
 end
 

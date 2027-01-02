@@ -27,6 +27,6 @@ An item of the [effect plan](../../docs/plans/ABILITY_EFFECTS.md), in the style 
 
 **Ends early.** Whoever goes down before the swing does not swing. What flies already flies on. A new contract takes everything away.
 
-**Sounds.** LoDraw 0, silence from 0.23, LoSwing 0.35, LoClick 0.82, LoSlide 0.85, LoCrash 1.27.
+**Sounds.** LoDraw 0 (0.23 long), silence from 0.23, LoSwing 0.35, LoClick 0.82, LoSlide 0.85, LoCrash 1.27.
 
 **Looking at it without Studio.** `lune run vfx/GearStamp/film opener out.json`, as for the [glue](../GearGlue/BRIEF.md). The same with opener-picture, opener-own and opener-walls, and with the words calm and shop.

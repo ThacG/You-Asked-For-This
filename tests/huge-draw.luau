@@ -123,7 +123,7 @@ return function(T: any)
 		for _, place in { "Desert", "Backrooms" } do
 			local it = T.stage(id, place)
 			local here, name = it.here, `{id} {place}`
-			local client, sounds, tripped, knocks = "src/run/client/", {}, {}, 0
+			local client, sounds, tripped, knocks, fell, loud = "src/run/client/", {}, {}, 0, {}, {}
 			for file, api in {
 				["Fx.luau"] = { Step = function() end, Roar = function() end, Chips = function() end },
 				["Ui.luau"] = { calm = function()
@@ -138,6 +138,10 @@ return function(T: any)
 						table.insert(tripped, here.now)
 					elseif sound == "SurpriseCrash" and volume < 0.3 then
 						knocks += 1
+					elseif sound == "PeakFall" then
+						table.insert(fell, here.now)
+					elseif sound == "SurpriseCrash" or sound == "HouseSit" then
+						table.insert(loud, here.now)
 					end
 				end },
 				["Controllers/MoodController.luau"] = { Thump = function() end },
@@ -161,7 +165,7 @@ return function(T: any)
 			end)
 			local Controller = here.load(client .. "Controllers/HugeController.luau")
 			Controller.Start()
-			local falls = id == "Centipede" and place == "Desert"
+			local falls = (id == "Centipede" or id == "WalkingVolcano") and place == "Desert"
 			if falls then
 				here.stand(client .. "State.luau", { on = function() end, Notice = { OnClientEvent = here.signal() } })
 				here.workspace.ChildRemoved = here.signal()
@@ -232,7 +236,14 @@ return function(T: any)
 			for _, sound in if place == "Desert" and HEARD[id] then string.split(HEARD[id], " ") else {} do
 				T.check(`{name}: nobody heard {sound}`, sounds[sound])
 			end
-			if falls then -- up to eight rings land at the same moment
+			if id == "WalkingVolcano" and falls then
+				T.check(`{name}: it falls over and its own sitting down is still heard`, #fell > 0 and #loud > 0)
+				for _, at in fell do
+					for _, other in loud do
+						T.check(`{name}: something loud at {other} beside the fall at {at}`, math.abs(other - at) > 0.6)
+					end
+				end
+			elseif falls then -- up to eight rings land at the same moment
 				T.check(`{name}: the fall is heard {#tripped} times, with {knocks} quiet knocks`, #tripped > 0 and knocks >= #tripped)
 				for i = 2, #tripped do
 					T.check(`{name}: two falls at {tripped[i]}`, tripped[i] - tripped[i - 1] > 5)

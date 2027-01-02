@@ -22,6 +22,7 @@ export type Strike = {
 	w: number?, d: number?, -- Blaze: the furniture that burns
 	toX: number?, toZ: number?, -- Beam: where it ends
 	lasts: number?,
+	hush: boolean?, -- its own body is heard there, so the landing is quiet
 }
 type Point = { x: number, z: number }
 export type Mind = {

@@ -186,7 +186,15 @@ return function(theatre: any, base: any): string
 	for i = 1, 4 do
 		crew[i] = join(10 + i, `Crew{i}`, at(map, high.x + i * 0.3, high.z, high.up))
 	end
-	Creatures.Load(map, 1, 6, {}, { id = "Zombie", form = "Whole", scale = 1, size = "Usual" }, "Chicken", 1)
+	local jitter, ticks = Random.new(1), 0 -- a server that is sometimes slow, and the same way every time
+	here.load("src/run/server/Turns.luau").clock = function(): number
+		ticks += jitter:NextNumber() ^ 6 * 0.0015
+		return ticks
+	end
+	Creatures.Load(map, 1, 6, { double = true }, { id = "Zombie", form = "Whole", scale = 1, size = "Usual" }, "Chicken", 1)
+	for i = 1, 3 do
+		Creatures.Bring({ id = "Gorilla", form = "Whole", scale = 1, size = "Usual" }, 90 * i, true)
+	end
 	Creatures.Open()
 	all = minds()
 	near(all, 50)
@@ -219,8 +227,8 @@ return function(theatre: any, base: any): string
 		end
 		return false
 	end)
-	check(`each of {real} gets its turn, the longest wait was {slowest} steps`, real > 3 and slowest <= 12)
-	print(`{#all} zombies and four people on a roof: {math.round(spent / steps * 1e6)} us a step, {math.round(longest * 1e4) / 10} ms at most, {#hits} hits`)
+	check(`each of {real} gets its turn, the longest wait was {slowest} steps`, real > 12 and slowest <= 300)
+	print(`{#all} hunters and four people on a roof: {math.round(spent / steps * 1e6)} us a step, {math.round(longest * 1e4) / 10} ms at most, {#hits} hits`)
 	Creatures.Unload()
 	return `{checks - #failed} passed, {#failed} failed\n{table.concat(failed, "\n")}`
 end

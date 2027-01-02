@@ -303,7 +303,7 @@ local function sneeze(now: any, lands: number)
 		for k, when in { 0.4, 0.55, 0.7 } do -- what is left of it rolls on
 			GearFx.beat(cast, t, when, "Roll" .. k, function()
 				if not GearFx.far(at) and not mine then
-					GearFx.throw(GearFx.spot(cast, CFrame.lookAlong(at + out * (16 + k * 11) * scale, out)), "HugeCloud", 3, cloud((11 + k * 3) * scale, CREAM, 30, 1.7))
+					GearFx.throw(GearFx.spot(cast, CFrame.lookAlong(at + out * (16 + k * 11) * scale, out)), "HugeCloud", 3, cloud((9 + k * 2) * scale, CREAM, 24, 1.7))
 				end
 			end)
 		end

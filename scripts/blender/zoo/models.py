@@ -10,7 +10,7 @@ HERE = Path(__file__).resolve().parent                     # the kits bring thei
 sys.path.insert(0, str(HERE))
 
 MODELS = {}
-for group in ('animals', 'stones', 'iron', 'huts', 'train', 'small'):
+for group in ('animals', 'stones', 'iron', 'huts', 'train', 'small', 'troughs'):
     if (HERE / f'{group}.py').exists():
         MODELS.update(importlib.import_module(group).MODELS)
 

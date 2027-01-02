@@ -161,7 +161,7 @@ local function daze(mind: Mind, now: number)
 	mind.turned, mind.eye, mind.bearing = 0, nil, nil
 	local at = front(mind)
 	if Common.clear(at.x, at.z, if mind.side then 8 else RULES.bottom) then
-		table.insert(mind.strikes, { kind = "Sit", x = at.x, z = at.z, radius = if mind.side then 8 else RULES.bottom, lands = now + RULES.daze, hurts = WalkingVolcano.Hurts.Sit, why = "PeakSat" })
+		table.insert(mind.strikes, { kind = "Sit", x = at.x, z = at.z, radius = if mind.side then 8 else RULES.bottom, lands = now + RULES.daze, hurts = WalkingVolcano.Hurts.Sit, why = "PeakSat", hush = true })
 	end
 end
 

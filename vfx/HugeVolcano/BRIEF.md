@@ -30,7 +30,7 @@ Huge monster 9. Picture: assets/previews/Concept_Effect_HugeVolcano_A.png. The m
 
 **Ends early.** Everything is a cast of GearFx and ends with the contract. HugeFxVolcano.gone takes the rest when it leaves. Whoever comes late sees the lakes steam, the stars or the snoring, and not what is over.
 
-**Sounds it lines up with.** PeakStep at Step 0, PeakBurp at Burp -1.5, PeakSplat at Burp 0, PeakHeave at Belly -2.6, PeakHic with each of the six hiccups, a little higher every time, PeakSpew at Belly 0, PeakFall at Fall 0, PeakSteam when a lake is cold, HouseSit at Sit 0 and Fall 0, PeakDizzy at Fall -2.2, PeakSnore with every curl, PeakRumble at the wall.
+**Sounds it lines up with.** PeakStep at Step 0, PeakBurp at Burp -1.5, PeakSplat at Burp 0, PeakHeave at Belly -2.6, PeakHic with each of the six hiccups, a little higher every time, PeakSpew at Belly 0, PeakFall at Fall 0, PeakSteam when a lake is cold, HouseSit at Sit 0 (at Fall 0 only PeakFall is loud, over a quiet SurpriseCrash), PeakDizzy at Fall -2.2, PeakSnore with every curl, PeakRumble at the wall.
 
 **Budget.** At once: a step 21 parts, 21 particles. Two burps 3 parts, 18 particles, 2 beams, 2 signs. The eruption with six globs in the air and the thump after it 55 parts, 63 particles, 11 beams, 7 signs, 1 light. The fall 62 parts, 34 particles, 3 beams, 4 signs. Sleeping 1 part, 2 particles. Less motion: eruption 44 and 34, fall 50 and 26. One light, 58 studs, for 1.9 s.
 

@@ -209,9 +209,13 @@ return function(run: any, _: any, Field: any, theatre: any): string
 		return nil
 	end
 	here.stand(base .. "Services/StorageService.luau", storage)
-	here.stand(base .. "Maps/ShopDress.luau", { Has = function()
-		return false
-	end, Put = function() end })
+	local troughs: { [string]: any } = {} -- the only models that are there, and where each was put
+	here.stand(base .. "Maps/ShopDress.luau", { Has = function(name: string)
+		return string.find(name, "Trough") ~= nil
+	end, Put = function(_, name: string, at: any)
+		troughs[name] = troughs[name] or {}
+		table.insert(troughs[name], at)
+	end })
 	local plan = land.plan(7)
 	local park = plan.zoo
 	local function place(at: any): any
@@ -362,12 +366,27 @@ return function(run: any, _: any, Field: any, theatre: any): string
 		table.clear(carried)
 		table.clear(dunked)
 		table.clear(stuck)
+		table.clear(troughs)
 		local folder = here.make("Folder", "ContractMap")
 		local made = ZooBuild.build(here.make("Folder", "Zoo", folder), CF.new(0, 0, 0), -0.1, plan, place, block)
 		local spots = {}
 		for i, one in Gadgets.place("Zoo", plan, land, 7) do
 			spots[i] = { at = one, part = made.gadget(one, i), stand = CF.new(-one.x - one.outX * 3, 0, one.z + one.outZ * 3), prompt = here.make("ProximityPrompt", "Gadget"), readyAt = 0 }
 		end
+		local fed = 0
+		for _, one in spots do
+			if one.at.kind == "ZooFeeder" then
+				fed += 1
+				local trough = (troughs.ZooTrough or {})[fed]
+				check("a trough stands at every feeding place, its back to the wall", trough and (trough.Position - V.new(-one.at.x, trough.Position.Y, one.at.z)).Magnitude < 0.3 and trough.LookVector:Dot(V.new(one.at.outX, 0, -one.at.outZ)) > 0.99)
+			end
+		end
+		local heaps = 0
+		for food, count in { Fruit = 3, Fish = 3, Leaves = 1 } do
+			heaps += #(troughs["Trough" .. food] or {})
+			check("and holds what they like", #(troughs["Trough" .. food] or {}) == count, food)
+		end
+		check("one heap in each", fed > 0 and heaps % fed == 0)
 		local treasure = if round == 1 then storage.Spawn("ZooTreasure", 375, CF.new(-20, 0.5, 60)) else nil
 		now = { row = Places.List.Zoo, map = { plan = plan, folder = folder, place = place, zoo = made, layout = land, gate = made.gate }, spots = spots, gates = {}, random = Random.new(round), reward = 2, now = clock }
 		act.load(now)
