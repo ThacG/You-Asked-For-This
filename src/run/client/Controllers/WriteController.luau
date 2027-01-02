@@ -148,10 +148,10 @@ local function drawForm()
 			cell.blank, cell.base.Visible, cell.field.Text = blank, blank ~= nil, if blank and State.get("Mode") == "Training" then Training.Suggest[blank] else "" -- on the first day something stands there already
 			if blank then
 				cell.ask.Text = Blanks.Say[blank].ask
-				cell.base.Position = UDim2.fromOffset(if #list == 1 then 168 else 16 + (i - 1) % 2 * 306, 34 + math.floor((i - 1) / 2) * 70)
+				cell.base.Position = UDim2.fromOffset(if i == #list and i % 2 == 1 then 168 else 16 + (i - 1) % 2 * 306, 38 + math.floor((i - 1) / 2) * 78) -- one that is left over stands in the middle
 			end
 		end
-		local height = 34 + math.ceil(#list / 2) * 70 + 63
+		local height = 38 + math.ceil(#list / 2) * 78 + 63
 		form.Size = UDim2.fromOffset(660, height + 16);
 		(send.Parent :: Frame).Position = UDim2.fromOffset(176, height - 57)
 	end
