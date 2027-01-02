@@ -16,9 +16,11 @@ Flair.Steps = {
 } :: { [string]: { Bit } }
 
 Flair.Stride = 3.4 -- studs from one print to the next
-Flair.Side = 0.45 -- how far each foot is from the middle
+Flair.Side = 0.6 -- how far each foot is from the middle
+Flair.Scale = 1.6 -- how much bigger than the drawing above, so that it can be read from standing height
+Flair.Rim = 0.16 -- studs of a pale or dark edge around it, or brown would be lost on a brown floor
 Flair.Lasts = 4 -- seconds. Too short to find the way by it
-Flair.Most = 60 -- prints at once on a good computer, the oldest go first
+Flair.Most = 48 -- prints at once on a good computer, the oldest go first
 Flair.Reach = 90 -- studs from the camera
 
 -- count: bits, up and out: how fast they start, fall: how fast they come down again, lasts: seconds, size and shape of one of them.

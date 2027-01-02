@@ -17,6 +17,7 @@ type Print = { id: string, pieces: { BasePart }, born: number, faded: boolean }
 type Burst = { cheer: Flair.Cheer, bits: { BasePart }, at: Vector3, age: number, spin: number, owner: Player }
 type Walker = { last: Vector3?, left: boolean, cheered: number, links: { RBXScriptConnection } }
 
+local PALE, DARK = Color3.fromHex("FFF6E0"), Color3.fromHex("2B2430")
 local me = Players.LocalPlayer
 local folder: Folder? = nil
 local walkers: { [Player]: Walker } = {}
@@ -52,20 +53,28 @@ local function leave(id: string, color: string, at: CFrame)
 	if not pieces then
 		pieces = {}
 		for _, bit in Flair.Steps[id] do
-			local round = bit[6] == true
-			local part = piece(if round then Vector3.new(0.05, bit[3] :: number, bit[4] :: number) else Vector3.new(bit[3] :: number, 0.05, bit[4] :: number), Color3.fromHex(color))
-			if round then
-				(part :: Part).Shape = Enum.PartType.Cylinder
+			local round, wide, long = bit[6] == true, bit[3] :: number * Flair.Scale, bit[4] :: number * Flair.Scale
+			local ink = Color3.fromHex(color)
+			local light = ink.R * 0.3 + ink.G * 0.59 + ink.B * 0.11
+			for _, rim in { 0, Flair.Rim } do -- the print, then its edge
+				local part = piece(if round then Vector3.new(0.05, wide + rim, long + rim) else Vector3.new(wide + rim, 0.05, long + rim),
+					if rim == 0 then ink elseif light < 0.55 then PALE else DARK)
+				if round then
+					(part :: Part).Shape = Enum.PartType.Cylinder
+				end
+				table.insert(pieces, part)
 			end
-			table.insert(pieces, part)
 		end
 	end
 	for i, bit in Flair.Steps[id] do
-		local part = pieces[i]
-		part.Transparency = 0.15
-		-- A hair higher each, or pieces that overlap would flicker
-		part.CFrame = at * CFrame.new(bit[1] :: number, 0.02 + i * 0.004, -(bit[2] :: number)) * CFrame.Angles(0, -math.rad((bit[5] or 0) :: number), 0) * (if bit[6] == true then CFrame.Angles(0, 0, math.pi / 2) else CFrame.identity)
-		part.Parent = folder
+		for edge = 0, 1 do
+			local part = pieces[i * 2 - 1 + edge]
+			part.Transparency = 0
+			-- A hair higher each, the edges below all of them, or pieces that overlap would flicker
+			part.CFrame = at * CFrame.new(bit[1] :: number * Flair.Scale, (if edge == 1 then 0.005 else 0.045) + i * 0.004, -(bit[2] :: number) * Flair.Scale)
+				* CFrame.Angles(0, -math.rad((bit[5] or 0) :: number), 0) * (if bit[6] == true then CFrame.Angles(0, 0, math.pi / 2) else CFrame.identity)
+			part.Parent = folder
+		end
 	end
 	table.insert(prints, { id = id, pieces = pieces, born = os.clock(), faded = false })
 	if #prints > math.max(12, Flair.Most * share()) then
