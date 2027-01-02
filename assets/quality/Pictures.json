@@ -4708,5 +4708,39 @@
    "clean": 9.0
   },
   "stamp": "d7e4b9cf5a51"
+ },
+ "Concept_Park_Models2.png": {
+  "kind": "models",
+  "by": "Claude Code",
+  "faults": [
+   "the paw of the height bear lies on the ruler at the top, in the game it is held out at 5 studs; the inner arches of the ghost hall are too narrow for the track"
+  ],
+  "on": "2027-01-02",
+  "marks": {
+   "recognise": 9.7,
+   "brief": 9.2,
+   "style": 9.3,
+   "design": 9.0,
+   "build": 9.0,
+   "clean": 9.8
+  },
+  "stamp": "3aaa4d606e6a"
+ },
+ "Concept_Items_Park.png": {
+  "kind": "models",
+  "by": "Claude Code",
+  "faults": [
+   "horses of sugar are fine work that has to be simplified"
+  ],
+  "on": "2027-01-02",
+  "marks": {
+   "recognise": 9.8,
+   "brief": 9.6,
+   "style": 9.4,
+   "design": 9.5,
+   "build": 8.8,
+   "clean": 9.6
+  },
+  "stamp": "39295e071ab0"
  }
 }

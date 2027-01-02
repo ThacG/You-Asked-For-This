@@ -8,6 +8,7 @@ import palette
 WANTED = {  # name: what it should look like, and the field of the plain palette it borrows
     "vredP": ("B41E18", "red"), "vblood": ("C41410", "red"), "vgunm": ("6E675F", "gunmetal"),
     "vpetrol": ("3C7A70", "teal"), "vlinen": ("EFE9DE", "ceramic"), "veggP": ("E8CDAE", "ceramic"), "vmarbleG": ("2E5E48", "darkgreen"), "vpeaG": ("5E7A2A", "leafA"), "vpeaB": ("9A6A2E", "brass"), "vpeaS": ("1F8FC8", "blue"), "vgranite": ("8E8B86", "stone"), "vmossL": ("7C8F34", "moss"),
+    "vcoast": ("3F5F84", "navy"), "vrasp": ("DC4A74", "pink"), "vsugar": ("F2A62A", "crust"), "vfair": ("AE2A22", "red"),
     "vred": ("DC2A1E", "red"), "vcrimson": ("8C1524", "darkred"), "vorange": ("F47A1E", "orange"), "vyellow": ("FBC21C", "yellow"), "vgold": ("F4A81C", "gold"), "vgoldD": ("BC7418", "brass"),
     "vgreen": ("2C9E46", "green"), "vlime": ("8CC63E", "lettuce"), "volive": ("8C8130", "moss"), "vmoss": ("6B7430", "leafA"), "vteal": ("14A79C", "teal"), "vaqua": ("2CC4C0", "teal"), "vsea": ("0E7F8E", "teal"),
     "vblue": ("2558C0", "blue"), "vsky": ("62AEEA", "noteB"), "vnavy": ("1E2F66", "navy"), "vpurple": ("6A3FB0", "violet"), "vlilac": ("B49AEC", "lilac"), "vpink": ("FA82B6", "pink"), "vmagenta": ("D83A86", "pink"),
@@ -21,6 +22,7 @@ WANTED = {  # name: what it should look like, and the field of the plain palette
 FINISHES = {
     "chipped": (looks.Finish("blue_metal_plate", 6, .97, (.27, .55), .02, .55, "E6D3B4", .3), (0, 0, 5, -1, None)),       # paint that came off along the edges
     "oldpaint": (looks.Finish("blue_metal_plate", 6, .97, (.35, .6), 0, .5, "9A6A3C", .3), (0, 0, 5, -1, None)),            # dark paint over wood
+    "beaten": (looks.Finish("blue_metal_plate", 6, .97, (.3, .6), .05, .9, "8A4F2C", .4), (.2, .12, 4, .25, "7A4526")),      # paint that has hit things, with rust
     "bare": (looks.Finish("metal_plate_02", 4, .95, (.24, .5), .7, .9, "F2EEE2", .3), (.25, .05, 6, -1, None)),            # worn metal with bright edges
     "gilt": (looks.Finish("metal_plate_02", 5, .97, (.18, .4), .4, .6, "FFE9A6", .22), (.3, .04, 6, -1, None)),            # gold with bright edges
     "aged": (looks.Finish("metal_plate_02", 5, .95, (.25, .5), .5, .8, "DDAF62", .36), (.1, .05, 6, -1, None)),            # brass that has been to sea

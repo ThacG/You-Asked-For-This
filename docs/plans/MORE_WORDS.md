@@ -916,6 +916,8 @@ Typed as theme park, amusement park, rollercoaster, ferris wheel, fairground, wa
 
 ### Models
 
+**State, 2 January 2027:** the models from GhostFront to InfoDesk and the six items are built and rated (8.2 to 9.0), with scripts/blender/themepark/fair_go.py and scripts/blender/items/themepark.py. Not packed, not seen in Studio.
+
 Width, depth and height in studs. The file with the exact numbers and the solid boxes is scripts/blender/themepark/solids.py, and sheet.json beside it. Every pivot is in the middle of the ground plan at the height of the ground, unless it says otherwise. The front looks at whoever waits: minus Y in Blender. Count: how many stand on one map.
 
 | Model | Size | Limit | Count | Pivot and moving parts |
