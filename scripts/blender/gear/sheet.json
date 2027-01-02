@@ -81,6 +81,10 @@
    1280,
    720
   ],
+  "Concept_Effect_GearScroll_A.png": [
+   1280,
+   720
+  ],
   "Concept_Effect_GearEspresso_A.png": [
    1280,
    720
@@ -2240,6 +2244,149 @@
    "turn": 20,
    "hangs": true,
    "picture": "Concept_Effect_GearMagnet_A.png"
+  },
+  "GearScrollBandA": {
+   "class": "normal",
+   "most": 4000,
+   "px": [
+    100,
+    430,
+    420,
+    690
+   ],
+   "turn": 0,
+   "hangs": true,
+   "picture": "Concept_Effect_GearScroll_A.png"
+  },
+  "GearScrollBandB": {
+   "class": "normal",
+   "most": 4000,
+   "px": [
+    420,
+    590,
+    800,
+    705
+   ],
+   "turn": 0,
+   "hangs": true,
+   "picture": "Concept_Effect_GearScroll_A.png"
+  },
+  "GearScrollRoller": {
+   "class": "normal",
+   "most": 4000,
+   "px": [
+    825,
+    535,
+    1170,
+    715
+   ],
+   "turn": 30,
+   "hangs": true,
+   "picture": "Concept_Effect_GearScroll_A.png"
+  },
+  "GearScrollSign": {
+   "class": "small",
+   "most": 3000,
+   "px": [
+    360,
+    590,
+    580,
+    660
+   ],
+   "turn": 0,
+   "hangs": true,
+   "picture": "Concept_Effect_GearScroll_A.png"
+  },
+  "GearScrollTicks": {
+   "class": "small",
+   "most": 3000,
+   "px": [
+    255,
+    575,
+    330,
+    655
+   ],
+   "turn": 0,
+   "hangs": true,
+   "picture": "Concept_Effect_GearScroll_A.png"
+  },
+  "GearScrollSeal": {
+   "class": "small",
+   "most": 3000,
+   "px": [
+    515,
+    625,
+    600,
+    695
+   ],
+   "turn": 0,
+   "hangs": true,
+   "picture": "Concept_Effect_GearScroll_A.png"
+  },
+  "GearScrollStaple": {
+   "class": "normal",
+   "most": 3000,
+   "px": [
+    295,
+    310,
+    425,
+    460
+   ],
+   "turn": -20,
+   "hangs": true,
+   "picture": "Concept_Effect_GearScroll_A.png"
+  },
+  "GearScrollPage": {
+   "class": "small",
+   "most": 3000,
+   "px": [
+    1060,
+    0,
+    1230,
+    100
+   ],
+   "turn": 0,
+   "hangs": true,
+   "picture": "Concept_Effect_GearScroll_A.png"
+  },
+  "GearScrollShadow": {
+   "class": "small",
+   "most": 3000,
+   "px": [
+    165,
+    375,
+    480,
+    460
+   ],
+   "turn": 0,
+   "hangs": true,
+   "picture": "Concept_Effect_GearScroll_A.png"
+  },
+  "GearScrollCrack": {
+   "class": "small",
+   "most": 3000,
+   "px": [
+    880,
+    395,
+    960,
+    450
+   ],
+   "turn": 0,
+   "hangs": true,
+   "picture": "Concept_Effect_GearScroll_A.png"
+  },
+  "GearScrollStreaks": {
+   "class": "small",
+   "most": 2000,
+   "px": [
+    640,
+    0,
+    800,
+    60
+   ],
+   "turn": 0,
+   "hangs": true,
+   "picture": "Concept_Effect_GearScroll_A.png"
   }
  }
 }

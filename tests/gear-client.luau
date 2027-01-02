@@ -839,6 +839,29 @@ return function(theatre: any, Shop: any): string
 		film(0.8)
 		check("and then there is nothing left", #folders() == 0)
 	end
+	-- The stapler scroll: it unrolls, staples come, and somebody hangs by their shadow
+	do
+		before = #sounds
+		local at = own.Position - V.new(0, 3, 0)
+		remote.OnClientEvent:Fire({ kind = "StaplerScroll", what = "Cast", by = 2, at = at, from = now(), when = now() + 1.4, level = 1, radius = 24, spots = { { at = at + V.new(9, 0, 0), turn = 1, late = 0, size = 1 }, { at = at + V.new(0, 0, 14), turn = 2, late = 0.6, size = 0.8 } } })
+		film(1.1)
+		parts = count("Part") + count("MeshPart")
+		check(`it unrolls with {parts} parts`, parts <= 90 and count("PointLight") <= 1 and table.find(sounds, "NsSlap", before + 1) ~= nil)
+		local monster = here.make("Model", "Zombie", here.workspace)
+		local trunk = here.make("Part", "Root", monster)
+		trunk.Size, trunk.CFrame = V.new(4, 6, 3), CF.new(at + V.new(6, 3, 6))
+		monster.PrimaryPart = trunk
+		remote.OnClientEvent:Fire({ kind = "StaplerScroll", what = "Nail", by = 2, at = at + V.new(6, 0, 6), from = now(), when = now() + 0.3, level = 1, body = monster, way = V.new(0, 0, 1), far = 6, stops = now() + 2.3 })
+		film(0.8)
+		check("staples come down", table.find(sounds, "NsStaple", before + 1) ~= nil)
+		local leans = (GearFx :: any).Tugs[monster]
+		check("whoever hangs there pulls", leans ~= nil)
+		film(2.2)
+		check("the shadow lets go", table.find(sounds, "NsRip", before + 1) ~= nil and (GearFx :: any).Tugs[monster] == nil)
+		film(3)
+		check("and then there is nothing left", #folders() == 0)
+		monster:Destroy()
+	end
 	-- Ctrl+Z: the keys, the way, and back along it
 	do
 		local runner = ben.Character:FindFirstChild("HumanoidRootPart")

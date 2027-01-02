@@ -19,13 +19,13 @@ Everything in the game with its rating, worst first. Written by `scripts/quality
 | --- | ---: | ---: | ---: | ---: | ---: |
 | [Places](#places) | 31 | 8.5 | 31 | 0 | 0 |
 | [Characters](#characters) | 127 | 8.3 | 127 | 0 | 0 |
-| [Models](#models) | 1668 | 8.3 | 1418 | 0 | 0 |
+| [Models](#models) | 1679 | 8.3 | 1429 | 0 | 0 |
 | [Screens](#screens) | 38 | 8.7 | 38 | 0 | 0 |
-| [Effects](#effects) | 45 | 8.7 | 45 | 0 | 0 |
+| [Effects](#effects) | 46 | 8.7 | 46 | 0 | 0 |
 | [Film](#film) | 1 | 8.0 | 1 | 0 | 0 |
 | [Sounds](#sounds) | 547 | 8.1 | 472 | 0 | 0 |
 | [Music](#music) | 27 | 8.0 | 26 | 0 | 0 |
-| [Concept art](#concept-art) | 237 | 9.0 | 237 | 0 | 0 |
+| [Concept art](#concept-art) | 238 | 9.0 | 238 | 0 | 0 |
 
 ## Make these again first
 
@@ -706,9 +706,24 @@ Average 8.5 · [picture](../assets/previews/sheets/Forest.jpg)
 | **8.8** | Picnic Table, Red Toadstools, Lantern Post |
 | **9** | Ranger Tower, Hollow Tree, Log Cabin, Ranger Hut, Old Bus, Cave Mouth |
 
+### Tutorial
+
+Average 8.6
+
+| Mark | Models |
+| ---: | --- |
+| **8.2** | Plant Pot, Cardboard Crowd |
+| **8.3** | Desk Tape, Desk Lamp |
+| **8.4** | Front Desk, Book Row, Book Row High, Tape Roll, Mug Stand, Flag, Painted Ring, Floor Arrow, Door Flap, Banner, Lantern String, Floor Reception, Floor Capsule, Door Top |
+| **8.5** | Boss Door, Carpet, Wall Lamp, Ruler, Awning, Hanging Lamp, Painted Trees, Desk Books, Wall Yard, Wall Capsule, Floor Toys, Floor Yard, Divider A, Divider B, Box End Left, Box End Right, Office Window, Office Window Side |
+| **8.6** | Bell, Bell Dome, Jump Board, Wind Up Dinosaur Wheel Front, Wind Up Dinosaur Wheel Back, Wind Up Dinosaur Jaw, Floor Star, Pencil Rest, Desk Pencil, Desk Mug, Wall Books, Wall Shop, Floor Shop, Box Front, Box Top |
+| **8.7** | Computer, Wall Clock, Rope Post, Shelf Blue, Shelf Green, Shelf Purple, Checkout, Mug, Wind Up Dinosaur, Wind Up Dinosaur Key, Crate Middle, Crate Side, Locker, Wall Toys, Floor Books |
+| **8.8** | Home Pad, Lantern, Wall Reception |
+| **9** | Lunch Capsule |
+
 ### Gear
 
-Average 8.5
+Average 8.6
 
 | Mark | Models |
 | ---: | --- |
@@ -724,25 +739,10 @@ Average 8.5
 | **8.5** | Gear Glue Blob, Gear Swap Cards, Gear Opener Blade, Gear Opener Crescent, Gear Doors Pack, Gear Doors Whirl, Gear Lunch Sweep, Gear Lunch Wall, Gear Lunch Crown, Gear Lunch Clods, Gear Lunch Bolt, Gear Lunch Star, Gear Lunch Step, Gear Lift Lamp, Gear Lift Cable, Gear Note Streak, Gear Note Legs |
 | **8.6** | Gear Wrap Worn, Gear Glue Puddle, Gear Glue Crown, Gear Paper Sheet, Gear Paper Core, Gear Fan Blades, Gear Fan Hand, Gear Fan Curl, Gear Doors Shoe, Gear Lunch Long, Gear Lunch Short, Gear Lunch Glass A, Gear Lunch Glass B, Gear Lunch Glass C, Gear Lunch Glass D, Gear Shock Rays, Gear Space Sign, Gear Meet Row, Gear Meet Mud, Gear Meet Flower A, Gear Meet Flower B, Gear Meet Floe, Gear Meet Drop, Gear Lift Frame, Gear Espresso Wave, Gear Undo Board |
 | **8.7** | Gear Wrap Roll, Gear Slide Case, Gear Lunch Pane A, Gear Lunch Pane B, Gear Lunch Pane C, Gear Lunch Leads, Gear Lift Arrow, Gear Lift Button, Gear Note Leaf, Gear Note Top, Gear Undo Dots, Gear Undo Ball, Gear Magnet Tail |
-| **8.8** | Gear Stapler, Gear Hook, Gear Glue Bottle, Gear Paper Stack, Gear Fan, Gear Lunch Wheel A, Gear Lunch Wheel B, Gear Lunch Floor A, Gear Lunch Floor B, Gear Lunch Floor C, Gear Lunch Hoop, Gear Meet Crust, Gear Lift Arm A, Gear Lift Arm B, Gear Lift Gate, Gear Lift Cabin, Gear Espresso Drop, Gear Espresso Eye, Gear Espresso Bean, Gear Undo Keys, Gear Undo Key A, Gear Undo Key B, Gear Undo Fall, Gear Magnet Tuft, Gear Magnet Spoon, Gear Magnet Pan, Gear Magnet Can |
-| **8.9** | Gear Clip, Gear Lunch Figures, Gear Lunch Watch, Gear Lunch Sandwich, Gear Lift Deck, Gear Note, Gear Note Pad, Gear Undo Run A, Gear Undo Run B, Gear Undo Stand, Gear Magnet Arch, Gear Magnet Lobe, Gear Magnet Furrow, Gear Magnet Fork |
-| **9** | Gear Stamp Hand, Gear Clock, Gear Boss Body, Gear Boss Head, Gear Espresso Cup, Gear Espresso Crown, Gear Magnet |
-| **9.1** | Gear Stamp Giant, Gear Card, Gear Lunch Dial |
-
-### Tutorial
-
-Average 8.6
-
-| Mark | Models |
-| ---: | --- |
-| **8.2** | Plant Pot, Cardboard Crowd |
-| **8.3** | Desk Tape, Desk Lamp |
-| **8.4** | Front Desk, Book Row, Book Row High, Tape Roll, Mug Stand, Flag, Painted Ring, Floor Arrow, Door Flap, Banner, Lantern String, Floor Reception, Floor Capsule, Door Top |
-| **8.5** | Boss Door, Carpet, Wall Lamp, Ruler, Awning, Hanging Lamp, Painted Trees, Desk Books, Wall Yard, Wall Capsule, Floor Toys, Floor Yard, Divider A, Divider B, Box End Left, Box End Right, Office Window, Office Window Side |
-| **8.6** | Bell, Bell Dome, Jump Board, Wind Up Dinosaur Wheel Front, Wind Up Dinosaur Wheel Back, Wind Up Dinosaur Jaw, Floor Star, Pencil Rest, Desk Pencil, Desk Mug, Wall Books, Wall Shop, Floor Shop, Box Front, Box Top |
-| **8.7** | Computer, Wall Clock, Rope Post, Shelf Blue, Shelf Green, Shelf Purple, Checkout, Mug, Wind Up Dinosaur, Wind Up Dinosaur Key, Crate Middle, Crate Side, Locker, Wall Toys, Floor Books |
-| **8.8** | Home Pad, Lantern, Wall Reception |
-| **9** | Lunch Capsule |
+| **8.8** | Gear Stapler, Gear Hook, Gear Glue Bottle, Gear Paper Stack, Gear Fan, Gear Lunch Wheel A, Gear Lunch Wheel B, Gear Lunch Floor A, Gear Lunch Floor B, Gear Lunch Floor C, Gear Lunch Hoop, Gear Meet Crust, Gear Lift Arm A, Gear Lift Arm B, Gear Lift Gate, Gear Lift Cabin, Gear Espresso Drop, Gear Espresso Eye, Gear Espresso Bean, Gear Undo Keys, Gear Undo Key A, Gear Undo Key B, Gear Undo Fall, Gear Magnet Tuft, Gear Magnet Spoon, Gear Magnet Pan, Gear Magnet Can, Gear Scroll Shadow, Gear Scroll Crack, Gear Scroll Streaks |
+| **8.9** | Gear Clip, Gear Lunch Figures, Gear Lunch Watch, Gear Lunch Sandwich, Gear Lift Deck, Gear Note, Gear Note Pad, Gear Undo Run A, Gear Undo Run B, Gear Undo Stand, Gear Magnet Arch, Gear Magnet Lobe, Gear Magnet Furrow, Gear Magnet Fork, Gear Scroll Band A, Gear Scroll Band B, Gear Scroll Sign, Gear Scroll Ticks, Gear Scroll Seal, Gear Scroll Page |
+| **9** | Gear Stamp Hand, Gear Clock, Gear Boss Body, Gear Boss Head, Gear Espresso Cup, Gear Espresso Crown, Gear Magnet, Gear Scroll Roller |
+| **9.1** | Gear Stamp Giant, Gear Card, Gear Lunch Dial, Gear Scroll Staple |
 
 ### Desert
 
@@ -967,6 +967,7 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **9** | Gear Glue | The puddle floats on top of the tide at the beach | gate |
 | **9** | Gear Lunch | sounds are stand-ins, and the glass of the vault is calmer than in the picture | gate |
 | **9** | Gear Note | The crouch hardly shows on an avatar whose own way of standing is low. Sounds are stand-ins | gate |
+| **9** | Gear Scroll | Falling forms cross the view of somebody who stands at the edge. The paper bleaches a little under bright lamps. Reduced effects, two players and a phone not seen. | gate |
 | **9** | Gear Shake | The beams of light have hard edges, and long hair hides the face in the first shot | gate |
 | **9** | Gear Slide | in the sea its outline shows through the water | gate |
 | **9** | Huge Whale | one cloud of the sneeze can come close to the eyes | gate |
@@ -1791,6 +1792,7 @@ Pictures from before the gate are not listed. Every new one is rated before anyt
 | **9.3** | [Effect Gear Fan A](../assets/previews/Concept_Effect_GearFan_A.png) | The wind lines end in curls that are all alike | gate |
 | **9.3** | [Effect Gear Lift A](../assets/previews/Concept_Effect_GearLift_A.png) | a steel helmet in place of our round one, and two gates in place of one | gate |
 | **9.3** | [Effect Gear Lunch A](../assets/previews/Concept_Effect_GearLunch_A.png) | floor ring and standing dial both want to be the star, in the game the floor stays quieter | gate |
+| **9.3** | [Effect Gear Scroll A](../assets/previews/Concept_Effect_GearScroll_A.png) | The shadows reach under the scroll, so it is not clear at first where they end | gate |
 | **9.3** | [Effect Gear Shake A](../assets/previews/Concept_Effect_GearShake_A.png) | the torn sleeve and bent lamps are hard to build on every map | gate |
 | **9.3** | [Effect Gear Slide A](../assets/previews/Concept_Effect_GearSlide_A.png) | the ribs under it are hardly seen | gate |
 | **9.3** | [Effect Gear Space A](../assets/previews/Concept_Effect_GearSpace_A.png) | the suit differs a little from our crew | gate |

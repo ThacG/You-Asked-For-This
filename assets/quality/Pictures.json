@@ -4391,5 +4391,25 @@
    "clean": 9.2
   },
   "stamp": "e38a4a2ed496"
+ },
+ "Concept_Effect_GearScroll_A.png": {
+  "kind": "effect",
+  "by": "Claude Code",
+  "faults": [
+   "The shadows reach under the scroll, so it is not clear at first where they end"
+  ],
+  "change": [
+   "Nothing. Each shadow ends at its staple when it is built"
+  ],
+  "on": "2027-01-02",
+  "marks": {
+   "recognise": 9.4,
+   "brief": 9.5,
+   "style": 9.3,
+   "design": 9.3,
+   "build": 9.0,
+   "clean": 9.3
+  },
+  "stamp": "347f743f05f7"
  }
 }

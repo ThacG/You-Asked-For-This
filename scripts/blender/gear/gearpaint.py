@@ -26,6 +26,7 @@ tones.WANTED.update({name: (colour, like) for name, colour, like in [
     ("grock", "D9D4CD", "cream"), ("grockD", "9C958E", "steel"), ("gpuff", "F1ECE4", "cream"), ("ggust", "F7F4EE", "cream"), ("ggustR", "F7F4EE", "cream"), ("grockT", "CFC9C1", "cream"), ("ggustD", "3A3D4A", "ink"), ("gsafe", "F4B62A", "orange"), ("gcloud", "E9E6E6", "cream"), ("gcloth", "EFE2C8", "cream"), ("gclothD", "BFA988", "tan"),
     ("gbas", "3B3744", "charcoal"), ("gbasD", "2A2732", "ink"), ("gmud", "6B4023", "brick"), ("gmudW", "5A341C", "brick"), ("gice", "9AD0EC", "glazeL"), ("gsnow", "E9F6FD", "cream"), ("gleaf", "4FA53A", "glazeL"),
     ("gnot", "FFD21C", "orange"), ("gnotD", "F2B60E", "orange"), ("gnotL", "FFF5D2", "paper"), ("gman", "F0E4CC", "paper"), ("gmanD", "DCCBAA", "paper"), ("gmanH", "5A5048", "ink"), ("gpen", "3A2C22", "ink"),
+    ("gscA", "EFD9A8", "paper"), ("gscB", "EFD9A8", "paper"), ("gscR", "EFD9A8", "paper"), ("gscF", "EFD9A8", "paper"), ("gscU", "C9A870", "paper"), ("gscS", "8C919C", "steel"), ("gscW", "7A4A26", "tan"), ("gscP", "B08A4A", "tan"), ("gscT", "0D0C13", "ink"), ("gscC", "16131A", "ink"), ("gscK", "5E6478", "steel"), ("gscH", "FF9A2E", "orange"), ("gscI", "FF7A1A", "orange"), ("gscL", "FFE2A8", "paper"),
     ("gmred", "D8261C", "red"), ("gmste", "A8A39C", "steel"), ("gmsteL", "C4C6CA", "steel"), ("gfil", "24232A", "ink"), ("gfilL", "9AA0AA", "steel"), ("gfilE", "E8501E", "orange"), ("gfilD", "15141A", "ink"), ("gkey", "F2ECDD", "paper"), ("gkeyD", "CFC7B4", "paper"), ("gnav", "1E2C55", "ink"), ("ghal", "B4D2F6", "paper"), ("ghalD", "6E9FE0", "paper"), ("ghalW", "F4F9FF", "paper"), ("gdash", "8FD2FF", "paper"), ("gcrum", "D5E6FA", "paper"), ("gplan", "B47A45", "tan"), ("gplanD", "E0B27C", "tan"),
     ("gcof", "3E1E0E", "brick"), ("gcofA", "C8741E", "orange"), ("gcofF", "F6DDB0", "cream"), ("gcup", "F6EAD4", "paper"), ("gcupD", "CDB896", "paper"), ("gstri", "E2572B", "orange"), ("gwarn", "F7B51E", "orange"), ("gblak", "231C1E", "ink"), ("gtrou", "C7AE88", "tan"),
     ("geye", "FFFDF6", "cream"), ("gsole", "8A6B4C", "tan"), ("gbean", "4A2412", "brick"), ("gbeanD", "2A130A", "brick"),
@@ -67,6 +68,7 @@ FINISHES = {
     "stroke": (F("white_plaster_02", 3, 1, (.8, .95), 0, 0, "", .05), None),
     "note": (F("white_plaster_02", 3, 1, (.8, .95), 0, 0, "", .05), None),
     "iron": (F("white_plaster_02", 3, 1, (.35, .6), 0, 0, "", .04), None),
+    "scroll": (F("white_plaster_02", 3, 1, (.6, .85), 0, 0, "", .05), None),
     "undo": (F("white_plaster_02", 3, 1, (.55, .8), 0, 0, "", .05), None),
     "coffee": (F("leather_white", 3, 1, (.04, .1), 0, 0, "", .05), None),
     "torn": (F("white_plaster_02", 3, 1, (.8, .95), 0, 0, "", .05), None),
@@ -1210,6 +1212,93 @@ def iron(x, k=1.):
     lit = n @ np.array((-.45, -.3, .84), 'f')
     mix(c, {'gfil': '5A5C66', 'gfilL': 'F1F3F6', 'gfilE': 'FFB45A', 'gfilD': '24232A'}[key], step(.1, .9, lit) * .75)
     mix(c, {'gfil': '0F0E13', 'gfilL': '3A3C44', 'gfilE': '7E1A10', 'gfilD': '0C0B0F'}[key], step(-.1, -.8, lit) * .75)
+
+
+def scroll(x, k=1.):
+    """The stapler scroll: old paper with a form printed along the spiral, steel that glows where it goes into the floor, and tar."""
+    c, p, n = x['c'], x['p'], x['n']
+    key = x['key']
+    lit = n @ np.array((-.45, -.35, .82), 'f')
+    if key in ('gscA', 'gscB', 'gscR', 'gscF', 'gscU'):
+        old = fbm(p * .55, 251, 3)
+        c[:] = rgb('F0DCAE')
+        mix(c, 'D9B679', step(.50, .74, old) * .65)
+        mix(c, 'FBEFCF', step(.46, .26, old) * .6)
+        mix(c, 'B98F55', step(.62, .78, fbm(p * 2.1, 253, 3)) * .35)
+        if key == 'gscU':
+            mix(c, '9C7440', np.full(len(p), .45))
+            return
+        line = lambda d, w=.030: step(w + .022, w, np.abs(d))
+        if key == 'gscF':                                                            # one page of it, 3 by 4
+            u, v = p[:, 0], p[:, 1]
+            rows = (1.3 - v) / .28
+            ink = line((rows - np.round(rows)) * .28, .016) * (v < 1.35) * (v > -1.6) * (u > -.55) * (u < 1.1 + .3 * np.sin(np.round(rows) * 2.3))
+            ink = np.maximum(ink, line(np.maximum(np.abs(u + .1) - 1.0, np.abs(v - 1.6) - .13), .02))
+            for y in (.95, .15, -.65, -1.35):
+                ink = np.maximum(ink, line(np.maximum(np.abs(u + .95), np.abs(v - y)) - .17, .022))
+            mix(c, '2E2530', ink * .85)
+            mix(c, '8C6638', step(.16, .0, np.minimum(1.5 - np.abs(u), 2 - np.abs(v)) + (fbm(p * 3, 255, 2) - .5) * .12) * .7)
+            return
+        if key == 'gscR':                                                            # the roll: lines that run on round it
+            a, u = np.arctan2(p[:, 2] - 1.08, p[:, 1]), p[:, 0]
+            mix(c, '2E2530', line(np.mod(u, .34) - .17, .02) * (np.abs(u) < 1.25) * (np.sin(a * 2 + np.round(u / .34) * 1.7) > -.5) * .7)
+            mix(c, '8C6638', step(1.35, 1.62, np.abs(u)) * .55)
+            mix(c, '9A7443', step(.1, -.9, n[:, 2]) * .5)
+            return
+        r, a = np.hypot(p[:, 0], p[:, 1]), np.degrees(np.arctan2(p[:, 1], p[:, 0])) / 45.
+        v = (r / (8. * 1.10 ** a) - 1) / .42                                         # -0.5 inside to 0.5 outside, and a from 0 to 1
+        s = a * 6.6                                                                  # studs along it, more or less
+        ink = np.zeros(len(p), 'f')
+        gap = .088
+        row = np.round(v / gap)
+        if key == 'gscA':
+            ends = 3.0 + .55 * np.sin(row * 2.7)
+            ink = line((v - row * gap) * 3.5) * (np.abs(row) <= 4) * (s > .55) * (s < ends)
+            ink = np.maximum(ink, line((v + .30) * 3.5, .022) * (s > 3.7) * (s < 6.1))       # the line somebody signs on
+            ink = np.maximum(ink, line(np.maximum(np.abs(s - 1.2) - .5, np.abs(v - .41) * 3.5 - .09)))
+        else:
+            ink = line((v - row * gap) * 3.5) * (np.abs(row) <= 3) * (s > 2.5 + .3 * (np.abs(row) % 2)) * (s < 4.6 + .4 * np.sin(row * 1.9))
+            ink = np.maximum(ink, line(np.maximum(np.abs(s - 3.4) - 1.0, np.abs(v - .38) * 3.5 - .12)))
+        ink = np.maximum(ink, line((np.abs(v) - .435) * 3.5, .020))                      # a rule along both sides
+        mix(c, '2E2530', ink * (.62 + .3 * step(.3, .5, fbm(p * 2.2, 257, 2))))
+        rim = (.5 - np.abs(v)) * 3.5
+        mix(c, '8C6638', step(.30, .0, rim + (fbm(p * 2.6, 255, 3) - .5) * .3) * .75)
+        mix(c, 'FFF8E2', step(.35, .9, x['edge']) * .5)
+        mix(c, '8C6638', step(.75, .2, n[:, 2]) * .35)
+        return
+    if key == 'gscS':
+        z = p[:, 2]
+        c[:] = rgb('8E939E')
+        mix(c, '565B68', np.clip(step(.1, -.7, lit) * .8, 0, 1))
+        mix(c, 'E6EAF0', step(.55, .95, lit) * .8)
+        g = fbm(p * np.array([5., 5., .5]), 259, 3)
+        mix(c, 'C7CCD6', step(.56, .74, g) * .35), mix(c, '4A4E5A', step(.44, .28, g) * .35)
+        mix(c, 'FFFFFF', step(.3, .85, x['edge']) * .8)
+        heat = z + (fbm(p * 1.6, 261, 3) - .5) * .9
+        for tone, high, low in (('7A2A14', 3.3, 2.3), ('D8400E', 2.6, 1.6), ('FF8A1E', 1.9, .9), ('FFD05A', 1.1, .3), ('FFF3C4', .5, .0)):
+            mix(c, tone, step(high, low, heat) * .95)
+        return
+    if key in ('gscW', 'gscP'):
+        g = fbm(p * np.array([1.2, 7., 7.]), 263, 3)
+        c[:] = rgb('7E4C27' if key == 'gscW' else 'B88B48')
+        mix(c, '4A2913' if key == 'gscW' else '6E4C20', step(.5, .28, g) * .75)
+        mix(c, 'B97A45' if key == 'gscW' else 'F0D08A', step(.56, .76, g) * .5 + step(.3, .85, x['edge']) * .6)
+        mix(c, '3A1E0E', step(.2, -.7, lit) * .5)
+        return
+    if key == 'gscT':
+        c[:] = rgb('0D0C13')
+        mix(c, '2A2836', step(.35, .8, fbm(p * np.array([2.4, .6, 1.]), 265, 3)) * step(.9, .99, n[:, 2]) * .4)
+        mix(c, 'E8621A', np.exp(-((np.hypot(p[:, 0], p[:, 1] - 6.1) - .95) / .35) ** 2) * .30)
+        return
+    if key == 'gscI':
+        c[:] = rgb('FF7A1A')
+        mix(c, 'FFC24A', step(.45, .7, fbm(p * 1.9, 267, 3)) * .7)
+        return
+    c[:] = rgb({'gscC': '16131A', 'gscK': '5E6478', 'gscH': 'FFA834', 'gscL': 'FFE6B4'}[key])
+    if key == 'gscK':
+        mix(c, 'A9B0C2', step(.3, .9, lit) * .6), mix(c, 'F2702A', step(.5, .0, p[:, 2]) * .55)
+    if key == 'gscH':
+        mix(c, 'FFF6D0', step(.9, .1, np.hypot(p[:, 0], p[:, 1])) * .9)
 
 
 def undo(x, k=1.):

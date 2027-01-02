@@ -292,7 +292,7 @@ return function(theatre: any, Gear: any): string
 		Service.Use(ann, odd[1], odd[2], odd[3])
 	end
 	check("odd requests do nothing", ann:GetAttribute("Wrapped") == nil and #events(ann) == 0)
-	along[ann] = { Item1 = { id = "StaplerScroll", grade = 1 } }
+	along[ann] = { Item1 = { id = "StaffEntrance", grade = 1 } }
 	use(ann, "Item1", ahead)
 	use(ann, "Item2", ahead)
 	check("what is not finished or not with them does nothing", #events(ann) == 0)
@@ -514,6 +514,70 @@ return function(theatre: any, Gear: any): string
 		check("loud", #noises > 0)
 		chairs = nil
 		loot[81], loot[82], loot[83], loot[84], loot[85] = nil, nil, nil, nil, nil
+	end
+	-- The stapler scroll: shadows are nailed to the floor, and nobody is hurt
+	do
+		fresh()
+		along[ann] = { Item1 = { id = "StaplerScroll", grade = 1 } }
+		here.now += 200
+		move(ann, 0, 60)
+		move(ben, 6, 48)
+		step(0.1)
+		loot[91] = { at = V.new(-4, 0.5, 66) }
+		local small, large, far, prey, flies = beast(12, 62, { power = 1 }), beast(-12, 62, { big = true }), beast(0, 30, { power = 1 }), beast(0, 52, { power = 1 }), beast(4, 70, { power = 1, mode = "Air" })
+		prey.prey = true
+		chairs = { { index = 7, x = 1, z = 64, w = 2, d = 2, h = 3, need = 1, kind = "Chair", class = "Light" }, { index = 8, x = 1, z = 64, w = 2, d = 2, h = 8, need = 3, kind = "Shelf", class = "Heavy" } }
+		giants = true
+		table.clear(held)
+		table.clear(knocked)
+		table.clear(flinched)
+		use(ann, "Item1", ahead)
+		local cast = last(ben, "Cast")
+		check("everybody sees it unroll", cast ~= nil and cast.radius == 24 and #cast.spots > 3)
+		local clear = true
+		for i, spot in cast.spots do
+			clear = clear and (V.new(spot.at.X, 0, spot.at.Z) - V.new(root(ben).Position.X, 0, root(ben).Position.Z)).Magnitude > 5 and (V.new(spot.at.X, 0, spot.at.Z) - V.new(-4, 0, 66)).Magnitude > 2.4
+			for k, other in cast.spots do
+				clear = clear and (i == k or (spot.at - other.at).Magnitude > 4.4)
+			end
+		end
+		check("no staple comes down on somebody, on loot or on another one", clear)
+		step(1)
+		check("nobody is held before the ink is dry", #held == 0)
+		step(1)
+		local holds: { [any]: number } = {}
+		for _, one in held do
+			holds[one.beast] = one.seconds
+		end
+		check("a small one hangs by its shadow, a large one half as long", holds[small] == 6 and holds[large] == 3)
+		check("the target shortly, and what is far away or flies not at all", holds[prey] == 3 and holds[far] == nil and holds[flies] == nil)
+		local nails = 0
+		for _, event in events(ben) do
+			if event.what == "Nail" then
+				nails += 1
+				clear = clear and math.abs(event.way.Magnitude - 1) < 0.01 and event.stops > event.when and event.from < event.when
+			end
+		end
+		check("every screen knows whose shadow it is", nails == 3 and clear)
+		check("giants lose their step, and it is loud", #flinched == 1 and flinched[1].seconds == 2 and #noises > 0)
+		step(2)
+		check("light furniture is hit, at most six times, the shelf stays", #knocked > 0 and #knocked <= 6 and knocked[1].index == 7)
+		for _, one in knocked do
+			clear = clear and one.index == 7
+		end
+		check("only what is light", clear)
+		fresh()
+		along[ann] = { Item1 = { id = "StaplerScroll", grade = 1 } }
+		here.now += 200
+		step(0.1)
+		table.clear(held)
+		beast(12, 62, { power = 1 })
+		use(ann, "Item1", ahead)
+		step(0.5)
+		Service.Drop(ann)
+		step(3)
+		check("who goes down before it writes takes it along", #held == 0 and last(ben, "Off") ~= nil)
+		giants, chairs, loot[91] = false, nil, nil
 	end
 	-- Ctrl+Z ------------------------------------------------------------------------------------------------------------------------------
 	do

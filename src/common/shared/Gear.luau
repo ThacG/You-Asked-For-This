@@ -105,7 +105,12 @@ Gear.List = {
 		{ price = 16000, level = 48, uses = 2, wait = 5, words = "2 pulls, 50 studs", begins = 1, radius = 50, daze = 4.5 },
 		{ price = 32000, level = 60, uses = 3, wait = 5, words = "3 pulls, 60 studs", begins = 1, radius = 60, daze = 5 },
 	}),
-	soon("Item", "StaplerScroll", "Forbidden stapler scroll", 45, 11000, { 1, 2, 2 }, "A storm of glowing staples pins down every monster.", { "1 scroll", "2 scrolls", "2 wider scrolls" }),
+	-- begins: seconds until the staples come. radius: how far. hold: seconds a small monster is nailed down by its shadow, large ones half of that. staples: those that hold nobody
+	item("StaplerScroll", "Forbidden stapler scroll", "Giant staples nail every shadow near you to the floor.", "FF7A1A", {
+		{ price = 11000, level = 45, uses = 1, wait = 6, words = "1 scroll, holds 6 seconds", begins = 1.4, radius = 24, hold = 6, staples = 9 },
+		{ price = 22000, level = 53, uses = 2, wait = 6, words = "2 scrolls, holds 6 seconds", begins = 1.4, radius = 24, hold = 6, staples = 9 },
+		{ price = 44000, level = 65, uses = 2, wait = 6, words = "2 scrolls, wider, 7 seconds", begins = 1.4, radius = 32, hold = 7, staples = 13 },
+	}),
 	-- begins: seconds until the cup is empty. lasts, pants: seconds of running and of yawning. fast, slow: what that does to every speed
 	item("TripleEspresso", "Triple espresso", "Fast and never out of breath. Then you yawn.", "C8741E", {
 		{ price = 1400, level = 12, uses = 1, wait = 19, words = "1 cup, 15 seconds", begins = 0.9, lasts = 15, pants = 6, fast = 1.3, slow = 0.7 },

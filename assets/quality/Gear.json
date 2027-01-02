@@ -5210,6 +5210,351 @@
      "stamp": "20e93fcdb686"
     }
    ]
+  },
+  "GearScrollBandA": {
+   "picture": "Concept_Effect_GearScroll_A.png",
+   "class": "normal",
+   "most": 4000,
+   "turn": 0,
+   "hangs": true,
+   "box": [
+    0.07812,
+    0.59722,
+    0.32812,
+    0.95833
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.8,
+      "match": 9.0,
+      "detail": 8.8,
+      "surface": 8.8,
+      "clean": 9.0
+     },
+     "faults": [
+      "Fewer printed boxes than the picture"
+     ],
+     "stamp": "bd8595f9ecc5"
+    }
+   ]
+  },
+  "GearScrollBandB": {
+   "picture": "Concept_Effect_GearScroll_A.png",
+   "class": "normal",
+   "most": 4000,
+   "turn": 0,
+   "hangs": true,
+   "box": [
+    0.32812,
+    0.81944,
+    0.625,
+    0.97917
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.8,
+      "match": 9.0,
+      "detail": 8.8,
+      "surface": 8.8,
+      "clean": 9.0
+     },
+     "faults": [
+      "Fewer printed boxes than the picture"
+     ],
+     "stamp": "eb8f4e057e22"
+    }
+   ]
+  },
+  "GearScrollRoller": {
+   "picture": "Concept_Effect_GearScroll_A.png",
+   "class": "normal",
+   "most": 4000,
+   "turn": 30,
+   "hangs": true,
+   "box": [
+    0.64453,
+    0.74306,
+    0.91406,
+    0.99306
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.2,
+      "match": 9.0,
+      "detail": 9.0,
+      "surface": 9.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "Axle wooden instead of iron"
+     ],
+     "stamp": "bfb704558545"
+    }
+   ]
+  },
+  "GearScrollSign": {
+   "picture": "Concept_Effect_GearScroll_A.png",
+   "class": "small",
+   "most": 3000,
+   "turn": 0,
+   "hangs": true,
+   "box": [
+    0.28125,
+    0.81944,
+    0.45312,
+    0.91667
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 9.0,
+      "detail": 8.7,
+      "surface": 8.8,
+      "clean": 9.0
+     },
+     "faults": [
+      "One signature only, repeated"
+     ],
+     "stamp": "e3ecb4aa7022"
+    },
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 9.0,
+      "detail": 8.7,
+      "surface": 8.8,
+      "clean": 9.0
+     },
+     "faults": [
+      "One signature only, repeated"
+     ],
+     "stamp": "0d7ac152a67b"
+    }
+   ]
+  },
+  "GearScrollTicks": {
+   "picture": "Concept_Effect_GearScroll_A.png",
+   "class": "small",
+   "most": 3000,
+   "turn": 0,
+   "hangs": true,
+   "box": [
+    0.19922,
+    0.79861,
+    0.25781,
+    0.90972
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.2,
+      "match": 9.0,
+      "detail": 8.7,
+      "surface": 8.8,
+      "clean": 9.0
+     },
+     "faults": [
+      "Third box stays empty on purpose"
+     ],
+     "stamp": "6bb6024db9fc"
+    }
+   ]
+  },
+  "GearScrollSeal": {
+   "picture": "Concept_Effect_GearScroll_A.png",
+   "class": "small",
+   "most": 3000,
+   "turn": 0,
+   "hangs": true,
+   "box": [
+    0.40234,
+    0.86806,
+    0.46875,
+    0.96528
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.2,
+      "match": 8.8,
+      "detail": 8.8,
+      "surface": 8.8,
+      "clean": 9.0
+     },
+     "faults": [
+      "Outline only, the picture fills it with dots"
+     ],
+     "stamp": "3fdc888605af"
+    }
+   ]
+  },
+  "GearScrollStaple": {
+   "picture": "Concept_Effect_GearScroll_A.png",
+   "class": "normal",
+   "most": 3000,
+   "turn": -20,
+   "hangs": true,
+   "box": [
+    0.23047,
+    0.43056,
+    0.33203,
+    0.63889
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 9.2,
+      "detail": 8.8,
+      "surface": 9.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "Hammer marks look like triangles close by"
+     ],
+     "stamp": "a35f250b4af8"
+    }
+   ]
+  },
+  "GearScrollPage": {
+   "picture": "Concept_Effect_GearScroll_A.png",
+   "class": "small",
+   "most": 3000,
+   "turn": 0,
+   "hangs": true,
+   "box": [
+    0.82812,
+    0.0,
+    0.96094,
+    0.13889
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 9.0,
+      "detail": 8.7,
+      "surface": 8.8,
+      "clean": 9.0
+     },
+     "faults": [
+      "Back is plain"
+     ],
+     "stamp": "6f48680a721f"
+    }
+   ]
+  },
+  "GearScrollShadow": {
+   "picture": "Concept_Effect_GearScroll_A.png",
+   "class": "small",
+   "most": 3000,
+   "turn": 0,
+   "hangs": true,
+   "box": [
+    0.12891,
+    0.52083,
+    0.375,
+    0.63889
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.6,
+      "match": 8.8,
+      "detail": 8.7,
+      "surface": 8.8,
+      "clean": 9.0
+     },
+     "faults": [
+      "The same outline for every monster"
+     ],
+     "stamp": "9587fb99fb55"
+    }
+   ]
+  },
+  "GearScrollCrack": {
+   "picture": "Concept_Effect_GearScroll_A.png",
+   "class": "small",
+   "most": 3000,
+   "turn": 0,
+   "hangs": true,
+   "box": [
+    0.6875,
+    0.54861,
+    0.75,
+    0.625
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.8,
+      "match": 8.8,
+      "detail": 8.7,
+      "surface": 8.8,
+      "clean": 9.0
+     },
+     "faults": [
+      "Chips are simple spikes"
+     ],
+     "stamp": "30ec24aeaa4d"
+    }
+   ]
+  },
+  "GearScrollStreaks": {
+   "picture": "Concept_Effect_GearScroll_A.png",
+   "class": "small",
+   "most": 2000,
+   "turn": 0,
+   "hangs": true,
+   "box": [
+    0.5,
+    0.0,
+    0.625,
+    0.08333
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.7,
+      "match": 8.8,
+      "detail": 8.6,
+      "surface": 8.7,
+      "clean": 9.0
+     },
+     "faults": [
+      "Thin lines only"
+     ],
+     "stamp": "1edc0bdbd8a5"
+    }
+   ]
   }
  }
 }

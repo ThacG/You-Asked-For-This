@@ -1742,5 +1742,27 @@
    "clean": 8.8
   },
   "before": []
+ },
+ "effect/GearScroll": {
+  "kind": "effect",
+  "by": "Claude Code",
+  "picture": "Concept_Effect_GearScroll_A.png",
+  "faults": [
+   "Falling forms cross the view of somebody who stands at the edge. The paper bleaches a little under bright lamps. Reduced effects, two players and a phone not seen."
+  ],
+  "shots": [
+   "assets/previews/Effect_GearScroll_1.jpg",
+   "assets/previews/Effect_GearScroll_2.jpg",
+   "assets/previews/Effect_GearScroll_3.jpg"
+  ],
+  "on": "2027-01-02",
+  "marks": {
+   "match": 9.0,
+   "story": 9.3,
+   "timing": 9.0,
+   "readable": 9.0,
+   "clean": 8.8
+  },
+  "before": []
  }
 }
