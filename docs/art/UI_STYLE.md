@@ -30,7 +30,13 @@ Leave out decoration that has no job, and extra layers that only make the count 
 
 Every new screen starts as a concept picture that passes the [quality gate](../QUALITY_GATE.md) with `kind=screen`. Pop-ups, lists and other screens of one family may reuse one base picture that has passed. Draw a new one when the layout or the purpose is really different.
 
-**The base picture is [Concept_Prompt_Slots_A.jpg](../../assets/previews/Concept_Prompt_Slots_A.jpg)**, drawn by Nano Banana 3 and rated 8.8. Every run screen follows it. Its pieces (tags, string, screws, keycaps) are in src/run/client/Hardware.luau, so use those before drawing new ones.
+**The run has three base pictures since 2 January 2027**, and every run screen follows them:
+
+- [Concept_RunHUD_B.png](../../assets/previews/Concept_RunHUD_B.png) (8.9): the whole screen. Die-cut stickers with a cream edge and a thick navy outline.
+- [Concept_RunTags_A.png](../../assets/previews/Concept_RunTags_A.png) (8.9): the same look for the signs that float over monsters, people and things.
+- [Concept_Prompt_Lens_A.png](../../assets/previews/Concept_Prompt_Lens_A.png) (8.8): the prompt. A lens of glass with the key in it, and ticks around it that light up while holding.
+
+Their pieces are in src/run/client/Sticker.luau and Hardware.luau, so use those before drawing new ones. **Stickers** are for what tells something: clock, goal, crew, messages, forms. **Glass** is for what lies over the game all the time: pockets, thumb buttons and prompts. `Hardware.glass` makes it, half see-through navy with a thin cream line. They replace the grey steel with screws and ivory tags from 29 December. What is left of it on a screen goes when that screen is changed next.
 
 ## The idea
 
@@ -60,8 +66,8 @@ Colour never works alone. Pair every state with a word and an icon or shape.
 
 - **Thick bottom edge.** Plates and buttons sit on a darker lip, 4 to 6 px deep, so they look like real objects.
 - **Corners depend on the object.** Paper 2 px, plates 10 px, buttons 8 px, lamps round. Do not give every box the same corner.
-- **One joke or prop per panel**, such as a perforated edge, screws, tape or a stamp. Decoration never touches the text.
-- Plain fills or gentle fades. Keep a dark backing plate behind text that floats over the world.
+- **One joke or prop per panel**, such as a perforated edge, a paper clip, tape or a stamp. Decoration never touches the text.
+- Plain fills or gentle fades. Text that floats over the world gets a thick navy outline, or a streak of dark glass that fades away. No box behind it.
 
 ## Layout and input
 
@@ -70,6 +76,19 @@ Colour never works alone. Pair every state with a word and an icon or shape.
 - Touch targets are at least 44 real pixels, with 8 px between them.
 - Everything works with touch, mouse and gamepad. A panel that opens with a gamepad in use selects its main button.
 - Check a phone, a tablet and a desktop size, and the longest allowed player name.
+
+## On small phones
+
+Checked at 667 x 375 in Studio's device simulator.
+
+- **Controls are at least 44 px** in both directions, also when the screen is made smaller.
+- **The words of a line that matters are at least 12 px** in Studio's units. Shorten the line before the letters.
+- **At most five or six active controls at once.**
+- **The timer is at the top in the middle.**
+- **Both lower corners belong to Roblox's stick and jump button.** Nothing of ours covers them. Our own thumb buttons stand beside them.
+- **What is only needed sometimes appears only then**, such as a button for something in the hand.
+- **Touch buttons are hidden with a keyboard or a controller**, and come back with the next touch (`UserInputService.PreferredInput`).
+- **No box behind what reads without one.** An outline or a thin pane of glass is enough.
 
 ## Move the screen
 
@@ -112,4 +131,4 @@ Panels arrive in 0.2 seconds. Buttons sink onto their lip when pressed. Move onl
 
 ## Avoid
 
-Purple and blue gradients, glass effects, neon glow, rainbow buttons, identical rounded cards, black text outlines on everything, and jokes that hide what the player must do.
+Purple and blue gradients, shiny or blurred glass (ours is a plain pane, see above), neon glow, rainbow buttons, identical rounded cards, black text outlines on everything, and jokes that hide what the player must do.

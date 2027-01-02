@@ -76,7 +76,8 @@ function World.part(ctx: any, id: string, site: any, size: Vector3, label: strin
 	return part
 end
 
-function World.ready(ctx: any, p: Player): boolean
+-- Somebody of the crew who is on their feet, while the contract runs. Their hands may be full of anything, see ready.
+function World.there(ctx: any, p: Player): boolean
 	return ctx.live
 		and ctx.open
 		and World.Phase() == "Contract"
@@ -84,6 +85,10 @@ function World.ready(ctx: any, p: Player): boolean
 		and p.Parent == Players
 		and World.Member(p)
 		and Body.root(p) ~= nil
+end
+
+function World.ready(ctx: any, p: Player): boolean
+	return World.there(ctx, p)
 		and not (p:GetAttribute("Swallowed") or p:GetAttribute("Frozen") or p:GetAttribute("Hidden") or p:GetAttribute("Flight") or p:GetAttribute("Whirled") or p:GetAttribute("Turtle"))
 end
 

@@ -37,23 +37,6 @@ end
 local function ability(id: string, name: string, text: string, color: string, grades: { Grade }, aims: boolean?): Row
 	return { id = id, kind = "Ability", name = name, text = text, color = color, rarity = Gear.Rarity[id], ready = true, aims = aims, grades = grades }
 end
--- Not built yet. Its levels and prices are a proposal: an improvement costs twice and four times as much, 8 and 20 levels later.
-local function soon(kind: "Item" | "Ability", id: string, name: string, level: number, price: number, count: { number }, text: string, words: { string }, limit: { uses: { number }?, run: number? }?, numbers: { [string]: number | { number } }?): Row
-	local grades: { Grade } = {}
-	for i = 1, 3 do
-		local grade: Grade = { price = price * 2 ^ (i - 1), level = level + ({ 0, 8, 20 })[i], words = words[i] }
-		grade[if kind == "Item" then "uses" else "wait"] = count[i]
-		if limit then
-			grade.uses, grade.run = if limit.uses then limit.uses[i] else grade.uses, limit.run
-		end
-		for name, value in numbers or {} do
-			grade[name] = if type(value) == "table" then value[i] else value
-		end
-		grades[i] = grade
-	end
-	return { id = id, kind = kind, name = name, text = text, color = "C9CDD2", rarity = Gear.Rarity[id], ready = false, grades = grades }
-end
-
 Gear.List = {
 	-- reach: how far away a colleague may be. lasts: seconds the wrap holds. hits: how many blows it takes. near, flat: what stands this close to the pop is stunned for so long
 	item("BubbleWrap", "Bubble wrap", "Wrap yourself or a colleague. The next hit only goes pop.", "BFE4FF", {
