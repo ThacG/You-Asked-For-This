@@ -2,23 +2,26 @@
  "screen/HUD": {
   "kind": "screen",
   "by": "Claude Code",
-  "picture": "Concept_HUD_A.jpg",
+  "picture": "Concept_RunHUD_B.png",
   "faults": [
-   "no worn paper edges and no price tag on empty bays, on purpose"
+   "the line under the objective sits close to the torn edge"
   ],
   "shots": [
    "assets/previews/Screen_HUD_Desktop.jpg",
-   "assets/previews/Screen_HUD_Phone.jpg"
+   "assets/previews/Screen_HUD_Phone.jpg",
+   "assets/previews/Screen_HUD_Tablet.jpg"
   ],
-  "on": "2026-12-30",
+  "on": "2027-01-03",
   "marks": {
    "match": 9.0,
-   "readable": 9.5,
-   "devices": 9.0,
+   "readable": 9.2,
+   "devices": 9.2,
    "touch": 9.0,
-   "clean": 9.0
+   "clean": 9.2
   },
-  "before": []
+  "before": [
+   9.1
+  ]
  },
  "screen/Form": {
   "kind": "screen",
@@ -65,44 +68,48 @@
  "screen/Vote": {
   "kind": "screen",
   "by": "Claude Code",
-  "picture": "Concept_Panels_A.jpg",
+  "picture": "Concept_RunHUD_B.png",
   "faults": [
-   "flatter than the picture, so that it fits a phone"
+   "the three warnings are small beside the numbers"
   ],
   "shots": [
    "assets/previews/Screen_Vote_Desktop.jpg",
    "assets/previews/Screen_Vote_Phone.jpg"
   ],
-  "on": "2026-12-30",
+  "on": "2027-01-03",
   "marks": {
-   "match": 9.0,
+   "match": 8.8,
    "readable": 9.0,
    "devices": 9.0,
-   "touch": 9.0,
-   "clean": 8.5
+   "touch": 9.3,
+   "clean": 9.0
   },
-  "before": []
+  "before": [
+   8.9
+  ]
  },
  "screen/PaySlip": {
   "kind": "screen",
   "by": "Claude Code",
-  "picture": "Concept_Panels_A.jpg",
+  "picture": "Concept_RunHUD_B.png",
   "faults": [
-   "the lower half of the slip is a little empty"
+   "empty line between the note and the question"
   ],
   "shots": [
    "assets/previews/Screen_PaySlip_Desktop.jpg",
    "assets/previews/Screen_PaySlip_Phone.jpg"
   ],
-  "on": "2026-12-30",
+  "on": "2027-01-03",
   "marks": {
-   "match": 9.0,
-   "readable": 9.0,
+   "match": 8.9,
+   "readable": 9.1,
    "devices": 9.0,
-   "touch": 9.0,
-   "clean": 8.5
+   "touch": 9.2,
+   "clean": 8.9
   },
-  "before": []
+  "before": [
+   8.9
+  ]
  },
  "screen/Storage": {
   "kind": "screen",
@@ -1966,6 +1973,27 @@
    "timing": 9.0,
    "readable": 9.1,
    "clean": 9.0
+  },
+  "before": []
+ },
+ "screen/Excuse": {
+  "kind": "screen",
+  "by": "Claude Code",
+  "picture": "Concept_RunHUD_B.png",
+  "faults": [
+   "the rule of the five stamps is one long line"
+  ],
+  "shots": [
+   "assets/previews/Screen_Excuse_Desktop.jpg",
+   "assets/previews/Screen_Excuse_Phone.jpg"
+  ],
+  "on": "2027-01-03",
+  "marks": {
+   "match": 8.7,
+   "readable": 9.0,
+   "devices": 9.0,
+   "touch": 9.0,
+   "clean": 8.9
   },
   "before": []
  }

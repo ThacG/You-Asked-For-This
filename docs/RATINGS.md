@@ -20,7 +20,7 @@ Everything in the game with its rating, worst first. Written by `scripts/quality
 | [Places](#places) | 32 | 8.5 | 32 | 0 | 0 |
 | [Characters](#characters) | 127 | 8.3 | 127 | 0 | 0 |
 | [Models](#models) | 1615 | 8.4 | 1445 | 0 | 0 |
-| [Screens](#screens) | 38 | 8.7 | 38 | 0 | 0 |
+| [Screens](#screens) | 39 | 8.7 | 39 | 0 | 0 |
 | [Effects](#effects) | 55 | 8.8 | 55 | 0 | 0 |
 | [Film](#film) | 1 | 8.0 | 1 | 0 | 0 |
 | [Sounds](#sounds) | 731 | 8.1 | 585 | 0 | 0 |
@@ -922,17 +922,18 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **8.8** | Settings Keys | the phone page is rather empty, pressing a real controller is untested | gate |
 | **8.8** | Shop | controller only checked in code, no real device | gate |
 | **8.9** | Contract | the steel frame below the slip is missing, because it would cover the room | gate |
+| **8.9** | Excuse | the rule of the five stamps is one long line | gate |
 | **8.9** | Index | tried with a simulated phone, not with a finger on a real one; unknown things are one grey tile instead of their own outline | gate |
-| **8.9** | Pay Slip | the lower half of the slip is a little empty | gate |
 | **8.9** | Return | covers the upper middle until it is answered | gate |
 | **8.9** | Signals | a prompt can slide under the clock on a phone | gate |
 | **8.9** | Stuff | tried with a simulated phone, not with a finger on a real one; the rarity label is smaller than in the picture | gate |
-| **8.9** | Vote | flatter than the picture, so that it fits a phone | gate |
 | **8.9** | Wall | the paper has no texture | gate |
 | **9** | Form | flat and wide instead of tall, so that it fits a phone, and without the mug doodle | gate |
+| **9** | Pay Slip | empty line between the note and the question | gate |
 | **9** | Sell | the hint slip hangs over the lower edge | gate |
 | **9** | Trouble |  | gate |
-| **9.1** | HUD | no worn paper edges and no price tag on empty bays, on purpose | gate |
+| **9** | Vote | the three warnings are small beside the numbers | gate |
+| **9.1** | HUD | the line under the objective sits close to the torn edge | gate |
 | **9.1** | Loading | on a phone a long hint breaks into two lines; not tried on a real slow phone | gate |
 
 ## Effects
