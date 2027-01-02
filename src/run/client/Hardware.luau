@@ -266,35 +266,39 @@ end
 export type Push = { base: Frame, face: TextButton, label: TextLabel, set: (boolean) -> (), tint: (Color3) -> () }
 
 -- What each thumb button is painted in while it is off.
-local PAINT = { Torch = Sticker.SUN, Sprint = Sticker.MINT, Sneak = Sticker.LILAC, Drop = Sticker.ORANGE, Point = Sticker.SKY, Use = Sticker.PINK } :: { [string]: Color3 }
 
 -- The picture of this name, or the simple one from bars as long as there is none.
 function Hardware.picture(parent: Instance, name: string, at: UDim2, size: number, color: Color3): GuiObject
 	return if Sticker.known(name) then Sticker.icon(parent, name, at, size) else Hardware.icon(parent, name, at, size * 0.7, color)
 end
 
--- A round sticker to press, for thumbs. set shows it pressed in, with a yellow ring.
+-- See-through, like Roblox's own jump button, so that the buttons and pockets do not cover the game.
+local GLASS = 0.5
+function Hardware.glass(item: GuiObject): UIStroke
+	item.BackgroundColor3, item.BackgroundTransparency = Hardware.INK, GLASS
+	return make("UIStroke", { Color = Sticker.EDGE, Thickness = 2, Transparency = 0.45, ApplyStrokeMode = Enum.ApplyStrokeMode.Border }, item)
+end
+
+-- A round button for thumbs. set puts a yellow ring around it.
 function Hardware.round(parent: Instance, name: string, icon: string, size: number, act: () -> ()): Push
-	local base = make("Frame", { Name = name, AnchorPoint = Vector2.new(0.5, 0.5), Size = UDim2.fromOffset(size, size), BackgroundColor3 = Sticker.EDGE }, parent)
-	round(base, size)
-	local line = make("Frame", { Name = "Line", Position = UDim2.fromOffset(3, 3), Size = UDim2.new(1, -6, 1, -6), BackgroundColor3 = Hardware.INK }, base)
-	round(line, size)
-	local face = make("TextButton", { Name = "Face", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.new(1, -13, 1, -13), BackgroundColor3 = PAINT[name] or PAPER, Text = "", AutoButtonColor = true, Selectable = false, ZIndex = 3 }, base)
+	local base = make("Frame", { Name = name, AnchorPoint = Vector2.new(0.5, 0.5), Size = UDim2.fromOffset(size, size), BackgroundTransparency = 1 }, parent)
+	local face = make("TextButton", { Name = "Face", Size = UDim2.fromScale(1, 1), Text = "", AutoButtonColor = true, Selectable = false, ZIndex = 3 }, base)
 	round(face, size)
-	shade(face, 1, 0.9)
-	local picture = Hardware.picture(face, if icon == "Go" then "Point" else icon, UDim2.fromScale(0.5, 0.43), size * 0.6, Hardware.INK)
-	local label = Kit.text(face, name:upper(), 0, 0, size, 18, 15, Kit.WHITE, Enum.TextXAlignment.Center, Kit.COMIC)
-	label.AnchorPoint, label.Position, label.Size, label.ZIndex = Vector2.new(0.5, 0.5), UDim2.new(0.5, 0, 1, -5), UDim2.new(1, 30, 0, 18), 7
+	local line = Hardware.glass(face)
+	local picture = Hardware.picture(face, if icon == "Go" then "Point" else icon, UDim2.fromScale(0.5, 0.45), size * 0.62, Kit.WHITE)
+	local label = Kit.text(face, name:upper(), 0, 0, size, 16, math.clamp(size * 0.2, 11, 15), Kit.WHITE, Enum.TextXAlignment.Center, Kit.COMIC)
+	label.AnchorPoint, label.Position, label.Size, label.ZIndex = Vector2.new(0.5, 0.5), UDim2.new(0.5, 0, 1, -5), UDim2.new(1, 30, 0, 16), 7
 	label.TextTruncate = Enum.TextTruncate.None
 	make("UIStroke", { Color = Hardware.INK, Thickness = 2.5 }, label)
-	local on, plain = false, PAINT[name] or PAPER
+	local on, plain = false, nil :: Color3?
 	local function draw()
-		face.BackgroundColor3 = if on then Kit.YELLOW else plain
-		base.BackgroundColor3 = if on then Kit.YELLOW else Sticker.EDGE
-		picture.Position = UDim2.new(0.5, 0, 0.43, 0)
+		face.BackgroundColor3 = plain or Hardware.INK
+		face.BackgroundTransparency = if plain then 0.35 else GLASS
+		line.Color, line.Thickness, line.Transparency = if on then Kit.YELLOW else Sticker.EDGE, if on then 3.5 else 2, if on then 0 else 0.45
+		picture.Position = UDim2.fromScale(0.5, 0.45)
 	end
 	face.MouseButton1Down:Connect(function()
-		picture.Position = UDim2.new(0.5, 0, 0.43, 3)
+		picture.Position = UDim2.new(0.5, 0, 0.45, 2)
 	end)
 	for _, signal in { face.MouseButton1Up, face.MouseLeave } do
 		(signal :: RBXScriptSignal):Connect(draw)
@@ -380,7 +384,7 @@ end
 -- high: for a compartment that is wider than it is high. Its price tag hangs in the corner. mark shows it as the place to drop something, lift
 -- leaves it empty while its item is being dragged.
 local WELL_TOP, WELL_LOW = Color3.fromHex("0A4B44"), Color3.fromHex("12806E") -- teal, like the inside of the lunch box
-function Hardware.bay(parent: Instance, name: string, size: number, act: () -> (), high: number?): Bay
+function Hardware.bay(parent: Instance, name: string, size: number, act: () -> (), high: number?, glass: boolean?): Bay
 	local tall = high or size
 	local base = make("Frame", { Name = name, Size = UDim2.fromOffset(size, tall), BackgroundTransparency = 1 }, parent)
 	local rim = Kit.box(base, 0, 0, size, tall, Color3.fromHex("3FD9B4"), 11)
@@ -390,12 +394,28 @@ function Hardware.bay(parent: Instance, name: string, size: number, act: () -> (
 	round(face, 8)
 	local ground = make("UIGradient", { Color = ColorSequence.new(WELL_TOP, WELL_LOW), Rotation = 90 }, face)
 	local hand = Hardware.hand(face, UDim2.fromScale(0.5, 0.52), math.min(size, tall) * 0.5, Color3.fromHex("3E9C88"))
+	local rest = { edge.Color, edge.Thickness, edge.Transparency } :: { any }
+	local low = WELL_LOW
+	if glass then -- a pocket during a contract: nothing but a pane with a thin line around it
+		edge:Destroy()
+		edge = Hardware.glass(rim)
+		rest = { edge.Color, edge.Thickness, edge.Transparency }
+		rim.BackgroundTransparency, face.BackgroundTransparency, face.Position, face.Size = 1, GLASS, UDim2.fromOffset(0, 0), UDim2.fromScale(1, 1)
+		;(face:FindFirstChildOfClass("UICorner") :: UICorner).CornerRadius = UDim.new(0, 11)
+		low = Hardware.INK
+		ground.Color = ColorSequence.new(low)
+		hand:ClearAllChildren() -- an empty pocket is simply empty
+	end
 	local view = make("ViewportFrame", { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.new(1, -4, 1, -12), BackgroundTransparency = 1, Ambient = Color3.fromHex("C8C8C8"), LightColor = Kit.WHITE, LightDirection = Vector3.new(-1, -1.4, -0.8) }, face)
 	local marks = make("Frame", { Name = "Marks", Size = UDim2.fromScale(1, 1), BackgroundTransparency = 1, ZIndex = 6 }, face)
-	local tag = Hardware.tag(base, size - 45, tall - 17, 46, 18, 6, 0, 1.5)
+	local tag = if glass then make("Frame", { Name = "Price", Position = UDim2.fromOffset(size - 43, tall - 16), Size = UDim2.fromOffset(46, 18), BackgroundTransparency = 1 }, base) else Hardware.tag(base, size - 45, tall - 17, 46, 18, 6, 0, 1.5)
 	tag.Rotation, tag.ZIndex = -6, 7
 	local price = Kit.text(tag, "", 9, 0, 35, 18, 14, Color3.fromHex("17694A"), Enum.TextXAlignment.Center)
 	price.ZIndex, price.TextTruncate = 5, Enum.TextTruncate.None
+	if glass then
+		price.TextColor3, price.FontFace = Sticker.MINT, Kit.COMIC
+		make("UIStroke", { Color = Hardware.INK, Thickness = 2 }, price)
+	end
 	tag.Visible = false
 	face.Activated:Connect(act)
 	local shown: string? = nil
@@ -407,7 +427,7 @@ function Hardware.bay(parent: Instance, name: string, size: number, act: () -> (
 	return {
 		base = base, face = face, view = view,
 		mark = function(on: boolean)
-			edge.Color, edge.Thickness = if on then Kit.YELLOW else Hardware.INK, if on then 4 else 1.5
+			edge.Color, edge.Thickness, edge.Transparency = if on then Kit.YELLOW else rest[1], if on then 4 else rest[2], if on then 0 else rest[3]
 		end,
 		lift = function(on: boolean)
 			lifted = on
@@ -426,9 +446,9 @@ function Hardware.bay(parent: Instance, name: string, size: number, act: () -> (
 			view:ClearAllChildren()
 			marks:ClearAllChildren()
 			local rarity = if kind then Items.rarity(kind) else nil
-			ground.Color = ColorSequence.new(WELL_TOP, WELL_LOW:Lerp(if rarity then rarity.color else WELL_LOW, 0.34))
+			ground.Color = ColorSequence.new(if glass then low else WELL_TOP, low:Lerp(if rarity then rarity.color else low, if glass then 0.6 else 0.34))
 			if rarity then
-				Hardware.pips(marks, 3, 7, rarity.rank, rarity.color, 5, true)
+				Hardware.pips(marks, 3, 7, rarity.rank, rarity.color, if glass then 4 else 5, not glass)
 			end
 			for i, id in odd do -- a dot in the colour of each mutation, under the lamp
 				if i <= 3 then

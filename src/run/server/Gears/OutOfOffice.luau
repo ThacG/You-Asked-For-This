@@ -2,6 +2,7 @@
 -- Out of office: for some seconds somebody is only light. Nothing can touch them, they can touch nothing, and walls do not stop them. One light
 -- thing may go into the drawer with them, and the next use gives it back.
 local PhysicsService = game:GetService("PhysicsService")
+local Players = game:GetService("Players")
 local Body = require(script.Parent.Parent.Body)
 local Capsule = require(script.Parent.Parent.Services.CapsuleService)
 local Creatures = require(script.Parent.Parent.Services.CreatureService)
@@ -14,6 +15,7 @@ local up = Vector3.yAxis
 type Cast = { hit: number, stops: number, level: number, good: Vector3, id: number?, range: number, active: boolean, next: number }
 local casts: { [Player]: Cast } = {}
 local drawer: { [number]: number } = {}
+local stood: { [number]: Vector3 } = {} -- where the owner of a drawer was last, in case they leave the game with it
 
 -- A body of light collides with nothing but the floor that its own screen lays under its feet, see GearFxAway.
 local Ghost, Floor = "Away", "AwayFloor"
@@ -53,9 +55,14 @@ local function nearest(at: Vector3, fallback: Vector3): Vector3
 	return fallback
 end
 
+-- The target, a colleague or something heavy in the arms? That does not go through a wall.
+local function full(p: Player): boolean
+	return p:GetAttribute("HasTarget") ~= nil or (p:GetAttribute("Carrying") ~= nil and not p:GetAttribute("Light"))
+end
+
 function Away.use(ask: Reach.Ask): string?
 	local p, root = ask.player, ask.root
-	if p:GetAttribute("HasTarget") then return "GearArms" end
+	if full(p) then return "GearArms" end
 	if p:GetAttribute("Promoted") then return "GearNot" end
 	local good = free(root.Position)
 	if not good then return "GearRoom" end
@@ -85,9 +92,9 @@ end
 
 function Away.drop(p: Player, now: number)
 	local c = casts[p]
-	casts[p] = nil
-	p:SetAttribute("AwayTill", nil)
 	if not c then return end
+	casts[p] = nil
+	if c.active then p:SetAttribute("AwayTill", nil) end -- before that it belongs to something else, such as a promotion
 	local root = Body.root(p)
 	local to = if root and c.active and Reach.inside(root.Position) and not Capsule.Contains(root.Position) then nearest(root.Position, c.good) else c.good
 	if root and c.active then Reach.put(p, to) end
@@ -95,11 +102,17 @@ function Away.drop(p: Player, now: number)
 end
 
 function Away.step(now: number)
+	for who, id in drawer do
+		if not Players:GetPlayerByUserId(who) then -- gone for good, and what they filed still belongs to the crew
+			drawer[who] = nil
+			Storage.Return(id, stood[who])
+		end
+	end
 	for p, c in casts do
 		if now < c.next and now < c.stops then continue end
 		c.next = now + 0.099
 		local root = Body.root(p)
-		if not root or now >= c.stops or p:GetAttribute("HasTarget") then
+		if not root or now >= c.stops or full(p) then
 			Away.drop(p, now)
 			continue
 		end
@@ -109,7 +122,7 @@ function Away.step(now: number)
 			p:SetAttribute("AwayTill", c.stops)
 			Creatures.LoseSight(p)
 			local at = c.id and Storage.At(c.id)
-			if c.id and at and (at - root.Position - Reach.Eyes).Magnitude <= c.range and Storage.File(c.id) then drawer[p.UserId] = c.id end
+			if c.id and at and (at - root.Position - Reach.Eyes).Magnitude <= c.range and Storage.File(c.id) then drawer[p.UserId], stood[p.UserId] = c.id, c.good end
 			local near = {} -- they wonder where somebody went
 			for _, one in Reach.beasts() do
 				if (one.at - root.Position).Magnitude < 70 then table.insert(near, one.beast.model) end
@@ -120,6 +133,7 @@ function Away.step(now: number)
 			Reach.put(p, c.good)
 		else
 			c.good = free(root.Position) or c.good
+			stood[p.UserId] = c.good
 		end
 	end
 end
@@ -127,6 +141,7 @@ end
 function Away.clear()
 	for p in casts do Away.drop(p, workspace:GetServerTimeNow()) end
 	table.clear(drawer)
+	table.clear(stood)
 end
 
 return Away

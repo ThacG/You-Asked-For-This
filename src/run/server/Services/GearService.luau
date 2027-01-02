@@ -15,6 +15,7 @@ local Guard = require(script.Parent.Parent.Guard)
 local Perks = require(ServerScriptService.Common.Perks)
 local Reach = require(Gears.Reach)
 local Rules = require(ReplicatedStorage.Run.GearRules)
+local SmashService = require(script.Parent.SmashService)
 local StateService = require(script.Parent.StateService)
 local Tally = require(script.Parent.Parent.Tally)
 
@@ -219,9 +220,11 @@ function GearService.Step(now: number)
 	if not open then
 		return
 	end
+	SmashService.Mild = true -- colleagues are never hurt by it
 	for id, act in ACTS do
 		Guard.run(id, act.step, now)
 	end
+	SmashService.Mild = false
 	sweep(now)
 	for _, player in Players:GetPlayers() do
 		show(player)
@@ -319,7 +322,7 @@ local function press(player: Player, slot: any, yaw: any, pitch: any, name: stri
 			loan.spent = now
 		end
 	end
-	if one.id ~= "Termination" or not free then Tally.open(player, "G" .. one.id) end
+	if not free or (one.id ~= "Termination" and one.id ~= "FinalDeadline") then Tally.open(player, "G" .. one.id) end
 	show(player)
 end
 

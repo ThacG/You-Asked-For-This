@@ -15,6 +15,7 @@ local Blow = {}
 local UP = Vector3.yAxis
 local FLIES = 0.6 -- seconds in the air
 local LOOT = 14 -- pieces of loot that fly from one blow
+local DOOR = 16 -- studs: nobody is thrown any closer to the capsule than this
 local GONE = { Air = true, Gone = true, Vanish = true, Smoke = true, Pile = true, Melted = true } :: { [string]: boolean }
 
 type Flight = { beast: any, way: Vector3, left: number, pace: number, last: number }
@@ -96,6 +97,12 @@ function Blow.step(now: number)
 			local toX, toZ = Floor.map(at + one.way)
 			while go > 0.01 do -- a stud at a time, so that nobody ends up in a wall
 				local much = math.min(1, go)
+				local nextX, nextZ = x + (toX - x) * much, z + (toZ - z) * much
+				if nextX * nextX + nextZ * nextZ < math.min(DOOR ^ 2, x * x + z * z) then
+					one.left = 0
+					break
+				end
+				toX, toZ, x, z = toX + nextX - x, toZ + nextZ - z, nextX, nextZ
 				CreatureService.Drift(one.beast, (toX - x) * much, (toZ - z) * much)
 				go -= much
 			end

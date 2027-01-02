@@ -6,7 +6,7 @@ local Settings = require(Common:WaitForChild("Settings"))
 local Ui = require(script.Parent:WaitForChild("Ui")) :: any
 
 local Thumbs = {}
-Thumbs.SIZE = 76 -- of every button, before its scale
+Thumbs.SIZE = 56 -- of every button, before its scale
 -- The name of the button, which is also its setting with "Spot" before it, and its picture.
 Thumbs.List = { { "Sprint", "Shoe" }, { "Sneak", "Sneak" }, { "Drop", "Drop" }, { "Torch", "Torch" }, { "Point", "Go" }, { "Use", "Use" } }
 
@@ -42,7 +42,7 @@ function Thumbs.where(gui: ScreenGui, name: string, saved: any, found: ((GuiObje
 	end
 	local x, y, half = Thumbs.jump(gui, found)
 	local size = Thumbs.SIZE * scale
-	local side = half + 9 + size / 2
+	local side = half + 8 + size / 2
 	local across = if name == "Sprint" or name == "Torch" then 0 elseif name == "Use" then side + size + 8 else side
 	local up = if name == "Sneak" then 0 elseif name == "Torch" or name == "Point" then side + size + 8 else side
 	return Vector2.new(view.X - x - across, view.Y - y - up), scale

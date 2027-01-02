@@ -417,13 +417,13 @@ end
 -- A round button above SPRINT on a phone, the same one with its key for everyone else.
 local function buildTorch()
 	local gui = Kit.gui("RunTorch", 4)
-	local touch, key = Hardware.round(gui, "Torch", "Torch", 76, MoodController.Torch), Hardware.round(gui, "Torch", "Torch", 76, MoodController.Torch)
+	local touch, key = Hardware.round(gui, "Torch", "Torch", 56, MoodController.Torch), Hardware.round(gui, "Torch", "Torch", 46, MoodController.Torch)
 	GaitController.Place(gui, touch.base, "Torch")
 	key.base.Name, key.base.AnchorPoint, key.base.Position = "TorchKey", Vector2.new(1, 1), UDim2.new(1, -16, 1, -16)
 	Kit.fit(gui, key.base)
 	local function draw()
 		local input = UserInputService.PreferredInput
-		local on = State.get("Phase") == "Contract" and (State.list("MonsterShift") or {}).owner ~= Players.LocalPlayer.UserId -- monsters see well enough
+		local on = State.get("Phase") == "Contract" and (State.list("MonsterShift") or {}).owner ~= Players.LocalPlayer.UserId and (lit or burning()) -- monsters see well enough, and by day nobody needs it
 		touch.base.Visible, key.base.Visible = on and input == Enum.PreferredInput.Touch, on and input ~= Enum.PreferredInput.Touch
 		key.label.Text = if input == Enum.PreferredInput.Gamepad then `TORCH {Keys.sign("PadTorch")}` else `TORCH {Keys.name("KeyTorch")}`
 		key.label.TextSize = 12

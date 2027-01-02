@@ -41,6 +41,8 @@ local function fits(player: Player, mate: Player?, beast: any?, now: number, rea
 	local mine = root and standing(root)
 	if not root or not mine then
 		return nil, "GearRoom"
+	elseif player:GetAttribute("Promoted") or (mate and mate:GetAttribute("Promoted")) then -- a giant does not fit where a person stood
+		return nil, "GearNot"
 	end
 	if mate then
 		local other = Body.root(mate)

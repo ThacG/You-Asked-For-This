@@ -52,6 +52,8 @@ end
 function CtrlZ.use(ask: Reach.Ask): string?
 	if ask.player:GetAttribute("Carrying") then
 		return "GearArms" -- or the target would be at the door at once
+	elseif ask.player:GetAttribute("Promoted") then -- a giant does not fit where a person stood
+		return "GearNot"
 	end
 	local index, feet = back(ask.player, ask.now - ask.grade.back)
 	local humanoid = Body.humanoid(ask.player)

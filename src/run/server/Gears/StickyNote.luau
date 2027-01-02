@@ -123,6 +123,8 @@ local function fits(player: Player, note: Note, reach: number): (Vector3?, strin
 	local root = Body.root(player)
 	if player:GetAttribute("Carrying") then
 		return nil, "GearArms"
+	elseif player:GetAttribute("Promoted") then -- a giant does not fit there
+		return nil, "GearNot"
 	elseif not root or not table.find(notes, note) or (note.at.Position - root.Position).Magnitude > reach then
 		return nil, "GearFar"
 	end

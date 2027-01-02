@@ -103,7 +103,7 @@ end
 local function build(): ScreenGui
 	local gui = Kit.gui("RunLegs", 4)
 	for name, icon in { Sprint = "Shoe", Sneak = "Sneak" } do
-		local button = Hardware.round(gui, name, icon, 76, function()
+		local button = Hardware.round(gui, name, icon, Thumbs.SIZE, function()
 			toggle(name)
 		end)
 		button.base.Visible = false

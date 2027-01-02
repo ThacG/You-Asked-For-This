@@ -19,7 +19,7 @@ local Tally = require(script.Parent.Parent.Tally)
 
 local SmashService = {}
 
-type Falling = { fate: Smash.Fate, lands: number }
+type Falling = { fate: Smash.Fate, lands: number, mild: boolean }
 type Fixture = { part: BasePart, x: number, y: number, z: number, w: number, h: number, d: number, wall: boolean } -- in map space
 type Roof = { part: BasePart, rect: Smash.Rect }
 type Scene = {
@@ -30,6 +30,7 @@ type Scene = {
 local scene: Scene?
 
 SmashService.Hit = nil :: ((Player, number, string) -> ())? -- set by ContractService: who, how much health, and the notice
+SmashService.Mild = false -- true while an item or ability breaks things, see GearService.Step: what tips over because of a colleague hurts nobody
 SmashService.Noise = nil :: ((Vector3, number, any?) -> ())? -- set by CreatureService: where, how loud, and which creature made it
 
 -- set by whoever minds what breaks, in map space: a piece of furniture, a piece of wall or something hanging
@@ -79,7 +80,7 @@ local function act(now: Scene, fates: { Smash.Fate }, by: any?)
 		home:SetAttribute("How", fate.how)
 		home:SetAttribute("Broken", start) -- last, because clients wait for this one
 		if fate.how == "Topple" then
-			table.insert(now.falling, { fate = fate, lands = start + Smash.Fall })
+			table.insert(now.falling, { fate = fate, lands = start + Smash.Fall, mild = SmashService.Mild })
 		end
 		if SmashService.Noise then
 			SmashService.Noise(land, LOUD[Smash.class(now.state, fate.index)] or 60, by)
@@ -701,7 +702,7 @@ function SmashService.Step(clock: number)
 		local one = now.falling[i]
 		if clock >= one.lands then
 			table.remove(now.falling, i)
-			for _, player in Players:GetPlayers() do
+			for _, player in if one.mild then {} else Players:GetPlayers() do
 				local root = Body.root(player)
 				if root and SmashService.Hit and not player:GetAttribute("Ride") and root.Position.Y - Floor.at(root.Position) < 7 then
 					local x, z = toMap(root.Position)

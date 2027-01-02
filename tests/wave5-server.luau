@@ -232,6 +232,10 @@ return function(theatre: any): string
 	Curse.Struck(ann, "Tongued")
 	check("never into a wall", root.Position.Z == 75)
 	free = true
+	ann:SetAttribute("ClauseSafe", here.workspace:GetServerTimeNow() + 1)
+	Curse.Struck(ann, "Tongued")
+	check("nor whoever the immortality clause has just saved", root.Position.Z == 75)
+	ann:SetAttribute("ClauseSafe", nil)
 	Curse.Struck(ann, "Tongued")
 	check(`behind the frog where there is room`, root.Position.Z == 55)
 

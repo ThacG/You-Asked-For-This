@@ -1241,6 +1241,12 @@ end)
 later("gearrules2", function(test)
 	return load("tests/gearservice.luau")(theatre, load("src/common/shared/Gear.luau"), test)
 end)
+later("gearcases", function(test) -- two things at once, leaving and ending in the middle, and everything at random
+	return load("tests/gearservice.luau")(theatre, load("src/common/shared/Gear.luau"), function(t)
+		t.grid, t.theatre = load(`{SERVER}/Creatures/Grid.luau`), theatre
+		return test(t)
+	end)
+end)
 later("gearservice", function(test) -- the same on the pretend server: requests, monsters, colleagues, giants, loot and the next contract
 	return test(theatre, load("src/common/shared/Gear.luau"))
 end)

@@ -39,6 +39,9 @@ local function fly(ask: Reach.Ask, player: Player, points: { Vector3 }, hook: Ve
 end
 
 local function mate(ask: Reach.Ask, one: any): string?
+	if one.player:GetAttribute("Promoted") then
+		return "GearBig"
+	end
 	local feet = Reach.beside(ask.root, one.at, 4, true)
 	if not feet or not Reach.home(feet) then
 		return "GearRoom"
@@ -68,6 +71,9 @@ local function loot(ask: Reach.Ask, one: any): string?
 end
 
 local function wall(ask: Reach.Ask, hit: any): string?
+	if ask.player:GetAttribute("Promoted") then -- a giant does not fit there
+		return "GearNot"
+	end
 	local at, normal = hit.Position, hit.Normal
 	local why = Reach.holds(ask.from, hit)
 	if why then

@@ -36,6 +36,8 @@ return function(theatre: any, Gear: any, suite: any?): string
 		return { half = 200, side = 201, step = 2 }
 	end, nearest = function(_, x, z)
 		return { x = x, z = z }
+	end, Storey = function()
+		return 0
 	end, at = function(_, id)
 		return id
 	end, path = function()

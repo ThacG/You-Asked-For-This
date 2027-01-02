@@ -26,6 +26,7 @@ local Tricks = require(ReplicatedStorage.Run:WaitForChild("Tricks"))
 local GearRules = require(ReplicatedStorage.Run:WaitForChild("GearRules"))
 local State = require(Client:WaitForChild("State"))
 local Sticker = require(Client:WaitForChild("Sticker"))
+local Thumbs = require(Client:WaitForChild("Thumbs"))
 local Ui = require(Client:WaitForChild("Ui"))
 
 local DepthReport = require(script.Parent:WaitForChild("DepthReport"))
@@ -56,32 +57,44 @@ local function group(name: string, w: number, h: number, anchor: Vector2, at: UD
 end
 
 -- The largest size of a line that shrinks to fit. The limit is in screen pixels, so it has to grow with the group it is in.
-local function limit(line: TextLabel, size: number)
+local function limit(line: TextLabel, size: number): (number) -> ()
 	local most = make("UITextSizeConstraint", { MaxTextSize = size }, line)
 	local home = line.Parent
 	while home and home.Parent ~= gui do
 		home = home.Parent
 	end
 	local scale = home and home:FindFirstChildOfClass("UIScale")
+	local function grow()
+		most.MaxTextSize = math.max(1, size * (if scale then scale.Scale else 1))
+	end
 	if scale then
-		local function grow()
-			most.MaxTextSize = math.max(1, size * scale.Scale)
-		end
 		scale:GetPropertyChangedSignal("Scale"):Connect(grow)
+	end
+	grow()
+	return function(new: number)
+		size = new
 		grow()
 	end
 end
 
--- Top: a red punch clock that peeks in from above, the goal on the ticket it has just printed, and your breath below.
+-- A phone: thumbs at the bottom, and no room to spare. Everything that can wait is hidden there, see docs/art/UI_STYLE.md.
+local function small(): boolean
+	return UserInputService.PreferredInput == Enum.PreferredInput.Touch and math.min(gui.AbsoluteSize.X, gui.AbsoluteSize.Y) < 500
+end
+
+-- Top: a red punch clock that peeks in from above, the goal on the ticket it has just printed, and your breath below while it is not full.
 local strip: Frame, goal: TextLabel, detail: TextLabel, breath: Frame, breathBar: Frame
 local setClock: (string, Color3) -> ()
-local BREATH = 236
+local layStrip: () -> ()
+local BREATH = 180
+local FRESH = 7 -- seconds that a phone shows the line below the goal
+local news = { title = "", till = 0 }
 
 local function buildStrip()
-	strip = group("Strip", 480, 80, Vector2.new(0.5, 0), UDim2.new(0.5, 0, 0, 8))
+	strip = group("Strip", 480, 70, Vector2.new(0.5, 0), UDim2.new(0.5, 0, 0, 6))
 	strip:AddTag("HudBoard") -- tags of things in the world stay below it
-	Sticker.art(strip, "Ticket", 52, 2, 376, 72, 1)
-	local clock = Sticker.art(strip, "Clock", 240 - 97, -69, 194, 92.6, 3) -- its upper half is in the bar of Roblox
+	local ticket = Sticker.art(strip, "Ticket", 0, 0, 1, 1, 1)
+	local clock = Sticker.art(strip, "Clock", 0, 0, 1, 1, 3) -- its upper half is in the bar of Roblox
 	local time_ = text(clock, "", 0, 0, 0, 0, 31, Kit.YELLOW, CENTER, Kit.COMIC)
 	time_.AnchorPoint, time_.Position, time_.Size = Vector2.new(0.5, 0.5), UDim2.fromScale(0.512, 0.655), UDim2.fromScale(0.54, 0.4)
 	setClock = function(words: string, color: Color3)
@@ -90,29 +103,54 @@ local function buildStrip()
 		end
 		time_.TextColor3 = color
 	end
-	goal = text(strip, "", 72, 20, 336, 25, 22, Sticker.NAVY, CENTER, Kit.COMIC)
-	detail = text(strip, "", 68, 44, 344, 17, 14, Color3.fromHex("3A3F66"), CENTER, Kit.PLAIN)
+	goal = text(strip, "", 0, 0, 1, 1, 20, Sticker.NAVY, CENTER, Kit.COMIC)
+	detail = text(strip, "", 0, 0, 1, 1, 13, Color3.fromHex("3A3F66"), CENTER, Kit.PLAIN)
 	goal.ZIndex, detail.ZIndex = 4, 4
 	goal.TextScaled, detail.TextScaled = true, true -- some tasks and things have long names
-	limit(goal, 22)
-	limit(detail, 14)
-	breathBar = make("Frame", { Name = "Breath", Position = UDim2.fromOffset(140, 76), Size = UDim2.fromOffset(BREATH, 10), BackgroundTransparency = 1, ZIndex = 4 }, strip)
-	local well = Sticker.plate(breathBar, 0, 0, BREATH, 10, Sticker.NAVY, 5, 2.5, 2)
-	breath = box(well, 0, 0, BREATH, 10, Sticker.MINT, 5)
-	make("UIGradient", { Color = ColorSequence.new(Kit.WHITE, Color3.new(0.8, 0.8, 0.8)), Rotation = 90 }, breath)
-	for i = 1, 4 do
-		local seam = box(well, BREATH / 5 * i - 1, -1, 2.5, 12, Sticker.NAVY)
-		seam.Rotation, seam.ZIndex = 16, 3
+	local goalSize, detailSize = limit(goal, 20), limit(detail, 13)
+	breathBar = make("Frame", { Name = "Breath", Size = UDim2.fromOffset(BREATH, 8), BackgroundTransparency = 1, ZIndex = 4 }, strip)
+	local well = Sticker.plate(breathBar, 0, 0, BREATH, 8, Sticker.NAVY, 4, 0, 2)
+	breath = box(well, 0, 0, BREATH, 8, Sticker.MINT, 4)
+	Sticker.art(breathBar, "Shoe", -34, -9, 40, 22, 5)
+	local shown = ""
+	layStrip = function()
+		local phone = small()
+		local words = detail.Text ~= "" and (not phone or os.clock() < news.till or State.get("Phase") ~= "Contract")
+		local key = `{phone} {words}`
+		if key == shown then
+			return
+		end
+		shown = key
+		local k = if phone then 0.7 else 0.86
+		local high = if phone then (if words then 62 else 48) else 62
+		strip.Size = UDim2.fromOffset(480, high + 6)
+		ticket.Position, ticket.Size = UDim2.fromOffset(240 - 188 * k, 0), UDim2.fromOffset(376 * k, high)
+		clock.Position, clock.Size, time_.TextSize = UDim2.fromOffset(240 - 97 * k, -71 * k), UDim2.fromOffset(194 * k, 92.6 * k), 31 * k
+		local from = 22 * k -- the clock covers as much
+		goal.Position, goal.Size = UDim2.fromOffset(240 - 168 * k, from), UDim2.fromOffset(336 * k, if words then 20 else high - from - 8)
+		detail.Visible, detail.Position, detail.Size = words, UDim2.fromOffset(240 - 168 * k, from + 20), UDim2.fromOffset(336 * k, 16)
+		goalSize(if phone then 18 else 20)
+		detailSize(13)
+		breathBar.Position = UDim2.fromOffset(240 - BREATH / 2 + 12, high + 4)
 	end
-	Sticker.art(breathBar, "Shoe", -46, -12, 57, 31, 5)
+end
+
+-- New words for the strip. A phone shows the second line only for a while after the first one has changed.
+local function say(title: string, line: string)
+	local plain = title:gsub("%s+%d+/%d+.*", "") -- a new count is no new goal
+	if plain ~= news.title then
+		news.title, news.till = plain, os.clock() + FRESH
+	end
+	goal.Text, detail.Text = title, line
+	layStrip()
 end
 
 local function drawBreath()
 	local me = Players.LocalPlayer
 	local energy = me:GetAttribute("Energy") or 1
-	breathBar.Visible = State.get("Phase") == "Contract"
+	breathBar.Visible = State.get("Phase") == "Contract" and energy < 0.995
 	breath.Visible = energy > 0.01
-	breath.Size = UDim2.fromOffset(math.floor(BREATH * energy), 10)
+	breath.Size = UDim2.fromOffset(math.floor(BREATH * energy), 8)
 	breath.BackgroundColor3 = if me:GetAttribute("Spent") then Sticker.RED elseif energy < 0.35 then Sticker.SUN else Sticker.MINT
 end
 
@@ -261,7 +299,7 @@ end
 
 -- Left: everybody's face on a lanyard, with what they are doing or voting. The lamp says it by colour and sign.
 local crewList: Frame
-type Row = { base: Frame, face: ImageLabel, ring: Frame, name: Sticker.Words, pill: Frame, state: TextLabel, lamp: Hardware.Lamp, shown: string?, id: number? }
+type Row = { base: Frame, face: ImageLabel, ring: Frame, name: Sticker.Words, pill: Frame, state: TextLabel, lamp: Hardware.Lamp, shown: string?, id: number?, strap: Frame, till: number }
 local rows: { Row } = {}
 local HEAD, STRAPS = 36, { Sticker.TEAL, Sticker.ORANGE, Sticker.RED, Sticker.SKY }
 local function buildCrew()
@@ -279,7 +317,7 @@ local function buildCrew()
 		local pill = Sticker.plate(base, 50, 25, 60, 14, Sticker.MINT, 7, 2, 2)
 		local state = text(pill, "", 0, 0, 0, 0, 12, Sticker.NAVY, CENTER, Kit.COMIC)
 		state.Size, state.TextTruncate = UDim2.fromScale(1, 1), Enum.TextTruncate.None
-		rows[i] = { base = base, face = face, ring = ring, name = name, pill = pill, state = state, lamp = Hardware.lamp(base, UDim2.fromOffset(HEAD + 3, 8), 16, 6) }
+		rows[i] = { base = base, face = face, ring = ring, name = name, pill = pill, state = state, lamp = Hardware.lamp(base, UDim2.fromOffset(HEAD + 3, 8), 16, 6), strap = strap, till = 0 }
 	end
 end
 
@@ -309,9 +347,19 @@ local function crewState(mate: any, phase: string): (string, Color3, string?)
 	return if mate.aboard then "ABOARD" else "OUTSIDE", if mate.aboard then Kit.MINT else Kit.YELLOW, if mate.aboard then "Tick" else "Go"
 end
 
+-- A phone shows the faces only, and the words for a few seconds after something has changed.
+local function showNames(phase: string)
+	local phone = small()
+	for i, row in rows do
+		local words = not phone or phase ~= "Contract" or os.clock() < row.till
+		row.name.base.Visible, ((row.pill.Parent :: Instance) :: Frame).Visible, row.strap.Visible = words, words, not phone
+		row.base.Position = UDim2.fromOffset(0, (i - 1) * (if phone then 43 else 47))
+	end
+end
+
 local function drawCrew(phase: string)
 	local crew = State.list("Crew") or {}
-	crewList.Visible = #crew > 0 and (phase ~= "Ended" or State.list("After") ~= nil) and phase ~= "Reveal" and phase ~= "Ballot" and phase ~= "Pick" and phase ~= "Break" and not HudController.ShelfOpen
+	crewList.Visible = #crew > 1 and (phase ~= "Ended" or State.list("After") ~= nil) and phase ~= "Reveal" and phase ~= "Ballot" and phase ~= "Pick" and phase ~= "Break" and not HudController.ShelfOpen
 	for i, row in rows do
 		local mate = crew[i]
 		row.base.Visible = mate ~= nil
@@ -319,7 +367,7 @@ local function drawCrew(phase: string)
 			local word, color, sign = crewState(mate, phase)
 			local key = `{mate.name} {word}`
 			if key ~= row.shown then
-				row.shown = key
+				row.shown, row.till = key, os.clock() + 4
 				row.name.set(mate.name)
 				row.name.size(math.clamp(17 * 11 / math.max(11, #mate.name), 11, 17)) -- long names get smaller
 				row.state.Text = word
@@ -334,20 +382,21 @@ local function drawCrew(phase: string)
 			row.lamp.set(color, sign)
 		end
 	end
+	showNames(phase)
 end
 
--- Bottom: the tool belt with four bays and what is in your hand above it. The crew leaves with the lever in the capsule.
--- A lunch box. Using the bay in use once more empties your hands.
-type Slot = { bay: Hardware.Bay, frame: Frame, arrow: ImageLabel }
-local WIDE, BAY, STEP, TOP = 480, 62, 69, 124 -- of the whole group, one bay, bay to bay, and where the belt starts
-local LEFT = (WIDE - STEP * RunConfig.HandSlots) / 2
+-- Bottom: four plain pockets in the middle, items to their left and abilities to their right, on every device. Nothing around them.
+-- The crew leaves with the lever in the capsule. Using the pocket in use once more empties your hands.
+type Slot = { bay: Hardware.Bay }
+local WIDE, BAY, STEP, TOP = 480, 48, 53, 36 -- of the whole group, one pocket, pocket to pocket, and where they start
+local BOTH = 244 -- the plate for something in both arms
 local MOST = RunConfig.HandSlots + 1 -- with the extra pocket from the shop
 local function pockets(): number
 	return RunConfig.HandSlots + (Players.LocalPlayer:GetAttribute("PerkHands") or 0)
 end
 type Gear = { base: Frame, face: Frame, shown: string? }
 local gear: { Gear } -- the two items and the ability, beside the loot
-local hands: Frame, belt: Frame, slots: { Slot }, held: TextLabel, both: Frame, bothName: TextLabel, dropButton: TextButton, bothNote: TextLabel, spreadButton: TextButton, dropTouch: Hardware.Push, pointTouch: Hardware.Push, pointKey: TextButton
+local hands: Frame, slots: { Slot }, held: TextLabel, both: Frame, bothName: TextLabel, dropButton: TextButton, bothNote: TextLabel, spreadButton: TextButton, dropTouch: Hardware.Push, pointTouch: Hardware.Push, pointKey: TextButton
 
 local function using(): number
 	return Players.LocalPlayer:GetAttribute("Slot") or 0
@@ -379,45 +428,27 @@ local function point()
 	State.ask("Point")
 end
 
--- The lunch box the bays sit in. Its lower edge, with the keys on it, runs out of the screen a little.
-local function buildBelt(count: number)
-	local w = STEP * count + 46
-	belt = make("Frame", { Name = "Belt", Position = UDim2.fromOffset((WIDE - w) / 2, TOP - 21), Size = UDim2.fromOffset(w, 112), BackgroundTransparency = 1 }, hands)
-	Sticker.art(belt, "Handle", w / 2 - 66, -24, 132, 43.6, 1)
-	local case = Sticker.box(belt, 0, 0, w, 114)
-	case.SliceScale, case.ZIndex = 0.5, 2
-end
-
 local function buildBay(i: number): Slot
 	local bay = Hardware.bay(hands, `Slot{i}`, BAY, function()
 		toggle(i)
-	end)
-	local base = bay.base
-	local frame = Sticker.plate(base, 0, 0, BAY, BAY, Kit.YELLOW, 12, 2, 5)
-	local holder = frame.Parent :: Frame
-	holder.Name, holder.ZIndex = "Chosen", 0
-	for _, edge in holder:GetChildren() do -- yellow, and navy around it
-		if edge.Name == "Edge" then
-			(edge :: Frame).BackgroundColor3 = if (edge :: Frame).Position.X.Offset < -6 then Sticker.NAVY else Kit.YELLOW
-		end
-	end
-	local number = Sticker.key(base, tostring(i), BAY / 2 - 9, BAY + 5, 18)
-	number.Name = "Number"
+	end, nil, true)
+	local number = text(bay.base, "", BAY - 25, 1, 21, 15, 13, Kit.WHITE, RIGHT, Kit.COMIC)
+	number.Name, number.ZIndex, number.TextTransparency = "Number", 8, 0.15
+	make("UIStroke", { Color = Sticker.NAVY, Thickness = 2 }, number)
 	Keys.follow(function()
 		number.Text = Keys.name(`KeySlot{i}`)
-		number.TextSize = if #number.Text > 2 then 9 else 16
+		number.TextSize = if #number.Text > 2 then 9 else 13
 	end)
 	local function touch() -- a thumb needs no key
-		((number.Parent :: GuiObject).Parent :: GuiObject).Visible = UserInputService.PreferredInput ~= Enum.PreferredInput.Touch
+		number.Visible = UserInputService.PreferredInput == Enum.PreferredInput.KeyboardAndMouse
 	end
 	UserInputService:GetPropertyChangedSignal("PreferredInput"):Connect(touch)
 	touch()
-	local ticks = Sticker.art(base, "Ticks", BAY / 2 - 20, -26, 40, 23.6, 5)
-	return { bay = bay, frame = holder, arrow = ticks }
+	return { bay = bay }
 end
 
 -- What was chosen in the inventory. It has bays of its own, so it never costs room for loot.
-local GEAR = 50
+local GEAR, GAP = 46, 16 -- one of them, and how far they stay from the pockets
 local function gearName(i: number): string -- as the server calls the slot
 	return if i > Shop.Fits.Items then `Skill{i - Shop.Fits.Items}` else `Item{i}`
 end
@@ -430,30 +461,28 @@ function HudController.Gear(name: string): Frame?
 	end
 	return nil
 end
--- A square sticker for an item, a round one for an ability. Empty ones are not there at all.
-local COLORS = { Sticker.PINK, Sticker.MINT, Sticker.LILAC, Sticker.SKY }
+-- A square pane for an item, a round one for an ability. Empty ones are not there at all.
 local function buildGear(i: number): Gear
 	local skill = i > Shop.Fits.Items
-	local base = make("Frame", { Name = gearName(i), Position = UDim2.fromOffset(0, TOP + 9), Size = UDim2.fromOffset(GEAR, GEAR), BackgroundTransparency = 1 }, hands)
-	local face = Sticker.plate(base, 0, 0, GEAR, GEAR, COLORS[i], if skill then GEAR / 2 else 9, 3, 2.5)
-	make("UIGradient", { Color = ColorSequence.new(Kit.WHITE, Color3.new(0.82, 0.82, 0.86)), Rotation = 90 }, face)
+	local base = make("Frame", { Name = gearName(i), Position = UDim2.fromOffset(0, TOP + 1), Size = UDim2.fromOffset(GEAR, GEAR), BackgroundTransparency = 1 }, hands)
+	local face = make("Frame", { Name = "Face", Size = UDim2.fromScale(1, 1) }, base)
+	round_(face, if skill then GEAR / 2 else 11)
+	Hardware.glass(face).Color = if skill then Sticker.LILAC:Lerp(Kit.WHITE, 0.45) else Sticker.EDGE
 	return { base = base, face = face, shown = nil }
 end
 
 local function drawGear()
-	local me, count = Players.LocalPlayer, pockets()
-	local many = 0
-	for i in gear do
-		many += if me:GetAttribute(gearName(i)) then 1 else 0
+	local me, half = Players.LocalPlayer, if both.Visible then BOTH / 2 else STEP * pockets() / 2
+	local items, place = 0, { 0, 0 }
+	for i = 1, Shop.Fits.Items do
+		items += if me:GetAttribute(gearName(i)) then 1 else 0
 	end
-	local place = 0
 	for i, one in gear do
-		local id = me:GetAttribute(gearName(i))
+		local id, side = me:GetAttribute(gearName(i)), if i > Shop.Fits.Items then 2 else 1
 		one.base.Visible = id ~= nil
-		if id then
-			place += 1
-		end
-		one.base.Position = UDim2.fromOffset((WIDE - STEP * count) / 2 - 32 - (many - place + 1) * (GEAR + 13), if UserInputService.PreferredInput == Enum.PreferredInput.Touch then TOP - 112 else TOP + 9) -- over the walking stick
+		local at = place[side]
+		place[side] += if id then 1 else 0
+		one.base.Position = UDim2.fromOffset(WIDE / 2 + (if side == 1 then -half - GAP + 6 - (items - at) * (GEAR + 6) else half + GAP + at * (GEAR + 6)), TOP + 1)
 		local used = id ~= nil and me:GetAttribute(GearRules.leftName(gearName(i))) == 0
 		local key = if id then `{id}{used}` else nil
 		if key ~= one.shown then
@@ -465,14 +494,14 @@ local function drawGear()
 			end
 			local item = Shop.get(id)
 			if item then
-				local picture = Icons.goods(one.face, item, UDim2.fromScale(0.5, 0.48), GEAR - 6)
+				local picture = Icons.goods(one.face, item, UDim2.fromScale(0.5, 0.5), GEAR - 6)
 				for _, part in picture:GetDescendants() do
 					if used and part:IsA("ImageLabel") then
 						part.ImageTransparency = 0.65
 					end
 				end
 				if used then
-					Hardware.picture(one.face, "Good", UDim2.fromScale(0.5, 0.5), 26, Kit.MINT)
+					Hardware.picture(one.face, "Good", UDim2.fromScale(0.5, 0.5), 24, Kit.MINT)
 				end
 			end
 		end
@@ -480,11 +509,10 @@ local function drawGear()
 end
 
 local function buildCarry()
-	hands = group("Hands", WIDE, 208, Vector2.new(0.5, 1), UDim2.new(0.5, 0, 1, -4))
-	held = text(hands, "", 0, 50, WIDE, 22, 16, Kit.WHITE, CENTER, Kit.PLAIN)
+	hands = group("Hands", WIDE, TOP + BAY + 12, Vector2.new(0.5, 1), UDim2.new(0.5, 0, 1, -4))
+	held = text(hands, "", 0, 4, WIDE, 20, 15, Kit.WHITE, CENTER, Kit.PLAIN)
 	held.RichText = true
 	make("UIStroke", { Color = Sticker.NAVY, Thickness = 2.5 }, held)
-	buildBelt(RunConfig.HandSlots)
 	slots = {}
 	for i = 1, MOST do
 		slots[i] = buildBay(i)
@@ -493,20 +521,20 @@ local function buildCarry()
 	for i = 1, Shop.Fits.Items + #Shop.Fits.Skills do
 		gear[i] = buildGear(i)
 	end
-	-- Both arms full: one plate over all four bays.
-	both = plate(hands, LEFT, TOP - 1, STEP * 4, BAY + 2, Kit.YELLOW)
+	-- Both arms full: one plate over all pockets.
+	both = plate(hands, (WIDE - BOTH) / 2, TOP - 1, BOTH, BAY + 2, Kit.YELLOW)
 	;(both :: any).ZIndex = 4
 	both.Name = "BothArms"
-	bothName = text(both, "", 16, 6, 168, 28, 20, Kit.CHARCOAL)
+	bothName = text(both, "", 12, 5, 150, 22, 17, Kit.CHARCOAL)
 	bothName.TextScaled = true
-	make("UITextSizeConstraint", { MaxTextSize = 20 }, bothName)
-	bothNote = text(both, "", 16, 33, 168, 20, 15, Kit.CHARCOAL, nil, Kit.BOLD)
-	spreadButton = button(both, "OPEN", STEP * 4 - 158, 7, 64, 48, Sticker.NAVY, Kit.WHITE, 16, spread)
-	dropButton = button(both, "DROP", STEP * 4 - 88, 7, 76, 48, Sticker.NAVY, Kit.WHITE, 16, drop)
+	make("UITextSizeConstraint", { MaxTextSize = 17 }, bothName)
+	bothNote = text(both, "", 12, 27, 150, 16, 12, Kit.CHARCOAL, nil, Kit.BOLD)
+	spreadButton = button(both, "OPEN", BOTH - 134, 5, 58, 40, Sticker.NAVY, Kit.WHITE, 14, spread)
+	dropButton = button(both, "DROP", BOTH - 72, 5, 66, 40, Sticker.NAVY, Kit.WHITE, 14, drop)
 	-- A phone has no key for it, so it gets a thumb button beside SPRINT.
-	dropTouch = Hardware.round(gui, "Drop", "Drop", 76, drop)
+	dropTouch = Hardware.round(gui, "Drop", "Drop", Thumbs.SIZE, drop)
 	GaitController.Place(gui, dropTouch.base, "Drop")
-	pointTouch = Hardware.round(gui, "Point", "Go", 76, point)
+	pointTouch = Hardware.round(gui, "Point", "Go", Thumbs.SIZE, point)
 	GaitController.Place(gui, pointTouch.base, "Point")
 	pointKey = button(gui, "POINT", 0, 0, 128, 44, Sticker.NAVY, Kit.WHITE, 16, point)
 	local base = pointKey.Parent :: Frame
@@ -525,21 +553,18 @@ local function drawCarry(phase: string)
 	local watching = player:GetAttribute("Watching") ~= nil -- < NAME > lies there then, see SpectateController
 	GaitController.Cover(HudController.ShelfOpen or watching)
 	hands.Visible = not HudController.ShelfOpen and not watching and (phase == "Contract" or (any and phase == "Vote"))
-	hands.Position = UDim2.new(0.5, 0, 1, if phase == "Contract" then -4 else -4 - 163 * (hands:FindFirstChildOfClass("UIScale") or { Scale = 1 } :: any).Scale)
 	local keys = UserInputService.PreferredInput
+	local low = if keys == Enum.PreferredInput.Touch then 6 else -4 -- a thumb needs no room for keys below them
+	hands.Position = UDim2.new(0.5, 0, 1, if phase == "Contract" then low else -4 - 163 * (hands:FindFirstChildOfClass("UIScale") or { Scale = 1 } :: any).Scale)
 	both.Visible = burden ~= nil and phase == "Contract"
 	local count = pockets()
-	if belt.Size.X.Offset ~= STEP * count + 46 then
-		belt:Destroy()
-		buildBelt(count)
-	end
 	for i, slot in slots do
 		local item = items[i]
 		local on = i == slotNow and not both.Visible
 		slot.bay.base.Visible = not both.Visible and i <= count
-		slot.bay.base.Position = UDim2.fromOffset((WIDE - STEP * count) / 2 + (i - 1) * STEP + (STEP - BAY) / 2, TOP - (if on then 5 else 0))
+		slot.bay.base.Position = UDim2.fromOffset((WIDE - STEP * count) / 2 + (i - 1) * STEP + (STEP - BAY) / 2, TOP - (if on then 4 else 0))
 		slot.bay.base.ZIndex = if on then 4 else 3
-		slot.frame.Visible, slot.arrow.Visible = on, on and phase == "Contract"
+		slot.bay.mark(on)
 		local tool = if not item and i == player:GetAttribute("KitSlot") then player:GetAttribute("Kit") else nil -- borrowed for the task
 		slot.bay.set(if item then item.kind elseif tool then "Tool" .. tool else nil, if item then item.value else nil, if item then ToolController.Caption(item) elseif tool then "TASK" else nil, if item then item.m else nil)
 	end
@@ -556,8 +581,8 @@ local function drawCarry(phase: string)
 	local chart = burden == "TreasureMap" and player:GetAttribute("Light") ~= nil or player:GetAttribute("MapOpen") ~= nil
 	local opens = brolly or chart
 	;(spreadButton.Parent :: Frame).Visible = opens -- its frame too, or a dark box stays over the words
-	bothName.Size = UDim2.fromOffset(if opens then 98 else 168, 28) -- up to the first button
-	bothNote.Size = UDim2.fromOffset(if opens then 98 else 168, 20)
+	bothName.Size = UDim2.fromOffset(if opens then 94 else 154, 22) -- up to the first button
+	bothNote.Size = UDim2.fromOffset(if opens then 94 else 154, 16)
 	bothNote.Text = if chart then (if onCross() then "Fold it and dig." elseif player:GetAttribute("MapOpen") then "Fold it to run." else "Open it to read.") elseif brolly then "Arms full." else "Arms full. No sprinting."
 	spreadButton.Text = (if player:GetAttribute("MapOpen") then "FOLD" elseif player:GetAttribute("Glide") then "SHUT" else "OPEN") .. (if keys == Enum.PreferredInput.KeyboardAndMouse then ` {Keys.name("KeyOther")}` elseif keys == Enum.PreferredInput.Gamepad then ` {Keys.sign("PadOther")}` else "")
 	dropButton.Text = if keys == Enum.PreferredInput.KeyboardAndMouse then `DROP {Keys.name("KeyDrop")}` elseif keys == Enum.PreferredInput.Gamepad then `DROP {Keys.sign("PadDrop")}` else "DROP"
@@ -911,7 +936,7 @@ local function draw()
 			and not Players.LocalPlayer:GetAttribute("InCinematic")
 	end
 	strip.Visible = phase ~= "Pick" and phase ~= "Break" and phase ~= "Ended" and phase ~= "Reveal" and phase ~= "Ballot" -- the printed contract needs the room
-	goal.Text, detail.Text = goalText(phase, State.list("Sheet"))
+	say(goalText(phase, State.list("Sheet")))
 	drawCrew(phase)
 	drawCarry(phase)
 	drawVote(phase)
@@ -1013,7 +1038,8 @@ function HudController.Start()
 	end)
 	while true do
 		if State.get("Phase") == "Contract" then -- the tips take turns
-			goal.Text, detail.Text = goalText("Contract", State.list("Sheet"))
+			say(goalText("Contract", State.list("Sheet")))
+			showNames("Contract")
 		end
 		if State.get("Phase") == "Ended" and ending.Visible then
 			drawEnding("Ended") -- the seconds to choose
