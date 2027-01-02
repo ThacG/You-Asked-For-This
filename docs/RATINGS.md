@@ -21,7 +21,7 @@ Everything in the game with its rating, worst first. Written by `scripts/quality
 | [Characters](#characters) | 127 | 8.3 | 127 | 0 | 0 |
 | [Models](#models) | 1556 | 8.2 | 1309 | 0 | 0 |
 | [Screens](#screens) | 38 | 8.7 | 38 | 0 | 0 |
-| [Effects](#effects) | 26 | 8.6 | 26 | 0 | 0 |
+| [Effects](#effects) | 31 | 8.6 | 31 | 0 | 0 |
 | [Film](#film) | 1 | 8.0 | 1 | 0 | 0 |
 | [Sounds](#sounds) | 547 | 8.1 | 472 | 0 | 0 |
 | [Music](#music) | 27 | 8.0 | 26 | 0 | 0 |
@@ -943,13 +943,18 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **8.7** | Huge Cyclops | The slabs round the hole are straight boxes | gate |
 | **8.7** | Huge House | Slabs beside the feet stand up like boxes | gate |
 | **8.7** | Tornado | the top ends in the open sky, the picture has a cloud there; not seen on a phone | gate |
+| **8.8** | Gear Opener | The torn crescent breaks into strips early, the picture keeps it whole for longer; On bright sand the cut floor turns almost white for a moment | gate |
+| **8.8** | Gear Paper | On bright ground the blue sheets are pale, so the swirl is less clear than in the picture | gate |
 | **8.8** | Huge Centipede | the ground slabs of the trip are dark and hard to see against the meadow | gate |
 | **8.8** | Huge Plant | the crack that runs to the place where a vine comes up is hidden by high grass | gate |
 | **8.8** | Huge Volcano | the splash of a glob hides its bright foot in high grass | gate |
 | **8.9** | Gear Overtime | The tape curls less than in the picture | gate |
+| **8.9** | Gear Swap | The empty outline stands in front of whoever arrives and hides them for half a second | gate |
 | **8.9** | Huge Hydra | the torn halves are two whole small sheds instead of one house in two pieces | gate |
 | **8.9** | Huge Jellyfish | the crown where the big spark lands is drawn with fewer details than the rest | gate |
+| **9** | Gear Glue | The puddle floats on top of the tide at the beach | gate |
 | **9** | Huge Whale | one cloud of the sneeze can come close to the eyes | gate |
+| **9.1** | Gear Boss | In water the legs of the balloon are only an outline | gate |
 | **9.1** | Gear Stamp | On terrain the slabs are plainer than the ground around them | gate |
 
 ## Film

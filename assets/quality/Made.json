@@ -1313,5 +1313,116 @@
    "clean": 8.7
   },
   "before": []
+ },
+ "effect/GearOpener": {
+  "kind": "effect",
+  "by": "Claude Code",
+  "picture": "Concept_Effect_GearOpener_A.png",
+  "faults": [
+   "The torn crescent breaks into strips early, the picture keeps it whole for longer",
+   "On bright sand the cut floor turns almost white for a moment"
+  ],
+  "shots": [
+   "assets/previews/Effect_GearOpener_1.jpg",
+   "assets/previews/Effect_GearOpener_2.jpg",
+   "assets/previews/Effect_GearOpener_3.jpg"
+  ],
+  "on": "2027-01-02",
+  "marks": {
+   "match": 8.7,
+   "story": 9.0,
+   "timing": 9.0,
+   "readable": 8.9,
+   "clean": 8.6
+  },
+  "before": []
+ },
+ "effect/GearBoss": {
+  "kind": "effect",
+  "by": "Claude Code",
+  "picture": "Concept_Effect_GearBoss_A.png",
+  "faults": [
+   "In water the legs of the balloon are only an outline"
+  ],
+  "shots": [
+   "assets/previews/Effect_GearBoss_1.jpg",
+   "assets/previews/Effect_GearBoss_2.jpg",
+   "assets/previews/Effect_GearBoss_3.jpg"
+  ],
+  "on": "2027-01-02",
+  "marks": {
+   "match": 9.1,
+   "story": 9.3,
+   "timing": 9.1,
+   "readable": 9.1,
+   "clean": 8.8
+  },
+  "before": []
+ },
+ "effect/GearPaper": {
+  "kind": "effect",
+  "by": "Claude Code",
+  "picture": "Concept_Effect_GearPaper_A.png",
+  "faults": [
+   "On bright ground the blue sheets are pale, so the swirl is less clear than in the picture"
+  ],
+  "shots": [
+   "assets/previews/Effect_GearPaper_1.jpg",
+   "assets/previews/Effect_GearPaper_2.jpg",
+   "assets/previews/Effect_GearPaper_3.jpg"
+  ],
+  "on": "2027-01-02",
+  "marks": {
+   "match": 8.7,
+   "story": 8.8,
+   "timing": 8.8,
+   "readable": 9.0,
+   "clean": 8.6
+  },
+  "before": []
+ },
+ "effect/GearSwap": {
+  "kind": "effect",
+  "by": "Claude Code",
+  "picture": "Concept_Effect_GearSwap_A.png",
+  "faults": [
+   "The empty outline stands in front of whoever arrives and hides them for half a second"
+  ],
+  "shots": [
+   "assets/previews/Effect_GearSwap_1.jpg",
+   "assets/previews/Effect_GearSwap_2.jpg",
+   "assets/previews/Effect_GearSwap_3.jpg"
+  ],
+  "on": "2027-01-02",
+  "marks": {
+   "match": 8.7,
+   "story": 9.1,
+   "timing": 9.1,
+   "readable": 8.7,
+   "clean": 8.7
+  },
+  "before": []
+ },
+ "effect/GearGlue": {
+  "kind": "effect",
+  "by": "Claude Code",
+  "picture": "Concept_Effect_GearGlue_A.png",
+  "faults": [
+   "The puddle floats on top of the tide at the beach"
+  ],
+  "shots": [
+   "assets/previews/Effect_GearGlue_1.jpg",
+   "assets/previews/Effect_GearGlue_2.jpg",
+   "assets/previews/Effect_GearGlue_3.jpg"
+  ],
+  "on": "2027-01-02",
+  "marks": {
+   "match": 9.0,
+   "story": 8.9,
+   "timing": 8.9,
+   "readable": 9.1,
+   "clean": 9.0
+  },
+  "before": []
  }
 }
