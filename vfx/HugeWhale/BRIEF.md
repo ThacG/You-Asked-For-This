@@ -32,16 +32,8 @@ Huge monster 10. Picture: assets/previews/Concept_Effect_HugeWhale_A.png. The mo
 
 **Ends early.** Everything is a cast of GearFx and ends with the contract. HugeFxWhale.gone takes the rest when it leaves. Whoever sits in its belly or is on the way up does not see the ribbons, and nothing big comes closer than 9 studs to any eyes.
 
-**Sounds it lines up with.** WhaleSuck at Swirl -2.5, WhaleSlurp at Swirl 0, WhaleCrumb at Tiles 0, WhaleMill with every turn, WhaleAhh at Ahh -2, WhaleAchoo at Achoo 0, WhaleSpout where things land, WhaleHic with every bubble, WhaleSong while it swims.
+**Sounds it lines up with.** WhaleSuck at Swirl -2.5, WhaleSlurp at Swirl 0, WhaleCrumb at Tiles 0, WhaleMill with every turn, WhaleAhh at Ahh -2, WhaleAchoo and WhalePop at Achoo 0, WhaleSpout where things land, WhaleHic with every bubble, WhaleBubble when the biggest one bursts, WhaleSong while it swims.
 
 **Budget.** At once, with its smoke: swimming 1 part, 5 particles. The swirl 11 parts, 31 particles, 7 beams. Tiles 13 parts, 17 particles. The sneeze with its things in the air and on the ground 46 parts, 42 particles, 6 beams, 2 signs. Hiccups 1 part, 2 particles, 3 signs. Pepper 2 parts, 20 particles. Looking in 1 part, 26 particles. Less motion: swirl 9, 19 and 3, sneeze 36, 28 and 3. No light at all.
 
 **Looking at it without Studio.** `vfx/GearStamp/film.luau` has the scenes whale-swim, -suck, -crumb, -sneeze, -hic, -mill and -peek.
-
-## Sounds that are missing
-
-| Name | When | Length | What one hears |
-| --- | --- | --- | --- |
-| WhalePop | Achoo 0, at the chimney | 0.7 s | A cork out of a chimney: a hollow pop, then a short cough of soot. It sits on top of WhaleAchoo, so no low end. |
-| WhaleBubble | The big bubble bursts, 2.4 s after WhaleHic | 0.4 s | One fat soap bubble that bursts, wet and small, with a tiny drop after it. |
-| WhaleTile | Tiles 0 | 0.9 s | Three clay roof tiles break on the ground one right after the other, and one piece rolls on. Only if WhaleCrumb is the letting go and not the breaking. |

@@ -90,6 +90,28 @@ local function blobs(now: any, time: number)
 	end
 end
 
+-- A puddle that is cold again.
+local function lakes(now: any, time: number)
+	local own, map, index = now.own, now.part.Parent, now.part:GetAttribute("Index")
+	own.lakes = own.lakes or {}
+	for _, zone in if map then map:GetChildren() else {} do
+		if zone.Name == "Zone" and zone:GetAttribute("Kind") == "Lava" and zone:GetAttribute("Giant") == index and not own.lakes[zone] then
+			own.lakes[zone] = { at = zone.Position, over = (zone:GetAttribute("Lands") or 0) + (zone:GetAttribute("Lasts") or 0) }
+		end
+	end
+	for zone, lake in own.lakes do
+		if time >= lake.over and not lake.told then
+			lake.told = true
+			if time < lake.over + 0.5 then
+				Sfx.at(lake.at, "PeakSteam", 0.5, 60, 0.9 + math.random() * 0.2, CHANNEL)
+			end
+		end
+		if not zone.Parent then
+			own.lakes[zone] = nil
+		end
+	end
+end
+
 function WalkingVolcano.part(now: any)
 	HugeFxVolcano.gone(now)
 	for _, one in now.own.blobs or {} do
@@ -98,13 +120,19 @@ function WalkingVolcano.part(now: any)
 end
 
 function WalkingVolcano.changed(now: any, mode: string)
-	local at = now.at + Vector3.yAxis * 28
+	local at, own = now.at + Vector3.yAxis * 28, now.own
+	local was = own.was -- nothing for somebody who comes late
+	own.was = mode
+	own.hics = nil
 	if mode == "Heave" then
+		own.hics = if was then { at = now.clock + 2.6, told = 0 } else nil
 		Sfx.at(at, "PeakHeave", 1, 260, 1, CHANNEL)
 	elseif mode == "Sit" then
 		Sfx.at(at, "PeakSpew", 1, 320, 1, CHANNEL)
 	elseif mode == "Daze" then
 		Sfx.at(at, "PeakDizzy", 1, 240, 1, CHANNEL)
+	elseif mode == "Nap" and was == "Daze" then -- over it goes, onto its back
+		Sfx.at(now.at + Vector3.yAxis * 6, "PeakFall", 1, 300, 1, CHANNEL)
 	elseif mode == "Lean" then
 		Sfx.at(at, "PeakRumble", 1, 220, 1, CHANNEL)
 	end
@@ -113,6 +141,7 @@ end
 function WalkingVolcano.draw(now: any, time: number, dt: number)
 	local rig, part, mode, scale, own = now.rig, now.part, now.mode, now.scale, now.own
 	blobs(now, time)
+	lakes(now, time)
 	if mode == "Away" then
 		for _, name in rig.order do
 			HugeArt.hide(rig, name)
@@ -207,6 +236,12 @@ function WalkingVolcano.draw(now: any, time: number, dt: number)
 		light.Parent, spot.Parent = spot, rim.part
 		spot.CFrame = rim.at:Inverse() * CFrame.new(0, 6 * scale, 0)
 		own.light = light
+	end
+	local hics = own.hics
+	local when = hics and HugeFxVolcano.Hiccups[hics.told + 1]
+	if hics and when and clock >= hics.at + when then -- each of them a little higher and louder
+		hics.told += 1
+		Sfx.at(rig.joints.Crater.frame.Position, "PeakHic", 0.55 + hics.told * 0.07, 200, 0.88 + hics.told * 0.06, CHANNEL)
 	end
 	if clock >= now.nextAt then
 		now.nextAt = clock + (if naps then 5 else 7)

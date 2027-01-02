@@ -167,6 +167,7 @@ end
 -- It cannot hold it ----------------------------------------------------------------------------------------------------------------------------------------------
 
 local HICCUPS = { -2.55, -1.9, -1.35, -0.92, -0.58, -0.32 }
+HugeFxVolcano.Hiccups = HICCUPS -- its body makes the sound to each
 -- turn from the right of these eyes, how far out, how high, how wide, when, how long, how slantwise. They fan out, or all of it looks like a mushroom
 local TONGUES = { { 0.15, 40, 17, 16, 0, 1.3, 1.5 }, { 2.95, 30, 27, 17, 0.06, 1.1, 0.9 }, { 1.2, 13, 38, 17, 0.14, 1.2, 0.3 }, { 3.3, 42, 13, 14, 0.2, 1.2, 1.9 }, { -0.1, 24, 31, 15, 0.27, 1.1, 0.6 } }
 local function heave(now: any, lands: number)

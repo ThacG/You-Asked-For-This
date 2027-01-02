@@ -16,6 +16,7 @@ local CREAM, LILAC, TEAL, TEAL2 = hex("FFF3DC"), hex("B9B0D6"), hex("5DBBAC"), h
 local CRESTS = { { hex("E8503C"), hex("C23A2A") }, { hex("F79A3A"), hex("D9742A") }, { hex("FFD84E"), hex("E0A82E") }, { hex("5E92E0"), hex("3F68B8") }, { hex("A274D6"), hex("7A4CAE") } }
 local SAME = 4.5 -- two heads that land so close to each other bump, as the rules count it
 local RIP = 1.2 -- seconds they pull before it tears
+HugeFxHydra.Rip = RIP
 local NAMES = { "Bonk", "Quarrel", "Pop", "Belly", "Tear", "ScrapA", "ScrapB", "Lean", "Sulk", "Huff" }
 
 local function name(now: any, what: string): string

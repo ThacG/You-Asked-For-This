@@ -16,6 +16,7 @@ local V = Vector3.new
 local SHELL, EDGE, WHITE, DARK, LACE, MOUTH = "7A1F2E", "E0A32E", "F6F1E2", "1D1A22", "F3E7CC", "C65B54"
 local SHOES = { "4A6FA5", "2B2B33", "3E7D4B", "E58FB0", "8A5A34", "F2F2F2", "6B4FA0", "C23B32" } -- slipper, boot, hiking shoe, bunny, leather shoe, clog, buckles, sneaker
 local CHANNEL = "Creatures"
+local LACED = 0.45 -- seconds the last lace has for itself before it starts to wobble
 local PIECES, GAP, FIRST = Huge.Long.pieces, Huge.Long.gap, Huge.Long.first
 local MIDDLE = 7 -- how high the middle of a shell is above the ground
 
@@ -98,13 +99,23 @@ local function frame(trail: { Spot }, s: number, high: number, last: Vector3?): 
 end
 
 function Centipede.changed(now: any, mode: string)
-	local at = now.at + V(0, 8, 0)
+	local at, own = now.at + V(0, 8, 0), now.own
+	local was = own.was -- nothing for somebody who comes late
+	own.was = mode
 	if mode == "Rest" then
-		Sfx.at(at, "LongPuff", 1, 170, 1, CHANNEL)
+		own.winded = true -- its first breath is the loud one
+		if was == "Run" then -- one shell after the other runs into the one before, and then it has to puff
+			Sfx.at(at, "LongStop", 0.9, 190, 1, CHANNEL)
+			now.nextAt = now.clock + 1.2
+		else
+			now.nextAt = now.clock
+		end
 	elseif mode == "Trip" then
-		Sfx.at(at, "LongWiggle", 1, 200, 1.2, CHANNEL)
-	elseif mode == "Knot" then
-		Sfx.at(at, "LongTrip", 1, 260, 1, CHANNEL)
+		own.wiggleAt = now.clock + LACED -- the last lace is heard first
+	elseif mode == "Knot" then -- LongTrip comes with its rings, see SurpriseController
+		if was == "Trip" then
+			own.shoesAt = now.clock + 0.1
+		end
 		MoodController.Thump(math.clamp(1.2 - (workspace.CurrentCamera.CFrame.Position - at).Magnitude / 150, 0, 1))
 	elseif mode == "Run" then
 		Sfx.at(at, "LongWiggle", 0.9, 170, 1, CHANNEL)
@@ -161,6 +172,7 @@ function Centipede.draw(now: any, time: number, dt: number)
 
 	-- The shells, and two feet under each. They are set down one after another, so that it ripples from front to back.
 	local seats: { [number]: CFrame } = {}
+	own.open = if mode == "Rest" or mode == "Trip" then own.open or {} else {}
 	for i = 1, PIECES + 1 do
 		local back = s - (FIRST + (i - 1) * GAP)
 		local roll = flat * (if i % 2 == 0 then 1.15 else -1.15)
@@ -189,6 +201,11 @@ function Centipede.draw(now: any, time: number, dt: number)
 			local at = seat * CFrame.new(side * 5 * scale, -4.1 * scale, 1.5 * scale)
 			HugeArt.set(rig, (if tied then "LaceTied" else "Lace") .. i, at * CFrame.Angles(0, if tied then 0 else math.sin(clock * 2 + i) * 0.15, 0))
 			HugeArt.hide(rig, (if tied then "Lace" else "LaceTied") .. i)
+			if not tied then
+				own.open[i] = at.Position
+			elseif own.open[i] then
+				own.tied, own.open[i] = own.open[i], nil
+			end
 		else
 			HugeArt.hide(rig, "Lace" .. i)
 			HugeArt.hide(rig, "LaceTied" .. i)
@@ -199,7 +216,17 @@ function Centipede.draw(now: any, time: number, dt: number)
 	local knock = part:GetAttribute("Knock") or 0
 	if knock > now.knock then
 		now.knock = knock
-		Sfx.at(now.at, "LongLace", 1, 90, 1, CHANNEL)
+		local _, last = next(own.open) -- it trips so soon that the last one is never told
+		Sfx.at(own.tied or last or now.at, "LongLace", 1, 90, 1, CHANNEL) -- at that shoe, its head can be 100 studs away
+		own.tied = nil
+	end
+	if own.wiggleAt and clock >= own.wiggleAt then
+		own.wiggleAt = nil
+		Sfx.at(now.at, "LongWiggle", 1, 200, 1.2, CHANNEL)
+	end
+	if own.shoesAt and clock >= own.shoesAt then
+		own.shoesAt = nil
+		Sfx.at(seats[math.ceil(PIECES / 2)].Position, "LongShoes", 0.8, 200, 1, CHANNEL)
 	end
 	if runs and clock >= now.nextAt then
 		now.nextAt = clock + 1.4
@@ -211,7 +238,8 @@ function Centipede.draw(now: any, time: number, dt: number)
 		Sfx.at(now.at, "LongGiggle", 0.7, 110, 1, CHANNEL)
 	elseif mode == "Rest" and clock >= now.nextAt then
 		now.nextAt = clock + 4
-		Sfx.at(now.at, "LongPuff", 0.5, 90, 1, CHANNEL)
+		Sfx.at(now.at, "LongPuff", if own.winded then 1 else 0.5, if own.winded then 170 else 90, 1, CHANNEL)
+		own.winded = false
 	end
 	HugeFxCentipede.step(now, time, mode)
 end

@@ -8699,6 +8699,46 @@
    "faults": []
   }
  },
+ "HydraBonk": {
+  "kind": "sound",
+  "brief": "two friendly giant bird heads bump cheeks over the same snack: two thick wooden bowls knocked together, hollow and dry, then a short rubbery wobble, 0.9 s. Funny, it does not hurt",
+  "words": "a hollow wooden bonk and a wobble",
+  "kin": [
+   "a drum hit",
+   "wood breaking",
+   "a door slamming"
+  ],
+  "like": "GateBonk",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "9949983a18e6",
+   "mark": 8.3,
+   "marks": {
+    "recognise": 8.5,
+    "mood": 8.6,
+    "body": 8.0,
+    "shape": 8.3,
+    "clean": 7.9
+   },
+   "heard": "hollow wooden bonk with a rubbery shudder",
+   "good": "convincing harmless collision",
+   "improve": "smooth the slightly grainy wobble"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "9949983a18e6",
+   "marks": {
+    "recognise": 9,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
+ },
  "HydraMutter": {
   "kind": "sound",
   "brief": "several heads grumble among themselves, silly, no words",
@@ -8784,6 +8824,47 @@
    ]
   }
  },
+ "HydraPop": {
+  "kind": "sound",
+  "brief": "the snot bubble of a giant sleeping bird bursts and it wakes up: one fat soap bubble close to the ear, wet and round, with two drops after it, 0.5 s. A quiet hint, comic",
+  "words": "a fat soap bubble bursting",
+  "kin": [
+   "a balloon popping",
+   "bubbles",
+   "water dripping",
+   "slime squishing"
+  ],
+  "like": "OrbPop",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "365f4b407aac",
+   "mark": 8.5,
+   "marks": {
+    "recognise": 8.7,
+    "mood": 8.5,
+    "body": 8.1,
+    "shape": 8.6,
+    "clean": 8.5
+   },
+   "heard": "water bubble popping into two little bloops",
+   "good": "lovely liquid separation",
+   "improve": "make the droplets less tuneful"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "365f4b407aac",
+   "marks": {
+    "recognise": 9.5,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
+ },
  "HydraQuarrel": {
   "kind": "sound",
   "brief": "two heads bump together, bonk, and start to squabble",
@@ -8818,6 +8899,45 @@
    "stamp": "9112901f8c01",
    "marks": {
     "recognise": 9,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
+ },
+ "HydraRip": {
+  "kind": "sound",
+  "brief": "two giant heads pull a wooden hut in two: a fast crack, splitting wood that gets higher, then four or five boards that drop, 1.3 s",
+  "words": "a crate of planks torn in two",
+  "kin": [
+   "wood breaking",
+   "a building collapsing"
+  ],
+  "like": "SmashWood",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "a030029115e4",
+   "mark": 8.1,
+   "marks": {
+    "recognise": 8.2,
+    "mood": 7.8,
+    "body": 8.0,
+    "shape": 8.1,
+    "clean": 8.3
+   },
+   "heard": "wooden crate smashed, loose pieces tumbling",
+   "good": "convincing timber clatter",
+   "improve": "extend the rising splinter"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "a030029115e4",
+   "marks": {
+    "recognise": 9.5,
     "loud": 9.5,
     "real": 7.5,
     "clean": 9.5
@@ -10133,6 +10253,104 @@
   },
   "limit": {
    "stamp": "17210ee61510",
+   "tries": 6,
+   "stopped": true,
+   "on": "2027-01-02"
+  }
+ },
+ "LongShoes": {
+  "kind": "sound",
+  "brief": "everything a giant centipede kept in its shoes flies out: a pop, then eight or nine light thuds and slaps of different soles, the last one alone, 2.2 s. Comic, a reward",
+  "words": "many shoes falling on the floor",
+  "kin": [
+   "heavy footsteps",
+   "light footsteps",
+   "a drum hit",
+   "a slap"
+  ],
+  "like": "LootThud",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "2bb7a6ce28ea",
+   "mark": 7.8,
+   "marks": {
+    "recognise": 7.3,
+    "mood": 8.2,
+    "body": 7.3,
+    "shape": 8.3,
+    "clean": 7.8
+   },
+   "heard": "bubble popping followed by stumbling footsteps",
+   "good": "excellent delayed punchline",
+   "improve": "vary sole textures and sharpen slaps"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "2bb7a6ce28ea",
+   "marks": {
+    "recognise": 3,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like a duck quacking 57%, not like many shoes falling on the floor"
+   ]
+  },
+  "limit": {
+   "stamp": "2bb7a6ce28ea",
+   "tries": 6,
+   "stopped": true,
+   "on": "2027-01-02"
+  }
+ },
+ "LongStop": {
+  "kind": "sound",
+  "brief": "a friendly giant centipede in dozens of shoes brakes: soft bumps that get closer together as its shells run into each other like a goods train, shoes scrape over grass, and at the end one small squeak of rubber, 1.2 s. Tells: it rests now, go to its laces",
+  "words": "soft bumps in a row and a squeaking shoe",
+  "kin": [
+   "heavy footsteps",
+   "light footsteps",
+   "a drum hit",
+   "a train"
+  ],
+  "like": "CarBump",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "60a70101a952",
+   "mark": 7.9,
+   "marks": {
+    "recognise": 8.0,
+    "mood": 8.3,
+    "body": 7.8,
+    "shape": 8.1,
+    "clean": 7.3
+   },
+   "heard": "galloping feet skidding into a tiny chirp",
+   "good": "layered momentum and friction",
+   "improve": "clarify individual late bumps, make chirp rubberier"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "60a70101a952",
+   "marks": {
+    "recognise": 3,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like a rocket launch 84%, not like soft bumps in a row and a squeaking shoe"
+   ]
+  },
+  "limit": {
+   "stamp": "60a70101a952",
    "tries": 6,
    "stopped": true,
    "on": "2027-01-02"
@@ -12144,6 +12362,47 @@
    "on": "2027-01-02"
   }
  },
+ "PeakFall": {
+  "kind": "sound",
+  "brief": "a dizzy walking volcano sits down on its back: a deep soft thump, rocks that roll, and the bell of the ski hut on its slope rings once at the end, 2 s. Comic and safe, now it sleeps",
+  "words": "a mountain falling over",
+  "kin": [
+   "rocks falling",
+   "thunder",
+   "a building collapsing",
+   "a drum hit"
+  ],
+  "like": "StoneFall",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "3d2636de2b07",
+   "mark": 8.2,
+   "marks": {
+    "recognise": 8.2,
+    "mood": 8.1,
+    "body": 7.8,
+    "shape": 8.5,
+    "clean": 8.2
+   },
+   "heard": "heavy object falling, loose pieces scattering, then a bell",
+   "good": "readable three-stage gag",
+   "improve": "deepen landing, give bell natural resonance"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "3d2636de2b07",
+   "marks": {
+    "recognise": 9,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
+ },
  "PeakHeave": {
   "kind": "sound",
   "brief": "a friendly walking volcano feels sick and holds its belly: a comic queasy groan with gurgling, 2.5 s. A warning before it throws up",
@@ -12184,6 +12443,49 @@
     "clean": 9.5
    },
    "faults": []
+  }
+ },
+ "PeakHic": {
+  "kind": "sound",
+  "brief": "a friendly walking volcano tries to hold it in: one deep hiccup with a puff of steam, as if a boiler had swallowed something, 0.4 s, heard six times, each a little higher. A warning before it throws up",
+  "words": "a deep hiccup",
+  "kin": [
+   "a person coughing",
+   "a frog croaking",
+   "a pig grunting",
+   "steam hissing"
+  ],
+  "like": "PeakSplat",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "fe7154fc76e7",
+   "mark": 8.0,
+   "marks": {
+    "recognise": 8.0,
+    "mood": 8.3,
+    "body": 7.8,
+    "shape": 8.0,
+    "clean": 8.1
+   },
+   "heard": "deep cartoon grunt followed by escaping air",
+   "good": "expressive swallowed hiccup",
+   "improve": "integrate steam into the throat sound"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "fe7154fc76e7",
+   "marks": {
+    "recognise": 3,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like a lion roaring 88%, not like a deep hiccup"
+   ]
   }
  },
  "PeakRumble": {
@@ -12350,6 +12652,45 @@
    "stamp": "e981fafa1b17",
    "marks": {
     "recognise": 8,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
+ },
+ "PeakSteam": {
+  "kind": "sound",
+  "brief": "a puddle of lava has gone cold: a hiss that gets thinner and ends with a small crack of stone, 1 s, quiet. Tells: it is safe to walk here again",
+  "words": "hot stone hissing in water",
+  "kin": [
+   "steam hissing",
+   "water dripping"
+  ],
+  "like": "FuseHiss",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "a88b3e4dab43",
+   "mark": 8.1,
+   "marks": {
+    "recognise": 8.3,
+    "mood": 7.8,
+    "body": 8.0,
+    "shape": 8.3,
+    "clean": 7.9
+   },
+   "heard": "sizzling grease cooling with a final snap",
+   "good": "convincing granular cooling",
+   "improve": "give final crack more mineral resonance"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "a88b3e4dab43",
+   "marks": {
+    "recognise": 9,
     "loud": 9.5,
     "real": 7.5,
     "clean": 9.5
@@ -20573,6 +20914,46 @@
    "on": "2027-01-02"
   }
  },
+ "WhaleBubble": {
+  "kind": "sound",
+  "brief": "the big bubble of a whale with hiccups bursts high in the air: one fat soap bubble, wet and small, with a tiny drop after it, 0.4 s, heard every 3.2 s, so quiet",
+  "words": "a soap bubble bursting",
+  "kin": [
+   "a balloon popping",
+   "bubbles",
+   "water dripping"
+  ],
+  "like": "OrbPop",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "143c061ea0d8",
+   "mark": 8.5,
+   "marks": {
+    "recognise": 8.8,
+    "mood": 8.5,
+    "body": 8.0,
+    "shape": 8.6,
+    "clean": 8.6
+   },
+   "heard": "little bubble popping with a trailing water drop",
+   "good": "compact wet punctuation",
+   "improve": "soften the pitched tail for repeated playback"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "143c061ea0d8",
+   "marks": {
+    "recognise": 9.5,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
+ },
  "WhaleCrumb": {
   "kind": "sound",
   "brief": "a roof tile falls off the belly of a flying whale and breaks on the ground",
@@ -20702,6 +21083,52 @@
   "limit": {
    "stamp": "65260f2523c5",
    "tries": 10,
+   "on": "2027-01-02"
+  }
+ },
+ "WhalePop": {
+  "kind": "sound",
+  "brief": "a giant whale sneezes and the chimney on its back pops: a cork out of a chimney, a hollow pop, then a short cough of soot, 0.7 s. It sits on top of the sneeze, so no low end",
+  "words": "a cork popping",
+  "kin": [
+   "a balloon popping",
+   "a person coughing",
+   "a gunshot"
+  ],
+  "like": "ClownPop",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "3f4cda62ea4c",
+   "mark": 7.2,
+   "marks": {
+    "recognise": 7.1,
+    "mood": 7.2,
+    "body": 6.8,
+    "shape": 7.0,
+    "clean": 7.9
+   },
+   "heard": "bottle opening then spray can",
+   "good": "convincing rounded pop",
+   "improve": "connect gestures, make soot cough sputter naturally"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "3f4cda62ea4c",
+   "marks": {
+    "recognise": 9,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  },
+  "limit": {
+   "stamp": "3f4cda62ea4c",
+   "tries": 6,
+   "stopped": true,
    "on": "2027-01-02"
   }
  },
