@@ -78,7 +78,10 @@ local function dress(one: One)
 			table.insert(one.pieces, { part = part, at = centre, bed = bed })
 		end)
 	end
-	if body(row.body, false) then
+	local set = ReplicatedStorage:FindFirstChild(row.set)
+	if body(Vehicles.coat(row, one.model:GetAttribute("Number"), function(name)
+		return set ~= nil and set:FindFirstChild(name) ~= nil
+	end), false) then
 		if one.bed then
 			body("FarmTrailer", true)
 		end

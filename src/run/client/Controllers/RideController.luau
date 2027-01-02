@@ -234,8 +234,7 @@ local function cups(plan: Rides.Plan, now: number, calm: boolean)
 		put(`Cup{cup}`, "TeaCup", if gone then nil else spot(ride, u, v, 0.3) * CFrame.Angles(0, own, 0))
 	end
 	sit("Cups", function(i)
-		local u, v = Rides.cup(i)
-		return spot(ride, u, v, 1.8) * CFrame.Angles(0, if calm then 0 else turn * (if i % 2 == 0 then -2 else 2), 0)
+		return Rides.cupSeat(base, ride, i, if calm then 0 else turn * (if i % 2 == 0 then -2 else 2))
 	end)
 	if starts and now > called + 4 then
 		called = now
@@ -271,7 +270,7 @@ local function ghosts(plan: Rides.Plan, now: number, calm: boolean)
 		local up = before + ((if near then 1 else 0) - before) * 0.25
 		popped[n] = up
 		if near and before < 0.02 then
-			Sfx.at(stands.Position, "GhostBoo", 0.7, 60, 0.9 + n * 0.05)
+			Sfx.at(stands.Position, "GhostHello", 0.7, 60, 0.9 + n * 0.05)
 		elseif not near and before > 0.9 then
 			Sfx.at(stands.Position, "GhostFold", 0.4, 40)
 		end

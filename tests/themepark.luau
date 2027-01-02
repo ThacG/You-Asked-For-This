@@ -37,6 +37,53 @@ return function(run: any, Field: any, theatre: any): string
 	local home = Rides.coaster(40, 0, 2, half)
 	check("after both halves it is home", home == 0)
 	check("after one half at the other station", Rides.coaster(20, 0, 1, half) == half and Rides.coaster(20, 1, 1, half) == 0)
+	-- What is laid and stacked under it
+	local posts, pieces = 0, math.ceil(track.long / 6)
+	local function along(t: number): (number, number, number, number, number)
+		return Rides.track(track, t)
+	end
+	for high = 13.5, 36, 0.25 do
+		local count, tall = Rides.carry(high)
+		local ends = (Rides.Carry.post + count * Rides.Carry.frame) * tall
+		posts += 1
+		check(`a post ends in the track, {high}`, ends > high - 3 and ends < high - 2.4)
+		check(`and its boards stay boards, {high}: {tall}`, tall > 0.74 and tall < 1.3 and count <= 3)
+	end
+	for i = 1, pieces do
+		local cf, long = Rides.laid(CF.new(), along, (i - 1) * track.long / pieces, i * track.long / pieces)
+		local after, more = Rides.laid(CF.new(), along, i * track.long / pieces, (i + 1) * track.long / pieces)
+		local gap = (cf * CF.new(0, 0, long / 2)):PointToObjectSpace((after * CF.new(0, 0, -more / 2)).Position) -- behind its end: no hole between them
+		check(`the rails meet, {i}: {gap}`, gap.Z < 0.05 and gap.Z > -1.2 and math.abs(gap.X) < 0.4 and math.abs(gap.Y) < 0.25)
+		local _, y = Rides.track(track, (i - 0.5) * track.long / pieces)
+		check(`and wheels stay on them, {i}`, math.abs(cf.Position.Y - y) < 0.25)
+	end
+	local flume, at = { x = 150, side = 1 }, 0
+	for _, part in Rides.trough() do
+		check("the trough has no gap", part[1] == at and part[2] > at)
+		local cf = Rides.laid(CF.new(), Rides.bed(flume), part[1], part[2])
+		check(`the log stays in it, {at}`, math.abs(cf.Position.Y - Rides.high(Rides.Slope, (part[1] + part[2]) / 2) - 0.6) < 0.5)
+		at = part[2]
+	end
+	check("the trough is as long as the way", at == Rides.Flume.long)
+	check("rocks reach the trough", Rides.grows({ posts = {} }, { kind = "FlumeRock", x = 0, z = 120 }) > 1.1 and Rides.grows({ posts = {} }, { kind = "BulbLamp", x = 0, z = 0 }) == nil)
+	for t = 0, Rides.tunnel(), 0.5 do
+		local u, v, du, dv = Rides.haunt(t)
+		check("the way of the ghost train has a direction", math.abs(du * du + dv * dv - 1) < 1e-6)
+		if v < 24.9 and v > -8 then
+			check(`it keeps to the rails of its models, {v}`, math.abs(math.abs(u) - 9.5) < 0.05)
+		end
+	end
+	local Vehicles = here.load("src/run/shared/Vehicles.luau")
+	local function coat(number: any, ...: string): string
+		local there = { ... }
+		return Vehicles.coat(Vehicles.List.Bumper, number, function(name)
+			return table.find(there, name) ~= nil
+		end)
+	end
+	check("a bumper car has a colour of its own", coat(4, "BumperCar", "BumperCar4") == "BumperCar4" and coat(3, "BumperCar", "BumperCar4") == "BumperCar" and coat(nil, "BumperCar") == "BumperCar")
+	check("other vehicles have one look", Vehicles.coat(Vehicles.List.Rover, 2, function()
+		return true
+	end) == "MoonRover")
 	check("the brake takes the next station", Rides.brake(3) == 0 and Rides.brake(8) == 1 and Rides.brake(19.9) == 1 and Rides.brake(22) == 1 and Rides.brake(30) == 2)
 	for on = 1, 2 do
 		local arch = Rides.rail((on - 1) * half + Rides.Arch[on], half)

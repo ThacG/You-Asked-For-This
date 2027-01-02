@@ -190,7 +190,7 @@ return function(_: any, Field: any, theatre: any): string
 				worst = math.max(worst, apart(made.logs[2], Rides.logSeat(zero, park.flume, far, 2)), apart(made.ghosts[3], Rides.ghostSeat(zero, Rides.find(park, "Ghost"), clock() - flows, 3)))
 			end)
 			check(now_(`seats of the log and the ghost train, {math.round(worst * 100) / 100}`), worst < 0.05)
-			check(now_("ghosts stand up and fold again"), (sounds.GhostBoo or 0) >= 4 and (sounds.GhostFold or 0) >= 3)
+			check(now_("ghosts stand up and fold again"), (sounds.GhostHello or 0) >= 4 and (sounds.GhostFold or 0) >= 3)
 			group:SetAttribute("SplashAt", clock())
 			check(now_("a splash is heard"), sounds.FlumeSplash == 1)
 			for _, name in { "FlumeStarts", "GhostStarts", "CupsStarts" } do

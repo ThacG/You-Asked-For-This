@@ -16,6 +16,7 @@ export type Row = {
 	pulse: number, pitch: number, horn: number, loud: number, -- the sound of its engine and of its horn
 	sit: number?, -- how much higher the eyes of its driver are, where the steering wheel would be in front of them
 	wheels: { Wheel },
+	coats: boolean?, -- every one has a model of its own: the name of the body with its number behind it, and the plain one where that is missing
 	seats: { { number } }?, -- where somebody sits, for those that have no module of their own
 }
 
@@ -46,9 +47,15 @@ Vehicles.List = {
 		name = "BUMPER CAR", drive = "Bumper", ride = "BumperSeat", set = "ThemeParkPieces", body = "BumperCar", block = nil,
 		top = 19, back = 10, gain = 26, brake = 40, coast = 12, bend = 0.15, calm = 0.35, half = 3, long = 4, up = 2.5,
 		pulse = 0.5, pitch = 1.7, horn = 1.6, loud = 0.16,
-		wheels = {}, seats = { { 0, 2.2, -0.6 } },
+		wheels = {}, seats = { { 0, 1.86, -0.6 } }, coats = true,
 	},
 } :: { [string]: Row }
+
+-- The model of this one: in its own colour if there is one, or the plain one.
+function Vehicles.coat(row: Row, number: any, has: (string) -> boolean): string
+	local own = if row.coats and type(number) == "number" then `{row.body}{number}` else row.body
+	return if has(own) then own else row.body
+end
 
 -- Which vehicle somebody with this attribute Ride is on, and whether they drive it.
 function Vehicles.of(ride: any): (string?, boolean)

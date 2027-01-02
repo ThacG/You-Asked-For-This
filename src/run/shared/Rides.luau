@@ -23,6 +23,7 @@ Rides.Lasts = 40 -- seconds a lever gives
 Rides.Power = 2 -- so many run at once
 Rides.Music = 100 -- how far hunters hear it
 Rides.Often = 4 -- seconds between two times they do
+Rides.Platform = 4 -- how far the middle of a station stands in front of its track
 Rides.Small = 5 -- studs. Who is smaller may not ride
 Rides.Sulk = 6 -- seconds a small hunter stands there, offended
 
@@ -156,6 +157,48 @@ function Rides.rail(t: number, half: number): number
 	return if t < half then Rides.high(Rides.Hills[1], t) else Rides.high(Rides.Hills[2], t - half)
 end
 
+-- A straight piece of a way from one end to the other: where its middle is, and how long it has to be. In a bend or over a hill it lies
+-- halfway between the line of its ends and the way itself, so that neighbours meet and wheels stay on it.
+function Rides.laid(base: CFrame, way: (number) -> (number, number, number, number, number), from: number, to: number): (CFrame, number)
+	local x0, y0, z0, ax, az = way(from)
+	local x1, y1, z1, bx, bz = way(to)
+	local x, y, z, dx, dz = way((from + to) / 2)
+	local flat = math.sqrt((x1 - x0) ^ 2 + (z1 - z0) ^ 2)
+	local turned = math.acos(math.clamp(ax * bx + az * bz, -1, 1)) -- the outer side of a bend is longer
+	return Rides.frame(base, (x + (x0 + x1) / 2) / 2, (y + (y0 + y1) / 2) / 2, (z + (z0 + z1) / 2) / 2, dx, dz, (y1 - y0) / flat), math.sqrt(flat ^ 2 + (y1 - y0) ^ 2) + turned * 3.2
+end
+
+-- What carries the track at one post: how many frames stand on it, and how much taller or lower than their models all of it has to be, so that
+-- it ends just inside the track. Nothing is cut, and nothing looks out between the rails.
+Rides.Carry = { post = 14, frame = 8, into = 2.7 } -- into: how far under the top of the rails it ends
+function Rides.carry(high: number): (number, number)
+	local row = Rides.Carry
+	local want = high - row.into
+	local count, best = 0, math.huge
+	for frames = 0, 4 do
+		local off = math.abs(math.log(want / (row.post + frames * row.frame)))
+		if off < best then
+			count, best = frames, off
+		end
+	end
+	return count, want / (row.post + count * row.frame)
+end
+
+-- How much taller than its model a piece of the plan stands: posts end at the track, and the rocks reach the trough they carry.
+function Rides.grows(plan: Plan, one: { kind: string, x: number, z: number }): number?
+	if one.kind == "CoasterPost" then
+		for _, post in plan.posts do
+			if math.abs(post.x - one.x) + math.abs(post.z - one.z) < 1 then
+				local _, tall = Rides.carry(post.high)
+				return tall
+			end
+		end
+	elseif one.kind == "FlumeRock" then
+		return (Rides.high(Rides.Slope, Rides.Flume.from - one.z) - 0.8) / 14.2
+	end
+	return nil
+end
+
 -- Where its middle car is, so many seconds after the lever. home: 0 or 1, the station it waits at. legs: how many halves it still rides.
 -- Gives studs from the home station, the speed, the half it is on, and nothing more once it has arrived for good.
 function Rides.coaster(since: number, home: number, count: number, half: number): (number, number, number?)
@@ -194,7 +237,7 @@ end
 
 local BACK = CFrame.Angles(0, math.pi, 0) -- seats look the other way
 function Rides.carSeat(base: CFrame, track: Track, t: number, seat: number): CFrame
-	return Rides.car(base, track, t, (seat + 1) // 2) * CFrame.new(if seat % 2 == 1 then -1.5 else 1.5, 1.6, 0) * BACK
+	return Rides.car(base, track, t, (seat + 1) // 2) * CFrame.new(if seat % 2 == 1 then -1.4 else 1.4, 1.46, -0.6) * BACK -- its top is the cushion of the model, as in every other seat
 end
 
 -- The big wheel -----------------------------------------------------------------------------------------------------------
@@ -223,7 +266,7 @@ function Rides.cabinAt(base: CFrame, ride: At, around: number): CFrame
 end
 
 function Rides.cabinSeat(base: CFrame, ride: At, angle: number, seat: number): CFrame
-	return Rides.cabinAt(base, ride, Rides.cabin(angle, (seat + 1) // 2)) * CFrame.new(if seat % 2 == 1 then -1.3 else 1.3, 1.9, 0) * BACK -- towards the capsule
+	return Rides.cabinAt(base, ride, Rides.cabin(angle, (seat + 1) // 2)) * CFrame.new(if seat % 2 == 1 then -1.3 else 1.3, 1.5, -0.6) * BACK -- towards the capsule
 end
 
 -- Who hangs lowest, and how far from the bottom that is.
@@ -274,14 +317,35 @@ function Rides.logAt(base: CFrame, flume: Flume, far: number): CFrame
 	return Rides.frame(base, flume.x, high(far) + 0.6, Rides.Flume.from - far, 0, -1, (high(far + 2) - high(far - 2)) / 4)
 end
 
+-- The trough under it, from so many studs to so many: shorter pieces where it bends over the top and at the bottom of the slide.
+function Rides.trough(): { { number } }
+	local list, from = {}, 0
+	while from < Rides.Flume.long - 0.01 do
+		local to = math.min(from + 12, Rides.Flume.long)
+		local off = Rides.high(Rides.Slope, (from + to) / 2) - (Rides.high(Rides.Slope, from) + Rides.high(Rides.Slope, to)) / 2
+		if math.abs(off) > 0.5 then
+			to = math.min(from + 6, Rides.Flume.long)
+		end
+		table.insert(list, { from, to })
+		from = to
+	end
+	return list
+end
+
+function Rides.bed(flume: Flume): (number) -> (number, number, number, number, number) -- for Rides.laid
+	return function(far: number)
+		return flume.x, Rides.high(Rides.Slope, far) + 0.6, Rides.Flume.from - far, 0, -1
+	end
+end
+
 function Rides.logSeat(base: CFrame, flume: Flume, far: number, seat: number): CFrame
-	return Rides.logAt(base, flume, far) * CFrame.new(if seat % 2 == 1 then -1.3 else 1.3, 1.7, if seat <= 2 then 3 else -0.5) * BACK
+	return Rides.logAt(base, flume, far) * CFrame.new(if seat % 2 == 1 then -1.3 else 1.3, 1.46, if seat <= 2 then 2.6 else -0.9) * BACK
 end
 
 -- The ghost train -----------------------------------------------------------------------------------------------------------------
 
 Rides.Ghost = { wait = 5, cars = 2, seats = 2, round = 20, front = 20, reach = 12, ghosts = 5, pops = 9, gift = 6, wide = 17, deep = 24 }
-local tunnel: Zoo.Ring = { x = 0, half = 9.5, near = -29, far = 15.5, round = 7, way = 1 } -- in the space of the ride, v counted the other way: once in, round the end and out again
+local tunnel: Zoo.Ring = { x = 0, half = 9.5, near = -29, far = 15.5, round = 7, tight = 4, way = 1 } -- in the space of the ride, v counted the other way: once in, round the end and out again
 
 function Rides.tunnel(): number
 	return Zoo.length(tunnel)
@@ -306,7 +370,7 @@ function Rides.ghostAt(base: CFrame, ride: At, t: number): CFrame
 end
 
 function Rides.ghostSeat(base: CFrame, ride: At, since: number, seat: number): CFrame
-	return Rides.ghostAt(base, ride, Rides.ghostCar(since, (seat + 1) // 2)) * CFrame.new(if seat % 2 == 1 then -1.3 else 1.3, 2, 0) * BACK
+	return Rides.ghostAt(base, ride, Rides.ghostCar(since, (seat + 1) // 2)) * CFrame.new(if seat % 2 == 1 then -1.3 else 1.3, 1.95, -0.9) * BACK
 end
 
 -- The cardboard ones stand along the walls, and look at the track.
@@ -392,6 +456,12 @@ end
 
 function Rides.cup(number: number): (number, number)
 	return if number % 2 == 1 then -9 else 9, if number <= 2 then 9 else -9
+end
+
+function Rides.cupSeat(base: CFrame, ride: At, number: number, turned: number): CFrame -- on the bench behind its little wheel
+	local u, v = Rides.cup(number)
+	local x, z = Rides.spot(ride, u, v)
+	return base * CFrame.new(-x, 1.58, z) * CFrame.Angles(0, -Rides.turn(ride) + turned, 0) * CFrame.new(0, 0, 0.6)
 end
 
 -- The queue ------------------------------------------------------------------------------------------------------------------------------

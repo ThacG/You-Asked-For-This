@@ -25,6 +25,13 @@ for name in ("OldAirliner", "HallRoof", "HangingWhale", "Chandelier", "StairTruc
 for name in ("CarouselRubber", "CarouselRing", "BeltCornerRubber", "BeltStraightRubber", "RexSkeleton", "PillarTall", "Ropes", "TowerTop", "RubberDuck"):
     OPEN[name] = [{"what": ALL, "why": "the hall has boxes of its own for it, or people walk between its legs"}]
 OPEN["FerrisWheel"] = over(5, "the wheel turns")
+for name in ("WheelRing", "WheelCabin", "TeaCup", "CupPlate", "CoasterTrain", "FlumeLog", "GhostCar", "BumperCar", "TinPyramid"):
+    OPEN[name] = [{"what": ALL, "why": "moves, RideController draws it and nobody bumps into it"}]
+for name in ("LowArch", "CoasterTrack", "CoasterFrame", "FlumeTrough"):
+    OPEN[name] = [{"what": ALL, "why": "hangs over the heads or belongs to the track, which people ride and do not climb"}]
+OPEN["BigWheel"] = over(5, "thin beams between the legs, and the axle in the middle of the wheel")
+OPEN["CoasterSkirt"] = [{"what": ("air",), "why": "filled on purpose, so that nobody walks under a train that runs low"}]
+OPEN["TeacupRide"] = [{"what": ("air",), "why": "the cups stand there, a model of their own"}]
 OPEN["PierWheel"] = over(10, "the wheel, its spokes are thin")
 OPEN["WindPump"] = over(12, "thin blades")
 OPEN["RangerTower"] = [{"what": ("fall",), "zone": [-10, 3, -10, 10, 27, 10], "why": "the beams of the frame, the stairs inside are solid"}]
