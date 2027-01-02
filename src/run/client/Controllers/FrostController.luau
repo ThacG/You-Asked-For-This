@@ -20,7 +20,7 @@ local GREEN, VIOLET = Color3.fromHex("6FFFC0"), Color3.fromHex("9A8CFF")
 
 local FrostController = {}
 
-type Screen = { gui: ScreenGui, rim: { Frame }, fill: Frame, word: TextLabel, edge: UIStroke, base: Frame }
+type Screen = { gui: ScreenGui, ice: ScreenGui, rim: { Frame }, fill: Frame, word: TextLabel, edge: UIStroke, base: Frame }
 local map: Instance?
 local screen: Screen?
 local links: { RBXScriptConnection } = {}
@@ -190,9 +190,10 @@ end
 
 local function hang(): Screen
 	local gui = Kit.gui("RunFrost", 3)
+	local ice = Ui.make("ScreenGui", { Name = "RunFrostRim", DisplayOrder = 2, ResetOnSpawn = false, ScreenInsets = Enum.ScreenInsets.None }, gui.Parent) :: ScreenGui -- up to the edge of the glass
 	local rim = {}
 	for i, side in { { 0, 0, 1, 0.22, 90 }, { 0, 0.78, 1, 0.22, 270 }, { 0, 0, 0.16, 1, 0 }, { 0.84, 0, 0.16, 1, 180 } } do
-		local frame = Ui.make("Frame", { Name = "Frost", Position = UDim2.fromScale(side[1], side[2]), Size = UDim2.fromScale(side[3], side[4]), BackgroundColor3 = WHITE, BorderSizePixel = 0, Visible = false, Active = false }, gui)
+		local frame = Ui.make("Frame", { Name = "Frost", Position = UDim2.fromScale(side[1], side[2]), Size = UDim2.fromScale(side[3], side[4]), BackgroundColor3 = WHITE, BorderSizePixel = 0, Visible = false, Active = false }, ice)
 		Ui.make("UIGradient", { Rotation = side[5], Transparency = NumberSequence.new({ NumberSequenceKeypoint.new(0, 0), NumberSequenceKeypoint.new(1, 1) }) }, frame)
 		rim[i] = frame
 	end
@@ -205,7 +206,7 @@ local function hang(): Screen
 	local fill = Ui.make("Frame", { Size = UDim2.fromScale(1, 1), BackgroundColor3 = Kit.MINT }, well)
 	Ui.make("UICorner", { CornerRadius = UDim.new(0, 5) }, fill)
 	Ui.make("Frame", { Position = UDim2.fromScale(Cold.Low / Cold.Full, 0), Size = UDim2.new(0, 2, 1, 0), BackgroundColor3 = Kit.IVORY, ZIndex = 3 }, well)
-	return { gui = gui, rim = rim, fill = fill, word = word, edge = edge, base = base }
+	return { gui = gui, ice = ice, rim = rim, fill = fill, word = word, edge = edge, base = base }
 end
 
 local function leave()
@@ -228,6 +229,7 @@ local function leave()
 	table.clear(lights)
 	if screen then
 		screen.gui:Destroy()
+		screen.ice:Destroy()
 		screen = nil
 	end
 end
@@ -282,12 +284,14 @@ local function frame(dt: number)
 	if not warmth then
 		if screen then
 			Kit.show(screen.gui, false)
+			screen.ice.Enabled = false
 		end
 		return
 	end
 	local now = screen or hang()
 	screen = now
 	Kit.show(now.gui, true)
+	now.ice.Enabled = true
 	now.fill.Size = UDim2.fromScale(math.clamp(warmth / Cold.Full, 0, 1), 1)
 	local tone = if warmth < Cold.Low then Color3.fromHex("8FD4FF") elseif warmth < 60 then Kit.YELLOW else Kit.MINT
 	local word = if (me:GetAttribute("Cocoa") or 0) > workspace:GetServerTimeNow() then "COCOA WARM" elseif me:GetAttribute("Warmed") then "LIT UP" elseif warmth < Cold.Low then "FREEZING" elseif me:GetAttribute("Wet") then "WET AND COLD" else "WARMTH"

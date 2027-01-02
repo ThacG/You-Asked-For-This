@@ -382,7 +382,7 @@ return function(tools: any): { [string]: any }
 			end
 		end
 		local y = Volcano.floor(Volcano.terrace(best.z))
-		local part = make(now, "Crust", Vector3.new(best.w + 1, 0.5, best.d), level(now, best.x, best.z, y + 0.25), "26222A", Enum.Material.Basalt)
+		local part = make(now, "Crust", Vector3.new(best.w + 1, 0.5, best.d), level(now, best.x, best.z, y + 0.6), "26222A", Enum.Material.Basalt)
 		table.insert(state.crusts, { rect = best, over = now.now + lasts, part = part, rain = rain })
 		SmashService.Pit(best, false)
 		CreatureService.Reroute()

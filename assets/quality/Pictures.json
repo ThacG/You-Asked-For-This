@@ -4291,5 +4291,25 @@
    "clean": 9.2
   },
   "stamp": "fbf861c0ef24"
+ },
+ "Concept_Meet_Places_A.png": {
+  "kind": "effect",
+  "by": "Claude Code",
+  "faults": [
+   "The moon ball is a blob instead of a round ball"
+  ],
+  "change": [
+   "None needed"
+  ],
+  "on": "2027-01-02",
+  "marks": {
+   "recognise": 9.0,
+   "brief": 9.0,
+   "style": 9.0,
+   "design": 9.0,
+   "build": 8.5,
+   "clean": 9.0
+  },
+  "stamp": "263cb2920675"
  }
 }

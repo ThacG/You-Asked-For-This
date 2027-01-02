@@ -1588,5 +1588,49 @@
   "before": [
    9.0
   ]
+ },
+ "effect/MeetFlood": {
+  "kind": "effect",
+  "by": "Claude Code",
+  "picture": "Concept_Meet_FloodVolcano_A.png",
+  "faults": [
+   "the net on the water is large"
+  ],
+  "shots": [
+   "assets/previews/Effect_MeetFlood_1.jpg",
+   "assets/previews/Effect_MeetFlood_2.jpg",
+   "assets/previews/Effect_MeetFlood_3.jpg"
+  ],
+  "on": "2027-01-02",
+  "marks": {
+   "match": 9.0,
+   "story": 9.0,
+   "timing": 8.0,
+   "readable": 9.0,
+   "clean": 9.0
+  },
+  "before": []
+ },
+ "effect/MeetPlaces": {
+  "kind": "effect",
+  "by": "Claude Code",
+  "picture": "Concept_Meet_Places_A.png",
+  "faults": [
+   "the balls on the moon are less see-through than in the picture"
+  ],
+  "shots": [
+   "assets/previews/Effect_MeetPlaces_1.jpg",
+   "assets/previews/Effect_MeetPlaces_2.jpg",
+   "assets/previews/Effect_MeetPlaces_3.jpg"
+  ],
+  "on": "2027-01-02",
+  "marks": {
+   "match": 9.0,
+   "story": 9.0,
+   "timing": 8.0,
+   "readable": 9.0,
+   "clean": 8.0
+  },
+  "before": []
  }
 }

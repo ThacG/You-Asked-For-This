@@ -3629,6 +3629,276 @@
      "stamp": "00132ef6ed5d"
     }
    ]
+  },
+  "GearMeetRow": {
+   "picture": "Concept_Meet_FloodVolcano_A.png",
+   "class": "small",
+   "most": 3000,
+   "turn": 0,
+   "hangs": true,
+   "box": [
+    0.29688,
+    0.58333,
+    0.70312,
+    0.88889
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 9.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "stones of nearly the same width"
+     ],
+     "stamp": "d412ef4381b1"
+    }
+   ]
+  },
+  "GearMeetCrust": {
+   "picture": "Concept_Meet_Places_A.png",
+   "class": "normal",
+   "most": 5000,
+   "turn": 0,
+   "hangs": true,
+   "box": [
+    0.35938,
+    0.68056,
+    0.63281,
+    0.94444
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 9.0,
+      "detail": 8.0,
+      "surface": 9.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "seams are as wide everywhere"
+     ],
+     "stamp": "86f88d2b6968"
+    }
+   ]
+  },
+  "GearMeetMud": {
+   "picture": "Concept_Meet_Places_A.png",
+   "class": "normal",
+   "most": 5000,
+   "turn": 0,
+   "hangs": true,
+   "box": [
+    0.34375,
+    0.15972,
+    0.66406,
+    0.40972
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 9.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "no footprints at the rim"
+     ],
+     "stamp": "029e523f73a8"
+    }
+   ]
+  },
+  "GearMeetFlowerA": {
+   "picture": "Concept_Meet_Places_A.png",
+   "class": "small",
+   "most": 1200,
+   "turn": 0,
+   "hangs": true,
+   "box": [
+    0.34375,
+    0.30556,
+    0.39844,
+    0.40278
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 9.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "leaves without veins"
+     ],
+     "stamp": "705ab974690f"
+    }
+   ]
+  },
+  "GearMeetFlowerB": {
+   "picture": "Concept_Meet_Places_A.png",
+   "class": "small",
+   "most": 1200,
+   "turn": 0,
+   "hangs": true,
+   "box": [
+    0.39062,
+    0.35417,
+    0.4375,
+    0.42361
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 9.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "leaves without veins"
+     ],
+     "stamp": "2e6cfdd573a1"
+    }
+   ]
+  },
+  "GearMeetHole": {
+   "picture": "Concept_Meet_Places_A.png",
+   "class": "normal",
+   "most": 5000,
+   "turn": 0,
+   "hangs": true,
+   "box": [
+    0.03906,
+    0.63194,
+    0.29688,
+    0.91667
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "blocks a little regular in height"
+     ],
+     "stamp": "2f05d86d41c1"
+    }
+   ]
+  },
+  "GearMeetFloe": {
+   "picture": "Concept_Meet_Places_A.png",
+   "class": "small",
+   "most": 600,
+   "turn": 0,
+   "hangs": true,
+   "box": [
+    0.08594,
+    0.77083,
+    0.16406,
+    0.84722
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 9.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "drips pointed"
+     ],
+     "stamp": "1eae0a667520"
+    },
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 9.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "drips pointed"
+     ],
+     "stamp": "1eae0a667520"
+    },
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 9.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "drips pointed"
+     ],
+     "stamp": "1eae0a667520"
+    }
+   ]
+  },
+  "GearMeetDrop": {
+   "picture": "Concept_Meet_Places_A.png",
+   "class": "small",
+   "most": 3000,
+   "turn": 0,
+   "hangs": true,
+   "box": [
+    0.05469,
+    0.11111,
+    0.1875,
+    0.3125
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 9.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "not see-through like the picture"
+     ],
+     "stamp": "9f6729f7ce4f"
+    }
+   ]
   }
  }
 }

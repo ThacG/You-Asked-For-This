@@ -53,6 +53,14 @@
    1280,
    720
   ],
+  "Concept_Meet_Places_A.png": [
+   1280,
+   720
+  ],
+  "Concept_Meet_FloodVolcano_A.png": [
+   1280,
+   720
+  ],
   "Concept_Effect_GearShake_A.png": [
    1280,
    720
@@ -1558,6 +1566,110 @@
    "turn": 0,
    "hangs": true,
    "picture": "Concept_Effect_GearShake_A.png"
+  },
+  "GearMeetCrust": {
+   "class": "normal",
+   "most": 5000,
+   "px": [
+    460,
+    490,
+    810,
+    680
+   ],
+   "turn": 0,
+   "hangs": true,
+   "picture": "Concept_Meet_Places_A.png"
+  },
+  "GearMeetMud": {
+   "class": "normal",
+   "most": 5000,
+   "px": [
+    440,
+    115,
+    850,
+    295
+   ],
+   "turn": 0,
+   "hangs": true,
+   "picture": "Concept_Meet_Places_A.png"
+  },
+  "GearMeetFlowerA": {
+   "class": "small",
+   "most": 1200,
+   "px": [
+    440,
+    220,
+    510,
+    290
+   ],
+   "turn": 0,
+   "hangs": true,
+   "picture": "Concept_Meet_Places_A.png"
+  },
+  "GearMeetFlowerB": {
+   "class": "small",
+   "most": 1200,
+   "px": [
+    500,
+    255,
+    560,
+    305
+   ],
+   "turn": 0,
+   "hangs": true,
+   "picture": "Concept_Meet_Places_A.png"
+  },
+  "GearMeetHole": {
+   "class": "normal",
+   "most": 5000,
+   "px": [
+    50,
+    455,
+    380,
+    660
+   ],
+   "turn": 0,
+   "hangs": true,
+   "picture": "Concept_Meet_Places_A.png"
+  },
+  "GearMeetFloe": {
+   "class": "small",
+   "most": 600,
+   "px": [
+    110,
+    555,
+    210,
+    610
+   ],
+   "turn": 0,
+   "hangs": true,
+   "picture": "Concept_Meet_Places_A.png"
+  },
+  "GearMeetDrop": {
+   "class": "small",
+   "most": 3000,
+   "px": [
+    70,
+    80,
+    240,
+    225
+   ],
+   "turn": 0,
+   "hangs": true,
+   "picture": "Concept_Meet_Places_A.png"
+  },
+  "GearMeetRow": {
+   "class": "small",
+   "most": 3000,
+   "px": [
+    380,
+    420,
+    900,
+    640
+   ],
+   "turn": 0,
+   "hangs": true,
+   "picture": "Concept_Meet_FloodVolcano_A.png"
   }
  }
 }

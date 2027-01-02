@@ -22,7 +22,9 @@ tones.WANTED.update({name: (colour, like) for name, colour, like in [
     ("gcase", "5A3226", "brick"), ("gcaseD", "7A4630", "brick"), ("gcaseI", "3A211C", "brick"), ("gshoe", "56332A", "brick"), ("gshoeD", "4A281D", "brick"), ("gsteelB", "9AA0A6", "steel"),
     ("gwal", "6E3220", "brick"), ("gwalD", "562519", "brick"), ("ginlay", "3E8FE0", "blue"), ("gfrost", "BFD3C6", "glazeL"), ("gplas", "D3BD9C", "tan"), ("gplasD", "A98F6C", "tan"),
     ("gglow", "FFF1CF", "cream"), ("gpane", "E9EBE0", "glazeL"), ("gnight", "1D3A66", "blue"), ("gbrassO", "8A5C24", "brass"), ("gbrassOD", "5E3D1A", "crust"), ("gslat", "3A3836", "charcoal"), ("gslatD", "2C2A2A", "ink"), ("gcrumb", "E9CFA0", "tan"), ("gcrust", "9A5527", "brick"), ("gleaf", "7FA82E", "green"), ("gtoma", "C23A22", "red"), ("gchees", "F2A71F", "orange"),
-    ("grock", "D9D4CD", "cream"), ("grockD", "9C958E", "steel"), ("gpuff", "F1ECE4", "cream"), ("ggust", "F7F4EE", "cream"), ("ggustR", "F7F4EE", "cream"), ("grockT", "CFC9C1", "cream"), ("ggustD", "3A3D4A", "ink"), ("gsafe", "F4B62A", "orange"), ("gcloud", "E9E6E6", "cream"), ("gcloth", "EFE2C8", "cream"), ("gclothD", "BFA988", "tan")]})
+    ("grock", "D9D4CD", "cream"), ("grockD", "9C958E", "steel"), ("gpuff", "F1ECE4", "cream"), ("ggust", "F7F4EE", "cream"), ("ggustR", "F7F4EE", "cream"), ("grockT", "CFC9C1", "cream"), ("ggustD", "3A3D4A", "ink"), ("gsafe", "F4B62A", "orange"), ("gcloud", "E9E6E6", "cream"), ("gcloth", "EFE2C8", "cream"), ("gclothD", "BFA988", "tan"),
+    ("gbas", "3B3744", "charcoal"), ("gbasD", "2A2732", "ink"), ("gmud", "6B4023", "brick"), ("gmudW", "5A341C", "brick"), ("gice", "9AD0EC", "glazeL"), ("gsnow", "E9F6FD", "cream"), ("gleaf", "4FA53A", "glazeL"),
+    ("gpetY", "FFC928", "orange"), ("gpetP", "FF7FB2", "cream"), ("gheart", "E8871A", "orange"), ("gdrop", "2FB4BE", "glazeL")]})
 F = looks.Finish
 FINISHES = {
     "lacquer": (F("dark_wood", 8, .9, (.12, .3), 0, .25, "B8743E", .45, True), None),
@@ -52,6 +54,7 @@ FINISHES = {
     "inlay": (F("leather_white", 3, 1, (.04, .1), 0, 0, "", .05), None),
     "panes": (F("white_plaster_02", 3, .98, (.08, .2), 0, .1, "6FB0DC", .2), None),
     "slate": (F("white_plaster_02", 3, .96, (.8, .95), 0, .25, "6E6A66", .4), None),
+    "meet": (F("white_plaster_02", 3, .96, (.5, .8), 0, .25, "FFFFFF", .2), None),
     "rock": (F("white_plaster_02", 3, .96, (.8, .95), 0, .25, "FFFFFF", .4), None),
     **{k: (F("white_plaster_02", 3, 1, (.8, .95), 0, 0, "", .05), None) for k in ("puff", "gust", "cloud", "cloth")},
     "food": (F("white_plaster_02", 3, .97, (.7, .9), 0, .15, "C9AE7C", .2), None),
@@ -835,6 +838,91 @@ def cloud(x):
     warm = step(12.4, 8.6, far + (fbm(p * .5, 431, 3) - .5) * 3)
     mix(c, 'F2C274', warm * .75)
     mix(c, 'FFF0BE', step(10.6, 8.4, far) * step(.05, .55, inward))
+
+
+def net(p, k, seed, wide):
+    """A net of light on the skin of water: the walls between the nearest and the second nearest of scattered points."""
+    q = p * k + (np.column_stack([fbm(p * k * .8, seed + i, 2) for i in range(3)]) - .5) * .9
+    f = np.floor(q)
+    one, two = np.full(len(q), 9., 'f'), np.full(len(q), 9., 'f')
+    for i in range(27):
+        cell = f + np.array([i // 9 - 1, i // 3 % 3 - 1, i % 3 - 1])
+        c = cell.astype(np.int64)
+        at = cell + np.column_stack([_h(c, seed + 10 + j) for j in range(3)]) * .8 + .1
+        d = np.linalg.norm(at - q, axis=1)
+        two = np.where(d < one, one, np.minimum(two, d))
+        one = np.minimum(one, d)
+    return step(wide, wide * .55, two - one)
+
+
+def meet(x):
+    """Stone, mud, ice, flowers and water of the places that clash with their problem."""
+    c, p, n, key = x['c'], x['p'], x['n'], x['key']
+    e = x['edge'] if x['edge'] is not None else np.zeros(len(p), 'f')
+    f = fbm(p * 1.3, 511, 4)
+    if key in ('gbas', 'gbasD'):
+        c[:] = rgb('3B3744')
+        mix(c, '4D4857', step(.50, .62, f) * step(.4, .8, n[:, 2]))
+        mix(c, '2A2732', step(.45, .32, f) * .8)
+        crack = np.abs(np.mod(p[:, 0] * .8 + p[:, 1] * .5 + (fbm(p * .9, 513, 4) - .5) * 2.2, 1.9) - .95)
+        mix(c, '1B1820', step(.045, .02, crack) * .9)
+        mix(c, 'A59FB0', step(.40, .9, e + (fbm(p * 2.4, 515, 3) - .5) * .7) * step(.0, .5, n[:, 2]) * .75)
+        if key == 'gbasD':                                            # lit by what is under it
+            mix(c, 'B5401A', step(.05, -.75, p[:, 2] + (fbm(p * 1.8, 517, 3) - .5) * .3) * .9)
+            mix(c, 'FF9A33', step(-.45, -1.1, p[:, 2]) * .85)
+    elif key == 'gmud':
+        way = n @ np.array([-.34, -.40, .85], 'f') + (fbm(p * 1.2, 521, 3) - .5) * .25
+        c[:] = rgb('6B4023')
+        mix(c, '4A2A17', step(.25, .12, way))
+        mix(c, '85532E', step(.62, .70, way))
+        mix(c, 'F3D9BC', step(.945, .965, n @ np.array([-.34, -.40, .85], 'f')) * .95)
+    elif key == 'gmudW':
+        r = np.hypot(p[:, 0], p[:, 1])
+        c[:] = rgb('5A341C')
+        for cx, cy in ((-1.5, .9), (1.7, .5), (.2, -1.6)):
+            d = np.hypot(p[:, 0] - cx, p[:, 1] - cy) + (fbm(p * .7, 523, 2) - .5) * .3
+            fade = step(1.75, .5, d)
+            mix(c, '8A5933', step(.10, .05, np.abs(np.mod(d, .46) - .23)) * fade * .9)
+            mix(c, '432514', step(.10, .05, np.abs(np.mod(d + .16, .46) - .23)) * fade * .8)
+        mix(c, '35200F', step(3.2, 4.1, r) * .75)
+        mix(c, 'D9B08A', step(.70, .74, fbm(p * np.array([.9, 2.2, 1]), 525, 3)) * .6)
+    elif key in ('gice', 'gsnow'):
+        c[:] = rgb('E9F6FD' if key == 'gsnow' else '9AD0EC')
+        if key == 'gsnow':
+            mix(c, 'C4E2F3', step(.50, .38, f) * .8)
+            mix(c, 'FFFFFF', np.maximum(step(.55, .68, f), step(.4, .9, e)))
+        else:
+            mix(c, 'C9EAF8', step(.55, .66, f) * .8)
+            mix(c, '4E9CCB', step(.05, -.45, p[:, 2]) * .9)
+            mix(c, '6FB6DC', step(.07, .03, np.abs(np.mod(p[:, 0] * .9 + p[:, 2] * 1.4 + f * 2, 1.) - .5)) * .5)
+    elif key == 'gleaf':
+        c[:] = rgb('4FA53A')
+        mix(c, '2F7A2E', step(.45, .0, p[:, 2]) * .9)
+        mix(c, '8BD455', step(.62, .9, n[:, 2]) * .6)
+    elif key in ('gpetY', 'gpetP'):
+        r = np.hypot(p[:, 0], p[:, 1])
+        c[:] = rgb('FFC928' if key == 'gpetY' else 'FF7FB2')
+        mix(c, 'F09A12' if key == 'gpetY' else 'D94E8A', step(.34, .18, r) * .9 + step(.1, -.3, n[:, 2]))
+        mix(c, 'FFE77A' if key == 'gpetY' else 'FFB6D5', step(.40, .52, r) * step(.3, .8, n[:, 2]) * .8)
+    elif key == 'gheart':
+        c[:] = rgb('E8871A')
+        mix(c, 'FFD65C', step(.7, .95, n[:, 2]))
+    else:                                                            # water that hangs in the air
+        up = n @ np.array([-.40, -.45, .80], 'f')
+        c[:] = rgb('2FB4BE')
+        mix(c, '1A8296', step(-.1, -.7, up))
+        mix(c, '63D9DA', step(.25, .75, up) * .8)
+        mix(c, 'C9FFF8', net(p, .33, 531, .10) * .75)
+        mix(c, 'FFFFFF', net(p, .33, 531, .045))
+        q = p / np.linalg.norm(p, axis=1, keepdims=True)
+        mix(c, '9DF3EC', step(.55, .95, q[:, 2]) * .45)
+        for turn in (.3, 1.9, 3.5, 5.0):                              # a hard shine on every side: a long one, a dot below its end, a soft one low down
+            a = np.arctan2(q[:, 1], q[:, 0]) - turn
+            a = (a + np.pi) % (2 * np.pi) - np.pi
+            high = np.arcsin(np.clip(q[:, 2], -1, 1))
+            mix(c, 'FFFFFF', step(1.06, .94, np.hypot(a / .40, (high - .78 + .5 * a * a) / .13)))
+            mix(c, 'FFFFFF', step(1.1, .9, np.hypot((a - .58) / .10, (high - .52) / .085)))
+            mix(c, 'B8FFF6', step(1.06, .94, np.hypot((a + .2) / .34, (high + .62) / .07)) * .8)
 
 
 def cloth(x):

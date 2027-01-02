@@ -19,13 +19,13 @@ Everything in the game with its rating, worst first. Written by `scripts/quality
 | --- | ---: | ---: | ---: | ---: | ---: |
 | [Places](#places) | 31 | 8.5 | 31 | 0 | 0 |
 | [Characters](#characters) | 127 | 8.3 | 127 | 0 | 0 |
-| [Models](#models) | 1617 | 8.2 | 1367 | 0 | 0 |
+| [Models](#models) | 1625 | 8.2 | 1375 | 0 | 0 |
 | [Screens](#screens) | 38 | 8.7 | 38 | 0 | 0 |
-| [Effects](#effects) | 38 | 8.7 | 38 | 0 | 0 |
+| [Effects](#effects) | 40 | 8.7 | 40 | 0 | 0 |
 | [Film](#film) | 1 | 8.0 | 1 | 0 | 0 |
 | [Sounds](#sounds) | 547 | 8.1 | 472 | 0 | 0 |
 | [Music](#music) | 27 | 8.0 | 26 | 0 | 0 |
-| [Concept art](#concept-art) | 232 | 9.0 | 232 | 0 | 0 |
+| [Concept art](#concept-art) | 233 | 9.0 | 233 | 0 | 0 |
 
 ## Make these again first
 
@@ -617,7 +617,7 @@ Average 8.4
 
 ### Gear
 
-Average 8.4
+Average 8.5
 
 | Mark | Models |
 | ---: | --- |
@@ -629,11 +629,11 @@ Average 8.4
 | **8.1** | Gear Swap Twist, Gear Boss Moustache, Gear Doors Foot, Gear Doors Side, Gear Doors Rubble |
 | **8.2** | Gear Glue Dry, Gear Glue Mound, Gear Boss Pack, Gear Opener Letter, Gear Doors Canopy, Gear Slide Roll, Gear Shake Cuff, Gear Shake Rag |
 | **8.3** | Gear Swap Figure, Gear Boss Tie, Gear Boss Plug, Gear Doors Hub, Gear Doors Wings, Gear Slide Lid |
-| **8.4** | Gear Paper Bird, Gear Paper Coat, Gear Paper Flock, Gear Paper Litter, Gear Fan Burst, Gear Glue Gleam, Gear Glue Gleam B, Gear Glue Note, Gear Boss Limp, Gear Slide Box, Gear Slide End, Gear Slide Segment, Gear Shock Slab A, Gear Shock Slab B, Gear Shock Slab C, Gear Shock Slab D, Gear Shock Puffs A, Gear Shock Puffs B, Gear Shock Wind, Gear Shake Nose, Gear Shake Streaks, Gear Shake Trough, Gear Shake Cloud |
+| **8.4** | Gear Paper Bird, Gear Paper Coat, Gear Paper Flock, Gear Paper Litter, Gear Fan Burst, Gear Glue Gleam, Gear Glue Gleam B, Gear Glue Note, Gear Boss Limp, Gear Slide Box, Gear Slide End, Gear Slide Segment, Gear Shock Slab A, Gear Shock Slab B, Gear Shock Slab C, Gear Shock Slab D, Gear Shock Puffs A, Gear Shock Puffs B, Gear Shock Wind, Gear Shake Nose, Gear Shake Streaks, Gear Shake Trough, Gear Shake Cloud, Gear Meet Hole |
 | **8.5** | Gear Glue Blob, Gear Swap Cards, Gear Opener Blade, Gear Opener Crescent, Gear Doors Pack, Gear Doors Whirl, Gear Lunch Sweep, Gear Lunch Wall, Gear Lunch Crown, Gear Lunch Clods, Gear Lunch Bolt, Gear Lunch Star, Gear Lunch Step |
-| **8.6** | Gear Wrap Worn, Gear Glue Puddle, Gear Glue Crown, Gear Paper Sheet, Gear Paper Core, Gear Fan Blades, Gear Fan Hand, Gear Fan Curl, Gear Doors Shoe, Gear Lunch Long, Gear Lunch Short, Gear Lunch Glass A, Gear Lunch Glass B, Gear Lunch Glass C, Gear Lunch Glass D, Gear Shock Rays, Gear Space Sign |
+| **8.6** | Gear Wrap Worn, Gear Glue Puddle, Gear Glue Crown, Gear Paper Sheet, Gear Paper Core, Gear Fan Blades, Gear Fan Hand, Gear Fan Curl, Gear Doors Shoe, Gear Lunch Long, Gear Lunch Short, Gear Lunch Glass A, Gear Lunch Glass B, Gear Lunch Glass C, Gear Lunch Glass D, Gear Shock Rays, Gear Space Sign, Gear Meet Row, Gear Meet Mud, Gear Meet Flower A, Gear Meet Flower B, Gear Meet Floe, Gear Meet Drop |
 | **8.7** | Gear Wrap Roll, Gear Slide Case, Gear Lunch Pane A, Gear Lunch Pane B, Gear Lunch Pane C, Gear Lunch Leads |
-| **8.8** | Gear Stapler, Gear Hook, Gear Glue Bottle, Gear Paper Stack, Gear Fan, Gear Lunch Wheel A, Gear Lunch Wheel B, Gear Lunch Floor A, Gear Lunch Floor B, Gear Lunch Floor C, Gear Lunch Hoop |
+| **8.8** | Gear Stapler, Gear Hook, Gear Glue Bottle, Gear Paper Stack, Gear Fan, Gear Lunch Wheel A, Gear Lunch Wheel B, Gear Lunch Floor A, Gear Lunch Floor B, Gear Lunch Floor C, Gear Lunch Hoop, Gear Meet Crust |
 | **8.9** | Gear Clip, Gear Lunch Figures, Gear Lunch Watch, Gear Lunch Sandwich |
 | **9** | Gear Stamp Hand, Gear Clock, Gear Boss Body, Gear Boss Head |
 | **9.1** | Gear Stamp Giant, Gear Card, Gear Lunch Dial |
@@ -938,6 +938,7 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **8.5** | Capsule Launch | the papers that float in the cabin are plain blocks | gate |
 | **8.6** | Fire | the breath ends in round balls, the picture has tongues with dark smoke | gate |
 | **8.6** | Gear Wrap | The bands look a little dull in warm evening light | gate |
+| **8.6** | Meet Places | the balls on the moon are less see-through than in the picture | gate |
 | **8.6** | Volcano | the steam of the vents is whiter than the rest; the column leans less than in the picture | gate |
 | **8.7** | Desert Storm | the shadows of the wall are greyer than in the picture | gate |
 | **8.7** | Gear Stapler | From afar the chain and its hook are thin | gate |
@@ -949,6 +950,7 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **8.8** | Huge Plant | the crack that runs to the place where a vine comes up is hidden by high grass | gate |
 | **8.8** | Huge Volcano | the splash of a glob hides its bright foot in high grass | gate |
 | **8.8** | Huge Worm | The slabs on a brown field are nearly black | gate |
+| **8.8** | Meet Flood | the net on the water is large | gate |
 | **8.9** | Gear Doors | from behind the whirl is darker than in the picture | gate |
 | **8.9** | Gear Fan | Cream lines are weak on cream sand | gate |
 | **8.9** | Gear Overtime | The tape curls less than in the picture | gate |
@@ -1664,6 +1666,7 @@ Pictures from before the gate are not listed. Every new one is rated before anyt
 | **8.9** | [Characters C](../assets/previews/Concept_Characters_C.png) | The far arm of the toilet is hidden, so the build has to follow the other arm; lids are thinner than on sheets A and B | gate |
 | **8.9** | [Huge Hydra Sheet](../assets/previews/Concept_Huge_Hydra_Sheet.png) | The sunglasses mirror palm trees that stand nowhere, and the necks are wide where they leave the body, so the joints need a collar | gate |
 | **8.9** | [Items Candyland](../assets/previews/Concept_Items_Candyland.png) | loose bubbles beside the bottle float and are left out | gate |
+| **8.9** | [Meet Places A](../assets/previews/Concept_Meet_Places_A.png) | The moon ball is a blob instead of a round ball | gate |
 | **8.9** | [Monster Shift A](../assets/previews/Concept_MonsterShift_A.png) | the red zone sits at the wrong end of the bar, in the game it is next to the door; the key on the red button says E, in the game it is the left mouse button | gate |
 | **9** | [Airport A](../assets/previews/Concept_Airport_A.png) | the belts curve in free bends, in the game they are straight pieces and quarter turns; the workers are as tall as the belts, in the game a person is 5 studs | gate |
 | **9** | [Beach A](../assets/previews/Concept_Beach_A.png) | the lifeguard door sits above stairs, houses in the game need a door at ground level | gate |

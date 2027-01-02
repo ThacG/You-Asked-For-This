@@ -38,7 +38,7 @@ local function shape(drift: Drift, deep: number)
 	local high = if drift.trod then 0.14 else 0.24 + deep * 0.075
 	drift.part.Size = Vector3.new(base.X * wide, base.Y * high, base.Z * wide)
 	drift.part.CFrame = drift.at * CFrame.new(0, base.Y * high * 0.35, 0)
-	drift.part.Color = if ash then Color3.fromHex(if drift.trod then "535056" else "929097") elseif drift.trod then PATH else WHITE
+	drift.part.Color = if ash then Color3.fromHex(if drift.trod then "77737E" else "C6C4CB") elseif drift.trod then PATH else WHITE
 	drift.part.Transparency = if drift.bare then 1 else 0
 end
 
