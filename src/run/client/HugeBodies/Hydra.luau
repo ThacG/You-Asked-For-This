@@ -3,9 +3,9 @@
 -- five pieces on a curve from the shoulders to wherever its head is. Plain blocks until the model is there, see HugeArt.
 local Client = script.Parent.Parent
 
-local Fx = require(Client:WaitForChild("Fx"))
 local GearFx = require(Client:WaitForChild("GearFx"))
 local HugeArt = require(Client:WaitForChild("HugeArt"))
+local HugeFxHydra = require(Client:WaitForChild("HugeFxHydra"))
 local HugeThrow = require(Client:WaitForChild("HugeThrow"))
 local MoodController = require(Client:WaitForChild("Controllers"):WaitForChild("MoodController"))
 local Sfx = require(Client:WaitForChild("Sfx"))
@@ -73,6 +73,7 @@ end
 
 function Hydra.part(now: any)
 	HugeThrow.clear(now.own.lumps or {})
+	HugeFxHydra.gone(now)
 end
 
 function Hydra.changed(now: any, mode: string)
@@ -94,6 +95,7 @@ function Hydra.draw(now: any, time: number, dt: number)
 			HugeArt.hide(rig, name)
 		end
 		own.heads = nil
+		HugeFxHydra.step(now, time, mode)
 		return
 	end
 	local goal = part.Position
@@ -133,9 +135,15 @@ function Hydra.draw(now: any, time: number, dt: number)
 			if time >= one.lands and not one.down then
 				one.down = true
 				thump(one.at, 0.5, 60)
-				if one.pulls then
-					Fx.Step(one.at, 1.2)
-				end
+			end
+		end
+	end
+	for _, one in own.busy do -- two that want the same thing bump their cheeks there, instead of being in the same place
+		for _, other in own.busy do
+			if one.i < other.i and not one.pulls and not other.pulls and not one.bumps and (one.at - other.at).Magnitude < 4.5 and math.abs(one.lands - other.lands) < 0.6 then
+				one.bumps, other.bumps = true, true
+				local mid, side = (one.at + other.at) / 2, CFrame.Angles(0, now.yaw, 0) * V(3.4 * scale, 0, 0)
+				one.at, other.at = mid - side, mid + side
 			end
 		end
 	end
@@ -241,6 +249,7 @@ function Hydra.draw(now: any, time: number, dt: number)
 			end
 		end
 	end
+	HugeFxHydra.step(now, time, mode)
 	if now.clock >= now.nextAt then
 		now.nextAt = now.clock + 5 + math.random() * 3
 		if sulks then

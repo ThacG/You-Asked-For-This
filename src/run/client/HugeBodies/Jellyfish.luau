@@ -5,10 +5,10 @@
 local Client = script.Parent.Parent
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
-local Fx = require(Client:WaitForChild("Fx"))
 local GearFx = require(Client:WaitForChild("GearFx"))
 local Huge = require(ReplicatedStorage:WaitForChild("Run"):WaitForChild("Huge"))
 local HugeArt = require(Client:WaitForChild("HugeArt"))
+local HugeFxJellyfish = require(Client:WaitForChild("HugeFxJellyfish"))
 local HugeThrow = require(Client:WaitForChild("HugeThrow"))
 local Poses = require(Client:WaitForChild("Poses"))
 local Sfx = require(Client:WaitForChild("Sfx"))
@@ -86,6 +86,7 @@ end
 
 function Jellyfish.part(now: any)
 	HugeThrow.clear(now.own.falls or {})
+	HugeFxJellyfish.gone(now)
 	for _, one in now.own.threads or {} do
 		if one.lump then
 			one.lump:Destroy()
@@ -122,6 +123,7 @@ function Jellyfish.draw(now: any, time: number, dt: number)
 			end
 		end
 		own.here = nil
+		HugeFxJellyfish.step(now, time, mode)
 		return
 	end
 	local goal, turn = part.Position, math.atan2(part.CFrame.LookVector.X, part.CFrame.LookVector.Z)
@@ -140,7 +142,7 @@ function Jellyfish.draw(now: any, time: number, dt: number)
 	local bell = root * HugeArt.rest(rig, "Bell") * CFrame.Angles(math.sin(now.clock * 0.7) * 0.04 + now.lean * 0.12, 0, math.cos(now.clock * 0.6) * 0.04)
 	HugeArt.set(rig, "Bell", bell)
 	HugeArt.hang(rig, "Rim", CFrame.new(0, pulse * 0.5 * scale, 0))
-	local lit = not dim and not (charge and math.noise(now.clock * 14, 3) > 0.12)
+	local lit = not dim and HugeFxJellyfish.lit(now, time)
 	HugeArt.hang(rig, if lit then "Lamp" else "LampOff", nil)
 	HugeArt.hide(rig, if lit then "LampOff" else "Lamp")
 	if not own.light then -- its bulb lights the petticoats, and whoever stands below
@@ -195,24 +197,23 @@ function Jellyfish.draw(now: any, time: number, dt: number)
 		local bow = math.min(span, 30 * scale)
 		local a = rim - Vector3.yAxis * span * 0.4 - out * bow * 0.15 + sway * 3
 		local b = clasp + Vector3.yAxis * span * 0.4 + out * bow * 0.24 - sway * 3
-		strand(rig, RIBBONS[i], function(t: number): Vector3
+		one.on = function(t: number): Vector3 -- the spark runs along it as well
 			local u = 1 - t
 			return rim * (u * u * u) + a * (3 * u * u * t) + b * (3 * u * t * t) + clasp * (t * t * t)
-		end, out, RIBBON * scale, 0.7)
+		end
+		strand(rig, RIBBONS[i], one.on, out, RIBBON * scale, 0.7)
 	end
 	-- The cord: out of its middle, or down to where somebody took it.
 	local ends, top = part:GetAttribute("Cord") :: Vector3?, bell * (V(0, -2, 4.3) * scale)
 	local want = if ends then ends + Vector3.yAxis * 0.5 else top - Vector3.yAxis * (15 + math.sin(now.clock) * 0.5) * scale
 	own.cord = if own.cord then own.cord:Lerp(want, 1 - math.exp(-3 * dt)) else want
 	local slack = top:Lerp(own.cord, 0.5) - Vector3.yAxis * (if ends then 6 else 0)
-	strand(rig, CHAIN, function(t: number): Vector3
+	own.on = function(t: number): Vector3
 		return top:Lerp(slack, t):Lerp(slack:Lerp(own.cord, t), t)
-	end, bell:VectorToWorldSpace(Vector3.zAxis), BEADS * scale, 1)
-	HugeArt.set(rig, "Cord6", CFrame.new(own.cord - Vector3.yAxis * 0.7 * scale)) -- the ball at its end
-	if charge and now.clock >= (own.crackle or 0) then
-		own.crackle = now.clock + 0.35
-		Fx.Step(if ends then ends else own.threads[math.random(THREADS)].at, 0.5)
 	end
+	strand(rig, CHAIN, own.on, bell:VectorToWorldSpace(Vector3.zAxis), BEADS * scale, 1)
+	HugeArt.set(rig, "Cord6", CFrame.new(own.cord - Vector3.yAxis * 0.7 * scale)) -- the ball at its end
+	HugeFxJellyfish.step(now, time, mode)
 	if now.clock >= now.nextAt and not charge then
 		now.nextAt = now.clock + 8
 		Sfx.at(now.at + Vector3.yAxis * 30, "JellyHum", if dim then 0.3 else 0.5, 110, if dim then 0.85 else 1, CHANNEL)

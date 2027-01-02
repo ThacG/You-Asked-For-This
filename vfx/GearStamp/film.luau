@@ -512,7 +512,7 @@ local function stand(player: any, at: any, runs: number?) -- runs: how far the s
 end
 
 -- The pieces of a huge monster, as big as the stage script makes them
-local GROWN, DOWN = { Sandworm = 4.4, Cyclops = 4.45, HauntedHouse = 3.6, Sandworm_Mound = 2.6, CyclopsRock = 1, CyclopsThing = 1, CyclopsShed = 1, Colossus = 4, Flytrap = 4, FlytrapVine = 4 } :: { [string]: number }, { HauntedHouse = 4.51, Colossus = 5.25 } :: { [string]: number }
+local GROWN, DOWN = { Sandworm = 4.4, Cyclops = 4.45, HauntedHouse = 3.6, Sandworm_Mound = 2.6, CyclopsRock = 1, CyclopsThing = 1, CyclopsShed = 1, Colossus = 4, Flytrap = 4, FlytrapVine = 4, Hydra = 2, Jellyfish = 2 } :: { [string]: number }, { HauntedHouse = 4.51, Colossus = 5.25 } :: { [string]: number }
 local function herd(kind: string)
 	for _, word in process.args do
 		if string.sub(word, 1, 10) == "creatures=" then
@@ -1157,6 +1157,132 @@ function scenes.plant(eyes: string)
 		end
 		camera.FieldOfView = 70
 		camera.CFrame = if eyes == "sprout" then CF.lookAt(V(-8, 6, 62), V(-9, 5, 34)) elseif eyes == "whip" then CF.lookAt(V(6, 8, 52), V(-9, 6, 20)) elseif eyes == "snap" then CF.lookAt(V(-15, 7, 46), V(3, 11, 14)) elseif eyes == "close" then CF.lookAt(V(-8, 6, 32), V(-16, 2, 16)) elseif eyes == "squeeze" then CF.lookAt(V(26, 14, 84), V(-4, 5, 46)) else CF.lookAt(V(6, 9, 50), V(0, 10, 8))
+	end }
+end
+
+-- What the next two share: zones that the server sets once and takes away soon after they landed
+local function zones(part: any): (string, string, any, number, number, { [string]: any }?) -> ()
+	local given = {} :: { [string]: any }
+	return function(id, kind, at, lands, radius, more)
+		if not given[id] then
+			local item = make("Part", "Zone", part.Parent)
+			given[id] = item
+			item.Position, item.Transparency = at, 1
+			for key, value in { Kind = kind, Giant = 1, Lands = START + lands, Radius = radius } do
+				item:SetAttribute(key, value)
+			end
+			for key, value in more or {} do
+				item:SetAttribute(key, value)
+			end
+		elseif given[id].Parent and clock - START > lands + 0.1 then
+			given[id]:Destroy()
+		end
+	end
+end
+function scenes.hydra(eyes: string)
+	field("grass")
+	local who = person(1, CF.lookAlong(V(22, 3, 44), V(0, 0, -1)))
+	me = who
+	local part = huge("Hydra", { Scale = 1, Mode = "Roam", Open = true })
+	herd("CyclopsShed")
+	part.CFrame = CF.lookAlong(V(0, 0, 0), V(0, 0, 1))
+	local zone = zones(part)
+	local house: any
+	local times = { peck = { 1, 1.6, 1.85, 1.95, 2.03, 2.1, 2.25, 2.5, 2.7, 3, 3.4, 4 }, bonk = { 1.5, 1.9, 2.03, 2.1, 2.2, 2.35, 2.6, 2.9, 3.3, 4, 5, 6, 6.8, 7.1, 7.4, 8 }, belly = { 1.4, 1.9, 2.05, 2.2, 2.5, 3 }, tear = { 1, 2.3, 2.45, 2.6, 2.9, 3.2, 3.5, 3.65, 3.8, 4.1, 4.6, 5.1, 5.45, 5.55, 5.75, 6.2 }, wake = { 0.95, 1.05, 1.12, 1.2, 1.4, 1.8 }, sulk = { 1.3, 1.9, 2.2, 2.6, 3, 3.6, 4.5, 6, 7.9, 8.1, 8.3, 8.8 }, wall = { 1.2, 1.9, 2.05, 2.2, 2.6, 3.2 } } :: { [string]: { number } }
+	return { times = times[eyes], each = function(t)
+		stand(who, CF.lookAlong(V(22, 3, 44), V(0, 0, -1)))
+		if eyes == "peck" then
+			zone("a", "Peck", V(-8, 0, 36), 2, 5.5, { Foot = 1 })
+		elseif eyes == "bonk" then
+			zone("a", "Peck", V(-1, 0, 36), 2, 5.5, { Foot = 1 })
+			zone("b", "Peck", V(1.5, 0, 36.5), 2, 5.5, { Foot = 2 })
+			if t > 2.02 then
+				part:SetAttribute("Mode", if t < 7 then "Quarrel" else "Roam")
+				part:SetAttribute("Knot1", 2)
+				part:SetAttribute("Knot2", 1)
+			end
+		elseif eyes == "belly" and t > 0.3 then
+			zone("a", "Belly", V(0, 0, 9), 2, 11)
+			if t > 1.2 then
+				part.CFrame = CF.lookAlong(V(0, 0, 9 * math.min(1, (t - 1.2) / 0.8)), V(0, 0, 1))
+			end
+		elseif eyes == "tear" then
+			if not house then
+				house = solid(V(14, 12, 14), V(0, 6, 38), "B98A5E")
+				house.CanQuery = false
+			end
+			if t < 2.5 then
+				part:SetAttribute("TearA", 1)
+				part:SetAttribute("TearB", 3)
+			end
+			zone("a", "Tear", V(0, 0, 38), 2.4, 15, { Foot = 1 })
+			if t > 3.6 then
+				house.Transparency = 1
+				part:SetAttribute("TearA", nil)
+				part:SetAttribute("TearB", nil)
+				zone("b", "Scrap", V(-22, 0, 48), 5.5, 6, { Foot = 1, From = V(-3, 6, 38), Holds = "House" })
+				zone("c", "Scrap", V(24, 0, 34), 5.5, 6, { Foot = 3, From = V(3, 6, 38), Holds = "House" })
+			end
+		elseif eyes == "wake" and t > 1 then
+			part:SetAttribute("Up4", true)
+		elseif eyes == "sulk" then
+			part:SetAttribute("Mode", if t > 1 and t < 8 then "Sulk" else "Roam")
+		elseif eyes == "wall" then
+			if not house then
+				house = solid(V(90, 26, 2), V(0, 13, 14), "D9CDB4")
+			end
+			part:SetAttribute("Open", nil)
+			part:SetAttribute("Mode", if t < 2 then "Lean" else "Visit")
+			zone("a", "Lean", V(0, 0, 21), 2, 8)
+		end
+		camera.FieldOfView = 70
+		camera.CFrame = if eyes == "peck" then CF.lookAt(V(10, 7, 60), V(-3, 9, 30)) elseif eyes == "bonk" then CF.lookAt(V(-4, 9, 68), V(-2, 19, 20)) elseif eyes == "belly" then CF.lookAt(V(26, 8, 50), V(0, 9, 10)) elseif eyes == "tear" then CF.lookAt(V(10, 12, 86), V(0, 14, 30)) elseif eyes == "wake" then CF.lookAt(V(20, 12, 52), V(12, 20, 16)) elseif eyes == "sulk" then CF.lookAt(V(14, 12, 62), V(0, 7, 14)) else CF.lookAt(V(16, 8, 54), V(0, 9, 16))
+	end }
+end
+
+function scenes.jelly(eyes: string)
+	field("grass")
+	local who = person(1, CF.lookAlong(V(26, 3, 30), V(0, 0, -1)))
+	me = who
+	local part = huge("Jellyfish", { Scale = 1, Mode = "Drift", Ring = 14 })
+	part.CFrame = CF.lookAlong(V(0, 0, 0), V(0, 0, 1))
+	local zone = zones(part)
+	local cord = eyes == "cord" or eyes == "dim"
+	local threads = {}
+	for i = 1, 6 do -- HugeService mirrors the map
+		local turn = -(i - 1) * math.pi * 2 / 6
+		threads[i] = V(math.sin(turn) * 14, 0, math.cos(turn) * 14)
+	end
+	local times = { charge = { 0.5, 0.9, 1.2, 1.6, 2, 2.3, 2.6, 2.85, 3, 3.15, 3.25, 3.35, 3.5, 3.8, 4.5, 5.5 }, cord = { 2, 2.6, 2.9, 3.1, 3.2, 3.28, 3.36, 3.5, 3.8, 4.2, 5, 6 }, dim = { 3.2, 3.35, 3.6, 4, 4.5, 5.2, 6, 8 }, hoist = { 0.6, 1.5, 2.05, 2.2, 2.6, 3.2 }, cargo = { 1.7, 1.95, 2.05, 2.2, 2.6, 3.4 } } :: { [string]: { number } }
+	return { times = times[eyes], each = function(t)
+		stand(who, CF.lookAlong(V(26, 3, 30), V(0, 0, -1)))
+		if cord and t > 0.1 and t < 3.3 then
+			part:SetAttribute("Cord", V(6, 0, 26))
+		end
+		if (eyes == "charge" or cord) and t > 0.4 then
+			part:SetAttribute("Mode", if t < 3.2 then "Charge" elseif cord then "Dim" else "Drift")
+			if cord then
+				zone("m", "Shock", V(6, 0, 26), 3.2, 10, { Foot = 0 })
+				if t > 3.21 then
+					part:SetAttribute("Cord", nil)
+				end
+			else
+				zone("m", "Shock", V(0, 0, 0), 3.2, 7, { Foot = 0 })
+				for i, at in threads do
+					zone("t" .. i, "Shock", at, 3.2, 5.5, { Foot = i })
+				end
+			end
+		elseif eyes == "hoist" then
+			zone("a", "Hoist", threads[1], 2, 6, { Foot = 1 })
+			if t > 2 then
+				part:SetAttribute("Cargo1", "Thing")
+			end
+		elseif eyes == "cargo" then
+			part:SetAttribute("Cargo1", if t < 0.2 then "House" else nil)
+			zone("a", "Cargo", threads[1], 2, 9.5, { Foot = 1, Holds = "House" })
+		end
+		camera.FieldOfView = 70
+		camera.CFrame = if eyes == "charge" then CF.lookAt(V(12, 7, 52), V(0, 25, 0)) elseif eyes == "cord" then CF.lookAt(V(20, 7, 60), V(3, 26, 8)) elseif eyes == "dim" then CF.lookAt(V(10, 9, 62), V(0, 34, 0)) else CF.lookAt(V(14, 7, 46), V(0, 10, 12))
 	end }
 end
 
