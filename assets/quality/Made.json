@@ -1179,5 +1179,51 @@
    "clean": 8.4
   },
   "before": []
+ },
+ "effect/HugeCentipede": {
+  "kind": "effect",
+  "by": "Claude Code",
+  "picture": "Concept_Effect_HugeCentipede_A.png",
+  "faults": [
+   "the ground slabs of the trip are dark and hard to see against the meadow"
+  ],
+  "shots": [
+   "assets/previews/Effect_HugeCentipede_1.jpg",
+   "assets/previews/Effect_HugeCentipede_2.jpg",
+   "assets/previews/Effect_HugeCentipede_3.jpg"
+  ],
+  "on": "2027-01-02",
+  "marks": {
+   "match": 9.0,
+   "story": 9.0,
+   "timing": 8.8,
+   "readable": 8.8,
+   "clean": 8.6
+  },
+  "before": [
+   8.8
+  ]
+ },
+ "effect/HugeJellyfish": {
+  "kind": "effect",
+  "by": "Claude Code",
+  "picture": "Concept_Effect_HugeJellyfish_A.png",
+  "faults": [
+   "the crown where the big spark lands is drawn with fewer details than the rest"
+  ],
+  "shots": [
+   "assets/previews/Effect_HugeJellyfish_1.jpg",
+   "assets/previews/Effect_HugeJellyfish_2.jpg",
+   "assets/previews/Effect_HugeJellyfish_3.jpg"
+  ],
+  "on": "2027-01-02",
+  "marks": {
+   "match": 9.0,
+   "story": 9.0,
+   "timing": 8.8,
+   "readable": 9.0,
+   "clean": 8.6
+  },
+  "before": []
  }
 }
