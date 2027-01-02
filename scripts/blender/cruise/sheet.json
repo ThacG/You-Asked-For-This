@@ -1,0 +1,443 @@
+{
+ "picture": "Concept_Cruise_Models1.png",
+ "pixels": {
+  "Concept_Cruise_Models1.png": [
+   1280,
+   720
+  ],
+  "Concept_Cruise_A.png": [
+   1280,
+   720
+  ]
+ },
+ "models": {
+  "ShipStairs": {
+   "class": "hero",
+   "most": 20000,
+   "px": [
+    4,
+    6,
+    292,
+    190
+   ],
+   "turn": 0,
+   "over": 4.9
+  },
+  "ShipChandelier": {
+   "class": "hero",
+   "most": 8000,
+   "px": [
+    300,
+    0,
+    496,
+    196
+   ],
+   "turn": 0,
+   "hangs": true,
+   "swims": true
+  },
+  "BuffetTable": {
+   "class": "normal",
+   "most": 8000,
+   "px": [
+    510,
+    44,
+    778,
+    180
+   ],
+   "turn": 0
+  },
+  "ShowStage": {
+   "class": "normal",
+   "most": 8000,
+   "px": [
+    786,
+    2,
+    1050,
+    190
+   ],
+   "turn": 0
+  },
+  "ShipFunnel": {
+   "class": "normal",
+   "most": 3000,
+   "px": [
+    1076,
+    0,
+    1264,
+    190
+   ],
+   "turn": 0
+  },
+  "Lifeboat": {
+   "class": "normal",
+   "most": 5000,
+   "px": [
+    0,
+    200,
+    288,
+    372
+   ],
+   "turn": 0
+  },
+  "ShipBridge": {
+   "class": "normal",
+   "most": 8000,
+   "px": [
+    308,
+    204,
+    534,
+    374
+   ],
+   "turn": 0
+  },
+  "ShipDeckChair": {
+   "class": "normal",
+   "most": 1500,
+   "px": [
+    566,
+    196,
+    744,
+    380
+   ],
+   "turn": 42
+  },
+  "ShipCabinDoor": {
+   "class": "normal",
+   "most": 1500,
+   "px": [
+    826,
+    194,
+    1000,
+    378
+   ],
+   "turn": 0
+  },
+  "PortholePanel": {
+   "class": "normal",
+   "most": 800,
+   "px": [
+    1058,
+    200,
+    1274,
+    372
+   ],
+   "turn": 0
+  },
+  "ShipEngine": {
+   "class": "normal",
+   "most": 8000,
+   "px": [
+    4,
+    376,
+    292,
+    550
+   ],
+   "turn": 0
+  },
+  "ShipGauges": {
+   "class": "normal",
+   "most": 3000,
+   "px": [
+    318,
+    374,
+    518,
+    548
+   ],
+   "turn": 0
+  },
+  "ShipPump": {
+   "class": "normal",
+   "most": 3000,
+   "px": [
+    560,
+    380,
+    770,
+    550
+   ],
+   "turn": 0
+  },
+  "BrassRail": {
+   "class": "normal",
+   "most": 500,
+   "px": [
+    796,
+    406,
+    1042,
+    538
+   ],
+   "turn": 0
+  },
+  "ShipCrate": {
+   "class": "normal",
+   "most": 1500,
+   "px": [
+    34,
+    556,
+    242,
+    716
+   ],
+   "turn": -30
+  },
+  "SuitcasePair": {
+   "class": "normal",
+   "most": 1500,
+   "px": [
+    288,
+    566,
+    510,
+    714
+   ],
+   "turn": 24
+  },
+  "ShipWasher": {
+   "class": "normal",
+   "most": 1500,
+   "px": [
+    556,
+    548,
+    726,
+    714
+   ],
+   "turn": -18
+  },
+  "TowelSwans": {
+   "class": "normal",
+   "most": 1500,
+   "px": [
+    782,
+    548,
+    1020,
+    712
+   ],
+   "turn": 0
+  },
+  "ShipColumn": {
+   "class": "normal",
+   "most": 1500,
+   "px": [
+    780,
+    195,
+    822,
+    436
+   ],
+   "turn": 0,
+   "picture": "Concept_Cruise_A.png"
+  },
+  "DumbWaiter": {
+   "class": "normal",
+   "most": 1500,
+   "px": [
+    1152,
+    286,
+    1240,
+    372
+   ],
+   "turn": 20,
+   "picture": "Concept_Cruise_A.png"
+  },
+  "SunPool": {
+   "class": "normal",
+   "most": 3000,
+   "px": [
+    255,
+    96,
+    504,
+    192
+   ],
+   "turn": 0,
+   "picture": "Concept_Cruise_A.png"
+  },
+  "ShipSafe": {
+   "class": "hero",
+   "most": 3000,
+   "px": [
+    1080,
+    378,
+    1254,
+    552
+   ],
+   "turn": -12
+  },
+  "SilverDome": {
+   "class": "normal",
+   "most": 800,
+   "px": [
+    1054,
+    574,
+    1270,
+    704
+   ],
+   "turn": 0
+  },
+  "BuffetJelly": {
+   "class": "normal",
+   "most": 1500,
+   "px": [
+    628,
+    46,
+    690,
+    118
+   ],
+   "turn": 0,
+   "hangs": true,
+   "swims": true
+  },
+  "StageDrums": {
+   "class": "normal",
+   "most": 2500,
+   "px": [
+    838,
+    88,
+    922,
+    158
+   ],
+   "turn": 0,
+   "hangs": true,
+   "swims": true
+  },
+  "StageSax": {
+   "class": "normal",
+   "most": 1500,
+   "px": [
+    936,
+    82,
+    964,
+    150
+   ],
+   "turn": 0,
+   "hangs": true,
+   "swims": true
+  },
+  "StageBass": {
+   "class": "normal",
+   "most": 1500,
+   "px": [
+    966,
+    52,
+    1012,
+    158
+   ],
+   "turn": 0,
+   "hangs": true,
+   "swims": true
+  },
+  "ShipWheel": {
+   "class": "hero",
+   "most": 2500,
+   "px": [
+    368,
+    238,
+    480,
+    350
+   ],
+   "turn": 0,
+   "hangs": true,
+   "swims": true
+  },
+  "ShipLever": {
+   "class": "normal",
+   "most": 800,
+   "px": [
+    474,
+    236,
+    524,
+    290
+   ],
+   "turn": 0,
+   "hangs": true,
+   "swims": true
+  },
+  "CabinLeaf": {
+   "class": "normal",
+   "most": 1500,
+   "px": [
+    860,
+    216,
+    974,
+    378
+   ],
+   "turn": 0,
+   "hangs": true,
+   "swims": true
+  },
+  "PortholeGlass": {
+   "class": "normal",
+   "most": 300,
+   "px": [
+    1124,
+    226,
+    1212,
+    322
+   ],
+   "turn": 0,
+   "hangs": true,
+   "swims": true
+  },
+  "EnginePiston": {
+   "class": "normal",
+   "most": 800,
+   "px": [
+    76,
+    426,
+    146,
+    530
+   ],
+   "turn": 0,
+   "hangs": true,
+   "swims": true
+  },
+  "EngineCrank": {
+   "class": "normal",
+   "most": 1500,
+   "px": [
+    220,
+    456,
+    290,
+    548
+   ],
+   "turn": 0,
+   "hangs": true,
+   "swims": true
+  },
+  "PumpHandle": {
+   "class": "normal",
+   "most": 800,
+   "px": [
+    618,
+    380,
+    768,
+    490
+   ],
+   "turn": 0,
+   "hangs": true,
+   "swims": true
+  },
+  "SafeDoor": {
+   "class": "normal",
+   "most": 1500,
+   "px": [
+    1120,
+    412,
+    1250,
+    532
+   ],
+   "turn": -12,
+   "hangs": true,
+   "swims": true
+  },
+  "DomeLid": {
+   "class": "normal",
+   "most": 500,
+   "px": [
+    1068,
+    574,
+    1256,
+    690
+   ],
+   "turn": 0,
+   "hangs": true,
+   "swims": true
+  }
+ }
+}

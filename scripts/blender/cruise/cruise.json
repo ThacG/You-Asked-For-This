@@ -1,0 +1,1037 @@
+{
+ "ShipStairs": {
+  "size": [
+   50.0,
+   30.0,
+   19.0
+  ],
+  "solid": [
+   [
+    -18.5,
+    0,
+    8.91,
+    12,
+    35.51,
+    1,
+    32.35,
+    0
+   ],
+   [
+    -18.5,
+    12.0,
+    7.6,
+    12,
+    6,
+    15.2
+   ],
+   [
+    -18.5,
+    6.0,
+    5.7,
+    12,
+    6,
+    11.4
+   ],
+   [
+    -18.5,
+    -0.0,
+    3.8,
+    12,
+    6,
+    7.6
+   ],
+   [
+    -18.5,
+    -6.0,
+    1.9,
+    12,
+    6,
+    3.8
+   ],
+   [
+    -6.8,
+    0,
+    1.9,
+    1,
+    28,
+    3.8
+   ],
+   [
+    18.5,
+    0,
+    8.91,
+    12,
+    35.51,
+    1,
+    32.35,
+    0
+   ],
+   [
+    18.5,
+    12.0,
+    7.6,
+    12,
+    6,
+    15.2
+   ],
+   [
+    18.5,
+    6.0,
+    5.7,
+    12,
+    6,
+    11.4
+   ],
+   [
+    18.5,
+    -0.0,
+    3.8,
+    12,
+    6,
+    7.6
+   ],
+   [
+    18.5,
+    -6.0,
+    1.9,
+    12,
+    6,
+    3.8
+   ],
+   [
+    6.8,
+    0,
+    1.9,
+    1,
+    28,
+    3.8
+   ],
+   [
+    0,
+    13.5,
+    1.9,
+    14.6,
+    1,
+    3.8
+   ]
+  ],
+  "weight": "Fixed",
+  "material": "Wood",
+  "colour": "7A3A26",
+  "hides": false
+ },
+ "ShipChandelier": {
+  "size": [
+   20.0,
+   20.0,
+   18.0
+  ],
+  "solid": [],
+  "weight": "Fixed",
+  "material": "Glass",
+  "colour": "F2D9A0",
+  "hides": false
+ },
+ "BuffetTable": {
+  "size": [
+   26.0,
+   6.0,
+   8.0
+  ],
+  "solid": [
+   [
+    0,
+    0,
+    2,
+    26,
+    6,
+    4
+   ]
+  ],
+  "weight": "Firm",
+  "material": "Cloth",
+  "colour": "F4EFE2",
+  "hides": false,
+  "moving": [
+   {
+    "name": "BuffetJelly",
+    "at": [
+     -9,
+     0,
+     4
+    ],
+    "turn": 0
+   }
+  ]
+ },
+ "ShowStage": {
+  "size": [
+   34.0,
+   16.0,
+   16.0
+  ],
+  "solid": [
+   [
+    0,
+    0,
+    1,
+    34,
+    16,
+    2
+   ],
+   [
+    0,
+    7.4,
+    9,
+    34,
+    1.2,
+    14
+   ],
+   [
+    -15.6,
+    3.4,
+    9,
+    2.8,
+    7,
+    14
+   ],
+   [
+    15.6,
+    3.4,
+    9,
+    2.8,
+    7,
+    14
+   ]
+  ],
+  "weight": "Firm",
+  "material": "Wood",
+  "colour": "8E2F33",
+  "hides": false,
+  "moving": [
+   {
+    "name": "StageDrums",
+    "at": [
+     0,
+     3,
+     2
+    ],
+    "turn": 0
+   },
+   {
+    "name": "StageSax",
+    "at": [
+     8,
+     0,
+     2
+    ],
+    "turn": 0
+   },
+   {
+    "name": "StageBass",
+    "at": [
+     -8,
+     0,
+     2
+    ],
+    "turn": 0
+   }
+  ]
+ },
+ "ShipFunnel": {
+  "size": [
+   18.0,
+   18.0,
+   34.0
+  ],
+  "solid": [
+   [
+    0,
+    0,
+    17,
+    15,
+    15,
+    34
+   ]
+  ],
+  "weight": "Fixed",
+  "material": "Metal",
+  "colour": "B23A34",
+  "hides": false
+ },
+ "Lifeboat": {
+  "size": [
+   26.0,
+   9.0,
+   14.0
+  ],
+  "solid": [
+   [
+    0,
+    0,
+    4.5,
+    22,
+    8,
+    5
+   ],
+   [
+    -9,
+    0,
+    1,
+    2,
+    8,
+    2
+   ],
+   [
+    9,
+    0,
+    1,
+    2,
+    8,
+    2
+   ],
+   [
+    -11.6,
+    3,
+    7,
+    1.4,
+    1.4,
+    14
+   ],
+   [
+    11.6,
+    3,
+    7,
+    1.4,
+    1.4,
+    14
+   ]
+  ],
+  "weight": "Firm",
+  "material": "Metal",
+  "colour": "E07B39",
+  "hides": false
+ },
+ "ShipBridge": {
+  "size": [
+   20.0,
+   6.0,
+   9.0
+  ],
+  "solid": [
+   [
+    0,
+    0,
+    2,
+    20,
+    5,
+    4
+   ],
+   [
+    -7,
+    1.5,
+    5,
+    5,
+    2,
+    2
+   ],
+   [
+    7,
+    1.5,
+    5,
+    5,
+    2,
+    2
+   ]
+  ],
+  "weight": "Firm",
+  "material": "Wood",
+  "colour": "8A5A3A",
+  "hides": false,
+  "moving": [
+   {
+    "name": "ShipWheel",
+    "at": [
+     0,
+     -2.8,
+     5.4
+    ],
+    "turn": 0
+   },
+   {
+    "name": "ShipLever",
+    "at": [
+     6,
+     -1.6,
+     4
+    ],
+    "turn": 0
+   },
+   {
+    "name": "ShipLever",
+    "at": [
+     -6,
+     -1.6,
+     4
+    ],
+    "turn": 0
+   }
+  ]
+ },
+ "ShipDeckChair": {
+  "size": [
+   4.0,
+   7.0,
+   5.0
+  ],
+  "solid": [
+   [
+    0,
+    -0.6,
+    1,
+    3.6,
+    5.6,
+    2
+   ],
+   [
+    0,
+    2.8,
+    3,
+    3.6,
+    1,
+    3.4
+   ]
+  ],
+  "weight": "Light",
+  "material": "Cloth",
+  "colour": "C8433C",
+  "hides": false
+ },
+ "ShipCabinDoor": {
+  "size": [
+   8.0,
+   1.2,
+   10.0
+  ],
+  "solid": [
+   [
+    0,
+    0,
+    5.0,
+    8.0,
+    1.2,
+    10.0
+   ]
+  ],
+  "weight": "Firm",
+  "material": "Wood",
+  "colour": "6B3A26",
+  "hides": false,
+  "moving": [
+   {
+    "name": "CabinLeaf",
+    "at": [
+     -2.6,
+     -0.5,
+     0
+    ],
+    "turn": 0
+   }
+  ]
+ },
+ "PortholePanel": {
+  "size": [
+   8.0,
+   0.8,
+   8.0
+  ],
+  "solid": [
+   [
+    0,
+    0,
+    4.0,
+    8.0,
+    0.8,
+    8.0
+   ]
+  ],
+  "weight": "Firm",
+  "material": "Glass",
+  "colour": "C99B3A",
+  "hides": false,
+  "moving": [
+   {
+    "name": "PortholeGlass",
+    "at": [
+     0,
+     -0.3,
+     4.6
+    ],
+    "turn": 0
+   }
+  ]
+ },
+ "ShipEngine": {
+  "size": [
+   30.0,
+   14.0,
+   20.0
+  ],
+  "solid": [
+   [
+    0,
+    0,
+    4,
+    30,
+    12,
+    8
+   ],
+   [
+    0,
+    0,
+    13,
+    24,
+    8,
+    10
+   ]
+  ],
+  "weight": "Fixed",
+  "material": "Metal",
+  "colour": "3F6B52",
+  "hides": false,
+  "moving": [
+   {
+    "name": "EnginePiston",
+    "at": [
+     -8,
+     0,
+     14
+    ],
+    "turn": 0
+   },
+   {
+    "name": "EnginePiston",
+    "at": [
+     0,
+     0,
+     14
+    ],
+    "turn": 0
+   },
+   {
+    "name": "EnginePiston",
+    "at": [
+     8,
+     0,
+     14
+    ],
+    "turn": 0
+   },
+   {
+    "name": "EngineCrank",
+    "at": [
+     0,
+     -6.6,
+     5
+    ],
+    "turn": 0
+   }
+  ]
+ },
+ "ShipGauges": {
+  "size": [
+   12.0,
+   3.0,
+   11.0
+  ],
+  "solid": [
+   [
+    0,
+    0,
+    5.5,
+    12.0,
+    3.0,
+    11.0
+   ]
+  ],
+  "weight": "Tall",
+  "material": "Metal",
+  "colour": "B68A47",
+  "hides": false
+ },
+ "ShipPump": {
+  "size": [
+   8.0,
+   4.0,
+   8.0
+  ],
+  "solid": [
+   [
+    0,
+    0,
+    2.6,
+    8,
+    3.6,
+    5.2
+   ]
+  ],
+  "weight": "Fixed",
+  "material": "Metal",
+  "colour": "3F6B52",
+  "hides": false,
+  "moving": [
+   {
+    "name": "PumpHandle",
+    "at": [
+     0,
+     0,
+     5
+    ],
+    "turn": 0
+   }
+  ]
+ },
+ "BrassRail": {
+  "size": [
+   12.0,
+   1.0,
+   4.0
+  ],
+  "solid": [
+   [
+    0,
+    0,
+    3.6,
+    12,
+    0.6,
+    0.5
+   ],
+   [
+    -5.6,
+    0,
+    1.7,
+    0.6,
+    0.6,
+    3.4
+   ],
+   [
+    0,
+    0,
+    1.7,
+    0.6,
+    0.6,
+    3.4
+   ],
+   [
+    5.6,
+    0,
+    1.7,
+    0.6,
+    0.6,
+    3.4
+   ]
+  ],
+  "weight": "Firm",
+  "material": "Metal",
+  "colour": "C99B3A",
+  "hides": false
+ },
+ "ShipCrate": {
+  "size": [
+   8.0,
+   8.0,
+   8.0
+  ],
+  "solid": [
+   [
+    0,
+    0,
+    4.0,
+    8.0,
+    8.0,
+    8.0
+   ]
+  ],
+  "weight": "Firm",
+  "material": "Wood",
+  "colour": "A8743C",
+  "hides": false
+ },
+ "SuitcasePair": {
+  "size": [
+   5.0,
+   3.0,
+   5.0
+  ],
+  "solid": [
+   [
+    0,
+    0,
+    2.5,
+    5.0,
+    3.0,
+    5.0
+   ]
+  ],
+  "weight": "Light",
+  "material": "Cloth",
+  "colour": "7C4A32",
+  "hides": false
+ },
+ "ShipWasher": {
+  "size": [
+   6.0,
+   5.0,
+   7.0
+  ],
+  "solid": [
+   [
+    0,
+    0,
+    3.5,
+    6.0,
+    5.0,
+    7.0
+   ]
+  ],
+  "weight": "Firm",
+  "material": "Metal",
+  "colour": "DDE3E0",
+  "hides": false
+ },
+ "TowelSwans": {
+  "size": [
+   6.0,
+   4.0,
+   6.0
+  ],
+  "solid": [
+   [
+    0,
+    0,
+    1.4,
+    6,
+    4,
+    2.8
+   ],
+   [
+    -1.5,
+    0,
+    4.2,
+    1.2,
+    1.4,
+    3
+   ],
+   [
+    1.5,
+    0,
+    4.2,
+    1.2,
+    1.4,
+    3
+   ]
+  ],
+  "weight": "Light",
+  "material": "Cloth",
+  "colour": "F7F4EA",
+  "hides": false
+ },
+ "ShipColumn": {
+  "size": [
+   3.0,
+   3.0,
+   18.0
+  ],
+  "solid": [
+   [
+    0,
+    0,
+    9.0,
+    3.0,
+    3.0,
+    18.0
+   ]
+  ],
+  "weight": "Fixed",
+  "material": "Wood",
+  "colour": "8A4A2E",
+  "hides": false
+ },
+ "DumbWaiter": {
+  "size": [
+   6.0,
+   3.0,
+   9.0
+  ],
+  "solid": [
+   [
+    0,
+    0,
+    4.5,
+    6.0,
+    3.0,
+    9.0
+   ]
+  ],
+  "weight": "Fixed",
+  "material": "Metal",
+  "colour": "B8BCC0",
+  "hides": false
+ },
+ "SunPool": {
+  "size": [
+   26.0,
+   26.0,
+   2.4
+  ],
+  "solid": [
+   [
+    0,
+    -12,
+    1.1,
+    26,
+    2,
+    2.2
+   ],
+   [
+    0,
+    12,
+    1.1,
+    26,
+    2,
+    2.2
+   ],
+   [
+    12,
+    0,
+    1.1,
+    2,
+    22,
+    2.2
+   ],
+   [
+    -12,
+    0,
+    1.1,
+    2,
+    22,
+    2.2
+   ]
+  ],
+  "weight": "Fixed",
+  "material": "Stone",
+  "colour": "D9D2BE",
+  "hides": false
+ },
+ "ShipSafe": {
+  "size": [
+   7.0,
+   6.0,
+   8.0
+  ],
+  "solid": [
+   [
+    0,
+    0,
+    4.0,
+    7.0,
+    6.0,
+    8.0
+   ]
+  ],
+  "weight": "Fixed",
+  "material": "Metal",
+  "colour": "3E4A57",
+  "hides": false,
+  "moving": [
+   {
+    "name": "SafeDoor",
+    "at": [
+     -2.8,
+     -3,
+     1
+    ],
+    "turn": 0
+   }
+  ]
+ },
+ "SilverDome": {
+  "size": [
+   3.0,
+   3.0,
+   2.4
+  ],
+  "solid": [],
+  "weight": "Light",
+  "material": "Metal",
+  "colour": "DDE3E8",
+  "hides": false,
+  "moving": [
+   {
+    "name": "DomeLid",
+    "at": [
+     0,
+     0,
+     0.4
+    ],
+    "turn": 0
+   }
+  ]
+ },
+ "BuffetJelly": {
+  "size": [
+   3.4,
+   3.4,
+   4.0
+  ],
+  "solid": [],
+  "weight": "Light",
+  "material": "Cloth",
+  "colour": "C4202A",
+  "hides": false
+ },
+ "StageDrums": {
+  "size": [
+   9.0,
+   6.0,
+   7.0
+  ],
+  "solid": [],
+  "weight": "Light",
+  "material": "Wood",
+  "colour": "8E2F33",
+  "hides": false
+ },
+ "StageSax": {
+  "size": [
+   2.8,
+   2.8,
+   6.4
+  ],
+  "solid": [],
+  "weight": "Light",
+  "material": "Metal",
+  "colour": "C99B3A",
+  "hides": false
+ },
+ "StageBass": {
+  "size": [
+   4.2,
+   2.6,
+   9.6
+  ],
+  "solid": [],
+  "weight": "Light",
+  "material": "Wood",
+  "colour": "A85A2A",
+  "hides": false
+ },
+ "ShipWheel": {
+  "size": [
+   7.0,
+   2.0,
+   7.0
+  ],
+  "solid": [],
+  "weight": "Light",
+  "material": "Wood",
+  "colour": "7A3B22",
+  "hides": false
+ },
+ "ShipLever": {
+  "size": [
+   2.6,
+   2.0,
+   3.6
+  ],
+  "solid": [],
+  "weight": "Light",
+  "material": "Metal",
+  "colour": "C99B3A",
+  "hides": false
+ },
+ "CabinLeaf": {
+  "size": [
+   11.4,
+   1.4,
+   9.0
+  ],
+  "solid": [],
+  "weight": "Light",
+  "material": "Wood",
+  "colour": "7A3B22",
+  "hides": false
+ },
+ "PortholeGlass": {
+  "size": [
+   5.0,
+   0.8,
+   2.5
+  ],
+  "solid": [],
+  "weight": "Light",
+  "material": "Glass",
+  "colour": "5C7C90",
+  "hides": false
+ },
+ "EnginePiston": {
+  "size": [
+   4.4,
+   4.4,
+   10.0
+  ],
+  "solid": [],
+  "weight": "Light",
+  "material": "Metal",
+  "colour": "8C8680",
+  "hides": false
+ },
+ "EngineCrank": {
+  "size": [
+   9.4,
+   1.8,
+   4.7
+  ],
+  "solid": [],
+  "weight": "Light",
+  "material": "Metal",
+  "colour": "8C8680",
+  "hides": false
+ },
+ "PumpHandle": {
+  "size": [
+   9.0,
+   2.0,
+   4.0
+  ],
+  "solid": [],
+  "weight": "Light",
+  "material": "Wood",
+  "colour": "7A3B22",
+  "hides": false
+ },
+ "SafeDoor": {
+  "size": [
+   12.0,
+   2.4,
+   6.2
+  ],
+  "solid": [],
+  "weight": "Light",
+  "material": "Metal",
+  "colour": "3E4A57",
+  "hides": false
+ },
+ "DomeLid": {
+  "size": [
+   2.7,
+   2.7,
+   2.0
+  ],
+  "solid": [],
+  "weight": "Light",
+  "material": "Metal",
+  "colour": "DDE3E8",
+  "hides": false
+ }
+}
