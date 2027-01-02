@@ -1201,6 +1201,11 @@ end
 SUITES["huge-hands"] = function() -- and whoever came after them
 	return load("tests/huge-service.luau")(theatre, load("tests/huge-hands.luau"))
 end
+for i = 1, 3 do -- shared out, because every pair is played to its end
+	SUITES[if i == 1 then "meets" else `meets-{i}`] = function()
+		return load("tests/meets.luau")(theatre, node("src/shared"), load("tests/pen-service.luau"), i, 3)
+	end
+end
 later("lunch", function(test)
 	return test(load(`{RUN}/LunchRules.luau`), theatre, node("src/shared"))
 end)

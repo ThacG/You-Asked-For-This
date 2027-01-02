@@ -6,6 +6,7 @@
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Awards = require(ReplicatedStorage.Common.Awards)
+local Meets = require(ReplicatedStorage.Run.Meets)
 local Index = require(ReplicatedStorage.Common.Index)
 local Items = require(ReplicatedStorage.Common.Items)
 local Levels = require(ReplicatedStorage.Common.Levels)
@@ -134,6 +135,9 @@ function Tally.contract(everybody: { any }, sheet: any, won: boolean)
 		local place = sheet.spec and sheet.spec.location
 		if place then
 			one.places[place] = (one.places[place] or 0) + 1
+			for _, problem in sheet.twists or {} do
+				if Meets.get(problem, place) then Tally.open(who, Meets.id(problem, place)) end
+			end
 		end
 		local met = { sheet.monster and sheet.monster.id }
 		for _, other in sheet.company or {} do

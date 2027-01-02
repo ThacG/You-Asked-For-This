@@ -1,6 +1,6 @@
 --!strict
 -- Makes the problems of a contract happen: puddles of lava, meteors, swapped places, the whistle and tiny people. What they are and when
--- they come is in Problems. Wind, fog, water and mirrored controls only touch the own screen or character, see ProblemController.
+-- they come is in Problems. MeetService handles local water, snow cover and what remains after the lava.
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
@@ -21,6 +21,8 @@ local Problems = require(ReplicatedStorage.Run.Problems)
 local StateService = require(script.Parent.StateService)
 local StrikeService = require(script.Parent.StrikeService)
 
+local Meet = require(script.Parent.MeetService)
+local Meets = require(ReplicatedStorage.Run.Meets)
 local ProblemService = {}
 
 ProblemService.Extend = nil :: ((number) -> ())? -- set by ContractService: so many seconds more on the clock
@@ -107,6 +109,7 @@ local function resize(player: Player, size: number)
 end
 
 function ProblemService.Unload()
+	Meet.unload()
 	AilmentService.Unload()
 	BotherService.Unload()
 	if job then
@@ -138,8 +141,9 @@ end
 function ProblemService.Load(map: any, sheet: any, spots: { Vector3 })
 	ProblemService.Unload()
 	job = { bubbles = {}, popped = {}, candles = {}, map = map, twists = sheet.twists, seed = sheet.seed, spots = spots, random = Random.new(sheet.seed + 59), openAt = nil, done = {}, caught = {}, tag = nil, pact = nil, loose = {}, ties = {} }
+	Meet.load(map, sheet, spots)
 	for _, id in sheet.twists do
-		if Problems.Kinds[id] then
+		if Problems.Kinds[id] and not (id == "Flood" and map.folder:GetAttribute("MeetFlood")) then
 			map.folder:SetAttribute(id, true)
 		end
 	end
@@ -173,9 +177,9 @@ function ProblemService.Legs(player: Player?): number
 	if not job or not job.openAt then
 		return 1
 	end
-	local share = Problems.factor(job.twists, "legs") * AilmentService.Legs(player)
+	local share = Problems.factor(job.twists, "legs", job.map.id) * AilmentService.Legs(player)
 	if player then
-		share *= ((player:GetAttribute("SnowPace") or 1) :: number) * (ProblemService.Ease[player] or 1)
+		share *= ((player:GetAttribute("MeetPace") or 1) :: number) * ((player:GetAttribute("SnowPace") or 1) :: number) * (ProblemService.Ease[player] or 1)
 		if (fallen[player] or 0) > workspace:GetServerTimeNow() then
 			share *= Problems.Shake.slow
 		end
@@ -188,7 +192,8 @@ local acts: { [string]: (Job, number, number, boolean) -> () } = {} -- job, cloc
 
 local function puddle(now: Job, clock: number, x: number, z: number)
 	local lava = Problems.Lava
-	StrikeService.Add({ kind = "Lava", x = x, z = z, radius = now.random:NextNumber(lava.least, lava.most), lands = clock + lava.warn, lasts = lava.lasts, hurts = lava.hurts, why = "Lava" })
+	local row = Meets.get("Lava", now.map.id)
+	StrikeService.Add({ kind = "Lava", x = x, z = z, radius = now.random:NextNumber(lava.least, lava.most), lands = clock + lava.warn, lasts = if row and row.lasts then row.lasts else lava.lasts, cool = if row then Meet.cool else nil, hurts = lava.hurts, why = "Lava" })
 end
 
 function acts.Lava(now, clock, _, first)
@@ -216,7 +221,7 @@ function acts.Freeze(now, _, _, first)
 		table.clear(now.caught)
 	end
 	for _, one in outside() do
-		if strides(one) > Problems.Move and not now.caught[one.player] then
+		if not one.player:GetAttribute("LunchBy") and strides(one) > Problems.Move and not now.caught[one.player] then
 			now.caught[one.player] = true
 			CreatureService.Noise("Clatter", one.root.Position, Problems.Shout)
 			if ProblemService.Hit then
@@ -962,6 +967,7 @@ function ProblemService.Step(clock: number)
 	if not now or not now.openAt then
 		return
 	end
+	Meet.step(clock, clock - now.openAt, outside)
 	AilmentService.Step(clock, now.openAt, outside)
 	BotherService.Step(clock, now.openAt, outside)
 	for _, id in now.twists do

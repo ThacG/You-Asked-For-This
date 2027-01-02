@@ -788,7 +788,7 @@ local function twists(list: { string }): any
 	local function on(id: string): boolean
 		return table.find(list, id) ~= nil
 	end
-	return { slick = on("Slippery"), dark = on("Blackout"), echo = on("Echoes"), rage = on("Rage"), double = on("Double"), pace = Problems.factor(list, "beasts"), sight = Problems.factor(list, "sight"), loud = Problems.factor(list, "loud") }
+	return { slick = on("Slippery"), dark = on("Blackout"), echo = on("Echoes"), rage = on("Rage"), double = on("Double"), pace = Problems.factor(list, "beasts"), sight = Problems.factor(list, "sight"), loud = Problems.factor(list, "loud", map and map.id) }
 end
 
 -- Builds everything while the doors are still shut.

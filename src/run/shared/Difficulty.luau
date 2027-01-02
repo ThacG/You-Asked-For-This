@@ -2,6 +2,7 @@
 -- How hard every word of a contract is, from 1 to 10, and what that does to the pay. A rule of the game: nothing goes in without its
 -- number here, and the suite "difficulty" fails when one is missing. Only the server works out the pay, clients just print it.
 --   1 to 3 easy, 4 to 6 fair, 7 to 8 hard, 9 to 10 brutal. Judge it for one person with nothing bought.
+local Meets = require(script.Parent.Meets)
 local Difficulty = {}
 
 export type Blank = "Target" | "Place" | "Monster" | "Twist" | "Task"
@@ -83,6 +84,11 @@ function Difficulty.of(blank: Blank, id: string, size: string?): number
 	return math.clamp(row + (if size then Difficulty.Size[size] or 0 else 0), 1, 10)
 end
 
+function Difficulty.problem(place: string, id: string): number
+	local row = Meets.get(id, place)
+	return math.clamp(Difficulty.of("Twist", id) + (if row then row.change else 0), 1, 10)
+end
+
 function Difficulty.word(of: number): string
 	for _, row in Difficulty.Words do
 		if of < (row[1] :: number) then
@@ -96,7 +102,7 @@ end
 function Difficulty.sum(real: { [Blank]: string }, size: string?, extra: { number }?): Sum
 	local total, weights = 0, 0
 	for blank, weight in Difficulty.Weight do
-		total += Difficulty.of(blank, real[blank], if blank == "Monster" then size else nil) * weight
+		total += (if blank == "Twist" then Difficulty.problem(real.Place, real.Twist) else Difficulty.of(blank, real[blank], if blank == "Monster" then size else nil)) * weight
 		weights += weight
 	end
 	local of = math.round(total / weights * 10) / 10

@@ -760,7 +760,7 @@ return function(M: { Run: any, Ledger: any, Contract: any, RunConfig: any, Capsu
 			assert(Fit.Rows.Problems[id], id)
 			for place in Fit.Rows.Places do assert(Fit.problem(place, id, {}), `{id} in {place}`) end
 		end
-		eq(Fit.problem("Desert", "Blackout", {}, many), false); eq(Fit.problem("City", "Blackout", {}, many), true)
+		eq(Fit.problem("Desert", "Blackout", {}, many), true); eq(Fit.problem("City", "Blackout", {}, many), true)
 	end)
 	test("problems that clash never meet, and the sheet says what fits", function()
 		for seed = 1, 120 do

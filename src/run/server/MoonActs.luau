@@ -395,9 +395,15 @@ return function(tools: any): { [string]: any }
 		local state: State = now.moon
 		local lying, here = StorageService.Lying(), {}
 		local items = StorageService.Ledger().items
+		local carried = {}
 		for _, one in lying do
+			local shift = now.map.meetDrift and now.map.meetDrift(one.position, now.now)
+			if shift then
+				carried[one.id] = true
+				StorageService.Float(one.id, one.position + shift - Vector3.yAxis * StorageService.High(one.id)/2)
+			end
 			here[one.id] = true
-			if state.known and not state.known[one.id] then
+			if not shift and state.known and not state.known[one.id] then
 				local item = items[one.id]
 				local from = one.position - Vector3.yAxis * (item and StorageService.High(one.id) / 2 or 0)
 				table.insert(state.sinking, { id = one.id, from = from, since = now.now, over = if item and item.kind == "MoonTreasure" then Moon.Floats else Moon.Sinks })
@@ -407,7 +413,7 @@ return function(tools: any): { [string]: any }
 		for i = #state.sinking, 1, -1 do
 			local one = state.sinking[i]
 			local share = (now.now - one.since) / one.over
-			if not here[one.id] then
+			if not here[one.id] or carried[one.id] then
 				table.remove(state.sinking, i) -- somebody has caught it
 			else
 				StorageService.Float(one.id, one.from + Vector3.yAxis * Moon.Lifts * math.max(0, 1 - share))

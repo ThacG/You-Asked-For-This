@@ -1121,4 +1121,9 @@ RunText.Chatter = {
 	Idle = { "NICE STAPLER.", "IS THIS A PROMOTION?", "I KNOW MY RIGHTS.", "WHO CHOSE THIS CARPET?" },
 }
 
+function RunText.problem(id: string, clash: string?): string
+	local row = RunText.Twists[id]
+	return if clash then (if id == "Flood" then "" else row.short .. " ") .. clash else row.tip
+end
+
 return RunText

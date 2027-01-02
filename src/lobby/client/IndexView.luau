@@ -36,9 +36,9 @@ type Spot = { seen: Seen?, rank: number, own: any?, map: { page: any, total: Tot
 -- The tabs along the upper edge, each opens the first page of its kind.
 local PARTS = {
 	{ page = "General", icon = "Box", color = CUT.Orange }, { page = "@", icon = "Map", color = CUT.Leaf }, { page = "Mutations", icon = "Sparkles", color = CUT.Lilac }, { page = "Monsters", icon = "Monster", color = CUT.Sky },
-	{ page = "Catches", icon = "Paw", color = CUT.Orange }, { page = "Objectives", icon = "Contract", color = CUT.Mustard }, { page = "Problems", icon = "Flame", color = CUT.Coral }, { page = "Finds", icon = "Ghost", color = CUT.Teal },
+	{ page = "Catches", icon = "Paw", color = CUT.Orange }, { page = "Objectives", icon = "Contract", color = CUT.Mustard }, { page = "Problems", icon = "Flame", color = CUT.Coral }, { page = "Clashes", icon = "Contract", color = CUT.Mustard }, { page = "Finds", icon = "Ghost", color = CUT.Teal },
 }
-local ICONS = { S = "Contract", B = "Monster", C = "Paw", O = "Contract", P = "Flame", F = "Ghost", T = "Cup", M = "Sparkles", I = "Box" }
+local ICONS = { X = "Contract", S = "Contract", B = "Monster", C = "Paw", O = "Contract", P = "Flame", F = "Ghost", T = "Cup", M = "Sparkles", I = "Box" }
 
 local OBJECTIVES = {
 	Photo = "Camera", Feed = "Burger", Pinata = "Broken", Catch = "Paw", Deliver = "Box", Wake = "Clock", Collect = "Bag", Guard = "Lifebuoy", Find = "Map", Rainbow = "Sparkles", Escort = "Steps", Swap = "Run", Assemble = "Wrench",
@@ -143,7 +143,7 @@ function IndexView.new(gui: ScreenGui, act: Act): View
 	-- From the back to the front: tabs, covers, pages, rings.
 	local parts: { Kit.Press } = {}
 	for i, one in PARTS do
-		local key = Kit.press(panel, "", 214 + (i - 1) * 50, 42, 46, 52, one.color, CUT.Ink, 15, function()
+		local key = Kit.press(panel, "", 176 + (i - 1) * 50, 42, 46, 52, one.color, CUT.Ink, 15, function()
 			for number, page in pages do
 				if one.page == page.id or (one.page == "@" and page.group == "Places") then
 					open(number)

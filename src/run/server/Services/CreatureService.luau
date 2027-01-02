@@ -872,9 +872,10 @@ end
 
 -- How well feet grip at this spot: 1 is normal. Set while some rooms have no gravity, see PlaceService.
 CreatureService.Drag = nil :: ((number, number) -> number)?
+CreatureService.Meet = nil :: ((number, number) -> number)?
 CreatureService.Snow = nil :: ((number, number) -> number)? -- and how deep the snow lies there, see BotherService
 local function wade(x: number, z: number): number
-	return (if CreatureService.Drag then CreatureService.Drag(x, z) else 1) * (if CreatureService.Snow then CreatureService.Snow(x, z) else 1)
+	return (if CreatureService.Meet then CreatureService.Meet(x, z) else 1) * (if CreatureService.Drag then CreatureService.Drag(x, z) else 1) * (if CreatureService.Snow then CreatureService.Snow(x, z) else 1)
 end
 CreatureService.Wards = {} :: { { x: number, z: number, wide: number } } -- fires that keep hunters away
 CreatureService.Glow = nil :: { x: number, z: number, wide: number }? -- the candle of the pumpkin, which moves
@@ -1452,7 +1453,7 @@ local function people(clock: number, dark: boolean?): { Brain.Person }
 				speed = (before.speed + math.min(pace, 30)) / 2 -- one lag spike is not a sprint
 			end
 			last[player] = { x = x, z = z, at = clock, speed = speed, up = before and before.up, upAt = before and before.upAt }
-			table.insert(list, { id = player.UserId, x = x, z = z, speed = speed, crouched = player:GetAttribute("Gait") == "Sneak", sprints = player:GetAttribute("Gait") == "Sprint", unlit = dark and player:GetAttribute("TorchOff") == true, quiet = (player:GetAttribute("PerkQuiet") or 1) * Ailments.loud(player:GetAttribute("Clung") :: number?) * (if (player:GetAttribute("Rush") or 0) > workspace:GetServerTimeNow() then 2 else 1) * (if CreatureService.Louder then CreatureService.Louder(x, z) else 1), big = Ailments.seen(player:GetAttribute("HeadSize") or 1) * (if player:GetAttribute("EggGlow") then Volcano.Egg else 1), lookX = lookX, lookZ = lookZ, high = high(player, root), up = upstairs(player, root, x, z, clock), it = player:GetAttribute("It") == true or nil, laced = player:GetAttribute("Laced") == true or nil,
+			table.insert(list, { id = player.UserId, x = x, z = z, speed = speed, crouched = player:GetAttribute("Gait") == "Sneak", sprints = player:GetAttribute("Gait") == "Sprint", unlit = dark and player:GetAttribute("TorchOff") == true, wetBoots = player:GetAttribute("MeetStep") == "Moon", quiet = (player:GetAttribute("MeetNoise") or 1) * (player:GetAttribute("PerkQuiet") or 1) * Ailments.loud(player:GetAttribute("Clung") :: number?) * (if (player:GetAttribute("Rush") or 0) > workspace:GetServerTimeNow() then 2 else 1) * (if CreatureService.Louder then CreatureService.Louder(x, z) else 1), big = Ailments.seen(player:GetAttribute("HeadSize") or 1) * (if player:GetAttribute("EggGlow") then Volcano.Egg else 1), lookX = lookX, lookZ = lookZ, high = high(player, root), up = upstairs(player, root, x, z, clock), it = player:GetAttribute("It") == true or nil, laced = player:GetAttribute("Laced") == true or nil,
 				holds = player:GetAttribute("Carrying") ~= nil or StorageService.Held(player) ~= nil or nil, load = #StorageService.Pockets(player.UserId, takable), hush = player:GetAttribute("Hushed") :: number? })
 		else
 			last[player] = nil
@@ -1966,7 +1967,7 @@ local function step(now: Scene, ends: number) -- ends: until then there is time 
 		hunter.servedAt = now.now
 		hunter.thinkAt = math.max(thinkAt, now.now) -- whoever cannot think right now does not stand first in the queue
 		if CreatureService.Driver and i == 1 then
-			CreatureService.Driver(now, hunter, helpless, STEP, if CreatureService.Snow then wade else CreatureService.Drag)
+			CreatureService.Driver(now, hunter, helpless, STEP, if CreatureService.Snow or CreatureService.Meet then wade else CreatureService.Drag)
 			Siege.settle(hunter.mind, hunter.world, STEP)
 			show(now, hunter)
 			continue
@@ -1996,7 +1997,7 @@ local function step(now: Scene, ends: number) -- ends: until then there is time 
 			first = nil
 		end
 		local mind = hunter.mind
-		NerveService.Move(hunter, now, STEP, before, CreatureService.Trouble, if CreatureService.Snow then wade else CreatureService.Drag, CreatureService.Warm(mind.x, mind.z))
+		NerveService.Move(hunter, now, STEP, before, CreatureService.Trouble, if CreatureService.Snow or CreatureService.Meet then wade else CreatureService.Drag, CreatureService.Warm(mind.x, mind.z))
 		Siege.step(mind, hunter.world, STEP)
 		local circles = wards()
 		if #circles > 0 and not (mind.kind and mind.kind.rolls) then -- a snowman walks right up to a fire, and regrets it

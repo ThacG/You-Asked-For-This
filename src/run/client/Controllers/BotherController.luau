@@ -77,7 +77,7 @@ local function snow(folder: Instance, on: Instance)
 		local box = part("Flakes", Vector3.new(50, 1, 50), CFrame.new(), WHITE, on)
 		box.Transparency = 1
 		local new = Instance.new("ParticleEmitter")
-		new.Texture, new.Color, new.LightInfluence = "rbxasset://textures/particles/smoke_main.dds", ColorSequence.new(WHITE), 0.3
+		new.Texture, new.Color, new.LightInfluence = "rbxasset://textures/particles/smoke_main.dds", ColorSequence.new(if folder:GetAttribute("Ash") then Color3.fromHex("827D83") else WHITE), 0.3
 		new.Size, new.Lifetime, new.Speed, new.EmissionDirection = NumberSequence.new(0.34), NumberRange.new(4, 6), NumberRange.new(3, 5), Enum.NormalId.Bottom
 		new.SpreadAngle, new.Drag, new.Parent = Vector2.new(25, 25), 0.2, box
 		flakes = new
@@ -89,7 +89,7 @@ local function snow(folder: Instance, on: Instance)
 		local gone = (body.Position - trod) * Vector3.new(1, 0, 1)
 		if gone.Magnitude > 4.5 then
 			trod = body.Position
-			if deep > 0 and gone.Magnitude < 12 and humanoid.FloorMaterial ~= Enum.Material.Air then
+			if deep > 0 and SnowCover.lies(folder, body.Position) and gone.Magnitude < 12 and humanoid.FloorMaterial ~= Enum.Material.Air then
 				Sfx.play(`doubleg_bossdesk/SnowStep{math.random(4)}`, 0.25 + 0.03 * deep, 0.94 + math.random() * 0.12)
 			end
 		end

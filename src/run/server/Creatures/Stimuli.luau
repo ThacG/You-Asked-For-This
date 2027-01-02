@@ -11,8 +11,8 @@ function Stimuli.new(): List
 	return { noises = {}, count = 0 }
 end
 
-function Stimuli.add(list: List, now: number, kind: string, x: number, z: number, loud: number, by: any?, sprint: boolean?, up: number?)
-	if list.hush and list.hush(x, z) then
+function Stimuli.add(list: List, now: number, kind: string, x: number, z: number, loud: number, by: any?, sprint: boolean?, up: number?, wetBoots: boolean?)
+	if not (kind == "Steps" and wetBoots) and list.hush and list.hush(x, z) then
 		return
 	end
 	while list.noises[1] and now - list.noises[1].at > KEEP do

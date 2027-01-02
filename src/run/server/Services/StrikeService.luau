@@ -337,7 +337,7 @@ local function step(one: Live, clock: number)
 			end
 		end
 	elseif strike.kind == "Burn" or strike.kind == "Lava" or strike.kind == "Blaze" then
-		if clock <= one.over and clock >= one.burnAt then
+		if clock <= one.over and (not strike.cool or clock < one.over) and clock >= one.burnAt then
 			one.burnAt = clock + 0.25
 			hurt(one, clock)
 		end
@@ -391,6 +391,10 @@ function StrikeService.Step(clock: number)
 		local one = live[i]
 		if paused[one] then continue end
 		step(one, clock)
+		if one.strike.cool and clock >= one.over then
+			one.strike.cool(one.strike)
+			one.strike.cool = nil
+		end
 		if clock >= one.over + 3 then
 			one.part:Destroy()
 			table.remove(live, i)

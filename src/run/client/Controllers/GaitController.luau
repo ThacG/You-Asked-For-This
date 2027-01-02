@@ -40,7 +40,7 @@ local function set(new: string, hold: boolean?)
 	if humanoid and not (new == "Sprint" and (player:GetAttribute("Spent") or player:GetAttribute("Frog"))) then
 		local speed = (RunConfig.Speed :: any)[new] -- at once, without waiting for the server
 		local sheet = State.list("Sheet")
-		humanoid.WalkSpeed = (if player:GetAttribute("Carrying") and not player:GetAttribute("Light") then math.min(speed, RunConfig.Speed.Carry * (player:GetAttribute("PerkCarry") or 1)) else speed) * (if sheet and State.get("Phase") == "Contract" then Problems.factor(sheet.twists, "legs") else 1) * (player:GetAttribute("Pace") or 1) * Ailments.legs(player:GetAttribute("Clung") :: number?)
+		humanoid.WalkSpeed = (if player:GetAttribute("Carrying") and not player:GetAttribute("Light") then math.min(speed, RunConfig.Speed.Carry * (player:GetAttribute("PerkCarry") or 1)) else speed) * (if sheet and State.get("Phase") == "Contract" then Problems.factor(sheet.twists, "legs", sheet.spec.location) * ((player:GetAttribute("MeetPace") or 1) :: number) else 1) * (player:GetAttribute("Pace") or 1) * Ailments.legs(player:GetAttribute("Clung") :: number?)
 		-- shaken off their feet, or weighed down with gold, as the server says
 		if ((player:GetAttribute("Fallen") or 0) :: number) > workspace:GetServerTimeNow() then
 			humanoid.WalkSpeed *= Problems.Shake.slow

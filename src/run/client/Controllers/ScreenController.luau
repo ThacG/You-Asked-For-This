@@ -7,6 +7,7 @@ local Hardware = require(Client:WaitForChild("Hardware"))
 local Jobs = require(ReplicatedStorage.Run:WaitForChild("Jobs"))
 local Kit = require(Client:WaitForChild("Kit"))
 local Objectives = require(ReplicatedStorage.Run:WaitForChild("Objectives"))
+local Meets = require(ReplicatedStorage.Run:WaitForChild("Meets"))
 local RunText = require(ReplicatedStorage.Run:WaitForChild("RunText"))
 local State = require(Client:WaitForChild("State"))
 local Ui = require(Client:WaitForChild("Ui"))
@@ -67,7 +68,8 @@ local function board(part: BasePart): () -> ()
 			table.insert(monsters, RunText.name(id))
 		end
 		for _, twist in sheet.twists do
-			table.insert(problems, RunText.Twists[twist].name)
+			local row = Meets.get(twist, sheet.spec.location)
+			table.insert(problems, RunText.Twists[twist].name .. (if row then "  " .. row.line else ""))
 		end
 		rows[1].value.Text = RunText.name(sheet.spec.location)
 		rows[2].value.Text = if #monsters > 0 then table.concat(monsters, " + "):upper() else "Nobody. Suspicious."

@@ -7,10 +7,11 @@ local Difficulty = require(game:GetService("ReplicatedStorage").Run.Difficulty)
 local Objectives = require(game:GetService("ReplicatedStorage").Run.Objectives)
 local Sizes = require(script.Parent.Creatures.Sizes)
 
+local Meets = require(game:GetService("ReplicatedStorage").Run.Meets)
 local Desk = {}
 
 export type Word = { word: string, id: string?, by: string?, near: boolean?, size: string? } -- as checked by the server. No id: nothing real goes by that name. near: the id is only the closest thing, see GuessService. size: how big they asked for it, see Sizes
-export type Line = { blank: string, word: string?, by: string?, id: string, swap: boolean?, near: boolean?, fit: string?, task: string?, size: string?, hard: number? } -- blank "Office": a problem head office added, "Company": another monster. task: on the first line, what to do with it. fit: how it was made to fit.
+export type Line = { blank: string, word: string?, by: string?, id: string, swap: boolean?, near: boolean?, fit: string?, task: string?, size: string?, hard: number?, clash: string? } -- blank "Office": a problem head office added, "Company": another monster. task: on the first line, what to do with it. fit: how it was made to fit.
 
 function Desk.new(Contract: any, Config: any, Blanks: any, Fit: any): any
 	local desk = {}
@@ -62,12 +63,22 @@ function Desk.new(Contract: any, Config: any, Blanks: any, Fit: any): any
 		end
 		lines[table.find(Blanks.Order, "Target") :: number].task = task
 		-- How hard every word is, and what that does to the pay.
+		local function grade(line: Line, kind: Difficulty.Blank)
+			if kind == "Twist" then
+				local row = Meets.get(line.id, real.Place)
+				line.clash = if row then row.line else nil
+				line.hard = Difficulty.problem(real.Place, line.id)
+			else
+				line.hard = Difficulty.of(kind, line.id, line.size)
+			end
+		end
 		for _, line in lines do
-			line.hard = Difficulty.of(line.blank :: any, line.id, line.size)
+			grade(line, line.blank :: any)
 		end
 		local extra = {}
 		local function add(blank: string, id: string, kind: Difficulty.Blank)
-			local line: Line = { blank = blank, id = id, hard = Difficulty.of(kind, id) }
+			local line: Line = { blank = blank, id = id }
+			grade(line, kind)
 			table.insert(lines, line)
 			table.insert(extra, line.hard :: number)
 		end

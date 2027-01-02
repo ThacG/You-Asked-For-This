@@ -6,6 +6,8 @@ local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Body = require(script.Parent.Parent.Body)
+local Meets = require(ReplicatedStorage.Run.Meets)
+local Stop = require(script.Parent.Parent.LunchClock)
 local Bothers = require(ReplicatedStorage.Run.Bothers)
 local CapsuleService = require(script.Parent.CapsuleService)
 local CareService = require(script.Parent.CareService)
@@ -101,6 +103,14 @@ local function horn(now: Job, x: number, z: number): BasePart
 	return part
 end
 
+-- Does snow lie here at all? Not where it is warm, see Meets.
+local function covered(map: any, x: number, z: number): boolean
+	local folder = map.folder
+	local mask = folder:GetAttribute("SnowMask")
+	if not mask then return true end
+	return Meets.snow(mask, x, z, folder:GetAttribute("LavaLevel"), folder:GetAttribute("Warn"))
+end
+
 -- spots: free places on the floor, in map space.
 function BotherService.Load(map: any, twists: { string }, seed: number, spots: { Vector3 })
 	BotherService.Unload()
@@ -127,7 +137,7 @@ function BotherService.Load(map: any, twists: { string }, seed: number, spots: {
 	if has.Snow then
 		map.folder:SetAttribute("SnowDeep", 0)
 		CreatureService.Snow = function(x: number, z: number): number
-			return Bothers.pace(now.snow, now.deep, x, z)
+			return if covered(map, x, z) and not Stop.inside(map.place(Vector3.new(x, 2, z)).Position) then Bothers.pace(now.snow, now.deep, x, z) else 1
 		end
 	end
 	if has.Loudspeaker then
@@ -166,6 +176,11 @@ local function snow(now: Job, clock: number, since: number, crowd: { One }, dt: 
 		local player, root = one.player, one.root
 		out[player] = true
 		local x, z = toMap(root.Position)
+		if not covered(now.map, x, z) or player:GetAttribute("LunchBy") or Stop.inside(root.Position) then
+			now.crouched[player], now.snow.at[player] = nil, nil
+			player:SetAttribute("SnowPace", nil)
+			continue
+		end
 		Bothers.tread(now.snow, player, x, z)
 		local pace = Bothers.pace(now.snow, deep, x, z)
 		player:SetAttribute("SnowPace", if pace < 1 then pace else nil)
@@ -188,7 +203,7 @@ local function snow(now: Job, clock: number, since: number, crowd: { One }, dt: 
 		end
 	end
 	for _, hunter in CreatureService.Hunters() do
-		if not hunter.walls and not hunter.under then
+		if not hunter.walls and not hunter.under and covered(now.map, hunter.x, hunter.z) and not Stop.inside(now.map.place(Vector3.new(hunter.x, 2, hunter.z)).Position) then
 			Bothers.tread(now.snow, hunter.hunter, hunter.x, hunter.z)
 		end
 	end

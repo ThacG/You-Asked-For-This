@@ -285,9 +285,7 @@ end
 function Fit.problem(place: string, id: string, others: { string }, rows: Rows?): boolean
 	local all = rows or Fit.Rows
 	local row = all.Problems[id]
-	if row.needs and not all.Places[place].has[row.needs] then
-		return false
-	end
+	-- Only another problem can veto this one.
 	for _, other in others do
 		if other == id or table.find(row.clash or {}, other) or table.find(all.Problems[other].clash or {}, id) then
 			return false

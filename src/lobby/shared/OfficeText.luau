@@ -208,10 +208,10 @@ OfficeText.Index = {
 	Chance = "CHANCE",
 	Prize = "PRIZE",
 	Wish = "It has a wish. Nobody has found it out yet.",
-	Count = { I = "FOUND", T = "FOUND", M = "FOUND", B = "MET", C = "DONE", O = "DONE", P = "SURVIVED", F = "SEEN" },
+	Count = { I = "FOUND", T = "FOUND", M = "FOUND", B = "MET", C = "DONE", O = "DONE", P = "SURVIVED", X = "PLAYED", F = "SEEN" },
 	How = {
 		I = "Bring it home to find out.", T = "Bring it home to find out.", M = "Bring home something odd like this.", B = "Meet it on a contract.",
-		C = "Finish a contract about it.", O = "Do a contract with it.", P = "Survive a contract with it.", F = "Look closer out there.",
+		C = "Finish a contract about it.", O = "Do a contract with it.", P = "Survive a contract with it.", X = "Play a problem where it works differently.", F = "Look closer out there.",
 	},
 	Sales = "FULL PAGE\n%s SALES",
 	Full = "PAGE FULL!\n%s SALES",

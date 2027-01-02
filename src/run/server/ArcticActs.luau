@@ -269,6 +269,9 @@ return function(tools: any): { [string]: any }
 			end
 			local hot = warm(now, root.Position) or player:GetAttribute("Warmed") == true
 			local velocity = root.AssemblyLinearVelocity
+			if player:GetAttribute("ColdHole") then
+				mine.wet, mine.warmth = true, math.min(mine.warmth, Cold.Bath)
+			end
 			mine.warmth = Cold.step(mine.warmth, dt, { warm = hot, wet = mine.wet, cocoa = mine.sip > now.now, paired = paired[i], running = Vector3.new(velocity.X, 0, velocity.Z).Magnitude > 10 })
 			if hot and mine.warmth >= Cold.Full then
 				mine.wet = false

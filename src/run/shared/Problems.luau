@@ -4,6 +4,7 @@
 --   factors   change a number for the whole contract: legs, beasts, sight, loud, size
 --   a wave    comes, goes and comes back, always announced. Server and clients work out the same moments from the seed and the clock.
 -- Pure rules, the caller supplies the clock.
+local Meets = require(script.Parent.Meets)
 local Problems = {}
 
 export type Wave = { first: number, every: number, warn: number, lasts: number, shaky: number, calm: { number }? } -- seconds. shaky: how much later it may come, so nobody can count along. calm: the quiet before each one lasts somewhere between these, in place of every
@@ -121,9 +122,10 @@ Problems.Gust = 0.85 -- how hard the wind pushes, as a share of your own speed
 Problems.Shelter = 11 -- something solid this close on the windy side and you feel nothing
 
 -- One number for everything on the contract together, such as legs: how fast everybody walks.
-function Problems.factor(twists: { string }, what: string): number
+function Problems.factor(twists: { string }, what: string, place: string?): number
 	local all = 1
 	for _, id in twists do
+		if id == "Flood" and place and Meets.get(id, place) then continue end
 		local kind: any = Problems.Kinds[id]
 		all *= if kind and kind[what] then kind[what] else 1
 	end
