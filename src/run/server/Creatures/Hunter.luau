@@ -24,6 +24,7 @@ type World = Brain.World
 export type Strike = { kind: string, x: number, z: number, radius: number, wait: number, why: string, toX: number?, toZ: number?, lasts: number?, fromX: number?, fromZ: number?, thing: boolean?, gap: number?, half: number?, share: number? } -- share: of the usual damage, see Sizes. wait: seconds until it lands. lasts: how long it travels to its end. from: where it was thrown. thing: real furniture flies. gap, half: the way out of a ring
 
 Hunter.Door = 34 -- it does not linger this close to the capsule
+Hunter.Rounds = Hunter.Door + 20 -- and with nobody to chase it walks to nothing closer than this
 Hunter.Stop = 15 -- and never comes closer than this
 Hunter.Lose = 1.5 -- seconds without a sign of somebody until it only searches
 Hunter.High = 2.4 -- standing on something this high is out of reach from below
@@ -193,7 +194,7 @@ local function roam(mind: Mind, world: World, far: boolean?)
 	local best, bestScore = nil, -math.huge
 	for _, spot in world.rooms do
 		local score = math.min(world.now - (mind.visited[spot] or -120), 120) + mind.random:NextNumber(0, 60) - Brain.away(mind, spot) * 0.15
-		if Brain.away(spot, CAPSULE) < Hunter.Door + 20 then
+		if Brain.away(spot, CAPSULE) < Hunter.Rounds then
 			score -= 200
 		end
 		if far then

@@ -347,6 +347,49 @@ return function(theatre: any, shared: any, Modes: any, files: any): string
 		check("whoever left was not paid", not (profile and profile.tutorial and profile.tutorial.paid))
 	end)
 
+	-- It stood still once, because only one room was in its reach.
+	for place in Training.Places do
+		whole(`the monster of the {place} has somewhere to walk`, true, function(stage, ann)
+			local Grid, Hunter = stage.here.load("src/run/server/Creatures/Grid.luau"), stage.here.load("src/run/server/Creatures/Hunter.luau")
+			stage.write(ann, "chicken", string.lower(place), "zombie")
+			check(`it is the {place}`, stage.run().sheet.spec.location == place, stage.run().sheet.spec.location)
+			stage.home(ann)
+			stage.till("the monster", 60, function()
+				return #stage.Creatures.Hunters() == 1
+			end)
+			local hunter = stage.Creatures.Hunters()[1]
+			local own = hunter.hunter.world
+			local apart = {} -- the points it may walk to, those right beside each other counted once
+			for _, spot in own.rooms do
+				local new = Grid.path(own.floor, { x = hunter.x, z = hunter.z }, spot) ~= nil
+				for _, other in apart do
+					new = new and math.sqrt((other.x - spot.x) ^ 2 + (other.z - spot.z) ^ 2) > 12
+				end
+				if new then
+					table.insert(apart, spot)
+				end
+			end
+			local far = 0
+			for _, spot in apart do
+				far += if math.sqrt(spot.x ^ 2 + spot.z ^ 2) >= Hunter.Rounds then 1 else 0
+			end
+			check(`{place}: several points to walk to, and none at the door`, far >= 4 and far == #apart, `{far} of {#apart}`)
+			local fromX, fromZ, still, longest, farthest = hunter.x, hunter.z, 0, 0, 0
+			local lastX, lastZ = fromX, fromZ
+			stage.pass(60, function() -- nobody is there to be chased
+				local now = stage.Creatures.Hunters()[1]
+				farthest = math.max(farthest, math.sqrt((now.x - fromX) ^ 2 + (now.z - fromZ) ^ 2))
+				if math.sqrt((now.x - lastX) ^ 2 + (now.z - lastZ) ^ 2) > 2 then
+					still, lastX, lastZ = 0, now.x, now.z
+				end
+				still += 0.1
+				longest = math.max(longest, still)
+			end)
+			check(`{place}: it walks about`, farthest > 20, math.floor(farthest))
+			check(`{place}: it never stands still for long`, longest < 12, longest)
+		end)
+	end
+
 	whole("skipping", false, function(stage, ann)
 		local went = 0
 		local Travel = stage.here.load("src/run/server/Services/TravelService.luau")

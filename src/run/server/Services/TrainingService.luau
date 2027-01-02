@@ -11,6 +11,7 @@ local CapsuleService = require(script.Parent.CapsuleService)
 local CreatureService = require(script.Parent.CreatureService)
 local Floor = require(script.Parent.Parent.Floor)
 local Grid = require(script.Parent.Parent.Creatures.Grid)
+local Hunter = require(script.Parent.Parent.Creatures.Hunter)
 local Lesson = require(ServerScriptService.Common.Lesson)
 local Notes = require(ServerScriptService.Common.Notes)
 local Perks = require(ServerScriptService.Common.Perks)
@@ -23,6 +24,7 @@ local TrainingService = {}
 
 local LOOT, NEAR, FAR = 8, 14, 64 -- pieces of loot, and how many steps they are from the door
 local PREY, AROUND = 62, 105 -- how far the target is, and how far the monster goes
+local STOPS, APART = 6, 14 -- so many points the monster walks between, and at least so many studs from one to the next
 type Live = { map: any, sheet: any, floor: Grid.Floor, steps: { [number]: number }, body: Model?, player: Player?, tough: number }
 local live: Live? = nil
 local state = Training.new()
@@ -133,15 +135,34 @@ local function enter(now: Live, x: number, z: number)
 	if world then -- it stays where the training is
 		local close = {}
 		for _, room in world.rooms do
-			if (away(now.floor, now.steps, room.x, room.z) or math.huge) <= AROUND and room.x ^ 2 + room.z ^ 2 > 34 ^ 2 then
+			if (away(now.floor, now.steps, room.x, room.z) or math.huge) <= AROUND and room.x ^ 2 + room.z ^ 2 >= Hunter.Rounds ^ 2 then
 				table.insert(close, room)
 			end
 		end
-		for _, spot in now.map.loot do -- large places have few rooms this close, and nobody is afraid of a monster that stands still
-			local id = Grid.nearest(world.floor, spot.X, spot.Z)
-			if id and spot.X ^ 2 + spot.Z ^ 2 > 34 ^ 2 then
-				table.insert(close, Grid.at(world.floor, id))
+		-- Large places have few rooms this close, and nobody is afraid of a monster that stands still. So it gets points of the floor as well,
+		-- each as far from the others as it can be.
+		local search, free = Grid.search(world.floor, { x = 0, z = 3 }, AROUND), {}
+		for _, id in search.reached do
+			local at = Grid.at(world.floor, id)
+			if at.x ^ 2 + at.z ^ 2 >= Hunter.Rounds ^ 2 then
+				table.insert(free, at)
 			end
+		end
+		while #close < STOPS do
+			local next: Grid.Point?, widest = nil, APART
+			for _, at in free do
+				local gap = math.sqrt((at.x - list[1].x) ^ 2 + (at.z - list[1].z) ^ 2)
+				for _, other in close do
+					gap = math.min(gap, math.sqrt((at.x - other.x) ^ 2 + (at.z - other.z) ^ 2))
+				end
+				if gap > widest then
+					next, widest = at, gap
+				end
+			end
+			if not next then
+				break
+			end
+			table.insert(close, next)
 		end
 		world.rooms = if #close > 0 then close else world.rooms
 	end
