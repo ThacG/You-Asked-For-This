@@ -25,7 +25,7 @@ Everything in the game with its rating, worst first. Written by `scripts/quality
 | [Film](#film) | 1 | 8.0 | 1 | 0 | 0 |
 | [Sounds](#sounds) | 731 | 8.1 | 585 | 0 | 0 |
 | [Music](#music) | 27 | 8.0 | 26 | 0 | 0 |
-| [Concept art](#concept-art) | 256 | 9.0 | 256 | 0 | 0 |
+| [Concept art](#concept-art) | 257 | 9.0 | 257 | 0 | 0 |
 
 ## Make these again first
 
@@ -1962,6 +1962,7 @@ Pictures from before the gate are not listed. Every new one is rated before anyt
 | **9.2** | [Effect Gear Magnet A](../assets/previews/Concept_Effect_GearMagnet_A.png) | Needles by the thousand have to become bristly ribbons of mesh | gate |
 | **9.2** | [Effect Gear Notice A](../assets/previews/Concept_Effect_GearNotice_A.png) | Readable words on the form and a bright landscape behind the door | gate |
 | **9.2** | [Effect Gear Opener A](../assets/previews/Concept_Effect_GearOpener_A.png) | The walls are marked with a glowing line but have not slid apart yet | gate |
+| **9.2** | [Effect Gear Overtime B](../assets/previews/Concept_Effect_GearOvertime_B.png) | the first panel is narrower than the others | gate |
 | **9.2** | [Effect Gear Paper A](../assets/previews/Concept_Effect_GearPaper_A.png) | The rings of birds get very small at the back | gate |
 | **9.2** | [Effect Gear Promotion A](../assets/previews/Concept_Effect_GearPromotion_A.png) | The warning is a bare foot, the giant wears boots | gate |
 | **9.2** | [Effect Huge Cyclops A](../assets/previews/Concept_Effect_HugeCyclops_A.png) | the ring of dust in the smash is one wall behind the door, it should have gaps | gate |

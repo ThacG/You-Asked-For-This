@@ -1024,7 +1024,8 @@
    "clean": 9.0
   },
   "before": [
-   8.9
+   8.9,
+   9.0
   ]
  },
  "effect/GearStapler": {

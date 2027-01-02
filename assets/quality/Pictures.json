@@ -4762,5 +4762,25 @@
    "clean": 9.0
   },
   "stamp": "c3b0c30ac4a8"
+ },
+ "Concept_Effect_GearOvertime_B.png": {
+  "kind": "effect",
+  "by": "Claude Code",
+  "faults": [
+   "the first panel is narrower than the others"
+  ],
+  "change": [
+   "none needed"
+  ],
+  "on": "2027-01-03",
+  "marks": {
+   "recognise": 9.3,
+   "brief": 9.2,
+   "style": 9.2,
+   "design": 9.3,
+   "build": 8.8,
+   "clean": 9.3
+  },
+  "stamp": "0036ece47199"
  }
 }
