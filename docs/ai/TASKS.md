@@ -31,7 +31,7 @@ Order set by Thac on 29 December 2026. Tool setup is complete.
 | --- | --- | --- | --- |
 | 1 | The big update, 36 points from Thac's playtest, wishes and players | In progress | Runs around the clock since 2 January, 01:35, until `/stop`. The [list](../plans/BIG_UPDATE.md) has the state of every point. |
 | 1 | Publish new files of Tutorial, Capsule Run and Lobby | Blocked | Thac publishes nothing until everything is finished. Then the three files are made again, published together and the servers restarted. |
-| 1 | Look at points 31 to 36 in Studio | In progress | Run screen, training, floating signs, prompts, screen editor, habits of loot. Then rate the finished screens. |
+| 1 | Look at points 32 to 36 in Studio | In progress | The run screen and its forms are rated 8.9 to 9.1. Left: training, floating signs, prompts, screen editor, habits of loot. Then rate what has no mark. |
 | 1 | See quests, found copies, smooth rides and falling monsters in Studio | Planned | Rule suites pass. |
 | 1 | Upload zoo, cruise ship, theme park and the ten huge monsters | Planned | All of them pass. Then take the names out of scripts/publish/waiting.py and run gate.py. |
 | 1 | Upload Pack17 and Pack18 | Blocked | Thac uploads them by hand. Then book them and give the experience the right to use them. Packs 15 and 16 are in. |

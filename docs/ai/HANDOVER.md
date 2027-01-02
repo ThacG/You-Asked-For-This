@@ -28,7 +28,7 @@ Update the section below before stopping and after each milestone, since a limit
 | 19, huge monsters | All ten finished, wait for their upload |
 | 20, new places | Zoo (8.7), cruise ship (8.8) and theme park (9.0) finished, each tried by one player. They wait for their uploads |
 | 27, modes | Quick shift, Monster shift and all ten chapters of the story tried by one player. Story not rated |
-| 31 to 36, from players | Built: run screen, training inside the real run, floating signs, see-through prompts, screen editor for computer and console, loot with habits of its own. **Their looks are being checked in Studio now** |
+| 31 to 36, from players | Built: run screen, training inside the real run, floating signs, see-through prompts, screen editor for computer and console, loot with habits of its own. The run screen (9.1), vote, pay slip (9.0) and excuse form (8.9) are rated. **The looks of the rest are being checked in Studio now** |
 | Nothing jerks | Whatever carries a player is placed before the camera in each frame, and what the server moves in steps glides. Rules in [adding content](../ADDING_CONTENT.md#anything-that-moves) |
 | Whoever trips | Falls over, bounces, sees stars and gets up again (src/run/client/Flop.luau). Giants stagger |
 | Sounds | Packs 1 to 16 are uploaded and booked. **Pack17** (theme park) and **Pack18** (loot and others) are for Thac to upload |
@@ -37,7 +37,7 @@ Update the section below before stopping and after each milestone, since a limit
 
 **Next**
 
-1. Finish the look at points 31 to 36 in Studio, and rate the finished screens
+1. Finish the look at points 32 to 36 in Studio, and rate what has no mark yet
 2. See quests, found copies and the habits of loot in Studio
 3. Walk the remaining houses, and try a large group of monsters upstairs
 4. Rate the chapters of the story

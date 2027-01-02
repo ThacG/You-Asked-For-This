@@ -19,7 +19,7 @@ Everything here is merged into feature/doubleg-development-pipeline and not onli
 | Places and problems that clash | Yes, all 1,044 pairs reviewed, 28 with rules of their own | Volcano, moon, desert, sea and Arctic | 8.6 and 8.8 |
 | Quick shift, Monster shift | Yes | Yes | – |
 | 40 looks, ten decorations | Yes | Yes, not every lamp, torch and wall one by one | Models |
-| Run screen, floating signs, prompts | – | Run screen on five simulated devices, prompts for keyboard, phone and controller layout. The rest is being checked | Not finished |
+| Run screen, floating signs, prompts | – | Run screen on five simulated devices, prompts for keyboard, phone and controller layout. Floating signs are being checked | Run screen 9.1, vote and pay slip 9.0, excuse form 8.9. Signs and prompts not yet |
 | Training inside the real run | Yes, `training` | Played through | – |
 | Screen editor for computer and console | Yes | With the mouse, and its look on a phone and with a controller | – |
 | Loot with habits of its own | Yes, `loot-life`, also against a real monster | Being checked | – |
