@@ -860,7 +860,7 @@ Width, depth and height in studs, four rows on the sheet.
 
 ## Theme park in detail
 
-**State, 2 January 2027:** rules, map, server and screen are written and tested without Studio, with a [picture of the whole place](../../assets/previews/Concept_Park_A.png) that passed the gate. Nobody has seen it in Studio. It is held back through Unfinished.luau. Its 31 sounds are made and wait for their upload as Pack17. Missing: the sheet of models, the 39 models, the pictures and models of its six items. Thac has not seen the picture yet.
+**State, 3 January 2027:** finished, map 9.0, every ride ridden by one player in Studio, after a [picture of the whole place](../../assets/previews/Concept_Park_A.png) that passed the gate. It is held back through Unfinished.luau until its models are uploaded. Its 31 sounds wait for their upload as Pack17.
 
 Code: src/run/shared/Rides.luau (rules), src/run/server/Open/Funland.luau (layout), Maps/RidesBuild.luau, RideActs.luau, src/run/client/Controllers/RideController.luau. Bumper cars use Vehicles.luau and VehicleController. Suites: themepark, themepark-client, themepark-finds, themepark-map1 to 4, field-themepark, places-themepark, finds-themepark, routes-themepark, open-themepark-*.
 

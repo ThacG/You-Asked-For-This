@@ -1,6 +1,6 @@
-# Current state · 2 January 2027
+# Current state · 3 January 2027
 
-## The big update, 2 January 2027
+## The big update, 2 and 3 January 2027
 
 Everything here is merged into feature/doubleg-development-pipeline and not online. The state of every point stands in the [list](../plans/BIG_UPDATE.md). No two real players, no real phone and no real controller have tried any of it.
 
@@ -10,17 +10,28 @@ Everything here is merged into feature/doubleg-development-pipeline and not onli
 | Compass in four levels, signs, light over the capsule | Yes | Signs and light | – |
 | Red pen, excuse form, review | Yes | Yes | Model of the pen |
 | Word pairs (content private) | Yes | No | – |
-| Bubble wrap, stapler, Overtime, stamp | Yes | Yes | 8.6, 8.7, 8.9, 9.1 |
-| Glue bottle, desk fan, paper storm, swap shift, inflatable boss, letter opener | Yes | Not rated yet, so not confirmed | Models and pictures only |
-| Ten huge monsters | Yes | Yes, for the rated effects. Frame rate not measured | Models 9.0 and 9.1, nine effects 8.6 to 9.0 |
+| All 30 items and abilities | Yes, also against each other (`gearcases`) | Yes | Effects 8.6 to 9.1. Overtime made again, 9.1 |
+| Quests and found copies | Yes | No | – |
+| Ten huge monsters | Yes | Yes, for the rated effects. Frame rate not measured | Models 9.0 and 9.1, effects 8.8 to 9.0 |
 | Monsters on stairs, upper floors and roofs | Yes, `routes-<place>` in every place, `upstairs`, `pace-city`, `pace-castle` | One zombie, up the stairs and onto a roof | – |
 | Zoo, cruise ship | Yes | Yes | 8.7 and 8.8 |
+| Theme park | Yes | Yes, every ride ridden | 9.0 |
+| Places and problems that clash | Yes, all 1,044 pairs reviewed, 28 with rules of their own | Volcano, moon, desert, sea and Arctic | 8.6 and 8.8 |
 | Quick shift, Monster shift | Yes | Yes | – |
-| 40 looks, ten decorations | Yes | No | Models |
+| 40 looks, ten decorations | Yes | Yes, not every lamp, torch and wall one by one | Models |
+| Run screen, floating signs, prompts | – | Run screen on five simulated devices, prompts for keyboard, phone and controller layout. The rest is being checked | Not finished |
+| Training inside the real run | Yes, `training` | Played through | – |
+| Screen editor for computer and console | Yes | With the mouse, and its look on a phone and with a controller | – |
+| Loot with habits of its own | Yes, `loot-life`, also against a real monster | Being checked | – |
+| Stamina bar and panting | Yes, `breath` | Bar on five simulated devices | – |
+| Rides, lifts and monsters that no longer jerk | Yes, `carried` and `glide-parts` | No record yet | – |
+| Whoever trips falls over | Yes, `flop` | No record yet | – |
 
 **Checked on 2 January for houses:** on the grid of the 13 open places a zombie can walk into the surf shack, lifeguard station, log cabin, ranger hut, trading post, keeper's shed, feed store, farmhouse, castle kitchen, caravans, big igloo and sea dome. `routes-city` and `routes-castle` show hunters reaching people on upper floors. The gorilla and the dinosaur find no room on their ground floors.
 
-**Sounds:** packs 13 and 14 are uploaded and booked. No sound failed, 76 are at their limit and used with their real mark (`python scripts/quality/sounds.py`).
+**Last full run of the rule tests:** 1194 suites on 2 January at 12:00. Five failed for real. Alien and pirate were balanced again, and suites that depend on luck play 40 rounds since then. No later full run is recorded.
+
+**Sounds:** packs 1 to 16 are uploaded and booked. Pack17 (31 sounds of the theme park) and Pack18 (loot and others) wait for their upload by Thac. Until then stand-ins play where there is one. No sound failed, 147 are at their limit and used with their real mark, not counting Pack18 (`python scripts/quality/sounds.py`).
 
 ## Story, 2 January 2027
 
@@ -48,7 +59,7 @@ The **capsule run** is the new direction: launch, contract, storage, vote and de
 | Fixes after the second playtest | Skipping the loading screen, lobby screens without a dark room, lobby music and a run that ends when it is empty. Published on 1 January 2027, runtime tested in Studio with one player. The end of an empty run only by rule suites. |
 | Fixes after the third playtest, 1 January 2027 | The cavern no longer has rock in front of the capsule, a failing rule cannot stop the clock, the doors or LEAVE any more, no marker for the capsule, items can be swapped with full slots, and whoever is down watches a teammate. Runtime tested in Studio with one player and stand-ins. **Not tested with two real players, a real phone or a real controller. The exact error behind the frozen round was never found.** |
 | Fixes while Thac played with somebody, 1 January 2027 | Exact cause of the stuck depth 2 found (two arguments of Halls.ready were swapped, which only mattered in the published game), roofs on every floor, carried things in sight, multiplying mutations, river direction, bare ground at the capsule, full contract sheet, a map in every place, closing sound per place, lobby pads, hosting form, money and find boards. Runtime tested in Studio with one player. **Published by Thac on 1 January 2027 at 05:45.** |
-| Places | The published game has the moon, the underwater place, the airport (8.5), the jungle (8.4) and the swimming pool (8.4) as well. The zoo (8.7) and the cruise ship (8.8) are finished and held back until they are uploaded. Looked at in Studio with one player. Not tested with two: waves, slides and the duck. |
+| Places | The published game has the moon, the underwater place, the airport (8.5), the jungle (8.4) and the swimming pool (8.4) as well. The zoo (8.7), the cruise ship (8.8) and the theme park (9.0) are finished and held back until they are uploaded. Looked at in Studio with one player. Not tested with two: waves, slides and the duck. |
 | Floors | School, mansion, museum, station, city and supermarket 2, hospital, prison, hotel and castle keep 3, the cavern has a second one below. All walked in Studio with one player. |
 | Difficulty that is felt | Hard contracts get more and worse traps, stronger monsters and targets that are harder to fetch. Rule suites `traps`, `trapservice`, `difficulty`, `objectives` and hunts with one player. |
 | Two players on the newest code | Two simulated players in Studio on the newest code: seat for a late joiner, catching, carrying a downed teammate home, both votes, going deeper, loot into the cargo and full pay. No server errors, 60 fps on both. The old test scripts still expect earlier rules, and each of their failures was explained by one. Not tested: two real accounts, a real phone, a real controller, the trip between the published places. |
@@ -145,8 +156,8 @@ Bake the effects, skies and shop surfaces with `flare bake` on vfx/CapsuleRun, v
 
 Kit.button returns the face of a button. To hide or move it use its Parent, or its frame stays behind. A Texture on a block is drawn towards the camera, .16 studs at 140 studs away. Whatever lies flat and closer in front of it flickers, so large floors are flat meshes with a picture. scripts/blender/offices/clash.py finds such places in the office hall. ViewportFrames only draw on a SurfaceGui in PlayerGui with an Adornee. Kit.gui shows every screen again after a film, so a display that is only there sometimes needs `Kit.show`. Words and models of two places may not share a name. The loading screen is called Common in ReplicatedFirst in all three places. Run rule suites with JOBS=3 and by name, all at once overload the computer. DevMonster has to be the id of a real hunter, Chicken is not one. A MeshPart with a picture never shows its Color, so coloured versions need a picture each.
 
-A modal button outside the screen does not free the mouse in the first person, so screens call Ui.freeMouse. Studio's capture tool leaves out labels that are always on top, so look at the window itself. Studio scripts may not call this computer, so the word count cannot be tested end to end there. The Output tool of the Studio MCP can stay empty although a script failed, so read LogService:GetLogHistory() on the client and the server. A night ClockTime turns the space sky black, so it stays at 14. Studio does not load local pictures into MaterialVariants, so surfaces are plain Textures. Anything behind Glass material hides pictures and particles, so the window pane is plain plastic. Call Body.unseat before moving a player by script, because a seated player drags the seat along. Lights without shadows shine through walls, so aim them away from rooms. Phones on the lowest graphics level clip bright walls to white. The Studio test tool sends controller buttons as keyboard keys, so it cannot test them.
+A modal button outside the screen does not free the mouse in the first person, so screens call Ui.freeMouse. Studio's capture tool leaves out labels that are always on top, so look at the window itself. Studio scripts may not call this computer, so the word count cannot be tested end to end there. The Output tool of the Studio MCP can stay empty although a script failed, so read LogService:GetLogHistory() on the client and the server. A night ClockTime turns the space sky black, so it stays at 14. Studio does not load local pictures into MaterialVariants, so surfaces are plain Textures. Anything behind Glass material hides pictures and particles, so the window pane is plain plastic. Call Body.unseat before moving a player by script, because a seated player drags the seat along. Lights without shadows shine through walls, so aim them away from rooms. Phones on the lowest graphics level clip bright walls to white. The Studio test tool sends controller buttons as keyboard keys, so it cannot test them. Studio's screenshot tool leaves the CameraType on Scriptable, so set it back to Custom before filming through the player's eyes. "attempt to call a nil value after 0 s" from the test runner means that there is no suite of that name.
 
 ## Next milestone
 
-Finish the open points of the [big update](../plans/BIG_UPDATE.md), upload, and have Thac play it with two people and on a phone.
+Finish the open points of the [big update](../plans/BIG_UPDATE.md) and upload. Only then does Thac publish and play it with two people and on a phone.

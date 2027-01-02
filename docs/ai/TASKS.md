@@ -29,16 +29,19 @@ Order set by Thac on 29 December 2026. Tool setup is complete.
 
 | Priority | Task | Status | Notes |
 | --- | --- | --- | --- |
-| 1 | The big update, 28 points from Thac's playtest and wishes of 2 January | In progress | Runs around the clock since 2 January, 01:35, until `/stop`. The [list](../plans/BIG_UPDATE.md) has the state of every point. |
-| 1 | Publish the three files of 1 January, 23:25 | Blocked | Thac says when Tutorial, Capsule Run and Lobby are published, then the servers are restarted. |
-| 1 | Upload zoo, cruise ship and the ten huge monsters | Planned | Everything passes except the colossus' effect, which is being rated. Then take the names out of scripts/publish/waiting.py and run gate.py. |
-| 1 | Rebuild the effect of Overtime after the [film study](../VFX_WORKFLOW.md#rounds-after-the-first-version) | Planned | It has 8.9. The old one stays if the new one is not better. |
-| 1 | Emergency slide and revolving doors | In progress | Key pictures, briefs and server rules in a worktree, not merged. Eight more are only designed. |
-| 1 | Theme park | In progress | Rules, map, rides and tests are merged and held back. Its 31 sounds are made and wait as Pack17 for the upload. 39 models and six items are missing. |
+| 1 | The big update, 36 points from Thac's playtest, wishes and players | In progress | Runs around the clock since 2 January, 01:35, until `/stop`. The [list](../plans/BIG_UPDATE.md) has the state of every point. |
+| 1 | Publish new files of Tutorial, Capsule Run and Lobby | Blocked | Thac publishes nothing until everything is finished. Then the three files are made again, published together and the servers restarted. |
+| 1 | Look at points 31 to 36 in Studio | In progress | Run screen, training, floating signs, prompts, screen editor, habits of loot. Then rate the finished screens. |
+| 1 | See quests, found copies, smooth rides and falling monsters in Studio | Planned | Rule suites pass. |
+| 1 | Upload zoo, cruise ship, theme park and the ten huge monsters | Planned | All of them pass. Then take the names out of scripts/publish/waiting.py and run gate.py. |
+| 1 | Upload Pack17 and Pack18 | Blocked | Thac uploads them by hand. Then book them and give the experience the right to use them. Packs 15 and 16 are in. |
+| 1 | Overtime made again | Tested | 9.1, before 8.9. |
+| 1 | All 30 items and abilities | Tested | One player. Effects 8.6 to 9.1. A round with two players and a real phone are missing. |
+| 1 | Theme park | Tested | One player, map 9.0. Held back until its uploads. |
 | 1 | Walk the remaining houses, and a large group of monsters upstairs, in Studio | Planned | Rule suites pass in every place. |
 | 1 | Look at the 40 looks and ten decorations in Studio | Runtime tested | One player. Mugs are held up in front now, footprints are bigger and have an edge. New lamps, torches and walls were not looked at one by one. |
-| 1 | More places, monsters, objectives and problems | In progress | Airport, jungle, wave 7 and swimming pool are online. Zoo and cruise ship finished. Next: theme park, western town, see [more words](../plans/MORE_WORDS.md). |
-| 1 | Sounds at 8 or more by ear | Tested | None failed, 76 are used at the limit of ten versions with their real mark. |
+| 1 | More places, monsters, objectives and problems | In progress | Airport, jungle, wave 7 and swimming pool are online. Zoo, cruise ship and theme park finished. Next: western town, only while Thac is away, see [more words](../plans/MORE_WORDS.md). |
+| 1 | Sounds at 8 or more by ear | Tested | None failed, 147 are used at the limit of ten versions with their real mark, not counting Pack18. |
 | 1 | New lobby concept images | Implemented | Thac chose v4A, the Boss's Desk |
 | 1 | Boss's Desk lobby | Tested | [Built](../maps/BossDeskLobby/BRIEF.md) with one desktop client in a private place. Waiting for Thac's review. Uploading needs a separate yes. |
 | 1 | penui setup and UI workflow | Implemented | Ping and usage work. 1 of 3 weekly builds used. [UI style](../art/UI_STYLE.md) and two HUD ideas wait for Thac's choice. |
