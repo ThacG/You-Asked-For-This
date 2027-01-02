@@ -18,8 +18,8 @@ Everything in the game with its rating, worst first. Written by `scripts/quality
 | | How many | Average | Good (8 and up) | Make again (below 6) | Not judged |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | [Places](#places) | 29 | 8.5 | 29 | 0 | 0 |
-| [Characters](#characters) | 122 | 8.3 | 122 | 0 | 0 |
-| [Models](#models) | 1495 | 8.2 | 1250 | 0 | 0 |
+| [Characters](#characters) | 123 | 8.3 | 123 | 0 | 0 |
+| [Models](#models) | 1531 | 8.2 | 1286 | 0 | 0 |
 | [Screens](#screens) | 38 | 8.7 | 38 | 0 | 0 |
 | [Effects](#effects) | 20 | 8.5 | 20 | 0 | 0 |
 | [Film](#film) | 1 | 8.0 | 1 | 0 | 0 |
@@ -194,6 +194,7 @@ Animals, monsters and things to catch. Pictures: [1](../assets/previews/sheets/C
 | **9** | Cyclops | The pale belly ends in a hard line, and the skin is plainer than in the picture | gate |
 | **9** | Flytrap | The stem stands nearly straight where the sheet has an S, and its tendrils carry no flowers; the head is a little plain between the veins | gate |
 | **9** | Haunted House | The legs have no wood grain, flowers and moss are coarse, and there are far fewer roots than in the picture | gate |
+| **9** | Jellyfish | The ribbons bend in corners between their five pieces where the sheet has soft waves, and the petticoats only glow once the light of the bulb is there | gate |
 | **9** | Sandworm | Petals are thinner than in the picture and stand apart at their roots, the lower two cut a little into the mound | gate |
 | **9.1** | Hydra | The crests and brows are a little angular against the sky, and the body is somewhat smaller beside its heads than on the sheet | gate |
 
@@ -843,6 +844,22 @@ Average 8.7
 | **8.8** | Hippo, Stone Elephant, Zoo Booth, Gate Lever |
 | **9** | Zoo Giraffe, Zoo Flamingo, Sleeping Lion, Zoo Aviary, Zoo Engine |
 | **9.1** | Giraffe Neck, Zoo Meerkat, Lion Head |
+
+### Cruise
+
+Average 8.8
+
+| Mark | Models |
+| ---: | --- |
+| **8.4** | Porthole Glass, Sun Pool, Engine Piston |
+| **8.5** | Dome Lid |
+| **8.6** | Silver Dome, Stage Bass, Porthole Panel, Engine Crank, Ship Lever, Dumb Waiter |
+| **8.7** | Buffet Table, Stage Sax, Ship Column, Brass Rail, Pump Handle, Towel Swans |
+| **8.8** | Ship Chandelier, Show Stage, Ship Funnel, Lifeboat, Ship Cabin Door, Cabin Leaf, Ship Engine |
+| **8.9** | Ship Stairs, Buffet Jelly, Ship Crate, Ship Washer, Ship Bridge, Suitcase Pair |
+| **9** | Stage Drums, Ship Deck Chair, Ship Pump, Safe Door |
+| **9.1** | Ship Gauges |
+| **9.2** | Ship Safe, Ship Wheel |
 
 ### Lobby
 

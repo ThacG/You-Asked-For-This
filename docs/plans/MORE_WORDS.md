@@ -792,7 +792,7 @@ Typed as cruise ship, cruise, ship, boat, ocean liner, ferry, yacht or titanic. 
 
 ### How it is to be built
 
-**State on 2 January 2027:** rules, map, server and screen are written and tested without Studio. Nothing was seen in Studio, and no model exists, so plain blocks stand in. It is held back in `Unfinished.luau`. The rules are in shared/Cruise, the sizes and moving pieces of all models in shared/ShipPieces, the map in Backrooms/Ship and Maps/ShipHall, the server in CruiseActs, the screen in CruiseController.
+**State on 2 January 2027:** rules, map, server and screen are written and tested without Studio. Nothing was seen in Studio. It is held back in `Unfinished.luau`. All 36 models are built and rated 8.4 to 9.2 (scripts/blender/cruise, `go.py --check`), and so are the pictures for walls, floor and ceiling (scripts/materials/cruise.py). None of it is uploaded. Grand stairs 8.9 and chandelier 8.8 are still short of the 9 a landmark needs. Plain blocks stand in until "cruise" is in PLACES of scripts/open_pieces.py and the models are staged. The rules are in shared/Cruise, the sizes and moving pieces of all models in shared/ShipPieces, the map in Backrooms/Ship and Maps/ShipHall, the server in CruiseActs, the screen in CruiseController.
 
 Different from this text:
 
