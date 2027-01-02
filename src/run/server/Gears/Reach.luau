@@ -18,7 +18,7 @@ local Sight = require(ReplicatedStorage.Run.GearSight)
 local SmashService = require(Services.SmashService)
 local StateService = require(Services.StateService)
 
-local Reach = { cast = Sight.cast, clear = Sight.clear, ground = Sight.ground, spot = Sight.spot, holds = Sight.holds, Eyes = Sight.Eyes }
+local Reach = { cast = Sight.cast, clear = Sight.clear, ground = Sight.ground, spot = Sight.spot, holds = Sight.holds, slide = Sight.slide, doors = Sight.doors, Eyes = Sight.Eyes }
 
 -- One press: who, from where, which way they look, and the numbers of what they use.
 export type Ask = { player: Player, root: BasePart, from: Vector3, way: Vector3, now: number, grade: any, level: number }

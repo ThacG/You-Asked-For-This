@@ -71,8 +71,18 @@ Gear.List = {
 		{ price = 6000, level = 28, uses = 2, wait = 3, words = "2 swings, 44 studs", begins = 0.35, flies = 0.5, long = 44, wide = 12, daze = 2.5 },
 		{ price = 12000, level = 40, uses = 3, wait = 3, words = "3 swings, 50 studs", begins = 0.35, flies = 0.5, long = 50, wide = 13, daze = 3 },
 	}),
-	soon("Item", "EmergencySlide", "Emergency slide", 24, 3400, { 2, 3, 3 }, "A bridge, a ramp or a way down, 30 studs long.", { "2 slides", "3 slides", "3 longer slides" }),
-	soon("Item", "RevolvingDoors", "Revolving doors", 30, 5000, { 1, 2, 3 }, "In through one wall, out of the other. Monsters too.", { "1 pair", "2 pairs", "3 pairs" }),
+	-- range: how long it is at most. begins: seconds until it holds somebody. lasts: seconds it has air. slide: studs a second downhill. daze: seconds a small monster lies there that slips on it
+	item("EmergencySlide", "Emergency slide", "A bridge, a ramp or a way down, 30 studs long.", "FF8A3C", {
+		{ price = 3400, level = 24, uses = 2, wait = 2, words = "2 slides, 30 studs", range = 30, begins = 0.8, lasts = 20, slide = 36, daze = 1.8 },
+		{ price = 6800, level = 32, uses = 3, wait = 2, words = "3 slides, 30 studs", range = 30, begins = 0.8, lasts = 25, slide = 36, daze = 1.8 },
+		{ price = 13600, level = 44, uses = 3, wait = 2, words = "3 slides, 40 studs", range = 40, begins = 0.8, lasts = 30, slide = 40, daze = 2.2 },
+	}, true),
+	-- range: how far away the one may stand. begins: seconds until they turn. lasts: seconds they do. daze: seconds a monster is dizzy. after: from how far away those follow who are chasing somebody
+	item("RevolvingDoors", "Revolving doors", "In through one wall, out of the other. Monsters too.", "8A5CF0", {
+		{ price = 5000, level = 30, uses = 1, wait = 2, words = "1 pair, 60 studs", range = 60, begins = 0.72, lasts = 25, daze = 1.6, after = 40, radius = 3.7 },
+		{ price = 10000, level = 38, uses = 2, wait = 2, words = "2 pairs, 70 studs", range = 70, begins = 0.72, lasts = 30, daze = 2, after = 40, radius = 3.7 },
+		{ price = 20000, level = 50, uses = 3, wait = 2, words = "3 pairs, 80 studs", range = 80, begins = 0.72, lasts = 35, daze = 2.4, after = 40, radius = 3.7 },
+	}, true),
 	soon("Item", "CompanyMagnet", "Company magnet", 40, 8000, { 1, 2, 3 }, "Calls all loot in the room, and every robot.", { "1 pull", "2 pulls", "3 pulls" }),
 	soon("Item", "StaplerScroll", "Forbidden stapler scroll", 45, 11000, { 1, 2, 2 }, "A storm of glowing staples pins down every monster.", { "1 scroll", "2 scrolls", "2 wider scrolls" }),
 

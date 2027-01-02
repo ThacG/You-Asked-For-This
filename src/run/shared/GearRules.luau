@@ -139,6 +139,19 @@ function Rules.blown(from: Vector3, face: Vector3, long: number, wide: number, a
 	return 1 - 0.65 * far / long
 end
 
+-- Where somebody is beside the line between two points: how far off it on the ground plan, and how high over it. Off is endless beyond its ends.
+function Rules.beside(from: Vector3, to: Vector3, feet: Vector3): (number, number, number)
+	local go = (to - from) * Vector3.new(1, 0, 1)
+	local long = go.Magnitude
+	local way = (feet - from) * Vector3.new(1, 0, 1)
+	local along = way:Dot(go.Unit)
+	if along < -0.5 or along > long + 0.5 then
+		return math.huge, 0, 0
+	end
+	local share = math.clamp(along / long, 0, 1)
+	return (way - go.Unit * along).Magnitude, feet.Y - (from.Y + (to.Y - from.Y) * share), share
+end
+
 -- Is this person inside a paper storm right now? Then nothing that hunts sees them.
 function Rules.papered(player: Player, clock: number): boolean
 	local from, till = player:GetAttribute("PaperFrom") :: number?, player:GetAttribute("PaperUntil") :: number?

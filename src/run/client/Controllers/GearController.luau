@@ -136,6 +136,40 @@ local function aim()
 		end
 		return
 	end
+	if row.id == "EmergencySlide" or row.id == "RevolvingDoors" then
+		ring.Parent, dot.Parent, glow.Adornee = nil, nil, nil
+		local door, why, good = State.get("Door") or Vector3.yAxis * -1e4, nil :: string?, true
+		local function free(at: Vector3, far: number)
+			good = good and ((at - door) * Vector3.new(1, 0, 1)).Magnitude >= Rules.Door + far
+		end
+		if row.id == "EmergencySlide" then
+			local start, stop, no = Sight.slide(middle.Position, way, grade.range)
+			why = no
+			lane.Parent = if start and stop and (stop - start).Magnitude > 1 then workspace else nil
+			if start and stop and lane.Parent then
+				lane.Size, lane.CFrame = Vector3.new(5, 0.15, (stop - start).Magnitude), CFrame.lookAt((start + stop) / 2 + Vector3.yAxis * 0.5, stop + Vector3.yAxis * 0.5)
+				for _, share in { 0, 0.5, 1 } do
+					free(start:Lerp(stop, share), 2)
+				end
+			end
+		else -- a ring where the one will stand, a square where the other will
+			local first, second, no = Sight.doors(middle.Position, way, grade.range)
+			why = no
+			ring.Parent, lane.Parent = if first then workspace else nil, if second then workspace else nil
+			if first then
+				edge.Radius, edge.InnerRadius = grade.radius, grade.radius - 0.5
+				ring.Size, ring.CFrame = Vector3.new(0.15, grade.radius * 2, grade.radius * 2), CFrame.new(first.at + Vector3.yAxis * 0.15) * CFrame.Angles(0, 0, math.pi / 2)
+				free(first.at, grade.radius)
+			end
+			if second then
+				lane.Size, lane.CFrame = Vector3.new(grade.radius * 2, 0.15, grade.radius * 2), CFrame.lookAlong(second.at + Vector3.yAxis * 0.15, second.face)
+				free(second.at, grade.radius)
+			end
+		end
+		why = why or if good then nil else "GearHome"
+		say(if why then (text :: any)[why] else text.Here, why == nil)
+		return
+	end
 	if row.id == "SwapShift" then
 		local one = partner(from, way, grade.range)
 		lane.Parent, ring.Parent, dot.Parent = nil, nil, nil
@@ -394,6 +428,55 @@ local function blow(dt: number)
 	end
 end
 
+-- Downhill on an emergency slide: on the seat of the trousers and quick. Whoever walks against it climbs up instead.
+local STEEP, GRIP = 0.2, 55 -- rise for each stud from which one slides, and studs a second faster each second
+local function ride(dt: number)
+	local home = workspace:FindFirstChild("GearWorld")
+	local middle, human = able()
+	local rides = false
+	for _, part in if home and middle and human and State.get("Phase") == "Contract" then home:GetChildren() else {} do
+		local clock = now()
+		if part.Name ~= "Slide" or clock < (part:GetAttribute("Begins") or 0) or clock >= (part:GetAttribute("Until") or 0) then
+			continue
+		end
+		local from, long = (part :: BasePart).CFrame, part:GetAttribute("Long") or 30
+		local down = from.LookVector * (if from.LookVector.Y > 0 then -1 else 1)
+		local off, up = Rules.beside(from.Position, from.Position + from.LookVector * long, (middle :: BasePart).Position - Vector3.yAxis * 3)
+		if off > 2.6 or up < -0.8 or up > 1.8 or -down.Y < STEEP * Vector3.new(down.X, 0, down.Z).Magnitude or (human :: Humanoid).MoveDirection:Dot(down) < -0.3 then
+			continue
+		end
+		rides = true
+		local speed = (middle :: BasePart).AssemblyLinearVelocity
+		local along = speed:Dot(down)
+		local most = part:GetAttribute("Fast") or 36
+		local goal = math.min(most, math.max(along, 8) + GRIP * dt)
+		local side = (speed - down * along) * Vector3.new(1, 0, 1)
+		;(middle :: BasePart).AssemblyLinearVelocity = down * math.max(along, goal) + side * 0.5
+	end
+	if (me:GetAttribute("Riding") == true) ~= rides then
+		me:SetAttribute("Riding", rides or nil)
+	end
+end
+
+-- Out of the other door. The view turns with the body, so that forward is still away from the door. The push waits until the body is there.
+local function arrive(event: GearShow.Event)
+	local camera, face, out = workspace.CurrentCamera, event.face, event.turn
+	local till = os.clock() + 0.6
+	local middle = root()
+	while middle and os.clock() < till and (middle.Position - event.stands).Magnitude > 8 do
+		task.wait()
+		middle = root()
+	end
+	if not middle or not camera or (middle.Position - event.stands).Magnitude > 8 then
+		return
+	end
+	local angle = math.atan2(-out.X, -out.Z) - math.atan2(face.X, face.Z) -- the camera follows the body by itself, it only has to look the other way
+	camera.CFrame = CFrame.new(camera.CFrame.Position) * CFrame.Angles(0, angle, 0) * camera.CFrame.Rotation
+	if event.push then
+		thrown(event.push)
+	end
+end
+
 local function hear(event: GearShow.Event)
 	if event.what == "No" then
 		asked[event.slot] = nil
@@ -404,6 +487,8 @@ local function hear(event: GearShow.Event)
 		return
 	elseif event.what == "Pull" then
 		task.spawn(fly, event)
+	elseif event.what == "Through" then
+		task.spawn(arrive, event)
 	elseif event.push then
 		thrown(event.push)
 	end
@@ -429,6 +514,7 @@ function GearController.Start()
 	bind(gui)
 	RunService:BindToRenderStep("GearAim", Enum.RenderPriority.Camera.Value + 1, aim)
 	RunService.Heartbeat:Connect(blow)
+	RunService.Heartbeat:Connect(ride)
 	local remote = ReplicatedStorage:WaitForChild("RunState"):WaitForChild("Gear") :: RemoteEvent
 	remote.OnClientEvent:Connect(hear)
 	task.spawn(GearShow.Start)

@@ -259,7 +259,7 @@ return function(theatre: any, Gear: any): string
 		Service.Use(ann, odd[1], odd[2], odd[3])
 	end
 	check("odd requests do nothing", ann:GetAttribute("Wrapped") == nil and #events(ann) == 0)
-	along[ann] = { Item1 = { id = "EmergencySlide", grade = 1 } }
+	along[ann] = { Item1 = { id = "CompanyMagnet", grade = 1 } }
 	use(ann, "Item1", ahead)
 	use(ann, "Item2", ahead)
 	check("what is not finished or not with them does nothing", #events(ann) == 0)
@@ -925,6 +925,173 @@ return function(theatre: any, Gear: any): string
 	step(1)
 	check("the end of the contract leaves every wall where it is", #breached == 0)
 	inner = false
+
+	-- Emergency slide -----------------------------------------------------------------------------------------------------------------
+	local function marks(name: string): { any }
+		local home, list = here.workspace:FindFirstChild("GearWorld"), {}
+		for _, part in if home then home:GetChildren() else {} do
+			if part.Name == name then
+				table.insert(list, part)
+			end
+		end
+		return list
+	end
+	local function gone()
+		Service.Rest()
+		fresh()
+		trapped, inner, shelf, giants = false, false, nil, false
+		along[ann] = { Item1 = { id = "EmergencySlide", grade = 2 }, Item2 = { id = "RevolvingDoors", grade = 2 } }
+		along[ben] = { Item2 = { id = "RevolvingDoors", grade = 1 } }
+		table.clear(called)
+	end
+	local function kick(z_: number, to: any, y: number?): any
+		gone()
+		move(ann, 0, z_, y)
+		use(ann, "Item1", to)
+		return last(ben, "Cast")
+	end
+	cast = kick(50, V.new(0, 0, 70))
+	check("it unrolls from the feet to where they look", cast and math.abs(cast.from - cast.when + 0.8) < 0.01 and math.abs(cast.at.Z - 52.2) < 0.1 and math.abs(cast.to.Z - 70) < 0.1 and ann:GetAttribute("ItemLeft1") == 2)
+	check("and lies there for whoever comes later", #marks("Slide") == 1 and math.abs(marks("Slide")[1]:GetAttribute("Long") - 17.8) < 0.1)
+	check("at first nobody can walk on it", #marks("SlideFloor") == 0)
+	step(1)
+	local floor_ = marks("SlideFloor")[1]
+	check("then it holds somebody", floor_ and floor_.CanCollide == true and math.abs(floor_.Size.Z - 18.6) < 0.1 and #noises > 0)
+	local slips, claws = beast(1, 60, { power = 1 }), beast(-20, 60, { big = true })
+	local quarry_ = beast(0, 64, { prey = true })
+	step(1)
+	check("a small monster slips, once", #flat == 1 and flat[1].beast == slips and last(ben, "Slip").body == slips.model and quarry_ ~= nil)
+	claws.model:PivotTo(CF.new(0, 2, 66))
+	step(0.2)
+	check("claws let the air out", #marks("Slide") == 0 and #marks("SlideFloor") == 0 and last(ben, "Off").flat == true)
+	cast = kick(50, V.new(0, 0, 70))
+	giants = false
+	step(Gear.grade("EmergencySlide", 2).lasts + 0.5)
+	check("it holds for as long as it says", #marks("SlideFloor") == 1)
+	step(0.6)
+	check("and then it is out of breath", #marks("Slide") == 0 and #marks("SlideFloor") == 0 and last(ben, "Off").flat == false)
+	cast = kick(80, V.new(0, 8, 100))
+	check("up to the edge of a roof", cast and cast.to.Y == 10 and cast.to.Z >= 100 and cast.to.Z < 101)
+	cast = kick(104, V.new(0, 0, 82), 13)
+	check("and down from it, beginning at the edge", cast and cast.at.Y == 10 and math.abs(cast.at.Z - 100) < 0.6 and cast.to.Y == 0)
+	kick(101, V.new(0, 0, 94), 13)
+	step(0.1)
+	check("not too steep", (last(ann, "No") or {}).why == "GearSteep" and ann:GetAttribute("ItemLeft1") == 3)
+	kick(50, V.new(0, 0, 56))
+	check("not too short", (last(ann, "No") or {}).why == "GearClose")
+	kick(30, V.new(0, 0, 12))
+	check("not at the door", (last(ann, "No") or {}).why == "GearHome" and #marks("Slide") == 0)
+	gone()
+	blocked = true
+	use(ann, "Item1", V.new(0, 0, 64))
+	check("not through something solid", (last(ann, "No") or {}).why == "GearRoom")
+	gone()
+	way = false
+	here.clock = (here.clock or 0) + 5
+	step(2)
+	use(ann, "Item1", V.new(0, 0, 64))
+	local lost = last(ann, "No")
+	check("not to where there is no way home", lost and lost.why == "GearRoom")
+	kick(50, V.new(0, 0, 70))
+	Service.Drop(ann)
+	check("one that is still rolled up goes with its owner", #marks("Slide") == 0 and last(ben, "Off") ~= nil)
+	kick(50, V.new(0, 0, 70))
+	step(1)
+	Service.Drop(ann)
+	giants = false
+	step(1)
+	check("one that holds somebody stays", #marks("SlideFloor") == 1 or #flinched > 0)
+	Service.Rest()
+	check("the end of the contract takes it", #marks("Slide") == 0 and #marks("SlideFloor") == 0)
+
+	-- Revolving doors -----------------------------------------------------------------------------------------------------------------
+	local function pair(by: any?): any
+		gone()
+		giants = false
+		move(ann, 0, 70)
+		move(ben, 80, 40)
+		use(by or ann, "Item2", V.new(0, 4, 100))
+		return last(ben, "Cast")
+	end
+	local function feet(player: any): any
+		return player.Character:GetPivot().Position
+	end
+	cast = pair()
+	check("one stands in front of the wall, the other beside them", cast and math.abs(cast.at.Z - 97.2) < 0.1 and cast.face.Z < -0.99 and math.abs(math.abs(cast.to.X) - 6.5) < 0.1 and math.abs(cast.to.Z - 70) < 0.1 and #marks("Doors") == 1)
+	local side_ = cast.to
+	move(ben, 0, 96)
+	step(0.5)
+	check("nobody goes through before they turn", math.abs(feet(ben).Z - 96) < 0.1)
+	step(0.4)
+	local through = last(ben, "Through")
+	check("in through the one, out of the other", through and through.who == 2 and (feet(ben) - (side_ + cast.turn * 5.6 + UP * 3)).Magnitude < 0.2 and through.push ~= nil)
+	step(0.5)
+	check("and stays out", (function()
+		local count = 0
+		for _, event in events(ann) do
+			count += if event.what == "Through" then 1 else 0
+		end
+		return count == 1
+	end)())
+	move(ben, side_.X, side_.Z)
+	step(1)
+	check("and back again", math.abs(feet(ben).Z - (97.2 - 5.6)) < 0.2)
+	pair()
+	step(1)
+	local small_, tall_, goal_ = beast(1, 96, { power = 1 }), beast(-1, 96, { big = true }), beast(0.5, 97, { prey = true })
+	for _, one in { small_, tall_, goal_ } do
+		one.world = { floor = {} }
+	end
+	step(0.2)
+	check("a small monster comes along and is dizzy", z(small_) < 80 and #held == 1 and held[1].beast == small_ and held[1].seconds == 2)
+	check("so does the target", z(goal_) < 80)
+	check("a large one does not fit in", z(tall_) == 96)
+	pair()
+	step(1)
+	local chaser = beast(0, 75, { power = 1, mode = "Chase" })
+	local sleeper = beast(3, 78, { power = 1, mode = "Roam" })
+	chaser.world, sleeper.world = { floor = {} }, { floor = {} }
+	move(ben, 0, 96)
+	step(0.2)
+	check("whoever hunts them runs to the door", called[chaser] ~= nil and called[sleeper] == nil)
+	step(3)
+	check("and through it", #held >= 1 and held[1].beast == chaser)
+	pair()
+	local first_pair = marks("Doors")[1]
+	here.now += 2.1
+	use(ann, "Item2", V.new(30, 4, 100))
+	check("a new pair takes the place of the old one", #marks("Doors") == 1 and marks("Doors")[1] ~= first_pair and last(ben, "Off") ~= nil)
+	pair()
+	step(1)
+	giants = true
+	step(0.2)
+	check("a giant ends both", #marks("Doors") == 0 and last(ben, "Off").flat == true)
+	pair()
+	step(Gear.grade("RevolvingDoors", 2).lasts + 1)
+	check("and so does closing time", #marks("Doors") == 0 and last(ben, "Off").flat == false)
+	gone()
+	move(ann, 0, 95)
+	use(ann, "Item2", V.new(0, 4, 100))
+	check("not when the wall is right there", (last(ann, "No") or {}).why == "GearClose")
+	gone()
+	move(ann, 0, 36)
+	use(ann, "Item2", V.new(0, 0, 15))
+	step(0.1)
+	check("neither of them at the door", (last(ann, "No") or {}).why == "GearHome" and ann:GetAttribute("ItemLeft2") == 2)
+	gone()
+	blocked = true
+	use(ann, "Item2", V.new(0, 4, 100))
+	check("nor where nobody could come out", (last(ann, "No") or {}).why == "GearRoom")
+	pair()
+	step(1)
+	blocked = true
+	move(ben, 0, 96)
+	step(0.5)
+	check("whoever cannot come out does not go in", math.abs(feet(ben).Z - 96) < 0.1 and last(ann, "Through") == nil)
+	pair()
+	Service.Rest()
+	step(1)
+	check("the end of the contract takes them", #marks("Doors") == 0)
 
 	-- The end, and the next contract ------------------------------------------------------------------------------------------------
 	fresh()
