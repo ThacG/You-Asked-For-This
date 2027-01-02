@@ -64,7 +64,7 @@
           "BossTalk": {
             "$path": "src/lobby/client/BossTalk.luau"
           },
-          "Hardware": {
+          "Sticker": { "$path": "src/run/client/Sticker.luau" }, "Hardware": {
             "$path": "src/run/client/Hardware.luau"
           },
           "Sfx": {
