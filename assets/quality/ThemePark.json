@@ -2239,5 +2239,32 @@
     }
    ]
   }
+ },
+ "map": {
+  "picture": "Concept_Park_A.png",
+  "rounds": [
+   {
+    "on": "2027-01-03",
+    "by": "Claude Code",
+    "marks": {
+     "recognise": 9.5,
+     "match": 8.7,
+     "landmarks": 9.4,
+     "life": 8.8,
+     "light": 9.1,
+     "ground": 8.7,
+     "play": 8.9
+    },
+    "faults": [
+     "the far corners are darker and emptier than in the picture, and there is less mist at the edge"
+    ],
+    "shots": [
+     "assets/previews/ThemePark_Play1.jpg",
+     "assets/previews/ThemePark_Play2.jpg",
+     "assets/previews/ThemePark_Play3.jpg",
+     "assets/previews/ThemePark_Play4.jpg"
+    ]
+   }
+  ]
  }
 }

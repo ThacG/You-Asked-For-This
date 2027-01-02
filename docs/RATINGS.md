@@ -17,7 +17,7 @@ Everything in the game with its rating, worst first. Written by `scripts/quality
 
 | | How many | Average | Good (8 and up) | Make again (below 6) | Not judged |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| [Places](#places) | 31 | 8.5 | 31 | 0 | 0 |
+| [Places](#places) | 32 | 8.5 | 32 | 0 | 0 |
 | [Characters](#characters) | 127 | 8.3 | 127 | 0 | 0 |
 | [Models](#models) | 1615 | 8.4 | 1445 | 0 | 0 |
 | [Screens](#screens) | 38 | 8.7 | 38 | 0 | 0 |
@@ -68,6 +68,7 @@ The lowest marks of everything players see or hear. Small models are listed furt
 | **8.7** | [Zoo](../assets/previews/Zoo_Play1.jpg) | square yards where the picture has round ones, and more open ground between them; the feeding troughs are still plain boxes | gate |
 | **8.8** | [Arctic](../assets/previews/Arctic_Play1.jpg) | the shore of the lake follows its squares, and the station stands lower than the hill in the picture | gate |
 | **8.8** | [Cruise](../assets/previews/Cruise_Play1.jpg) | Litter of the supermarket lies on the carpets, the brown door posts are plain blocks, the lamps of the ballroom galleries are bare white balls | gate |
+| **9** | [Theme Park](../assets/previews/ThemePark_Play1.jpg) | the far corners are darker and emptier than in the picture, and there is less mist at the edge | gate |
 | **9** | [Tutorial](../assets/previews/Tutorial_Play1.jpg) | white arrows are faint on the light tiles of the shop; the boss is a stronger pink than drawn and carries no megaphone here | gate |
 
 ## Characters
