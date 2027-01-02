@@ -18,6 +18,7 @@ globals().update({k: v for k, v in ink.items() if not k.startswith("__")})
 # The fire -------------------------------------------------------------------------------------------------------------------------------------
 fire = runpy.run_path(str(pathlib.Path(__file__).resolve().parent/"fire.py"))
 for name, (shade, cover), size in (("OverLockA", fire["lock"](11, 15), (256, 768)), ("OverLockB", fire["lock"](23, 12), (256, 768)), ("OverLockC", fire["lock"](38, 9), (256, 768)),
+                                   ("OverFlameA", fire["flame"](5, 3), (256, 768)), ("OverFlameB", fire["flame"](17, 2), (256, 768)), ("OverFlameC", fire["flame"](29, 4), (256, 768)),
                                    ("OverTrack", fire["track"](), (256, 512)), ("OverWisp", fire["wisp"](), (128, 512))):
     save(np.dstack([np.repeat(shade[..., None], 3, 2), cover]), out/f"{name}.png", size)
 

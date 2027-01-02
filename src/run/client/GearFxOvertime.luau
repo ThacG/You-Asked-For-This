@@ -20,7 +20,10 @@ local UP, FLAT, WHITE = Vector3.yAxis, Vector3.new(1, 0, 1), Color3.new(1, 1, 1)
 local BRASS, IVORY, GREY = Color3.fromHex("C8952F"), Color3.fromHex("FFF1D2"), Color3.fromHex("CFCBD8")
 local LONG = 15 -- studs, the longest lock in the last hour
 local STEP, COOLS = 4.5, 1.9 -- of one piece of the track, and the seconds until it is dark
-local LOCKS = { "OverLockA", "OverLockB", "OverLockC" }
+local LOCKS = { "OverLockA", "OverLockB", "OverLockC" } -- round the own view
+local FLAMES = { "OverFlameA", "OverFlameB", "OverFlameC" } -- the mane that others see: few broad tongues
+local OUTSIDE = { mane = true, core = true, dusk = true } :: { [string]: boolean }
+local LOWS, GAP = 9, 0.85 -- low flames on the fresh track, and the studs between two of them
 local span, soft, out, over, keys, roll = Fx.span, Fx.soft, Fx.out, Fx.over, Fx.keys, Fx.roll
 
 GearFxOvertime.Sound = function(_: string, _: Vector3, _: number, _: number) end -- set by GearShow
@@ -38,9 +41,10 @@ local HANGS = { LeftShoulder = A(0.62, 0, 0.06), RightShoulder = A(0.62, 0, -0.0
 local HOURS = {
 	fire = { { "FFE2A0", "FF8A32", "4A2A86" }, { "FFF3C4", "FFBE3C", "6A3A90" }, { "E6FAFF", "2E9CFF", "1E1C86" } },
 	night = { { "6A3A7A", "33237A", "140F3C" }, { "7C4A7E", "3C2A88", "171142" }, { "3C5CC8", "1E2A92", "0C0E3E" } },
-	mane = { { "FFE08A", "FF7E1A", "FF430E" }, { "FFF2B4", "FFC630", "FFA216" }, { "D8F4FF", "2C98FF", "1B52F0" } },
-	core = { { "FFFFF2", "FFEDAE", "FF9A2A" }, { "FFFFF4", "FFF3B4", "FFD548" }, { "FFFFFF", "CDF2FF", "55B8FF" } },
+	mane = { { "FFE08A", "FF7E1A", "FF430E" }, { "FFF0B0", "FFB820", "FF9410" }, { "D8F4FF", "2C98FF", "1B52F0" } },
+	core = { { "FFFFF2", "FFEDAE", "FF9A2A" }, { "FFFFF2", "FFE998", "FFBE2C" }, { "FFFFFF", "CDF2FF", "55B8FF" } },
 	dusk = { { "FF7A20", "A8402C", "3A2878" }, { "FFC040", "A86C40", "3E2C80" }, { "3CA0FF", "2448C0", "12125C" } },
+	drop = { { "FFB040", "FF7E1A", "FF430E" }, { "FFE070", "FFB820", "FF9410" }, { "9ADCFF", "2C98FF", "1B52F0" } }, -- what tore off: no white root any more
 	heart = { { "FFF6DC", "FFC870", "FF8A32" }, { "FFFCEC", "FFE38C", "FFB83C" }, { "FFFFFF", "A8E6FF", "3AA4FF" } },
 } :: { [string]: { { any } } }
 for _, hours in HOURS do
@@ -50,7 +54,7 @@ for _, hours in HOURS do
 		end
 	end
 end
-local tones: { [string]: { [number]: ColorSequence } } = { fire = {}, night = {}, heart = {}, mane = {}, core = {}, dusk = {} }
+local tones: { [string]: { [number]: ColorSequence } } = { fire = {}, night = {}, heart = {}, mane = {}, core = {}, dusk = {}, drop = {} }
 local function tone(kind: string, hour: number): ColorSequence -- hour: 0 to 2, in between it is mixed. Each mix is made once
 	local nth = math.floor(hour * 10 + 0.5)
 	local known = tones[kind][nth]
@@ -147,7 +151,7 @@ local LOOKS = {
 } :: { [string]: { [string]: any } }
 local function lock(cast: Fx.Cast, kind: string, i: number, segments: number): Lock
 	local a, b = Fx.spot(cast, CF()), Fx.spot(cast, CF())
-	local beam = Fx.beam(cast, LOCKS[i % 3 + 1], a, b, LOOKS[kind])
+	local beam = Fx.beam(cast, (if OUTSIDE[kind] then FLAMES else LOCKS)[i % 3 + 1], a, b, LOOKS[kind])
 	beam.Segments, beam.Enabled, beam.Width0, beam.Width1 = segments, false, 0, 0
 	return { beam = beam, a = a, b = b, kind = kind, home = Vector3.zero, fan = Vector3.zero, long = 1, wide = 1, phase = i * 2.4, size = 1, goal = 1, due = 0, nth = i }
 end
@@ -189,7 +193,7 @@ local function flicker(one: Lock, t: number, dt: number, jumps: boolean): number
 		one.goal = 0.72 + 0.46 * roll(one.phase, one.nth)
 		if one.nth % 3 == 0 then
 			one.goal = 0.66
-			one.beam.Texture = Fx.art(LOCKS[(one.nth // 3 + math.floor(one.phase)) % 3 + 1])
+			one.beam.Texture = Fx.art((if OUTSIDE[one.kind] then FLAMES else LOCKS)[(one.nth // 3 + math.floor(one.phase)) % 3 + 1])
 		end
 	end
 	one.size += (one.goal - one.size) * math.min(1, dt * 20)
@@ -215,6 +219,8 @@ local function run(player: Player, from: number, till: number, pant: number)
 	local bursts: { { born: number, at: Vector3, size: number, hour: number } } = {}
 	local torn: { Lock }, tears: { { born: number, at: Vector3, way: Vector3, size: number } } = {}, {} -- small flames that tore off
 	local nthTear, tearAt = 0, 0
+	local lows: { Lock }, lit_: { { born: number, at: Vector3, size: number } } = {}, {}
+	local nthLow, walked = 0, 0
 	local kicked: { { born: number, at: Vector3, way: Vector3 } } = {}
 	local track: { { beam: Beam, a: Attachment, b: Attachment, born: number, hour: number, from: Vector3?, to: Vector3? } } = {}
 	local wisps: { { beam: Beam, a: Attachment, b: Attachment } } = {}
@@ -230,7 +236,8 @@ local function run(player: Player, from: number, till: number, pant: number)
 
 	local function build()
 		built = true
-		local many = if lite or player == Players.LocalPlayer then 20 else 40 -- the own eyes see theirs only when something else has the camera
+		local own = Fx.own(player)
+		local many = if lite or player == Players.LocalPlayer then 16 else 24 -- the own eyes see theirs only when something else has the camera
 		for i = 1, many do
 			local kind = KINDS[(i - 1) % #KINDS + 1]
 			local one = lock(cast, kind, i, if lite then 6 else 9)
@@ -238,11 +245,11 @@ local function run(player: Player, from: number, till: number, pant: number)
 			one.home = home + V((roll(7, i) - 0.5) * 0.45, (roll(8, i) - 0.5) * 0.4, 0)
 			-- How far along the axis it reaches. Those near the middle are the longest, so that all together end in one point
 			local outside = math.min(1, ((home - HEART) * V(1, 0.8, 0)).Magnitude / 1.3)
-			one.long = if kind == "core" then 0.3 + 0.22 * roll(9, i) elseif kind == "dusk" then 0.42 + 0.14 * roll(9, i) else 1.1 - 0.42 * outside - 0.4 * roll(9, i) ^ 1.3
-			one.wide = (if kind == "core" then 2 elseif kind == "dusk" then 1.5 else 3.1) * (0.85 + 0.4 * roll(10, i)) * (if many < 40 then 1.3 else 1) -- fewer have to be as full
+			one.long = if kind == "core" then 0.3 + 0.22 * roll(9, i) elseif kind == "dusk" then 0.42 + 0.14 * roll(9, i) else 1.12 - 0.34 * outside - 0.5 * roll(9, i) ^ 1.2
+			one.wide = (if kind == "core" then 1.7 elseif kind == "dusk" then 1.5 else 3.5) * (0.85 + 0.4 * roll(10, i)) * (if many < 24 then 1.25 else 1) -- fewer have to be as full
 			mane[i] = one
 		end
-		for i = 1, if calm then 0 elseif lite then 5 else 10 do
+		for i = 1, if calm then 0 elseif lite or player == Players.LocalPlayer then 5 else 10 do
 			torn[i] = lock(cast, "mane", i, 4)
 			tears[i] = { born = -9, at = Vector3.zero, way = UP, size = 1 }
 		end
@@ -250,8 +257,12 @@ local function run(player: Player, from: number, till: number, pant: number)
 			crown[i] = lock(cast, if not own then "mane" elseif i % 4 == 0 then "night" else "fire", i, 6)
 		end
 		for i = 1, if calm then 0 else 6 do
-			kicks[i] = lock(cast, "fire", i, 4)
+			kicks[i] = lock(cast, "mane", i, 4)
 			kicked[i] = { born = -9, at = Vector3.zero, way = UP }
+		end
+		for i = 1, if lite then 5 else LOWS do
+			lows[i] = lock(cast, "mane", i, 5)
+			lit_[i] = { born = -9, at = Vector3.zero, size = 1 }
 		end
 		for i = 1, 3 do
 			tiny[i] = lock(cast, if i == 1 then "heart" else "fire", i, 4)
@@ -356,6 +367,24 @@ local function run(player: Player, from: number, till: number, pant: number)
 			else
 				local burst = bursts[1 + (i - 1) % math.max(1, #bursts)]
 				local u = if burst then t - burst.born else 9
+				if burst and burst.hour == 2 and not own then
+					-- The last hour: a ring of low flames that runs along round the feet for a second
+					local gone = soft(span(u, 0.75, 1.15))
+					if gone >= 0.97 or hidden or not runs then
+						one.beam.Enabled = false
+					else
+						local turn = (i + 0.7 * roll(7, i)) / #crown * math.pi * 2
+						local way = V(math.cos(turn), 0, math.sin(turn))
+						local high = (1.3 + 1.5 * roll(8, i)) * keys(u, { 0, 0, 0.07, 1.7, 0.22, 1, 0.75, 0.9, 1.15, 0.3 }) * flicker(one, t, dt, jumps)
+						local sway = math.sin(t * 12 + one.phase)
+						local start = ground + way * (1 + 0.9 * out(u * 5)) + back * 0.5
+						local up = (UP + way * 0.45 + back * 0.75 + side * sway * 0.2).Unit
+						one.beam.FaceCamera = true
+						lay(one, start, start + up * high, way * 0.8 + UP, UP * 0.7 + back + side * sway * 0.5, 1.15 * (0.5 + 0.5 * math.min(1.6, high / 2)), 2, gone)
+						one.beam.Width0 *= 0.35
+					end
+					continue
+				end
 				local flat = i % 2 == 0
 				local gone = soft(span(u, if flat then 0.2 else 0.12, if flat then 0.62 else 0.4))
 				if not burst or gone >= 0.97 or hidden then
@@ -391,11 +420,13 @@ local function run(player: Player, from: number, till: number, pant: number)
 		local trunk = player.Character and (player.Character:FindFirstChild("UpperTorso") or player.Character:FindFirstChild("Torso")) :: BasePart?
 		local chest = if trunk then trunk.CFrame * CF(0, if trunk.Name == "Torso" then 0 else -0.4, 0) else at -- it bends forward, and the fire with it
 		local lean = 0.3 + 0.66 * math.min(1, speed / 17)
-		local reach = LONG * (0.82 + 0.13 * hour) * grows * (0.5 + 0.5 * math.min(1, speed / 15))
+		local reach = LONG * (0.72 + 0.24 * hour) * math.min(1.2, grows) * (0.5 + 0.5 * math.min(1, speed / 15))
 		local shown = not own and not hidden and t > -0.14 and loose < 0.55
-		local stream = (lagged * lean + UP * (1.24 - lean)).Unit -- it rises a little, so that it has a point from behind too
+		local stream = (lagged * lean + UP * (1.16 - lean)).Unit -- it rises a little, so that it has a point from behind too
 		local burns = if calm then hour elseif t >= third then 2 elseif t >= second then 1 else 0 -- from one picture to the next, or gold would turn grey on its way to blue
 		local heart = chest * HEART
+		local rises = side:Cross(stream).Unit -- across the fire, up or down
+		rises = if rises.Y < 0 then -rises else rises
 		for i, one in mane do
 			if not shown or (thin and i % 2 == 0) or (t < 0 and one.kind ~= "core") then
 				one.beam.Enabled = false
@@ -412,22 +443,25 @@ local function run(player: Player, from: number, till: number, pant: number)
 			else
 				local long = reach * one.long * flicker(one, t, dt, jumps)
 				local start = chest * one.home
-				local wave, lift = math.sin(t * 10.5 + one.phase), math.cos(t * 8.3 + one.phase * 1.7)
+				-- A wave runs from the root to the tip: the tip does later what the root does now, and both ends bend the same way, which is an S
+				local swing = t * (if calm then 2.6 else 9.5) + one.phase * 0.35
+				local wave, lift = math.sin(swing - 4.4), math.cos(swing * 0.83 - 4.4 + one.phase)
 				local off = start - heart
 				local share = math.min(1, one.long * 0.95)
 				-- All tips lean in towards one axis, so that it is a comet and never a fan or a wing
-				local tip = heart + stream * long + off * (1 - 0.8 * share) + (side * wave * 0.055 + UP * lift * 0.045) * long
+				local tip = heart + stream * long + off * (0.95 - 0.7 * share) + (rises * wave * 0.1 + side * lift * 0.05) * long
 				if tip.Y < ground.Y + 1.2 then
 					tip = V(tip.X, ground.Y + 1.2, tip.Z)
 				end
-				local wide = one.wide * (1 + 0.1 * burns) * math.clamp(0.2 + 0.85 * grows, 0.2, 1.25)
-				lay(one, start, tip, stream + off * 0.3 - side * wave * 0.18, stream - off * 0.14 + side * lift * 0.4 - UP * wave * 0.25, wide, burns, if one.kind == "dusk" then 0.5 else 0)
+				local wide = one.wide * (0.86 + 0.14 * burns) * math.clamp(0.2 + 0.85 * grows, 0.2, 1.25)
+				local bend = if calm then 0.3 else 0.72
+				lay(one, start, tip, stream + off * 0.16 + rises * math.cos(swing) * bend * 0.5 + side * lift * 0.15, stream - off * 0.1 + rises * (0.18 + math.cos(swing - 1.3) * bend * 1.3), wide, burns, if one.kind == "dusk" then 0.5 else 0)
 				if t >= tearAt and runs and grows > 0.5 and #torn > 0 and one.kind == "mane" and i % 5 == nthTear % 5 and speed > 6 then -- its tip tears off
 					tearAt = t + 0.07
 					nthTear = nthTear % #torn + 1
 					local new = tears[nthTear]
 					new.born, new.at, new.size = t, start:Lerp(tip, 0.8), 1.5 + 1.3 * roll(nthTear, t)
-					new.way = (stream + UP * 0.25 * lift + side * 0.25 * wave).Unit
+					new.way = (stream + rises * 0.25 * wave + side * 0.2 * lift).Unit
 				end
 				one.from, one.to = start, tip
 			end
@@ -441,7 +475,8 @@ local function run(player: Player, from: number, till: number, pant: number)
 			else
 				local u = age / 0.42
 				local from_ = tear.at + tear.way * 5 * age + UP * 3 * age
-				lay(one, from_, from_ + tear.way * tear.size * (1.5 - 0.7 * u), tear.way + UP * 0.4, tear.way - UP * 0.3, tear.size * 0.44 * (1 - 0.6 * u), burns, soft(span(u, 0.4, 1)))
+				lay(one, from_, from_ + tear.way * tear.size * (1.5 - 0.7 * u), tear.way + UP * 0.4, tear.way - UP * 0.3, tear.size * 0.55 * (1 - 0.6 * u), burns, soft(span(u, 0.4, 1)), false, "drop")
+				one.beam.Width0 = 0 -- a point at both ends
 			end
 		end
 
@@ -518,6 +553,34 @@ local function run(player: Player, from: number, till: number, pant: number)
 			else
 				local far = (2.3 + 0.5 * hour) * out(u * 2)
 				lay(one, kick.at + kick.way * far * soft(u) * 0.5, kick.at + kick.way * far + UP * 0.9 * u, back, kick.way + UP * 0.6, 1.1 * (1 - 0.5 * u), burns, soft(span(u, 0.45, 1)), false, "mane")
+			end
+		end
+
+		-- Low flames that dance on the fresh track, the highest at the heel. Each stays where it was lit
+		if runs and touches and speed > 5 and not own and not hidden and not calm then
+			walked += math.min(moved.Magnitude, GAP * #lows)
+			while walked >= GAP do
+				walked -= GAP
+				nthLow = nthLow % #lows + 1
+				local new = lit_[nthLow]
+				new.born, new.at, new.size = t, ground + back * walked + side * 1.1 * (roll(nthLow, t) - 0.5), 0.7 + 0.6 * roll(t, nthLow)
+			end
+		end
+		for i, one in lows do
+			local low_ = lit_[i]
+			local from_, age = low_.at, t - low_.born
+			if calm then -- nothing is lit and goes out: they glide along behind
+				from_, age = ground + back * (1.3 * i), if runs and speed > 5 then 0.1 else 9
+			end
+			local far = ((from_ - ground) * FLAT).Magnitude
+			local high = (3.1 + 0.4 * burns) * low_.size * (1 - math.min(1, far / 8.2)) ^ 0.75 * math.min(1, age / 0.05) * (1 - soft(span(age, 0.45, 0.8)))
+			if high < 0.12 or own or hidden or loose > 0.3 or far > 8.2 then
+				one.beam.Enabled = false
+			else
+				high *= flicker(one, t, dt, jumps)
+				local sway = math.sin(t * (if calm then 3 else 14) + one.phase)
+				lay(one, from_, from_ + (UP + back * 0.55 + side * sway * 0.16) * high, UP - back * 0.3, UP * 0.6 + back * 0.9 + side * sway * 0.4, 0.8 + 0.45 * high, burns, if loose > 0 then soft(loose / 0.3) else 0)
+				one.beam.Width0 *= 0.5 -- narrow at the ground, or it looks like a fist
 			end
 		end
 
