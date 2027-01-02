@@ -13,6 +13,7 @@ local Daily = require(ReplicatedStorage.Common.Daily)
 local Index = require(ReplicatedStorage.Common.Index)
 local Levels = require(ReplicatedStorage.Common.Levels)
 local Likes = require(ReplicatedStorage.Common.Likes)
+local Quests = require(ReplicatedStorage.Common.Quests)
 local Rows = require(ReplicatedStorage.Common.Rows)
 local Settings = require(ReplicatedStorage.Common.Settings)
 local Shop = require(ReplicatedStorage.Common.Shop)
@@ -90,7 +91,7 @@ end
 -- What was not shown to them yet. Screens clear it with Profile.seen.
 local function news(now: Shop.Profile): any
 	local fresh = if type(now.fresh) == "table" then table.clone(now.fresh) else { xp = now.xp or 0, money = 0 }
-	for _, list in { "entries", "items", "awards" } do
+	for _, list in { "entries", "items", "awards", "quests" } do
 		fresh[list] = if type(fresh[list]) == "table" then table.clone(fresh[list]) else {}
 	end
 	now.fresh = fresh
@@ -267,6 +268,9 @@ local function career(now: Shop.Profile, one: any, runId: string)
 	end
 	climb(now, xp)
 	learn(now, if type(one.index) == "table" then one.index else {}, false)
+	for _, id in Quests.count(now.quests, one, stats, now.index) do -- last: some count what was learned just now
+		table.insert(news(now).quests, id)
+	end
 	if type(one.clock) == "table" then
 		spend(now, TimeCard.clean(now.clock), runId, one.clock)
 	end
@@ -282,6 +286,19 @@ function Profile.practice(userId: number, level: number): Shop.Profile
 			return false
 		end
 		climb(now, missing)
+		return true
+	end)
+end
+
+-- Studio only: so far with a quest, in the unit of its card.
+function Profile.practiceQuest(userId: number, id: string, count: number): Shop.Profile
+	assert(Vault.IsStandIn, "only for practice")
+	return change(userId, function(now)
+		local row = Quests.Rows[id]
+		if not row or count <= 0 then
+			return false
+		end
+		now.quests[id] = math.min(count, row.need) * (row.per or 1)
 		return true
 	end)
 end

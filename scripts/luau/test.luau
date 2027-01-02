@@ -1206,6 +1206,12 @@ end)
 later("gear", function(test) -- active items and abilities: catalogue, buying, what comes along, old profiles, and the rules of using them
 	return test(theatre, load("src/common/shared/Shop.luau"), load("src/common/shared/Gear.luau"), load("src/common/shared/Ladder.luau"), load(`{RUN}/GearRules.luau`), load(`{SERVER}/Creatures/Giant.luau`))
 end)
+later("quests", function(test) -- what opens the strong ones: the list, the shop, counting in a run, and saving it once
+	return test(theatre, load("src/common/shared/Shop.luau"), load("src/common/shared/Gear.luau"), load("src/common/shared/Quests.luau"), load("src/common/shared/Ladder.luau"), load(`{SERVER}/Tally.luau`))
+end)
+SUITES["gear-finds"] = function() -- the single copies that lie on the maps: how often, who may take one, one use, coming back, a lost server
+	return load("tests/gear-finds.luau")(theatre, node("src/shared"), load("tests/pen-service.luau"))
+end
 later("looks", function(test) -- what the shop sells to look good, by level, and footprints and confetti on the pretend client
 	return test(theatre, load("src/common/shared/Shop.luau"), load("src/common/shared/Ladder.luau"), load("src/common/shared/Levels.luau"), load("src/common/shared/Flair.luau"))
 end)

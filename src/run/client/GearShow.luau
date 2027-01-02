@@ -87,6 +87,7 @@ Hits.Sound, Lift.Sound, Lunch.Sound, Shake.Sound, Shock.Sound, Space.Sound = sou
 -- What lies in the hand for a moment. Everybody sees it, in the first person it lies in your own hand. Plain for as long as the model is not
 -- there ---------------------------------------------------------------------------------------------------------------------------------
 local MODELS = { BubbleWrap = "GearWrapRoll", DeskFan = "GearFanHand", EmergencySlide = "GearSlideCase", GlueBottle = "GearGlueBottle", GrapplingStapler = "GearStapler", InflatableBoss = "GearBossPack", LetterOpener = "GearOpenerBlade", LunchBreak = "GearLunchWatch", LunchSandwich = "GearLunchSandwich", Overtime = "GearCard", PaperStorm = "GearPaperStack", RevolvingDoors = "GearDoorsPack", StaffEntrance = "GearStaffHandle", Stamp = "GearStampHand", StickyNote = "GearNotePad", SwapShift = "GearSwapCards" } :: { [string]: string }
+GearShow.Models = MODELS -- also for the copies that lie around, see GearFindController
 local TURNED = { -- a blade goes on where the arm ends, and a watch looks at whoever holds it
 	LetterOpener = CFrame.new(0, -0.5, 0) * CFrame.Angles(-math.pi / 2, 0, 0), LunchBreak = CFrame.new(0, -0.5, -0.5) * CFrame.Angles(0, math.pi, 0),
 } :: { [string]: CFrame }

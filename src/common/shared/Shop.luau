@@ -8,6 +8,7 @@ local RunService = game:GetService("RunService") :: any
 local Gear = require(script.Parent.Gear)
 local Ladder = require(script.Parent.Ladder)
 local Passes = require(script.Parent.Passes)
+local Quests = require(script.Parent.Quests)
 local Rows = require(script.Parent.Rows)
 
 export type Item = {
@@ -22,6 +23,7 @@ export type Item = {
 	needs: { stat: string, at: number }?, -- a record that has to be reached first
 	rarity: string?, -- items and abilities, see Gear.Rarity
 	level: number?, -- from this level on. What somebody owns already stays theirs
+	quest: Quests.Row?, -- what opens it as well, or alone when it has no level. Done, it takes the place of every level of this thing
 	better: { number }?, -- the level each further step of price asks for
 	pass: string?, -- free for as long as somebody has this pass
 	earned: string?, -- never for sale: it comes with a level ("Level"), with the index ("Index") or with the time clock ("Clock"). Show it only to those who own it.
@@ -64,6 +66,7 @@ export type Profile = {
 	awards: { [string]: number }, -- how often they got each of them
 	best: { k: string, v: number, m: { string }? }?, -- the best thing they picked up first that came home
 	daily: { [string]: number }, -- see Daily
+	quests: { [string]: number }, -- how far they are with each of them, see Quests
 	fresh: any?, -- what they have not been shown yet
 	tutorial: { [string]: any },
 	[string]: any,
@@ -132,16 +135,17 @@ local function active(): { Item }
 			local price, words, better = {}, {}, {}
 			for i, grade in row.grades do
 				price[i], words[i] = grade.price, grade.words
-				if i > 1 then
+				if i > 1 and grade.level then
 					better[i - 1] = grade.level
 				end
 			end
-			table.insert(list, { id = row.id, section = if row.kind == "Item" then "Items" else "Abilities", name = row.name, text = row.text, price = price, levels = words, color = row.color, rarity = row.rarity, level = row.grades[1].level, better = better })
+			table.insert(list, { id = row.id, section = if row.kind == "Item" then "Items" else "Abilities", name = row.name, text = row.text, price = price, levels = words, color = row.color, rarity = row.rarity, level = row.grades[1].level, quest = Quests.Rows[row.id], better = if #better > 0 then better else nil })
 			Shop.Waiting[row.id] = if row.ready then nil else true
 		end
 	end
-	table.sort(list, function(a, b)
-		return a.level < b.level
+	table.sort(list, function(a, b) -- what has only a quest stands at the end, the dearest last
+		local x, y = a.level or math.huge, b.level or math.huge
+		return if x == y then a.price[1] < b.price[1] else x < y
 	end)
 	return list
 end
@@ -359,7 +363,7 @@ function Shop.fill(old: any): Profile
 	now.xp = tonumber(now.xp)
 	now.best = if type(now.best) == "table" and type(now.best.k) == "string" and type(now.best.v) == "number" then now.best else nil
 	now.fresh = if type(now.fresh) == "table" then now.fresh else nil
-	for _, key in { "owned", "equipped", "supplies", "settings", "stats", "posted", "receipts", "index", "awards", "daily", "tutorial", "clock", "marks", "excuses", "story" } do
+	for _, key in { "owned", "equipped", "supplies", "settings", "stats", "posted", "receipts", "index", "awards", "daily", "tutorial", "clock", "marks", "excuses", "story", "quests" } do
 		now[key] = if type(now[key]) == "table" then table.clone(now[key]) else {}
 	end
 	if type(now.kit) ~= "table" then -- from before the slots: the first things of their bag
@@ -428,8 +432,16 @@ function Shop.level(seen: Seen): number
 	return tonumber(seen.level) or Ladder.level(tonumber(seen.xp) or 0)
 end
 
+-- Has its quest been done? Then no step of this thing asks for a level any more.
+function Shop.quested(seen: Seen, item: Item): boolean
+	return item.quest ~= nil and Quests.done(seen.quests, item.id)
+end
+
 -- The level that the next step of this thing asks for. 1 when it asks for none.
-function Shop.from(item: Item, have: number): number
+function Shop.from(item: Item, have: number, seen: Seen?): number
+	if seen and Shop.quested(seen, item) then
+		return 1
+	end
 	return (if have > 0 then item.better and item.better[have] else item.level) or 1
 end
 
@@ -438,7 +450,7 @@ function Shop.ahead(seen: Seen, most: number): { { item: Item, level: number } }
 	local list, mine = {}, Shop.level(seen)
 	for _, item in Shop.List do
 		local have = Shop.has(seen, item.id)
-		local at = Shop.from(item, have)
+		local at = Shop.from(item, have, seen)
 		if at > mine and Shop.next(seen, item.id) and not Shop.Waiting[item.id] and not item.earned and not item.pass then
 			table.insert(list, { item = item, level = at, order = #list })
 		end
@@ -469,8 +481,10 @@ function Shop.refuse(seen: Seen, purse: number, id: any, have: any): string?
 		return "Full"
 	elseif not price then
 		return "Owned"
-	elseif Shop.level(seen) < Shop.from(item, count) then
+	elseif Shop.level(seen) < Shop.from(item, count, seen) then
 		return "Level"
+	elseif item.quest and not item.level and count < 1 and not Shop.quested(seen, item) then
+		return "Quest"
 	elseif item.needs and ((seen.stats :: any)[item.needs.stat] or 0) < item.needs.at then
 		return "Locked"
 	elseif purse < price then

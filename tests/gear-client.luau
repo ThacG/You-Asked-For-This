@@ -1347,7 +1347,13 @@ return function(theatre: any, Shop: any): string
 		end, cell = none }
 	end })
 	local main: any
-	stage.stand("src/lobby/client/Kit.luau", setmetatable({ CUT = thing(), Own = {}, size = function()
+	local listen: any = nil -- hears every word that is written on a page
+	stage.stand("src/lobby/client/Kit.luau", setmetatable({ text = function(_, words)
+		if listen then
+			listen(tostring(words))
+		end
+		return thing()
+	end, CUT = thing(), Own = {}, size = function()
 		return 14
 	end, money = tostring, tabs = function()
 		return { set = none, step = none, keys = {} }
@@ -1396,6 +1402,25 @@ return function(theatre: any, Shop: any): string
 	check("the shop says from which level", buy.on == false and string.find(buy.words, "LEVEL 10") ~= nil)
 	shop.pick("Gear", "Overtime")
 	check("an improvement too", buy.on == false and string.find(buy.words, "LEVEL 11") ~= nil)
+	local heard: { string } = {}
+	local function read(id: string, quests: any?): string
+		table.clear(heard)
+		shop.pick("Gear", id)
+		local now = table.clone(seen)
+		now.quests = quests
+		shop.draw(now)
+		return table.concat(heard, " | ")
+	end
+	listen = function(words)
+		table.insert(heard, words)
+	end
+	local card = read("LunchBreak", { LunchBreak = 1 })
+	check("a card with a quest shows how far somebody is", buy.on == false and buy.words == "QUEST FIRST" and string.find(card, "1 OF 3") ~= nil)
+	card = read("InflatableBoss", { InflatableBoss = 4 })
+	check("one with a level shows both ways", buy.on == false and string.find(buy.words, "LEVEL 18") ~= nil and string.find(card, "4 OF 10") ~= nil)
+	read("InflatableBoss", { InflatableBoss = 10 })
+	check("and with the quest done the level is gone", buy.on == true and string.find(buy.words, "BUY") ~= nil)
+	listen = nil
 	shop.pick("Style")
 	check("a long page is sorted by kind, with a tab for each", keys.ToTRAILS ~= nil and keys.ToFOOTPRINTS ~= nil and keys.ToTITLES ~= nil and keys.ToFLOORS == nil)
 	shop.pick("Office")

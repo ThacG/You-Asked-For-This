@@ -14,6 +14,7 @@ export type Record = {
 	goods: Goods?, -- goes with pay
 	crashGoods: Goods?, -- goes with ifCrashed
 	tally: any?, -- what everybody did so far, see Tally in the run
+	gear: any?, -- uses that count for the whole run, and the copies they found, see GearService.Save
 	career: { [string]: any }?, -- what the profiles get, by user ID as text. Goes with pay.
 	crashCareer: { [string]: any }?, -- goes with ifCrashed
 	server: string?, -- the private server it is played on, when that is not the one with its own ID: the crew went for another run there

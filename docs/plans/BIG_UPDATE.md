@@ -172,11 +172,11 @@ Everything here works in a run, on monsters, loot, the map and colleagues. Frien
 | 30 | Revolving doors | Two doors for two walls. In through one, out of the other, monsters too |
 | 12 | Triple espresso (anime) | Built. 15 seconds of endless breath and 30% more speed, then a crash: slow and yawning for 6 seconds |
 | 36 | Staff entrance (anime) | Built. A door falls down in front of you and opens beside the capsule, for 10 to 14 seconds, for everybody |
-| 48 | Immortality clause (anime) | Built. Signs itself when you go down: you are up again at once and stronger for 30 seconds. Once in a run |
+| Quest | Immortality clause (anime) | Built. Signs itself when you go down: you are up again at once and stronger for 30 seconds. Once in a run |
 | Quest | Notice of termination (anime, Mythic) | Built. Write the name of a kind of monster on the form. 40 seconds later one of them packs its box and goes home for good. Big ones are immune. Once in a run |
 | 40 | Company magnet | Built. Pulls loot from the whole room, and every robot and suit of armour with it |
 | 20 | Letter opener of legend (anime) | A glowing blade for one swing: a crescent of light flies through the room, cuts walls and throws everything in its way |
-| 45 | Forbidden stapler scroll (anime) | Built. Unroll it, it signs itself on the floor, and staples as large as doors nail down the shadow of every monster around |
+| Quest | Forbidden stapler scroll (anime) | Built. Unroll it, it signs itself on the floor, and staples as large as doors nail down the shadow of every monster around |
 
 | Level | Ability | What it does |
 | --- | --- | --- |
@@ -188,14 +188,14 @@ Everything here works in a run, on monsters, loot, the map and colleagues. Frien
 | 28 | Fire drill | Built. Bells and sprinklers. Every monster around leaves the building, and the floor is wet |
 | 36 | Ctrl+Z | Built. You are back where you were five to eight seconds ago, with the health you had then |
 | 32 | Hundred-hit shift (anime) | Built. You blink from monster to monster with afterimages, and all the hits land at once at the end |
-| 42 | Final deadline (anime) | Built. Charge a ball of crumpled forms between your hands, the longer the bigger, and let go: a beam that goes through walls, at the best grade through the whole map |
-| 46 | Lunch break (anime) | Wished for by Thac. Time stands still within 45 studs for 4 to 6 seconds, everything turns steel blue and ivory, and only you move |
+| Quest | Final deadline (anime) | Built. Charge a ball of crumpled forms between your hands, the longer the bigger, and let go: a beam that goes through walls, at the best grade through the whole map |
+| Quest | Lunch break (anime) | Wished for by Thac. Time stands still within 45 studs for 4 to 6 seconds, everything turns steel blue and ivory, and only you move |
 | 26 | Personal space (anime) | A shove in all directions. Everything around you flies away, colleagues too |
 | 34 | Sticky note (anime) | Built. Stick up to three notes on walls, loot or colleagues, and be there in a blink |
 | 38 | Firm handshake (anime) | One punch. It blows a tunnel of wind through the whole street |
 | 44 | Out of office (anime) | You are not really there: through walls and through monsters. One thing can be filed away and taken out again later |
-| 48 | Conflict of interest (anime) | Orange power in one hand and blue in the other are pressed together. What the violet ball touches is gone, expensive loot too |
-| 50 | Promotion | Built. For eight seconds you are a giant. Walls break, and you can push a kaiju |
+| Quest | Conflict of interest (anime) | Orange power in one hand and blue in the other are pressed together. What the violet ball touches is gone, expensive loot too |
+| Quest | Promotion | Built. For eight seconds you are a giant. Walls break, and you can push a kaiju |
 
 **They act on loot, props and the map as monsters do (Thac, 2 January 2027)**
 
@@ -341,7 +341,17 @@ Counted for a whole run: only Immortality clause and Notice of termination, once
 - **Index (Thac, 2 January 2027: everything new is in it):** items and abilities get a page of their own, filled by owning, finding or using one. Places and problems that clash (point 29) get entries too, once seen. Places, monsters, catches, objectives, problems, secrets and strange pairs are in it already, new ones come by themselves.
 - The server counts uses, finds and quests. Coming back into a run does not fill them up again.
 
-Order: limits, rarity and the page of the index are done. Next quests, then finds.
+**Quests, built on 2 January 2027:** 21 of them, one for each thing from Rare up, in [Quests.luau](../../src/common/shared/Quests.luau) and the [game rules](../GAME_RULES.md#quests). Tested without Studio, **not seen in Studio yet**: the card with its bar, the veil over cards and the line in the memo. To look at them there, set the Workspace attribute DevQuests, such as `LunchBreak:2,Promotion:12`.
+
+- A Mythic thing costs its money after the quest, like a Legendary one. The table above only names the quest, so Thac may make the first grade a present.
+- Whoever owns something already can improve it without its quest.
+
+**Finds, built on 2 January 2027:** one copy in three of four contracts, a Legendary in about one of fifteen, never a Mythic, see [found copies](../GAME_RULES.md#found-copies). GearFinds has the rules, GearFindService lays it down, GearService lends it out, GearFindController draws it. Tested without Studio, **not seen in Studio yet**: where it lies, the model or the card with its light, the button and the slip. To look at one, set the Workspace attribute DevGearFind to its id, such as `LunchBreak`, or `Off`.
+
+- They lie on the floor in the far part of a map. **Lockers are open**: none lies in one yet.
+- A find has no sound of its own yet.
+
+Order: limits, rarity, the page of the index, quests and finds are done. All of it still has to be seen in Studio.
 
 ## Ideas, waiting for Thac's choice
 

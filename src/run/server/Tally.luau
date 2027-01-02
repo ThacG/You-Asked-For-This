@@ -11,6 +11,7 @@ local Index = require(ReplicatedStorage.Common.Index)
 local Items = require(ReplicatedStorage.Common.Items)
 local Levels = require(ReplicatedStorage.Common.Levels)
 local Mutations = require(ReplicatedStorage.Common.Mutations)
+local Quests = require(ReplicatedStorage.Common.Quests)
 local Rows = require(ReplicatedStorage.Common.Rows)
 
 export type Thing = { k: string, v: number, m: { string }? }
@@ -233,6 +234,8 @@ local tracks: { [string]: Look } = {}
 local cameIn: { [string]: number } = {} -- when each of them last came back in, in looks since the doors opened
 local looked, anybody = 0, false -- anybody: somebody has gone out
 local atDoors: { [string]: number } = {} -- what the whole crew had counted by then
+-- For the quests: what each of them had counted when the doors opened, how long they are out there right now, and when they came home.
+local began: { [string]: { [string]: number } }, trip: { [string]: number }, homeAt: { [string]: { looked: number, left: number } }, low: { [string]: boolean? } = {}, {}, {}, {}
 
 local function together(): { [string]: number }
 	local sum = {}
@@ -246,6 +249,10 @@ end
 
 function Tally.doors() -- they open for a new contract
 	tracks, cameIn, looked, anybody, atDoors = {}, {}, 0, false, together()
+	began, trip, homeAt, low = {}, {}, {}, {}
+	for key, one in state.people do
+		began[key] = table.clone(one.n)
+	end
 end
 
 -- How much the whole crew has counted of something in this contract.
@@ -255,8 +262,10 @@ end
 
 local JUMP, NEAR, FAR = 40, 30, 90 -- studs: a larger step is a teleport. Colleagues closer than NEAR are company, further than FAR is alone.
 
-function Tally.watch(looks: { [string]: Look }, dt: number)
+-- left: seconds on the clock.
+function Tally.watch(looks: { [string]: Look }, dt: number, left: number?)
 	looked += 1
+	local alone = next(looks) ~= nil and next(looks, next(looks)) == nil
 	for key, look in looks do
 		Tally.add(key, "Time", dt)
 		local before = tracks[key]
@@ -266,11 +275,25 @@ function Tally.watch(looks: { [string]: Look }, dt: number)
 				Tally.add(key, "Walk", step)
 			end
 			Tally.add(key, "Still", if step < 0.3 * dt and not look.inside then dt else 0)
+			Tally.add(key, "QOut", if step >= 0.3 * dt and step < JUMP and not look.inside then dt else 0)
 			Tally.add(key, "Jump", if look.air and not before.air and look.y > before.y then 1 else 0)
 			Tally.add(key, "Hurt", before.health - look.health)
 		end
 		if look.inside and before and not before.inside then
 			cameIn[key] = looked
+			if (trip[key] or 0) >= Quests.Trip then
+				homeAt[key] = { looked = looked, left = left or math.huge }
+			end
+		end
+		trip[key] = if look.inside then 0 else (trip[key] or 0) + dt
+		if trip[key] >= Quests.Trip then
+			homeAt[key] = nil
+		end
+		if low[key] and look.health >= Quests.Well then
+			low[key] = nil
+			Tally.add(key, "QBack")
+		elseif alone and look.health > 0 and look.health <= Quests.Low then
+			low[key] = true
 		end
 		Tally.add(key, "Aboard", if look.inside then dt else 0)
 		Tally.add(key, "Heavy", if look.heavy then dt else 0)
@@ -296,7 +319,7 @@ function Tally.watch(looks: { [string]: Look }, dt: number)
 	end
 	for key in tracks do
 		if not looks[key] then -- down: the next step starts from the new place
-			tracks[key] = nil
+			tracks[key], trip[key], homeAt[key], low[key] = nil, nil, nil, nil
 		end
 	end
 end
@@ -312,6 +335,34 @@ function Tally.broke(x: number, z: number)
 	end
 	if who then
 		Tally.add(who, "Break")
+	end
+end
+
+-- A contract is done, and these are still on the crew. What their quests want to know about it, see Quests. It counts only for whoever
+-- was out there on their feet and came home on them.
+function Tally.feats(everybody: { any }, sheet: any)
+	local last = 0
+	for _, at in homeAt do
+		last = math.max(last, at.looked)
+	end
+	for _, who in everybody do
+		local key = id(who)
+		local at, track, n, before = homeAt[key], tracks[key], person(who).n, began[key] or {}
+		local function since(what: string): number
+			return (n[what] or 0) - (before[what] or 0)
+		end
+		if not at or not track or not track.inside or since("QOut") < Quests.Work then
+			continue
+		end
+		for what, yes in {
+			QHome = true, QLast = at.looked == last, QEarly = at.left >= Quests.Early and at.left < math.huge, QLate = at.left < Quests.Late,
+			QClean = since("Hurt") <= 0 and since("Down") <= 0, QSore = since("Hurt") >= Quests.Sore, QBoth = since("Job") > 0,
+			QDeep = (sheet.depth or 1) >= Quests.Deep, QHard = (sheet.hard or 0) >= Quests.Hard, QTwo = #(sheet.twists or {}) >= Quests.Problems,
+		} do
+			if yes then
+				Tally.add(who, what)
+			end
+		end
 	end
 end
 

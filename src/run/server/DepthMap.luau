@@ -143,6 +143,28 @@ local function settle(s: any, p: any, deep: number?)
 	end
 end
 
+-- This free spot is taken from now on.
+local function claim(s: any, index: number, deep: number?): any
+	local p = table.remove(s.free, index)
+	s.used[p.room] = (s.used[p.room] or 0) + 1
+	settle(s, p, deep)
+	table.insert(s.taken, p)
+	return p
+end
+
+-- One of the free spots by how far they are to walk: 0 is the farthest, 1 the nearest.
+function DepthMap.far(s: any, where: number): any
+	local order = {}
+	for i, p in s.free do
+		order[i] = { i = i, walk = p.walk }
+	end
+	table.sort(order, function(a, b)
+		return if a.walk == b.walk then a.i < b.i else a.walk > b.walk
+	end)
+	local pick = order[math.min(#order, math.floor(where * #order) + 1)]
+	return if pick then claim(s, pick.i) else nil
+end
+
 -- deep: for what stands against a wall, see settle.
 function DepthMap.take(s: any, far: boolean?, deep: number?): any
 	local best, score = nil, -math.huge
@@ -158,11 +180,7 @@ function DepthMap.take(s: any, far: boolean?, deep: number?): any
 	if not best then
 		return nil
 	end
-	local p = table.remove(s.free, best)
-	s.used[p.room] = (s.used[p.room] or 0) + 1
-	settle(s, p, deep)
-	table.insert(s.taken, p)
-	return p
+	return claim(s, best, deep)
 end
 
 -- Nothing new within so many studs of these.

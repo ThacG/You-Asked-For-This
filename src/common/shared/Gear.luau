@@ -1,13 +1,14 @@
 --!strict
 -- Active items and abilities: all thirty of them, with every number somebody might want to change. The plan is section 18 of
--- docs/plans/BIG_UPDATE.md. Bought once with game money and then owned, each can be improved twice. Never for Robux.
+-- docs/plans/BIG_UPDATE.md. What opens them is a level, a quest or either of them, see Quests. Bought once with game money and then owned, each can be improved twice. Never for Robux.
 -- An item has uses, which are full again in the next contract, an ability has a waiting time. A strong ability has uses as well, and only
 -- what is stronger than everything else has run: so many in a whole run. How rare something is says nothing about that (Thac, 2 January 2027).
 -- Two items and one ability come along, a
 -- second ability from level 20, see Shop.Fits. Shop sells them, src/run/server/Gears says what they do.
 -- ready: it works, and everybody can see it. All others are only shown in Studio, as coming soon.
 export type Grade = {
-	price: number, level: number, -- of this grade: 1 is the thing itself, 2 and 3 are its improvements
+	price: number, -- of this grade: 1 is the thing itself, 2 and 3 are its improvements
+	level: number?, -- from which level on. Legendary and Mythic things have none, their first grade has a quest instead, see Quests
 	words: string, -- what this grade does, on one line
 	uses: number?, -- for each contract
 	run: number?, -- for the whole run
@@ -110,9 +111,9 @@ Gear.List = {
 	}),
 	-- begins: seconds until the staples come. radius: how far. hold: seconds a small monster is nailed down by its shadow, large ones half of that. staples: those that hold nobody
 	item("StaplerScroll", "Forbidden stapler scroll", "Giant staples nail every shadow near you to the floor.", "FF7A1A", {
-		{ price = 11000, level = 45, uses = 1, wait = 6, words = "1 scroll, holds 6 seconds", begins = 1.4, radius = 24, hold = 6, staples = 9 },
-		{ price = 22000, level = 53, uses = 2, wait = 6, words = "2 scrolls, holds 6 seconds", begins = 1.4, radius = 24, hold = 6, staples = 9 },
-		{ price = 44000, level = 65, uses = 2, wait = 6, words = "2 scrolls, wider, 7 seconds", begins = 1.4, radius = 32, hold = 7, staples = 13 },
+		{ price = 11000, uses = 1, wait = 6, words = "1 scroll, holds 6 seconds", begins = 1.4, radius = 24, hold = 6, staples = 9 },
+		{ price = 22000, uses = 2, wait = 6, words = "2 scrolls, holds 6 seconds", begins = 1.4, radius = 24, hold = 6, staples = 9 },
+		{ price = 44000, uses = 2, wait = 6, words = "2 scrolls, wider, 7 seconds", begins = 1.4, radius = 32, hold = 7, staples = 13 },
 	}),
 	-- begins: seconds until the cup is empty. lasts, pants: seconds of running and of yawning. fast, slow: what that does to every speed
 	item("TripleEspresso", "Triple espresso", "Fast and never out of breath. Then you yawn.", "C8741E", {
@@ -128,15 +129,15 @@ Gear.List = {
 	}),
 	-- works by itself. begins: seconds everything stands still. lasts: of the wings. radius: who stumbles back
 	item("ImmortalityClause", "Immortality clause", "Small print. When you go down, it puts you back up.", "FF8A1E", {
-		{ price = 14000, level = 48, uses = 1, run = 1, words = "20 seconds of wings", begins = 1, lasts = 20, pants = 0, fast = 1.2, slow = 1, radius = 12 },
-		{ price = 28000, level = 56, uses = 1, run = 1, words = "25 seconds of wings", begins = 1, lasts = 25, pants = 0, fast = 1.2, slow = 1, radius = 12 },
-		{ price = 56000, level = 68, uses = 1, run = 1, words = "30 seconds of wings", begins = 1, lasts = 30, pants = 0, fast = 1.2, slow = 1, radius = 12 },
+		{ price = 14000, uses = 1, run = 1, words = "20 seconds of wings", begins = 1, lasts = 20, pants = 0, fast = 1.2, slow = 1, radius = 12 },
+		{ price = 28000, uses = 1, run = 1, words = "25 seconds of wings", begins = 1, lasts = 25, pants = 0, fast = 1.2, slow = 1, radius = 12 },
+		{ price = 56000, uses = 1, run = 1, words = "30 seconds of wings", begins = 1, lasts = 30, pants = 0, fast = 1.2, slow = 1, radius = 12 },
 	}),
 	-- lasts: seconds from the signature until somebody packs. form: seconds to write a name. pause: of those, from the end of the clock until it walks
 	item("Termination", "Notice of termination", "Write a name on it. Soon after, somebody packs their desk.", "9A72FF", {
-		{ price = 16000, level = 50, uses = 1, run = 1, words = "1 letter in a run, 40 seconds", lasts = 40, form = 15, pause = 3 },
-		{ price = 32000, level = 58, uses = 1, run = 1, words = "It takes 34 seconds", lasts = 34, form = 15, pause = 3 },
-		{ price = 64000, level = 70, uses = 1, run = 1, words = "It takes 28 seconds", lasts = 28, form = 15, pause = 3 },
+		{ price = 16000, uses = 1, run = 1, words = "1 letter in a run, 40 seconds", lasts = 40, form = 15, pause = 3 },
+		{ price = 32000, uses = 1, run = 1, words = "It takes 34 seconds", lasts = 34, form = 15, pause = 3 },
+		{ price = 64000, uses = 1, run = 1, words = "It takes 28 seconds", lasts = 28, form = 15, pause = 3 },
 	}),
 
 	-- begins: seconds from the press until it starts. lasts, pants: seconds of running and of catching breath. fast, slow: what that does to every speed
@@ -207,9 +208,9 @@ Gear.List = {
 	}),
 	-- steps: seconds of charging until each of the three sizes. width, throws: studs for each of them. giant: as above
 	ability("FinalDeadline", "Final deadline", "Hold it, let go, and mind the wall.", "FF8A3C", {
-		{ price = 10000, level = 42, wait = 100, uses = 2, words = "40 studs", range = 40, steps = { 0.6, 1.5, 2.5 }, width = { 4, 7, 10 }, throws = { 18, 26, 34 }, daze = 5, giant = 2.5 },
-		{ price = 20000, level = 50, wait = 90, uses = 2, words = "60 studs", range = 60, steps = { 0.6, 1.5, 2.5 }, width = { 4, 7, 10 }, throws = { 18, 26, 34 }, daze = 5, giant = 2.5 },
-		{ price = 40000, level = 62, wait = 80, uses = 3, words = "The whole map", range = 400, steps = { 0.6, 1.5, 2.5 }, width = { 4, 7, 10 }, throws = { 18, 26, 34 }, daze = 6, giant = 3 },
+		{ price = 10000, wait = 100, uses = 2, words = "40 studs", range = 40, steps = { 0.6, 1.5, 2.5 }, width = { 4, 7, 10 }, throws = { 18, 26, 34 }, daze = 5, giant = 2.5 },
+		{ price = 20000, wait = 90, uses = 2, words = "60 studs", range = 60, steps = { 0.6, 1.5, 2.5 }, width = { 4, 7, 10 }, throws = { 18, 26, 34 }, daze = 5, giant = 2.5 },
+		{ price = 40000, wait = 80, uses = 3, words = "The whole map", range = 400, steps = { 0.6, 1.5, 2.5 }, width = { 4, 7, 10 }, throws = { 18, 26, 34 }, daze = 6, giant = 3 },
 	}),
 	-- lasts: seconds somebody is only light. range: from how far away one light thing comes along into the drawer
 	ability("OutOfOffice", "Out of office", "Nothing can touch you. You cannot touch anything either.", "2A8CFF", {
@@ -218,21 +219,21 @@ Gear.List = {
 		{ price = 46000, level = 64, wait = 70, words = "6 seconds, through walls", begins = 0.6, lasts = 6, range = 30 },
 	}),
 	ability("LunchBreak", "Lunch break", "Stop time within 32 studs. Shove somebody while they wait.", "E6B859", {
-		{ price = 12500, level = 46, wait = 110, uses = 2, words = "4 seconds, twice", range = 32, begins = 1.5, lasts = 4 },
-		{ price = 25000, level = 52, wait = 100, uses = 2, words = "5 seconds, twice", range = 32, begins = 1.5, lasts = 5 },
-		{ price = 50000, level = 58, wait = 90, uses = 3, words = "6 seconds, three times", range = 32, begins = 1.5, lasts = 6 },
+		{ price = 12500, wait = 110, uses = 2, words = "4 seconds, twice", range = 32, begins = 1.5, lasts = 4 },
+		{ price = 25000, wait = 100, uses = 2, words = "5 seconds, twice", range = 32, begins = 1.5, lasts = 5 },
+		{ price = 50000, wait = 90, uses = 3, words = "6 seconds, three times", range = 32, begins = 1.5, lasts = 6 },
 	}),
 	-- begins: seconds until the ball rolls, still: from when on somebody stands, free: how long after that. lasts: seconds a monster is gone. giant: as above
 	ability("ConflictOfInterest", "Conflict of interest", "Approved and declined at once. What it touches is gone.", "A03CFF", {
-		{ price = 14000, level = 48, wait = 130, uses = 2, words = "9 studs wide", begins = 1.9, still = 1.4, free = 1.15, width = 9, range = 90, speed = 40, lasts = 20, giant = 6 },
-		{ price = 28000, level = 56, wait = 120, uses = 2, words = "11 studs wide", begins = 1.9, still = 1.4, free = 1.15, width = 11, range = 90, speed = 40, lasts = 20, giant = 6 },
-		{ price = 56000, level = 68, wait = 110, uses = 3, words = "13 studs wide, three times", begins = 1.9, still = 1.4, free = 1.15, width = 13, range = 90, speed = 40, lasts = 20, giant = 6 },
+		{ price = 14000, wait = 130, uses = 2, words = "9 studs wide", begins = 1.9, still = 1.4, free = 1.15, width = 9, range = 90, speed = 40, lasts = 20, giant = 6 },
+		{ price = 28000, wait = 120, uses = 2, words = "11 studs wide", begins = 1.9, still = 1.4, free = 1.15, width = 11, range = 90, speed = 40, lasts = 20, giant = 6 },
+		{ price = 56000, wait = 110, uses = 3, words = "13 studs wide, three times", begins = 1.9, still = 1.4, free = 1.15, width = 13, range = 90, speed = 40, lasts = 20, giant = 6 },
 	}),
 	-- size: how many times as tall, as far as the roof allows. stride: studs from one step to the next, for somebody of normal size
 	ability("Promotion", "Promotion", "For a few seconds you are the big one.", "D9A441", {
-		{ price = 15000, level = 50, wait = 120, uses = 1, words = "8 seconds", begins = 1, lasts = 8, shrink = 1.5, size = 6, stride = 2.8, flat = 3 },
-		{ price = 30000, level = 58, wait = 110, uses = 2, words = "9 seconds, twice", begins = 1, lasts = 9, shrink = 1.5, size = 6, stride = 2.8, flat = 3 },
-		{ price = 60000, level = 70, wait = 100, uses = 2, words = "10 seconds, twice", begins = 1, lasts = 10, shrink = 1.5, size = 6, stride = 2.8, flat = 3 },
+		{ price = 15000, wait = 120, uses = 1, words = "8 seconds", begins = 1, lasts = 8, shrink = 1.5, size = 6, stride = 2.8, flat = 3 },
+		{ price = 30000, wait = 110, uses = 2, words = "9 seconds, twice", begins = 1, lasts = 9, shrink = 1.5, size = 6, stride = 2.8, flat = 3 },
+		{ price = 60000, wait = 100, uses = 2, words = "10 seconds, twice", begins = 1, lasts = 10, shrink = 1.5, size = 6, stride = 2.8, flat = 3 },
 	}),
 } :: { Row }
 

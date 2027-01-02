@@ -221,7 +221,7 @@ Two stores, one key per player (`User_<id>`), so Roblox can delete a player's da
 - Every change reads the newest state and writes it in one step (UpdateAsync). Lobby and run can take turns in any order. Nothing is kept in memory and written back later, except settings, which are written after 4 seconds, on leaving and before a teleport.
 - A purchase carries a ticket. If Roblox saved it but the answer got lost, the next try sees the ticket and does not charge again.
 - Statistics carry the run ID as a receipt, like the pay.
-- Studio uses memory only. The Workspace attributes `DevCoins` (number), `DevLevel` (1 to 100, lifts whoever arrives to this level with all its rewards) and `DevPasses` ("All" or a list like "NightShift,GoldBadge") help with testing there.
+- Studio uses memory only. The Workspace attributes `DevCoins` (number), `DevLevel` (1 to 100, lifts whoever arrives to this level with all its rewards), `DevQuests` (such as `LunchBreak:2,Promotion:12`, how far they are) and `DevPasses` ("All" or a list like "NightShift,GoldBadge") help with testing there.
 
 ## What has to be connected
 

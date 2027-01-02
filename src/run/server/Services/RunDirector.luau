@@ -158,7 +158,7 @@ local function save(status: string, waitUntil: number?)
 	end
 	local record: Records.Record = {
 		run = Run.save(current), items = safe, status = status, at = now, waitUntil = waitUntil, server = home, ifCrashed = ifCrashed, crashGoods = crashGoods,
-		tally = Tally.save(), crashCareer = crashed,
+		tally = Tally.save(), crashCareer = crashed, gear = GearService.Save(),
 	}
 	writes += 1
 	task.spawn(function()
@@ -577,6 +577,17 @@ local function report(current: Run.Run, result: string)
 	end
 end
 
+-- Everybody aboard but the one who plays the monster.
+local function workers(current: Run.Run): { number }
+	local list = {}
+	for _, id in Run.here(current) do
+		if not current.shift or current.shift.owner ~= id then
+			table.insert(list, id)
+		end
+	end
+	return list
+end
+
 -- The doors shut once, so nothing in here may keep the contract from being settled: whatever fails is left out.
 local function close(result: string)
 	local current = run :: Run.Run
@@ -599,6 +610,9 @@ local function close(result: string)
 		Tally.shut()
 		if not (free() and (current.sheet :: any).extra.idle) then -- idle: it is no work, so it counts for nobody
 			Tally.contract(here, Tally.plain(current.sheet), result == "won")
+			if result == "won" and not (current.sheet :: any).extra then -- neither the Extras nor the story
+				Tally.feats(workers(current), current.sheet)
+			end
 			local pair = PairService.Found()
 			for _, id in if pair then here else {} do
 				Tally.open(id, Index.strange(pair))
@@ -722,7 +736,7 @@ local function look(now: number)
 		end
 	end
 	if out then
-		Tally.watch(looks, dt)
+		Tally.watch(looks, dt, ContractService.Left(now))
 	end
 end
 
@@ -876,6 +890,9 @@ local function write(player: Player, raw: any)
 		if Run.write(current, id, words, clock()) then
 			Watcher.join(player, "FirstContractWritten")
 			WordService.Count(others)
+			for _ in words do
+				Tally.add(player, "QWord")
+			end
 		end
 	end
 end
@@ -971,7 +988,7 @@ local function onRequest(player: Player, action: any, first: any, second: any, t
 	end
 end
 
-local function board(new: Run.Run, items: { Ledger.Item }, tally: any)
+local function board(new: Run.Run, items: { Ledger.Item }, tally: any, gear: any)
 	why, holdUntil, met, score = nil, nil, {}, {}
 	if new.offers then new.notes.ballotSeed = new.seed end
 	Driver.bind(nil)
@@ -979,7 +996,7 @@ local function board(new: Run.Run, items: { Ledger.Item }, tally: any)
 	Tally.start(tally)
 	CarryService.Reset()
 	PenService.Reset()
-	GearService.Fresh()
+	GearService.Fresh(gear)
 	ContractService.Unload()
 	CapsuleService.Build(new.capsule)
 	StorageService.Use(Ledger.load(RunConfig, items))
@@ -1040,7 +1057,7 @@ local function resume(id: string): boolean
 	end
 	local saved = record.run
 	local new = if saved.fresh then Run.new(RunConfig, desk, id, saved.capsule, saved.crew, saved.seed, clock(), if Daily.open(saved.daily, clock()) then saved.daily else nil, saved.mode, (saved :: any).story) else Run.load(RunConfig, desk, saved, clock())
-	board(new, record.items, record.tally)
+	board(new, record.items, record.tally, record.gear)
 	save("Running")
 	return true
 end

@@ -9,6 +9,7 @@ local ServerScriptService = game:GetService("ServerScriptService")
 local Body = require(script.Parent.Parent.Body)
 local CapsuleService = require(script.Parent.CapsuleService)
 local Gear = require(ReplicatedStorage.Common.Gear)
+local Finds = require(ReplicatedStorage.Run.GearFinds)
 local Gears = script.Parent.Parent.Gears
 local Guard = require(script.Parent.Parent.Guard)
 local Perks = require(ServerScriptService.Common.Perks)
@@ -32,6 +33,8 @@ local ACTS: { [string]: Act } = {
 }
 
 local hands: { [number]: Rules.Hand } = {}
+local lent: { [number]: { [string]: Finds.Loan } } = {} -- what somebody has found in this run, by user and slot, so it waits for whoever comes back
+local taken: { [string]: boolean } = {} -- the contracts of this run whose find is gone, by depth. One that starts again has no second one
 local open = false
 
 local function handOf(player: Player): Rules.Hand
@@ -46,6 +49,25 @@ local function set(player: Player, name: string, value: any)
 	end
 end
 
+-- The found copy in this slot, when that is what Perks sees there.
+local function loanOf(player: Player, slot: string, id: string): Finds.Loan?
+	local loan = (lent[player.UserId] or {})[slot]
+	return if loan and loan.id == id then loan else nil
+end
+
+Perks.Lent = function(player: Player): { [string]: string }
+	local list = {}
+	for slot, loan in lent[player.UserId] or {} :: { [string]: Finds.Loan } do
+		list[slot] = loan.id
+	end
+	return list
+end
+
+local function left(player: Player, slot: string, one: any, hand: Rules.Hand): number?
+	local loan, rest = loanOf(player, slot, one.id), Rules.left(hand, one.id, one.grade)
+	return if not loan then rest elseif loan.spent then 0 else math.min(1, rest or 1) -- found things work once
+end
+
 -- For the slots on the screen: how many uses are left, and when it works again.
 local function show(player: Player)
 	local along, hand = Perks.loadout(player), handOf(player)
@@ -54,7 +76,7 @@ local function show(player: Player)
 		local ready = if one then hand.ready[one.id] else nil
 		set(player, "Ready" .. slot, ready)
 		if one or string.sub(slot, 1, 4) ~= "Item" then -- an item slot without one of these may hold a snack, which Perks counts
-			set(player, Rules.leftName(slot), if one then Rules.left(hand, one.id, one.grade) else nil)
+			set(player, Rules.leftName(slot), if one then left(player, slot, one, hand) else nil)
 		end
 	end
 end
@@ -63,7 +85,57 @@ Reach.Again = function(player, id)
 	local hand = handOf(player)
 	hand.ready[id] = nil
 	hand.used[id], hand.run[id] = math.max(0, (hand.used[id] or 0) - 1), math.max(0, (hand.run[id] or 0) - 1) -- it did not count
+	local loan = Finds.holds(lent[player.UserId], id)
+	if loan then
+		loan.spent = nil
+	end
 	show(player)
+end
+
+-- Found copies that were used leave their slots. now: nil for all of them at once.
+local function sweep(now: number?)
+	local changed = false
+	for id, loans in lent do
+		local player = Players:GetPlayerByUserId(id)
+		for slot, loan in table.clone(loans) do
+			local act = ACTS[loan.id]
+			if loan.spent and (not now or now - loan.spent > Finds.Linger and not (player and act and act.holds and act.holds(player))) then
+				loans[slot], changed = nil, true
+			end
+		end
+	end
+	if changed then
+		Perks.refit()
+	end
+end
+
+-- Somebody picks up the single copy of this depth. Returns why not, or nil when it lies in one of their slots.
+function GearService.Lend(player: Player, id: string, depth: any): string?
+	local row, hand = Gear.get(id), handOf(player)
+	if not open or taken[tostring(depth)] or not row or not row.ready or row.rarity == "Mythic" then
+		return "GearNot"
+	end
+	for _, one in Perks.loadout(player) do
+		if one.id == id then
+			return "GearTwin"
+		end
+	end
+	local slot, early = Perks.free(player, row.kind)
+	if not slot then
+		return if early then "GearSoon" elseif row.kind == "Item" then "GearFull" else "GearHead"
+	elseif Rules.left(hand, id, Perks.skill(player, id)) == 0 then -- a find counts like any other use
+		return "GearOver"
+	end
+	local loans = lent[player.UserId] or {}
+	loans[slot], lent[player.UserId], taken[tostring(depth)] = { id = id }, loans, true
+	Perks.refit()
+	show(player)
+	Tally.open(player, "G" .. id)
+	return nil
+end
+
+function GearService.Taken(depth: any): boolean
+	return taken[tostring(depth)] == true
 end
 
 -- Everything that is going on ends. What lies in the slots stays.
@@ -75,6 +147,7 @@ function GearService.Rest()
 	for _, player in Players:GetPlayers() do
 		set(player, "Pulled", nil)
 	end
+	sweep()
 end
 
 function GearService.Unload()
@@ -82,9 +155,41 @@ function GearService.Unload()
 	Reach.Load(nil)
 end
 
--- A new run: nobody has used anything.
-function GearService.Fresh()
+-- A new run: nobody has used or found anything. saved: a run that goes on after its server was lost, from GearService.Save.
+function GearService.Fresh(saved: any)
 	table.clear(hands)
+	table.clear(lent)
+	table.clear(taken)
+	local old = if type(saved) == "table" then saved else {}
+	for id, one in old.hands or {} do
+		local who = tonumber(id)
+		if who then
+			local hand = Rules.hand()
+			hand.run, lent[who] = Finds.clean(one)
+			hands[who] = hand
+		end
+	end
+	for depth in old.taken or {} do
+		taken[depth] = true
+	end
+	if Perks.refit then
+		Perks.refit()
+	end
+end
+
+-- For the saved run: what counts for the whole of it, and the found copies that still work.
+function GearService.Save(): { [string]: any }
+	local list = {}
+	for id, hand in hands do
+		local loans = {}
+		for slot, loan in lent[id] or {} :: { [string]: Finds.Loan } do
+			loans[slot] = if loan.spent then nil else loan.id
+		end
+		if next(hand.run) or next(loans) then
+			list[tostring(id)] = { run = table.clone(hand.run), lent = loans }
+		end
+	end
+	return { hands = list, taken = table.clone(taken) }
 end
 
 -- A new contract: everything is full again that does not count for the whole run.
@@ -117,6 +222,7 @@ function GearService.Step(now: number)
 	for id, act in ACTS do
 		Guard.run(id, act.step, now)
 	end
+	sweep(now)
 	for _, player in Players:GetPlayers() do
 		show(player)
 	end
@@ -186,7 +292,8 @@ local function press(player: Player, slot: any, yaw: any, pitch: any, name: stri
 		return
 	end
 	hand.asked = now
-	local why, free = Rules.refuse(hand, one.id, one.grade, now), false :: boolean?
+	local loan = loanOf(player, slot, one.id)
+	local why, free = if loan and loan.spent then "GearGone" else Rules.refuse(hand, one.id, one.grade, now), false :: boolean?
 	if one.id == "ImmortalityClause" then why = "GearItself" end
 	local waits = why == "GearWait" or (why ~= nil and act.holds ~= nil and act.holds(player))
 	why = (if waits and act.early then nil else why) or unable(player, row.kind, now)
@@ -208,6 +315,9 @@ local function press(player: Player, slot: any, yaw: any, pitch: any, name: stri
 	end
 	if not free then
 		Rules.spend(hand, one.id, one.grade, now)
+		if loan then
+			loan.spent = now
+		end
 	end
 	if one.id ~= "Termination" or not free then Tally.open(player, "G" .. one.id) end
 	show(player)
