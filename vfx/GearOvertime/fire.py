@@ -1,7 +1,8 @@
 """The fire of Overtime, used by assets.py. All of it is without a colour of its own: the Beam gives it one.
 
 OverLockA, B and C are one lock of flame each, from its root (top of the picture, where a Beam begins) to its tips: slim tongues, every one with
-its own bend, length and shade, a lit edge and a dark one. OverTrack is the burnt way behind, uneven strips with dark gaps, and repeats.
+its own bend, length and shade, a lit edge and a dark one. The runner sees them round the own view. OverFlameA, B and C are the mane as others
+see it: few broad tongues that swing like an S, with open gaps, a bright line inside and tips that stand apart. OverTrack is the burnt way behind, uneven strips with dark gaps, and repeats.
 OverWisp is the smoke of a wick, which repeats too."""
 import numpy as np
 
@@ -41,6 +42,51 @@ def lock(seed, count, W=512, H=1536):
     shade = np.where(cover > .02, shade, .62)
     edge = 1-smooth(np.abs(u), .88, .99)
     return np.clip(shade, .12, 1), a*edge*smooth(v, 0, .03)
+
+
+def flame(seed, count, W=512, H=1536):
+    """Brightness and cover of one lock of the mane. Every tongue is fine strands over each other: a dark skin, a body, and a bright line."""
+    q = np.random.default_rng(seed)
+    v, u = np.mgrid[0:H, 0:W].astype(np.float32)
+    v, u = (v+.5)/H, (u+.5)/W*2-1
+    shade, cover = np.full_like(v, .55), np.zeros_like(v)
+
+    def tongue(begin, long, root, tip, swing, turn, waves, body, belly, lit):
+        nonlocal shade, cover
+        t = np.clip((v-begin)/(long-begin), 0, 1)
+        line = root+(tip-root)*t**.9+swing*(np.sin(t*waves*6.283+turn)-np.sin(turn)*(1-t))*smooth(t, 0, .35)
+        shape = np.where(t < belly, .30+.70*smooth(t, 0, belly), np.clip((1-t)/(1-belly), 0, 1)**.95)          # narrow, a belly, and a long point
+        shape = shape*(1+.13*np.sin(t*11+turn*2))
+        x = (u-line)/(body*shape+1e-4)
+        on = (v >= begin)*(v <= long)
+        a = (1-smooth(np.abs(x), .80, 1.04))*on*smooth(v, begin-.001, begin+.03)
+        slope = np.cos(t*waves*6.283+turn)                                                                         # the lit side changes with the swing
+        s = .48+.18*(1-np.abs(x)**2.2)+.09*np.clip(x*slope, -1, 1)
+        for at, much, slim in ((.12*slope, .38*lit, .20), (-.52, .09, .10), (.56, .08, .10), (.32, -.07, .09), (-.28, -.06, .09)):
+            s = s+much*np.exp(-((x-at-.10*np.sin(t*9+at*20+turn))/slim)**2)*smooth(t, .0, .12)*(1-smooth(t, .72, .97))
+        s = s+.20*(1-t)**2.5
+        shade = shade*(1-a)+s*a
+        cover = np.maximum(cover, a)
+
+    ways = np.linspace(-1, 1, count)+q.uniform(-.10, .10, count)
+    order = np.argsort(-np.abs(ways))                                                                            # the middle ones on top
+    first = q.uniform(0, 6.3)
+    for k in order:
+        side = ways[k]
+        long = np.clip(.97-.30*abs(side)**1.2-q.uniform(0, .10), .45, .97)
+        turn, waves = first+.8*side+q.uniform(-.3, .3), q.uniform(1.0, 1.25)                                          # neighbours swing together, as in one wind
+        body = q.uniform(.215, .27)*(3.6/(count+.6))**.5
+        for lick in range(2):                                                                                     # slim ones that leave its edge
+            go = np.sign(side+.01)*(1 if lick == 0 else -1)
+            b = q.uniform(.16, .46)
+            tongue(b, min(.96, b+q.uniform(.24, .36)), side*.20+side*.42*b, side*.56+go*q.uniform(.13, .24), .07, turn+b*6, .8, body*.38, .36, .5)
+        tongue(q.uniform(0, .02), long, side*.20, side*.60, q.uniform(.15, .20), turn, waves, body, q.uniform(.32, .44), 1)
+    for _ in range(3):                                                                                              # drops of fire that came loose
+        b = q.uniform(.60, .86)
+        x = q.uniform(-.62, .62)
+        tongue(b, b+q.uniform(.06, .11), x, x+.04, .03, 0, 1, .07, .45, .5)
+    edge = 1-smooth(np.abs(u), .90, .99)
+    return np.clip(shade, .2, 1), cover*edge*smooth(v, 0, .03)
 
 
 def track(W=512, H=1024):

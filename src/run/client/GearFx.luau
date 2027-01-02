@@ -25,7 +25,7 @@ local V, S, N, K = Vector3.new, NumberSequence.new, NumberRange.new, NumberSeque
 local FAR = 130 -- nothing is drawn past this many studs
 local LATE = 0.25 -- a beat that is over for longer than this is not caught up
 GearFx.VIOLET, GearFx.ORANGE, GearFx.IVORY, GearFx.INK, GearFx.CHAR = Color3.fromHex("6B3FD4"), Color3.fromHex("FF8A3C"), Color3.fromHex("FFF1D2"), Color3.fromHex("171024"), Color3.fromHex("1C1A20")
-GearFx.Pictures = { "GearPrint", "GearPrintDry", "GearShade", "GearCracks", "GearJet", "GearDrops", "GearToner", "GearShock", "GearMarks", "OverLockA", "OverLockB", "OverLockC", "OverTrack", "OverWisp", "GearScrap", "GearLines", "GearFoil", "GearPop", "GearChain",
+GearFx.Pictures = { "GearPrint", "GearPrintDry", "GearShade", "GearCracks", "GearJet", "GearDrops", "GearToner", "GearShock", "GearMarks", "OverLockA", "OverLockB", "OverLockC", "OverFlameA", "OverFlameB", "OverFlameC", "OverTrack", "OverWisp", "GearScrap", "GearLines", "GearFoil", "GearPop", "GearChain",
 	"GlueString", "GlueTorn", "GlueDrops", "GlueRing", "GlueShade", "GluePrint", "GlueEdge",
 	"PaperTurn", "PaperPuff", "PaperWind", "PaperOrbit", "PaperShadow", "PaperDoodle", "PaperEdge",
 	"FanLine", "FanBlur", "FanSweep", "FanLeaf", "SwapStrip", "SwapStripDark", "SwapMarks", "SwapDent", "SwapPaws", "SwapPunch", "SwapWipe",
