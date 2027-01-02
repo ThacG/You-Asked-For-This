@@ -1942,5 +1942,27 @@
    "clean": 8.9
   },
   "before": []
+ },
+ "effect/GearConflict": {
+  "kind": "effect",
+  "by": "Claude Code",
+  "picture": "Concept_Effect_GearConflict_B.png",
+  "faults": [
+   "The way behind it is a flat violet ground instead of a hollow, the stones are drawn and not modelled, and reduced effects were only tested without Studio"
+  ],
+  "shots": [
+   "assets/previews/Effect_GearConflict_1.jpg",
+   "assets/previews/Effect_GearConflict_2.jpg",
+   "assets/previews/Effect_GearConflict_3.jpg"
+  ],
+  "on": "2027-01-02",
+  "marks": {
+   "match": 9.1,
+   "story": 9.2,
+   "timing": 9.0,
+   "readable": 9.1,
+   "clean": 9.0
+  },
+  "before": []
  }
 }

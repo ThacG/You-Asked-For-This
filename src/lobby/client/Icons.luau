@@ -53,7 +53,7 @@ local GOODS = {
 	"Doughnuts", "SpareTool", "Glow", "BobbleBoss", "BobbleDuck", "LavaLamp",
 	"DeskPlant", "PosterDuck", "PosterCalm", "CuckooClock", "MugBoss", "MugDuck",
 }
-local GEAR = { "BubbleWrap", "GrapplingStapler", "Overtime", "Stamp", "GlueBottle", "PaperStorm", "DeskFan", "SwapShift", "InflatableBoss", "LetterOpener", "EmergencySlide", "RevolvingDoors" } -- OfficeGear.png, the same size, from scripts/art/gear.py
+local GEAR = { "BubbleWrap", "GrapplingStapler", "Overtime", "Stamp", "GlueBottle", "PaperStorm", "DeskFan", "SwapShift", "InflatableBoss", "LetterOpener", "EmergencySlide", "RevolvingDoors", "LunchBreak", "PersonalSpace", "FirmHandshake", "GoingUp", "StickyNote", "TripleEspresso", "CtrlZ", "CompanyMagnet", "StaplerScroll", "StaffEntrance", "FireDrill", "HundredHits", "FinalDeadline", "Promotion", "ImmortalityClause", "Termination", "OutOfOffice", "ConflictOfInterest" } -- OfficeGear.png, the same size, from scripts/art/gear.py
 local PASSES = { "CrewCoffee", "NightShift", "FirstAid", "PackedLunch", "GoldBadge", "Monster" } -- OfficePasses.png, three in a row of 340
 
 -- OfficeIcons.png, six in a row of 170.
