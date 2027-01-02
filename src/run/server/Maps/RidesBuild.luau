@@ -302,10 +302,10 @@ function RidesBuild.build(parent: Folder, threshold: CFrame, feet: number, plan:
 		block(parent, "SignPole", Vector3.new(0.5, 8.3, 0.5), within(ride, lever[1], lever[2] - 0.5, 4.15), GREEN, LOOSE)
 		lamp(parent, within(ride, lever[1], lever[2] + 2, 9), 24)
 	end
-	local rain = folder("Puddles")
+	local rain = folder("Puddles") -- above the bumps of the paving, which are drawn higher than it is
 	for _, one in park.puddles or {} do
 		if ShopDress.Has("ParkPuddle") then
-			show(rain, "ParkPuddle", at(one.x, 0.03, one.z) * CFrame.Angles(0, one.turn, 0), nil, Vector3.new(one.size, 1, one.size))
+			show(rain, "ParkPuddle", at(one.x, 0.23, one.z) * CFrame.Angles(0, one.turn, 0), nil, Vector3.new(one.size, 1, one.size))
 		end
 	end
 	lamp(parent, within(wheel, 0, 9, 16), 46, 1.6)

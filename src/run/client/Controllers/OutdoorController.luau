@@ -280,10 +280,11 @@ local function enter(new: Instance)
 	elseif new:GetAttribute("Place") == "City" then
 		air = pour()
 		Wet.start(new, few())
-	elseif new:GetAttribute("Place") == "ThemePark" then -- it has rained, and the lamps lie on the paving
-		Wet.start(new, few(), true)
 	elseif new:GetAttribute("Place") == "Beach" then
 		flock()
+	end
+	if new:GetAttribute("Place") == "ThemePark" then -- it has rained, and the lamps lie on the paving
+		Wet.start(new, few(), true)
 	end
 	new.DescendantAdded:Connect(meet)
 	for _, item in new:GetDescendants() do

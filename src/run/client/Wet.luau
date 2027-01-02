@@ -6,6 +6,9 @@ local Art = require(game:GetService("ReplicatedStorage"):WaitForChild("Common"):
 local Wet = {}
 
 local FLAT = Vector3.new(1, 0, 1)
+local LIFT = 0.52 -- where there are puddles, a streak lies on top of them
+-- It fades towards both ends, so that nothing on the paving has an edge
+local FAINT = NumberSequence.new({ NumberSequenceKeypoint.new(0, 0.7), NumberSequenceKeypoint.new(0.25, 0.25), NumberSequenceKeypoint.new(0.6, 0.5), NumberSequenceKeypoint.new(1, 1) })
 local FAR = 130 -- further away a streak is only a few pixels
 local LAMPS: { [string]: string } = { OldStreetLamp = "FFB060", CallBox = "FF9A48", BulbLamp = "FFB257" }
 
@@ -23,7 +26,7 @@ local function streak(parent: Instance, damp: boolean): Streak
 	beam.Attachment0, beam.Attachment1, beam.FaceCamera, beam.Segments = from, to, false, 6
 	beam.Width0, beam.Width1, beam.Texture, beam.TextureMode = 3.6, 4.4, Art.of("FxGleam.png"), Enum.TextureMode.Stretch
 	beam.LightEmission, beam.LightInfluence, beam.Brightness, beam.Enabled = 1, 0, 2.6, false
-	beam.Transparency = NumberSequence.new(if damp then 0.4 else 0.05)
+	beam.Transparency = if damp then FAINT else NumberSequence.new(0.05)
 	beam.Parent = parent
 	if damp then -- its lamps light the ground themselves
 		return { from = from, to = to, beam = beam, light = nil, lamp = nil }
@@ -103,7 +106,7 @@ function Wet.step(eye: Vector3, t: number)
 	for _, one in pool do
 		local lamp = one.lamp
 		if lamp then
-			local foot = lamp.Position - Vector3.yAxis * (lamp.Size.Y / 2 - 0.22)
+			local foot = lamp.Position - Vector3.yAxis * (lamp.Size.Y / 2 - (if one.light then 0.22 else LIFT))
 			local way = (eye - foot) * FLAT
 			local far = way.Magnitude
 			if far > 1 then
