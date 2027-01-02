@@ -1118,8 +1118,7 @@
   "by": "Claude Code",
   "picture": "Concept_Effect_HugeWorm_A.png",
   "faults": [
-   "The slabs of ground look like planks: straight boxes with a wavy grain. Being rebuilt as broken chunks",
-   "The jets are olive where it dives on a road"
+   "The slabs on a brown field are nearly black"
   ],
   "shots": [
    "assets/previews/Effect_HugeWorm_1.jpg",
@@ -1131,17 +1130,19 @@
    "match": 8.8,
    "story": 9.0,
    "timing": 8.8,
-   "readable": 8.6,
-   "clean": 8.0
+   "readable": 8.8,
+   "clean": 8.6
   },
-  "before": []
+  "before": [
+   8.6
+  ]
  },
  "effect/HugeCyclops": {
   "kind": "effect",
   "by": "Claude Code",
   "picture": "Concept_Effect_HugeCyclops_A.png",
   "faults": [
-   "The slabs round the hole are straight boxes"
+   "Tall grass hides the door that stays behind"
   ],
   "shots": [
    "assets/previews/Effect_HugeCyclops_1.jpg",
@@ -1150,20 +1151,22 @@
   ],
   "on": "2027-01-02",
   "marks": {
-   "match": 8.7,
+   "match": 8.8,
    "story": 9.0,
-   "timing": 8.8,
-   "readable": 8.8,
-   "clean": 8.4
+   "timing": 8.9,
+   "readable": 8.9,
+   "clean": 8.8
   },
-  "before": []
+  "before": [
+   8.7
+  ]
  },
  "effect/HugeHouse": {
   "kind": "effect",
   "by": "Claude Code",
   "picture": "Concept_Effect_HugeHouse_A.png",
   "faults": [
-   "Slabs beside the feet stand up like boxes"
+   "Purple smoke is short beside the picture"
   ],
   "shots": [
    "assets/previews/Effect_HugeHouse_1.jpg",
@@ -1172,13 +1175,15 @@
   ],
   "on": "2027-01-02",
   "marks": {
-   "match": 8.6,
+   "match": 8.8,
    "story": 9.0,
-   "timing": 8.7,
-   "readable": 8.8,
-   "clean": 8.4
+   "timing": 8.9,
+   "readable": 8.9,
+   "clean": 8.7
   },
-  "before": []
+  "before": [
+   8.7
+  ]
  },
  "effect/HugeCentipede": {
   "kind": "effect",
@@ -1444,6 +1449,29 @@
    "timing": 8.8,
    "readable": 9.1,
    "clean": 8.7
+  },
+  "before": []
+ },
+ "effect/HugeColossus": {
+  "kind": "effect",
+  "by": "Claude Code",
+  "picture": "Concept_Effect_HugeColossus_A.png",
+  "faults": [
+   "Its head leaves the screen from close by",
+   "The dust at its feet is lighter than the field"
+  ],
+  "shots": [
+   "assets/previews/Effect_HugeColossus_1.jpg",
+   "assets/previews/Effect_HugeColossus_2.jpg",
+   "assets/previews/Effect_HugeColossus_3.jpg"
+  ],
+  "on": "2027-01-02",
+  "marks": {
+   "match": 8.7,
+   "story": 8.9,
+   "timing": 8.8,
+   "readable": 8.9,
+   "clean": 8.6
   },
   "before": []
  }

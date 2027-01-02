@@ -21,7 +21,7 @@ Everything in the game with its rating, worst first. Written by `scripts/quality
 | [Characters](#characters) | 127 | 8.3 | 127 | 0 | 0 |
 | [Models](#models) | 1556 | 8.2 | 1309 | 0 | 0 |
 | [Screens](#screens) | 38 | 8.7 | 38 | 0 | 0 |
-| [Effects](#effects) | 32 | 8.6 | 32 | 0 | 0 |
+| [Effects](#effects) | 33 | 8.7 | 33 | 0 | 0 |
 | [Film](#film) | 1 | 8.0 | 1 | 0 | 0 |
 | [Sounds](#sounds) | 547 | 8.1 | 472 | 0 | 0 |
 | [Music](#music) | 27 | 8.0 | 26 | 0 | 0 |
@@ -936,21 +936,22 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **8.5** | Capsule Launch | the papers that float in the cabin are plain blocks | gate |
 | **8.6** | Fire | the breath ends in round balls, the picture has tongues with dark smoke | gate |
 | **8.6** | Gear Wrap | The bands look a little dull in warm evening light | gate |
-| **8.6** | Huge Worm | The slabs of ground look like planks: straight boxes with a wavy grain. Being rebuilt as broken chunks; The jets are olive where it dives on a road | gate |
 | **8.6** | Volcano | the steam of the vents is whiter than the rest; the column leans less than in the picture | gate |
 | **8.7** | Desert Storm | the shadows of the wall are greyer than in the picture | gate |
 | **8.7** | Gear Stapler | From afar the chain and its hook are thin | gate |
-| **8.7** | Huge Cyclops | The slabs round the hole are straight boxes | gate |
-| **8.7** | Huge House | Slabs beside the feet stand up like boxes | gate |
 | **8.7** | Tornado | the top ends in the open sky, the picture has a cloud there; not seen on a phone | gate |
 | **8.8** | Gear Opener | The torn crescent breaks into strips early, the picture keeps it whole for longer; On bright sand the cut floor turns almost white for a moment | gate |
 | **8.8** | Gear Paper | On bright ground the blue sheets are pale, so the swirl is less clear than in the picture | gate |
 | **8.8** | Huge Centipede | the ground slabs of the trip are dark and hard to see against the meadow | gate |
+| **8.8** | Huge Colossus | Its head leaves the screen from close by; The dust at its feet is lighter than the field | gate |
 | **8.8** | Huge Plant | the crack that runs to the place where a vine comes up is hidden by high grass | gate |
 | **8.8** | Huge Volcano | the splash of a glob hides its bright foot in high grass | gate |
+| **8.8** | Huge Worm | The slabs on a brown field are nearly black | gate |
 | **8.9** | Gear Fan | Cream lines are weak on cream sand | gate |
 | **8.9** | Gear Overtime | The tape curls less than in the picture | gate |
 | **8.9** | Gear Swap | The empty outline stands in front of whoever arrives and hides them for half a second | gate |
+| **8.9** | Huge Cyclops | Tall grass hides the door that stays behind | gate |
+| **8.9** | Huge House | Purple smoke is short beside the picture | gate |
 | **8.9** | Huge Hydra | the torn halves are two whole small sheds instead of one house in two pieces | gate |
 | **8.9** | Huge Jellyfish | the crown where the big spark lands is drawn with fewer details than the rest | gate |
 | **9** | Gear Glue | The puddle floats on top of the tide at the beach | gate |
