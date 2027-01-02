@@ -13,6 +13,7 @@ local RunConfig = require(ReplicatedStorage:WaitForChild("Run"):WaitForChild("Ru
 local Sfx = require(Client:WaitForChild("Sfx"))
 local State = require(Client:WaitForChild("State"))
 local Ui = require(Client:WaitForChild("Ui"))
+local Sticker = require(script.Parent.Parent:WaitForChild("Sticker"))
 
 local TaleController = {}
 
@@ -36,6 +37,7 @@ local function sign(on: BasePart, high: number): (BillboardGui, TextLabel)
 	words.Size, words.TextScaled, words.FontFace, words.BackgroundColor3, words.TextColor3 = UDim2.fromScale(1, 1), true, FONT, PAPER, INK
 	round.CornerRadius, round.Parent = UDim.new(0.25, 0), words
 	words.Parent, board.Parent = board, on
+	Sticker.bubble(words)
 	return board, words
 end
 

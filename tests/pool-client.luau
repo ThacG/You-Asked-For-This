@@ -118,6 +118,7 @@ return function(theatre: any): string
 		} :: { [string]: any } do
 			here.stand(`{if name == "Ui" then "src/lobby/client/" else client}{name}.luau`, value)
 		end
+		here.stand(client .. "Sticker.luau", { bubble = function() end })
 		here.stand("src/common/shared/Art.luau", { of = function()
 			return ""
 		end })

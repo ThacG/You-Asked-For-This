@@ -10,6 +10,7 @@ local Client = script.Parent.Parent
 local Sfx = require(Client:WaitForChild("Sfx"))
 local Traps = require(ReplicatedStorage:WaitForChild("Run"):WaitForChild("Traps"))
 local Ui = require(Client:WaitForChild("Ui"))
+local Sticker = require(script.Parent.Parent:WaitForChild("Sticker"))
 
 local TrapController = {}
 
@@ -79,7 +80,8 @@ local function label(on: BasePart, words: string, color: Color3)
 	local text = Instance.new("TextLabel")
 	text.Size, text.BackgroundTransparency, text.Text, text.TextColor3, text.TextScaled = UDim2.fromScale(1, 1), 1, words, color:Lerp(Color3.new(1, 1, 1), 0.55), true
 	text.FontFace = Font.new("rbxasset://fonts/families/BuilderSans.json", Enum.FontWeight.ExtraBold)
-	text.TextStrokeTransparency, text.Parent, gui.Parent = 0.3, gui, on
+	text.Parent, gui.Parent = gui, on
+	Sticker.plain(text, text.TextColor3)
 end
 
 local build: { [string]: (BasePart, View) -> () } = {}

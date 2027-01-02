@@ -78,6 +78,7 @@ local function sign(part: BasePart, words: string)
 	label.Text, label.TextSize, label.FontFace = words, 18, Font.new("rbxasset://fonts/families/BuilderSans.json", Enum.FontWeight.ExtraBold)
 	local corner = Instance.new("UICorner")
 	corner.CornerRadius, corner.Parent = UDim.new(0, 8), label
+	gui:AddTag("Signpost") -- its look is made on the screen, see Sticker
 	label.Parent, gui.Parent = gui, part
 end
 

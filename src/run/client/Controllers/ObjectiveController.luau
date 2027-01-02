@@ -17,11 +17,12 @@ local Tricks = require(ReplicatedStorage:WaitForChild("Run"):WaitForChild("Trick
 local Sfx = require(Client:WaitForChild("Sfx"))
 local State = require(Client:WaitForChild("State"))
 local Ui = require(Client:WaitForChild("Ui"))
+local Sticker = require(script.Parent.Parent:WaitForChild("Sticker"))
 
 local ObjectiveController = {}
 
 type Goal = { x: number, y: number, z: number, l: string, t: string? } -- t: words of its own
-type Mark = { base: Frame, gem: Frame, arrow: Frame, words: TextLabel, at: Vector2?, text: string }
+type Mark = { base: Frame, gem: Frame, drop: ImageLabel, arrow: Frame, words: Sticker.Words, at: Vector2?, text: string }
 
 local MOST = 3 -- the closest ones. More would only be noise
 local EDGE = 46 -- from the edge of the screen
@@ -42,10 +43,9 @@ local function build(i: number): Mark
 	local gem = Ui.make("Frame", { Name = "Gem", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(60, 18), Size = UDim2.fromOffset(20, 20), Rotation = 45, BackgroundColor3 = Kit.YELLOW }, base)
 	Ui.make("UICorner", { CornerRadius = UDim.new(0, 4) }, gem)
 	Ui.make("UIStroke", { Color = Hardware.INK, Thickness = 2.5 }, gem)
-	local words = Kit.text(base, "", 0, 34, 120, 22, 15, Kit.IVORY, Enum.TextXAlignment.Center)
-	words.TextTruncate = Enum.TextTruncate.None
-	Ui.make("UIStroke", { Color = Hardware.INK, Thickness = 2 }, words)
-	return { base = base, gem = gem, arrow = arrow, words = words, at = nil, text = "" }
+	local drop = Sticker.icon(base, "Arrow", UDim2.fromOffset(60, 34), 32)
+	local words = Sticker.words(base, "", 0, 34, 120, 22, 17, Kit.WHITE, Enum.TextXAlignment.Center)
+	return { base = base, gem = gem, drop = drop, arrow = arrow, words = words, at = nil, text = "" }
 end
 
 -- What the server says. The capsule gets no marker here, it is on the strip of CompassController.
@@ -134,18 +134,20 @@ local function draw(dt: number)
 		elseif not inside then
 			table.insert(taken, spot)
 		end
-		mark.arrow.Visible = not inside
+		mark.arrow.Visible, mark.gem.Visible, mark.drop.Visible = not inside, not inside, inside
+		mark.words.base.Position = UDim2.fromOffset(0, if inside then -6 else 34) -- over the arrow, or under the diamond at the edge
 		local before = mark.at
 		local now = if before and (before - spot).Magnitude < 160 then before:Lerp(spot, 1 - math.exp(-22 * dt)) else spot
 		local big = mark.base.AbsoluteSize.Y / 58
 		now = Vector2.new(now.X, Ui.below(gui, now.X, 30 * big, now.Y + 30 * big, 50 * big) - 30 * big) -- not behind the clock
 		mark.at = now
 		mark.base.Position = UDim2.fromOffset(math.round(now.X), math.round(now.Y))
-		mark.gem.Size = UDim2.fromOffset(20 + beat, 20 + beat)
+		mark.gem.Size, mark.drop.Position = UDim2.fromOffset(20 + beat, 20 + beat), UDim2.fromOffset(60, 34 + beat)
 		local way = Compass.far(gap)
 		local label = if inside and gap < READ and i == 1 then goal.t or Objectives.Labels[goal.l] or way else way
 		if label ~= mark.text then
-			mark.text, mark.words.Text = label, label
+			mark.text = label
+			mark.words.set(label)
 		end
 	end
 end

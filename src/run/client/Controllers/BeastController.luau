@@ -14,6 +14,7 @@ local Kit = require(Client:WaitForChild("Kit")) :: any
 local Props = require(Client:WaitForChild("Props"))
 local Sfx = require(Client:WaitForChild("Sfx"))
 local State = require(Client:WaitForChild("State"))
+local Sticker = require(script.Parent.Parent:WaitForChild("Sticker"))
 
 local BeastController = {}
 
@@ -233,6 +234,7 @@ local function chalk(player: Player)
 		sign.Size, sign.AlwaysOnTop, sign.MaxDistance, sign.LightInfluence = UDim2.fromOffset(150, 30), true, 220, 0
 		local words = Instance.new("TextLabel")
 		words.Size, words.BackgroundColor3, words.TextColor3, words.FontFace, words.TextSize = UDim2.fromScale(1, 1), Kit.CHARCOAL, Color3.fromHex("FFC933"), Kit.BOLD, 18
+		Sticker.plain(words, Sticker.SUN)
 		words.Parent, sign.Parent = sign, hold
 		local new: Sent = { parts = parts, sign = sign, words = words }
 		sat[player], mine = new, new

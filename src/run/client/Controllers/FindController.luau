@@ -15,6 +15,7 @@ local Props = require(Client:WaitForChild("Props"))
 local RunText = require(ReplicatedStorage:WaitForChild("Run"):WaitForChild("RunText"))
 local Sfx = require(Client:WaitForChild("Sfx"))
 local Ui = require(Client:WaitForChild("Ui"))
+local Sticker = require(script.Parent.Parent:WaitForChild("Sticker"))
 
 local FindController = {}
 
@@ -113,6 +114,12 @@ local function mark(kind: string, at: Vector3): Mark
 	part.Position = at
 	local gui = Instance.new("BillboardGui")
 	gui.Size, gui.AlwaysOnTop, gui.LightInfluence, gui.StudsOffset = UDim2.fromOffset(34, 34), true, 0, Vector3.new(0, 4, 0)
+	local picture = if kind == "Goal" then "Arrow" elseif kind == "Best" then "Coin" else "Danger"
+	if Sticker.known(picture) then
+		Sticker.icon(gui, picture, UDim2.fromScale(0.5, 0.5), 34)
+		gui.Parent, part.Parent = part, workspace
+		return { part = part, gui = gui, kind = kind, goal = at }
+	end
 	local base = Ui.make("Frame", { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromOffset(22, 22), Rotation = if kind == "Goal" then 45 else 0, BackgroundColor3 = if kind == "Goal" then Kit.YELLOW elseif kind == "Best" then MINT else RED }, gui)
 	Ui.make("UICorner", { CornerRadius = if kind == "Goal" then UDim.new(0, 4) else UDim.new(1, 0) }, base)
 	Ui.make("UIStroke", { Color = Color3.fromHex("192438"), Thickness = 2.5 }, base)

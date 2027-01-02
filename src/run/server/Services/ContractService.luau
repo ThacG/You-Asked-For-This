@@ -155,6 +155,7 @@ local function makeBird(at: CFrame): Model
 	words.Name, words.Size, words.TextScaled = "Words", UDim2.fromScale(1, 1), true
 	words.BackgroundColor3, words.TextColor3 = Color3.fromHex("FFF4D3"), Color3.fromHex("202440")
 	words.FontFace = Font.new("rbxasset://fonts/families/BuilderSans.json", Enum.FontWeight.ExtraBold)
+	bubble:AddTag("Speech") -- its look is made on the screen, see Sticker
 	words.Parent, bubble.Parent = bubble, body
 	return model
 end
