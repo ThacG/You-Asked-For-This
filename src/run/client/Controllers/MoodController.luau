@@ -60,6 +60,7 @@ local MOODS = {
 	Candyland = { day = light("9A7A78", "E0A890", 90, 520), dusk = light("6A4A62", "A86C78", 60, 320), drone = "RoomCircus", loud = 0.25 }, -- a golden evening
 	Underwater = { day = light("2A6A88", "0E3A58", 40, 260), dusk = light("1C4A68", "08243C", 30, 200), drone = "RoomForest", loud = 0.3 }, -- blue water
 	Volcano = { day = light("5A3A36", "2A120C", 60, 320), dusk = light("3A2424", "1A0A08", 40, 230), drone = "RoomDesert", loud = 0.35 }, -- ash and a red glow
+	ThemePark = { day = light("4C4660", "1A1430", 65, 320), dusk = light("2E2840", "0F0B1C", 44, 230), drone = "RoomThemePark", loud = 0.3 }, -- bulbs, and a moon
 	Zoo = { day = light("46506C", "141C34", 65, 330), dusk = light("2A3248", "0C1222", 44, 230), drone = "RoomForest", loud = 0.3 }, -- a full moon and warm lamps
 	Jungle = { day = light("8A7A58", "D8A868", 80, 480), dusk = light("5A5040", "A87848", 55, 300), drone = "RoomForest", loud = 0.35 }, -- golden light between giant trees
 	Moon = { day = light("3C4056", "05060C", 90, 480), dusk = light("262A3E", "030408", 55, 300), drone = "RoomStation", loud = 0.2 }, -- grey under a black sky
@@ -243,6 +244,7 @@ local CUES = {
 	Forest = { "ClosingForest", 1, 0 }, Desert = { "ClosingDesert", 1, 0 }, Graveyard = { "ClosingGraveyard", 1, 0 }, Farm = { "ClosingFarm", 1, 0 },
 	City = { "ClosingCity", 1, 0 }, Arctic = { "ClosingArctic", 1, 0 }, Candyland = { "ClosingCandyland", 1, 0 }, Underwater = { "ClosingUnderwater", 1, 0 },
 	Volcano = { "ClosingVolcano", 1, 0 }, Moon = { "ClosingMoon", 1, 0 }, Airport = { "OfferChime", 3, 1.1 },
+	ThemePark = { "ClosingThemePark", 1, 0 },
 	Zoo = { "ProblemWhistle", 3, 1.2 }, -- the keeper blows, until it has a signal of its own
 	Jungle = { "TideHorn", 2, 1.6 }, -- like a horn from the temple, until it has a signal of its own
 	Cruise = { "ClosingCruise", 1, 0 }, -- three blasts: all ashore

@@ -18,6 +18,7 @@
 --   kelp      the zones called Kelp grow it: blocks like corn that nothing flattens, see Corn
 --   tide      two currents between the far corners and the capsule, see shared/Deep
 --   zoo       ten yards around an aviary, a gate for each of them and a track around everything, see Park and shared/Zoo
+--   rides     a main street, six rides, a rollercoaster around the back half and a log flume along one side, see Funland and shared/Rides
 --   edge      what the land ends in: dunes that rise all around, rocks on some stretches of them, and foot, what lies along the rest.
 --             rocks: how much of the edge they take. reach: how far they go out
 local Lands = {}
@@ -31,7 +32,7 @@ export type Land = {
 	rest: string, -- the zone that takes whatever is left over
 	spread: { { kind: string, count: number, least: number, apart: number, square: boolean? } }, -- what the place is about, evenly over all of it
 	zones: { [string]: Zone }, cover: Odds, clutter: Odds, litter: Odds, thick: number, dense: { number }, -- dense: big and small things in a square
-	rows: number?, stream: boolean?, walled: boolean?, lake: boolean?, candy: boolean?, fair: boolean?, town: boolean?, corn: boolean?, volcano: boolean?, kelp: boolean?, tide: boolean?, moon: boolean?, jungle: boolean?, zoo: boolean?, edge: { string }, foot: { string }, rocks: number, reach: number,
+	rows: number?, stream: boolean?, walled: boolean?, lake: boolean?, candy: boolean?, fair: boolean?, town: boolean?, corn: boolean?, volcano: boolean?, kelp: boolean?, tide: boolean?, moon: boolean?, jungle: boolean?, zoo: boolean?, rides: boolean?, edge: { string }, foot: { string }, rocks: number, reach: number,
 	ground: Ground, shore: Shore?, hunt: Hunt,
 	lamp: string?, -- the colour of windows and lanterns, where it is night
 }
@@ -410,6 +411,24 @@ Lands.List = {
 		litter = { FernPatch = 3 }, thick = 3, dense = { 1.6, 1 },
 		edge = { "FernRock", "MossBoulder" }, foot = { "BerryBush", "PavementTree" }, rows = 2, rocks = 0.35, reach = 20,
 		ground = { swell = 0.9, long = 90, ripple = 0.03, wave = 9 }, hunt = { sight = 1.5, pace = 1.15 },
+	},
+	-- Closing time was years ago, and nobody told the rides. See Funland for where everything goes.
+	ThemePark = {
+		id = "ThemePark", rides = true, lamp = "FFC36A", wide = 8, deep = 8, bites = { 0, 0 }, landmark = "Wheel", rest = "Rides",
+		houses = {}, homes = { 0, 0 }, -- a queue is as good as a door
+		spread = { { kind = "BulbLamp", count = 14, least = 9, apart = 30 }, { kind = "PavementTree", count = 12, least = 7, apart = 32 }, { kind = "SnackCart", count = 3, least = 2, apart = 60, square = true }, { kind = "LeatherBench", count = 7, least = 4, apart = 30 } },
+		zones = {
+			Entrance = { name = "MAIN ENTRANCE", w = 3, h = 1, count = { 1, 1 }, fill = 0 },
+			Wheel = { name = "THE BIG WHEEL", w = 1, h = 2, count = { 1, 1 }, fill = 0 },
+			Street = { name = "MAIN STREET", w = 1, h = 1, count = { 0, 0 }, fill = 0.7 },
+			Back = { name = "BEHIND THE COASTER", w = 1, h = 1, count = { 0, 0 } },
+			Rides = { name = "THE RIDES", w = 1, h = 1, count = { 0, 0 }, fill = 0.8 },
+		},
+		cover = { PavementTree = 3, BerryBush = 4, FlowerTub = 1 },
+		clutter = { FlowerTub = 3, BerryBush = 3, BalloonCrate = 2, LeatherBench = 1 },
+		litter = { FernPatch = 1 }, thick = 1, dense = { 1.8, 1.3 },
+		edge = { "MossBoulder" }, foot = { "BerryBush", "PavementTree", "PavementTree" }, rows = 2, rocks = 0.2, reach = 20,
+		ground = { swell = 0.6, long = 90, ripple = 0.01, wave = 9 }, hunt = { sight = 1.5, pace = 1.15 },
 	},
 } :: { [string]: Land }
 

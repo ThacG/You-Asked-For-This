@@ -860,7 +860,22 @@ Width, depth and height in studs, four rows on the sheet.
 
 ## Theme park in detail
 
-**State:** an idea with a [picture of the whole place](../../assets/previews/Concept_Park_A.png) that passed the gate. Nothing is built: no sheet of models, no items, no rules. Thac has not seen it yet.
+**State, 2 January 2027:** rules, map, server and screen are written and tested without Studio, with a [picture of the whole place](../../assets/previews/Concept_Park_A.png) that passed the gate. Nobody has seen it in Studio. It is held back through Unfinished.luau. Missing: the sheet of models, the 39 models, the pictures and models of its six items, its sounds. Thac has not seen the picture yet.
+
+Code: src/run/shared/Rides.luau (rules), src/run/server/Open/Funland.luau (layout), Maps/RidesBuild.luau, RideActs.luau, src/run/client/Controllers/RideController.luau. Bumper cars use Vehicles.luau and VehicleController. Suites: themepark, themepark-client, themepark-finds, themepark-map1 to 4, field-themepark, places-themepark, finds-themepark, routes-themepark, open-themepark-*.
+
+**Different from the text below**
+
+- The rollercoaster has two stations, so it gets you across the park and back. There is no loop: the low arch with HEADS DOWN does the same job. Whoever does not crouch loses a light thing out of the hand, and it lies on the ground below. What a task needs is never lost.
+- A ride whose power goes finishes its way first. The coaster takes the next station, the wheel turns until everybody is down. Cups and bumper cars stop at once.
+- Jumping always gets you off, onto free ground beside the ride. Nobody is ever stuck on one.
+- The wheel's own lever holds it for 20 seconds, once for each time it runs. The marks are sent only to those at the top.
+- The flume lands beside the gate, takes up to four loose things from its dock, and its seats are the only ones for somebody with full arms.
+- A bumped player is put beside the floor and loses nothing.
+- Each of the three stalls has one kind of prize, and gives it twice. Two hits out of three balls win.
+- Alone, the bell only counts while the light is at the top. If stall or bell breaks, the prize comes out, so the target can never be lost.
+- The spinning barrel is no trap. The loose ribbon is.
+- Fairground words came over from the circus, but funfair and carnival stay there.
 
 **The feeling:** closing time was years ago, and nobody told the rides. Every light still blinks, every queue is still fenced off, and the rules on the signs still count. For everybody.
 
@@ -901,29 +916,89 @@ Typed as theme park, amusement park, rollercoaster, ferris wheel, fairground, wa
 
 ### Models
 
-Width, depth and height in studs, four rows on the sheet.
+Width, depth and height in studs. The file with the exact numbers and the solid boxes is scripts/blender/themepark/solids.py, and sheet.json beside it. Every pivot is in the middle of the ground plan at the height of the ground, unless it says otherwise. The front looks at whoever waits: minus Y in Blender. Count: how many stand on one map.
 
-| Model | Size | Limit | Remarks |
-| --- | --- | ---: | --- |
-| BigWheel | 52 x 16 x 56 | 20,000 | The landmark. Wheel and cabin are pieces of their own, the cabin stays level |
-| ParkGate | 40 x 6 x 24 | 8,000 | Arch with bulbs, two turnstiles |
-| CoasterTrain | 7 x 11 x 6 | 8,000 | One car, nose piece separate |
-| CoasterTrack, CoasterBend, CoasterPost | 8 x 24 x 3, 24 x 24 x 3, 8 x 4 x 20 | 800 | They repeat, so very light |
-| RideStation | 30 x 18 x 15 | 8,000 | Roofed platform with a booth |
-| BumperCar | 6 x 8 x 6 | 5,000 | Rubber ring, pole with a spark |
-| BumperHall | 56 x 44 x 18 | 8,000 | Hollow, open at two sides |
-| FlumeLog, FlumeTrough | 6 x 13 x 5, 8 x 24 x 6 | 3,000, 800 | |
-| TeacupRide | 34 x 34 x 9 | 8,000 | Plate, one cup and the teapot are pieces of their own |
-| GhostFront | 40 x 10 x 26 | 8,000 | Two doors that the cars push open |
-| CardboardGhost | 6 x 1 x 9 | 800 | Folds out |
-| PrizeStall | 18 x 12 x 15 | 8,000 | Striped roof, shelves full of plush |
-| TinPyramid | 4 x 2 x 4 | 800 | Six tins, each a piece of its own |
-| PlushBear | 8 x 6 x 10 | 3,000 | |
-| HeightBear | 4 x 2 x 8 | 1,500 | Paw held out at 5 studs |
-| QueuePost, QueueRibbon | 1 x 1 x 4, 8 x 0.2 x 1 | 500, 100 | |
-| RideLever | 4 x 3 x 6 | 1,500 | Arm is a piece of its own, two lamps for the power |
-| SnackCart | 9 x 6 x 11 | 3,000 | Popcorn, umbrella |
-| BulbLamp | 3 x 3 x 15 | 1,500 | |
+| Model | Size | Limit | Count | Pivot and moving parts |
+| --- | --- | ---: | ---: | --- |
+| BigWheel | 52 x 16 x 56 | 20,000 | 1 | The landmark: two A-frames with an axle at 29.5. Free between the legs, the lowest cabin hangs there. Without ring and cabins |
+| WheelRing | 52 x 4 x 52 | 8,000 | 1 | Turns. **Pivot in its hub.** Eight arms, cabins hang at a radius of 23 |
+| WheelCabin | 6 x 6 x 7 | 1,500 | 8 | Moves, stays level. Two seats side by side, open in front, hangs 5.6 under its pin |
+| ParkGate | 40 x 6 x 24 | 8,000 | 1 | Arch with bulbs, two turnstiles, 24 wide in the middle |
+| RideStation | 30 x 18 x 15 | 8,000 | 2 | Roof on four posts, a booth at one side. The track runs through under the roof |
+| CoasterTrain | 7 x 11 x 6 | 8,000 | 3 or 4 | Moves. One car with two seats side by side, along its depth |
+| CoasterTrack | 8 x 6 x 3 | 400 | about 125 | Loose. Two rails and sleepers, they fit end to end, rails on top |
+| CoasterPost | 4 x 4 x 14 | 800 | about 28 | Solid, white steel |
+| CoasterFrame | 4 x 4 x 8 | 400 | up to 90 | Loose, stands on a post and on itself |
+| CoasterSkirt | 8 x 10 x 3 | 400 | 8 | Low boards beside the track where it comes down |
+| LowArch | 16 x 3 x 12 | 3,000 | 2 | Loose, over the track, free 9 wide and 8 high. The words HEADS DOWN come from the game |
+| BumperHall | 56 x 44 x 18 | 8,000 | 1 | Four pillars, roof with a net, kerb of 2.5. Openings in the middle of each side |
+| BumperCar | 6 x 8 x 6 | 5,000 | 6 | Moves. Rubber ring, pole to the net. Front is the way it drives. Comes in six colours, so a picture each |
+| FlumeLog | 6 x 13 x 5 | 3,000 | 1 | Moves. Four seats in two rows, room for things behind them |
+| FlumeTrough | 8 x 12 x 5 | 800 | 17 | Loose and tilted, they fit end to end. The water comes from the game |
+| FlumeBase | 10 x 12 x 3 | 400 | about 8 | Solid foot under the trough |
+| FlumeRock | 10 x 24 x 14 | 3,000 | 4 | Solid rock under the high part |
+| FlumePool | 18 x 24 x 3 | 3,000 | 1 | Basin where the log lands. The water comes from the game |
+| TeacupRide | 34 x 34 x 9 | 8,000 | 1 | Edge and the teapot in the middle, without plate and cups |
+| CupPlate | 33 x 33 x 0.3 | 800 | 1 | Turns. Flat and round |
+| TeaCup | 6 x 6 x 4 | 1,500 | 4 | Turns. A seat in it |
+| GhostFront | 40 x 10 x 26 | 8,000 | 1 | Painted front, one way in and one way out, 15 wide each |
+| GhostHall | 40 x 40 x 18 | 3,000 | 1 | Hollow and dark, a wall in the middle. Open in front |
+| GhostCar | 6 x 8 x 5 | 3,000 | 2 | Moves. Two seats side by side |
+| CardboardGhost | 6 x 1 x 9 | 800 | 5 | Folds up from lying flat. **Hinge at its lower edge** |
+| PrizeStall | 18 x 12 x 15 | 8,000 | 3 | Striped roof, shelves, a counter at 3.5. The tins stand on a board inside, at 4 |
+| GrandStall | 26 x 14 x 18 | 8,000 | 1 | The same in large, a gold frame for the main prize |
+| PrizeBell | 6 x 5 x 20 | 3,000 | 1 | High striker with the bell on top. The light that climbs comes from the game |
+| TinPyramid | 4 x 2 x 4 | 800 | 3 | Moves. Six tins in one piece |
+| PlushBear | 8 x 6 x 10 | 3,000 | up to 4 | Also worn on the back at a third of its size |
+| PrizeBalloon | 3 x 3 x 7 | 500 | up to 4 | With its string |
+| HeightBear | 4 x 2 x 8 | 1,500 | 3 | Paw held out at 5 studs |
+| QueuePost | 1 x 1 x 4 | 500 | about 65 | Loose, brass |
+| QueueRibbon | 8 x 0.2 x 1 | 100 | 60 | Loose, hangs in the middle a little. **Pivot at its lower edge**, 2.6 over the ground |
+| RideLever | 4 x 3 x 6 | 1,500 | 7 | Box of the lever with two lamps |
+| RideLeverArm | 1 x 1 x 4 | 300 | 7 | Moves. **Pivot at its lower end**, 2.8 over the ground |
+| SnackCart | 9 x 6 x 11 | 3,000 | about 3 | Popcorn and an umbrella |
+| BulbLamp | 3 x 3 x 15 | 1,500 | about 14 | |
+| InfoDesk | 9 x 6 x 11 | 3,000 | 1 | A little office with a loudspeaker on its roof. The lost child belongs here |
+
+Items, each with picture and model: ThemePark items in src/common/shared/Items.luau, six of them.
+
+### Sounds
+
+Until they exist, published ones stand in, see UNTIL in src/common/shared/Art.luau.
+
+| Name | Seconds | What it is |
+| --- | ---: | --- |
+| RideLever | 0.8 | A heavy lever with a click at the end |
+| RideStart | 2 | A tired motor wakes up, two rings of a fairground bell |
+| RideStop | 2 | Power goes, everything hums down |
+| RideOutOfOrder | 3 | Metal bends, a spring, one bulb |
+| RideMusic | 12 | A cheerful barrel organ, slightly out of tune. Has to fit end to end |
+| CoasterLift | 0.5 | One click of the chain |
+| CoasterRush | 3 | Wheels on steel, rushing past |
+| CoasterBrake | 2 | Squeaking stop, air |
+| CoasterFlash | 1 | Old camera flash with its whine |
+| CoasterCheer | 2 | Four people with their hands up, happy |
+| WheelCreak | 2 | Big and slow, old iron |
+| BumperHit | 0.6 | Rubber on rubber, a little spark |
+| BumperHum | 4 | Electric motor, loop |
+| FlumeRun | 3 | A log shoots down a water slide |
+| FlumeSplash | 2 | A big one, then drops |
+| CupSpin | 3 | A wooden floor that turns, cups clink |
+| GhostBoo | 1 | Boo through a cardboard tube, friendly |
+| GhostFold | 0.5 | Cardboard claps shut |
+| GhostGift | 2 | A shy little chime |
+| QueueSigh | 1.5 | Somebody very large has to wait |
+| QueueTear | 0.8 | A velvet ribbon tears, a brass post rings |
+| BearSorry | 2 | A wooden bear says sorry, without words |
+| StallThrow | 0.4 | A light ball is thrown |
+| StallTins | 1.2 | Six tins fall |
+| StallMiss | 0.5 | A ball hits cloth |
+| StallWin | 2 | Little fanfare |
+| BellRing | 2 | The bell of a high striker |
+| BalloonUp | 1.5 | A balloon squeaks and lifts |
+| ParkVoice | 5 | Loudspeaker: the smallest member of the crew is asked to come to the information desk |
+| RoomThemePark | 30 | Empty park at night: bulbs hum, a far organ, wind. Loop |
+| ClosingThemePark | 5 | Loudspeaker: the park closes, please get off all rides |
 
 ## Western town in detail
 

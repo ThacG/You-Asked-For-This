@@ -111,6 +111,14 @@ Weather.Places = {
 		sky = "Moon", lean = 60,
 		drone = "RoomForest", loud = 0.3, -- until it has a sound of its own
 	},
+	-- Night over wet paving, a full moon, a little fog between the rides and bulbs everywhere.
+	ThemePark = {
+		day = look("4A4A66", "6C6C98", 0.9, 15.8, 0.3, 1.5, "3C4470", "1C1E42", 0, 0, "4C4A68", 0.03),
+		dusk = look("3A3854", "56547E", 0.55, 15.9, 0.36, 1.9, "302F5A", "16152F", 0, 0, "38364F", 0),
+		dark = look("12111C", "1A1828", 0.12, 0.2, 0.44, 1.5, "1E1C36", "0B0A16", 0, 0, "1C1A2C"),
+		sky = "Moon", lean = 60,
+		drone = "RoomThemePark", loud = 0.3,
+	},
 	-- Black sky and a hard white sun: no air, so no haze and no clouds. The big blue planet is drawn by MoonController.
 	Moon = {
 		day = look("50546E", "7C809C", 2.4, 14.5, 0, 0, "101018", "08080E", 0, 0, "FFFFFF"),

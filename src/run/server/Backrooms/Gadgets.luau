@@ -2,6 +2,7 @@
 -- Where the special things of a place go: lockers to hide in, call buttons, levers and secret paintings. Everybody can reach them, nothing
 -- stands in front of them. Pure rules in map space.
 local Furniture = require(game:GetService("ReplicatedStorage").Run.Furniture)
+local Rides = require(game:GetService("ReplicatedStorage").Run.Rides)
 local Zoo = require(game:GetService("ReplicatedStorage").Run.Zoo)
 local Volcano = require(game:GetService("ReplicatedStorage").Run.Volcano)
 local Places = require(game:GetService("ReplicatedStorage").Run.Places)
@@ -280,6 +281,32 @@ function Gadgets.place(id: string, plan: any, layout: any, seed: number): { Gadg
 					break
 				end
 			end
+		end
+		return list
+	elseif only == "Rides" then -- a lever for every ride, one more at the other station, a counter for every stall, and the bell
+		local list = {}
+		local function add(kind: string, at: any, u: number, v: number): any
+			local x, z = Rides.spot(at, u, v)
+			local one: any = { kind = kind, x = x, z = z, outX = at.outX, outZ = at.outZ, room = 1 }
+			for _, room in plan.rooms do
+				if math.abs(x + at.outX * STAND - room.box.x) <= room.box.w / 2 and math.abs(z + at.outZ * STAND - room.box.z) <= room.box.d / 2 then
+					one.room = room.id
+				end
+			end
+			table.insert(list, one)
+			return one
+		end
+		local park: Rides.Plan? = plan.rides
+		if park then
+			for i, ride in park.rides do
+				add("ParkLever", ride, ride.lever[1], ride.lever[2]).ride = i
+			end
+			local x, _, z = Rides.track(park.track, park.track.long / 2)
+			add("ParkLever", { x = x, z = z, outX = 0, outZ = -1 }, 12, 17).ride = 1
+			for i, stall in park.stalls do
+				add("ParkStall", stall, 0, 7).stall = i
+			end
+			add("ParkBell", park.vault, 19, 6.5)
 		end
 		return list
 	elseif only == "Cages" then -- a lever and a hatch for food beside every gate, both out on the path, and the buckets in the kitchen

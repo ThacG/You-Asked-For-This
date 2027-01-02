@@ -9,6 +9,7 @@ local GearRules = require(ReplicatedStorage.Run.GearRules)
 local Kinds = require(script.Parent.Parent.Creatures.Kinds)
 local ProblemService = require(script.Parent.ProblemService)
 local Pool = require(ReplicatedStorage.Run.Pool)
+local Rides = require(ReplicatedStorage.Run.Rides)
 local RunConfig = require(ReplicatedStorage.Run.RunConfig)
 
 local GaitService = {}
@@ -68,6 +69,9 @@ local function apply(player: Player, mine: Legs)
 		end
 		if (player:GetAttribute("Buffet") or 0) > workspace:GetServerTimeNow() then -- espresso jelly, see CruiseActs
 			speed *= Cruise.Dome.pace
+		end
+		if (player:GetAttribute("Snack") or 0) > workspace:GetServerTimeNow() then -- from a prize stall, see RideActs
+			speed *= Rides.Snack.pace
 		end
 		speed *= player:GetAttribute("Glue") or 1 -- a puddle, see TrapService
 		speed *= GearRules.legs(player, workspace:GetServerTimeNow()) -- Overtime, and the panting after it

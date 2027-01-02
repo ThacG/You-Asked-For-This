@@ -176,6 +176,9 @@ return function(Field: any, Lands: any, Furniture: any, id: string, seeds: numbe
 		for _, yard in if plan.zoo then plan.zoo.yards else {} do -- its zones are all lawn, the animals make the difference
 			table.insert(shape, `{yard.kind}{yard.off}`)
 		end
+		if plan.rides then -- the same here: which side everything is on, where the stations are and where the lamps stand
+			table.insert(shape, `{plan.rides.middle}{plan.rides.side}{plan.rides.track.first}{plan.rides.vault.x}{plan.pieces[#plan.pieces].x}`)
+		end
 		outlines[table.concat(shape)] = true
 		check("starts at the doors", plan.rooms[1].kind == "Entrance" and plan.rooms[1].c == 4 and plan.rooms[1].r == 1)
 		check("safe buildings", #plan.homes >= land.homes[1] and #plan.homes <= land.homes[2])

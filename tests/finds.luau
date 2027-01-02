@@ -72,7 +72,7 @@ return function(run: any, server: any, shop: any, maze: any, part: { string }?):
 		for _, depth in { 1, 6 } do
 			local seen, both = {}, 0
 			for seed = 1, SEEDS do
-				for _, place in { "Desert", "Mansion", "Beach", "Station", "Graveyard", "Castle", "Supermarket", "Backrooms", "Hospital", "Prison", "Forest", "Museum", "Circus", "Hotel", "Cavern", "Farm", "Arctic", "Candyland", "Volcano", "Underwater", "Moon", "Airport", "Jungle", "Pool", "Zoo", "Cruise" } do
+				for _, place in { "Desert", "Mansion", "Beach", "Station", "Graveyard", "Castle", "Supermarket", "Backrooms", "Hospital", "Prison", "Forest", "Museum", "Circus", "Hotel", "Cavern", "Farm", "Arctic", "Candyland", "Volcano", "Underwater", "Moon", "Airport", "Jungle", "Pool", "Zoo", "Cruise", "ThemePark" } do
 					local list = Finds.roll(place, depth, seed)
 					for _, id in list do
 						seen[id] = (seen[id] or 0) + 1

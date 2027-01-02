@@ -45,6 +45,8 @@ Finds.Acts = {
 	Breath = { near = 18, lasts = 20 }, -- hold your breath beside him as long as he says, see PoolActs
 	Keyring = { action = "Reach for the key", hold = 0.6, uses = 1, near = 14 }, -- it floats, and one locker fits, see PoolActs
 	Whistle = { action = "Blow", hold = 0.5, uses = 1, near = 14 }, -- shuts every gate of the zoo, see ZooActs
+	Lost = { action = "Report here", hold = 0.5, near = 0 }, -- a voice asks for the smallest of the crew, see FindService
+	Shove = { action = "Push", hold = 1.5, near = 16, needs = 3 }, -- so many pushes, and two people push twice as fast. See RideActs for where it goes
 	Habitat = { action = "Press the button", hold = 0.3, near = 18, wait = 12, reach = 9 }, -- a voice explains whoever stands there. Who listens to the end gets something
 	Encore = { action = "Play along", hold = 12, uses = 1, near = 18 }, -- and every hunter on that deck sways, see CruiseActs
 	Breakfast = { action = "Knock with the tray", hold = 0.8, uses = 1, near = 16 }, -- the tray waits in the buffet, see CruiseActs
@@ -111,6 +113,8 @@ Finds.List = {
 	find("BigPearl", "Underwater", 12, "Clam", "THE BIG PEARL", "It opens for a moment. Do not dawdle.", { main = "GiantClam", rank = 4, gifts = 1 }),
 	find("KeeperWhistle", "Zoo", 10, "Whistle", "KEEPER'S WHISTLE", "Forgotten under a bench. It is very strict.", { main = "LeatherBench" }),
 	find("EmptyEnclosure", "Zoo", 7, "Habitat", "EMPTY ENCLOSURE", "The sign says who lives here. It is you.", { main = "HabitatSign", set = { "ZooWallHalf", "ZooWallHalf" }, rank = 4, gifts = 3 }),
+	find("LostChild", "ThemePark", 9, "Lost", "THE LOST CHILD", "The smallest of you is being asked for.", { main = "InfoDesk", rank = 3, gifts = 1 }),
+	find("ThirteenthCar", "ThemePark", 6, "Shove", "THIRTEENTH CAR", "It never ran. Nobody wrote down why.", { main = "CoasterTrain", rank = 5, gifts = 1 }),
 	find("LastBand", "Cruise", 9, "Encore", "THE LAST BAND", "Nobody told them to stop. One is missing.", { built = true }),
 	find("LateGuest", "Cruise", 7, "Breakfast", "GUEST IN 217", "He never checked out. He is still hungry.", { built = true, rank = 5, gifts = 2 }),
 	find("PassingWhale", "Underwater", 6, "Whale", "PASSING WHALE", "It sings, and everybody breathes again."),

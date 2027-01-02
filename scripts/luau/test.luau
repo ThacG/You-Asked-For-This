@@ -209,7 +209,7 @@ end
 SUITES.decks = function()
 	return load("tests/decks.luau")(load(`{SERVER}/Shop/Decks.luau`), load(`{RUN}/Furniture.luau`), load(`{SERVER}/Open/Field.luau`), load(layout), load("tests/walker.luau"))
 end
-for _, id in { "Supermarket", "Backrooms", "School", "Hospital", "Prison", "Mansion", "Station", "Hotel", "Museum", "Cavern", "Airport", "Pool", "Beach", "Forest", "Desert", "Graveyard", "Farm", "Castle", "City", "Circus", "Arctic", "Candyland", "Underwater", "Volcano", "Moon", "Jungle", "Zoo" } do -- does every hunter find a way to people upstairs, on roofs and in corners
+for _, id in { "Supermarket", "Backrooms", "School", "Hospital", "Prison", "Mansion", "Station", "Hotel", "Museum", "Cavern", "Airport", "Pool", "Beach", "Forest", "Desert", "Graveyard", "Farm", "Castle", "City", "ThemePark", "Circus", "Arctic", "Candyland", "Underwater", "Volcano", "Moon", "Jungle", "Zoo" } do -- does every hunter find a way to people upstairs, on roofs and in corners
 	SUITES[`routes-{string.lower(id)}`] = function()
 		local map = if id == "Supermarket" then load(layout) elseif load(`{SERVER}/Open/Lands.luau`).List[id] then load(`{SERVER}/Open/Field.luau`).of(id) else load(maze).of(id)
 		return load("tests/routes.luau")(load, map, id, 2)
@@ -471,6 +471,12 @@ SUITES["finds-zoo"] = function()
 end
 SUITES["places-zoo"] = function()
 	return load("tests/places.luau")({ "Zoo" }, load(field).of, load(`{SERVER}/Backrooms/Gadgets.luau`), load(`{RUN}/Places.luau`), load("src/shared/Contract.lua"), load(`{RUN}/RunText.luau`), load(`{RUN}/Fit.luau`), load(`{SERVER}/Smash.luau`), load(`{RUN}/Furniture.luau`))
+end
+SUITES["finds-themepark"] = function()
+	return load("tests/finds.luau")(node(RUN), node(SERVER), load(layout), load(maze), { "ThemePark" })
+end
+SUITES["places-themepark"] = function()
+	return load("tests/places.luau")({ "ThemePark" }, load(field).of, load(`{SERVER}/Backrooms/Gadgets.luau`), load(`{RUN}/Places.luau`), load("src/shared/Contract.lua"), load(`{RUN}/RunText.luau`), load(`{RUN}/Fit.luau`), load(`{SERVER}/Smash.luau`), load(`{RUN}/Furniture.luau`))
 end
 
 for _, name in { "ceiling", "jobs", "lock", "nerve", "tools", "treasures", "trouble" } do
@@ -1390,6 +1396,20 @@ end)
 for part = 1, 4 do -- 240 seeds in all
 	SUITES[`zoo-map{part}`] = function()
 		return load("tests/zoo-map.luau")(node(RUN), node(SERVER), load(field), part * 60 - 59, part * 60)
+	end
+end
+later("themepark", function(test)
+	return test(node(RUN), load(field), theatre)
+end)
+later("themepark-finds", function(test)
+	return test(theatre)
+end)
+later("themepark-client", function(test)
+	return test(node(RUN), load(field), theatre)
+end)
+for part = 1, 4 do -- 240 seeds in all
+	SUITES[`themepark-map{part}`] = function()
+		return load("tests/themepark-map.luau")(node(RUN), node(SERVER), load(field), part * 60 - 59, part * 60)
 	end
 end
 later("volcano", function(test)

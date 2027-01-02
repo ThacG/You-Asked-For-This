@@ -32,7 +32,7 @@ return function(run: any, server: any, Field: any, theatre: any): string
 
 	-- Every land ----------------------------------------------------------------------------------------------
 	local RUNS = { Forest = true, Jungle = true }
-	for _, id in { "Forest", "Castle", "Jungle", "Beach", "Desert", "Graveyard", "Farm", "Arctic", "City", "Circus", "Volcano", "Underwater", "Moon", "Candyland", "Zoo" } do
+	for _, id in { "Forest", "Castle", "Jungle", "Beach", "Desert", "Graveyard", "Farm", "Arctic", "City", "Circus", "Volcano", "Underwater", "Moon", "Candyland", "Zoo", "ThemePark" } do
 		local field = Field.of(id)
 		for seed = 1, if RUNS[id] then 60 else 2 do
 			local plan = field.plan(seed)

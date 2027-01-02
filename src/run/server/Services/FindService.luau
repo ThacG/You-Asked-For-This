@@ -36,6 +36,7 @@ end
 local FindService = {}
 
 FindService.Whistle = nil :: (() -> ())? -- set by ZooActs: shuts every gate
+FindService.Thirteen = nil :: (() -> ())? -- set by RideActs: hangs car thirteen on the train
 FindService.Target = nil :: (() -> Vector3?)? -- set by ContractService: where the objective is
 
 type Shy = { body: Model, x: number, z: number, way: number, trust: { [any]: number }, last: number?, open: (number, number) -> boolean }
@@ -612,6 +613,59 @@ local function habits(now: Scene, item: Item, clock: number)
 			return true
 		end), player:GetAttribute("Gait") == "Sneak")))
 	end
+end
+
+-- How tall somebody is. The smallest of the crew is the child that is missed.
+local function tall(player: Player): number
+	local character, humanoid = player.Character, Body.humanoid(player)
+	local high = humanoid and humanoid:FindFirstChild("BodyHeightScale")
+	return (if character then character:GetScale() else 1) * (if high and high:IsA("NumberValue") then high.Value else 1)
+end
+
+function acts.Lost(now, item, player)
+	if item.used > 0 or not player then
+		return
+	end
+	local smallest: Player = player
+	for _, mate in Players:GetPlayers() do
+		if Body.root(mate) and tall(mate) < tall(smallest) - 0.01 then -- of two who are as tall, whoever asks first
+			smallest = mate
+		end
+	end
+	if smallest ~= player then
+		item.readyAt = workspace:GetServerTimeNow() + 1
+		StateService.Tell(player, "ParkLostNot", smallest.DisplayName)
+	else
+		acts.Chest(now, item, player)
+	end
+end
+
+-- The thirteenth car stands in the wrong place. Two people push twice as well as one.
+function acts.Shove(_, item, player)
+	if not player or item.gone then
+		return
+	end
+	local helps = 0
+	for _, mate in Players:GetPlayers() do
+		helps += if Body.near(mate, item.part.Position, item.act.near) then 1 else 0
+	end
+	item.used += if helps > 1 then 2 else 1
+	did(item)
+	CreatureService.Noise("Clatter", item.part.Position, 50, player.UserId)
+	if item.used < item.act.needs then
+		StateService.Tell(player, "ParkPush")
+		return
+	end
+	close(item)
+	for _, part in if item.home then item.home:GetDescendants() else {} do -- it rolls onto the track
+		if part:IsA("BasePart") then
+			part.Transparency, part.CanCollide, part.CanQuery, part.CastShadow = 1, false, false, false
+		end
+	end
+	if FindService.Thirteen then
+		FindService.Thirteen()
+	end
+	everybody("ParkThirteen")
 end
 
 function acts.Hush(now, item)

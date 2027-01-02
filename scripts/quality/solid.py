@@ -26,7 +26,7 @@ LOCAL = gate.LOCAL / "CapsuleRun"                           # the main folder, a
 # The order of ShopDress.Load. A later place that has a model of the same name replaces it.
 INSIDE = ("Shop", "Office", "School", "Hospital", "Prison", "Mansion", "Station", "Cavern", "Museum", "Hotel", "Airport", "Pool", "Cruise", "PrisonHall", "StationHall", "SchoolHall", "HospitalHall", "Manor", "Flights")
 ORDER = ("Shop", "Office", "School", "Hospital", "Prison", "Mansion", "Station", "Forest", "Beach", "Museum", "Circus", "Castle", "Desert", "Cavern", "Graveyard", "Town", "Farm", "Keep", "Arctic", "Candy", "Fair", "Hotel", "Finds",
-         "Volcano", "Underwater", "Moon", "Airport", "Jungle", "Pool", "Zoo", "Cruise", "PrisonHall", "StationHall", "SchoolHall", "HospitalHall", "Manor", "Flights")
+         "Volcano", "Underwater", "Moon", "Airport", "Jungle", "Pool", "Zoo", "Cruise", "ThemePark", "PrisonHall", "StationHall", "SchoolHall", "HospitalHall", "Manor", "Flights")
 NAMES = {"Farm": {"StoneWell": "FarmWell"}, "Arctic": {"IronBrazier": "SnowBrazier"}, "Volcano": {"StoneHead": "TickleHead", "Basket": "LiftCage"}, "Moon": {"CrystalCluster": "MoonCrystals"},
          "Airport": {"LuggagePile": "TerminalBags"}, "Jungle": {"FallenTrunk": "GorgeTrunk"}, "Zoo": {"TicketBooth": "ZooBooth"}}
 CELL = 0.5                                                 # studs of one square of the plans below

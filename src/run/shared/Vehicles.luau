@@ -16,6 +16,7 @@ export type Row = {
 	pulse: number, pitch: number, horn: number, loud: number, -- the sound of its engine and of its horn
 	sit: number?, -- how much higher the eyes of its driver are, where the steering wheel would be in front of them
 	wheels: { Wheel },
+	seats: { { number } }?, -- where somebody sits, for those that have no module of their own
 }
 
 Vehicles.Wheel = { go = 4.5, home = 7 } -- how fast the steering wheel turns, from the middle to one side is 1, and how fast it comes back
@@ -40,6 +41,12 @@ Vehicles.List = {
 		top = 20, back = 9, gain = 13, brake = 34, coast = 11, bend = 0.1, calm = 0.4, half = 4, long = 7, up = 3,
 		pulse = 0.85, pitch = 0.55, horn = 0.6, loud = 0.5, sit = 1.3,
 		wheels = { wheel("WheelFront", 3.35, 1.95, 5.2, true), wheel("WheelFront", -3.35, 1.95, 5.2, true), wheel("WheelBack", 3.38, 3.4, -4.1, false), wheel("WheelBack", -3.38, 3.4, -4.1, false) },
+	},
+	Bumper = { -- there are six of them, see shared/Rides and RideActs
+		name = "BUMPER CAR", drive = "Bumper", ride = "BumperSeat", set = "ThemeParkPieces", body = "BumperCar", block = nil,
+		top = 19, back = 10, gain = 26, brake = 40, coast = 12, bend = 0.15, calm = 0.35, half = 3, long = 4, up = 2.5,
+		pulse = 0.5, pitch = 1.7, horn = 1.6, loud = 0.16,
+		wheels = {}, seats = { { 0, 2.2, -0.6 } },
 	},
 } :: { [string]: Row }
 

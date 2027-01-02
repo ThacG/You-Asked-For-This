@@ -44,7 +44,7 @@ Thac's list of 2 January 2027, after playing the newest version. It replaces the
 | 26 | More in the shop, and cosmetics that unlock by level like items and abilities | Asked for by Thac, see [section 18](#18-items-abilities-and-levels) | 40 looks by level, a better compass and ten decorations built with their models. Looks and decorations not yet seen in Studio |
 | 19 | [Huge monsters](#19-huge-monsters) | Asked for by Thac: the kaiju is nearly alone | All ten have rules, tests, models (9.0 or 9.1) and effects (8.8 to 9.0). Held back until the models and sound pack 14 are uploaded. Frame rate on a phone, two players and indoors still have to be measured |
 | 27 | [More modes](#27-more-modes): Quick shift, Monster shift and Story | Picked by Thac on 2 January, designed by Claude Code | Quick shift and Monster shift done with one player, both need two. Story: all ten chapters built and played by one player, not rated yet |
-| 20 | [New words](#20-new-words-without-an-end) | When nothing else is open, until `/stop` | Zoo finished, map 8.7. Cruise ship finished, map 8.8. Both held back, they wait for their uploads and were played by one player. Theme park: rules are being written |
+| 20 | [New words](#20-new-words-without-an-end) | When nothing else is open, until `/stop` | Zoo finished, map 8.7. Cruise ship finished, map 8.8. Both held back, they wait for their uploads and were played by one player. Theme park: rules, map and rides built and tested without Studio, its 39 models come next |
 
 ## 14. The red pen
 

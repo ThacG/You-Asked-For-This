@@ -1,0 +1,161 @@
+{
+ "picture": "Concept_Park_A.png",
+ "models": {
+  "BigWheel": {
+   "class": "hero",
+   "most": 20000
+  },
+  "WheelRing": {
+   "class": "normal",
+   "most": 8000
+  },
+  "WheelCabin": {
+   "class": "small",
+   "most": 1500
+  },
+  "ParkGate": {
+   "class": "normal",
+   "most": 8000
+  },
+  "RideStation": {
+   "class": "normal",
+   "most": 8000
+  },
+  "CoasterTrain": {
+   "class": "normal",
+   "most": 8000
+  },
+  "CoasterTrack": {
+   "class": "small",
+   "most": 400
+  },
+  "CoasterPost": {
+   "class": "small",
+   "most": 800
+  },
+  "CoasterFrame": {
+   "class": "small",
+   "most": 400
+  },
+  "CoasterSkirt": {
+   "class": "small",
+   "most": 400
+  },
+  "LowArch": {
+   "class": "normal",
+   "most": 3000
+  },
+  "BumperHall": {
+   "class": "normal",
+   "most": 8000
+  },
+  "BumperCar": {
+   "class": "normal",
+   "most": 5000
+  },
+  "FlumeLog": {
+   "class": "small",
+   "most": 3000
+  },
+  "FlumeTrough": {
+   "class": "small",
+   "most": 800
+  },
+  "FlumeBase": {
+   "class": "small",
+   "most": 400
+  },
+  "FlumeRock": {
+   "class": "small",
+   "most": 3000
+  },
+  "FlumePool": {
+   "class": "normal",
+   "most": 3000
+  },
+  "TeacupRide": {
+   "class": "normal",
+   "most": 8000
+  },
+  "TeaCup": {
+   "class": "small",
+   "most": 1500
+  },
+  "CupPlate": {
+   "class": "normal",
+   "most": 800
+  },
+  "GhostFront": {
+   "class": "normal",
+   "most": 8000
+  },
+  "GhostHall": {
+   "class": "normal",
+   "most": 3000
+  },
+  "GhostCar": {
+   "class": "small",
+   "most": 3000
+  },
+  "CardboardGhost": {
+   "class": "small",
+   "most": 800
+  },
+  "PrizeStall": {
+   "class": "normal",
+   "most": 8000
+  },
+  "GrandStall": {
+   "class": "normal",
+   "most": 8000
+  },
+  "PrizeBell": {
+   "class": "normal",
+   "most": 3000
+  },
+  "TinPyramid": {
+   "class": "small",
+   "most": 800
+  },
+  "PlushBear": {
+   "class": "small",
+   "most": 3000
+  },
+  "PrizeBalloon": {
+   "class": "small",
+   "most": 500
+  },
+  "HeightBear": {
+   "class": "small",
+   "most": 1500
+  },
+  "QueuePost": {
+   "class": "small",
+   "most": 500
+  },
+  "QueueRibbon": {
+   "class": "small",
+   "most": 100
+  },
+  "RideLever": {
+   "class": "small",
+   "most": 1500
+  },
+  "RideLeverArm": {
+   "class": "small",
+   "most": 300
+  },
+  "SnackCart": {
+   "class": "small",
+   "most": 3000
+  },
+  "BulbLamp": {
+   "class": "small",
+   "most": 1500
+  },
+  "InfoDesk": {
+   "class": "normal",
+   "most": 3000
+  }
+ }
+}
