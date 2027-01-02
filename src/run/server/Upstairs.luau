@@ -9,6 +9,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Furniture = require(ReplicatedStorage.Run.Furniture)
 local Decks = require(script.Parent.Shop.Decks)
+local Turns = require(script.Parent.Turns)
 
 local Upstairs = {}
 
@@ -20,7 +21,7 @@ export type Model = {
 }
 export type Home = { house: boolean, kind: string, x: number, z: number, turn: number, base: number, model: Model, sin: number, cos: number }
 export type Layer = {
-	first: number, homes: { Home }, fallen: { [Home]: boolean }, crowd: { [any]: number }, -- first: the last number of the ground. homes: every building with a way up. fallen: those that broke. crowd: whoever hunts up there, and when it was last seen doing so
+	first: number, homes: { Home }, fallen: { [Home]: boolean }, crowd: { [any]: number }, -- first: the last number of the ground. homes: every building with a way up. fallen: those that broke. crowd: whoever hunts up there, and when it was last seen doing so. One list for the whole map, whoever came in when
 	ids: { [Home]: { [number]: number } }, -- where this body gets up: from a node of the model to one in here
 	x: { number }, z: { number }, up: { number }, home: { Home }, next: { { number } }, -- by number, from 1 on
 	foot: { [Home]: { x: number, z: number, one: number } }, climb: { [number]: number }, -- where the way up begins on the ground, and how long it is from there to a node. With that a search goes straight for the stairs
@@ -153,6 +154,7 @@ local function probe(solids: { Solid }, house: { w: number, d: number }?): Model
 		if known then
 			return known
 		end
+		Turns.pause()
 		local list = around(x, z)
 		local heights, found = { 0 }, {}
 		for _, box in list do
@@ -192,6 +194,7 @@ local function probe(solids: { Solid }, house: { w: number, d: number }?): Model
 		head += 1
 		local x, y, z = model.x[at], model.y[at], model.z[at]
 		high = math.max(high, y)
+		Turns.pause()
 		for i = 1, 8 do
 			local way = AROUND[i]
 			local dx, dz = math.sign(way[1]), math.sign(way[2])
@@ -249,6 +252,9 @@ local function probe(solids: { Solid }, house: { w: number, d: number }?): Model
 	local small: Model = { boxes = near, reach = reach, top = top, x = {}, y = {}, z = {}, room = {}, head = {}, next = {}, cells = {} }
 	local new: { [number]: number } = {}
 	for at = 1, #model.x do
+		if at % 64 == 0 then
+			Turns.pause()
+		end
 		if far[at] then
 			local id = #small.x + 1
 			new[at] = id
@@ -337,7 +343,7 @@ function Upstairs.homes(plan: any): { Home }
 	if loft then
 		add("Loft", loft.x, loft.z, math.atan2(-loft.intoX, loft.intoZ))
 	end
-	plan.upstairs, plan.fallen = list, {}
+	plan.upstairs, plan.fallen, plan.crowd = list, {}, {}
 	return list
 end
 
@@ -396,7 +402,7 @@ function Upstairs.layer(plan: any, first: number, body: number, tall: number, op
 	if #homes == 0 then
 		return nil
 	end
-	local layer: Layer = { first = first, homes = homes, ids = {}, fallen = plan.fallen, crowd = {}, x = {}, z = {}, up = {}, home = {}, next = {}, foot = {}, climb = {}, exits = {}, feet = {}, joints = {} }
+	local layer: Layer = { first = first, homes = homes, ids = {}, fallen = plan.fallen, crowd = plan.crowd, x = {}, z = {}, up = {}, home = {}, next = {}, foot = {}, climb = {}, exits = {}, feet = {}, joints = {} }
 	local need, count = (if body <= 3 then 0.4 else body / 4) - 0.01, 0 -- whoever is no wider than a person squeezes past a rail as people do
 	for _, home in if body > Upstairs.Most or tall > Upstairs.Head then {} else homes do
 		local model = home.model

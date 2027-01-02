@@ -10,6 +10,12 @@ return function(load: (any) -> any, Layout: any, id: string, seeds: number): str
 	local Upstairs, Decks, Furniture = load(`{SERVER}/Upstairs.luau`), load(`{SERVER}/Shop/Decks.luau`), load("src/run/shared/Furniture.luau")
 	local Fit, Walker = load("src/run/shared/Fit.luau"), load("tests/walker.luau")
 	local DT, LONG = 1 / 20, 30
+	local Turns, Thought = load(`{SERVER}/Turns.luau`), load(`{creatures}/Thought.luau`)
+	local left = 0
+	Turns.clock = function(): number -- every question costs one of these
+		left -= 1
+		return if left > 0 then -1 else 1
+	end
 	local HUNT = Layout.Hunt or { sight = 1, pace = 1 }
 	local WHO = { "Goose", "Zombie", "Gorilla", "Dinosaur" }
 	local failed: { string }, checks, notes: { string } = {}, 0, {}
@@ -60,8 +66,19 @@ return function(load: (any) -> any, Layout: any, id: string, seeds: number): str
 				end
 			end
 		end
-		for _, one in near do -- something else may stand there
-			local taken = false
+		for _, one in near do -- something else may stand there, or the land ends here: a house on its edge has nothing behind it
+			local taken, land = false, false
+			for _, room in plan.rooms do
+				land = land or math.abs(room.box.x - one[2]) <= room.box.w / 2 and math.abs(room.box.z - one[3]) <= room.box.d / 2
+			end
+			taken = not land
+			for _, list in { plan.things or {}, plan.walls or {} } do
+				for _, at in list do
+					if at.kind ~= one[1] and not at.firm and math.abs(at.x - one[2]) <= at.w / 2 + 1.2 and math.abs(at.z - one[3]) <= at.d / 2 + 1.2 then
+						taken = true
+					end
+				end
+			end
 			for _, at in all do
 				if at.kind ~= one[1] and (at.x - one[2]) ^ 2 + (at.z - one[3]) ^ 2 < (math.max(at.row.w, at.row.d) / 2 + 3) ^ 2 then
 					taken = true
@@ -163,7 +180,7 @@ return function(load: (any) -> any, Layout: any, id: string, seeds: number): str
 		Brain.become(mind, 0, "Chase")
 		mind.planAt = 0
 		local thinkAt, noiseAt, mark, markAt, pushing, hit, wrong, sieged, strikes = 0, 0, { x = mind.x, z = mind.z }, 0, 0, nil, 0, false, {}
-		local attackAt = -9
+		local attackAt, animal, due = -9, { mind = mind, world = world } :: any, false
 		while world.now < LONG do
 			world.now += DT
 			local now = world.now
@@ -175,7 +192,13 @@ return function(load: (any) -> any, Layout: any, id: string, seeds: number): str
 			if now >= thinkAt then
 				thinkAt = now + 0.2
 				world.people = { me }
-				Siege.think(brain, mind, world)
+				due = true
+			end
+			if due or animal.thought then -- a step has time for so many points of a search, see Turns. The suites pace-* look at the real time
+				due, left = false, 25
+				Thought.go(animal, now, 0, function()
+					Siege.think(brain, mind, world)
+				end)
 			end
 			brain.move(mind, world, DT * HUNT.pace)
 			Siege.step(mind, world, DT)

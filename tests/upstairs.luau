@@ -103,7 +103,7 @@ return function(load: (any) -> any): string
 		return jump, air
 	end
 
-	for _, one in { { "City", "Diner" }, { "Castle", "Keep" }, { "Beach", "LifeguardStation" }, { "Arctic", "PolarStation" }, { "Forest", "RangerTower" } } do
+	for _, one in { { "City", "Diner" }, { "Castle", "Keep" }, { "Beach", "LifeguardStation" }, { "Arctic", "PolarStation" }, { "Forest", "RangerTower" }, { "Zoo", "LookoutTower" } } do
 		local place = scene(one[1], 1, "Zombie")
 		local high = top(place.floor, one[2])
 		check(`{one[2]}: a zombie fits on its stairs`, high ~= nil and high.up > 10)
@@ -139,6 +139,31 @@ return function(load: (any) -> any): string
 			return down ~= nil
 		end)
 		check(`{one[2]}: having lost somebody it comes down, {down}`, down ~= nil)
+		-- It lost them while they ran up there: it looks all the way up, and only then its time begins.
+		mind = Hunter.new("Zombie", out.x, out.z, 6)
+		after(mind, man(high))
+		local there, over, began = nil, nil, nil
+		play({ mind }, place, nil, 70, function(now): boolean?
+			if mind.mode == "Search" then
+				began = began or now
+			elseif began and not over then
+				over = now
+			end
+			there = there or (if Brain.away(mind, high) < 4 and math.abs((mind.up or 0) - high.up) < 1.5 then now else nil)
+			return over ~= nil
+		end)
+		check(`{one[2]}: it follows to the top, {there}, search {began} to {over}`, there ~= nil and over ~= nil and over - there > 1)
+		check(`{one[2]}: but for no longer than that, search {began} to {over}`, began ~= nil and over ~= nil and over - began < 9 + Siege.Climb + 1)
+		mind = Hunter.new("Zombie", out.x, out.z, 6) -- and one that hardly gets forward gives up in the end
+		mind.until_, mind.checks, place.noises = 9, 0, Stimuli.new()
+		Brain.become(mind, 0, "Search")
+		Brain.follow(mind, Grid.path(place.floor, mind, high), 1.5)
+		over = nil
+		play({ mind }, place, nil, 40, function(now): boolean?
+			over = if mind.mode ~= "Search" then now else nil
+			return over ~= nil
+		end)
+		check(`{one[2]}: nobody is looked for for ever, {over}`, over ~= nil and over > 15 and over < 26)
 		-- It catches somebody in the dead end, and then leaves them a way out.
 		mind = Hunter.new("Zombie", high.x, high.z, 7)
 		local way = Grid.path(place.floor, out, high)

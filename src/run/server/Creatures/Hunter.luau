@@ -747,7 +747,11 @@ function Hunter.think(mind: Mind, world: World)
 		if sound and Brain.away(sound, CAPSULE) >= 26 then
 			if mode ~= "Investigate" or now >= mind.planAt then
 				mind.planAt = now + 0.8
-				go(mind, world, { x = sound.x, z = sound.z, up = sound.up }, mind.kind.roam * 1.6)
+				local same = mind.sound
+				if mode ~= "Investigate" or Brain.arrived(mind) or not same or Brain.away(same, sound) > 3 then -- it is on its way there already
+					mind.sound = { x = sound.x, z = sound.z, up = sound.up }
+					go(mind, world, mind.sound, mind.kind.roam * 1.6)
+				end
 				if mode ~= "Investigate" then
 					Brain.become(mind, now, "Investigate")
 					Brain.say(mind, "Sniff", 30, world)

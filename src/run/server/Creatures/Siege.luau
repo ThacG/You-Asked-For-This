@@ -6,6 +6,7 @@
 -- Runs before and after the brain of every hunter, whatever it is. Pure rules in map space.
 local Brain = require(script.Parent.Brain)
 local Grid = require(script.Parent.Grid)
+local Turns = require(script.Parent.Parent.Turns)
 local Upstairs = require(script.Parent.Parent.Upstairs)
 
 local Siege = {}
@@ -16,6 +17,7 @@ Siege.Stand = { 8, 15 } -- it stands this far from the way out, so that somebody
 Siege.Gone = 12 -- seconds until somebody it gave up on is of interest again
 Siege.Stuck = 2 -- seconds without progress
 Siege.Shun = 6 -- and for so long it takes no way past the same spot
+Siege.Climb = 15 -- so many seconds longer at most it looks for somebody while it is still on its way up or down to where they were
 Siege.Reach = 150 -- how far the way out may be from where they are, on foot
 local WANTS = { Chase = true, Stalk = true, Track = true, Notice = true, Roam = true, Search = true, Investigate = true } :: { [string]: boolean } -- in between, not in the middle of an attack
 local AFTER = { Chase = true, Stalk = true, Track = true } :: { [string]: boolean }
@@ -30,12 +32,17 @@ local function size(mind: any): number
 	return math.max(1, mind.size or 1)
 end
 
+local function holds(mind: any, layer: any, now: number): boolean -- one that was sent away or beaten up there no longer counts
+	local at = layer.crowd[mind]
+	return at ~= nil and now - at < 1 and now >= at
+end
+
 local function full(mind: any, layer: any, now: number): boolean
 	local others = 0
-	for other, at in layer.crowd do -- one that was sent away or beaten up there no longer counts
-		others += if other ~= mind and now - at < 1 and now >= at then 1 else 0
+	for other in layer.crowd do
+		others += if other ~= mind and holds(other, layer, now) then 1 else 0
 	end
-	return others >= Upstairs.Crowd and not layer.crowd[mind]
+	return others >= Upstairs.Crowd and not holds(mind, layer, now)
 end
 
 -- Can it ever lay a hand on somebody there? Cheap: everything its floor holds can be walked to, see Hunter.floor.
@@ -104,6 +111,7 @@ local function stand(mind: any, floor: Grid.Floor, exit: Grid.Point): Grid.Point
 	local found = Grid.search(floor, exit, Siege.Stand[2] + (if mind.big then 4 else 0))
 	local best, score = exit, -math.huge
 	for i = 1, #found.reached, 3 do
+		Turns.pause()
 		local id = found.reached[i]
 		local at = Grid.at(floor, id)
 		local far = away(at, exit)
@@ -276,6 +284,7 @@ function Siege.think(brain: any, mind: any, world: any)
 		world.people = left
 	end
 	brain.think(mind, world)
+	now = world.now -- it may have taken several steps, see Turns
 	local layer, last = world.floor.upper, mind.way[#mind.way]
 	if layer and last and (last.up or 0) > Upstairs.High and (mind.up or 0) <= Upstairs.High then -- on its way up, after somebody or only after a sound
 		if not full(mind, layer, now) then
@@ -356,7 +365,13 @@ function Siege.settle(mind: any, world: any, dt: number)
 		end
 	end
 	if layer then
-		layer.crowd[mind] = if (mind.up or 0) > Upstairs.High then world.now else layer.crowd[mind]
+		local last = mind.way[#mind.way]
+		local climbs = last ~= nil and (last.up or 0) > Upstairs.High and not Brain.arrived(mind)
+		if (mind.up or 0) > Upstairs.High or climbs and not full(mind, layer, world.now) then -- its place is kept until it is there, however seldom it thinks
+			layer.crowd[mind] = world.now
+		elseif climbs then -- it set out before its thought was finished
+			Brain.stop(mind)
+		end
 	end
 end
 
@@ -366,6 +381,13 @@ function Siege.step(mind: any, world: any, dt: number, still: boolean?)
 	Siege.settle(mind, world, dt)
 	if mind.shun and now >= mind.shun.till then
 		mind.shun = nil
+	end
+	local to = mind.way[#mind.way]
+	if mind.mode ~= "Search" or mind.siege then
+		mind.climbed = nil
+	elseif to and not Brain.arrived(mind) and mind.until_ and math.abs((to.up or 0) - (mind.up or 0)) > 1 and (mind.climbed or 0) < Siege.Climb then -- its time begins when it is there
+		mind.climbed = (mind.climbed or 0) + dt
+		mind.until_ += dt
 	end
 	local mark = mind.mark
 	local wants = not still and not mind.still and WANTS[mind.mode] and (not Brain.arrived(mind) or mind.mode == "Chase")
