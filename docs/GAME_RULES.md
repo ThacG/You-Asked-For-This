@@ -163,7 +163,7 @@ Monsters also get faster, and hits get harder, up to twice as hard.
 
 Accepted, the crew votes as after any contract and keeps what is aboard. Only the pay of that contract is gone. Refused, the run ends as described above. There is no form for the contract of the day. What was typed goes through Roblox's text filter first and never into the word lists.
 
-**After a run**, passed or failed, everybody chooses: another run on the spot with whoever wants to go on, or the lobby. Each run is saved and paid before the next one begins. Whoever says nothing for 60 seconds goes to the lobby.
+**After a run**, passed or failed, everybody chooses: another run on the spot with whoever wants to go on, or the lobby. Each run is saved and paid before the next one begins. Whoever says nothing for 30 seconds goes to the lobby.
 
 **Leaving:** whoever drops out may come back as long as somebody of the crew is still in the run. When the last one leaves, the run is over at once. It counts as failed, there is no way back and no second try.
 

@@ -6,6 +6,7 @@ local UserInputService = game:GetService("UserInputService")
 
 local Client = script.Parent.Parent
 local Keys = require(ReplicatedStorage:WaitForChild("Common"):WaitForChild("Client"):WaitForChild("Keys"))
+local Hardware = require(Client:WaitForChild("Hardware"))
 local Kit = require(Client:WaitForChild("Kit"))
 local State = require(Client:WaitForChild("State"))
 local Ui = require(Client:WaitForChild("Ui"))
@@ -42,7 +43,10 @@ function TrainingController.Start()
 		end
 		draw()
 	end
-	face = Kit.button(base, "SKIP", 0, 0, 104, 38, Kit.CHARCOAL, Kit.IVORY, 16, press)
+	face = Ui.make("TextButton", { Name = "Face", Size = UDim2.fromScale(1, 1), Text = "SKIP", TextSize = 16, TextColor3 = Kit.WHITE, FontFace = Kit.COMIC, Selectable = false }, base)
+	Ui.make("UICorner", { CornerRadius = UDim.new(0, 12) }, face)
+	Hardware.glass(face) -- see-through like the other buttons of a run
+	face.Activated:Connect(press)
 	local context, action = Instance.new("InputContext"), Instance.new("InputAction")
 	context.Name, action.Name, action.Type = "Training", "Skip", Enum.InputActionType.Bool
 	Keys.attach(action, KEY)

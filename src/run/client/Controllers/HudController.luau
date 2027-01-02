@@ -840,12 +840,13 @@ local function below(): number
 end
 
 -- Under the strip: one short message at a time
-local toast: Frame, toastSign: Frame?, toastTitle: TextLabel, toastLine: TextLabel
+local toast: Frame, toastSign: Frame?, toastTitle: TextLabel, toastLine: TextLabel, toastSize: UIScale
 local toastTurn = 0
 local function buildToast()
 	toast = group("Toast", 420, 58, Vector2.new(0.5, 0), UDim2.new(0.5, 0, 0, 98))
 	toast:AddTag("HudBoard")
 	local memo = Hardware.paper(toast, 0, 0, 420, 54, 24)
+	toastSize = make("UIScale", {}, memo)
 	local tape = box(memo, 178, -8, 64, 15, Kit.YELLOW)
 	tape.Rotation, tape.ZIndex = -2, 6
 	make("UIStroke", { Color = Hardware.INK, Thickness = 1.5 }, tape)
@@ -908,6 +909,8 @@ local function notify(reason: string, value: any)
 	if toastSign then
 		toastSign:Destroy()
 	end
+	toastSize.Scale = if small() then 0.76 else 1 -- a small screen needs its middle
+	toast.Size = UDim2.fromOffset(420 * toastSize.Scale, 58 * toastSize.Scale)
 	toastSign = Hardware.sign(toast:FindFirstChild("Paper") :: Frame, UDim2.fromOffset(34, 27), 40, words[3])
 	toast.Visible = false
 	local at = below() + ClosingController.Takes()

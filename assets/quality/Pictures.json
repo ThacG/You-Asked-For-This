@@ -4742,5 +4742,25 @@
    "clean": 9.6
   },
   "stamp": "39295e071ab0"
+ },
+ "Concept_Prompt_Lens_A.png": {
+  "kind": "screen",
+  "by": "Claude Code",
+  "faults": [
+   "Yellow object names on every prompt compete with the action a little"
+  ],
+  "change": [
+   "Object name in soft white, its colour only for loot of a rarity"
+  ],
+  "on": "2027-01-02",
+  "marks": {
+   "recognise": 9.0,
+   "brief": 8.5,
+   "style": 9.0,
+   "design": 9.0,
+   "build": 8.5,
+   "clean": 9.0
+  },
+  "stamp": "c3b0c30ac4a8"
  }
 }
