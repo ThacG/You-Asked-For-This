@@ -106,7 +106,15 @@ function ZooBuild.build(parent: Folder, threshold: CFrame, feet: number, plan: a
 	end
 	local function pool(yard: Zoo.Yard, spot: { u: number, v: number, wide: number }, color: string?)
 		local water = block(pond, "Water", Vector3.new(0.3, spot.wide * 2, spot.wide * 2), within(yard, spot.u, spot.v, 0.08) * CFrame.Angles(0, 0, math.pi / 2), if color then Color3.fromHex(color) else WATER, LOOSE)
-		water.Shape, water.Transparency, water.Reflectance = Enum.PartType.Cylinder, 0.15, 0.1
+		water.Shape, water.Transparency, water.Reflectance = Enum.PartType.Cylinder, 0.15, 0.06
+		water:SetAttribute("Still", true) -- the net of light on it, see OutdoorController
+		local shore = block(pond, "Shore", Vector3.new(0.3, spot.wide * 2 + 2.6, spot.wide * 2 + 2.6), within(yard, spot.u, spot.v, 0.02) * CFrame.Angles(0, 0, math.pi / 2), Color3.fromHex("4B3D2E"), LOOSE)
+		shore.Shape, shore.Material = Enum.PartType.Cylinder, Enum.Material.Ground
+		local count = math.floor(spot.wide * 1.5) -- and stones all around it, none like the one before
+		for n = 1, count do
+			local angle, out = n / count * 2 * math.pi, spot.wide + 0.5 + n % 3 * 0.35
+			show(pond, "Pebbles", within(yard, spot.u + math.cos(angle) * out, spot.v + math.sin(angle) * out, 0.05) * CFrame.Angles(0, n * 2.4, 0))
+		end
 	end
 	for i, yard in park.yards do
 		local note = Instance.new("Configuration")

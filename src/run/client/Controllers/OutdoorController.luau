@@ -131,7 +131,7 @@ local function flow(part: BasePart) -- two layers that drift apart, down the str
 	end
 	for i, wide in { 19, 31 } do
 		local layer = Instance.new("Texture")
-		layer.Texture, layer.Face, layer.StudsPerTileU, layer.StudsPerTileV = Art.of("PlaceSurfaceTideWater.png"), Enum.NormalId.Top, wide, wide
+		layer.Texture, layer.Face, layer.StudsPerTileU, layer.StudsPerTileV = Art.of("PlaceSurfaceTideWater.png"), if part:IsA("Part") and part.Shape == Enum.PartType.Cylinder then Enum.NormalId.Right else Enum.NormalId.Top, wide, wide -- a round pond lies on its side
 		layer.Transparency, layer.ZIndex, layer.Parent = if i == 1 then 0.76 else 0.84, i, part
 		table.insert(waters, { layer = layer, speed = if i == 1 then speed else speed * 0.7, from = along })
 	end
