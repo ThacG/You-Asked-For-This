@@ -610,7 +610,7 @@ function scenes.overtime(eyes: string)
 	end
 	local runner = person(1, CF.lookAlong(V(0, 3, 0), V(0, 0, 1)))
 	local other = person(2, CF.new(0, 3, -60))
-	me = if eyes == "own" then runner else other
+	me = if eyes == "own" or eyes == "mine" then runner else other -- mine: the own body with another camera
 	raw[runner].values.Parent = nil
 	runner:SetAttribute("OverFrom", START + 0.35)
 	runner:SetAttribute("OverUntil", START + 6.35)
@@ -627,7 +627,7 @@ function scenes.overtime(eyes: string)
 		runner.Character.HumanoidRootPart.AssemblyLinearVelocity = V(0, 0, speed)
 		stand(other, CF.new(0, 3, -60))
 		camera.FieldOfView = 70
-		camera.CFrame = if eyes == "own" then CF.lookAlong(at.Position + V(0, 1.6, 0.3), V(0, -0.1, 1)) elseif eyes == "front" then CF.lookAt(at.Position + V(-5, 2, 8), at.Position + V(0, 0, -2)) else CF.lookAt(at.Position + V(-9, 4, -13), at.Position + V(0, 0, -1))
+		camera.CFrame = if eyes == "own" then CF.lookAlong(at.Position + V(0, 1.6, 0.3), V(0, -0.1, 1)) elseif eyes == "front" then CF.lookAt(at.Position + V(-5, 2, 8), at.Position + V(0, 0, -2)) elseif eyes == "back" then CF.lookAt(at.Position + V(3, 4, -24), at.Position + V(0, 0.5, -3)) elseif eyes == "wide" or eyes == "mine" then CF.lookAt(at.Position + V(-17, 2.5, -5), at.Position + V(0, 0.5, -5)) else CF.lookAt(at.Position + V(-9, 4, -13), at.Position + V(0, 0, -1))
 	end }
 end
 
@@ -1683,7 +1683,7 @@ local function seen(): any
 			end
 		elseif class == "Beam" and item.Enabled ~= false then
 			local a, b = place(item.Attachment0), place(item.Attachment1)
-			table.insert(out.beams, { art = item.Texture, a = frame(a), b = frame(b), c0 = item.CurveSize0 or 0, c1 = item.CurveSize1 or 0, w0 = item.Width0 or 1, w1 = item.Width1 or 1, clear = { sequence(item.Transparency, 0), sequence(item.Transparency, 0.5), sequence(item.Transparency, 1) }, lit = item.LightInfluence or 1, colors = if item.Color then { rgb(colour(item.Color, 0)), rgb(colour(item.Color, 0.25)), rgb(colour(item.Color, 0.5)), rgb(colour(item.Color, 0.75)), rgb(colour(item.Color, 1)) } else nil, color = rgb(if item.Color then item.Color.Keypoints[1].Value else C3.new(1, 1, 1)), face = item.FaceCamera, tile = if item.TextureMode.Name == "Stretch" then 0 else item.TextureLength, move = (item.TextureSpeed or 0) * clock, segments = item.Segments })
+			table.insert(out.beams, { art = item.Texture, a = frame(a), b = frame(b), c0 = item.CurveSize0 or 0, c1 = item.CurveSize1 or 0, w0 = item.Width0 or 1, w1 = item.Width1 or 1, clear = { sequence(item.Transparency, 0), sequence(item.Transparency, 0.5), sequence(item.Transparency, 1) }, lit = item.LightInfluence or 1, adds = item.LightEmission or 0, bright = item.Brightness or 1, push = item.ZOffset or 0, colors = if item.Color then { rgb(colour(item.Color, 0)), rgb(colour(item.Color, 0.25)), rgb(colour(item.Color, 0.5)), rgb(colour(item.Color, 0.75)), rgb(colour(item.Color, 1)) } else nil, color = rgb(if item.Color then item.Color.Keypoints[1].Value else C3.new(1, 1, 1)), face = item.FaceCamera, tile = if item.TextureMode.Name == "Stretch" then 0 else item.TextureLength, move = (item.TextureSpeed or 0) * clock, segments = item.Segments })
 		elseif class == "ParticleEmitter" then
 			local values = raw[item].values
 			for _, one in raw[item].flying do

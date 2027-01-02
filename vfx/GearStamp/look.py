@@ -82,14 +82,14 @@ class Shot:
             out = out + (np.clip(1 - far / one["range"], 0, 1) ** 1.6 * hits * one["bright"] * .30)[..., None] * np.array(one["color"])
         return out
 
-    def triangle(self, p, uv, normal, color, picture=None, clear=0, glow=False, write=True, lit=1, two=False, tint=(1, 1, 1), push=0):
+    def triangle(self, p, uv, normal, color, picture=None, clear=0, glow=False, write=True, lit=1, two=False, tint=(1, 1, 1), push=0, adds=0, bright=1):
         """p: three places in the world. uv: where in the picture, already for this face."""
         e = self.eye(p)
         z = -e[:, 2]
         if (z < .15).any():
             if (z < .15).all():
                 return
-            return self.clip(p, uv, normal, color, picture, clear, glow, write, lit, two, tint, push)
+            return self.clip(p, uv, normal, color, picture, clear, glow, write, lit, two, tint, push, adds, bright)
         x, y = self.w / 2 + e[:, 0] / z * self.scale, self.h / 2 - e[:, 1] / z * self.scale
         x0, x1 = max(0, int(x.min())), min(self.w, int(x.max()) + 2)
         y0, y1 = max(0, int(y.min())), min(self.h, int(y.max()) + 2)
@@ -126,12 +126,12 @@ class Shot:
             s = (level[iy % hh, ix % ww] * (1 - tx) + level[iy % hh, (ix + 1) % ww] * tx) * (1 - ty) + (level[(iy + 1) % hh, ix % ww] * (1 - tx) + level[(iy + 1) % hh, (ix + 1) % ww] * tx) * ty
             base, alpha = s[:, :3] * np.array(tint), alpha * s[:, 3]
         shade = self.light(spots, normal, glow, two)
-        out = np.clip(base * (shade * lit + 1 - lit), 0, 1)
+        out = np.clip(base * (shade * lit + 1 - lit) * bright, 0, 1)
         if self.mark and self.under[self.mark]:
             row = self.under[self.mark]
             out = out * row["clear"] + np.array(row["fill"]) * (1 - row["clear"])
         part = self.image[y0:y1, x0:x1]
-        part[inside] = part[inside] * (1 - alpha[:, None]) + np.clip(out, 0, 1) * alpha[:, None]
+        part[inside] = part[inside] * (1 - alpha[:, None] * (1 - adds)) + np.clip(out, 0, 1) * alpha[:, None]   # adds: LightEmission, which lets what is behind shine through
         if write:
             near[inside] = deep
             self.marks[y0:y1, x0:x1][inside] = self.mark
@@ -257,7 +257,7 @@ class Shot:
             n = np.cross(side[i], along[i]); n = n / max(np.linalg.norm(n), 1e-6)
             k = float(t[i, 0])
             clear = np.interp(k, [0, .5, 1], one["clear"])
-            self.later.append((np.linalg.norm(p.mean(0) - self.at) - 1, 50, lambda p=p, uv=uv, n=n, clear=clear, k=k: self.quad(p, uv, n, (1, 1, 1), picture=one["art"], clear=clear, tint=np.array(one["color"]) if "colors" not in one else np.array([np.interp(k, [0, .25, .5, .75, 1], [c[j] for c in one["colors"]]) for j in range(3)]), write=False, two=True, push=.3, lit=one["lit"])))
+            self.later.append((np.linalg.norm(p.mean(0) - self.at) - 1 - one.get("push", 0), 50, lambda p=p, uv=uv, n=n, clear=clear, k=k: self.quad(p, uv, n, (1, 1, 1), picture=one["art"], clear=clear, tint=np.array(one["color"]) if "colors" not in one else np.array([np.interp(k, [0, .25, .5, .75, 1], [c[j] for c in one["colors"]]) for j in range(3)]), write=False, two=True, push=max(.02, one.get("push", 0)), adds=one.get("adds", 0), bright=one.get("bright", 1), lit=one["lit"])))
 
     def particle(self, one):
         if one["size"] < .01 or one["clear"] > .99:

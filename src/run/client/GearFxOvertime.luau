@@ -33,10 +33,14 @@ local PANTS = { Waist = A(-0.62, 0, 0), Neck = A(-0.12, 0, 0) } :: Poses.Pose
 local HANGS = { LeftShoulder = A(0.62, 0, 0.06), RightShoulder = A(0.62, 0, -0.06), LeftElbow = A(0.12, 0, 0), RightElbow = A(0.12, 0, 0) } :: Poses.Pose
 
 -- The colours ----------------------------------------------------------------------------------------------------------------------------------
--- Of the three hours, from the root of a lock to its tip. night: the dark tongues behind the fire. heart: the short bright ones.
+-- Of the three hours, from the root of a lock to its tip. fire, night and heart are what the runner sees around the own view. mane, core and
+-- dusk are the mane as others see it: the mass of the fire, its white heart, and a few dark tongues behind it.
 local HOURS = {
 	fire = { { "FFE2A0", "FF8A32", "4A2A86" }, { "FFF3C4", "FFBE3C", "6A3A90" }, { "E6FAFF", "2E9CFF", "1E1C86" } },
 	night = { { "6A3A7A", "33237A", "140F3C" }, { "7C4A7E", "3C2A88", "171142" }, { "3C5CC8", "1E2A92", "0C0E3E" } },
+	mane = { { "FFDC84", "FF9420", "FF7414" }, { "FFF2B4", "FFC630", "FFA216" }, { "D8F4FF", "2C98FF", "1B52F0" } },
+	core = { { "FFF8DE", "FFE7A0", "FFB63C" }, { "FFFFF4", "FFF3B4", "FFD548" }, { "FFFFFF", "CDF2FF", "55B8FF" } },
+	dusk = { { "FF9A30", "A4583C", "3A2878" }, { "FFC040", "A86C40", "3E2C80" }, { "3CA0FF", "2448C0", "12125C" } },
 	heart = { { "FFF6DC", "FFC870", "FF8A32" }, { "FFFCEC", "FFE38C", "FFB83C" }, { "FFFFFF", "A8E6FF", "3AA4FF" } },
 } :: { [string]: { { any } } }
 for _, hours in HOURS do
@@ -46,7 +50,7 @@ for _, hours in HOURS do
 		end
 	end
 end
-local tones: { [string]: { [number]: ColorSequence } } = { fire = {}, night = {}, heart = {} }
+local tones: { [string]: { [number]: ColorSequence } } = { fire = {}, night = {}, heart = {}, mane = {}, core = {}, dusk = {} }
 local function tone(kind: string, hour: number): ColorSequence -- hour: 0 to 2, in between it is mixed. Each mix is made once
 	local nth = math.floor(hour * 10 + 0.5)
 	local known = tones[kind][nth]
@@ -137,6 +141,9 @@ local LOOKS = {
 	fire = { LightInfluence = 0, LightEmission = 0.35, Brightness = 1.55, ZOffset = 0.1 },
 	night = { LightInfluence = 0.2, LightEmission = 0, Brightness = 1, ZOffset = -0.5 },
 	heart = { LightInfluence = 0, LightEmission = 0.7, Brightness = 1.7, ZOffset = 0.45 },
+	mane = { LightInfluence = 0, LightEmission = 0.2, Brightness = 1.2, ZOffset = 0.1 }, -- hardly see-through, or there would be no mass
+	core = { LightInfluence = 0, LightEmission = 0.4, Brightness = 1.2, ZOffset = 0.5 },
+	dusk = { LightInfluence = 0.1, LightEmission = 0, Brightness = 1, ZOffset = -1.8 },
 } :: { [string]: { [string]: any } }
 local function lock(cast: Fx.Cast, kind: string, i: number, segments: number): Lock
 	local a, b = Fx.spot(cast, CF()), Fx.spot(cast, CF())
@@ -144,8 +151,8 @@ local function lock(cast: Fx.Cast, kind: string, i: number, segments: number): L
 	beam.Segments, beam.Enabled, beam.Width0, beam.Width1 = segments, false, 0, 0
 	return { beam = beam, a = a, b = b, kind = kind, home = Vector3.zero, fan = Vector3.zero, long = 1, wide = 1, phase = i * 2.4, size = 1, goal = 1, due = 0, nth = i }
 end
--- A lock from here to there. leaves, comes: which way it goes at its root and at its tip. cold: in the colours of the night.
-local function lay(one: Lock, from: Vector3, to: Vector3, leaves: Vector3, comes: Vector3, wide: number, hour: number, gone: number, flat: boolean?, cold: boolean?)
+-- A lock from here to there. leaves, comes: which way it goes at its root and at its tip. as: in the colours of another kind.
+local function lay(one: Lock, from: Vector3, to: Vector3, leaves: Vector3, comes: Vector3, wide: number, hour: number, gone: number, flat: boolean?, as: string?)
 	local beam, way = one.beam, to - from
 	local far = way.Magnitude
 	beam.Enabled = far > 0.06 and gone < 0.97 and wide > 0.01
@@ -160,9 +167,12 @@ local function lay(one: Lock, from: Vector3, to: Vector3, leaves: Vector3, comes
 	one.a.WorldCFrame, one.b.WorldCFrame = turned(from, leaves), turned(to, comes)
 	beam.CurveSize0, beam.CurveSize1 = far * 0.34, far * 0.34
 	beam.Width0, beam.Width1 = wide * 0.8, wide * 1.25
-	local now, fade = tone(if cold then "night" else one.kind, hour), clear(gone)
+	local now, fade = tone(as or one.kind, hour), clear(gone)
 	if one.hour ~= now then
 		one.hour, beam.Color = now, now
+		if one.kind == "mane" or one.kind == "core" then -- each hour burns brighter than the one before
+			beam.Brightness = LOOKS[one.kind].Brightness * (1 + 0.13 * hour)
+		end
 	end
 	if one.fade ~= fade then
 		one.fade, beam.Transparency = fade, fade
@@ -186,9 +196,10 @@ local function flicker(one: Lock, t: number, dt: number, jumps: boolean): number
 	return one.size
 end
 
--- Where on the body they grow, seen from behind it: head, shoulders, back, hips, heels
-local HOMES = { V(0, 1.9, 0.35), V(-0.95, 0.95, 0.3), V(0.95, 0.95, 0.3), V(0, 0.9, 0.55), V(-0.5, 0.2, 0.55), V(0.5, 0.3, 0.55), V(0, -0.5, 0.5), V(-0.5, -1.9, 0.3), V(0.5, -2.1, 0.3), V(0.35, 1.5, 0.4), V(-0.4, 1.4, 0.4) }
-local KINDS = { "fire", "night", "heart", "fire", "fire", "night", "fire", "heart", "fire", "night" }
+-- Where on the body they grow, seen from its chest: neck, shoulders, back, waist, head. None at the legs, the fire streams away from the back
+local HOMES = { V(0, 1.3, 0.35), V(-0.95, 0.85, 0.3), V(0.95, 0.8, 0.3), V(0, 0.75, 0.55), V(-0.55, 0.3, 0.6), V(0.5, 0.4, 0.6), V(0, -0.15, 0.55), V(0, 1.85, 0.25), V(-0.6, -0.45, 0.45), V(0.6, -0.5, 0.45), V(0.5, 1.15, 0.4), V(-0.5, 1.1, 0.4) }
+local HEART = V(0, 0.4, 0.5) -- the middle of it, where its long axis begins
+local KINDS = { "mane", "core", "mane", "mane", "core", "mane", "dusk" }
 
 -- The run and what comes after -------------------------------------------------------------------------------------------------------------
 
@@ -202,6 +213,8 @@ local function run(player: Player, from: number, till: number, pant: number)
 	local built = false
 	local mane: { Lock }, crown: { Lock }, kicks: { Lock }, edge: { Lock }, rush: { Lock }, tiny: { Lock } = {}, {}, {}, {}, {}, {}
 	local bursts: { { born: number, at: Vector3, size: number, hour: number } } = {}
+	local torn: { Lock }, tears: { { born: number, at: Vector3, way: Vector3, size: number } } = {}, {} -- small flames that tore off
+	local nthTear, tearAt = 0, 0
 	local kicked: { { born: number, at: Vector3, way: Vector3 } } = {}
 	local track: { { beam: Beam, a: Attachment, b: Attachment, born: number, hour: number, from: Vector3?, to: Vector3? } } = {}
 	local wisps: { { beam: Beam, a: Attachment, b: Attachment } } = {}
@@ -213,23 +226,28 @@ local function run(player: Player, from: number, till: number, pant: number)
 	local seen: Vector3? = nil
 	local slow: Vector3? = nil -- where the tips still think it goes
 	local foot, stepped, nthKick, ticked, breaths, breathed = 1, 0, 0, 0, 0, -9
-	local quick = 0
+	local quick, looked, low = 0, -9, 0
 
 	local function build()
 		built = true
-		for i = 1, if lite or player == Players.LocalPlayer then 20 else 40 do -- the own eyes see theirs only when something else has the camera
-			local kind = KINDS[(i - 1) % 10 + 1]
+		local many = if lite or player == Players.LocalPlayer then 20 else 40 -- the own eyes see theirs only when something else has the camera
+		for i = 1, many do
+			local kind = KINDS[(i - 1) % #KINDS + 1]
 			local one = lock(cast, kind, i, if lite then 6 else 9)
 			local home = HOMES[(i - 1) % #HOMES + 1]
-			local r, q = roll(7, i) - 0.5, roll(8, i) - 0.5
-			one.home = home + V(r * 0.5, q * 0.5, 0)
-			one.fan = V(home.X * 0.2 + r * 0.42, home.Y * 0.05 + q * 0.26, 0) * (if kind == "night" then 0.95 elseif kind == "heart" then 0.6 else 1)
-			one.long = (if kind == "night" then 0.9 elseif kind == "heart" then 0.36 else 0.62) + 0.3 * roll(9, i) - (if home.Y < -1 then 0.25 else 0)
-			one.wide = (if kind == "night" then 3.3 elseif kind == "heart" then 1.5 else 2.3) * (0.8 + 0.5 * roll(10, i))
+			one.home = home + V((roll(7, i) - 0.5) * 0.45, (roll(8, i) - 0.5) * 0.4, 0)
+			-- How far along the axis it reaches. Those near the middle are the longest, so that all together end in one point
+			local outside = math.min(1, ((home - HEART) * V(1, 0.8, 0)).Magnitude / 1.3)
+			one.long = if kind == "core" then 0.3 + 0.22 * roll(9, i) elseif kind == "dusk" then 0.42 + 0.14 * roll(9, i) else 1.1 - 0.42 * outside - 0.4 * roll(9, i) ^ 1.3
+			one.wide = (if kind == "core" then 2 elseif kind == "dusk" then 1.5 else 3.1) * (0.85 + 0.4 * roll(10, i)) * (if many < 40 then 1.3 else 1) -- fewer have to be as full
 			mane[i] = one
 		end
+		for i = 1, if calm then 0 elseif lite then 5 else 10 do
+			torn[i] = lock(cast, "mane", i, 4)
+			tears[i] = { born = -9, at = Vector3.zero, way = UP, size = 1 }
+		end
 		for i = 1, if calm then 0 elseif lite then 8 else 14 do
-			crown[i] = lock(cast, if i % 4 == 0 then "night" else "fire", i, 6)
+			crown[i] = lock(cast, if not own then "mane" elseif i % 4 == 0 then "night" else "fire", i, 6)
 		end
 		for i = 1, if calm then 0 else 6 do
 			kicks[i] = lock(cast, "fire", i, 4)
@@ -264,7 +282,7 @@ local function run(player: Player, from: number, till: number, pant: number)
 		end
 		heels, mouth, crest = Fx.spot(cast, CF()), Fx.spot(cast, CF()), Fx.spot(cast, CF())
 		chips = sparks(heels, HOURS.heart[1][2], { EmissionDirection = Enum.NormalId.Back, Speed = N(4, 15), SpreadAngle = Vector2.new(40, 40), Acceleration = UP * -22, Lifetime = N(0.3, 0.6), Size = Fx.swell(0.3, 0.6, 0, 0.2) })
-		embers = sparks(crest, HOURS.fire[1][2], { EmissionDirection = Enum.NormalId.Back, Speed = N(8, 24), SpreadAngle = Vector2.new(24, 24), Drag = 1.5, Acceleration = UP * 6, Lifetime = N(0.5, 1.1), Size = Fx.swell(0.3, 0.8, 0, 0.25) })
+		embers = sparks(crest, HOURS.fire[1][2], { EmissionDirection = Enum.NormalId.Back, Speed = N(10, 24), SpreadAngle = Vector2.new(20, 20), Drag = 0.8, Acceleration = UP * 2, Lifetime = N(0.4, 0.8), Size = Fx.swell(0.15, 0.4, 0, 0.15) })
 		breath = Fx.emitter(mouth, "ConflictMist", { Color = Color3.fromHex("F2F0F6"), EmissionDirection = Enum.NormalId.Front, Speed = N(4, 7), Drag = 3, SpreadAngle = Vector2.new(9, 9), Acceleration = UP * 2, RotSpeed = N(-40, 40), Rotation = N(0, 360), Lifetime = N(0.7, 1), Size = Fx.swell(0.3, 1, 1.6, 0.15), Transparency = S({ K(0, 0.35), K(0.4, 0.5), K(1, 1) }) })
 		grey = Fx.emitter(crest, "ConflictMistB", { Color = Color3.fromHex("9C97AA"), EmissionDirection = Enum.NormalId.Top, Speed = N(2, 7), Drag = 2, SpreadAngle = Vector2.new(60, 60), Acceleration = UP * 5, RotSpeed = N(-50, 50), Rotation = N(0, 360), Lifetime = N(0.8, 1.5), Size = Fx.swell(0.7, 2.6, 4, 0.3), Transparency = S({ K(0, 0.25), K(0.35, 0.5), K(1, 1) }) })
 		light = Fx.light(cast, HOURS.fire[1][2], 20)
@@ -313,6 +331,12 @@ local function run(player: Player, from: number, till: number, pant: number)
 		slow = lagged
 		local side = back:Cross(UP)
 		local feet = body.Position - UP * 2.95
+		if t >= looked then -- where the floor really is: not every body stands at the same height
+			looked = t + 0.08
+			local floor = if hidden then nil else Fx.ray(body.Position, UP * -7)
+			low = if floor then floor.Position.Y else feet.Y
+		end
+		local ground = V(feet.X, if math.abs(low - feet.Y) < 2.5 then low else feet.Y, feet.Z)
 		local runs, loose = t >= 0 and t < last, t - last
 		local hour = if calm then 2 * soft(span(t, second, third)) else span(t, second, second + 0.12) + span(t, third, third + 0.12)
 		local grows = grown(t)
@@ -346,17 +370,17 @@ local function run(player: Player, from: number, till: number, pant: number)
 					local slim = math.min(1, 0.15 + 1.1 * (far - near) / long) -- it gets thinner as it burns away, or a stump would stay
 					if flat then
 						one.beam.FaceCamera = false
-						lay(one, burst.at + way * near + UP * 0.1, burst.at + way * far + UP * (0.1 + 0.02 * i), way, (way + way:Cross(UP) * 0.5 * (roll(seed, i + 30) - 0.5)).Unit, 2.6 * burst.size * slim, burst.hour, gone, true, gone > 0.3)
+						lay(one, burst.at + way * near + UP * 0.1, burst.at + way * far + UP * (0.1 + 0.02 * i), way, (way + way:Cross(UP) * 0.5 * (roll(seed, i + 30) - 0.5)).Unit, 2.6 * burst.size * slim, burst.hour, gone, true, if own then (if gone > 0.3 then "night" else nil) else "mane")
 					else
 						one.beam.FaceCamera = true
-						lay(one, burst.at + way * near, burst.at + way * far * 0.72 + UP * far * 0.55, (way + UP * 0.1).Unit, (way * 0.25 + UP).Unit, 2.2 * burst.size * slim, burst.hour, gone, false, gone > 0.3)
+						lay(one, burst.at + way * near, burst.at + way * far * 0.72 + UP * far * 0.55, (way + UP * 0.1).Unit, (way * 0.25 + UP).Unit, 2.2 * burst.size * slim, burst.hour, gone, false, if own then (if gone > 0.3 then "night" else nil) else "mane")
 					end
 				end
 			end
 		end
 		local function burst(size: number, hour_: number)
-			bursts[1] = { born = t, at = feet, size = size, hour = hour_ }
-			embers.Color, chips.Color = ColorSequence.new(hot), ColorSequence.new(HOURS.heart[hour_ + 1][2])
+			bursts[1] = { born = t, at = if own then feet else ground, size = size, hour = hour_ }
+			embers.Color, chips.Color = ColorSequence.new(HOURS.fire[hour_ + 1][2]), ColorSequence.new(HOURS.heart[hour_ + 1][2])
 			if not hidden then
 				embers:Emit(Fx.few(math.floor(18 * size)))
 				chips:Emit(Fx.few(math.floor(12 * size)))
@@ -367,10 +391,13 @@ local function run(player: Player, from: number, till: number, pant: number)
 		local trunk = player.Character and (player.Character:FindFirstChild("UpperTorso") or player.Character:FindFirstChild("Torso")) :: BasePart?
 		local chest = if trunk then trunk.CFrame * CF(0, if trunk.Name == "Torso" then 0 else -0.4, 0) else at -- it bends forward, and the fire with it
 		local lean = 0.3 + 0.66 * math.min(1, speed / 17)
-		local reach = LONG * (0.78 + 0.11 * hour) * grows * (0.5 + 0.5 * math.min(1, speed / 15))
+		local reach = LONG * (0.82 + 0.13 * hour) * grows * (0.5 + 0.5 * math.min(1, speed / 15))
 		local shown = not own and not hidden and t > -0.14 and loose < 0.55
+		local stream = (lagged * lean + UP * (1.24 - lean)).Unit -- it rises a little, so that it has a point from behind too
+		local burns = if calm then hour elseif t >= third then 2 elseif t >= second then 1 else 0 -- from one picture to the next, or gold would turn grey on its way to blue
+		local heart = chest * HEART
 		for i, one in mane do
-			if not shown or (thin and i % 2 == 0) or (t < 0 and one.kind ~= "heart") then
+			if not shown or (thin and i % 2 == 0) or (t < 0 and one.kind ~= "core") then
 				one.beam.Enabled = false
 			elseif loose >= 0 then -- let go: it stays where it was and goes out from its root
 				local a, b = one.from, one.to
@@ -378,24 +405,43 @@ local function run(player: Player, from: number, till: number, pant: number)
 					local late = 0.14 * roll(11, i)
 					local u = soft(span(loose, late, late + 0.38))
 					local rise = UP * 1.6 * loose
-					lay(one, a:Lerp(b, u * 0.9) + rise, b + rise * 1.6, b - a, b - a + UP * 2, one.wide * 0.7 * (1 - 0.5 * u), hour, u)
+					lay(one, a:Lerp(b, u * 0.9) + rise, b + rise * 1.6, b - a, b - a + UP * 2, one.wide * 0.7 * (1 - 0.5 * u), 2, u)
 				else
 					one.beam.Enabled = false
 				end
 			else
 				local long = reach * one.long * flicker(one, t, dt, jumps)
-				local start = (if one.home.Y < -1 then at else chest) * one.home
+				local start = chest * one.home
 				local wave, lift = math.sin(t * 10.5 + one.phase), math.cos(t * 8.3 + one.phase * 1.7)
-				local rise = UP * (1 - lean) + UP * 0.13
-				local fan = side * -one.fan.X + UP * one.fan.Y
-				local goes = (lagged * lean + rise + fan + side * wave * 0.10 + UP * lift * 0.07).Unit
-				local tip = start + goes * long
-				if tip.Y < feet.Y + 0.25 then
-					tip = V(tip.X, feet.Y + 0.25, tip.Z)
+				local off = start - heart
+				local share = math.min(1, one.long * 0.95)
+				-- All tips lean in towards one axis, so that it is a comet and never a fan or a wing
+				local tip = heart + stream * long + off * (1 - 0.8 * share) + (side * wave * 0.055 + UP * lift * 0.045) * long
+				if tip.Y < ground.Y + 1.2 then
+					tip = V(tip.X, ground.Y + 1.2, tip.Z)
 				end
-				local wide = one.wide * math.clamp(0.2 + 0.85 * grows, 0.2, 1.25)
-				lay(one, start, tip, (back * lean + rise + fan * 2.2 - side * wave * 0.25), goes + side * lift * 0.55 + UP * (0.25 - wave * 0.3), wide, hour, if one.kind == "night" then 0.1 else 0)
+				local wide = one.wide * (1 + 0.1 * burns) * math.clamp(0.2 + 0.85 * grows, 0.2, 1.25)
+				lay(one, start, tip, stream + off * 0.3 - side * wave * 0.18, stream - off * 0.14 + side * lift * 0.4 - UP * wave * 0.25, wide, burns, if one.kind == "dusk" then 0.5 else 0)
+				if t >= tearAt and runs and grows > 0.5 and #torn > 0 and one.kind == "mane" and i % 5 == nthTear % 5 and speed > 6 then -- its tip tears off
+					tearAt = t + 0.07
+					nthTear = nthTear % #torn + 1
+					local new = tears[nthTear]
+					new.born, new.at, new.size = t, start:Lerp(tip, 0.8), 1.5 + 1.3 * roll(nthTear, t)
+					new.way = (stream + UP * 0.25 * lift + side * 0.25 * wave).Unit
+				end
 				one.from, one.to = start, tip
+			end
+		end
+
+		for i, one in torn do
+			local tear = tears[i]
+			local age = t - tear.born
+			if age > 0.42 or not shown then
+				one.beam.Enabled = false
+			else
+				local u = age / 0.42
+				local from_ = tear.at + tear.way * 5 * age + UP * 3 * age
+				lay(one, from_, from_ + tear.way * tear.size * (1.5 - 0.7 * u), tear.way + UP * 0.4, tear.way - UP * 0.3, tear.size * 0.44 * (1 - 0.6 * u), burns, soft(span(u, 0.4, 1)))
 			end
 		end
 
@@ -471,7 +517,7 @@ local function run(player: Player, from: number, till: number, pant: number)
 				one.beam.Enabled = false
 			else
 				local far = (2.3 + 0.5 * hour) * out(u * 2)
-				lay(one, kick.at + kick.way * far * soft(u) * 0.5, kick.at + kick.way * far + UP * 0.9 * u, back, kick.way + UP * 0.6, 1.5 * (1 - 0.5 * u), hour, soft(span(u, 0.45, 1)), false, u > 0.5)
+				lay(one, kick.at + kick.way * far * soft(u) * 0.5, kick.at + kick.way * far + UP * 0.9 * u, back, kick.way + UP * 0.6, 1.1 * (1 - 0.5 * u), burns, soft(span(u, 0.45, 1)), false, "mane")
 			end
 		end
 
@@ -485,9 +531,9 @@ local function run(player: Player, from: number, till: number, pant: number)
 				one = track[now_]
 				one.from = goes
 			elseif not one.from or t - one.born > 0.5 then
-				one.from = feet
+				one.from = ground
 			end
-			one.to, one.born, one.hour = feet, t, hour
+			one.to, one.born, one.hour = ground, t, hour
 		elseif track[now_] and not touches then
 			now_ = now_ % #track + 1
 			track[now_].from = nil
@@ -506,7 +552,7 @@ local function run(player: Player, from: number, till: number, pant: number)
 				if (one :: any).mix ~= mix or (one :: any).hue ~= one.hour then
 					(one :: any).mix, (one :: any).hue = mix, one.hour
 					local nth = math.clamp(math.floor(one.hour + 1.5), 1, 3)
-					one.beam.Color = ColorSequence.new(HOURS.fire[nth][2]:Lerp(HOURS.night[nth][2], out(mix, 1.6)))
+					one.beam.Color = ColorSequence.new(HOURS.fire[nth][2]:Lerp(Color3.new(), 0.72 * out(mix, 1.6)))
 				end
 				one.beam.Transparency = clear(0.08 + 0.92 * soft(span(age, COOLS * 0.4, COOLS)))
 			end
@@ -540,9 +586,10 @@ local function run(player: Player, from: number, till: number, pant: number)
 			power *= 1 + 0.14 * math.sin(t * 13) * math.sin(t * 7.7)
 			power += 1.5 * math.max(keys(t, { 0, 0, 0.02, 1, 0.16, 0 }), 0.7 * keys(t - second, { 0, 0, 0.02, 1, 0.16, 0 }), keys(t - third, { 0, 0, 0.02, 1, 0.16, 0 }))
 		end
-		light.Color, light.Brightness = hot, math.max(0, power) * 1.7 * Fx.dim() * (if own then 0.55 else 1)
+		light.Color, light.Brightness = hot, math.max(0, power) * (if own then 0.935 else 2.8 + 0.5 * hour) * Fx.dim()
 		light.Enabled = light.Brightness > 0.02 and not hidden
-		cast.anchor.CFrame = CF(body.Position + back * (if own then 0.5 else 2.5) + UP * 0.8)
+		light.Range = if own then 20 else 24
+		cast.anchor.CFrame = CF(body.Position + back * (if own then 0.5 else 2.2) + UP * (if own then 0.8 else 0.2))
 
 		-- Breath, slower each time, and the smoke of a wick
 		local head = player.Character and player.Character:FindFirstChild("Head") :: BasePart?
