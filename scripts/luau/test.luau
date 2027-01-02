@@ -95,7 +95,7 @@ local function node(path: string): any
 	end
 	return nodes[path]
 end
-local SHARED = { Run = "src/run/shared", Contracts = "src/shared", Common = "src/common/shared", Tutorial = "src/tutorial/shared" }
+local SHARED = { Run = "src/run/shared", Contracts = "src/shared", Common = "src/common/shared" }
 local game = {
 	GetService = function(_, name: string)
 		return if name == "ReplicatedStorage" then setmetatable({}, {
@@ -939,7 +939,7 @@ local function theatre(studio: boolean): any
 	here.bus = {} -- who listens to which topic. Servers that share it hear each other. here.down.Mail: messages get lost
 	here.down, here.friends, here.played, here.passes = {}, {}, {}, {}
 	local tagged: { any }, tickets = {}, 0
-	for name, path in { Common = "src/common/shared", Lobby = "src/lobby/shared", Run = "src/run/shared", Tutorial = "src/tutorial/shared" } do
+	for name, path in { Common = "src/common/shared", Lobby = "src/lobby/shared", Run = "src/run/shared" } do
 		raw(replicated).values[name] = node(path)
 	end
 	here.events = {} -- what the analytics were told: the method and its arguments
@@ -1250,8 +1250,15 @@ end)
 later("career", function(test) -- the same on the pretend server: saving, counting, outages and old servers
 	return test(theatre, node(RUN), node(SERVER), node("src/common"), load("src/lobby/server/Party.luau"), load("src/lobby/shared/RoomConfig.luau"))
 end)
-later("tutorial", function(test) -- the lesson with the boss: its rules, its words, and the service on the pretend server
-	return test(theatre, node("src/common"), node("src/tutorial"))
+later("bosstalk", function(test) -- how the boss types and what keys are called
+	return test(theatre, node("src/common"))
+end)
+later("training", function(test) -- one real contract with a few hints, in place of a tutorial: the rules, and whole ones on the pretend server
+	local files = {}
+	for _, name in { "run.project.json", "tutorial.project.json", "scripts/publish/run.project.json", "scripts/publish/tutorial.project.json" } do
+		files[name] = serde.decode("json", fs.readFile(name))
+	end
+	return test(theatre, node("src/shared"), load("src/common/shared/Modes.luau"), files)
 end)
 later("offices", function(test) -- who gets which office, likes and lifts, then the service on the pretend server
 	return test(theatre, load("src/lobby/shared/Offices.luau"), load("src/common/shared/Likes.luau"), load("src/common/shared/Shop.luau"), load("src/common/shared/Levels.luau"))

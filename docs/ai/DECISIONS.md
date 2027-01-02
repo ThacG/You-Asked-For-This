@@ -4,6 +4,7 @@ Add new entries at the top. To reverse one, add an entry that explains why.
 
 | Date | Decision | Reason |
 | --- | --- | --- |
+| 2027-01-02 | The tutorial is a mode Training of the real run instead of a place with its own code. Normal maps with fixed seeds, only the zombie, and nothing is saved but the reward. | Players found the old one too long, boring and unlike the game. With the same code it can never drift away from the game again |
 | 2027-01-02 | Up to five helpers beside the lead again | Direction from Thac in the evening, to finish the big update sooner. Replaces the limit of one helper from the same day |
 | 2027-01-02 | Abilities and items of players are not all made of paper, and none wears a red warning edge. Large shapes consist of very many slim, softly shaded parts. The paper wings of the Immortality clause were replaced by white feathers and gold. | Thac: the paper wings looked bad beside a good example, and my mark of 9.1 had been too generous |
 | 2027-01-02 | Quick shift uses the existing reserved-server ticket for mode and the existing desk, run phases and Encore. Small means a single floor on an outdoor grid of at most eight by eight cells. | The ticket is authoritative on returns. The smaller grid and measured route give a clock the crew can see before voting. |

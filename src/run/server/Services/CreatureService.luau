@@ -566,7 +566,7 @@ end
 
 -- Lets whatever hunts into the loaded map, instead of what was there. late: the red pen wrote it, so it comes in this far from everybody
 -- and nothing else has to go. twins: only those that Double adds.
-function CreatureService.Bring(want: Size, seed: number, extra: boolean?, late: { far: number, twins: boolean? }?)
+function CreatureService.Bring(want: Size, seed: number, extra: boolean?, late: { far: number, twins: boolean?, at: Grid.Point? }?) -- at: just one, and it starts here
 	local new = scene :: Scene
 	if not extra and not late then
 		for _, old in new.hunters do
@@ -625,7 +625,7 @@ function CreatureService.Bring(want: Size, seed: number, extra: boolean?, late: 
 		count = if count > 0 then row.count(crew, depth) else 0 -- a crowd is always twelve
 		single = count
 	end
-	if extra then
+	if extra or (late and late.at) then
 		count, single = 1, 1
 	elseif CreatureService.Driver then
 		count = 1
@@ -645,7 +645,7 @@ function CreatureService.Bring(want: Size, seed: number, extra: boolean?, late: 
 	for i = if late and late.twins then single + 1 else 1, count do
 		local at = plan.hunter
 		if late then
-			at = entry(new, wide, rooms, Layout.Safe, late.far)
+			at = late.at or entry(new, wide, rooms, Layout.Safe, late.far)
 		elseif i > 1 or extra then -- the second one starts as far from the first as it can, and just as far from the capsule
 			local best = -math.huge
 			for _, room in rooms do

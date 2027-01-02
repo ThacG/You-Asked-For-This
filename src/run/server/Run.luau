@@ -13,7 +13,7 @@ export type Outcome = "Returned" | "Failed" | "Closed"
 export type Mate = { id: any, seat: number, here: boolean }
 export type Sheet = { depth: number, pay: number, [string]: any }
 -- Who fills which blank, and the job that comes out of the words. Both come from the caller.
-export type Desk = { monster: any?, story: any?, quick: ((number, number) -> { any })?, share: (crew: { any }, turn: number) -> { [string]: any }, compose: (seed: number, depth: number, crew: number, words: { [string]: any }) -> Sheet, daily: ((day: number, crew: number) -> Sheet)? }
+export type Desk = { training: ((words: { [string]: any }) -> Sheet)?, monster: any?, story: any?, quick: ((number, number) -> { any })?, share: (crew: { any }, turn: number) -> { [string]: any }, compose: (seed: number, depth: number, crew: number, words: { [string]: any }) -> Sheet, daily: ((day: number, crew: number) -> Sheet)? }
 export type Saved = { mode: string?, id: string, capsule: string, crew: { any }, depth: number, damage: number, done: number, pot: number, seed: number, resume: Phase, sheet: Sheet?, status: string, missed: boolean?, daily: number?, excused: number? } -- daily: the day of a contract of the day, see Daily. excused: see Run
 export type Run = {
 	rules: any,
@@ -51,6 +51,9 @@ local function build(rules: any, desk: Desk, saved: Saved, now: number, wait: nu
 	local tale = if saved.mode == "Story" and desk.story then (saved :: any).story else nil -- a server without the chapter cannot play it
 	local checks = if tale then desk.story.checks(tale.n) else nil
 	local mode = Modes.find(saved.mode, (saved.mode == "Monster" and desk.monster ~= nil) or checks ~= nil) or Modes.Endless
+	if saved.mode == "Training" and desk.training then
+		mode = Modes.Training
+	end
 	if mode.id == "Story" and not checks then
 		mode = Modes.Endless
 	end
@@ -212,7 +215,12 @@ end
 function Run.begin(run: Run, now: number)
 	if run.phase == "Write" and not run.endsAt then
 		run.asks = run.desk.share(Run.here(run), run.seed)
-		run.endsAt = now + run.rules.WriteTime
+		for blank in if run.mode.blanks then run.asks else {} do
+			if not table.find(run.mode.blanks :: { string }, blank) then
+				run.asks[blank] = nil
+			end
+		end
+		run.endsAt = now + (run.mode.write or run.rules.WriteTime)
 	elseif run.phase == "Ballot" and not run.endsAt then
 		run.endsAt = now + (run.mode.ballot :: number)
 	elseif run.phase == "Pick" and not run.endsAt then
@@ -452,7 +460,7 @@ function Run.tick(run: Run, now: number): string?
 		Run.paper(run, now)
 		return "write"
 	elseif run.phase == "Write" then
-		run.sheet = run.desk.compose(run.seed, run.depth, #run.crew, run.words)
+		run.sheet = if run.mode.id == "Training" and run.desk.training then run.desk.training(run.words) else run.desk.compose(run.seed, run.depth, #run.crew, run.words)
 		local lines = #((run.sheet :: Sheet).lines or {})
 		enter(run, "Reveal", run.rules.RevealStep * lines + run.rules.RevealRest, now)
 		return "reveal"

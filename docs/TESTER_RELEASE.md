@@ -2,6 +2,16 @@
 
 How the game gets from this repository to testers. The lobby and the capsule run are two places of the one experience “You Asked For This!”. Testers join the start place, which is the lobby, and it sends crews on.
 
+## The file of the Tutorial
+
+Since the [training](GAME_RULES.md#the-training) the place Tutorial is the capsule run with a mark. Its file is made from a copy of the newest `Capsule Run.rbxlx`, never from the old `Tutorial.rbxlx`, because it needs the models of the run.
+
+1. Copy the finished Capsule Run file to `Tutorial.rbxlx` and open it. Replace the code with the pack of `sh scripts/publish/pack.sh tutorial`. `ReplicatedStorage.Tutorial` has to be there afterwards, as one small ModuleScript.
+2. Run `python scripts/publish/release.py Tutorial` and its two lines, save and play it. It has to begin with the form, without DevMode.
+3. Publish it over the existing place `Tutorial`. The name and the server size of 1 stay.
+
+The file grows from about 7 to about 19 MB. The loading screen only waits for what the training needs, ten seconds at most, and the rest loads on the way.
+
 ## What Thac clicks
 
 1. **Sounds.** Done on 30 December 2026: all six packs are uploaded and both files have their numbers. For new sounds, the folder `assets/.local/Upload` has to stay allowed in Studio under MCP → Permissions → Local file access. **Every new pack also needs the right to be used in our experience**, otherwise it is silent in the live game although it plays in Studio (pack 7, 1 January 2027: 38 sounds and the lobby music). PATCH `/asset-permissions-api/v1/assets/permissions` with subjectType Universe, action Use, scope asset-permissions:write. Afterwards look for "does not have permission" in the log of the Roblox player.

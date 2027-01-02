@@ -13,6 +13,7 @@ local Screen = require(script:WaitForChild("Screen")) :: any
 
 local MIN = 1 -- a screen that only flashes by looks like a fault
 local NEEDED_LIMIT, LIMIT = 12, 30 -- nobody waits longer than this. What is missing then goes on loading during the game, and the bar does not claim 100%.
+local LESSON_LIMIT = 10 -- the same for the training, which should begin at once
 local NEEDED_SHARE, FILES_SHARE = 0.2, 0.98 -- where on the bar the needed part ends and the files end. The film is the rest.
 local PICTURE_FIRST = 3 -- seconds in which the picture of this screen has the line almost for itself, so nobody looks at an empty screen
 local ALMOST, STALL = 0.95, 1 -- with this share there, nobody waits longer than so many seconds for a file that does not answer
@@ -90,8 +91,13 @@ local numbers: any = if published then (require :: any)(published) else { Pictur
 local lobby = ReplicatedFirst:FindFirstChild("Run") == nil
 local lesson = ReplicatedStorage:FindFirstChild("Tutorial") ~= nil
 local function mine(name: string): boolean -- the numbers of all places are in one list, those of the lobby with their folder
-	if lesson then -- the tutorial only needs the office papers, the boss and the city
-		return string.find(name, "^Office") ~= nil or string.find(name, "^Boss") ~= nil or string.find(name, "^Phone") ~= nil or string.find(name, "/City") ~= nil or string.find(name, "/Sky") ~= nil
+	if lesson then -- the training is one small contract. Whatever else the run has goes on loading when it is needed
+		for _, word in { "^Ui", "^Paper", "^Pencil", "^Boss", "^Room", "^Shop", "^Fx", "School", "Hospital", "Supermarket", "Zombie", "Chicken" } do
+			if string.find(name, word) and not string.find(name, "/", 1, true) then
+				return true
+			end
+		end
+		return false
 	end
 	return (string.find(name, "/", 1, true) ~= nil) == lobby
 end
@@ -107,7 +113,7 @@ for name, at in numbers.Sounds do
 		want(player, { player.Asset })
 	end
 end
-for _, root in { workspace, SoundService, ReplicatedStorage } :: { Instance } do
+for _, root in (if lesson then { workspace } else { workspace, SoundService, ReplicatedStorage }) :: { Instance } do
 	for _, item in root:GetDescendants() do
 		local names = KINDS[item.ClassName]
 		if names then
@@ -158,7 +164,7 @@ for lane = 1, LANES do
 	end)
 end
 local stalled = false
-while lanes > 0 and not skipped and not stalled and os.clock() - start < LIMIT do
+while lanes > 0 and not skipped and not stalled and os.clock() - start < (if lesson then LESSON_LIMIT else LIMIT) do
 	task.wait()
 	stalled = loaded >= total * ALMOST and os.clock() - countedAt > STALL
 end
