@@ -25,7 +25,7 @@ CupPlate 804 582 1028 700 0
 TeaCup 1044 540 1262 706 0
 """
 # how far a model may stick out of its size, and what hangs in the air because something else holds it
-OVER = {"WheelRing": 2.0, "BumperCar": 8.1, "TeacupRide": .9, "LowArch": .6}
+OVER = {"WheelRing": 2.0, "BumperCar": 8.1, "TeacupRide": .9, "LowArch": 2.2, "BumperHall": 2.7, "TeaCup": .7}
 HANGS = ("WheelRing", "WheelCabin", "CoasterTrain", "FlumeTrough")
 COLOURS = {1: "red", 2: "blue", 4: "green", 5: "violet", 6: "orange"}      # BumperCar itself is number 3, the yellow one. The order of CARS in RidesBuild.luau
 

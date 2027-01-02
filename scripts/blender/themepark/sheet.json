@@ -149,7 +149,7 @@
     378
    ],
    "turn": 10,
-   "over": 0.6
+   "over": 2.2
   },
   "BumperHall": {
    "class": "normal",
@@ -161,7 +161,8 @@
     334,
     712
    ],
-   "turn": 18
+   "turn": 18,
+   "over": 2.7
   },
   "BumperCar": {
    "class": "hero",
@@ -261,7 +262,8 @@
     1262,
     706
    ],
-   "turn": 0
+   "turn": 0,
+   "over": 0.7
   },
   "CupPlate": {
    "class": "normal",

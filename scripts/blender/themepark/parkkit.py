@@ -187,7 +187,18 @@ def plate4(w, d, h, m=STD_, r=.14, c=(0, 0, 0), bolt=STL_):
 
 def wallboards(x0, x1, z0, z1, n, ms, y=0., lift=.06, back=None, gap=.05):
     """Upright boards side by side in a wall that looks to the front."""
-    planks((x0, y, z0), (1, 0, 0), (0, 0, 1), x1 - x0, z1 - z0, n, ms, lift, gap, back=False)
+    w = (x1 - x0) / n
+    rows = {}
+    for i in range(n):
+        l = lift * rnd.uniform(.6, 1.6)
+        a, b = x0 + i * w + gap / 2, x0 + (i + 1) * w - gap / 2
+        e = min(.05, w * .1)
+        P = lambda x, d, z: Vector((x, y - d, z))
+        rows.setdefault(ms[i % len(ms)], []).extend([((P(a + e, l, z0), P(b - e, l, z0), P(b - e, l, z1), P(a + e, l, z1)), FRONT),
+                                                     ((P(a, 0, z0), P(a + e, l, z0), P(a + e, l, z1), P(a, 0, z1)), FRONT - Vector((1, 0, 0))),
+                                                     ((P(b, 0, z0), P(b - e, l, z0), P(b - e, l, z1), P(b, 0, z1)), FRONT + Vector((1, 0, 0)))])
+    for m, quads in rows.items():
+        skin(quads, m, 10)
     plane([(x0, y, z0), (x1, y, z0), (x1, y, z1), (x0, y, z1)], back or DECKD, FRONT)
 
 

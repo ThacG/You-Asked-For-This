@@ -1,0 +1,334 @@
+{
+ "models": {
+  "CoasterTrain": {
+   "picture": "Concept_Park_Models1.png",
+   "class": "normal",
+   "most": 8000,
+   "turn": -48,
+   "hangs": true,
+   "swims": true,
+   "box": [
+    0.01562,
+    0.30278,
+    0.18906,
+    0.52778
+   ]
+  },
+  "CoasterTrack": {
+   "picture": "Concept_Park_Models1.png",
+   "class": "small",
+   "most": 400,
+   "turn": -58,
+   "box": [
+    0.19687,
+    0.35,
+    0.37188,
+    0.51111
+   ]
+  },
+  "CoasterPost": {
+   "picture": "Concept_Park_Models1.png",
+   "class": "small",
+   "most": 800,
+   "turn": -24,
+   "box": [
+    0.37969,
+    0.29444,
+    0.45625,
+    0.52917
+   ]
+  },
+  "CoasterFrame": {
+   "picture": "Concept_Park_Models1.png",
+   "class": "small",
+   "most": 400,
+   "turn": -14,
+   "box": [
+    0.48438,
+    0.32778,
+    0.59062,
+    0.51944
+   ]
+  },
+  "CoasterSkirt": {
+   "picture": "Concept_Park_Models1.png",
+   "class": "small",
+   "most": 400,
+   "turn": 30,
+   "box": [
+    0.61406,
+    0.375,
+    0.78594,
+    0.51389
+   ]
+  },
+  "LowArch": {
+   "picture": "Concept_Park_Models1.png",
+   "class": "normal",
+   "most": 3000,
+   "turn": -10,
+   "over": 0.6,
+   "box": [
+    0.79688,
+    0.28889,
+    0.97969,
+    0.525
+   ]
+  },
+  "RideStation": {
+   "picture": "Concept_Park_Models1.png",
+   "class": "normal",
+   "most": 8000,
+   "turn": -24,
+   "box": [
+    0.75938,
+    0.01111,
+    0.99375,
+    0.2875
+   ]
+  },
+  "BigWheel": {
+   "picture": "Concept_Park_Models1.png",
+   "class": "hero",
+   "most": 20000,
+   "turn": -62,
+   "box": [
+    0.00937,
+    0.00694,
+    0.22266,
+    0.29583
+   ]
+  },
+  "WheelRing": {
+   "picture": "Concept_Park_Models1.png",
+   "class": "normal",
+   "most": 8000,
+   "turn": -14,
+   "over": 2.0,
+   "hangs": true,
+   "swims": true,
+   "box": [
+    0.22812,
+    0.00278,
+    0.38125,
+    0.27778
+   ]
+  },
+  "WheelCabin": {
+   "picture": "Concept_Park_Models1.png",
+   "class": "small",
+   "most": 1500,
+   "turn": -8,
+   "hangs": true,
+   "swims": true,
+   "box": [
+    0.40781,
+    0.00278,
+    0.52656,
+    0.2875
+   ]
+  },
+  "BumperHall": {
+   "picture": "Concept_Park_Models1.png",
+   "class": "normal",
+   "most": 8000,
+   "turn": -18,
+   "box": [
+    0.00937,
+    0.73056,
+    0.26094,
+    0.98889
+   ]
+  },
+  "BumperCar": {
+   "picture": "Concept_Park_Models1.png",
+   "class": "hero",
+   "most": 5000,
+   "turn": -48,
+   "over": 8.1,
+   "box": [
+    0.26875,
+    0.71667,
+    0.40625,
+    0.975
+   ]
+  },
+  "ParkGate": {
+   "picture": "Concept_Park_Models1.png",
+   "class": "normal",
+   "most": 8000,
+   "turn": 0,
+   "box": [
+    0.54297,
+    0.00694,
+    0.75156,
+    0.2875
+   ]
+  },
+  "FlumeLog": {
+   "picture": "Concept_Park_Models1.png",
+   "class": "small",
+   "most": 3000,
+   "turn": -56,
+   "box": [
+    0.01094,
+    0.53056,
+    0.21875,
+    0.72778
+   ]
+  },
+  "FlumeTrough": {
+   "picture": "Concept_Park_Models1.png",
+   "class": "small",
+   "most": 800,
+   "turn": -56,
+   "hangs": true,
+   "swims": true,
+   "box": [
+    0.23125,
+    0.53611,
+    0.425,
+    0.72222
+   ]
+  },
+  "FlumeBase": {
+   "picture": "Concept_Park_Models1.png",
+   "class": "small",
+   "most": 400,
+   "turn": -22,
+   "box": [
+    0.4375,
+    0.53889,
+    0.57188,
+    0.71944
+   ]
+  },
+  "FlumePool": {
+   "picture": "Concept_Park_Models1.png",
+   "class": "normal",
+   "most": 3000,
+   "turn": -70,
+   "box": [
+    0.78281,
+    0.53889,
+    0.99219,
+    0.73056
+   ]
+  },
+  "TeacupRide": {
+   "picture": "Concept_Park_Models1.png",
+   "class": "normal",
+   "most": 8000,
+   "turn": 0,
+   "over": 0.9,
+   "box": [
+    0.42031,
+    0.72222,
+    0.61562,
+    0.975
+   ]
+  },
+  "CupPlate": {
+   "picture": "Concept_Park_Models1.png",
+   "class": "normal",
+   "most": 800,
+   "turn": 0,
+   "box": [
+    0.62813,
+    0.80833,
+    0.80312,
+    0.97222
+   ]
+  },
+  "TeaCup": {
+   "picture": "Concept_Park_Models1.png",
+   "class": "small",
+   "most": 1500,
+   "turn": 0,
+   "box": [
+    0.81563,
+    0.75,
+    0.98594,
+    0.98056
+   ],
+   "over": 0.7
+  },
+  "FlumeRock": {
+   "picture": "Concept_Park_Models1.png",
+   "class": "small",
+   "most": 3000,
+   "turn": -70,
+   "box": [
+    0.59219,
+    0.525,
+    0.76719,
+    0.72222
+   ]
+  },
+  "BumperCar1": {
+   "picture": "Concept_Park_Models1.png",
+   "class": "hero",
+   "most": 5000,
+   "turn": -48,
+   "over": 8.1,
+   "box": [
+    0.26875,
+    0.71667,
+    0.40625,
+    0.975
+   ]
+  },
+  "BumperCar2": {
+   "picture": "Concept_Park_Models1.png",
+   "class": "hero",
+   "most": 5000,
+   "turn": -48,
+   "over": 8.1,
+   "box": [
+    0.26875,
+    0.71667,
+    0.40625,
+    0.975
+   ]
+  },
+  "BumperCar4": {
+   "picture": "Concept_Park_Models1.png",
+   "class": "hero",
+   "most": 5000,
+   "turn": -48,
+   "over": 8.1,
+   "box": [
+    0.26875,
+    0.71667,
+    0.40625,
+    0.975
+   ]
+  },
+  "BumperCar5": {
+   "picture": "Concept_Park_Models1.png",
+   "class": "hero",
+   "most": 5000,
+   "turn": -48,
+   "over": 8.1,
+   "box": [
+    0.26875,
+    0.71667,
+    0.40625,
+    0.975
+   ]
+  },
+  "BumperCar6": {
+   "picture": "Concept_Park_Models1.png",
+   "class": "hero",
+   "most": 5000,
+   "turn": -48,
+   "over": 8.1,
+   "box": [
+    0.26875,
+    0.71667,
+    0.40625,
+    0.975
+   ]
+  }
+ }
+}
