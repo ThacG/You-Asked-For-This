@@ -192,7 +192,8 @@ Everything here works in a run, on monsters, loot, the map and colleagues. Frien
 | Quest | Lunch break (anime) | Wished for by Thac. Time stands still within 45 studs for 4 to 6 seconds, everything turns steel blue and ivory, and only you move |
 | 26 | Personal space (anime) | A shove in all directions. Everything around you flies away, colleagues too |
 | 34 | Sticky note (anime) | Done: a see-through lens with ticks that light up while holding, after assets/previews/Concept_Prompt_Lens_A.png (8.8). Seen with keyboard, phone and the controller layout |
-| 35 | Players on a computer or console can move and size the parts of the screen, as phone players can with their buttons | Only the thumb buttons can be moved today, and the size of text be chosen | In work |
+| 35 | Players on a computer or console can move and size the parts of the screen, as phone players can with their buttons | Only the thumb buttons can be moved today, and the size of text be chosen | Built: MOVE THE SCREEN in the settings, for touch, mouse and controller. Moving, size, see-through and DONE seen in Studio with the mouse, its look on a phone and with a controller too |
+| 36 | Loot with interactions of its own, general loot and loot of a place, after a study of R.E.P.O., Lethal Company and Deadly Delivery | Loot of a place has one habit, the best piece of each place a catch of its own. General loot has nothing | In work, see [loot](LOOT.md) |
 | 38 | Firm handshake (anime) | One punch. It blows a tunnel of wind through the whole street |
 | 44 | Out of office (anime) | You are not really there: through walls and through monsters. One thing can be filed away and taken out again later |
 | Quest | Conflict of interest (anime) | Orange power in one hand and blue in the other are pressed together. What the violet ball touches is gone, expensive loot too |

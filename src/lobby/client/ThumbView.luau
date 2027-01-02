@@ -24,6 +24,7 @@ local WIDE, HIGH = 546, 148 -- of the paper
 local GAP = 3 -- pixels between two thumb buttons at least
 local PACE = 420 -- pixels a second with the stick pushed all the way
 local OFF = 0.72 -- how faint a hidden part is drawn
+local ARROWS: { [string]: string } = { DPadLeft = "◀", DPadDown = "▼", DPadRight = "▶", DPadUp = "▲" } -- their names are too long for the corner of a button
 
 export type Data = { read: (id: string) -> any, change: (id: string, value: any) -> (), close: () -> () }
 -- Everything that can be changed, before it is saved. spots: the thumb buttons.
@@ -376,7 +377,7 @@ function ThumbView.open(gui: ScreenGui, data: Data): () -> ()
 		local pad = UserInputService.PreferredInput == Enum.PreferredInput.Gamepad
 		for code, sign in signs do
 			sign.Visible = pad
-			sign.Text = if pad then Keys.word((Enum.KeyCode :: any)[code]) else ""
+			sign.Text = if pad then ARROWS[code] or Keys.word((Enum.KeyCode :: any)[code]) else ""
 		end
 		sheet.Visible = live == nil -- so that every place can be reached
 		if still then
@@ -499,7 +500,7 @@ function ThumbView.open(gui: ScreenGui, data: Data): () -> ()
 	press("Larger", "+", 316, 36, 50, CUT.Sky, CUT.Ink, 34, "ButtonR2", function()
 		grow(10)
 	end)
-	press("Fade", "SEE-THROUGH", 374, 36, 90, CUT.Lilac, CUT.Ink, 14, "ButtonX", fade)
+	press("Fade", "SEE-THROUGH", 374, 36, 90, CUT.Lilac, CUT.Ink, 12.5, "ButtonX", fade)
 	press("Hide", "HIDE", 470, 36, 62, CUT.Lilac, CUT.Ink, 17, "ButtonY", hide)
 	press("Standard", "STANDARD", 14, 90, 106, CUT.Sun, CUT.Ink, 17, "DPadLeft", standard)
 	press("Small", "SMALL", 126, 90, 80, CUT.Sun, CUT.Ink, 17, "DPadDown", small)
