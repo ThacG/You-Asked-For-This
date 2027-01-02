@@ -25,10 +25,10 @@ local UP, FLAT, WHITE = Vector3.yAxis, Vector3.new(1, 0, 1), Color3.new(1, 1, 1)
 local INK, PAPER, WARM, LILAC, CARD = Color3.fromHex("5A1FD0"), Color3.fromHex("EFE2C4"), Color3.fromHex("FFDDA8"), Color3.fromHex("9A72FF"), Color3.fromHex("C08A4E")
 local WRITES, FLIPS, CUTS, STAMPS, HOME = 0.12, 0.88, 1.02, 1.3, 2.35 -- the pen begins, the board comes up, the film begins, the clock is down, back in the own eyes
 local LAST = 10 -- seconds in which the clock gets nervous
--- The farewell: the box in its arms, the head hangs, the door is there, it is open, it waves, the mug falls, it goes, it is through, and shut
-local BOX, HANGS, DOOR, OPENS, WAVES, MUG, GOES, THROUGH, SHUTS, FOLDS = 0.42, 0.7, 1, 1.35, 1.65, 2.72, 3, 3.9, 4.15, 4.6
+-- The farewell: the box in its arms, the head hangs, the door is there, it is open, it waves, the mug falls, it goes, and shut
+local BOX, HANGS, DOOR, OPENS, WAVES, MUG, GOES, SHUTS, FOLDS = 0.42, 0.7, 1, 1.35, 1.65, 2.72, 3, 4.15, 4.6
 local OVER = 5.1
-local FAR = 5.6 -- studs to the door, the server lets it walk 6
+local BEFORE = 0.4 -- studs: the door stands so much nearer than it walks
 local STAYS = 30 -- seconds for the mug
 local WIDE, HIGH, HINGE, FRONT, GRIP = 4.3, 7.75, 2.11, 0.42, V(-3.64, 3.65, -0.24) -- of the door, see GearFxStaff
 local VIEW, BACK, PIXELS = 13, 4, 40
@@ -38,7 +38,7 @@ GearFxNotice.Sound = function(_: string, _: Vector3, _: number, _: number) end -
 GearFxNotice.Form = function(_: any) end -- set by NoticeController: somebody is asked for a name
 GearFxNotice.Done = function() end -- and the name was taken
 
-type Farewell = { when: number, way: Vector3, feet: Vector3?, own: CFrame?, sees: boolean? }
+type Farewell = { when: number, way: Vector3, far: number, feet: Vector3?, own: CFrame?, sees: boolean? }
 type Letter = { cast: Fx.Cast, leaves: Farewell?, off: number? }
 local letters: { [Model]: Letter } = {}
 
@@ -204,7 +204,7 @@ local function start(event: any): Letter
 	local clock: Fx.Model, hand: Fx.Model, box: Fx.Model
 	local writes: ((number) -> ())? = nil
 	local lamp: PointLight, drip: ParticleEmitter
-	local sign: BillboardGui?, says: TextLabel?, tells: TextLabel?
+	local sign: BillboardGui?, tells: TextLabel?
 	local spotlight: BasePart, spotted: Decal
 	local door: Door?
 	local hush: ColorCorrectionEffect?
@@ -239,7 +239,7 @@ local function start(event: any): Letter
 			end
 			line.Text = cries
 			gui.Adornee, gui.Parent = cast.anchor, cast.folder
-			sign, says, tells = gui, line, rest
+			sign, tells = gui, rest
 		end)
 	end
 
@@ -392,7 +392,7 @@ local function start(event: any): Letter
 			end
 		end
 		local feet, own = bye.feet :: Vector3, bye.own :: CFrame
-		local way = bye.way
+		local way, far = bye.way, bye.far - BEFORE
 		if hush then
 			local much = soft(span(s, 0, 0.4)) * (1 - soft(span(s, OPENS, OPENS + 0.7)))
 			hush.Saturation, hush.Brightness, hush.Contrast = -0.5 * much, -0.05 * much, 0.08 * much
@@ -426,7 +426,7 @@ local function start(event: any): Letter
 			local at = place.Position
 			Fx.Tugs[body] = CF(UP * (0.12 * steps + 0.35 * waves * math.abs(math.sin(s * 9)))) * CFrame.fromAxisAngle(facing.RightVector, -0.2 * hangs - 0.12 * catches) * CFrame.fromAxisAngle(sides, waves * 0.13 * math.sin(s * 9)) * CFrame.fromAxisAngle(UP, heading - yaw(face))
 			local goes = (at - feet):Dot(way) -- studs of its way
-			local into = span(goes, FAR - broad * 0.62 - 0.4, FAR - broad * 0.2)
+			local into = span(goes, far - broad * 0.62 - 0.4, far - broad * 0.2)
 			Fx.Shown[body] = if s > GOES and into > 0 then { fill = Color3.fromHex("FFE9B8"), share = 0.9 * into, line = 0, hide = into >= 1 } else nil
 			local load_ = math.clamp(broad / 3.9, 0.7, 1.8)
 			local drop = if calm then 0 else (1 - span(s, BOX - 0.3, BOX)) ^ 1
@@ -452,7 +452,7 @@ local function start(event: any): Letter
 		Fx.beat(cast, s, BOX, "box", function()
 			heard("NtBox", feet, 0.9, 70)
 			if not calm then
-				Fx.throw(Fx.spot(cast, CF(feet + UP * high * 0.5)), "PaperTurn", if lite then 3 else 8, { LightInfluence = 0.6, Speed = N(5, 12), SpreadAngle = Vector2.new(180, 180), Drag = 2, Acceleration = UP * -9, Lifetime = N(0.8, 1.6), Size = Fx.swell(0.4, 0.8, 0.7, 0.2) })
+				Fx.throw(Fx.spot(cast, CF(feet + UP * high * 0.45)), "HugeDust", if lite then 2 else 6, { Color = CARD:Lerp(WHITE, 0.45), Speed = N(3, 9), SpreadAngle = Vector2.new(180, 180), Drag = 4, Lifetime = N(0.3, 0.6), Size = Fx.swell(0.3, 0.9, 1, 0.2) })
 			end
 		end)
 
@@ -460,29 +460,29 @@ local function start(event: any): Letter
 		if s > DOOR - 0.05 and not door then
 			local above = Fx.ray(feet + UP, UP * 24)
 			local roof = if above then above.Distance + 1 else 24
-			door = raise(cast, CFrame.lookAlong(feet + way * FAR, -way), math.max(0.6, math.min(math.clamp(math.max(broad / 3.7, high / 6.9), 0.95, 2), (roof - 0.2) / 8.9)))
+			door = raise(cast, CFrame.lookAlong(feet + way * far, -way), math.max(0.6, math.min(math.clamp(math.max(broad / 3.7, high / 6.9), 0.95, 2), (roof - 0.2) / 8.9)))
 		end
 		if door then
 			swing(door, s, calm)
 		end
 		Fx.beat(cast, s, DOOR + 0.1, "door", function()
-			heard("NtDoor", feet + way * FAR, 0.9, 80)
+			heard("NtDoor", feet + way * far, 0.9, 80)
 			if not calm then
-				Fx.throw(Fx.spot(cast, CF(feet + way * FAR + UP * 0.4)), "HugeDust", if lite then 3 else 8, { Color = Shock.floor(feet + UP, 3):Lerp(WHITE, 0.5), EmissionDirection = Enum.NormalId.Top, Speed = N(7, 15), SpreadAngle = Vector2.new(86, 86), Drag = 3.4, Lifetime = N(0.4, 0.8), Size = Fx.swell(0.5, 1.5, 1.7, 0.3) })
+				Fx.throw(Fx.spot(cast, CF(feet + way * far + UP * 0.4)), "HugeDust", if lite then 3 else 8, { Color = Shock.floor(feet + UP, 3):Lerp(WHITE, 0.5), EmissionDirection = Enum.NormalId.Top, Speed = N(7, 15), SpreadAngle = Vector2.new(86, 86), Drag = 3.4, Lifetime = N(0.4, 0.8), Size = Fx.swell(0.5, 1.5, 1.7, 0.3) })
 			end
 		end)
 		Fx.beat(cast, s, OPENS, "opens", function()
-			heard("NtOpen", feet + way * FAR, 0.9, 80)
+			heard("NtOpen", feet + way * far, 0.9, 80)
 			for k = 1, if lite then 0 else 4 do
-				Fx.throw(Fx.spot(cast, CFrame.lookAlong(feet + way * (FAR - k) + UP * (1 + k), -way)), "Spark", 3, { Color = Color3.fromHex("FFE2A6"), LightInfluence = 0, Speed = N(0.4, 2), SpreadAngle = Vector2.new(70, 70), Lifetime = N(1.6, 3), Size = Fx.swell(0.05, 0.16, 0.14, 0.3) })
+				Fx.throw(Fx.spot(cast, CFrame.lookAlong(feet + way * (far - k) + UP * (1 + k), -way)), "Spark", 3, { Color = Color3.fromHex("FFE2A6"), LightInfluence = 0, Speed = N(0.4, 2), SpreadAngle = Vector2.new(70, 70), Lifetime = N(1.6, 3), Size = Fx.swell(0.05, 0.16, 0.14, 0.3) })
 			end
 		end)
 		Fx.beat(cast, s, SHUTS, "shuts", function()
-			heard("NtShut", feet + way * FAR, 1, 80)
+			heard("NtShut", feet + way * far, 1, 80)
 		end)
 		Fx.beat(cast, s, FOLDS + 0.2, "gone", function()
 			if not calm then
-				Fx.throw(Fx.spot(cast, CF(feet + way * FAR + UP * 0.6)), "HugeDust", if lite then 2 else 5, { Color = PAPER, EmissionDirection = Enum.NormalId.Top, Speed = N(4, 9), SpreadAngle = Vector2.new(86, 86), Drag = 3.4, Lifetime = N(0.4, 0.7), Size = Fx.swell(0.5, 1.3, 1.5, 0.3) })
+				Fx.throw(Fx.spot(cast, CF(feet + way * far + UP * 0.6)), "HugeDust", if lite then 2 else 5, { Color = PAPER, EmissionDirection = Enum.NormalId.Top, Speed = N(4, 9), SpreadAngle = Vector2.new(86, 86), Drag = 3.4, Lifetime = N(0.4, 0.7), Size = Fx.swell(0.5, 1.3, 1.5, 0.3) })
 			end
 		end)
 		Fx.beat(cast, s, MUG, "mug", function()
@@ -549,7 +549,7 @@ function GearFxNotice.Leave(event: any)
 		return
 	end
 	local letter = letters[body] or start({ kind = event.kind, body = body, by = event.by, when = event.when - 60, stops = event.when, at = event.at, name = "", late = true })
-	letter.leaves = { when = event.when, way = flat(event.way or Vector3.zAxis, Vector3.zAxis) }
+	letter.leaves = { when = event.when, way = flat(event.way or Vector3.zAxis, Vector3.zAxis), far = event.far or 6 }
 	letter.cast.ends = math.max(letter.cast.ends, event.when - letter.cast.when + OVER + 1)
 end
 
@@ -571,7 +571,7 @@ function GearFxNotice.Watch(clock: number)
 	for _, body in if map then map:GetChildren() else {} do
 		local till = body:GetAttribute("NoticeTill")
 		if till and till > clock + 1 and body:IsA("Model") and not letters[body] then
-			start({ body = body, by = 0, when = till - (body:GetAttribute("NoticeLong") or 40), stops = till, at = body:GetPivot().Position, name = body:GetAttribute("NoticeName"), late = true })
+			start({ body = body, by = 0, when = clock - 3, stops = till, at = body:GetPivot().Position, name = body:GetAttribute("NoticeName"), late = true })
 		end
 	end
 end

@@ -132,7 +132,12 @@ Gear.List = {
 		{ price = 28000, level = 56, uses = 1, run = 1, words = "25 seconds of wings", begins = 1, lasts = 25, pants = 0, fast = 1.2, slow = 1, radius = 12 },
 		{ price = 56000, level = 68, uses = 1, run = 1, words = "30 seconds of wings", begins = 1, lasts = 30, pants = 0, fast = 1.2, slow = 1, radius = 12 },
 	}),
-	soon("Item", "Termination", "Notice of termination", 50, 16000, { 1, 1, 1 }, "Write a name on it. In 40 seconds somebody packs their desk.", { "1 letter in a run", "It takes 34 seconds", "It takes 28 seconds" }, { run = 1 }, { lasts = { 40, 34, 28 }, form = 15, pause = 3 }),
+	-- lasts: seconds from the signature until somebody packs. form: seconds to write a name. pause: of those, from the end of the clock until it walks
+	item("Termination", "Notice of termination", "Write a name on it. Soon after, somebody packs their desk.", "9A72FF", {
+		{ price = 16000, level = 50, uses = 1, run = 1, words = "1 letter in a run, 40 seconds", lasts = 40, form = 15, pause = 3 },
+		{ price = 32000, level = 58, uses = 1, run = 1, words = "It takes 34 seconds", lasts = 34, form = 15, pause = 3 },
+		{ price = 64000, level = 70, uses = 1, run = 1, words = "It takes 28 seconds", lasts = 28, form = 15, pause = 3 },
+	}),
 
 	-- begins: seconds from the press until it starts. lasts, pants: seconds of running and of catching breath. fast, slow: what that does to every speed
 	ability("Overtime", "Overtime", "Run like mad. Then pay it back, breathing heavily.", "FF8A3C", {

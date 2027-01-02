@@ -27,7 +27,7 @@ local FAST = 620 -- studs a second, the point of the beam
 local LONG, MOUTH = 10, 6 -- of the models
 local WALLS = 4
 local FALLS = 1.9 -- seconds after the hit, when what is left of a wall comes down
-local span, soft, out, over, keys, roll = Fx.span, Fx.soft, Fx.out, Fx.over, Fx.keys, Fx.roll
+local span, soft, out, keys, roll = Fx.span, Fx.soft, Fx.out, Fx.keys, Fx.roll
 
 GearFxDeadline.Sound = function(_: string, _: Vector3, _: number, _: number) end -- set by GearShow
 
@@ -144,7 +144,7 @@ function GearFxDeadline.Cast(event: any)
 	local who = Swap.Find(event.by, nil)
 	local key = name(event.by)
 	local from = event.from or event.when - 3.25
-	local steps, widths = event.steps or { 0.6, 1.5, 2.5 }, event.widths or { 4, 7, 10 }
+	local steps = event.steps or { 0.6, 1.5, 2.5 }
 	local show: Show = { loose = nil, beam = nil, off = nil, fizz = false, old = {}, name = key }
 	local cast: Fx.Cast
 	local lastAt, lastWay = event.at, Vector3.zAxis
@@ -155,7 +155,6 @@ function GearFxDeadline.Cast(event: any)
 	local strips: { { beam: Beam, a: Attachment, b: Attachment } } = {}
 	local scraps: ParticleEmitter, crumbs: ParticleEmitter?
 	local ring: (number, number, number, number) -> ()
-	local lane: { beam: Beam, a: Attachment, b: Attachment }
 	local lamps: { PointLight } = {}
 	local grade: ColorCorrectionEffect?
 	local built = false
@@ -175,8 +174,6 @@ function GearFxDeadline.Cast(event: any)
 			crumbs = Fx.emitter(well, "HugeClods", { Color = Fx.ground(event.at).color, Shape = Enum.ParticleEmitterShape.Cylinder, EmissionDirection = Enum.NormalId.Top, Speed = N(2, 6), Acceleration = UP * 5, Lifetime = N(0.6, 1.1), Size = Fx.swell(0.1, 0.34, 0.05, 0.4), RotSpeed = N(-90, 90) })
 		end
 		ring = Shock.dust(cast, event.at - UP * 2.9, Shock.floor(event.at - UP * 2, 4):Lerp(PAPER, 0.35), lite)
-		local a, b = Fx.spot(cast, CF(event.at)), Fx.spot(cast, CF(event.at))
-		lane = { a = a, b = b, beam = Fx.beam(cast, "LateLane", a, b, { LightInfluence = 0, Segments = 1, Width0 = 0, Width1 = 0, FaceCamera = false, TextureMode = Enum.TextureMode.Wrap, TextureLength = 9, TextureSpeed = -1, ZOffset = 0.06 }) }
 		for i = 1, 3 do
 			lamps[i] = Fx.light(cast, VIOLET, 30)
 			lamps[i].Parent = Fx.spot(cast, CF(event.at))
@@ -460,21 +457,6 @@ function GearFxDeadline.Cast(event: any)
 		end
 		local puff = if stage > 0 and pulls then since else 9
 		ring(2 + (3.5 + 2 * stage) * out(span(puff, 0, 0.55)), 0.42 + 0.13 * stage, if puff > 0.6 or calm then 1 else 0.15 + 0.85 * span(puff, 0.15, 0.6), stage)
-
-		-- Where it will go
-		local wide = if stage > 0 then widths[stage] else 0
-		local warns = (if loose then 1 - span(b, -0.1, 0) else 1) * (if show.off then 0 else 1)
-		lane.beam.Enabled = wide > 0 and warns > 0
-		if lane.beam.Enabled then
-			local foot = here - UP * 2.86
-			local hit = Fx.ray(here + flat * 3, UP * -8)
-			foot = if hit then hit.Position + UP * 0.12 else foot
-			local along = (if loose then way * FLAT else flat).Unit
-			lane.a.WorldCFrame, lane.b.WorldCFrame = flatly(foot + along * 2.5 - (foot - here) * FLAT, along), flatly(foot + along * 46 - (foot - here) * FLAT, along)
-			local w = wide * over(span(since, 0, 0.16), 1.6)
-			lane.beam.Width0, lane.beam.Width1 = w, w
-			lane.beam.Transparency = NumberSequence.new({ NumberSequenceKeypoint.new(0, 1 - 0.75 * warns), NumberSequenceKeypoint.new(0.5, 1 - 0.55 * warns), NumberSequenceKeypoint.new(1, 1) })
-		end
 
 		-- Light that leaks out, and goes out before the blow
 		local bulb = lamps[1].Parent :: Attachment

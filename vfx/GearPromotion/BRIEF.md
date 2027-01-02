@@ -15,7 +15,7 @@ An ability of the [effect plan](../../docs/plans/ABILITY_EFFECTS.md). Picture: a
 | −0.15 | Still | Dust hangs in the air. Nothing moves. |
 | 0.00 HIT | Full size | In 0.15 s, with a little too much at first. The knees give in, slabs of the floor stand up round the shoes, a ring of dust runs out, one inked frame. Loose things and colleagues jump. |
 | +0.1 to the end | Scale | Torn clouds of paper at the height of the knees show how big it is. |
-| Every step | Print | The shoe leaves a print with slabs round it and throws dust to one side. A red print shows where the next foot lands. |
+| Every step | Print | The shoe leaves a print with slabs round it and throws dust to one side. |
 | Last 1.5 s | Warning | Three buttons pop off, the star blinks. |
 | End | Balloon | It shrinks in a zigzag and lands. The tie comes down last and covers the body. |
 

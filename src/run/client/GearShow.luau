@@ -22,6 +22,7 @@ local Promotion = require(Client:WaitForChild("GearFxPromotion"))
 local Hands = require(Client:WaitForChild("Controllers"):WaitForChild("HandsController"))
 local Kit = require(Client:WaitForChild("Kit"))
 local Lunch = require(Client:WaitForChild("GearFxLunch"))
+local Notice = require(Client:WaitForChild("GearFxNotice"))
 local Note = require(Client:WaitForChild("GearFxNote"))
 local Opener = require(Client:WaitForChild("GearFxOpener"))
 local Overtime = require(Client:WaitForChild("GearFxOvertime"))
@@ -77,7 +78,7 @@ Slide.Sound, Slide.Hand, Doors.Sound, Doors.Hand, Staff.Sound, Staff.Hand = soun
 Note.Sound, Note.Hand, Drill.Sound, Drill.Hand = sound, hand, sound, hand
 Glue.Step, Paper.Step, Espresso.Step = Overtime.Step, Overtime.Step, Overtime.Step
 Espresso.Sound, Undo.Sound, Magnet.Sound, Scroll.Sound = sound, sound, sound, sound
-Clause.Sound, Deadline.Sound, Promotion.Sound = sound, sound, sound
+Clause.Sound, Deadline.Sound, Notice.Sound, Promotion.Sound = sound, sound, sound, sound
 Hits.Sound, Lift.Sound, Lunch.Sound, Shake.Sound, Shock.Sound, Space.Sound = sound, sound, sound, sound, sound, sound
 
 -- What lies in the hand for a moment. Everybody sees it, in the first person it lies in your own hand. Plain for as long as the model is not
@@ -207,6 +208,7 @@ GearShow.List = {
 	Stamp = { Cast = Stamp.Cast, Bounce = Stamp.Bounce, Off = Stamp.Off },
 	StickyNote = { Cast = Note.Cast, Jump = Note.Jump, Off = Note.Off, Stick = function() end, Take = function() end },
 	SwapShift = { Cast = Swap.Cast, Swap = Swap.Swap, Off = Swap.Off },
+	Termination = { Form = function(event) Notice.Form(event) end, Stamp = Notice.Stamp, Leave = Notice.Leave, Off = Notice.Off },
 	TripleEspresso = { Cast = Espresso.Cast, Off = Espresso.Off },
 	CtrlZ = { Cast = Undo.Cast, Undo = Undo.Undo, Off = Undo.Off },
 } :: { [string]: { [string]: (Event) -> () } }
@@ -262,6 +264,7 @@ function GearShow.Start()
 		Staff.Watch(clock)
 		Lift.Watch(clock)
 		Note.Watch(clock)
+		Notice.Watch(clock)
 		Lunch.Watch(clock)
 		local map = workspace:FindFirstChild("ContractMap")
 		for _, part in if map then map:GetChildren() else {} do

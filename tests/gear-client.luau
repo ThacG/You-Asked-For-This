@@ -1080,6 +1080,34 @@ return function(theatre: any, Shop: any): string
 	ben:SetAttribute("ClauseTill", nil)
 	clause("Off")
 	film(0.8)
+	-- The notice of termination: a clock over somebody, and at the end a box, a door and a mug
+	before = #sounds
+	local function notice(what: string, more: { [string]: any }?)
+		local event: any = { kind = "Termination", what = what, by = 2, body = shouter, at = V.new(9, 2, 40), when = now(), level = 1 }
+		for key, value in more or {} do
+			event[key] = value
+		end
+		remote.OnClientEvent:Fire(event)
+	end
+	notice("Stamp", { name = "IceMan", stops = now() + 5 })
+	film(1)
+	check("no clock before the name is written", #folders() == 1 and table.find(sounds, "NtStamp", before + 1) == nil)
+	film(1.5)
+	check("then it comes down, and ticks", table.find(sounds, "NtStamp", before + 1) ~= nil and table.find(sounds, "NtTick", before + 1) ~= nil and count("PointLight") <= 1)
+	film(2.6)
+	notice("Leave", { stops = now() + 3, way = V.new(1, 0, 0), far = 6 })
+	film(2)
+	check("a box and a door", table.find(sounds, "NtBox", before + 1) ~= nil and table.find(sounds, "NtOpen", before + 1) ~= nil and table.find(sounds, "NtShut", before + 1) == nil)
+	check(`not too many parts, {count("Part") + count("MeshPart")}`, count("Part") + count("MeshPart") <= 60)
+	film(3.4)
+	check("only the mug stays", table.find(sounds, "NtShut", before + 1) ~= nil and table.find(sounds, "NtMug", before + 1) ~= nil and #folders() == 1)
+	film(29)
+	check("and that goes too", #folders() == 0)
+	notice("Stamp", { name = "IceMan", stops = now() + 40 })
+	film(3)
+	notice("Off")
+	film(0.8)
+	check("nothing stays when it is called off", #folders() == 0)
 	-- The staff entrance: the handle first, then the door, then it opens. At the end it locks itself and loses its handle
 	before = #sounds
 	local there2 = V.new(10, 0, 9)

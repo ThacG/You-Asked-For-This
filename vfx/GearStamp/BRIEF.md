@@ -8,11 +8,11 @@ Ability 2 of the [effect plan](../../docs/plans/ABILITY_EFFECTS.md). Picture: as
 
 **Format.** 3.2 s, and the print stays 3.7 s longer, readable from the side it came from. 14 studs wide and 20 high, four avatars tall, 16 and 19 wide in the higher grades. Everybody near sees it, the caster keeps camera and controls.
 
-**Colour jobs.** Red is only the dashed frame, and it is gone at the hit. Charcoal is shadow, cracks and outline. Violet (6B3FD4) is stamping ink: a dark hint while it hangs, its full colour for the first time at the hit. Ivory is the rim of light along the floor at the hit. Mint is one small tick at the very end.
+**Colour jobs.** Charcoal is shadow, cracks and outline. Violet (6B3FD4) is stamping ink: a dark hint while it hangs, its full colour for the first time at the hit. Ivory is the rim of light along the floor at the hit. Mint is one small tick at the very end.
 
 | Seconds | Beat | What happens |
 | --- | --- | --- |
-| 0 | Trigger | A small stamp goes up in the hand. A red dashed frame snaps round the real area. |
+| 0 | Trigger | A small stamp goes up in the hand. The shadow on the floor begins to grow. |
 | 0.25 | Buildup | The shadow darkens from the edge inwards. Dust and scraps on the floor tremble and lean in. Above, a blot of ink opens and the stamp is pushed out of it, rubber first. |
 | 0.72 | Held breath | Nothing moves. One drop of ink stands in the air under the rubber. |
 | 0.90 HIT | The break | Down in 0.06 s, drawn long, then squashed to seven tenths, then it settles. One ink frame for the caster. The floor drops a hand deep, eight slabs of the real floor jump up round it, unevenly and higher away from the caster. Ink shoots out of four gaps of different width. Ivory light runs along the floor and dies in four steps. The nearest wall gets a splash. |

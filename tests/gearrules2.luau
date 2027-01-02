@@ -10,7 +10,7 @@ return function(t: any): boolean
 		t.fresh()
 		local row = gear.Rows[id]
 		if not enabled[id] then
-			check(id .. " starts disabled", not row.ready or id == "Promotion" or id == "ImmortalityClause")
+			check(id .. " starts disabled", not row.ready or id == "Promotion" or id == "ImmortalityClause" or id == "Termination")
 			enabled[id] = true
 		end
 		row.ready = true
@@ -73,12 +73,20 @@ return function(t: any): boolean
 	step(0.2)
 	answer(a, " Ice MAN ")
 	check("nearest", last(a, "Stamp").body == near.model and not near.departing)
+	check("everybody can see how long", near.model:GetAttribute("NoticeTill") == t.now() + 28 and near.model:GetAttribute("NoticeName") == "IceMan")
+	check("whoever signs stands still", a:GetAttribute("FormsStill") == true)
+	local whole = { Health = 100, MaxHealth = 100, TakeDamage = function(self: any, n: number) self.Health -= n end }
+	service.Damage(a, whole, 10)
+	check("and is safe", whole.Health == 100)
 	use(b)
 	step(0.2)
 	answer(b, "iceman")
 	check("next free", last(a, "Stamp").body == far.model)
-	step(28)
-	check("leave", near.departing and far.departing)
+	step(2.5)
+	check("then they can walk again", not a:GetAttribute("FormsStill"))
+	step(25.5)
+	check("leave", near.departing and far.departing and not near.model:GetAttribute("NoticeTill"))
+	check("a way out", last(a, "Leave").way.Magnitude > 0.99)
 	service.Drop(b)
 	check("drop cancels", not far.departing)
 	step(4.1)

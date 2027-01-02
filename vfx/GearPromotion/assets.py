@@ -1,6 +1,6 @@
 """Pictures of the promotion, see BRIEF.md.
 
-PromoSole is the print a giant boot leaves in the ground, PromoWarn the same print as a red warning where the next step will land, PromoCrack
+PromoSole is the print a giant boot leaves in the ground, PromoCrack
 the cracks that run out from the place where somebody has grown. All three lie flat, the toes point up in the picture."""
 import math
 import pathlib
@@ -60,14 +60,6 @@ c = mixin(c, "#6a5a4c", smooth(n2, .62, .80)*(1-blocks)*.6)
 crumb = smooth(np.abs(rim+.03+.05*(n2-.5)), .035, .012)*smooth(n2, .35, .6)      # a broken edge, lit
 c = mixin(c, "#a89684", crumb*.8)
 save(np.dstack([c, np.clip(deep*(.62+.34*blocks)+crumb*.8, 0, 1)]), out/"PromoSole.png", (256, 512))
-
-line = smooth(np.abs(rim-.035), .034, .022)
-stripes = smooth(np.abs(np.mod((u*.5+v)*5, 1)-.5), .25, .22)*smooth(rim, .09, .11)
-m = np.maximum(line, stripes*.34)
-m = np.maximum(m, smooth(rim, 0, .05)*.14)
-glow = np.exp(-np.abs(rim-.03)/.045)*.35*(rim < .03)
-c = mixin(np.broadcast_to(rgb("#e0322a"), (H, W, 3)).copy(), "#ff8a6a", line*smooth(n1, .45, .7)*.7)
-save(np.dstack([c, np.clip(np.maximum(m, glow), 0, 1)]), out/"PromoWarn.png", (256, 512))
 
 # Cracks: crooked branches, wide at the start, each with a light edge on one side
 S = 1024

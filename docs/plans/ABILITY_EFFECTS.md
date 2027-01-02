@@ -82,7 +82,7 @@ Head office has looked at the problem. A wooden stamp as big as a house comes do
 
 | Time | Beat | What happens | Sound slot |
 | --- | --- | --- | --- |
-| 0 | Trigger | You raise a small stamp. A red, dashed frame marks the real area on the floor | StUp 0 |
+| 0 | Trigger | You raise a small stamp. Its shadow begins to grow on the floor | StUp 0 |
 | 0.25 | Buildup | A square shadow darkens from the edges. Dust and small loot tremble and lean inward. The wet rubber face slides out of a blot of ink above. **Still from 0.72:** it hangs, and one drop of ink stands in the air | StCreak 0.25, silence 0.72 |
 | 0.90 HIT | Break | Down in 0.06 s, stretched, then squashed. Impact frame, the floor sinks a hand deep, eight slabs rise around it, ink shoots out of four uneven gaps. **1.15:** It twists twice by 6 degrees and grinds the slabs | StSlam 0.90, StGrind 1.15 |
 | 1.55 | Back | It lifts, strings of ink stretch and snap. The print APPROVED shines wet, dries, flakes. A flat monster gets a small mint tick on its back | StPeel 1.55 |
@@ -194,7 +194,7 @@ You gather every late form in the room between your hands until the paper begins
 | R+0.25 HIT | Break | The server draws the line once. Ivory core, torn violet strands, burning receipts around it with orange tips, thrown out in 0.06 s. Impact frame, one ring of paper at each wall it breaks. **R+0.25–1.15:** The beam bucks, frays and gets thinner in three jerks. Calendar pages tear off along it | FdlBeam R+0.25, FdlRoar loop |
 | R+1.15–3.4 | Back | A furrow cools from orange to black, tiles stand on edge, sheets burn out. A single stamp mark at the end: LATE | FdlAsh R+1.3 |
 
-- **Colour and light:** Ink and violet while charging, orange for the first time at HIT, ivory only in the core. The marked lane on the floor is red from the first step, since colleagues fly too. Lamps within 30 studs lean and dim while it charges. The beam lights floor and walls with three lights along it. Each broken wall keeps a torn, smouldering rim.
+- **Colour and light:** Ink and violet while charging, orange for the first time at HIT, ivory only in the core. No lane is marked: the sucking air and the growing glow say where it goes. Lamps within 30 studs lean and dim while it charges. The beam lights floor and walls with three lights along it. Each broken wall keeps a torn, smouldering rim.
 - **You see:** the ball below the crosshair, at most a quarter of the view high, both hands shaking harder. The beam starts low right and leaves the crosshair free. **Others see:** a small dark figure, the strips from the whole room, then a crooked spear of light.
 - **Reduced:** no shaking, the beam grows over 0.15 s and holds steady. **Budget:** 24 / 180 / 14 / 4. **Flare:** `surface.bands` and `shader` for strands, `gasfire.bake` for burning paper, `haze` around the ball, `geo` for tiles and furrow.
 
@@ -204,7 +204,7 @@ The letter says you have grown with your tasks. The company means it. The suit h
 
 | Time | Beat | What happens | Sound slot |
 | --- | --- | --- | --- |
-| 0 | Trigger | You open the letter, a brass badge pins itself on. A red frame shows where you will stand | PrLetter 0 |
+| 0 | Trigger | You open the letter, a brass badge pins itself on. | PrLetter 0 |
 | 0.3 | Buildup | Two growth jolts to 1.5 and 2.5 times. Each with a pause, a stretched tie and cracks that race outwards. **Still from 0.85:** you look up. Dust hangs | PrGrow 0.3, 0.6, silence 0.85 |
 | 1.00 HIT | Break | Full size in 0.15 s, overshoot, knees give in. Ring of slabs, loose things jump, a tie as long as a bus whips round | PrBoom 1.00 |
 | 1.0–9.0 | Lives | Each step sinks a hand deep and pushes dust out to one side. Torn clouds of paper drift at knee height and show how big you are | PrStep each step |
@@ -212,7 +212,7 @@ The letter says you have grown with your tasks. The company means it. The suit h
 | 9.0–10.5 | Back | You shrink like a balloon, zigzag, and land. The tie comes down last and covers you | PrShrink 9.0, PrTie 10.2 |
 
 - **Colour and light:** Your own clothes, brass badge, ivory dust. Red only for the frame and for where a foot lands. Everything that can break does, as with the [giants](../GAME_RULES.md). Shadow before light: The area goes dark at HIT.
-- **You see:** the view rises smoothly with your eyes. Clouds of paper below, your shoes when you look down, a red print under the next step. **Others see:** the same avatar with heavy, slower steps and a long shadow.
+- **You see:** the view rises smoothly with your eyes. Clouds of paper below, your shoes when you look down. **Others see:** the same avatar with heavy, slower steps and a long shadow.
 - **Indoors:** it grows as high as the roof allows, at least 1.8 times, or says that there is no room. **Reduced:** one smooth growth, no camera push on steps. **Budget:** 20 / 120 / 2 / 0. **Flare:** `geo.crater_slab`, `branches` for cracks, `lit_reel` for ankle dust, own tie mesh.
 
 ### 11. Lunch break (anime) · built on 2 January 2027, rated 9.0

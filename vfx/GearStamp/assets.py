@@ -1,6 +1,6 @@
 """Pictures of the stamp of approval, and the ones that other items and abilities share with it. Run `flare bake vfx/GearStamp`.
 
-GearPrint wet and GearPrintDry old, GearFrame and GearShade on the floor before the hit, GearCracks after it, GearJet for the beams of ink,
+GearPrint wet and GearPrintDry old, GearShade on the floor before the hit, GearCracks after it, GearJet for the beams of ink,
 GearDrops for flying ink, GearToner for dust and smoke in flat bands, GearShock for the one inked frame, GearMarks with four by four cells:
 a splash (0,0 two wide and high), a staple in a cracked wall (2,0 two wide and high), a sole (0,2), a skid mark (1,2 three wide), a tick (0,3)."""
 import math
@@ -82,28 +82,6 @@ keep = smooth(worn, .395, .425)
 c = rgb("#3b2a63")*(.82+.36*noise(N, 40, 8))[..., None]
 rim = smooth(blur(image(old*keep), 9), .55, .95)[..., None]
 save(np.dstack([c*(.62+.38*rim), old*keep*.96]), out/"GearPrintDry.png", (512, 512))
-
-# The red frame: dashes drawn by hand, with crop marks at the corners. Painted white, the game gives it its red --------------------------
-im = blank(N, N)
-d = ImageDraw.Draw(im)
-lo, hi, w = N*.05, N*.95, N*.021
-for side in range(4):
-    t = 0.0
-    while t < .97:
-        long = rng.uniform(.055, .085)
-        if .1 < t < .87:
-            p, q = lo+(hi-lo)*t, lo+(hi-lo)*min(t+long, .9)
-            j = rng.uniform(-5, 5)
-            box = [(p, lo+j, q, lo+w+j), (p, hi-w+j, q, hi+j), (lo+j, p, lo+w+j, q), (hi-w+j, p, hi+j, q)][side]
-            d.rounded_rectangle(box, w*.35, fill=255)
-        t += long+.038
-for cx, sx in ((lo, 1), (hi, -1)):
-    for cy, sy in ((lo, 1), (hi, -1)):
-        k = N*.095
-        d.line([(cx+sx*k, cy+sy*w*.5), (cx+sx*w*.5, cy+sy*w*.5), (cx+sx*w*.5, cy+sy*k)], fill=255, width=int(w*1.45), joint="curve")
-m = a(round_off(im, 3))
-line = a(im.filter(ImageFilter.MaxFilter(13)))
-save(np.dstack([np.ones((N, N, 3))*(.12+.88*m[..., None]), np.maximum(m, line*.75)]), out/"GearFrame.png", (512, 512))
 
 # The shadow: darkest along its ragged rim, a little lighter in the middle, with pen strokes that run inwards -----------------------------
 y, x = np.mgrid[0:N, 0:N]/(N-1)*2-1

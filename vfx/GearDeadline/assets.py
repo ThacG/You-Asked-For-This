@@ -1,7 +1,7 @@
 """Pictures of the Final deadline. Run `flare bake vfx/GearDeadline`. Everything long fits together at its upper and lower edge.
 
 LateGlow is the light round the beam, in streaks that run with it. LateChar is the burnt furrow on the floor and LateHot what still glows in
-it. LateLane is the warning on the floor before it goes. LateStrip is the paper that is pulled in. LateBurst is the flash at the hands, and
+it. LateStrip is the paper that is pulled in. LateBurst is the flash at the hands, and
 LateStamp the one word that is left behind."""
 import math
 import pathlib
@@ -72,22 +72,6 @@ halo = np.exp(-np.maximum(crack-wide*.4, 0)/.035)*np.clip(1-np.abs(x)/.80, 0, 1)
 c = mixed(flat("#ff5a14", h, w), "#ffb33a", core)
 c = mixed(c, "#fff1b8", smooth(crack, wide*.55, wide*.1)*np.exp(-(x/.4)**2))
 save(np.dstack([c, np.clip(core+halo*.55, 0, 1)*smooth(np.abs(x)+.34*(grain(h, w, 14, 5, 31)-.5), .66, .34)]), out/"LateHot.png", (256, 512))
-
-# The warning: two drawn rails and arrows that point the way it will go (up in the picture)
-big = blank(w*2, h*2)
-pen = ImageDraw.Draw(big)
-W, H = w*2, h*2
-for s in (-1, 1):
-    for k in range(4):
-        y0 = H*(k+.08)/4
-        pen.polygon([(W/2+s*W*.455+rng.uniform(-5, 5), y0), (W/2+s*W*.395+rng.uniform(-5, 5), y0+rng.uniform(-8, 8)), (W/2+s*W*.40+rng.uniform(-5, 5), y0+H*.205), (W/2+s*W*.46, y0+H*.21)], fill=255)
-for k in range(2):
-    y0 = H*(k+.22)/2
-    pen.polygon([(W*.5, y0), (W*.74, y0+H*.13), (W*.74, y0+H*.20), (W*.5, y0+H*.075), (W*.26, y0+H*.20), (W*.26, y0+H*.13)], fill=255)
-m = a(round_off(big, 7).resize((w, h), Image.LANCZOS))
-worn = smooth(grain(h, w, 70, 40, 7), .30, .44)
-c = mixed(flat("#e0322a", h, w), "#ff7a5a", smooth(grain(h, w, 30, 20, 8), .5, .8)*.6)
-save(np.dstack([c, np.maximum(m*(.55+.45*worn), .16*smooth(np.abs(x), .84, .74))]), out/"LateLane.png", (256, 512))
 
 # Paper that is pulled in: torn sides, lines of writing, lit violet on one side
 pw = 256

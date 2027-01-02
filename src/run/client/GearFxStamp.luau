@@ -11,7 +11,6 @@ local GearFxStamp = {}
 local V = Vector3.new
 local UP = Vector3.yAxis
 local WOOD, DARK, BRASS, RUBBER = Color3.fromHex("8C3A22"), Color3.fromHex("5E2A1E"), Color3.fromHex("C8952F"), Color3.fromHex("2A2238")
-local RED = Color3.fromHex("FF4A3D")
 local WAIT = 0.9 -- seconds from the press to the hit, which all times before the hit are made for
 local LIFT, AWAY, ENDS = 0.65, 1.32, 6 -- it begins to peel off, it is gone, the last of the print is gone
 local span, soft, out, over, keys = Fx.span, Fx.soft, Fx.out, Fx.over, Fx.keys
@@ -71,7 +70,7 @@ function GearFxStamp.Cast(event: any)
 
 	local cast: Fx.Cast
 	local stamp: Fx.Model, slabs: { Fx.Slab }, ground: Fx.Ground
-	local plate: BasePart, frame: Decal, shade: Decal, print_: Decal, old: Decal
+	local plate: BasePart, shade: Decal, print_: Decal, old: Decal
 	local hole: BasePart, cracks: Decal
 	local blot: BasePart, blots: { Texture }
 	local splash: BasePart?, splashed: Texture?, splashSize = nil :: BasePart?, nil :: Texture?, 0
@@ -121,7 +120,7 @@ function GearFxStamp.Cast(event: any)
 		hole = flat(cast, "Hole", radius * 2 / 0.49, middle, 0.05)
 		cracks = Fx.picture(hole, "GearCracks", Enum.NormalId.Top)
 		plate = flat(cast, "Print", radius * 2 / 0.9, middle * CFrame.Angles(0, math.pi, 0), 0.09) -- a picture on a top face has its upper edge at the back
-		frame, shade = Fx.picture(plate, "GearFrame", Enum.NormalId.Top, RED), Fx.picture(plate, "GearShade", Enum.NormalId.Top)
+		shade = Fx.picture(plate, "GearShade", Enum.NormalId.Top)
 		print_, old = Fx.picture(plate, "GearPrint", Enum.NormalId.Top), Fx.picture(plate, "GearPrintDry", Enum.NormalId.Top)
 		blot = flat(cast, "Blot", radius * 2, CFrame.new(at) * CFrame.Angles(0, 1.1, 0), top)
 		blots = { Fx.mark(blot, "Splash", Enum.NormalId.Bottom, 1, 1, Color3.fromHex("6A5A88")), Fx.mark(blot, "Splash", Enum.NormalId.Top, 1, 1, Color3.fromHex("6A5A88")) }
@@ -237,8 +236,7 @@ function GearFxStamp.Cast(event: any)
 			end
 		end)
 
-		-- On the floor: the frame, the shadow, the dent, the print wet and old
-		frame.Transparency = if u < 0 then 1 - 0.95 * span(u, -WAIT, -0.84) else 1
+		-- On the floor: the shadow, the dent, the print wet and old
 		local snap = if u < 0 then 1 + 0.22 * (1 - over(span(u, -WAIT, -0.72), 2.4)) else 1
 		plate.Size = V(radius * 2 / 0.9 * snap, 0.05, radius * 2 / 0.9 * snap)
 		shade.Transparency = if u < 0 then 1 - 0.88 * soft(span(u, -0.66, -0.18)) elseif u < AWAY then 0.3 + 0.7 * soft(span(u, 0.7, AWAY)) else 1

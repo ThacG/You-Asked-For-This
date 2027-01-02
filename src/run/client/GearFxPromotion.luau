@@ -232,7 +232,6 @@ function GearFxPromotion.Cast(event: any)
 	local pieces: { Fx.Model }, buttons: { Fx.Model }, clouds: { { model: Fx.Model, at: Vector3, turn: number, far: number, high: number, free: boolean, look: number } } = {}, {}, {}
 	local tie: Rope?
 	local crack: BasePart, cracks: Decal
-	local warn: BasePart, warns: Decal
 	local lamp: PointLight
 	local ring: (number, number, number, number) -> ()
 	local plates: { Shock.Plate } = {}
@@ -241,8 +240,7 @@ function GearFxPromotion.Cast(event: any)
 	local seenSteps = 0
 	local built = false
 	local lastRoot: CFrame? = nil
-	local lastStep, stepAt = event.at :: Vector3, 0
-	local nextFoot = 2
+	local lastStep = event.at :: Vector3
 
 	local function build()
 		built = true
@@ -259,9 +257,9 @@ function GearFxPromotion.Cast(event: any)
 		end
 		tint = Shock.floor(event.at, 5)
 		tint = tint:Lerp(Color3.fromHex("C9C4BC"), math.clamp(0.75 - math.max(tint.R, tint.G, tint.B), 0, 0.5)) -- broken asphalt is not black
-		crack, warn = Fx.part(cast, "Crack", V(1, 0.05, 1), WHITE), Fx.part(cast, "Warn", V(1, 0.05, 2), WHITE)
-		crack.Transparency, warn.Transparency = 1, 1
-		cracks, warns = Fx.picture(crack, "PromoCrack", Enum.NormalId.Top), Fx.picture(warn, "PromoWarn", Enum.NormalId.Top)
+		crack = Fx.part(cast, "Crack", V(1, 0.05, 1), WHITE)
+		crack.Transparency = 1
+		cracks = Fx.picture(crack, "PromoCrack", Enum.NormalId.Top)
 		lamp = Fx.light(cast, Color3.fromHex("FFDDA8"), 34)
 		ring = Shock.dust(cast, event.at + UP * 0.1, tint, lite)
 		plates = Shock.ring(cast, event.at, 1.35 * show.size, if lite then 7 else 12, tint)
@@ -522,7 +520,7 @@ function GearFxPromotion.Cast(event: any)
 					Fx.throw(spot, "HugeClods", 5, { Color = dust, EmissionDirection = Enum.NormalId.Front, Speed = N(10, 28), SpreadAngle = Vector2.new(50, 45), Acceleration = UP * -60, RotSpeed = N(-260, 260), Lifetime = N(0.4, 0.9), Size = Fx.swell(0.25, 0.55, 0.4, 0.3) })
 				end
 			end
-			lastStep, stepAt, nextFoot = step.at, clock, 3 - step.foot
+			lastStep = step.at
 			show.size = if ends then show.size else step.size
 		end
 		for _, one in prints do
@@ -531,27 +529,6 @@ function GearFxPromotion.Cast(event: any)
 			one.part.Size = V(one.size * 0.75 * press, 0.05, one.size * 1.5 * press)
 			one.sign.Transparency = math.max(shut, soft(span(age, LIES - 1.5, LIES)))
 			Shock.stand(one.plates, age, 2.6, calm)
-		end
-
-		-- And where the next one will be
-		local moves = if root then root.AssemblyLinearVelocity * FLAT else Vector3.zero
-		local shown = false
-		if moves.Magnitude > 3 and t > 1 and not ends and not gone and by and by:GetAttribute("Promoted") then
-			local way = moves.Unit
-			local s = show.size * base
-			local rest = math.clamp((event.stride or 2.8 * show.size) - ((stands.Position - lastStep) * FLAT).Magnitude, 0, 40)
-			local side = way:Cross(UP) * (if nextFoot == 1 then -1 else 1)
-			local hit = Fx.ray(stands.Position + way * rest + side * 0.5 * s, UP * -(3 * s + 6))
-			if hit and hit.Normal.Y > 0.7 then
-				shown = true
-				local comes = out(span(clock, stepAt, stepAt + 0.15))
-				warn.Size = V(s * 0.75, 0.05, s * 1.5) * V(comes, 1, comes)
-				warn.CFrame = flatly(hit.Position + UP * 0.2, way)
-				warns.Transparency = 0.1 + 0.25 * math.abs(math.sin(clock * 12))
-			end
-		end
-		if not shown then
-			warns.Transparency = 1
 		end
 
 		-- It gets too much for the buttons

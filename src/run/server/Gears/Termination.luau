@@ -1,12 +1,52 @@
 --!strict
+-- The notice of termination: a form, a name, and when the time is up the nearest monster of that name walks out through a door. Nobody dies.
+-- What it looks like is in src/run/client/GearFxNotice, and its times have to fit the ones here.
+local Body = require(script.Parent.Parent.Body)
+local Grid = require(script.Parent.Parent.Creatures.Grid)
 local Reach = require(script.Parent.Reach)
 local Creatures = require(script.Parent.Parent.Services.CreatureService)
 local State = require(script.Parent.Parent.Services.StateService)
 
 local Termination = {}
 local forms: { [Player]: number } = {}
-type Letter = { player: Player, level: number, stops: number, pause: number, walks: number?, last: number }
+type Letter = { player: Player, level: number, stops: number, pause: number, walks: number?, last: number, way: { x: number, z: number }? }
 local letters: { [any]: Letter } = {}
+local writers: { [Player]: { till: number, human: Humanoid? } } = {}
+local WRITES, SAFE = 2.4, 0.4 -- seconds somebody stands still and signs, and how much longer nothing hurts them
+local STEPS, PACE, FANS = 6, 6, 16 -- studs to the door, studs a second, and the directions that are tried for it
+
+-- Where the door can stand: as straight ahead of it as there is room. In map space.
+local function out(a: any): ({ x: number, z: number }, number)
+	local look = a.model:GetPivot().LookVector
+	local first, mind = math.atan2(look.Z, -look.X), a.mind
+	local floor = a.world and a.world.floor
+	for _, far in { STEPS, 4.5, 3 } do
+		for i = 0, FANS - 1 do
+			local turn = first + math.ceil(i / 2) * (if i % 2 == 0 then 1 else -1) * 2 * math.pi / FANS
+			local way = { x = math.cos(turn), z = math.sin(turn) }
+			if not floor or Grid.sees(floor, mind, { x = mind.x + way.x * (far + 1), z = mind.z + way.z * (far + 1) }) then
+				return way, far
+			end
+		end
+	end
+	return { x = math.cos(first), z = math.sin(first) }, 3
+end
+
+local function free(player: Player)
+	local one = writers[player]
+	if one then
+		writers[player] = nil
+		if one.human then
+			Body.free(one.human, "Notice")
+		end
+		player:SetAttribute("FormsStill", nil)
+	end
+end
+
+local function mark(a: any, letter: Letter?) -- for whoever comes later, see GearFxNotice.Watch
+	a.model:SetAttribute("NoticeTill", if letter then letter.stops else nil)
+	a.model:SetAttribute("NoticeName", if letter then a.name else nil)
+end
 
 local function eligible(a: any): boolean
 	local size = a.model:GetAttribute("Size")
@@ -47,6 +87,15 @@ function Termination.answer(ask: Reach.Ask, name: string): string?
 	forms[player] = nil
 	local stops = now + ask.grade.lasts
 	letters[best.beast] = { player = player, level = ask.level, stops = stops, pause = ask.grade.pause, last = now }
+	mark(best.beast, letters[best.beast])
+	free(player)
+	local human = Body.humanoid(player)
+	if human then
+		Body.hold(human, "Notice")
+	end
+	player:SetAttribute("FormsStill", true)
+	player:SetAttribute("ClauseSafe", math.max(player:GetAttribute("ClauseSafe") or 0, now + WRITES + SAFE)) -- see GearService.Damage
+	writers[player] = { till = now + WRITES, human = human }
 	Reach.tell("Termination", "Stamp", player, best.at, now, ask.level, { body = best.beast.model, name = best.beast.name, stops = stops })
 	return nil
 end
@@ -54,6 +103,7 @@ end
 local function finish(a: any, letter: Letter, now: number, remove: boolean)
 	letters[a] = nil
 	local body = a.model
+	mark(a, nil)
 	Reach.tell("Termination", "Off", letter.player, if body.Parent then body:GetPivot().Position else Vector3.zero, now, letter.level, { body = body })
 	if letter.walks and body.Parent then
 		a.departing = nil
@@ -66,6 +116,9 @@ function Termination.step(now: number)
 	for player, stops in forms do
 		if now >= stops then forms[player] = nil end
 	end
+	for player, one in writers do
+		if now >= one.till then free(player) end
+	end
 	for a, letter in letters do
 		if not a.model.Parent or not eligible(a) then
 			finish(a, letter, now, false)
@@ -74,11 +127,15 @@ function Termination.step(now: number)
 				letter.walks = now + letter.pause
 				a.departing = true
 				a.model:SetAttribute("Leaving", true)
-				Reach.tell("Termination", "Leave", letter.player, a.model:GetPivot().Position, now, letter.level, { body = a.model, stops = letter.walks })
+				mark(a, nil)
+				local way, far = out(a)
+				letter.way = { x = way.x * far / STEPS, z = way.z * far / STEPS }
+				Reach.tell("Termination", "Leave", letter.player, a.model:GetPivot().Position, now, letter.level, { body = a.model, stops = letter.walks, way = Vector3.new(-way.x, 0, way.z), far = far })
 			elseif now >= letter.walks + 1 then
 				finish(a, letter, now, true)
 			elseif now >= letter.walks then
-				Creatures.Drift(a, 0, math.clamp(now - letter.last, 0, 0.15) * 6)
+				local way, pace = letter.way :: { x: number, z: number }, math.clamp(now - letter.last, 0, 0.15) * PACE
+				Creatures.Drift(a, way.x * pace, way.z * pace)
 			end
 			letter.last = now
 		end
@@ -87,6 +144,7 @@ end
 
 function Termination.drop(player: Player, now: number)
 	forms[player] = nil
+	free(player)
 	for a, letter in letters do
 		if letter.player == player then finish(a, letter, now, false) end
 	end
@@ -94,6 +152,7 @@ end
 
 function Termination.clear()
 	table.clear(forms)
+	for player in writers do free(player) end
 	for a, letter in letters do finish(a, letter, workspace:GetServerTimeNow(), false) end
 end
 
