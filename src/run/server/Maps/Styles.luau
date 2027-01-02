@@ -16,15 +16,17 @@ export type Style = {
 	brass: boolean?, full: number?, -- brass: one small lamp in a brass ring instead of four panels. full: the share of long walls with something on them
 	hung: number?, -- one lamp with a dark shade for every 40 studs, this far under the ceiling. It lights a pool on the floor and leaves the corners dark
 	round: boolean?, -- those lamps are balls of milky glass under a brass cap
+	bulb: string?, -- the lamps themselves, where the colour of their light burns out to white
 	rugs: { [string]: Surface }?, -- a carpet with a brass edge in the rooms of these kinds
 	stone: string?, matt: boolean?, -- stone: posts and a cornice round wide openings, in this colour. matt: walls that lamps leave no white spots on
 	rock: boolean?, -- a cave: terrain grows over the walls, see Rock
 	tops: { string }?, -- outdoors: no ceiling, the lamps hang on wires, and these models stand on the walls
-	below: { wall: Surface, floor: Surface }?, above: { wall: Surface, floor: Surface }?, -- other walls and floors on a deck under the ground or over it
+	below: { wall: Surface, floor: Surface, ceiling: Surface? }?, above: { wall: Surface, floor: Surface }?, -- other walls and floors on a deck under the ground or over it
 	hang: { string }, at: { [string]: number }, -- what hangs on long walls, and how high
 }
 
 local LOUNGE: Surface = { art = "PlaceSurfaceAirportCarpet", wide = 10, high = 10, color = "2C3E63" }
+local SALON: Surface = { art = "PlaceSurfaceAirportCarpetRed", wide = 10, high = 10, color = "6E2A2C" }
 local CAFE: Surface = { art = "PlaceSurfaceAirportCarpetRed", wide = 10, high = 10, color = "6E2A2C" }
 
 Styles.List = {
@@ -111,10 +113,15 @@ Styles.List = {
 		mood = "Cruise", high = 17, open = { Wide = 13, Door = 9 }, names = true, puddles = 0.15,
 		stone = "6B3A26", matt = true,
 		wall = { art = "PlaceSurfaceCruiseWall", wide = 17, color = "2E6E73", older = { art = "PlaceSurfaceHotelWall", wide = 17, color = "2E6E73" } }, floor = { art = "PlaceSurfaceCruiseFloor", wide = 18, high = 18, color = "A8703F", older = { art = "PlaceSurfaceMansionFloor", wide = 18, high = 18, color = "A8703F" } }, ceiling = { art = "PlaceSurfaceCruiseCeiling", wide = 20, high = 20, color = "D8CDB4", older = { art = "PlaceSurfaceHotelCeiling", wide = 20, high = 20, color = "D8CDB4" } },
-		edge = "E9E2D0", trim = "C99B3A", glow = "FFCF92", lamp = Vector3.new(2, 2, 2), hung = 2, round = true, off = "8C8672", full = 0.8, exit = "GANGWAY", map = "ALL ABOARD, MOSTLY",
-		below = { wall = { art = "PlaceSurfacePrisonWall", wide = 15, high = 17, color = "6F7F78" }, floor = { art = "ShopSurfaceConcrete", wide = 24, high = 24, color = "5E6864" } },
+		edge = "E9E2D0", trim = "C99B3A", glow = "FFCF92", bulb = "E0B080", lamp = Vector3.new(2, 2, 2), hung = 2, round = true, off = "8C8672", full = 1, exit = "GANGWAY", map = "ALL ABOARD, MOSTLY",
+		rugs = { Waiting = SALON, Office = SALON, Archive = SALON },
+		below = { -- riveted steel under pipes
+			wall = { art = "PlaceSurfaceCruiseHull", wide = 17, color = "8E9A8C", older = { art = "PlaceSurfacePrisonWall", wide = 15, color = "6F7F78" } },
+			floor = { art = "PlaceSurfaceCruisePlate", wide = 16, high = 16, color = "5C6664", older = { art = "ShopSurfaceConcrete", wide = 24, high = 24, color = "5E6864" } },
+			ceiling = { art = "PlaceSurfaceCruiseBeams", wide = 20, high = 20, color = "6F7A74", older = { art = "PlaceSurfaceHotelCeiling", wide = 20, high = 20, color = "8A949C" } },
+		},
 		above = { wall = { art = "PlaceSurfaceStationWall", wide = 13, high = 17, color = "F4F1E8" }, floor = { art = "PlaceSurfaceMansionFloor", wide = 18, high = 18, color = "D2A66E" } },
-		hang = { "LifeRing", "PaintingSmall", "LifeRing", "WallClock" }, at = { LifeRing = 6, PaintingSmall = 6, WallClock = 9 },
+		hang = { "BrassWallLamp", "PaintingSmall", "BrassWallLamp", "LifeRing", "BrassWallLamp", "PaintingLarge", "WallClock" }, at = { BrassWallLamp = 9.6, LifeRing = 9, PaintingSmall = 9.4, PaintingLarge = 9.2, WallClock = 10 }, -- over the panels
 	},
 	Circus = {
 		mood = "Circus", high = 15, open = { Wide = 12, Door = 8.5 }, names = true, puddles = 0.2, tops = { "BigTop", "FlagTop", "WheelTop" },

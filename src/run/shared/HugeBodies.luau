@@ -95,6 +95,14 @@ end
 
 return {
 	Hydra = hydra(), Jellyfish = jellyfish(), Centipede = centipede(),
+	WalkingVolcano = kind( -- its arms are modelled as they lie on its belly, and one of its two mouths is shown
+		{ "Body", "Crater", "Brows", "EyeL", "EyeR", "CheekL", "CheekR", "Mouth", "MouthOpen", "Hut", "Woods", "ArmL", "ArmR", "HandL", "HandR", "LegL", "LegR", "ShinL", "ShinR", "Smoke" },
+		both({
+			Body = { V(0, 17, 0) }, Crater = { V(0, 46, 0), "Body" }, Smoke = { V(0, 52, 0), "Crater" }, Brows = { V(0, 40.9, 11), "Body" }, Mouth = { V(0, 32.4, 14.9), "Body" }, MouthOpen = { V(0, 32.4, 14.9), "Body" },
+			Hut = { V(-15, 33, 6), "Body" }, Woods = { V(0, 34, 0), "Body" }, EyeL = { V(3, 37.7, 11.5), "Body" }, CheekL = { V(5.9, 33.4, 12.8), "Body" },
+			ArmL = { V(16.2, 28.6, 1.4), "Body" }, HandL = { V(17.6, 21.3, 14), "ArmL" }, LegL = { V(7.5, 17, 0), "Body" }, ShinL = { V(7.5, 9, 0), "LegL" },
+		})
+	),
 	Sandworm = kind( -- every collar is centred on itself, so that it can follow the one before it along a line
 		{ "Head", "Petal1", "Petal2", "Petal3", "Petal4", "Petal5", "Seg1", "Seg2", "Seg3", "Seg4", "Seg5", "Seg6", "Seg7", "Seg8", "Seg9", "Seg10", "Mound" },
 		{

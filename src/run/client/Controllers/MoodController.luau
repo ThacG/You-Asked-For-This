@@ -38,7 +38,7 @@ local OFFICE = { Ambient = Color3.fromRGB(104, 101, 68), OutdoorAmbient = Color3
 local DUSK = { Ambient = Color3.fromRGB(24, 23, 14), OutdoorAmbient = Color3.fromRGB(24, 23, 14), Brightness = 0, ClockTime = 14, FogColor = Color3.fromRGB(6, 6, 3), FogStart = 30, FogEnd = 170 } :: { [string]: any }
 -- Every other place has a light of its own. air: how bright it is where no lamp shines, haze: what the distance fades into, seen: how far you
 -- see. drone: what you hear all the time. dying: the same light once the power is gone.
-type Mood = { day: { [string]: any }, dusk: { [string]: any }, drone: string?, loud: number? }
+type Mood = { day: { [string]: any }, dusk: { [string]: any }, drone: string?, loud: number, sky: string?? }
 local function light(air: string, haze: string, start: number, seen: number): { [string]: any }
 	local color = Color3.fromHex(air)
 	return { Ambient = color, OutdoorAmbient = color, Brightness = 0, ClockTime = 14, FogColor = Color3.fromHex(haze), FogStart = start, FogEnd = seen }
@@ -54,7 +54,7 @@ local MOODS = {
 	Hotel = { day = light("5A4A44", "171210", 70, 320), dusk = light("20222A", "06070A", 30, 170), drone = "RoomMansion", loud = 0.3 }, -- warm lamps, long corridors
 	Airport = { day = light("4E4C4A", "10131A", 70, 320), dusk = light("16171D", "050609", 30, 170), drone = "RoomStation", loud = 0.25 }, -- warm lamps, a blue night behind the glass
 	Pool = { day = light("857E6C", "3B5A54", 90, 420), dusk = light("2C3634", "0B1E1F", 36, 200), drone = "RoomHospital", loud = 0.2 }, -- warm lamps over green tiles, and a little steam
-	Cruise = { day = light("5C4C40", "1C1418", 75, 360), dusk = light("2A2430", "0A080E", 34, 190), drone = "RoomCruise", loud = 0.25 }, -- amber lamps on dark wood, and engines far below
+	Cruise = { day = light("5C4C40", "1C1418", 75, 360), dusk = light("2A2430", "0A080E", 34, 190), drone = "RoomCruise", loud = 0.25, sky = "Moon" }, -- amber lamps on dark wood, and engines far below
 	Museum = { day = light("5E564F", "15110F", 70, 320), dusk = light("20222A", "06070A", 30, 170), drone = "RoomMuseum", loud = 0.3 }, -- closed for the night, only the show cases are lit
 	Circus = { day = light("4A3850", "1A0E20", 55, 280), dusk = light("2A2032", "0D0712", 38, 200), drone = "RoomCircus", loud = 0.3 }, -- coloured bulbs and an organ far away
 	Candyland = { day = light("9A7A78", "E0A890", 90, 520), dusk = light("6A4A62", "A86C78", 60, 320), drone = "RoomCircus", loud = 0.25 }, -- a golden evening
@@ -124,6 +124,7 @@ local function dress()
 	end
 	worn, misty, steamy = want, fog, steam
 	SceneryController.Open(want == OPEN)
+	SceneryController.Night(if mood and want ~= nil and want ~= FLIGHT and want ~= OPEN then mood.sky else nil)
 	if want ~= OPEN then
 		Weather.clear()
 	end
