@@ -283,6 +283,10 @@ local function crash(fall: Fall)
 	if echoes(fall) then
 		task.delay(0.08 + (fall.zone:GetAttribute("Foot") or 1) * 0.03, Sfx.at, fall.at, "SurpriseCrash", 0.15, 90, 0.8 + math.random() * 0.25)
 		return
+	elseif fall.zone:GetAttribute("Hush") then -- the volcano falls over: PeakFall tells it, this is only the weight below it
+		Sfx.at(fall.at, "SurpriseCrash", 0.2, 120, 0.6)
+		MoodController.Thump(math.clamp(1.2 - near(fall.at) / 170, 0, 1))
+		return
 	end
 	Sfx.at(fall.at, "SurpriseCrash", if heavy then 1 else 0.7, if heavy then 260 else 110, if heavy then 0.6 else 0.9 + math.random() * 0.25)
 	if HEAVY[fall.kind] then

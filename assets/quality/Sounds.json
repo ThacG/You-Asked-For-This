@@ -766,7 +766,44 @@
    "a cannon",
    "a door slamming"
   ],
-  "like": "ClownPop"
+  "like": "ClownPop",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "69c5b4850ae9",
+   "mark": 6.6,
+   "marks": {
+    "recognise": 5.8,
+    "mood": 6.1,
+    "body": 7.0,
+    "shape": 6.8,
+    "clean": 7.5
+   },
+   "heard": "heavy box collapsing",
+   "good": "secondary flapping movement",
+   "improve": "soften woody knocks and exaggerate elastic recoil"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "69c5b4850ae9",
+   "marks": {
+    "recognise": 3,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like a rocket launch 99%, not like a huge rubber balloon bursting with a dull boom"
+   ]
+  },
+  "limit": {
+   "stamp": "69c5b4850ae9",
+   "tries": 5,
+   "stopped": true,
+   "on": "2027-01-02"
+  }
  },
  "BoCreak": {
   "kind": "sound",
@@ -777,7 +814,41 @@
    "wood breaking",
    "a person snoring"
   ],
-  "like": "CeilingCreak"
+  "like": "CeilingCreak",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "a2e5781d5503",
+   "mark": 6.8,
+   "marks": {
+    "recognise": 5.8,
+    "mood": 7.5,
+    "body": 6.5,
+    "shape": 8.2,
+    "clean": 6.4
+   },
+   "heard": "rattling motor revving into a squeal",
+   "good": "escalating urgency, decisive stop",
+   "improve": "replace mechanical chatter with stretching rubber groans"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "a2e5781d5503",
+   "marks": {
+    "recognise": 9,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  },
+  "limit": {
+   "stamp": "a2e5781d5503",
+   "tries": 10,
+   "on": "2027-01-02"
+  }
  },
  "BoFill": {
   "kind": "sound",
@@ -789,7 +860,42 @@
    "a rocket launch",
    "a snake hissing"
   ],
-  "like": "PassageWhoosh"
+  "like": "PassageWhoosh",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "d9a876a2ead4",
+   "mark": 6.9,
+   "marks": {
+    "recognise": 6.7,
+    "mood": 6.5,
+    "body": 5.9,
+    "shape": 7.8,
+    "clean": 7.6
+   },
+   "heard": "compressed air powering up",
+   "good": "convincing rising suction",
+   "improve": "add distinct rubber squeaks and deeper expanding resonance"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "d9a876a2ead4",
+   "marks": {
+    "recognise": 9,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  },
+  "limit": {
+   "stamp": "d9a876a2ead4",
+   "tries": 4,
+   "stopped": true,
+   "on": "2027-01-02"
+  }
  },
  "BoFlop": {
   "kind": "sound",
@@ -800,7 +906,42 @@
    "heavy footsteps",
    "a drum hit"
   ],
-  "like": "LootThud"
+  "like": "LootThud",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "26b28cdebd4a",
+   "mark": 7.7,
+   "marks": {
+    "recognise": 7.7,
+    "mood": 7.6,
+    "body": 7.3,
+    "shape": 7.8,
+    "clean": 8.0
+   },
+   "heard": "wet rag slaps down",
+   "good": "satisfyingly limp landing",
+   "improve": "give the trailing fold more rubbery bounce"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "26b28cdebd4a",
+   "marks": {
+    "recognise": 9,
+    "loud": 9.5,
+    "real": 8.5,
+    "clean": 9.5
+   },
+   "faults": []
+  },
+  "limit": {
+   "stamp": "26b28cdebd4a",
+   "tries": 7,
+   "stopped": true,
+   "on": "2027-01-02"
+  }
  },
  "BoRasp": {
   "kind": "sound",
@@ -813,7 +954,36 @@
    "a duck quacking",
    "a trombone"
   ],
-  "like": "SlimeBlorp"
+  "like": "SlimeBlorp",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "08889956b16a",
+   "mark": 8.3,
+   "marks": {
+    "recognise": 8.7,
+    "mood": 9.0,
+    "body": 7.4,
+    "shape": 8.2,
+    "clean": 8.0
+   },
+   "heard": "lips blowing a long raspberry",
+   "good": "delightful sputtering pitch wobble",
+   "improve": "give opening more escaping air and scale"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "08889956b16a",
+   "marks": {
+    "recognise": 9,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
  },
  "BoSlap": {
   "kind": "sound",
@@ -825,7 +995,38 @@
    "a drum hit",
    "a gunshot"
   ],
-  "like": "SlimeSplat"
+  "like": "SlimeSplat",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "cf81359b2b0b",
+   "mark": 8.1,
+   "marks": {
+    "recognise": 8.2,
+    "mood": 8.5,
+    "body": 7.6,
+    "shape": 8.4,
+    "clean": 8.0
+   },
+   "heard": "wet suction cup popping off",
+   "good": "excellent sticky release",
+   "improve": "broaden initial slap for a larger folded body"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "cf81359b2b0b",
+   "marks": {
+    "recognise": 3,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like slime squishing 97%, not like a wet rubber slap on tiles"
+   ]
+  }
  },
  "BoTalk": {
   "kind": "sound",
@@ -837,7 +1038,36 @@
    "a zombie groaning",
    "a dog barking"
   ],
-  "like": "ThingMumble"
+  "like": "ThingMumble",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "891e10cb9cf8",
+   "mark": 8.0,
+   "marks": {
+    "recognise": 8.1,
+    "mood": 8.4,
+    "body": 7.6,
+    "shape": 8.0,
+    "clean": 8.0
+   },
+   "heard": "cartoon creature protesting",
+   "good": "expressive nasal complaint",
+   "improve": "reduce exaggerated second syllable for repeated playback"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "891e10cb9cf8",
+   "marks": {
+    "recognise": 9,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
  },
  "BoneThrow": {
   "kind": "sound",
@@ -10120,7 +10350,36 @@
    "a door slamming",
    "a clock ticking"
   ],
-  "like": "SwitchOn"
+  "like": "SwitchOn",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "3a04bca6b4a5",
+   "mark": 8.3,
+   "marks": {
+    "recognise": 8.5,
+    "mood": 8.0,
+    "body": 7.8,
+    "shape": 8.6,
+    "clean": 8.7
+   },
+   "heard": "small mechanical latch clicking",
+   "good": "precise dry closure",
+   "improve": "add faint metallic seating resonance"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "3a04bca6b4a5",
+   "marks": {
+    "recognise": 9,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
  },
  "LoCrash": {
   "kind": "sound",
@@ -10133,7 +10392,42 @@
    "glass breaking",
    "thunder"
   ],
-  "like": "StoneFall"
+  "like": "StoneFall",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "b731e2678447",
+   "mark": 7.3,
+   "marks": {
+    "recognise": 6.8,
+    "mood": 6.9,
+    "body": 7.8,
+    "shape": 7.7,
+    "clean": 7.3
+   },
+   "heard": "masonry breaking with a glassy crash",
+   "good": "convincing scattered debris",
+   "improve": "remove brittle high clinks and extend dusty settling"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "b731e2678447",
+   "marks": {
+    "recognise": 9,
+    "loud": 9.5,
+    "real": 9.5,
+    "clean": 9.5
+   },
+   "faults": []
+  },
+  "limit": {
+   "stamp": "b731e2678447",
+   "tries": 5,
+   "stopped": true,
+   "on": "2027-01-02"
+  }
  },
  "LoDraw": {
   "kind": "sound",
@@ -10145,7 +10439,36 @@
    "glass breaking",
    "a small metal click"
   ],
-  "like": "MirrorTurn"
+  "like": "MirrorTurn",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "8e7feb8d30a5",
+   "mark": 8.3,
+   "marks": {
+    "recognise": 8.5,
+    "mood": 8.4,
+    "body": 7.7,
+    "shape": 8.7,
+    "clean": 8.4
+   },
+   "heard": "small blade scraping out",
+   "good": "bright scrape and immediate choke",
+   "improve": "give the brass note slightly richer resonance"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "8e7feb8d30a5",
+   "marks": {
+    "recognise": 9,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
  },
  "LoSlide": {
   "kind": "sound",
@@ -10157,7 +10480,42 @@
    "thunder",
    "a train"
   ],
-  "like": "StatueScrape"
+  "like": "StatueScrape",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "026da1f9faa8",
+   "mark": 6.2,
+   "marks": {
+    "recognise": 5.5,
+    "mood": 6.5,
+    "body": 5.8,
+    "shape": 6.2,
+    "clean": 7.0
+   },
+   "heard": "a rusty mechanism grinding shut",
+   "good": "ominous friction",
+   "improve": "lose metallic chatter, deepen rumble, add granular stone drag"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "026da1f9faa8",
+   "marks": {
+    "recognise": 9,
+    "loud": 9.5,
+    "real": 9.5,
+    "clean": 9.5
+   },
+   "faults": []
+  },
+  "limit": {
+   "stamp": "026da1f9faa8",
+   "tries": 5,
+   "stopped": true,
+   "on": "2027-01-02"
+  }
  },
  "LoSwing": {
   "kind": "sound",
@@ -10169,7 +10527,44 @@
    "a rocket launch",
    "wind blowing"
   ],
-  "like": "PassageWhoosh"
+  "like": "PassageWhoosh",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "60b5089ea765",
+   "mark": 7.4,
+   "marks": {
+    "recognise": 7.6,
+    "mood": 7.7,
+    "body": 6.8,
+    "shape": 7.5,
+    "clean": 7.6
+   },
+   "heard": "a fast rip through stiff packaging",
+   "good": "convincing ragged tear",
+   "improve": "deepen sustained air movement, soften terminal clack"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "60b5089ea765",
+   "marks": {
+    "recognise": 3,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like a whoosh 51%, not like a deep whoosh with a big paper tear"
+   ]
+  },
+  "limit": {
+   "stamp": "60b5089ea765",
+   "tries": 5,
+   "stopped": true,
+   "on": "2027-01-02"
+  }
  },
  "LockerDoor": {
   "kind": "sound",

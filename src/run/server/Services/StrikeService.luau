@@ -62,6 +62,7 @@ function StrikeService.Add(strike: any, giant: number?): BasePart?
 	part:SetAttribute("Lasts", strike.lasts)
 	part:SetAttribute("Giant", giant)
 	part:SetAttribute("Foot", strike.foot)
+	part:SetAttribute("Hush", strike.hush) -- the body itself is heard, so the landing is not
 	if strike.fromX then -- where it was thrown
 		part:SetAttribute("From", world(strike.fromX, strike.fromZ))
 	end
