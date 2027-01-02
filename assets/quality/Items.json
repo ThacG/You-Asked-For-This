@@ -5948,6 +5948,180 @@
      "stamp": "c342951511a9"
     }
    ]
+  },
+  "ThemeParkRoll": {
+   "class": "small",
+   "picture": "Concept_Items_Park.png",
+   "box": [
+    0.07,
+    0.02,
+    0.27,
+    0.5
+   ],
+   "turn": 0,
+   "height": 8,
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.7,
+      "match": 8.5,
+      "detail": 8.6,
+      "surface": 8.3,
+      "clean": 8.5
+     },
+     "faults": [
+      "The dents are soft, and the fibres stand like spikes."
+     ],
+     "stamp": "1e30561e702f"
+    }
+   ]
+  },
+  "ThemeParkLoud": {
+   "class": "small",
+   "picture": "Concept_Items_Park.png",
+   "box": [
+    0.31,
+    0.02,
+    0.69,
+    0.48
+   ],
+   "turn": 16,
+   "height": 10,
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.2,
+      "match": 8.7,
+      "detail": 8.8,
+      "surface": 8.5,
+      "clean": 8.6
+     },
+     "faults": [
+      "The pipes are faceted, and the red is less worn than in the picture."
+     ],
+     "stamp": "815dd5273ffb"
+    }
+   ]
+  },
+  "ThemeParkGlow": {
+   "class": "small",
+   "picture": "Concept_Items_Park.png",
+   "box": [
+    0.7,
+    0,
+    0.98,
+    0.48
+   ],
+   "turn": -8,
+   "height": 8,
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.3,
+      "match": 8.8,
+      "detail": 8.5,
+      "surface": 8.2,
+      "clean": 8.6
+     },
+     "faults": [
+      "The bulbs are flat discs of light, and the paint is cleaner than in the picture."
+     ],
+     "stamp": "3fa0f2a6031b"
+    }
+   ]
+  },
+  "ThemeParkHeavy": {
+   "class": "small",
+   "picture": "Concept_Items_Park.png",
+   "box": [
+    0.0,
+    0.52,
+    0.33,
+    0.96
+   ],
+   "turn": 12,
+   "height": 16,
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.5,
+      "match": 8.3,
+      "detail": 8.5,
+      "surface": 8.2,
+      "clean": 8.4
+     },
+     "faults": [
+      "Less rust than in the picture, and the lamps have no visible ribs."
+     ],
+     "stamp": "11881fc686f0"
+    }
+   ]
+  },
+  "ThemeParkFragile": {
+   "class": "small",
+   "picture": "Concept_Items_Park.png",
+   "box": [
+    0.35,
+    0.47,
+    0.61,
+    0.97
+   ],
+   "turn": 0,
+   "height": 10,
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.1,
+      "match": 8.1,
+      "detail": 8.5,
+      "surface": 8.0,
+      "clean": 8.5
+     },
+     "faults": [
+      "Painted sugar, not clear sugar glass with crystals."
+     ],
+     "stamp": "addcbd38f6cf"
+    }
+   ]
+  },
+  "ThemeParkTreasure": {
+   "class": "small",
+   "picture": "Concept_Items_Park.png",
+   "box": [
+    0.65,
+    0.55,
+    1,
+    0.96
+   ],
+   "turn": 14,
+   "height": 10,
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.1,
+      "match": 8.7,
+      "detail": 8.6,
+      "surface": 8.2,
+      "clean": 8.6
+     },
+     "faults": [
+      "The gold is flat, with little of the wear of the picture."
+     ],
+     "stamp": "7e3d19946b14"
+    }
+   ]
   }
  }
 }
