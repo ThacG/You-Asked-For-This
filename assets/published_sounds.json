@@ -5,6 +5,7 @@
   "Pack11": 115901599587604,
   "Pack12": 98752051500243,
   "Pack13": 71627565870649,
+  "Pack14": 0,
   "Pack2": 114164658992990,
   "Pack3": 129365020372241,
   "Pack4": 114445140416370,
@@ -130,6 +131,48 @@
    "pack": "Pack9",
    "sha": "d1cdfbcdb6329716",
    "to": 21.2699
+  },
+  "BoBang": {
+   "from": 0.35,
+   "pack": "Pack14",
+   "sha": "69c5b4850ae9dd32",
+   "to": 0.878
+  },
+  "BoCreak": {
+   "from": 1.228,
+   "pack": "Pack14",
+   "sha": "a2e5781d550309aa",
+   "to": 2.332
+  },
+  "BoFill": {
+   "from": 2.682,
+   "pack": "Pack14",
+   "sha": "d9a876a2ead4cb28",
+   "to": 3.522
+  },
+  "BoFlop": {
+   "from": 3.8719,
+   "pack": "Pack14",
+   "sha": "26b28cdebd4aa2d0",
+   "to": 4.2319
+  },
+  "BoRasp": {
+   "from": 4.5819,
+   "pack": "Pack14",
+   "sha": "08889956b16ad777",
+   "to": 6.0939
+  },
+  "BoSlap": {
+   "from": 6.4439,
+   "pack": "Pack14",
+   "sha": "cf81359b2b0b68dd",
+   "to": 6.8279
+  },
+  "BoTalk": {
+   "from": 7.1779,
+   "pack": "Pack14",
+   "sha": "891e10cb9cf85582",
+   "to": 7.6579
   },
   "BoneThrow": {
    "from": 20.7239,
@@ -557,6 +600,12 @@
    "sha": "dd07bcd8e2c3ca86",
    "to": 74.6876
   },
+  "ClosingCruise": {
+   "from": 8.0079,
+   "pack": "Pack14",
+   "sha": "879744fa4be1190a",
+   "to": 12.1119
+  },
   "ClosingDesert": {
    "from": 62.5296,
    "pack": "Pack11",
@@ -792,6 +841,42 @@
    "pack": "Pack1",
    "sha": "25a929fd770eba74",
    "to": 75.0148
+  },
+  "DfBlow": {
+   "from": 12.4619,
+   "pack": "Pack14",
+   "sha": "bfd35c0309bee213",
+   "to": 14.6459
+  },
+  "DfClick": {
+   "from": 14.9959,
+   "pack": "Pack14",
+   "sha": "b6769733c12f9da5",
+   "to": 15.2119
+  },
+  "DfCrash": {
+   "from": 15.5618,
+   "pack": "Pack14",
+   "sha": "0b72985acf80231b",
+   "to": 16.5459
+  },
+  "DfGust": {
+   "from": 16.8958,
+   "pack": "Pack14",
+   "sha": "884a55d2e88488e8",
+   "to": 17.7838
+  },
+  "DfStop": {
+   "from": 18.1338,
+   "pack": "Pack14",
+   "sha": "fd57881812705905",
+   "to": 19.4778
+  },
+  "DfThud": {
+   "from": 19.8278,
+   "pack": "Pack14",
+   "sha": "a0eed47081416c14",
+   "to": 20.2598
   },
   "DinosaurBreath": {
    "from": 19.046,
@@ -1313,6 +1398,12 @@
    "sha": "ca804f8cacfa479c",
    "to": 75.0794
   },
+  "HydraBonk": {
+   "from": 20.6098,
+   "pack": "Pack14",
+   "sha": "9949983a18e63886",
+   "to": 21.5458
+  },
   "HydraMutter": {
    "from": 75.4294,
    "pack": "Pack13",
@@ -1325,11 +1416,23 @@
    "sha": "fe52445cd0adf7a5",
    "to": 78.7794
   },
+  "HydraPop": {
+   "from": 21.8958,
+   "pack": "Pack14",
+   "sha": "365f4b407aacf2a5",
+   "to": 22.4238
+  },
   "HydraQuarrel": {
    "from": 79.1294,
    "pack": "Pack13",
    "sha": "9112901f8c0154e4",
    "to": 81.2654
+  },
+  "HydraRip": {
+   "from": 22.7738,
+   "pack": "Pack14",
+   "sha": "a030029115e4a4f2",
+   "to": 24.2378
   },
   "HydraShuffle": {
    "from": 81.6154,
@@ -1482,11 +1585,89 @@
    "sha": "30f065ab4f31dc24",
    "to": 40.5714
   },
+  "LoClick": {
+   "from": 24.5878,
+   "pack": "Pack14",
+   "sha": "3a04bca6b4a54103",
+   "to": 24.7558
+  },
+  "LoCrash": {
+   "from": 25.1057,
+   "pack": "Pack14",
+   "sha": "b731e267844796fb",
+   "to": 26.0657
+  },
+  "LoDraw": {
+   "from": 26.4157,
+   "pack": "Pack14",
+   "sha": "8e7feb8d30a551ed",
+   "to": 26.6797
+  },
+  "LoSlide": {
+   "from": 27.0297,
+   "pack": "Pack14",
+   "sha": "026da1f9faa826e5",
+   "to": 27.6777
+  },
+  "LoSwing": {
+   "from": 28.0277,
+   "pack": "Pack14",
+   "sha": "60b5089ea765683f",
+   "to": 28.6757
+  },
   "LockerDoor": {
    "from": 256.8059,
    "pack": "Pack1",
    "sha": "3760ac4c99c99bc7",
    "to": 258.0059
+  },
+  "LongGiggle": {
+   "from": 29.0257,
+   "pack": "Pack14",
+   "sha": "1d5158ec14339454",
+   "to": 31.1617
+  },
+  "LongLace": {
+   "from": 31.5117,
+   "pack": "Pack14",
+   "sha": "289233a6b7a46af8",
+   "to": 32.0877
+  },
+  "LongPuff": {
+   "from": 32.4376,
+   "pack": "Pack14",
+   "sha": "46af11a098194c35",
+   "to": 34.3576
+  },
+  "LongRun": {
+   "from": 34.7076,
+   "pack": "Pack14",
+   "sha": "17210ee615100e8f",
+   "to": 36.2436
+  },
+  "LongShoes": {
+   "from": 36.5936,
+   "pack": "Pack14",
+   "sha": "2bb7a6ce28ea2128",
+   "to": 38.8496
+  },
+  "LongStop": {
+   "from": 39.1996,
+   "pack": "Pack14",
+   "sha": "60a70101a952428f",
+   "to": 40.4236
+  },
+  "LongTrip": {
+   "from": 40.7736,
+   "pack": "Pack14",
+   "sha": "d2b33048485410bc",
+   "to": 42.4776
+  },
+  "LongWiggle": {
+   "from": 42.8276,
+   "pack": "Pack14",
+   "sha": "5ce033a1f2afe2bc",
+   "to": 44.8196
   },
   "LootThud": {
    "from": 193.0651,
@@ -1762,6 +1943,72 @@
    "pack": "Pack12",
    "sha": "56f878efcd804946",
    "to": 27.8939
+  },
+  "PeakBurp": {
+   "from": 45.1696,
+   "pack": "Pack14",
+   "sha": "837f8241a4c33824",
+   "to": 45.5536
+  },
+  "PeakDizzy": {
+   "from": 45.9036,
+   "pack": "Pack14",
+   "sha": "e307c2c84697009b",
+   "to": 48.1356
+  },
+  "PeakFall": {
+   "from": 48.4856,
+   "pack": "Pack14",
+   "sha": "3d2636de2b072eff",
+   "to": 50.5256
+  },
+  "PeakHeave": {
+   "from": 50.8755,
+   "pack": "Pack14",
+   "sha": "1065b34fe8cacb37",
+   "to": 53.1795
+  },
+  "PeakHic": {
+   "from": 53.5295,
+   "pack": "Pack14",
+   "sha": "fe7154fc76e7ea6a",
+   "to": 54.0095
+  },
+  "PeakRumble": {
+   "from": 54.3595,
+   "pack": "Pack14",
+   "sha": "1a75b033370fbadc",
+   "to": 55.9675
+  },
+  "PeakSnore": {
+   "from": 56.3175,
+   "pack": "Pack14",
+   "sha": "02206fc8d9f758e8",
+   "to": 58.7175
+  },
+  "PeakSpew": {
+   "from": 59.0675,
+   "pack": "Pack14",
+   "sha": "17a672978846a4b6",
+   "to": 60.8195
+  },
+  "PeakSplat": {
+   "from": 61.1695,
+   "pack": "Pack14",
+   "sha": "e981fafa1b17b1e6",
+   "to": 61.9855
+  },
+  "PeakSteam": {
+   "from": 62.3354,
+   "pack": "Pack14",
+   "sha": "a88b3e4dab433881",
+   "to": 63.4154
+  },
+  "PeakStep": {
+   "from": 63.7654,
+   "pack": "Pack14",
+   "sha": "5638eacf79fefc76",
+   "to": 64.4374
   },
   "PenCross": {
    "from": 118.3131,
@@ -2131,6 +2378,13 @@
    "sha": "9597513f19939c66",
    "to": 171.4483
   },
+  "RoomCruise": {
+   "from": 64.9074,
+   "loop": true,
+   "pack": "Pack14",
+   "sha": "57230f60cc6f0fd6",
+   "to": 124.9074
+  },
   "RoomDesert": {
    "from": 178.6838,
    "loop": true,
@@ -2280,6 +2534,109 @@
    "pack": "Pack12",
    "sha": "59ff2ca22081d7c4",
    "to": 79.9417
+  },
+  "ShipBand": {
+   "from": 201.551,
+   "loop": true,
+   "pack": "Pack14",
+   "sha": "108b7bd4fb01418d",
+   "to": 219.911
+  },
+  "ShipChandelier": {
+   "from": 125.3774,
+   "pack": "Pack14",
+   "sha": "41b2140089deba4a",
+   "to": 127.4414
+  },
+  "ShipDome": {
+   "from": 127.7914,
+   "pack": "Pack14",
+   "sha": "1c8ca1181684a8aa",
+   "to": 128.8714
+  },
+  "ShipDry": {
+   "from": 129.2214,
+   "pack": "Pack14",
+   "sha": "e3b91de59e90b997",
+   "to": 132.3174
+  },
+  "ShipEncore": {
+   "from": 132.6673,
+   "pack": "Pack14",
+   "sha": "59c8ec9fcde88e7b",
+   "to": 140.3234
+  },
+  "ShipGlasses": {
+   "from": 140.6733,
+   "pack": "Pack14",
+   "sha": "db617d19ab065c12",
+   "to": 142.6893
+  },
+  "ShipGuest": {
+   "from": 143.0393,
+   "pack": "Pack14",
+   "sha": "c451639e530a7bb1",
+   "to": 144.8393
+  },
+  "ShipHorn": {
+   "from": 145.1893,
+   "pack": "Pack14",
+   "sha": "53d8ee260cdf129d",
+   "to": 149.6773
+  },
+  "ShipLean": {
+   "from": 150.0273,
+   "pack": "Pack14",
+   "sha": "f4f33a353aff2653",
+   "to": 155.9313
+  },
+  "ShipPorthole": {
+   "from": 156.2813,
+   "pack": "Pack14",
+   "sha": "185c2e162f75babb",
+   "to": 157.8173
+  },
+  "ShipPump": {
+   "from": 158.1673,
+   "pack": "Pack14",
+   "sha": "f89f4bcf38679d53",
+   "to": 166.1353
+  },
+  "ShipSafeOpen": {
+   "from": 166.4852,
+   "pack": "Pack14",
+   "sha": "7d775e97018ff839",
+   "to": 169.0532
+  },
+  "ShipSafeRoll": {
+   "from": 169.4032,
+   "pack": "Pack14",
+   "sha": "b5f531e88625ca38",
+   "to": 172.2592
+  },
+  "ShipSafeStop": {
+   "from": 172.6092,
+   "pack": "Pack14",
+   "sha": "8136a28caaac8b4b",
+   "to": 173.4492
+  },
+  "ShipSpray": {
+   "from": 173.7992,
+   "pack": "Pack14",
+   "sha": "b9435e9de2180d5e",
+   "to": 174.8552
+  },
+  "ShipWarn": {
+   "from": 175.2052,
+   "pack": "Pack14",
+   "sha": "de0df561a378b145",
+   "to": 178.1572
+  },
+  "ShipWheel": {
+   "from": 178.5072,
+   "pack": "Pack14",
+   "sha": "00601ab8ae209b1e",
+   "to": 180.0432
   },
   "ShopClosing": {
    "from": 201.7551,
@@ -2858,6 +3215,78 @@
    "sha": "b60bcc9f8b8d098b",
    "to": 255.3073
   },
+  "WhaleAchoo": {
+   "from": 180.3932,
+   "pack": "Pack14",
+   "sha": "7dc0b13eeef401cd",
+   "to": 181.7132
+  },
+  "WhaleAhh": {
+   "from": 182.0631,
+   "pack": "Pack14",
+   "sha": "0c176859f2e1cb30",
+   "to": 184.0791
+  },
+  "WhaleBubble": {
+   "from": 184.4291,
+   "pack": "Pack14",
+   "sha": "143c061ea0d84dae",
+   "to": 184.7411
+  },
+  "WhaleCrumb": {
+   "from": 185.0911,
+   "pack": "Pack14",
+   "sha": "174e713dbe67af7e",
+   "to": 185.8831
+  },
+  "WhaleHic": {
+   "from": 186.2331,
+   "pack": "Pack14",
+   "sha": "4eaf6af5c3e779a5",
+   "to": 186.7131
+  },
+  "WhaleMill": {
+   "from": 187.0631,
+   "pack": "Pack14",
+   "sha": "65260f2523c531bc",
+   "to": 187.8311
+  },
+  "WhalePop": {
+   "from": 188.1811,
+   "pack": "Pack14",
+   "sha": "3f4cda62ea4cb987",
+   "to": 188.8291
+  },
+  "WhaleSlurp": {
+   "from": 189.179,
+   "pack": "Pack14",
+   "sha": "483ddbce4541ea67",
+   "to": 190.2111
+  },
+  "WhaleSong": {
+   "from": 190.561,
+   "pack": "Pack14",
+   "sha": "e0ee77c8c4b5adbf",
+   "to": 194.3771
+  },
+  "WhaleSpit": {
+   "from": 194.727,
+   "pack": "Pack14",
+   "sha": "f19cc9e161432cca",
+   "to": 195.663
+  },
+  "WhaleSpout": {
+   "from": 196.013,
+   "pack": "Pack14",
+   "sha": "b9a1f392ff5091c3",
+   "to": 197.429
+  },
+  "WhaleSuck": {
+   "from": 197.779,
+   "pack": "Pack14",
+   "sha": "25f856fd39283fcc",
+   "to": 200.371
+  },
   "Whistle": {
    "from": 365.6686,
    "pack": "Pack9",
@@ -3007,6 +3436,12 @@
    "pack": "Pack11",
    "sha": "00cb64228b95a80b",
    "to": 264.6672
+  },
+  "doubleg_bossdesk/LongTap": {
+   "from": 200.721,
+   "pack": "Pack14",
+   "sha": "94bd3cafc48be88f",
+   "to": 201.081
   },
   "doubleg_bossdesk/Lunchbox": {
    "from": 384.5345,
