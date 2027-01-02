@@ -29,6 +29,6 @@ An item of the [effect plan](../../docs/plans/ABILITY_EFFECTS.md). Picture: asse
 
 **Ends early.** Something sharp, a stamp, the bang of another boss or the foot of a giant bursts him at once. A new contract takes him away without a bang. When whoever threw him goes down before he is full, he is gone.
 
-**Sounds.** BoSlap 0.14, BoFill 0.33, BoTalk with every word, BoCreak 1.2 before the bang, silence for 0.14, BoBang and BoRasp at the bang, BoFlop when the tape goes and when he lands.
+**Sounds.** BoSlap 0.14, BoFill 0.33, BoTalk with every word, BoCreak 1.2 before the bang (1.06 long, so that it stops dead), silence for 0.14, BoBang and BoRasp at the bang, BoFlop when the tape goes and when he lands.
 
 **Looking at it without Studio.** `lune run vfx/GearStamp/film boss out.json`, as for the [glue](../GearGlue/BRIEF.md). The same with boss-picture, boss-own, boss-near, boss-later and boss-flat, and with the words calm and shop.

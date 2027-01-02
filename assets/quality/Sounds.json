@@ -756,6 +756,319 @@
    "improve": "reduce apparent scale, add pad release mechanism // downsize blast and add a mechanical pad release // add mechanical pad release"
   }
  },
+ "BoBang": {
+  "kind": "sound",
+  "brief": "the rubber boss bursts: the dull round bang of a balloon as big as a car, and slack rubber that flaps, 0.5 s. Comic, nothing like a gunshot",
+  "words": "a huge rubber balloon bursting with a dull boom",
+  "kin": [
+   "a gunshot",
+   "an explosion",
+   "a cannon",
+   "a door slamming"
+  ],
+  "like": "ClownPop",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "69c5b4850ae9",
+   "mark": 6.6,
+   "marks": {
+    "recognise": 5.8,
+    "mood": 6.1,
+    "body": 7.0,
+    "shape": 6.8,
+    "clean": 7.5
+   },
+   "heard": "heavy box collapsing",
+   "good": "secondary flapping movement",
+   "improve": "soften woody knocks and exaggerate elastic recoil"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "69c5b4850ae9",
+   "marks": {
+    "recognise": 3,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like a rocket launch 99%, not like a huge rubber balloon bursting with a dull boom"
+   ]
+  },
+  "limit": {
+   "stamp": "69c5b4850ae9",
+   "tries": 5,
+   "stopped": true,
+   "on": "2027-01-02"
+  }
+ },
+ "BoCreak": {
+  "kind": "sound",
+  "brief": "the rubber boss is too full: seams that strain and creak higher and tighter and then stop dead, 1.05 s, because silence follows before he bursts. A warning: step back",
+  "words": "rubber stretching tighter and tighter",
+  "kin": [
+   "a door creaking",
+   "wood breaking",
+   "a person snoring"
+  ],
+  "like": "CeilingCreak",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "a2e5781d5503",
+   "mark": 6.8,
+   "marks": {
+    "recognise": 5.8,
+    "mood": 7.5,
+    "body": 6.5,
+    "shape": 8.2,
+    "clean": 6.4
+   },
+   "heard": "rattling motor revving into a squeal",
+   "good": "escalating urgency, decisive stop",
+   "improve": "replace mechanical chatter with stretching rubber groans"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "a2e5781d5503",
+   "marks": {
+    "recognise": 9,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  },
+  "limit": {
+   "stamp": "a2e5781d5503",
+   "tries": 10,
+   "on": "2027-01-02"
+  }
+ },
+ "BoFill": {
+  "kind": "sound",
+  "brief": "a rubber boss three times as tall as you blows himself up: air that rushes in and rises as he gets tight, with two or three small rubber squeaks, 0.8 s. Comic",
+  "words": "air rushing into something rubber, rising",
+  "kin": [
+   "wind blowing",
+   "steam hissing",
+   "a rocket launch",
+   "a snake hissing"
+  ],
+  "like": "PassageWhoosh",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "d9a876a2ead4",
+   "mark": 6.9,
+   "marks": {
+    "recognise": 6.7,
+    "mood": 6.5,
+    "body": 5.9,
+    "shape": 7.8,
+    "clean": 7.6
+   },
+   "heard": "compressed air powering up",
+   "good": "convincing rising suction",
+   "improve": "add distinct rubber squeaks and deeper expanding resonance"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "d9a876a2ead4",
+   "marks": {
+    "recognise": 9,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  },
+  "limit": {
+   "stamp": "d9a876a2ead4",
+   "tries": 4,
+   "stopped": true,
+   "on": "2027-01-02"
+  }
+ },
+ "BoFlop": {
+  "kind": "sound",
+  "brief": "an empty rubber skin lands: one soft limp flop with a little slack after it, 0.3 s, quiet",
+  "words": "a soft limp rubber flop",
+  "kin": [
+   "a door slamming",
+   "heavy footsteps",
+   "a drum hit"
+  ],
+  "like": "LootThud",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "26b28cdebd4a",
+   "mark": 7.7,
+   "marks": {
+    "recognise": 7.7,
+    "mood": 7.6,
+    "body": 7.3,
+    "shape": 7.8,
+    "clean": 8.0
+   },
+   "heard": "wet rag slaps down",
+   "good": "satisfyingly limp landing",
+   "improve": "give the trailing fold more rubbery bounce"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "26b28cdebd4a",
+   "marks": {
+    "recognise": 9,
+    "loud": 9.5,
+    "real": 8.5,
+    "clean": 9.5
+   },
+   "faults": []
+  },
+  "limit": {
+   "stamp": "26b28cdebd4a",
+   "tries": 7,
+   "stopped": true,
+   "on": "2027-01-02"
+  }
+ },
+ "BoRasp": {
+  "kind": "sound",
+  "brief": "the longest raspberry in the history of the company: the air shoots out of the burst boss, falling and wobbling, 1.5 s. Silly and clean",
+  "words": "a long falling wobbling raspberry",
+  "kin": [
+   "a motorcycle",
+   "a car engine revving",
+   "an insect buzzing",
+   "a duck quacking",
+   "a trombone"
+  ],
+  "like": "SlimeBlorp",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "08889956b16a",
+   "mark": 8.3,
+   "marks": {
+    "recognise": 8.7,
+    "mood": 9.0,
+    "body": 7.4,
+    "shape": 8.2,
+    "clean": 8.0
+   },
+   "heard": "lips blowing a long raspberry",
+   "good": "delightful sputtering pitch wobble",
+   "improve": "give opening more escaping air and scale"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "08889956b16a",
+   "marks": {
+    "recognise": 9,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
+ },
+ "BoSlap": {
+  "kind": "sound",
+  "brief": "a folded inflatable rubber boss slaps flat on the floor: one wet fat rubber slap on tiles and a tiny sticky peel, 0.4 s. Comic",
+  "words": "a wet rubber slap on tiles",
+  "kin": [
+   "a door slamming",
+   "wood breaking",
+   "a drum hit",
+   "a gunshot"
+  ],
+  "like": "SlimeSplat",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "cf81359b2b0b",
+   "mark": 8.1,
+   "marks": {
+    "recognise": 8.2,
+    "mood": 8.5,
+    "body": 7.6,
+    "shape": 8.4,
+    "clean": 8.0
+   },
+   "heard": "wet suction cup popping off",
+   "good": "excellent sticky release",
+   "improve": "broaden initial slap for a larger folded body"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "cf81359b2b0b",
+   "marks": {
+    "recognise": 3,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like slime squishing 97%, not like a wet rubber slap on tiles"
+   ]
+  }
+ },
+ "BoTalk": {
+  "kind": "sound",
+  "brief": "a small monster finally tells the boss what it thinks: one short cross grumble without words, nasal and funny, 0.4 s, heard very often and quiet",
+  "words": "a short grumpy cartoon mumble",
+  "kin": [
+   "a person coughing",
+   "a pig grunting",
+   "a zombie groaning",
+   "a dog barking"
+  ],
+  "like": "ThingMumble",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "891e10cb9cf8",
+   "mark": 8.0,
+   "marks": {
+    "recognise": 8.1,
+    "mood": 8.4,
+    "body": 7.6,
+    "shape": 8.0,
+    "clean": 8.0
+   },
+   "heard": "cartoon creature protesting",
+   "good": "expressive nasal complaint",
+   "improve": "reduce exaggerated second syllable for repeated playback"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "891e10cb9cf8",
+   "marks": {
+    "recognise": 9,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
+ },
  "BoneThrow": {
   "kind": "sound",
   "brief": "a heavy bone or rock thrown hard, a spinning whoosh",
@@ -10026,6 +10339,231 @@
    "good": "unmistakable positive resolution",
    "improve": "replace whistle with luminous harmonic rise",
    "redo": ""
+  }
+ },
+ "LoClick": {
+  "kind": "sound",
+  "brief": "the letter opener is pushed home into its sheath: one small neat firm click, 0.15 s",
+  "words": "a small firm metal click",
+  "kin": [
+   "a gunshot",
+   "a door slamming",
+   "a clock ticking"
+  ],
+  "like": "SwitchOn",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "3a04bca6b4a5",
+   "mark": 8.3,
+   "marks": {
+    "recognise": 8.5,
+    "mood": 8.0,
+    "body": 7.8,
+    "shape": 8.6,
+    "clean": 8.7
+   },
+   "heard": "small mechanical latch clicking",
+   "good": "precise dry closure",
+   "improve": "add faint metallic seating resonance"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "3a04bca6b4a5",
+   "marks": {
+    "recognise": 9,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
+ },
+ "LoCrash": {
+  "kind": "sound",
+  "brief": "half a wall lands on the floor: one heavy crumbling fall, bricks that tumble, and dust that settles, 0.9 s, no glass and no explosion",
+  "words": "half a stone wall falling down in dust",
+  "kin": [
+   "an explosion",
+   "wood breaking",
+   "metal crashing",
+   "glass breaking",
+   "thunder"
+  ],
+  "like": "StoneFall",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "b731e2678447",
+   "mark": 7.3,
+   "marks": {
+    "recognise": 6.8,
+    "mood": 6.9,
+    "body": 7.8,
+    "shape": 7.7,
+    "clean": 7.3
+   },
+   "heard": "masonry breaking with a glassy crash",
+   "good": "convincing scattered debris",
+   "improve": "remove brittle high clinks and extend dusty settling"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "b731e2678447",
+   "marks": {
+    "recognise": 9,
+    "loud": 9.5,
+    "real": 9.5,
+    "clean": 9.5
+   },
+   "faults": []
+  },
+  "limit": {
+   "stamp": "b731e2678447",
+   "tries": 5,
+   "stopped": true,
+   "on": "2027-01-02"
+  }
+ },
+ "LoDraw": {
+  "kind": "sound",
+  "brief": "a legendary brass letter opener leaves its sheath, like in an anime: a quick scrape and one bright brass ching that is choked at once, 0.22 s, because silence follows before the swing",
+  "words": "a small blade drawn with a bright metallic ching",
+  "kin": [
+   "keys jingling",
+   "a bell ringing",
+   "glass breaking",
+   "a small metal click"
+  ],
+  "like": "MirrorTurn",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "8e7feb8d30a5",
+   "mark": 8.3,
+   "marks": {
+    "recognise": 8.5,
+    "mood": 8.4,
+    "body": 7.7,
+    "shape": 8.7,
+    "clean": 8.4
+   },
+   "heard": "small blade scraping out",
+   "good": "bright scrape and immediate choke",
+   "improve": "give the brass note slightly richer resonance"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "8e7feb8d30a5",
+   "marks": {
+    "recognise": 9,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": []
+  }
+ },
+ "LoSlide": {
+  "kind": "sound",
+  "brief": "the upper half of a wall that has been cut slides off: stone that grinds over stone, gritty and deep, 0.6 s. A warning: something heavy comes down",
+  "words": "heavy stone grinding over stone",
+  "kin": [
+   "a door creaking",
+   "a car engine revving",
+   "thunder",
+   "a train"
+  ],
+  "like": "StatueScrape",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "026da1f9faa8",
+   "mark": 6.2,
+   "marks": {
+    "recognise": 5.5,
+    "mood": 6.5,
+    "body": 5.8,
+    "shape": 6.2,
+    "clean": 7.0
+   },
+   "heard": "a rusty mechanism grinding shut",
+   "good": "ominous friction",
+   "improve": "lose metallic chatter, deepen rumble, add granular stone drag"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "026da1f9faa8",
+   "marks": {
+    "recognise": 9,
+    "loud": 9.5,
+    "real": 9.5,
+    "clean": 9.5
+   },
+   "faults": []
+  },
+  "limit": {
+   "stamp": "026da1f9faa8",
+   "tries": 5,
+   "stopped": true,
+   "on": "2027-01-02"
+  }
+ },
+ "LoSwing": {
+  "kind": "sound",
+  "brief": "one swing that opens a whole room like an envelope: one deep wide whoosh with the tearing of thick paper in it, 0.6 s, no impact",
+  "words": "a deep whoosh with a big paper tear",
+  "kin": [
+   "an explosion",
+   "thunder",
+   "a rocket launch",
+   "wind blowing"
+  ],
+  "like": "PassageWhoosh",
+  "judge": {
+   "by": "Astra",
+   "on": "2027-01-02",
+   "listened": true,
+   "redo": "",
+   "stamp": "60b5089ea765",
+   "mark": 7.4,
+   "marks": {
+    "recognise": 7.6,
+    "mood": 7.7,
+    "body": 6.8,
+    "shape": 7.5,
+    "clean": 7.6
+   },
+   "heard": "a fast rip through stiff packaging",
+   "good": "convincing ragged tear",
+   "improve": "deepen sustained air movement, soften terminal clack"
+  },
+  "heard": {
+   "on": "2027-01-02",
+   "stamp": "60b5089ea765",
+   "marks": {
+    "recognise": 3,
+    "loud": 9.5,
+    "real": 7.5,
+    "clean": 9.5
+   },
+   "faults": [
+    "sounds like a whoosh 51%, not like a deep whoosh with a big paper tear"
+   ]
+  },
+  "limit": {
+   "stamp": "60b5089ea765",
+   "tries": 5,
+   "stopped": true,
+   "on": "2027-01-02"
   }
  },
  "LockerDoor": {
