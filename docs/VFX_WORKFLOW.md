@@ -35,6 +35,14 @@ Draw the big moment, or a strip of the beats, from the story. Save it as assets/
 
 **Judging.** Watch a recording at normal speed, never only still frames. A note says first what to keep, then the one or two weakest things in plain words, with the moment they happen, and asks for one change that can be pointed at on screen. Flare's fresh-eyes critic rounds follow the same form.
 
+**Rounds after the first version.** Taken from two videos by Kler Builds that were heard and watched in full on 2 January 2027.
+
+1. Record it at normal speed. Nobody who built it judges it.
+2. A fresh critic gets the recording and lists what is wrong, Astra through Codex or a new agent. At most three rounds. If the mark stands still, stop: a person has to say what is wrong.
+3. Every note says what to fix and what to leave alone. Only that one thing is rebuilt, every other picture, model and time stays the same file.
+4. Before it goes in, ask: **is this just one picture moving around?** The main thing has to be real geometry or a series of different pictures that cool, crack, tear or soak while it lives.
+5. Then these: no thin stringy beams but thick torn ones, no flat spinning circle on the floor but uneven ribbons or slabs running outward with dark gaps, a third of the particles if the figure is hard to find, thin haze around the body, visible cracks before anything bursts, and a body that reacts.
+
 **What Flare 2.0 adds.** Use these where they fit the story, never as decoration:
 
 | Tool | For |
