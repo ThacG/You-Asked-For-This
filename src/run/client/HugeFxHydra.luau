@@ -101,7 +101,7 @@ end
 -- Two of them wanted the same ---------------------------------------------------------------------------------------------------------------------------
 
 local function bonk(now: any, a: number, b: number, at: Vector3, lands: number)
-	local calm, hard, scale = GearFx.calm(), GearFx.flashes(), now.scale
+	local calm, scale = GearFx.calm(), now.scale
 	local cast: GearFx.Cast
 	local soil, low = HugeFx.soil(at + V(0, 0, 9)), HugeFx.level(at)
 	local sign, plates, clods
@@ -112,19 +112,13 @@ local function bonk(now: any, a: number, b: number, at: Vector3, lands: number)
 		local middle = (head(now, a).Position + head(now, b).Position) / 2
 		if not sign then
 			sign = HugeFx.sign(cast, "HugeOuch")
-			sign.image.ImageTransparency = if hard then 0 else 0.35
 			plates = HugeFx.plates(cast, soil, 6, 4 * scale)
 			for _, one in plates do
 				one.far *= 1.8
 			end
 			clods = HugeFx.clods(cast, soil, 3, low + UP, 4, 13, 26, 1.3)
 		end
-		-- The star stands behind both of them, and is bigger than both of them
-		local camera = workspace.CurrentCamera
-		local back = if camera then (middle - camera.CFrame.Position) * FLAT else Vector3.zero
-		back = if back.Magnitude > 1 then back.Unit * 7 * scale else Vector3.zero
-		local size = if hard then 33 * (if t < 0.13 then over(t / 0.13, 2.2) elseif t < 0.36 then 1 - 0.05 * math.sin(t * 50) else 1 - soft(span(t, 0.36, 0.54)) ^ 2) else 28 * math.sin(math.pi * span(t, 0, 0.9))
-		HugeFx.show(sign, middle + UP * 5 * scale + back, if t < (if hard then 0.54 else 0.9) then size * scale else 0, if hard then (if t < 0.07 then -9 elseif t < 0.2 then 6 else -2) else 0)
+		HugeFx.bang(sign, t, middle + UP * 5 * scale, 33 * scale, 7 * scale)
 		GearFx.beat(cast, t, 0, "Bonk", function()
 			HugeFx.dust(cast, soil, low, 9 * scale, 11, 4 * scale, 13)
 			HugeFx.crumbs(cast, soil, NEW(low + UP), 7, 0.9, 30, 55, 1.1)
@@ -295,26 +289,10 @@ end
 -- It lies down against the wall of a building, and the wall comes in. way: into the room.
 local function lean(now: any, at: Vector3, lands: number, radius: number)
 	local cast: GearFx.Cast
-	local soil, low = HugeFx.soil(at), HugeFx.level(at)
 	local way = (TURN(0, now.yaw, 0) * Vector3.zAxis) :: Vector3
 	local clods
 	cast = GearFx.start(name(now, "Lean"), lands, 4, function(t)
-		for i, when in { -1.5, -0.8 } do
-			GearFx.beat(cast, t, when, "Push" .. i, function()
-				HugeFx.crumbs(cast, soil, NEW(low - way * radius * 0.6 + UP * 11), 3 + i, 0.8, 9, 60, 1)
-			end)
-		end
-		if t < 0 then
-			return
-		end
-		if not clods then
-			clods = HugeFx.clods(cast, soil, 7, low - way * radius * 0.6 + UP * 5, 3, 9, 19, 2.3, way * 14)
-		end
-		GearFx.beat(cast, t, 0, "Through", function()
-			HugeFx.dust(cast, soil, low, radius * 0.8, 10, 4.4, 12)
-			HugeFx.crumbs(cast, soil, CFrame.lookAlong(low - way * radius * 0.5 + UP * 6, UP, way) * TURN(-0.8, 0, 0), 9, 1, 30, 40, 1.3)
-		end)
-		HugeFx.fly(clods, t)
+		clods = HugeFx.breach(cast, t, clods, at, way, radius)
 	end)
 end
 

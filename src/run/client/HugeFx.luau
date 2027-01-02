@@ -413,10 +413,13 @@ function HugeFx.crash(cast: Cast, t: number, state: Crash?, at: Vector3, radius:
 	if not now then
 		local soil, low = HugeFx.soil(at + V(0, 0, radius)), HugeFx.level(at)
 		local planks: Soil = { top = WOOD, material = Enum.Material.WoodPlanks, pictures = {}, light = WOOD:Lerp(CREAM, 0.38), mid = WOOD, dark = WOOD:Lerp(Color3.fromHex("4A2A1E"), 0.3), dust = WOOD:Lerp(CREAM, 0.5), loose = Enum.Material.WoodPlanks }
-		now = { soil = soil, low = low, plates = HugeFx.plates(cast, soil, 4, radius * 0.55), clods = HugeFx.clods(cast, planks, 5, low + UP * 2, radius * 0.4, 15, 27, radius * 0.3) }
+		now = { soil = soil, low = low, plates = HugeFx.plates(cast, soil, 4, radius * 0.55), clods = HugeFx.clods(cast, planks, if radius > 10 then 10 else 5, low + UP * 2, radius * 0.4, 15, 27, radius * 0.3) }
 		GearFx.beat(cast, t, 0, "Crash", function()
 			HugeFx.dust(cast, soil, low, radius * 0.8, 11, radius * 0.42, 15)
 			HugeFx.crumbs(cast, planks, CFrame.new(low + UP * 2), 9, 1, 38, 50, 1.3)
+			if radius > 10 and not GearFx.far(low) then -- a whole house: its dust stands over it for a while
+				GearFx.throw(GearFx.spot(cast, CFrame.new(low + UP * radius * 0.4)), "HugeCloud", 5, { EmissionDirection = Enum.NormalId.Top, SpreadAngle = Vector2.new(60, 60), Speed = N(radius * 0.8, radius * 1.3), Drag = 2.2, Lifetime = N(1.5, 2.3), RotSpeed = N(-12, 12), Size = GearFx.swell(radius * 0.4, radius * 0.95, 0, 0.15), Color = ColorSequence.new(planks.dust), LightInfluence = 0.5 })
+			end
 		end)
 	end
 	local all = now :: Crash
@@ -425,6 +428,81 @@ function HugeFx.crash(cast: Cast, t: number, state: Crash?, at: Vector3, radius:
 	end)
 	HugeFx.fly(all.clods, t)
 	return all
+end
+
+-- Something big comes in through the wall of a building ------------------------------------------------------------------------------------------------
+
+-- t: seconds since it is through. state: what this gave back the last time. way: into the room. It breaks out of the wall that is really there.
+export type Breach = { soil: Soil, clods: { Clod } }
+function HugeFx.breach(cast: Cast, t: number, state: Breach?, at: Vector3, way: Vector3, radius: number): Breach
+	local low = HugeFx.level(at)
+	local all = state
+	if not all then
+		local soil = table.clone(HugeFx.soil(at))
+		local hit = GearFx.ray(low + UP * 6, way * -(radius + 8))
+		if hit and hit.Instance:IsA("BasePart") then
+			local color = hit.Instance.Color
+			soil.top, soil.mid, soil.dark, soil.dust, soil.material, soil.pictures = color, color, color:Lerp(Color3.fromHex("4A2A1E"), 0.34), color:Lerp(CREAM, 0.42), hit.Material, {}
+		end
+		all = { soil = soil, clods = HugeFx.clods(cast, soil, 9, low - way * radius * 0.6 + UP * 7, radius * 0.75, 11, 20, 3.6, way * 15) }
+	end
+	local now = all :: Breach
+	for i, when in { -1.5, -0.8 } do -- it pushes
+		GearFx.beat(cast, t, when, "Push" .. i, function()
+			HugeFx.crumbs(cast, now.soil, CFrame.new(low - way * radius * 0.5 + UP * 12), 3 + i * 2, 1, 11, 70, 1.1)
+		end)
+	end
+	GearFx.beat(cast, t, 0, "Through", function()
+		HugeFx.dust(cast, now.soil, low, radius * 0.95, 11, radius * 0.75, 14)
+		HugeFx.crumbs(cast, now.soil, CFrame.lookAlong(low - way * radius * 0.4 + UP * 8, UP, way) * CFrame.Angles(-0.8, 0, 0), 10, 1.2, 32, 50, 1.3)
+	end)
+	HugeFx.fly(now.clods, t)
+	return now
+end
+
+-- Stars that circle over a dizzy head -----------------------------------------------------------------------------------------------------------------
+
+local DIZZY = { { 1, 0 }, { 0.68, 1.75 }, { 0.86, 3.1 }, { 0.6, 4.7 } } -- how big, and where on the ring: not evenly, or it is a carousel
+export type Stars = { { sign: Sign, tail: Attachment, beam: Beam, size: number, turn: number } }
+function HugeFx.stars(cast: Cast, count: number): Stars
+	local list = {}
+	for i = 1, count do
+		local sign, tail = HugeFx.sign(cast, "HugeStar"), GearFx.spot(cast, CFrame.identity)
+		list[i] = { sign = sign, tail = tail, size = DIZZY[i][1], turn = DIZZY[i][2], beam = GearFx.beam(cast, "HugeStreak", sign.spot, tail, { Segments = 8, LightInfluence = 0.15, Color = ColorSequence.new(CREAM), Enabled = false }) }
+	end
+	return list
+end
+-- far: how wide the ring is. size: of the biggest star. grow: 0 to 1 for each of them.
+function HugeFx.circle(list: Stars, at: Vector3, far: number, size: number, t: number, grow: (number) -> number)
+	local calm = GearFx.calm()
+	local ring = CFrame.new(at) * CFrame.Angles(0.2 + 0.1 * math.sin(t * 1.3), 0, 0.14 * math.sin(t * 0.9 + 1))
+	for i, one in list do
+		local big = one.size * size * grow(i)
+		local turn = one.turn + t * (if calm then 1.1 else 2.5) + 0.16 * math.sin(t * 2.1 + i * 2)
+		local function on(a: number): Vector3
+			return ring * V(math.sin(a) * far, math.sin(a * 2 + i) * far * 0.08, math.cos(a) * far)
+		end
+		HugeFx.show(one.sign, on(turn), big, 14 * math.sin(t * 5 + i * 1.7))
+		one.beam.Enabled = big > 0.3 and not calm
+		if one.beam.Enabled then
+			local back = 0.62 * grow(i)
+			local a, b = (on(turn - 0.05) - on(turn)).Unit, (on(turn - back - 0.05) - on(turn - back)).Unit
+			one.sign.spot.WorldCFrame, one.tail.WorldCFrame = CFrame.fromMatrix(on(turn), a, a:Cross(UP).Unit), CFrame.fromMatrix(on(turn - back), b, b:Cross(UP).Unit)
+			one.beam.Width0, one.beam.Width1 = big * 0.42, big * 0.2
+			one.beam.CurveSize0, one.beam.CurveSize1 = far * back * 0.34, far * back * 0.34
+		end
+	end
+end
+
+-- The jagged star of a bump, behind what bumped ---------------------------------------------------------------------------------------------------------
+
+-- t: seconds since the bump. size: in studs. back: how far behind the spot, seen from these eyes.
+function HugeFx.bang(sign: Sign, t: number, at: Vector3, size: number, back: number)
+	local hard, camera = GearFx.flashes(), workspace.CurrentCamera
+	local way = if camera then (at - camera.CFrame.Position) * FLAT else Vector3.zero
+	local grow = if t < 0 then 0 elseif hard then (if t < 0.13 then over(t / 0.13, 2.2) elseif t < 0.36 then 1 - 0.05 * math.sin(t * 50) elseif t < 0.54 then 1 - soft(span(t, 0.36, 0.54)) ^ 2 else 0) else 0.85 * math.sin(math.pi * span(t, 0, 0.9))
+	sign.image.ImageTransparency = if hard then 0 else 0.35
+	HugeFx.show(sign, at + (if way.Magnitude > 1 then way.Unit * back else Vector3.zero), size * grow, if hard then (if t < 0.07 then -9 elseif t < 0.2 then 6 else -2) else 0)
 end
 
 -- Everything that stays ages the same way: how far plates are open, from the break on. hold: seconds until they begin to sink.

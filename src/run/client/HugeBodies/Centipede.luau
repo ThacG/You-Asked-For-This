@@ -5,10 +5,10 @@
 local Client = script.Parent.Parent
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
-local Fx = require(Client:WaitForChild("Fx"))
 local GearFx = require(Client:WaitForChild("GearFx"))
 local Huge = require(ReplicatedStorage:WaitForChild("Run"):WaitForChild("Huge"))
 local HugeArt = require(Client:WaitForChild("HugeArt"))
+local HugeFxCentipede = require(Client:WaitForChild("HugeFxCentipede"))
 local MoodController = require(Client:WaitForChild("Controllers"):WaitForChild("MoodController"))
 local Sfx = require(Client:WaitForChild("Sfx"))
 
@@ -123,6 +123,7 @@ function Centipede.draw(now: any, time: number, dt: number)
 			HugeArt.hide(rig, name)
 		end
 		own.s = nil
+		HugeFxCentipede.step(now, time, mode)
 		return
 	end
 	-- How far it is, by the clock. A step too far is taken back gently.
@@ -205,9 +206,6 @@ function Centipede.draw(now: any, time: number, dt: number)
 		for _, i in { 2, 8, 14 } do -- along its whole length
 			Sfx.at(seats[i].Position, "LongRun", 0.7, 110, 0.95 + i * 0.01, CHANNEL)
 		end
-	elseif runs and clock >= (own.dustAt or 0) then
-		own.dustAt = clock + 0.12
-		Fx.Step(seats[math.random(PIECES)].Position - V(0, MIDDLE * scale, 0), 0.4)
 	elseif knot and mode == "Knot" and clock >= now.nextAt then
 		now.nextAt = clock + 5
 		Sfx.at(now.at, "LongGiggle", 0.7, 110, 1, CHANNEL)
@@ -215,6 +213,11 @@ function Centipede.draw(now: any, time: number, dt: number)
 		now.nextAt = clock + 4
 		Sfx.at(now.at, "LongPuff", 0.5, 90, 1, CHANNEL)
 	end
+	HugeFxCentipede.step(now, time, mode)
+end
+
+function Centipede.part(now: any)
+	HugeFxCentipede.gone(now)
 end
 
 return Centipede
