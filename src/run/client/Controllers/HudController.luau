@@ -846,6 +846,7 @@ local function notify(reason: string, value: any)
 		or reason == "Rubble"
 		or reason == "Shelf"
 		or reason == "Stomp"
+		or reason == "Stamped"
 		or reason == "Club"
 		or reason == "Bitten"
 		or reason == "Beam"

@@ -34,7 +34,7 @@ Story is played in chapters. They are not in this repository: they are added whe
 - Chapters open one after another. The leader picks from those the leader has opened, and everybody who is there at the end has finished it, also whoever joined late. Every chapter can be played again.
 - There is no clock and nobody loses anything. Whoever goes down gets up at the last checkpoint after 6 seconds. When everybody is down the chapter goes on from the last checkpoint after 3 seconds, and the monster comes back from far away.
 - Progress is saved per player at every checkpoint. Whoever comes back to a running chapter stands where the crew is.
-- Money and experience follow the time played, like a contract of that length and difficulty, and only for stretches that were finished. Waiting earns nothing, and a chapter that somebody has finished before pays a third.
+- Money and experience follow the time played, like a contract of that length and difficulty, and only for stretches that were finished. Waiting earns nothing, and a chapter that somebody has finished before pays a third. A chapter without danger may still pay more than its difficulty says.
 - Each chapter gives something to wear that exists nowhere else. It changes nothing but the looks.
 
 ## A run

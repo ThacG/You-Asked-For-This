@@ -398,6 +398,7 @@ RunText.Notices = {
 	Rubble = { "MIND YOUR HEAD", "A shadow on the floor means something is falling.", "danger" },
 	Shelf = { "TIMBER", "Shelves fall over when something runs into them.", "danger" },
 	Stomp = { "STEPPED ON", "It aims where you are heading. Change direction.", "danger" },
+	Stamped = { "STAMPED", "It comes down where you stand. Keep moving.", "danger" },
 	Club = { "FLATTENED", "The tail passes over your head close to its feet.", "danger" },
 	Bitten = { "EATEN, BRIEFLY", "It spat you out. It only sees what moves.", "danger" },
 	Beam = { "TOASTED", "Step off the red line, sideways.", "danger" },

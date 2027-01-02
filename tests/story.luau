@@ -222,11 +222,18 @@ return function(theatre: any, shared: any, part: string, Run: any, Config: any, 
 		end)
 		play.pass(0.3)
 		check("a sign to wear", play.part("Sign") and play.part("Sign"):FindFirstChildWhichIsA("WeldConstraint").Part0 == ann.Character.HumanoidRootPart)
+		check("its wearer knows what it says", ann:GetAttribute("SignText") == "TEST" and ann:GetAttribute("SignColor") ~= nil and play.part("Sign"):GetAttribute("Wearer") == 1)
+		local paper = play.stage.block("Paper", here.Vector3.new(4, 0.1, 2), 0, 60, 0, "FFFFFF")
+		play.stage.words(paper, "Top", "HELLO", "000000")
+		local words = paper:FindFirstChildWhichIsA("SurfaceGui"):FindFirstChildWhichIsA("TextLabel")
+		check("words on the floor run from side to side", words.Rotation == 90 and words.Size.X.Offset > words.Size.Y.Offset)
+		check("a prompt can be for full arms only", play.stage.prompt(paper, "Paper", "Put", 0, function() end, "Carrying"):GetAttribute("Needs") == "Carrying")
+		paper:Destroy()
 		check("nobody hunts whom they do not see", play.Creatures.Unseen(nil, { id = 1 }) and not play.Creatures.Unseen(nil, { id = 2 }))
 		local old = play.stage
 		play.kill(ann)
 		play.pass(5)
-		check("a new try begins without any of it", play.part("Sign") == nil and play.Creatures.Unseen == nil)
+		check("a new try begins without any of it", play.part("Sign") == nil and ann:GetAttribute("SignText") == nil and play.Creatures.Unseen == nil)
 		old.sign(1, "OLD")
 		old.unseen(function(): boolean
 			return true

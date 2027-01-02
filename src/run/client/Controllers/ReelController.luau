@@ -139,7 +139,7 @@ local function build(film: Reel.Film, home: Instance): { Thing }
 		local thing: Thing = { row = row, parts = {}, at = CFrame.identity }
 		local model: PVInstance?
 		if row.figure then
-			thing.body = BossBody.new(home, row.scale or 1)
+			thing.body = BossBody.new(home, row.scale or 1, if row.shade then row.color else nil)
 			if thing.body then
 				thing.body.feel(row.mood or "Rest")
 			end
