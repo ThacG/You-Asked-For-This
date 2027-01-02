@@ -174,14 +174,19 @@ function SkyWhale.part(now: any)
 end
 
 function SkyWhale.changed(now: any, mode: string)
-	local at = now.at + Vector3.yAxis * ROOM
+	local at, own = now.at + Vector3.yAxis * ROOM, now.own
+	local was = own.was -- nothing for somebody who comes late
+	own.was = mode
 	if mode == "Suck" then
 		Sfx.at(at, "WhaleSuck", 1, 220, 1, CHANNEL)
 	elseif mode == "Sneeze" then
 		Sfx.at(at, "WhaleAhh", 1, 240, 1, CHANNEL)
 	elseif mode == "Dizzy" then
 		Sfx.at(at, "WhaleAchoo", 1, 320, 1, CHANNEL)
-		now.own.burst = now.clock
+		if was == "Sneeze" then -- and the chimney pops
+			Sfx.at(now.rig.joints.Chimney.frame.Position, "WhalePop", 0.9, 240, 1, CHANNEL)
+		end
+		own.burst = now.clock
 	elseif mode == "Peek" then
 		Sfx.at(at, "WhaleSong", 1, 180, 1, CHANNEL)
 	end
@@ -204,7 +209,7 @@ function SkyWhale.draw(now: any, time: number, dt: number)
 		end
 		empty(own)
 		inner(now, false, 0)
-		own.here = nil
+		own.here, own.bubble, own.hic = nil, nil, nil
 		HugeFxWhale.step(now, time, mode)
 		return
 	end
@@ -279,9 +284,16 @@ function SkyWhale.draw(now: any, time: number, dt: number)
 	if clock >= now.nextAt and mode == "Swim" then
 		now.nextAt = clock + 11
 		Sfx.at(body.Position, "WhaleSong", 0.6, 170, 1, CHANNEL)
-	elseif clock >= now.nextAt and dizzy then
-		now.nextAt = clock + 3.2
+	end
+	local hic = if dizzy then clock % 3.2 else nil -- with its hop and its bubbles, not at any other time
+	if hic and own.hic and hic < own.hic and clock - (own.burst or -9) > 1.5 then
 		Sfx.at(body.Position, "WhaleHic", 0.7, 130, 1, CHANNEL)
+		own.bubble = { at = rig.joints.Chimney.frame.Position + V(3, 30, 2) * scale, when = clock + 2.4 } -- where the biggest one bursts
+	end
+	own.hic = hic
+	if own.bubble and clock >= own.bubble.when then
+		Sfx.at(own.bubble.at, "WhaleBubble", 0.4, 110, 0.94 + math.random() * 0.12, CHANNEL)
+		own.bubble = nil
 	end
 	HugeFxWhale.step(now, time, mode)
 end

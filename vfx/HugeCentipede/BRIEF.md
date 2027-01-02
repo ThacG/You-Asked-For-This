@@ -32,15 +32,8 @@ Huge monster 8. Picture: assets/previews/Concept_Effect_HugeCentipede_A.png. The
 
 **Ends early.** Everything is a cast of GearFx and ends with the contract. HugeFxCentipede.gone takes the rest when it leaves. Whoever comes late sees it run, rest or lie in the knot without the beats that are over.
 
-**Sounds it lines up with.** LongWiggle at Start -1.9 and Fall -2.2, LongRun while it runs, LongPuff at the stop and with every third breath, LongLace at Lace 0, LongTap at Tap 0, LongTrip at Fall 0, LongGiggle with every thing that falls out in the knot, HouseTear at House 0.
+**Sounds it lines up with.** LongWiggle at Start -1.9 and Fall -1.75, after the last LongLace, LongRun while it runs, LongStop at Stop 0, LongPuff 1.2 s later and with every third breath, LongLace at Lace 0, at that shoe, LongTap at Tap 0, LongTrip at Fall 0, once, at the shell nearest to one's ears, and quiet knocks along the others, LongShoes at Fall 0.1, LongGiggle with every thing that falls out in the knot, HouseTear at House 0.
 
 **Budget.** At once: running 9 parts, 22 particles. The start 4 parts, 45 particles. Resting 1 part, 5 particles, 3 signs. A tap 2 parts, 24 particles, 1 sign. The fall 35 parts, 34 particles, 4 beams, 5 signs. A house 36 parts, 41 particles. A wall 17 parts, 37 particles. Less motion: fall 30 and 20, running 7 and 12. No light of its own.
 
 **Looking at it without Studio.** `vfx/GearStamp/film.luau` has the scenes centipede-run, -start, -stop, -rest, -lace, -tap, -trip, -roof and -wall.
-
-## Sounds that are missing
-
-| Name | When | Length | What one hears |
-| --- | --- | --- | --- |
-| LongStop | Stop 0 | 1.2 s | Sixteen soft bumps that get closer together, like a goods train that brakes, with shoes that scrape over grass. Ends with one small squeak of rubber. |
-| LongShoes | Fall 0.1 | 2.2 s | A cupboard full of shoes is emptied out: a pop, then eight or nine light thuds and slaps of different soles, the last one alone. |

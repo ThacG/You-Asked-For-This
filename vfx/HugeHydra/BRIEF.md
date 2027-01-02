@@ -34,16 +34,8 @@ Huge monster 6. Picture: assets/previews/Concept_Effect_HugeHydra_A.png. The mon
 
 **Ends early.** Everything is a cast of GearFx and ends with the contract. HugeFxHydra.gone takes the rest when it leaves. Whoever comes in the middle of a quarrel or a sulk sees it running.
 
-**Sounds it lines up with.** HydraPeck at Peck 0, HydraQuarrel at the start of the quarrel, HydraShuffle with the belly, HydraTear at Tear 0, BoulderLand at Scrap 0, HydraSulk at the start of the sulk. The rip at 1.2 and the pop of the bubble have no sound of their own.
+**Sounds it lines up with.** HydraPeck at Peck 0, HydraQuarrel at the start of the quarrel, HydraShuffle with the belly, HydraTear at Tear 0, BoulderLand at Scrap 0, HydraSulk at the start of the sulk, HydraBonk at Bump 0, HydraRip at Tear 1.2, HydraPop when the sleepy one wakes up.
 
 **Budget.** At once: a peck 17 parts, 15 particles, 1 beam. The bump 31 parts, 38 particles, 2 beams. A house torn apart with both halves landing 77 parts at most, 53 particles. The belly 1 part, 17 particles, 2 beams. Sulking 2 parts, 23 particles, 3 signs. Less motion: bump 27 and 22, house 53 and 34. No light of its own.
 
 **Looking at it without Studio.** `vfx/GearStamp/film.luau` has the scenes hydra-peck, hydra-bonk, hydra-belly, hydra-tear, hydra-wake, hydra-sulk and hydra-wall.
-
-## Sounds that are missing
-
-| Name | When | Length | What one hears |
-| --- | --- | --- | --- |
-| HydraBonk | Bump 0 | 0.9 s | Two thick wooden bowls knocked together, hollow and dry, and after it a short rubbery wobble. Funny, it does not hurt. |
-| HydraRip | Tear 1.2 | 1.3 s | A crate of planks torn in two with one pull: a fast crack, splitting wood that gets higher, then four or five boards that drop. |
-| HydraPop | The sleepy one wakes up | 0.5 s | A fat soap bubble that bursts close to the ear, wet and round, with two drops after it. |

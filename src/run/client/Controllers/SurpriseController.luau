@@ -203,6 +203,21 @@ local function near(at: Vector3): number
 	return (workspace.CurrentCamera.CFrame.Position - at).Magnitude
 end
 
+-- The centipede falls on its whole length, up to eight rings at the same moment. Only the one nearest to these ears is loud, the others follow
+-- quietly, one shell after the other.
+local function echoes(fall: Fall): boolean
+	if fall.kind ~= "Flop" then
+		return false
+	end
+	local mine, giant = near(fall.at), fall.zone:GetAttribute("Giant")
+	for _, other in falls do
+		if other ~= fall and other.kind == "Flop" and other.lands == fall.lands and other.zone:GetAttribute("Giant") == giant and near(other.at) < mine then
+			return true
+		end
+	end
+	return false
+end
+
 local function crash(fall: Fall)
 	fall.down = true
 	if fall.kind == "Sweep" then
@@ -264,6 +279,10 @@ local function crash(fall: Fall)
 		for i = 1, 6 do
 			Fx.Step(fall.at + CFrame.Angles(0, i * 1.05, 0).LookVector * fall.radius, 1.3)
 		end
+	end
+	if echoes(fall) then
+		task.delay(0.08 + (fall.zone:GetAttribute("Foot") or 1) * 0.03, Sfx.at, fall.at, "SurpriseCrash", 0.15, 90, 0.8 + math.random() * 0.25)
+		return
 	end
 	Sfx.at(fall.at, "SurpriseCrash", if heavy then 1 else 0.7, if heavy then 260 else 110, if heavy then 0.6 else 0.9 + math.random() * 0.25)
 	if HEAVY[fall.kind] then

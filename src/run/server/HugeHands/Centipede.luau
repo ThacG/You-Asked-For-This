@@ -78,6 +78,7 @@ function Hand.start(now: any, beast: any, host: any)
 			local clock = workspace:GetServerTimeNow()
 			local left = Centipede.tie(mind, clock, i)
 			if left then
+				part:SetAttribute("Tied" .. i, true) -- at once, also the last one, before it trips
 				part:SetAttribute("Knock", clock) -- for the sound
 				if left > 0 then
 					StateService.Tell(player, "LongTied", left)

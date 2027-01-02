@@ -113,12 +113,17 @@ local ALL = {
 		end
 	end },
 } :: { [string]: { open: string, halls: string, lure: (any, any, number) -> () } }
+-- What one has to hear in the open. HydraBonk, HydraRip and HydraPop need their own luck, vfx/GearStamp/film shows them.
+local HEARD = {
+	Centipede = "LongStop LongPuff LongRun LongLace LongWiggle LongShoes LongGiggle", SkyWhale = "WhaleAchoo WhalePop WhaleHic WhaleBubble",
+	WalkingVolcano = "PeakHeave PeakHic PeakSpew PeakSteam PeakDizzy PeakFall PeakSnore",
+} :: { [string]: string }
 return function(T: any)
 	for id, row in ALL do
 		for _, place in { "Desert", "Backrooms" } do
 			local it = T.stage(id, place)
 			local here, name = it.here, `{id} {place}`
-			local client, sounds = "src/run/client/", {}
+			local client, sounds, tripped, knocks = "src/run/client/", {}, {}, 0
 			for file, api in {
 				["Fx.luau"] = { Step = function() end, Roar = function() end, Chips = function() end },
 				["Ui.luau"] = { calm = function()
@@ -127,8 +132,13 @@ return function(T: any)
 				["Obey.luau"] = { look = function()
 					return { particles = 1 }
 				end },
-				["Sfx.luau"] = { at = function(_, sound)
+				["Sfx.luau"] = { at = function(_, sound, volume)
 					sounds[sound] = true
+					if sound == "LongTrip" then
+						table.insert(tripped, here.now)
+					elseif sound == "SurpriseCrash" and volume < 0.3 then
+						knocks += 1
+					end
 				end },
 				["Controllers/MoodController.luau"] = { Thump = function() end },
 			} do
@@ -151,8 +161,18 @@ return function(T: any)
 			end)
 			local Controller = here.load(client .. "Controllers/HugeController.luau")
 			Controller.Start()
+			local falls = id == "Centipede" and place == "Desert"
+			if falls then
+				here.stand(client .. "State.luau", { on = function() end, Notice = { OnClientEvent = here.signal() } })
+				here.workspace.ChildRemoved = here.signal()
+				here.load(client .. "Controllers/SurpriseController.luau").Start()
+			end
 			it.begin()
 			it.state:SetAttribute("EndsAt", 4000)
+			if falls then -- the pretend game does not say by itself that something was added
+				it.folder.ChildAdded, it.folder.ChildRemoved = here.signal(), here.signal()
+				here.workspace.ChildAdded:Fire(it.folder)
+			end
 			local modes, worst, frames = {}, 0, 0
 			local rig: any
 			local rigs = {} -- with all the smaller ones, such as vines
@@ -172,6 +192,9 @@ return function(T: any)
 				local mind = it.mind
 				modes[mind.mode] = true
 				row.lure(it, one, tick)
+				for _, item in if falls then it.folder:GetChildren() else {} do
+					it.folder.ChildAdded:Fire(item) -- it knows the ones it has
+				end
 				shown:Fire(0.1)
 				local at = root.Position
 				T.check(`{name}: whoever it has is at {at}`, at.X == at.X and math.abs(at.X) < 400 and at.Y > -150 and at.Y < 120)
@@ -206,6 +229,15 @@ return function(T: any)
 			table.sort(list)
 			local want = if place == "Desert" then row.open else row.halls
 			T.check(`{name}: it only did {table.concat(list, " ")}`, table.concat(list, " ") == want)
+			for _, sound in if place == "Desert" and HEARD[id] then string.split(HEARD[id], " ") else {} do
+				T.check(`{name}: nobody heard {sound}`, sounds[sound])
+			end
+			if falls then -- up to eight rings land at the same moment
+				T.check(`{name}: the fall is heard {#tripped} times, with {knocks} quiet knocks`, #tripped > 0 and knocks >= #tripped)
+				for i = 2, #tripped do
+					T.check(`{name}: two falls at {tripped[i]}`, tripped[i] - tripped[i - 1] > 5)
+				end
+			end
 		end
 	end
 end

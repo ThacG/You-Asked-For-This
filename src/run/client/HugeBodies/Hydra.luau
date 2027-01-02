@@ -94,7 +94,7 @@ function Hydra.draw(now: any, time: number, dt: number)
 		for _, name in rig.order do
 			HugeArt.hide(rig, name)
 		end
-		own.heads = nil
+		own.heads, own.rip, own.bubble = nil, nil, nil
 		HugeFxHydra.step(now, time, mode)
 		return
 	end
@@ -120,11 +120,18 @@ function Hydra.draw(now: any, time: number, dt: number)
 						own.busy[if n == 1 then zone else part] = { i = i, at = zone.Position + CFrame.Angles(0, now.yaw, 0) * V(if n == 1 then 4 else -4, 2, 0), from = time, lands = lands, stay = 1.2, pulls = true }
 					end
 				end
+				own.rip = { at = zone.Position + V(0, 6, 0), when = lands + HugeFxHydra.Rip }
 			elseif what == "Belly" and lands > own.belly then
 				own.belly = lands
 				Sfx.at(goal, "HydraShuffle", 0.7, 130, 0.9 + math.random() * 0.2, CHANNEL)
 			end
 		end
+	end
+	if own.rip and time >= own.rip.when then -- to me, to you, and it gives
+		if time < own.rip.when + 0.5 then
+			Sfx.at(own.rip.at, "HydraRip", 1, 240, 1, CHANNEL)
+		end
+		own.rip = nil
 	end
 	local asks = {}
 	for zone, one in own.busy do
@@ -135,6 +142,9 @@ function Hydra.draw(now: any, time: number, dt: number)
 			if time >= one.lands and not one.down then
 				one.down = true
 				thump(one.at, 0.5, 60)
+				if one.bonks then
+					Sfx.at(one.at + V(0, 4, 0), "HydraBonk", 1, 200, 1, CHANNEL)
+				end
 			end
 		end
 	end
@@ -142,6 +152,7 @@ function Hydra.draw(now: any, time: number, dt: number)
 		for _, other in own.busy do
 			if one.i < other.i and not one.pulls and not other.pulls and not one.bumps and (one.at - other.at).Magnitude < 4.5 and math.abs(one.lands - other.lands) < 0.6 then
 				one.bumps, other.bumps = true, true
+				one.bonks = true -- one sound for both
 				local mid, side = (one.at + other.at) / 2, CFrame.Angles(0, now.yaw, 0) * V(3.4 * scale, 0, 0)
 				one.at, other.at = mid - side, mid + side
 			end
@@ -243,8 +254,14 @@ function Hydra.draw(now: any, time: number, dt: number)
 		if i == 4 then
 			if sleepsBlue and not ask and not knot and not sulks then
 				local size = 0.5 + breath * 0.5
-				HugeArt.set(rig, "Bubble", frame * CFrame.new(V(1, 2.1, 8.8 + size) * scale))
+				local at = frame * CFrame.new(V(1, 2.1, 8.8 + size) * scale)
+				HugeArt.set(rig, "Bubble", at)
+				own.bubble = at.Position
 			else
+				if own.bubble then -- it was there a moment ago
+					Sfx.at(own.bubble, "HydraPop", 0.7, 90, 1, CHANNEL)
+					own.bubble = nil
+				end
 				HugeArt.hide(rig, "Bubble")
 			end
 		end
