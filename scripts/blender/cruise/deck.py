@@ -100,19 +100,19 @@ def boat():
         sweep([(s * 9, 1.2, 1.9), (s * 8.9, 1.2, 3.6)], .2, CRD, 5, caps=False)
         # the davit: a riveted beam that bends inwards over the boat
         X = s * 11.6
-        box((X, 3, .25), (2.0, 2.0, .5), CR, .08, seg=1)
+        box((X, 3, .25), (2.4, 2.4, .5), CR, .08, seg=1)
         for a in SIDES:
             for b in SIDES:
-                ico((X + a * .72, 3 + b * .72, .55), .15, QBD, 0)
+                ico((X + a * .95, 3 + b * .95, .55), .15, QBD, 0)
         path = [Vector((X, 3, .4)), Vector((X, 3, 2.4)), Vector((X, 3, 8.6)), Vector((X - s * .15, 2.75, 10.6)), Vector((X - s * .75, 2.1, 12.3)), Vector((X - s * 1.7, 1.1, 13.25)), Vector((X - s * 2.7, .1, 13.35))]
-        wid = [1.55, 1.05, .95, .95, .9, .85, .7]
+        wid = [1.9, 1.45, 1.35, 1.35, 1.28, 1.15, .95]
         sec = [(-.5, -.42), (.5, -.42), (.5, .42), (-.5, .42)]
         sweep(path, wid, CR, section=[(a * 1.02, b * 1.02) for a, b in sec], angle=25)
         for z in (2.6, 8.4):
-            box((X, 3, z), (1.35, 1.25, .36), CRL, .06, seg=1)
+            box((X, 3, z), (1.8, 1.6, .4), CRL, .06, seg=1)
         for z in (3.6, 4.8, 6, 7.2):
             for a in SIDES:
-                stud(X + a * .34, 3 - .42, z, .1, CRD, 5)
+                stud(X + a * .46, 3 - .585, z, .13, CRD, 5)
         T = path[-1]
         with at((T.x, T.y, T.z), (0, 0, 0)):
             with at((0, 0, 0), (90, 0, 0)):

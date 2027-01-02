@@ -10,8 +10,8 @@ tones.WANTED.update({name: (colour, like) for name, colour, like in [
     ("qrd", "A32428", "red"), ("qrdD", "701619", "darkred"), ("qrdL", "BE3934", "red"), ("qrdX", "4A1012", "darkred"),
     ("qgd", "CF9A3E", "brass"), ("qgdL", "EBC36A", "brass"), ("qgdD", "A07028", "crust"),
     ("qgn", "5A724A", "darkgreen"), ("qgnD", "3F5436", "darkgreen"), ("qgnL", "78915F", "green"), ("qgnX", "26382A", "darkgreen"),
-    ("qst", "8E8781", "steel"), ("qstD", "5C5652", "gunmetal"), ("qstL", "B8B1A8", "steel"), ("qsv", "A59C92", "steel"), ("qsvL", "C4BCB0", "steel"), ("qsvD", "7D756D", "steel"),
-    ("qcx", "F6DFB0", "cream"), ("qcxL", "FFF9EC", "white"), ("qcxD", "E2B76E", "tan"), ("qcxB", "DFE6E4", "glazeL"),
+    ("qst", "8E8781", "steel"), ("qstD", "5C5652", "gunmetal"), ("qstL", "B8B1A8", "steel"), ("qsv", "C2BCB4", "steel"), ("qsvL", "E0DAD0", "steel"), ("qsvD", "948C84", "steel"),
+    ("qcx", "F6DFB0", "cream"), ("qcxL", "FFF9EC", "white"), ("qcxD", "E2B76E", "tan"), ("qcxB", "DFE6E4", "glazeL"), ("qcxS", "F3ECDF", "cream"), ("qcxM", "FFF3DC", "cream"),
     ("qln", "F2EADB", "cream"), ("qlnD", "D3C7B2", "tan"), ("qlnL", "FDF8EE", "white"), ("qbk", "38332F", "charcoal"), ("qbkD", "24211F", "ink"), ("qbkL", "5A524B", "gunmetal"),
     ("qor", "DC6A2C", "orange"), ("qorD", "AC4B1D", "crust"), ("qorL", "EC8C48", "orange"), ("qgy", "9A958C", "steel"), ("qgyD", "6C6760", "gunmetal"),
     ("qlr", "8E4028", "leather"), ("qlrD", "62301F", "leather"), ("qlrB", "5C3626", "leather"), ("qlrX", "3E241A", "leather"), ("qlrL", "B06A42", "leatherL"),
@@ -37,5 +37,5 @@ tones.FINISHES.update({
     "qcrate": (F("rough_wood", 4.6, .92, (.55, .86), 0, .5, "DDB17C", .72, True), (.32, .05, 5, -1, None)),
     "qorange": (F("wood_peeling_paint_weathered", 5, .95, (.3, .6), 0, .6, "E9C29A", .4), (.24, .1, 5, -1, None)),
     "qmarble": (F("leather_white", 5, .96, (.14, .34), 0, .4, "A29A90", .2), (.2, .1, 5, -1, None)),
-    "qcrystal": (F("leather_white", 3, .99, (.05, .18), .1, 0, "", .05), None)})
+    "qcrystal": (F("white_plaster_02", 6, 1, (.04, .12), .05, .9, "FFFFFF", .02), (.16, .0, 5, -1, None))})
 tones.add()

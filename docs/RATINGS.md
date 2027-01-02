@@ -23,7 +23,7 @@ Everything in the game with its rating, worst first. Written by `scripts/quality
 | [Screens](#screens) | 38 | 8.7 | 38 | 0 | 0 |
 | [Effects](#effects) | 20 | 8.5 | 20 | 0 | 0 |
 | [Film](#film) | 1 | 8.0 | 1 | 0 | 0 |
-| [Sounds](#sounds) | 525 | 8.2 | 447 | 0 | 19 |
+| [Sounds](#sounds) | 525 | 8.2 | 447 | 0 | 18 |
 | [Music](#music) | 27 | 8.1 | 26 | 0 | 1 |
 | [Concept art](#concept-art) | 212 | 8.9 | 212 | 0 | 0 |
 
@@ -991,6 +991,7 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **7.7** | Gl Dry | Astra: add a granular crumb tick | Astra |
 | **7.7** | Long Run | Astra: separate individual shoe textures and reduce crunchy congestion | Astra |
 | **7.7** | Pen Cross | Astra: reduce fuzzy hiss and reveal paper grain | Astra |
+| **7.7** | Ship Chandelier | Astra: give the suspension a heavier metallic strain | Astra |
 | **7.7** | Statue Scrape | Astra: reduce mechanical resonance and add crumbling grit | Astra |
 | **7.7** | Whale Suck | Astra: add swirling suction and soften the menacing vocal edge | Astra |
 | **7.8** | Peak Spew | Astra: add explosive onset, thicker viscosity and heat | Astra |
@@ -1010,7 +1011,6 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **7.9** | St Peel | Astra: sustain elastic tension before a stronger suction release | Astra |
 | **–** | Closing Cruise | nobody has judged it yet | computer |
 | **–** | Room Cruise | nobody has judged it yet | computer |
-| **–** | Ship Chandelier | nobody has judged it yet | computer |
 | **–** | Ship Dome | nobody has judged it yet | computer |
 | **–** | Ship Dry | nobody has judged it yet | computer |
 | **–** | Ship Encore | nobody has judged it yet | computer |

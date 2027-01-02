@@ -23,6 +23,8 @@ def bridge():
             panel(x, 2.1, 5.2, 2.3, 0, CRD, .08, .2)
     plate([(-10, -2.5), (-9.5, -2.85), (9.5, -2.85), (10, -2.5), (10, 2.3), (9.7, 2.6), (-9.7, 2.6), (-10, 2.3)], .36, MHL, (0, 0, 3.64), b=.1, seg=1)
     sweep([(-9.6, -2.86, 3.72), (9.6, -2.86, 3.72)], .07, QB, 4)
+    for s in SIDES:                                                          # the feet of the two levers, which turn on them
+        box((s * 6, -1.6, 4.16), (1.7, 1.5, .32), QBD, .08, seg=1)
     # the console with its round mahogany hood
     hood = [(-4.4, 3.95), (4.4, 3.95)] + [(4.4, 7.3)] + [(x, 8.6 - .9 * (x / 4.1) ** 2) for x in (3.9, 2.8, 1.4, 0, -1.4, -2.8, -3.9)] + [(-4.4, 7.3)]
     xz(hood, 2.2, 3.2, CR, .1)
@@ -112,7 +114,6 @@ def wheel_in():
 
 def lever():
     """The telegraph: three brass discs side by side, each with its lever at another order."""
-    box((0, 0, .16), (1.7, 1.5, .32), QBD, .08, seg=1)
     with at((0, 0, 1.0), (0, 90, 0)):
         for i, x in enumerate((-.52, 0, .52)):
             lathe([(0, x - .2), (.78, x - .2), (.86, x - .14), (.86, x + .14), (.78, x + .2), (0, x + .2)], [QBD, QB, QBL, QB, QBD], n=16, angle=35)

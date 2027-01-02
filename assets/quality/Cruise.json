@@ -27,6 +27,21 @@
       "Flights are straight as the code has them, the sheet has curved arms; fine seam lines on the plinths up close"
      ],
      "stamp": "80420edd3989"
+    },
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 10.0,
+      "match": 9.1,
+      "detail": 9.3,
+      "surface": 9.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "The steps are straight where the sheet fans the lowest ones, and the landing does not bow forward"
+     ],
+     "stamp": "6a73133cc14c"
     }
    ]
   },
@@ -58,6 +73,21 @@
       "The glass is solid, not clear, and the hoop to stand on is not in the picture"
      ],
      "stamp": "ff303185a5bc"
+    },
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 10.0,
+      "match": 9.0,
+      "detail": 9.2,
+      "surface": 8.7,
+      "clean": 9.0
+     },
+     "faults": [
+      "The glass is solid, its shine comes from facets and from the light behind it"
+     ],
+     "stamp": "eb8c93219d3a"
     }
    ]
   },
@@ -147,6 +177,21 @@
       "Dull grey silver without mirror light in the bake"
      ],
      "stamp": "ded93e188603"
+    },
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 8.6,
+      "detail": 8.2,
+      "surface": 8.4,
+      "clean": 8.8
+     },
+     "faults": [
+      "Brighter silver now, but without mirror light in the bake"
+     ],
+     "stamp": "ded93e188603"
     }
    ]
   },
@@ -176,6 +221,21 @@
      },
      "faults": [
       "Dull grey silver without mirror light in the bake"
+     ],
+     "stamp": "93e22445edcc"
+    },
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.6,
+      "detail": 8.2,
+      "surface": 8.4,
+      "clean": 8.8
+     },
+     "faults": [
+      "Brighter silver now, but without mirror light in the bake"
      ],
      "stamp": "93e22445edcc"
     }
@@ -358,6 +418,21 @@
       "The davits are thin beside the long boat"
      ],
      "stamp": "f8a48db7d827"
+    },
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 8.8,
+      "detail": 8.8,
+      "surface": 8.6,
+      "clean": 8.7
+     },
+     "faults": [
+      "The boat is longer and lower than in the picture"
+     ],
+     "stamp": "f3b64358eeec"
     }
    ]
   },
@@ -921,6 +996,21 @@
       "Longer than in the picture, the back is plain"
      ],
      "stamp": "ebb7a53a45b9"
+    },
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 8.7,
+      "detail": 8.9,
+      "surface": 8.7,
+      "clean": 8.6
+     },
+     "faults": [
+      "Longer than in the picture, the back is plain"
+     ],
+     "stamp": "53dbf3b0524d"
     }
    ]
   },
@@ -981,6 +1071,21 @@
       "Knobs are wood and red instead of brass so that they can be told apart"
      ],
      "stamp": "713344cc70aa"
+    },
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.3,
+      "detail": 8.4,
+      "surface": 8.5,
+      "clean": 8.7
+     },
+     "faults": [
+      "Knobs are wood and red instead of brass so that they can be told apart"
+     ],
+     "stamp": "079bdaeea0be"
     }
    ]
   },
