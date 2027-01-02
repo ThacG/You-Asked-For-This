@@ -38,7 +38,7 @@ local OFFICE = { Ambient = Color3.fromRGB(104, 101, 68), OutdoorAmbient = Color3
 local DUSK = { Ambient = Color3.fromRGB(24, 23, 14), OutdoorAmbient = Color3.fromRGB(24, 23, 14), Brightness = 0, ClockTime = 14, FogColor = Color3.fromRGB(6, 6, 3), FogStart = 30, FogEnd = 170 } :: { [string]: any }
 -- Every other place has a light of its own. air: how bright it is where no lamp shines, haze: what the distance fades into, seen: how far you
 -- see. drone: what you hear all the time. dying: the same light once the power is gone.
-type Mood = { day: { [string]: any }, dusk: { [string]: any }, drone: string?, loud: number, sky: string?? }
+type Mood = { day: { [string]: any }, dusk: { [string]: any }, drone: string?, loud: number?, sky: string? }
 local function light(air: string, haze: string, start: number, seen: number): { [string]: any }
 	local color = Color3.fromHex(air)
 	return { Ambient = color, OutdoorAmbient = color, Brightness = 0, ClockTime = 14, FogColor = Color3.fromHex(haze), FogStart = start, FogEnd = seen }
