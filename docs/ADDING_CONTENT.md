@@ -26,6 +26,20 @@ For whoever adds a target, a monster, a problem or a place, person or agent. One
 - Names of characters and brands that belong to somebody else may be understood as a word (`meant` in Blanks), but they are never printed and never copied.
 - Test with `sh scripts/luau/test.sh`, then look at it in Studio beside a player.
 
+## Adding a house or anything to climb
+
+Monsters find their way by the solid boxes alone, so a house needs no list of its own. What the boxes have to keep to:
+
+- A door at least 5.8 studs wide and 7 high, with 8 studs of open ground before it. Narrower doors only let people in, and then the house is a safe place. Decide that, do not let it happen.
+- Stairs at least 2.5 studs wide, 5 for bigger monsters, at most 45 degrees, with 7 studs of room over the head. A ramp goes over the steps, or no step is higher than 1.4.
+- Floors meet the top of the stairs without a gap of more than 0.3 studs, and the opening is free of rails.
+- A model people walk into stands in `land.houses`, so that its whole ground floor is probed. Everything else needs a box that begins low enough to step on.
+- Nothing on a roof or upper floor may be needed for a task unless people get up there without a tool.
+- When it breaks, its folder gets the attribute `Broken`. Then nobody climbs it any more, see `Upstairs.fall`.
+- A monster that should not climb goes into `GROUNDED` in CreatureService, when its body would fit.
+
+Run `routes-<place>` and `upstairs`. Every line has to say reaches or waits. `pushes` means that something stands at a wall, `bites the air` that a hand went through a floor.
+
 ## Optional modules
 
 ServerScriptService.Extras may hold modules called `Talk`, `Run` and `Lobby`. They lie outside Git, [extras.py](../scripts/publish/extras.py) packs them, and the game builds, runs and passes its tests without them.
