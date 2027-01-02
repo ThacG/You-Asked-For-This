@@ -46,6 +46,7 @@ local function apply(player: Player, mine: Legs)
 		local speed = (RunConfig.Speed :: any)[now]
 		if player:GetAttribute("Carrying") and not player:GetAttribute("Light") then
 			speed = math.min(speed, RunConfig.Speed.Carry * (player:GetAttribute("PerkCarry") or 1)) -- Perk…: from the office shop, see Perks
+			speed = math.max(speed, math.min(RunConfig.Speed.Walk, speed * (player:GetAttribute("LootPace") or 1))) -- what rolls or got lighter, see LootLife
 		end
 		speed *= ProblemService.Legs(player) * (player:GetAttribute("Pace") or 1) -- Pace: from the target nearby, see TrickService
 		if player:GetAttribute("Frog") then
@@ -56,7 +57,7 @@ local function apply(player: Player, mine: Legs)
 		end
 		if player:GetAttribute("Surf") then -- the board does the work
 			speed = math.max(speed, RunConfig.Speed.Walk * player:GetAttribute("Surf"))
-		elseif player:GetAttribute("Wade") then
+		elseif player:GetAttribute("Wade") and not player:GetAttribute("LootWade") then
 			speed *= player:GetAttribute("Wade")
 		elseif player:GetAttribute("Sand") then -- the pyramid comes down, see PyramidService
 			speed *= player:GetAttribute("Sand")
@@ -84,6 +85,17 @@ local function apply(player: Player, mine: Legs)
 			humanoid.WalkSpeed = speed
 		end
 	end
+end
+
+-- How much breath is left, and some of it back, as a share of all of it.
+function GaitService.Energy(player: Player): number
+	return of(player).energy
+end
+
+function GaitService.Boost(player: Player, share: number)
+	local mine = of(player)
+	mine.energy = math.min(1, mine.energy + share)
+	mine.spent = mine.spent and mine.energy < RunConfig.Energy.Again
 end
 
 function GaitService.Ask(player: Player, want: any)

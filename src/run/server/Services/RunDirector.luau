@@ -44,6 +44,7 @@ local Records = require(ServerScriptService.Common.Records)
 local Run = require(script.Parent.Parent.Run)
 local RackService = require(script.Parent.RackService)
 local RunConfig = require(ReplicatedStorage.Run.RunConfig)
+local LootLifeService = require(script.Parent.LootLifeService)
 local ProblemService = require(script.Parent.ProblemService)
 local StateService = require(script.Parent.StateService)
 local StoryService = require(script.Parent.StoryService)
@@ -214,6 +215,7 @@ end
 local function down(player: Player)
 	Guard.run("DepthRemove", Depth.Remove, player, true)
 	Guard.run("GearDrop", GearService.Drop, player)
+	Guard.run("LootDrop", LootLifeService.Drop, player)
 	Tally.add(player, "Down", if ContractService.IsOpen() then 1 else 0)
 	local seen = ContractService.LastSeen(player.UserId)
 	Guard.run("CarryDown", CarryService.PutDown, player)
@@ -373,6 +375,7 @@ end
 function RunDirector.Depart(player: Player)
 	Depth.Remove(player, false)
 	Guard.run("GearDrop", GearService.Drop, player)
+	Guard.run("LootDrop", LootLifeService.Drop, player)
 	greeted[player] = nil
 	downUntil[player] = nil
 	CarryService.PutDown(player)
@@ -677,6 +680,7 @@ local function close(result: string)
 	local left = Guard.run("Left", CarryService.Left) or 0
 	Guard.run("DepthEnds", Depth.Finish, result == "won", crew(true), clock())
 	Guard.run("GearRest", GearService.Rest)
+	Guard.run("LootRest", LootLifeService.Unload)
 	for _, player in crew() do
 		Guard.run("Gather", gather, player, result == "wiped" and not current.shift)
 	end
@@ -1030,7 +1034,9 @@ local function onRequest(player: Player, action: any, first: any, second: any, t
 	if not allowed(player) or not mate or not mate.here or (run :: Run.Run).phase == "Ended" then
 		return
 	elseif action == "UseTool" and (run :: Run.Run).phase == "Contract" and ContractService.IsOpen() then
-		Depth.Use(player, first, second, third)
+		if not LootLifeService.Use(player, first, second) then
+			Depth.Use(player, first, second, third)
+		end
 	elseif action == "Pen" and (run :: Run.Run).phase == "Contract" then
 		if first == "Write" then
 			PenService.Write(player, second, third, run)

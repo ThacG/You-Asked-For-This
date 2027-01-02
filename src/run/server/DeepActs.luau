@@ -209,6 +209,11 @@ return function(tools: any): { [string]: any }
 		local x, z = toMap(root.Position)
 		local clock = workspace:GetServerTimeNow()
 
+		local extra = player:GetAttribute("LootAir") -- out of a safe, see LootLife
+		if extra then
+			player:SetAttribute("LootAir", nil)
+			one.air = math.min(Deep.Air, one.air + extra)
+		end
 		if not taken then
 			local full = filling(now, root.Position)
 			one.air = Deep.breathe(one.air, dt, full)
