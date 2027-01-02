@@ -516,6 +516,7 @@ function StorageService.Grab(player: Player, id: any): boolean
 		end
 	end
 	if ok and not StorageService.Weight(id) then -- all loot counts, also what is no treasure
+		Tally.add(player, "QNew", if item.first then 0 else 1)
 		item.first = item.first or player.UserId -- a best find is theirs, whoever carries it home
 		Tally.add(player, "Grab")
 	end

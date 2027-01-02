@@ -23,7 +23,7 @@ local CENTER, LEFT = Enum.TextXAlignment.Center, Enum.TextXAlignment.Left
 local WORDS = OfficeText.Memo
 local ACROSS, DOWN, SIDE = 5, 3, 72
 
-export type News = { xp: number, money: number, entries: { string }, items: { string }, awards: { string }, daily: { streak: number, money: number, xp: number }? } -- xp: what they had before
+export type News = { xp: number, money: number, entries: { string }, items: { string }, awards: { string }, quests: { string }?, daily: { streak: number, money: number, xp: number }? } -- xp: what they had before
 export type State = { name: string, xp: number, news: News, note: string? } -- note: written at the foot by hand. RichText
 export type View = { panel: Frame, show: (boolean) -> (), draw: (State) -> () }
 type Thing = { words: string, draw: (Instance) -> () }
@@ -59,6 +59,14 @@ local function sort(news: News): { Thing }
 		local item = Shop.get(id)
 		if item then
 			table.insert(list, { words = `{item.name}: {item.text}`, draw = function(parent)
+				Icons.goods(parent, item, MIDDLE, 54)
+			end })
+		end
+	end
+	for _, id in news.quests or {} do -- what it opened waits in the shop
+		local item = Shop.get(id)
+		if item then
+			table.insert(list, { words = WORDS.Quest:format(item.name), draw = function(parent)
 				Icons.goods(parent, item, MIDDLE, 54)
 			end })
 		end

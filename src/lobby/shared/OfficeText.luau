@@ -16,6 +16,7 @@ OfficeText.Reasons = {
 	Locked = "Not yet. A record is missing.",
 	Soon = "Coming soon.",
 	Level = "Not yet. Your level has to be higher.",
+	Quest = "Not yet. Its quest comes first.",
 	PassOnly = "Comes with a game pass.",
 	Earned = "Not for sale. This one has to be earned.",
 	Private = "They keep their numbers to themselves.",
@@ -132,6 +133,7 @@ OfficeText.Memo = {
 	Nothing = "Quiet day.\nThe plant is fine.",
 	Point = "Point at one to see what it is.", Tap = "Tap one to see what it is.",
 	Entry = "New in your index: %s",
+	Quest = "Quest done! The shop now sells you: %s",
 	Daily = "Contract of the day! Days in a row: %d",
 	More = "The rest is in your index and in the shop.",
 	Fine = "NICE!",
@@ -189,6 +191,7 @@ OfficeText.Stuff = {
 -- The two other pages of the inventory: what was bought, and the abilities.
 OfficeText.Kit = {
 	Items = "MY ITEMS", Skills = "ABILITIES", Things = "THINGS", Along = "COMES ALONG ON THE NEXT RUN", Slot = "SLOT %d", Empty = "EMPTY", Level = "LEVEL %d",
+	Quest = "QUEST", QuestFirst = "QUEST FIRST", OrQuest = "Or: %s",
 	Filters = { All = "ALL", Supplies = "FOR RUNS", Gear = "GEAR", Looks = "LOOKS" },
 	Grade = "GRADE %d", Again = "Full again in every contract.", Never = "Once in a run. Then it is gone until the next run.", Uses = "%d IN EACH CONTRACT", Once = "ONLY ONCE IN A RUN", Wait = "READY AFTER %d SECONDS",
 	None = "Nothing like that yet.\nThe staff shop has plenty.", Shop = "TO THE SHOP", Have = "YOU HAVE %d", OneEach = "One is used up each run.", Works = "ALWAYS ON", Out = "ALL USED UP",

@@ -34,7 +34,11 @@ return function(theatre: any, Shop: any, Gear: any, Ladder: any, Rules: any, Gia
 			for i, grade in row.grades do
 				local old = row.grades[i - 1]
 				assert(grade.price % 1 == 0 and grade.price > (if old then old.price else 0), row.id .. " price")
-				assert(grade.level >= 2 and grade.level <= Ladder.Most and grade.level > (if old then old.level else 0), row.id .. " level")
+				if row.rarity == "Legendary" or row.rarity == "Mythic" then
+					assert(grade.level == nil, row.id .. " has a level beside its quest")
+				else
+					assert(grade.level >= 2 and grade.level <= Ladder.Most and grade.level > (if old then old.level else 0), row.id .. " level")
+				end
 				assert(if row.kind == "Item" then grade.uses >= 1 else grade.wait >= 20, row.id .. " has no limit")
 				assert(not grade.run or row.rarity == "Mythic" or row.rarity == "Legendary", row.id .. " counts for a whole run without being that strong")
 				assert(not old or (grade.uses or 0) >= (old.uses or 0) and (grade.wait or 0) <= (old.wait or 0), row.id .. " gets worse")

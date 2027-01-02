@@ -577,6 +577,17 @@ local function report(current: Run.Run, result: string)
 	end
 end
 
+-- Everybody aboard but the one who plays the monster.
+local function workers(current: Run.Run): { number }
+	local list = {}
+	for _, id in Run.here(current) do
+		if not current.shift or current.shift.owner ~= id then
+			table.insert(list, id)
+		end
+	end
+	return list
+end
+
 -- The doors shut once, so nothing in here may keep the contract from being settled: whatever fails is left out.
 local function close(result: string)
 	local current = run :: Run.Run
@@ -599,6 +610,9 @@ local function close(result: string)
 		Tally.shut()
 		if not (free() and (current.sheet :: any).extra.idle) then -- idle: it is no work, so it counts for nobody
 			Tally.contract(here, Tally.plain(current.sheet), result == "won")
+			if result == "won" and not (current.sheet :: any).extra then -- neither the Extras nor the story
+				Tally.feats(workers(current), current.sheet)
+			end
 			local pair = PairService.Found()
 			for _, id in if pair then here else {} do
 				Tally.open(id, Index.strange(pair))
@@ -722,7 +736,7 @@ local function look(now: number)
 		end
 	end
 	if out then
-		Tally.watch(looks, dt)
+		Tally.watch(looks, dt, ContractService.Left(now))
 	end
 end
 
@@ -876,6 +890,9 @@ local function write(player: Player, raw: any)
 		if Run.write(current, id, words, clock()) then
 			Watcher.join(player, "FirstContractWritten")
 			WordService.Count(others)
+			for _ in words do
+				Tally.add(player, "QWord")
+			end
 		end
 	end
 end

@@ -9,6 +9,7 @@ local UserInputService = game:GetService("UserInputService")
 
 local Common = ReplicatedStorage:WaitForChild("Common")
 local Passes = require(Common:WaitForChild("Passes"))
+local Quests = require(Common:WaitForChild("Quests"))
 local Rows = require(Common:WaitForChild("Rows"))
 local Shop = require(Common:WaitForChild("Shop"))
 local OfficeText = require(ReplicatedStorage:WaitForChild("Lobby"):WaitForChild("OfficeText"))
@@ -133,7 +134,9 @@ function ShopView.new(gui: ScreenGui, act: Act): View
 		end
 		local why = Shop.refuse(now :: any, math.huge, id, Shop.has(now :: any, id))
 		if why == "Level" then
-			return OfficeText.Kit.Level:format(Shop.from(what, Shop.has(now :: any, id))), CUT.Grey
+			return OfficeText.Kit.Level:format(Shop.from(what, Shop.has(now :: any, id), now :: any)), CUT.Grey
+		elseif why == "Quest" then
+			return OfficeText.Kit.Quest, CUT.Lilac
 		elseif why == "Locked" then
 			return "LOCKED", CUT.Grey
 		end
@@ -216,7 +219,17 @@ function ShopView.new(gui: ScreenGui, act: Act): View
 		name.Text, text.Text, text.Size = what.name:upper(), what.text, UDim2.fromOffset(W - 8, 54)
 		local have, price = Shop.has(now :: any, what.id), Shop.next(now :: any, what.id)
 		local why = Shop.refuse(now :: any, now.cash, what.id, have)
-		if what.levels and #what.levels > 1 then
+		local quest = if (why == "Quest" or why == "Level") and have < 1 then what.quest else nil
+		if quest then -- how far they are with it, where the grades stand later
+			local did, need = Quests.progress(now.quests, what.id)
+			local groove = Kit.box(dots, 14, 0, W - 28, 18, CUT.White, 9)
+			groove.Name = "Quest"
+			make("UIStroke", { Color = CUT.Ink, Thickness = 2 }, groove)
+			if did > 0 then
+				Kit.box(groove, 0, 0, math.max(18, math.floor((W - 28) * did / need)), 18, CUT.Leaf, 9)
+			end
+			Kit.text(groove, Quests.text(now.quests, what.id), 0, 0, W - 28, 18, 14, CUT.Ink, CENTER, Kit.COMIC).ZIndex = 3
+		elseif what.levels and #what.levels > 1 then
 			for i = 1, #what.levels do
 				local dot = Kit.box(dots, W / 2 + (i - (#what.levels + 1) / 2) * 26 - 8, 1, 16, 16, if i <= have then CUT.Leaf else CUT.White, 8)
 				make("UIStroke", { Color = CUT.Ink, Thickness = 2 }, dot)
@@ -236,9 +249,9 @@ function ShopView.new(gui: ScreenGui, act: Act): View
 		elseif what.levels then
 			fact.Text = if price then `Next: {what.levels[have + 1]}` else `All of it: {what.levels[#what.levels]}`
 		end
-		fact.Text = fact.Text:upper()
+		fact.Text = if quest then (if why == "Level" then OfficeText.Kit.OrQuest:format(quest.ask) else quest.ask) else fact.Text:upper()
 		fact.TextSize = Kit.size(fact.Text, W - 8, 16, if #fact.Text > 24 then 2 else 1)
-		fact.TextColor3 = if why == "Locked" or why == "Level" then CUT.Red else CUT.Pine
+		fact.TextColor3 = if quest then CUT.Plum elseif why == "Locked" or why == "Level" then CUT.Red else CUT.Pine
 		local words, large = "", false
 		if why == "Soon" then
 			words = OfficeText.Soon
@@ -251,7 +264,9 @@ function ShopView.new(gui: ScreenGui, act: Act): View
 		elseif why == "Locked" then
 			words = "LOCKED"
 		elseif why == "Level" then
-			words = `FROM {OfficeText.Kit.Level:format(Shop.from(what, have))}`
+			words = `FROM {OfficeText.Kit.Level:format(Shop.from(what, have, now :: any))}`
+		elseif why == "Quest" then
+			words = OfficeText.Kit.QuestFirst
 		else
 			words, large = `BUY {Kit.money(price or 0)}`, true
 			if why == "Money" then
@@ -276,7 +291,8 @@ function ShopView.new(gui: ScreenGui, act: Act): View
 				card.strip.BackgroundColor3 = card.strip.ImageColor3
 				if card.veil then -- out of reach for now
 					local have = Shop.has(seen :: any, card.id)
-					card.veil.Visible = have < 1 and Shop.refuse(seen :: any, math.huge, card.id, have) == "Level"
+					local why = Shop.refuse(seen :: any, math.huge, card.id, have)
+					card.veil.Visible = have < 1 and (why == "Level" or why == "Quest")
 				end
 			end
 		end

@@ -67,7 +67,7 @@ function Perks.view(player: Player): { [string]: any }
 	local profile = if guest then guest.profile else Shop.fill(nil)
 	local passes = PassDesk.owned(player)
 	local coins = if guest then guest.coins else 0
-	return { cash = Profile.purse(profile, coins), earned = Profile.earned(profile, coins), owned = profile.owned, supplies = profile.supplies, kit = profile.kit, skills = profile.skills, equipped = Shop.worn(profile, passes), passes = passes, stats = profile.stats, credits = profile.credits, best = profile.best, daily = profile.daily, level = Shop.level(profile) }
+	return { cash = Profile.purse(profile, coins), earned = Profile.earned(profile, coins), owned = profile.owned, supplies = profile.supplies, kit = profile.kit, skills = profile.skills, equipped = Shop.worn(profile, passes), passes = passes, stats = profile.stats, credits = profile.credits, best = profile.best, daily = profile.daily, quests = profile.quests, level = Shop.level(profile) }
 end
 
 -- Their own way up: level, index, bonuses and what is new. See docs/plans/PROGRESSION.md.
@@ -604,6 +604,10 @@ local function arrive(player: Player)
 	local wish = if Vault.IsStandIn then workspace:GetAttribute("DevLevel") else nil
 	if type(wish) == "number" then
 		Profile.practice(player.UserId, wish)
+	end
+	local quests = if Vault.IsStandIn then workspace:GetAttribute("DevQuests") else nil -- such as "LunchBreak:2,Promotion:12"
+	for id, count in if type(quests) == "string" then string.gmatch(quests, "(%a+):(%d+)") else string.gmatch("", "x") do
+		Profile.practiceQuest(player.UserId, id, tonumber(count) :: number)
 	end
 	while guests[player] == guest do
 		local ok, account = pcall(Bank.read, player.UserId)
