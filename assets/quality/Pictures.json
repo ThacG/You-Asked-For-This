@@ -4154,5 +4154,22 @@
    "clean": 9.6
   },
   "stamp": "7ada7c71ea2c"
+ },
+ "Concept_Effect_GearLunch_A.png": {
+  "kind": "effect",
+  "by": "Claude Code",
+  "faults": [
+   "floor ring and standing dial both want to be the star, in the game the floor stays quieter"
+  ],
+  "on": "2027-01-02",
+  "marks": {
+   "recognise": 9.5,
+   "brief": 9.5,
+   "style": 9.5,
+   "design": 9.3,
+   "build": 8.6,
+   "clean": 9.2
+  },
+  "stamp": "c3cab8a93d64"
  }
 }
