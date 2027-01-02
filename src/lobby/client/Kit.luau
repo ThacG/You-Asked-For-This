@@ -36,23 +36,30 @@ function Kit.text(parent: Instance, words: string, x: number, y: number, w: numb
 	}, parent)
 end
 
--- A plate on a thick darker lip, with a dark outline.
-function Kit.plate(parent: Instance, x: number, y: number, w: number, h: number, color: Color3): Frame
-	local base = Kit.box(parent, x, y, w, h, color:Lerp(Color3.new(), 0.55), 10)
-	local top = Kit.box(base, 0, 0, w, h - 6, color, 10)
-	top.Name = "Face"
-	make("UIStroke", { Color = Kit.INK, Thickness = 2.5 }, base)
-	make("UIGradient", { Color = ColorSequence.new(Kit.WHITE, Color3.new(0.93, 0.93, 0.93)), Rotation = 90 }, top)
+Kit.NAVY, Kit.EDGE = hex("0A0D2B"), hex("FFFAF0") -- the outline and the cut edge of a sticker
+
+-- What lies under a sticker: a cream edge and a thick navy outline, a little thicker below.
+local function backing(parent: Instance, x: number, y: number, w: number, h: number): Frame
+	local base = Kit.box(parent, x, y, w, h, Kit.NAVY, 12)
+	make("UIStroke", { Color = Kit.EDGE, Thickness = 4.5 }, base)
+	local line = Kit.box(base, 0, 0, 0, 0, Kit.NAVY, 14)
+	line.Name, line.Position, line.Size = "Line", UDim2.fromOffset(-2.5, -2.5), UDim2.new(1, 5, 1, 5)
 	return base
 end
 
+-- A plate like a sticker.
+function Kit.plate(parent: Instance, x: number, y: number, w: number, h: number, color: Color3): Frame
+	local base = backing(parent, x, y, w, h)
+	Kit.box(base, 0, 0, w, h - 3, color, 12).Name = "Face"
+	return base
+end
+
+-- A button like a sticker. It is pushed down onto its own outline.
 function Kit.button(parent: Instance, words: string, x: number, y: number, w: number, h: number, color: Color3, ink: Color3, size: number, act: () -> ()): TextButton
-	local base = Kit.box(parent, x, y, w, h, color:Lerp(Color3.new(), 0.5), 12)
+	local base = backing(parent, x, y, w, h)
 	base.Name = if words == "" then "Button" else words
-	local face = make("TextButton", { Name = "Face", Size = UDim2.new(1, 0, 1, -6), BackgroundColor3 = color, Text = words, TextSize = size, TextColor3 = ink, FontFace = Kit.HEAVY, AutoButtonColor = true, TextTruncate = Enum.TextTruncate.AtEnd }, base)
+	local face = make("TextButton", { Name = "Face", Size = UDim2.new(1, 0, 1, -5), BackgroundColor3 = color, Text = words, TextSize = size, TextColor3 = ink, FontFace = Kit.COMIC, AutoButtonColor = true, TextTruncate = Enum.TextTruncate.AtEnd }, base)
 	make("UICorner", { CornerRadius = UDim.new(0, 12) }, face)
-	make("UIStroke", { Color = Kit.INK, Thickness = 2.5 }, base)
-	make("UIGradient", { Color = ColorSequence.new(Kit.WHITE, Color3.new(0.88, 0.88, 0.88)), Rotation = 90 }, face)
 	local function up()
 		face.Position = UDim2.new()
 	end

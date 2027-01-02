@@ -63,15 +63,6 @@ function Hardware.string(tag: Frame, cut: number)
 	end
 end
 
--- No longer seen. Old screens still ask for them.
-function Hardware.screw(parent: Instance, at: UDim2, size: number, turn: number, order: number?): Frame
-	local head = make("Frame", { Name = "Screw", Visible = false, AnchorPoint = Vector2.new(0.5, 0.5), Position = at, Size = UDim2.fromOffset(size, size), BackgroundColor3 = Hardware.STEEL_LIGHT, ZIndex = order or 4 }, parent)
-	round(head, size)
-	make("UIStroke", { Color = Hardware.INK, Thickness = 1 }, head)
-	make("Frame", { AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.new(1, -2, 0, 1.5), Rotation = turn, BackgroundColor3 = Hardware.INK, ZIndex = order or 4 }, head)
-	return head
-end
-
 -- An open hand, stencilled on the back of an empty slot. One colour without transparency, so its pieces do not show.
 function Hardware.hand(parent: Instance, at: UDim2, size: number, color: Color3): Frame
 	local hand = make("Frame", { Name = "Hand", AnchorPoint = Vector2.new(0.5, 0.5), Position = at, Size = UDim2.fromOffset(size, size), BackgroundTransparency = 1 }, parent)
@@ -85,41 +76,6 @@ function Hardware.hand(parent: Instance, at: UDim2, size: number, color: Color3)
 	end
 	part(0.24, 0.8, 0.13, 0.36, -38, 4)
 	return hand
-end
-
-export type Keycap = { base: Frame, press: (boolean) -> (), fill: (number) -> (), face: Frame }
-
--- A square key that stands out. fill draws a ring around it, clockwise from the top, from 0 to 1.
-function Hardware.keycap(parent: Instance, x: number, y: number, size: number, order: number): Keycap
-	local base = make("Frame", { Name = "Key", Position = UDim2.fromOffset(x, y), Size = UDim2.fromOffset(size, size), BackgroundTransparency = 1, ZIndex = order }, parent)
-	local track = make("Frame", { Name = "Track", Position = UDim2.fromOffset(-5, -5), Size = UDim2.new(1, 10, 1, 10), BackgroundColor3 = Hardware.STEEL, ZIndex = order, Visible = false }, base)
-	round(track, 12)
-	make("UIStroke", { Color = Hardware.INK, Thickness = 1.5 }, track)
-	local halves = {}
-	for side = 0, 1 do -- the right half first, then the left one
-		local window = make("Frame", { Position = UDim2.fromScale(if side == 0 then 0.5 else 0, 0), Size = UDim2.fromScale(0.5, 1), BackgroundTransparency = 1, ClipsDescendants = true, ZIndex = order + 1 }, track)
-		local ring = make("Frame", { Position = UDim2.fromScale(if side == 0 then -1 else 0, 0), Size = UDim2.fromScale(2, 1), BackgroundColor3 = Kit.YELLOW, ZIndex = order + 1 }, window)
-		round(ring, 12)
-		halves[side] = make("UIGradient", { Transparency = NumberSequence.new({ NumberSequenceKeypoint.new(0, 0), NumberSequenceKeypoint.new(0.499, 0), NumberSequenceKeypoint.new(0.5, 1), NumberSequenceKeypoint.new(1, 1) }), Rotation = side * 180 }, ring)
-	end
-	local body = make("Frame", { Name = "Body", Size = UDim2.fromScale(1, 1), BackgroundColor3 = Hardware.STEEL_DARK, ZIndex = order + 2 }, base)
-	round(body, 8)
-	make("UIStroke", { Color = Hardware.INK, Thickness = 2 }, body)
-	make("UIGradient", { Color = ColorSequence.new(Color3.new(1, 1, 1), Color3.new(0.55, 0.55, 0.55)), Rotation = 90 }, body)
-	local face = make("Frame", { Name = "Face", Position = UDim2.fromOffset(4, 2), Size = UDim2.new(1, -8, 1, -10), BackgroundColor3 = Hardware.STEEL, ZIndex = order + 3 }, base)
-	round(face, 6)
-	make("UIGradient", { Color = ColorSequence.new(Color3.new(1, 1, 1), Color3.new(0.72, 0.72, 0.72)), Rotation = 90 }, face)
-	local function fill(share: number)
-		track.Visible = share > 0
-		halves[0].Rotation = math.clamp(share * 360, 0, 180)
-		halves[1].Rotation = math.clamp(share * 360, 180, 360)
-	end
-	return {
-		base = base, face = face, fill = fill,
-		press = function(down: boolean)
-			face.Position = UDim2.fromOffset(4, if down then 5 else 2)
-		end,
-	}
 end
 
 -- Small pictures from round bars: x and y of the middle, width and height as shares of the size, turn, and how round the ends are.
@@ -177,11 +133,9 @@ function Hardware.steel(parent: Instance, x: number, y: number, w: number, h: nu
 	return body
 end
 
--- A dark window sunk into the steel, for numbers.
+-- A dark window for numbers.
 function Hardware.window(parent: Instance, x: number, y: number, w: number, h: number): Frame
-	local rim = Kit.box(parent, x, y, w, h, Hardware.STEEL_LIGHT, 9)
-	shade(rim, 0.5, 0.9)
-	return Kit.box(rim, 2.5, 2.5, w - 5, h - 5, Hardware.INK, 7)
+	return Kit.box(Kit.box(parent, x, y, w, h, Hardware.STEEL_DARK, 11), 2.5, 2.5, w - 5, h - 5, Hardware.INK, 9)
 end
 
 -- A sheet of company paper. torn is how many teeth the lower edge has. holes punches both sides.
@@ -227,14 +181,6 @@ function Hardware.clip(parent: Instance, x: number, y: number, w: number, color:
 	return all
 end
 
--- Two straps that hold a sign from above the screen.
-function Hardware.chains(parent: Instance, w: number, inset: number)
-	for _, x in { inset, w - inset } do
-		local strap = make("Frame", { Name = "Strap", AnchorPoint = Vector2.new(0.5, 1), Position = UDim2.fromOffset(x, 4), Size = UDim2.fromOffset(9, 90), BackgroundColor3 = Sticker.RED, ZIndex = 0 }, parent)
-		make("UIStroke", { Color = Hardware.INK, Thickness = 2 }, strap)
-	end
-end
-
 export type Lamp = { base: Frame, set: (Color3, string?) -> () }
 
 -- A signal lamp. Its icon says the same as its colour.
@@ -277,6 +223,23 @@ local GLASS = 0.5
 function Hardware.glass(item: GuiObject): UIStroke
 	item.BackgroundColor3, item.BackgroundTransparency = Hardware.INK, GLASS
 	return make("UIStroke", { Color = Sticker.EDGE, Thickness = 2, Transparency = 0.45, ApplyStrokeMode = Enum.ApplyStrokeMode.Border }, item)
+end
+
+-- The same pane as a plate, for numbers that stay on the screen during a contract.
+function Hardware.pane(parent: Instance, x: number, y: number, w: number, h: number, px: number?): (Frame, UIStroke)
+	local pane = Kit.box(parent, x, y, w, h, Hardware.INK, px or 12)
+	return pane, Hardware.glass(pane)
+end
+
+-- And as a button with words, for whoever plays with keys. It is moved and hidden by its parent, like Kit.button.
+function Hardware.key(parent: Instance, words: string, x: number, y: number, w: number, h: number, size: number, act: () -> ()): TextButton
+	local base = make("Frame", { Name = if words == "" then "Key" else words, Position = UDim2.fromOffset(x, y), Size = UDim2.fromOffset(w, h), BackgroundTransparency = 1 }, parent)
+	local face = make("TextButton", { Name = "Face", Size = UDim2.fromScale(1, 1), Text = words, TextSize = size, TextColor3 = Kit.WHITE, FontFace = Kit.COMIC, AutoButtonColor = true, TextTruncate = Enum.TextTruncate.AtEnd }, base)
+	round(face, 12)
+	Hardware.glass(face)
+	make("UIStroke", { Color = Hardware.INK, Thickness = 2.5, LineJoinMode = Enum.LineJoinMode.Round }, face) -- around the letters
+	face.Activated:Connect(act)
+	return face
 end
 
 -- A round button for thumbs. set puts a yellow ring around it.
@@ -473,35 +436,35 @@ function Hardware.bay(parent: Instance, name: string, size: number, act: () -> (
 	}
 end
 
--- An open crate with steel corners, worn edges, a label plate and a handle. After assets/previews/Concept_Storage_A.png. Returns the crate and its label.
+-- An open crate: one sticker in its colour with a darker inside, and a label on its upper edge. Returns the crate and its label.
 function Hardware.crate(parent: Instance, name: string, x: number, y: number, w: number, h: number, color: Color3): (Frame, TextLabel)
 	local all = make("Frame", { Name = name, Position = UDim2.fromOffset(x, y), Size = UDim2.fromOffset(w, h), BackgroundTransparency = 1 }, parent)
-	local wall = Kit.box(all, 0, 0, w, h, color, 10)
-	make("UIStroke", { Color = Hardware.INK, Thickness = 3 }, wall)
-	shade(wall, 1, 0.8)
-	local worn = Color3.fromHex("6E7378")
-	for i, chip in { { 0.24, 0, 26, 4 }, { 0.68, 0, 15, 3 }, { 0, 0.34, 4, 22 }, { 1, 0.62, 4, 30 }, { 0.78, 1, 34, 4 }, { 0.16, 1, 18, 3 }, { 1, 0.24, 3, 14 }, { 0, 0.7, 3, 16 } } do -- where the paint came off
-		local mark = make("Frame", { AnchorPoint = Vector2.new(chip[1], chip[2]), Position = UDim2.fromScale(chip[1], chip[2]), Size = UDim2.fromOffset(chip[3], chip[4]), BackgroundColor3 = if i % 3 == 0 then worn:Lerp(color, 0.35) else worn }, wall)
-		round(mark, 2)
-	end
-	local inside = Kit.box(all, 11, 11, w - 22, h - 22, color:Lerp(Hardware.INK, 0.17), 7)
-	make("UIStroke", { Color = color:Lerp(Hardware.INK, 0.5), Thickness = 2 }, inside)
-	for i, corner in { { 0, 0 }, { 1, 0 }, { 0, 1 }, { 1, 1 } } do
-		local plate = make("Frame", { AnchorPoint = Vector2.new(corner[1], corner[2]), Position = UDim2.new(corner[1], if corner[1] == 0 then -3 else 3, corner[2], if corner[2] == 0 then -3 else 3), Size = UDim2.fromOffset(25, 25), BackgroundColor3 = Hardware.STEEL }, all)
-		round(plate, 7)
-		shade(plate, 1, 0.72)
-		make("UIStroke", { Color = Hardware.INK, Thickness = 2 }, plate)
-		Hardware.screw(plate, UDim2.fromScale(0.5, 0.5), 10, i * 40, 2)
-	end
+	Sticker.plate(all, 0, 0, w, h, color, 14)
+	Kit.box(all, 10, 10, w - 20, h - 20, color:Lerp(Hardware.INK, 0.2), 9)
 	local wide = math.min(w - 44, 250)
-	local sign = Hardware.paper(all, w / 2 - wide / 2, -15, wide, 34)
-	sign.ZIndex = 4
-	for i, at in { 10, wide - 10 } do
-		Hardware.screw(sign, UDim2.fromOffset(at, 17), 8, i * 50, 5)
-	end
-	local label = Kit.text(sign, "", 16, 0, wide - 32, 34, if wide < 230 then 20 else 22, Hardware.INK, Enum.TextXAlignment.Center)
-	label.ZIndex = 5
+	local face = Sticker.plate(all, w / 2 - wide / 2, -14, wide, 32, PAPER, 10, 2, 2.5)
+	;(face.Parent :: Frame).ZIndex = 4
+	local label = Kit.text(face, "", 8, 0, wide - 16, 32, if wide < 230 then 20 else 22, Hardware.INK, Enum.TextXAlignment.Center, Kit.COMIC)
 	return all, label
+end
+
+-- A form in somebody's hands: one sheet of paper under a clip, x and y inside its frame. Returns the frame, which fits every screen, and the sheet.
+function Hardware.form(gui: ScreenGui, name: string, w: number, h: number, x: number, y: number, clip: Color3): (Frame, Frame)
+	local base = make("Frame", { Name = name, AnchorPoint = Vector2.new(0.5, 0), Size = UDim2.fromOffset(w, h), BackgroundTransparency = 1, Visible = false }, gui)
+	Kit.fit(gui, base)
+	local paper = Hardware.paper(base, x, y, w - x * 2, h - y * 2)
+	Hardware.clip(paper, w / 2 - x, 4, 92, clip)
+	return base, paper
+end
+
+-- A blank on a form, to write in. Returns it and its outline.
+function Hardware.blank(parent: Instance, name: string, x: number, y: number, w: number, h: number, size: number, ink: Color3, hint: string, hand: boolean?): (TextBox, UIStroke)
+	local field = make("TextBox", {
+		Name = name, Position = UDim2.fromOffset(x, y), Size = UDim2.fromOffset(w, h), BackgroundColor3 = Kit.WHITE, TextColor3 = ink, PlaceholderText = hint, PlaceholderColor3 = Color3.fromHex("8A8FB0"),
+		Text = "", TextSize = size, FontFace = if hand then Kit.HAND else Kit.COMIC, ClearTextOnFocus = false, TextTruncate = Enum.TextTruncate.AtEnd,
+	}, parent)
+	round(field, 10)
+	return field, make("UIStroke", { Color = ink, Thickness = 3, ApplyStrokeMode = Enum.ApplyStrokeMode.Border }, field)
 end
 
 return Hardware

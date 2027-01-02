@@ -25,6 +25,7 @@ local State = require(script.Parent.Parent:WaitForChild("State"))
 local Settings = require(game:GetService("ReplicatedStorage"):WaitForChild("Common"):WaitForChild("Settings"))
 local Sfx = require(script.Parent.Parent:WaitForChild("Sfx"))
 local SnowCover = require(script.Parent.Parent:WaitForChild("SnowCover"))
+local Sticker = require(script.Parent.Parent:WaitForChild("Sticker"))
 local Kit = require(script.Parent.Parent:WaitForChild("Kit"))
 local Still = require(script.Parent.Parent:WaitForChild("Still"))
 local Ui = require(script.Parent.Parent:WaitForChild("Ui"))
@@ -158,7 +159,8 @@ local function caption(animal: Animal, kind: string, far: number, echo: boolean?
 	local label = words
 	if not label then
 		local gui = Kit.gui("RunCaptions", 3)
-		label = Ui.make("TextLabel", { Name = "Caption", AnchorPoint = Vector2.new(0.5, 1), Position = UDim2.new(0.5, 0, 0.74, 0), Size = UDim2.fromOffset(340, 30), BackgroundColor3 = Kit.CHARCOAL, BackgroundTransparency = 0.25, TextColor3 = Kit.IVORY, FontFace = Kit.PLAIN, TextSize = 17 * Ui.text() }, gui) :: TextLabel
+		label = Ui.make("TextLabel", { Name = "Caption", AnchorPoint = Vector2.new(0.5, 1), Position = UDim2.new(0.5, 0, 0.74, 0), Size = UDim2.fromOffset(340, 30), BackgroundTransparency = 1, TextColor3 = Kit.WHITE, FontFace = Kit.PLAIN, TextSize = 17 * Ui.text() }, gui) :: TextLabel
+		Sticker.loud(label :: TextLabel)
 		words = label
 	end
 	local side = if math.abs(way.X) < -way.Z then "ahead" elseif math.abs(way.X) < way.Z then "behind you" elseif way.X > 0 then "to the right" else "to the left"

@@ -74,7 +74,7 @@ local function label(on: BasePart, face: Enum.NormalId, text: string, color: Col
 	local words = Instance.new("TextLabel")
 	words.Name, words.Size, words.BackgroundTransparency = "Words", UDim2.fromScale(1, 1), 1
 	words.Text, words.TextColor3, words.TextScaled = text, color, true
-	words.FontFace = Font.new("rbxasset://fonts/families/BuilderSans.json", Enum.FontWeight.ExtraBold)
+	words.FontFace = Font.new("rbxasset://fonts/families/LuckiestGuy.json") -- as on the screen
 	words.Parent, gui.Parent = gui, on
 	local inset = Instance.new("UIPadding")
 	inset.PaddingLeft, inset.PaddingRight, inset.PaddingTop, inset.PaddingBottom = UDim.new(0.06, 0), UDim.new(0.06, 0), UDim.new(0.08, 0), UDim.new(0.08, 0)

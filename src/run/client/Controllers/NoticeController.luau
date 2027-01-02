@@ -1,6 +1,6 @@
 --!strict
 -- The form of the notice of termination: who has to go? The kinds of monster that are on duty stand on it as buttons, and a name can be typed
--- as well. Paper and clip as on the contract form, after assets/previews/Concept_Paper_A.jpg, in the violet ink of the letter. The server
+-- as well. Paper and clip as on the contract form, in the violet ink of the letter. The server
 -- decides, see Gears/Termination. What happens then draws GearFxNotice.
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -19,7 +19,7 @@ local NoticeController = {}
 
 local make, text, button = Ui.make, Kit.text, Kit.button
 local CLICK = "rbxasset://sounds/volume_slider.ogg" -- comes with Roblox
-local VIOLET, RED = Color3.fromHex("4B17B8"), Color3.fromHex("A62222")
+local VIOLET, LILAC, RED = Color3.fromHex("4B17B8"), Color3.fromHex("DCCFFF"), Color3.fromHex("A62222")
 local MOST, LONGEST = 6, 64 -- names as buttons, and letters the server reads
 
 local gui: ScreenGui, form: Frame
@@ -51,8 +51,9 @@ end
 local function mark()
 	local kind = meant(field.Text)
 	for _, one in choices do
-		one.ring.Transparency = if one.kind and one.kind == kind then 0 else 0.75
-		one.ring.Thickness = if one.kind and one.kind == kind then 3.5 else 2
+		local on = one.kind ~= nil and one.kind == kind
+		one.ring.Color, one.ring.Thickness = if on then VIOLET else Hardware.INK, if on then 4.5 else 2.5
+		one.press.BackgroundColor3 = if on then LILAC else Kit.WHITE
 	end
 end
 
@@ -87,16 +88,8 @@ local function sign()
 end
 
 local function build()
-	form = make("Frame", { Name = "NoticeForm", AnchorPoint = Vector2.new(0.5, 0), Size = UDim2.fromOffset(620, 300), BackgroundTransparency = 1, Visible = false }, gui)
-	Kit.fit(gui, form)
-	local plate = make("Frame", { Size = UDim2.fromScale(1, 1), BackgroundColor3 = Color3.fromHex("231F38") }, form)
-	make("UICorner", { CornerRadius = UDim.new(0, 12) }, plate)
-	make("UIStroke", { Color = Hardware.INK, Thickness = 3 }, plate)
-	for i, copy in { "B9E4DC", "F3BFC6", "F5DC8A" } do -- the carbon copies
-		make("Frame", { Position = UDim2.fromOffset(28 - i * 3, 15 - i), Size = UDim2.new(1, -36, 1, -24), Rotation = 2.1 - i * 0.55, BackgroundColor3 = Color3.fromHex(copy), BorderSizePixel = 0 }, form)
-	end
-	local back = Hardware.paper(form, 12, 8, 588, 279)
-	Hardware.clip(back, 296, 4, 92, Kit.SLATE)
+	local back: Frame
+	form, back = Hardware.form(gui, "NoticeForm", 620, 300, 12, 8, VIOLET)
 	text(back, "NOTICE OF TERMINATION", 16, 9, 232, 28, 19, VIOLET).ZIndex = 4
 	timer = text(back, "", 480, 4, 92, 32, 27, Hardware.INK, Enum.TextXAlignment.Right)
 	timer.ZIndex = 4
@@ -106,8 +99,8 @@ local function build()
 			Name = `Kind{i}`, Position = UDim2.fromOffset(16 + ((i - 1) % 3) * 188, 66 + math.floor((i - 1) / 3) * 52), Size = UDim2.fromOffset(180, 46), BackgroundColor3 = Kit.WHITE,
 			TextColor3 = Hardware.INK, TextSize = 19, FontFace = Kit.HEAVY, TextTruncate = Enum.TextTruncate.AtEnd, ZIndex = 5,
 		}, back)
-		make("UICorner", { CornerRadius = UDim.new(0, 6) }, press)
-		local ring = make("UIStroke", { Color = VIOLET, Thickness = 2, Transparency = 0.75, ApplyStrokeMode = Enum.ApplyStrokeMode.Border }, press)
+		make("UICorner", { CornerRadius = UDim.new(0, 12) }, press)
+		local ring = make("UIStroke", { Color = Hardware.INK, Thickness = 2.5, ApplyStrokeMode = Enum.ApplyStrokeMode.Border }, press)
 		local one: Choice = { press = press, ring = ring, kind = nil }
 		choices[i] = one
 		press.Activated:Connect(function()
@@ -118,12 +111,8 @@ local function build()
 			end
 		end)
 	end
-	field = make("TextBox", {
-		Name = "Name", Position = UDim2.fromOffset(16, 174), Size = UDim2.fromOffset(556, 46), BackgroundColor3 = Kit.WHITE, TextColor3 = VIOLET, PlaceholderText = "or write the name here", PlaceholderColor3 = Kit.SLATE:Lerp(Kit.WHITE, 0.3),
-		Text = "", TextSize = 25, FontFace = Kit.HAND, ClearTextOnFocus = false, TextTruncate = Enum.TextTruncate.AtEnd, ZIndex = 5,
-	}, back)
-	make("UICorner", { CornerRadius = UDim.new(0, 4) }, field)
-	make("UIStroke", { Color = VIOLET, Thickness = 2.5, ApplyStrokeMode = Enum.ApplyStrokeMode.Border }, field)
+	field = Hardware.blank(back, "Name", 16, 174, 556, 46, 25, VIOLET, "or write the name here", true)
+	field.ZIndex = 5
 	field:GetPropertyChangedSignal("Text"):Connect(function()
 		if #field.Text > LONGEST then
 			field.Text = field.Text:sub(1, LONGEST)

@@ -233,8 +233,8 @@ end
 local function alarms(holder: Frame, count: number): { any }
 	local wide = 86 + count * 24
 	holder.Size = UDim2.fromOffset(wide, 26)
-	local plate = Hardware.steel(holder, 0, 0, wide, 26, 8, true)
-	Kit.text(plate, "TROUBLE", 11, 0, 66, 26, 13, Kit.IVORY, nil, Kit.BOLD).ZIndex = 4
+	local plate = Hardware.pane(holder, 0, 0, wide, 26, 13)
+	Kit.text(plate, "TROUBLE", 12, 0, 66, 26, 14, Kit.IVORY).ZIndex = 4
 	local lamps = {}
 	for i = 1, count do
 		lamps[i] = Hardware.lamp(plate, UDim2.new(0, 72 + i * 24 - 10, 0.5, 0), 18)
@@ -322,9 +322,9 @@ function Controller.Attach(gui: ScreenGui)
 				continue
 			end
 			local y = 28 + (i - 1) * ROW
-			local tick = Kit.box(paper, 11, y + 4, 15, 15, Hardware.INK, 3)
+			local tick = Kit.box(paper, 11, y + 4, 15, 15, Hardware.INK, 5)
 			tick.ZIndex = 4
-			local inner = Kit.box(tick, 1.5, 1.5, 12, 12, if good then Kit.MINT elseif job.failed then Kit.RED else Kit.WHITE, 2)
+			local inner = Kit.box(tick, 1.5, 1.5, 12, 12, if good then Kit.MINT elseif job.failed then Kit.RED else Kit.WHITE, 4)
 			inner.ZIndex = 5
 			if good or job.failed then
 				Hardware.icon(inner, if good then "Tick" else "Cross", UDim2.fromScale(0.5, 0.5), 10, if good then Hardware.INK else Kit.WHITE)
@@ -336,7 +336,7 @@ function Controller.Attach(gui: ScreenGui)
 				Kit.text(paper, `{job.have}/{job.need}`, WIDE - 42, y, 32, ROW, 14, Hardware.INK, Enum.TextXAlignment.Right, Kit.BOLD).ZIndex = 5
 			end
 		end
-		Kit.text(paper, "SMALL PRINT", 38, 9, 90, 18, 13, Kit.SLATE, nil, Kit.BOLD).ZIndex = 5
+		Kit.text(paper, "SMALL PRINT", 12, 9, 110, 18, 15, Hardware.INK).ZIndex = 5
 		Kit.text(paper, if folded then `{done}/{#jobs} +` else `{done}/{#jobs}`, WIDE - 62, 9, 52, 18, 13, Kit.SLATE, Enum.TextXAlignment.Right, Kit.BOLD).ZIndex = 5
 	end
 	State.on({ "SmallPrint", "Phase" }, Controller.Draw)

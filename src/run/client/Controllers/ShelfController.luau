@@ -162,20 +162,15 @@ function ShelfController.Start()
 	end)
 	;(storeAll.Parent :: Frame).ZIndex = 3
 
-	-- The plate with both arrows between the crates
-	local plate = Hardware.steel(panel, 279, 112, 58, 116, 9)
-	plate.ZIndex = 2
-	local badge = Ui.make("Frame", { Name = "Swap", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(308, 170), Size = UDim2.fromOffset(64, 64), BackgroundColor3 = Hardware.STEEL_DARK, ZIndex = 4 }, panel)
+	-- Both arrows between the crates
+	local badge = Ui.make("Frame", { Name = "Swap", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromOffset(308, 170), Size = UDim2.fromOffset(64, 64), BackgroundColor3 = Hardware.INK, ZIndex = 4 }, panel)
 	Ui.make("UICorner", { CornerRadius = UDim.new(0.5, 0) }, badge)
-	Ui.make("UIStroke", { Color = Hardware.INK, Thickness = 3 }, badge)
+	Ui.make("UIStroke", { Color = Kit.EDGE, Thickness = 2.5 }, badge)
 	Hardware.icon(badge, "Go", UDim2.fromScale(0.5, 0.33), 30, Kit.YELLOW)
 	Hardware.icon(badge, "Go", UDim2.fromScale(0.5, 0.67), 30, Kit.YELLOW).Rotation = 180
 
 	local note = Hardware.paper(panel, WIDE / 2 - 270, HIGH - 30, 540, 27)
 	note.ZIndex = 5
-	for i, x in { 12, 528 } do
-		Hardware.screw(note, UDim2.fromOffset(x, 13), 8, i * 40, 5)
-	end
 	hint = Kit.text(note, "", 22, 0, 496, 27, 16, Hardware.INK, Enum.TextXAlignment.Center, Kit.BOLD)
 	hint.ZIndex, hint.RichText = 5, true
 	local close = Hardware.round(panel, "Close", "Cross", 58, function()

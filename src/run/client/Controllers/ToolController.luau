@@ -198,9 +198,9 @@ function Controller.Draw()
 end
 
 local function buildDial(gui: ScreenGui)
-	dial = Ui.make("Frame", { Name = "Detector", AnchorPoint = Vector2.new(1, 0.5), Position = UDim2.new(1, -12, 0.55, 0), Size = UDim2.fromOffset(116, 78), BackgroundColor3 = Kit.CHARCOAL, Visible = false, ClipsDescendants = true }, gui)
-	Ui.make("UICorner", { CornerRadius = UDim.new(0, 10) }, dial)
-	Ui.make("UIStroke", { Color = Kit.IVORY, Thickness = 2.5 }, dial)
+	dial = Ui.make("Frame", { Name = "Detector", AnchorPoint = Vector2.new(1, 0.5), Position = UDim2.new(1, -12, 0.55, 0), Size = UDim2.fromOffset(116, 78), Visible = false, ClipsDescendants = true }, gui)
+	Ui.make("UICorner", { CornerRadius = UDim.new(0, 14) }, dial)
+	Hardware.glass(dial)
 	for i, colour in { Kit.BLUE, Kit.YELLOW, Kit.MINT } do
 		Kit.box(dial, 10 + (i - 1) * 33, 8, 30, 6, colour, 3)
 	end
@@ -280,7 +280,7 @@ end
 
 function Controller.Attach(gui: ScreenGui)
 	local function key(words: string, y: number, act: () -> ()): TextButton
-		local button = Kit.button(gui, words, 0, 0, 124, 52, Kit.YELLOW, Kit.CHARCOAL, 16, act)
+		local button = Hardware.key(gui, words, 0, 0, 124, 52, 16, act)
 		local base = button.Parent :: Frame
 		base.AnchorPoint, base.Position, base.Visible = Vector2.new(1, 0.5), UDim2.new(1, -12, 0.55, y), false
 		return button

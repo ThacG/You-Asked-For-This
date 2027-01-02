@@ -1,5 +1,5 @@
 --!strict
--- What a driver sees: a steel dashboard over the pockets with flip digits for the speed, a gauge, the steering, the gear and the fuel, and the
+-- What a driver sees: a see-through pane over the pockets with the speed, a gauge, the steering, the gear and the fuel, and the
 -- keys for horn and exit. Phones get pedals where SPRINT and SNEAK are otherwise, which nobody needs in a seat, and two steering buttons
 -- where the walking stick is. Passengers only read how to get off. Only looks and buttons, VehicleController does the driving.
 local UserInputService = game:GetService("UserInputService")
@@ -10,6 +10,7 @@ local Common = ReplicatedStorage:WaitForChild("Common")
 local Hardware = require(Client:WaitForChild("Hardware"))
 local Keys = require(Common:WaitForChild("Client"):WaitForChild("Keys"))
 local Kit = require(Client:WaitForChild("Kit"))
+local Sticker = require(Client:WaitForChild("Sticker"))
 local Thumbs = require(Client:WaitForChild("Thumbs"))
 local TutorialText = require(Common:WaitForChild("TutorialText"))
 local Ui = require(Client:WaitForChild("Ui"))
@@ -23,7 +24,7 @@ local WIDE, HIGH = 452, 72
 local OVER = 108 -- design pixels from the lower edge, which is where the pockets are
 local BARS, GAP = 12, 13
 local CENTER = Enum.TextXAlignment.Center
-local DARK = Color3.fromHex("2A3138")
+local UNLIT = Hardware.STEEL_DARK
 
 local gui: ScreenGui
 local dash: Frame, note: Frame
@@ -50,46 +51,35 @@ local function group(id: string, w: number, h: number): Frame
 	return item
 end
 
-local function card(parent: Instance, x: number, y: number, w: number, h: number, size: number): TextLabel -- a flip card
-	local base = Kit.box(parent, x, y, w, h, Hardware.STEEL_DARK, 4)
-	Ui.make("UIStroke", { Color = Hardware.INK, Thickness = 1.5 }, base)
-	Ui.make("UIGradient", { Color = ColorSequence.new(Color3.new(1, 1, 1), Color3.new(0.68, 0.68, 0.68)), Rotation = 90 }, base)
-	local label = Kit.text(base, "", 0, 0, w, h, size, Kit.YELLOW, CENTER)
-	Kit.box(base, 0, h / 2 - 1, w, 1, Hardware.INK).ZIndex = 3
-	return label
-end
-
 local function build()
 	dash = group("Dashboard", WIDE, HIGH)
-	local plate = Hardware.steel(dash, 0, 0, WIDE, HIGH, 10)
-	local window = Hardware.window(plate, 18, 8, 68, 54)
-	for i = 1, 2 do
-		digits[i] = card(window, 2 + (i - 1) * 30, 3, 28, 42, 38)
+	local plate = Hardware.pane(dash, 0, 0, WIDE, HIGH, 16)
+	for i = 1, 2 do -- a place of its own for each digit, so that nothing wobbles
+		digits[i] = Sticker.loud(Kit.text(plate, "", 12 + (i - 1) * 32, 6, 34, 60, 48, Sticker.SUN, CENTER))
 	end
-	gear = card(plate, 94, 10, 30, 32, 24)
-	Kit.text(plate, "GEAR", 89, 45, 40, 16, 13, Kit.IVORY, CENTER, Kit.BOLD)
+	gear = Kit.text(plate, "", 88, 9, 40, 34, 28, Sticker.SUN, CENTER)
+	Kit.text(plate, "GEAR", 88, 46, 40, 16, 13, Kit.WHITE, CENTER)
 
-	local well = Hardware.window(plate, 132, 8, BARS * GAP + 11, 22)
 	for i = 1, BARS do
-		bars[i] = Kit.box(well, 3 + (i - 1) * GAP, 3, GAP - 3, 10, DARK, 2)
+		bars[i] = Kit.box(plate, 136 + (i - 1) * GAP, 11, GAP - 3, 14, UNLIT, 3)
 	end
 	-- The steering: a groove with a notch in the middle
-	local groove = Kit.box(plate, 134, 37, BARS * GAP + 7, 8, Hardware.INK, 4)
-	Kit.box(groove, (BARS * GAP + 7) / 2 - 1, -2, 2, 12, Kit.IVORY)
-	needle = Ui.make("Frame", { Name = "Wheel", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromOffset(16, 14), BackgroundColor3 = Kit.BLUE, ZIndex = 3 }, groove)
-	Ui.make("UICorner", { CornerRadius = UDim.new(0, 4) }, needle)
-	Ui.make("UIStroke", { Color = Hardware.INK, Thickness = 1.5 }, needle)
+	local groove = Kit.box(plate, 134, 36, BARS * GAP + 1, 6, Hardware.INK, 3)
+	Kit.box(groove, (BARS * GAP + 1) / 2 - 1, -2, 2, 10, Kit.WHITE)
+	needle = Ui.make("Frame", { Name = "Wheel", AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromOffset(16, 14), BackgroundColor3 = Sticker.SKY, ZIndex = 3 }, groove)
+	Ui.make("UICorner", { CornerRadius = UDim.new(0, 7) }, needle)
+	Ui.make("UIStroke", { Color = Hardware.INK, Thickness = 2 }, needle)
 	-- The last line: what this is, or how much is in the tank
-	name = Kit.text(plate, "", 132, 49, BARS * GAP + 11, 17, 15, Kit.IVORY, CENTER, Kit.BOLD)
-	tank = Ui.make("Frame", { Name = "Tank", Position = UDim2.fromOffset(132, 49), Size = UDim2.fromOffset(BARS * GAP + 11, 17), BackgroundTransparency = 1 }, plate)
-	Kit.text(tank, "FUEL", 0, 0, 44, 17, 15, Kit.IVORY, nil, Kit.BOLD)
-	lights = Kit.box(tank, 46, 4, BARS * GAP - 35, 9, Hardware.INK, 4)
-	level = Kit.box(lights, 1, 1, 10, 7, Kit.MINT, 3)
+	name = Kit.text(plate, "", 132, 49, BARS * GAP + 5, 17, 15, Kit.WHITE, CENTER)
+	tank = Ui.make("Frame", { Name = "Tank", Position = UDim2.fromOffset(136, 49), Size = UDim2.fromOffset(BARS * GAP, 17), BackgroundTransparency = 1 }, plate)
+	Kit.text(tank, "FUEL", 0, 0, 40, 17, 15, Kit.WHITE)
+	lights = Kit.box(tank, 42, 4, BARS * GAP - 45, 9, Hardware.INK, 5)
+	level = Kit.box(lights, 1, 1, 10, 7, Kit.MINT, 4)
 
-	hornKey = Kit.button(plate, "HORN", 308, 7, 62, 58, Kit.YELLOW, Hardware.INK, 15, function()
+	hornKey = Hardware.key(plate, "HORN", 308, 7, 62, 58, 15, function()
 		press("Horn")
 	end)
-	exitKey = Kit.button(plate, "EXIT", 376, 7, 62, 58, Kit.IVORY, Hardware.INK, 15, function()
+	exitKey = Hardware.key(plate, "EXIT", 376, 7, 62, 58, 15, function()
 		press("Exit")
 	end)
 	for _, key in { hornKey, exitKey } do
@@ -97,8 +87,7 @@ local function build()
 	end
 
 	note = group("PassengerNote", 220, 46)
-	local small = Hardware.steel(note, 0, 0, 220, 46, 10, true)
-	leaveKey = Kit.button(small, "", 5, 4, 210, 40, Kit.IVORY, Hardware.INK, 17, function()
+	leaveKey = Hardware.key(note, "", 5, 4, 210, 40, 17, function()
 		press("Exit")
 	end)
 	leaveKey.Selectable = false
@@ -203,13 +192,13 @@ function DriveView.Draw(speed: number, top: number, wheel: number, fuel: number?
 	if lit ~= shown.lit then
 		shown.lit = lit
 		for i, bar in bars do
-			bar.BackgroundColor3 = if i > lit then DARK elseif i > BARS * 0.75 then Kit.YELLOW else Kit.MINT
+			bar.BackgroundColor3 = if i > lit then UNLIT elseif i > BARS * 0.75 then Kit.YELLOW else Kit.MINT
 		end
 	end
 	local now = if speed < -0.3 then "R" elseif speed > 0.3 then "D" else "N"
 	if now ~= shown.gear then
 		shown.gear = now
-		gear.Text, gear.TextColor3 = now, if now == "R" then Kit.IVORY else Kit.YELLOW
+		gear.Text, gear.TextColor3 = now, if now == "R" then Kit.WHITE else Sticker.SUN
 	end
 	needle.Position = UDim2.fromScale(0.5 + math.clamp(wheel, -1, 1) * 0.44, 0.5)
 	local left = if fuel then math.clamp(fuel, 0, 1) else -1

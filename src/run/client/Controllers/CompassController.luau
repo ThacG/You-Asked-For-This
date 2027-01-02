@@ -38,9 +38,8 @@ local function build(gui: ScreenGui)
 	board = Ui.make("Frame", { Name = "Compass", AnchorPoint = Vector2.new(0.5, 0), Size = UDim2.fromOffset(WIDE, HIGH), BackgroundTransparency = 1, Visible = false }, gui)
 	Kit.fit(gui, board)
 	board:AddTag("HudBoard")
-	local back = Hardware.steel(board, 0, 0, WIDE, HIGH, 8, true)
-	glass = Hardware.window(back, 6, 3, LONG + 6, ROW + 6)
-	glass.ClipsDescendants = true
+	Hardware.pane(board, 0, 2, WIDE, HIGH - 4, 15)
+	glass = Ui.make("Frame", { Name = "Glass", Position = UDim2.fromOffset(9, 6), Size = UDim2.fromOffset(LONG, ROW), BackgroundTransparency = 1, ClipsDescendants = true }, board)
 	-- One long tape with the directions. Only its place changes when somebody turns.
 	local degree = LONG / 2 / Compass.View
 	tape = Ui.make("Frame", { Name = "Tape", Size = UDim2.fromOffset(540 * degree, ROW), BackgroundTransparency = 1 }, glass)
@@ -48,9 +47,9 @@ local function build(gui: ScreenGui)
 		local name = Compass.Names[angle % 360]
 		local x = (angle + 90) * degree
 		if name then
-			table.insert(letters, { words = Kit.text(tape, name, x - 10, 0, 20, ROW, 14, Hardware.STEEL_LIGHT, Enum.TextXAlignment.Center), x = x })
+			table.insert(letters, { words = Kit.text(tape, name, x - 10, 0, 20, ROW, 14, Kit.WHITE, Enum.TextXAlignment.Center), x = x })
 		else
-			Kit.box(tape, x - 1, ROW - (if angle % 45 == 0 then 10 else 6), 2, if angle % 45 == 0 then 10 else 6, Hardware.STEEL)
+			Kit.box(tape, x - 1, ROW - (if angle % 45 == 0 then 10 else 6), 2, if angle % 45 == 0 then 10 else 6, Kit.EDGE).BackgroundTransparency = 0.5
 		end
 	end
 	band = Kit.box(glass, 0, 0, 10, ROW, Kit.YELLOW)
@@ -83,7 +82,7 @@ local function mark(key: string, kind: "Lamp" | "Gem"): Mark
 	end
 	local words = Kit.text(base, "", 0, 0, 44, ROW, 13, Kit.IVORY, nil, Kit.BOLD)
 	words.ZIndex, words.TextTruncate = 5, Enum.TextTruncate.None
-	Ui.make("UIStroke", { Color = Hardware.INK, Thickness = 1.5 }, words)
+	Ui.make("UIStroke", { Color = Hardware.INK, Thickness = 2 }, words)
 	local function arrow(name: string): Frame
 		local icon = Hardware.icon(base, name, UDim2.new(), ARROW, Kit.IVORY)
 		icon.Visible = false

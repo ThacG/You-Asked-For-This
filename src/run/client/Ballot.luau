@@ -12,6 +12,7 @@ local Hardware = require(script.Parent:WaitForChild("Hardware"))
 local Icons = require(script.Parent:WaitForChild("Icons"))
 local Kit = require(script.Parent:WaitForChild("Kit"))
 local State = require(script.Parent:WaitForChild("State"))
+local Sticker = require(script.Parent:WaitForChild("Sticker"))
 local Ui = require(script.Parent:WaitForChild("Ui"))
 local Sfx = require(script.Parent:WaitForChild("Sfx"))
 local Ballot = {}
@@ -140,17 +141,9 @@ local function build()
 		machine:ClearAllChildren()
 		local steel = Hardware.steel(machine, 3, 3, w - 6, 56, 12)
 		local across = if tall then 380 else 400
-		local plate = Kit.box(steel, (w - 6 - across) / 2, 7, across, 42, Hardware.STEEL_DARK, 8)
-		make("UIStroke", { Color = Hardware.INK, Thickness = 1.5 }, plate)
-		Kit.text(plate, TEXT.Title, 14, 0, across - 114, 42, 25, Kit.YELLOW)
-		time = Kit.text(Hardware.window(plate, across - 92, 5, 84, 32), "", 0, 0, 78, 26, 21, Kit.WHITE, CENTER)
-		if not tall then
-			for side = 0, 1 do
-				for vent = 0, 3 do
-					make("UICorner", { CornerRadius = UDim.new(0, 3) }, Kit.box(steel, 62 + side * 620 + vent * 13, 15, 6, 26, Hardware.INK))
-				end
-			end
-		end
+		local left = (w - 6 - across) / 2
+		Sticker.loud(Kit.text(steel, TEXT.Title, left + 14, 7, across - 114, 42, 27, Kit.WHITE))
+		time = Kit.text(Hardware.window(steel, left + across - 92, 11, 84, 34), "", 0, 0, 79, 29, 23, Kit.YELLOW, CENTER)
 		for i, slip in slips do
 			local wide, high = if tall then 416 else 240, if tall then 170 else 344
 			slip.home = if tall then UDim2.fromOffset(12, 60 + (i - 1) * 182) else UDim2.fromOffset(14 + (i - 1) * 266, 54)

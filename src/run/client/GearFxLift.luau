@@ -48,7 +48,7 @@ local function counter(cast: Fx.Cast): (CFrame, string, number) -> ()
 	local gui, text = Instance.new("BillboardGui"), Instance.new("TextLabel")
 	gui.Name, gui.Size, gui.LightInfluence, gui.MaxDistance = "Floor", UDim2.fromScale(1.5, 1.1), 0, 60
 	text.BackgroundTransparency, text.Size, text.TextScaled, text.TextColor3, text.TextStrokeTransparency, text.TextStrokeColor3 = 1, UDim2.fromScale(1, 1), true, WARM, 0.2, INK
-	text.FontFace = Kit.BOLD
+	text.FontFace = Kit.COMIC
 	text.Parent = gui
 	local spot = Fx.spot(cast, CFrame.identity)
 	gui.Adornee, gui.Parent = spot, cast.folder
