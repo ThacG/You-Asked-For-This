@@ -19,13 +19,13 @@ Everything in the game with its rating, worst first. Written by `scripts/quality
 | --- | ---: | ---: | ---: | ---: | ---: |
 | [Places](#places) | 31 | 8.5 | 31 | 0 | 0 |
 | [Characters](#characters) | 127 | 8.3 | 127 | 0 | 0 |
-| [Models](#models) | 1531 | 8.2 | 1286 | 0 | 0 |
+| [Models](#models) | 1546 | 8.2 | 1299 | 0 | 0 |
 | [Screens](#screens) | 38 | 8.7 | 38 | 0 | 0 |
 | [Effects](#effects) | 24 | 8.5 | 24 | 0 | 0 |
 | [Film](#film) | 1 | 8.0 | 1 | 0 | 0 |
 | [Sounds](#sounds) | 535 | 8.2 | 467 | 0 | 0 |
 | [Music](#music) | 27 | 8.0 | 26 | 0 | 0 |
-| [Concept art](#concept-art) | 217 | 9.0 | 217 | 0 | 0 |
+| [Concept art](#concept-art) | 221 | 9.0 | 221 | 0 | 0 |
 
 ## Make these again first
 
@@ -573,6 +573,27 @@ Average 8.4 · [picture](../assets/previews/sheets/Museum.jpg)
 | **9** | Marble Bust |
 | **9.1** | Rex Skeleton |
 
+### Gear
+
+Average 8.4
+
+| Mark | Models |
+| ---: | --- |
+| **7.8** | Gear Glue Blot |
+| **7.9** | Gear Boss Tape, Gear Boss Rag |
+| **8** | Gear Glue Lump, Gear Glue Core, Gear Glue Bubble, Gear Glue Bubble Gleam, Gear Glue String, Gear Glue Torn, Gear Paper Dust, Gear Swap Rag, Gear Boss Arm, Gear Opener Sheath, Gear Opener Edge |
+| **8.1** | Gear Swap Twist, Gear Boss Moustache |
+| **8.2** | Gear Glue Dry, Gear Glue Mound, Gear Boss Pack, Gear Opener Letter |
+| **8.3** | Gear Swap Figure, Gear Boss Tie, Gear Boss Plug |
+| **8.4** | Gear Paper Bird, Gear Paper Coat, Gear Paper Flock, Gear Paper Litter, Gear Fan Burst, Gear Glue Gleam, Gear Glue Gleam B, Gear Glue Note, Gear Boss Limp |
+| **8.5** | Gear Glue Blob, Gear Swap Cards, Gear Opener Blade, Gear Opener Crescent |
+| **8.6** | Gear Wrap Worn, Gear Glue Puddle, Gear Glue Crown, Gear Paper Sheet, Gear Paper Core, Gear Fan Blades, Gear Fan Hand, Gear Fan Curl |
+| **8.7** | Gear Wrap Roll |
+| **8.8** | Gear Stapler, Gear Hook, Gear Glue Bottle, Gear Paper Stack, Gear Fan |
+| **8.9** | Gear Clip |
+| **9** | Gear Stamp Hand, Gear Clock, Gear Boss Body, Gear Boss Head |
+| **9.1** | Gear Stamp Giant, Gear Card |
+
 ### Underwater
 
 Average 8.4
@@ -614,26 +635,6 @@ Average 8.4
 | **8.6** | Planet Window, Hanging Satellite |
 | **8.7** | Ring Planet |
 | **9** | Reactor Column |
-
-### Gear
-
-Average 8.5
-
-| Mark | Models |
-| ---: | --- |
-| **7.8** | Gear Glue Blot |
-| **8** | Gear Glue Lump, Gear Glue Core, Gear Glue Bubble, Gear Glue Bubble Gleam, Gear Glue String, Gear Glue Torn, Gear Paper Dust, Gear Swap Rag |
-| **8.1** | Gear Swap Twist |
-| **8.2** | Gear Glue Dry, Gear Glue Mound |
-| **8.3** | Gear Swap Figure |
-| **8.4** | Gear Paper Bird, Gear Paper Coat, Gear Paper Flock, Gear Paper Litter, Gear Fan Burst, Gear Glue Gleam, Gear Glue Gleam B, Gear Glue Note |
-| **8.5** | Gear Glue Blob, Gear Swap Cards |
-| **8.6** | Gear Wrap Worn, Gear Glue Puddle, Gear Glue Crown, Gear Paper Sheet, Gear Paper Core, Gear Fan Blades, Gear Fan Hand, Gear Fan Curl |
-| **8.7** | Gear Wrap Roll |
-| **8.8** | Gear Stapler, Gear Hook, Gear Glue Bottle, Gear Paper Stack, Gear Fan |
-| **8.9** | Gear Clip |
-| **9** | Gear Stamp Hand, Gear Clock |
-| **9.1** | Gear Stamp Giant, Gear Card |
 
 ### Pool
 
@@ -1704,6 +1705,7 @@ Pictures from before the gate are not listed. Every new one is rated before anyt
 | **9.2** | [City A](../assets/previews/Concept_City_A.png) | Many different fronts: build six house fronts and mix them. The reflections are the wet floor we have already | gate |
 | **9.2** | [City Models 1](../assets/previews/Concept_City_Models1.png) | House windows are many small panes, so they must be drawn on a texture and not modelled one by one | gate |
 | **9.2** | [Cruise A](../assets/previews/Concept_Cruise_A.png) | decks bend, in the game they stay level and only the things move; the cabin corridor is a ramp, in the game it is a floor of its own | gate |
+| **9.2** | [Effect Gear Opener A](../assets/previews/Concept_Effect_GearOpener_A.png) | The walls are marked with a glowing line but have not slid apart yet | gate |
 | **9.2** | [Effect Gear Paper A](../assets/previews/Concept_Effect_GearPaper_A.png) | The rings of birds get very small at the back | gate |
 | **9.2** | [Effect Huge Cyclops A](../assets/previews/Concept_Effect_HugeCyclops_A.png) | the ring of dust in the smash is one wall behind the door, it should have gaps | gate |
 | **9.2** | [Effect Huge House A](../assets/previews/Concept_Effect_HugeHouse_A.png) | the skirt of dust should be wider than the house on every side | gate |
@@ -1741,7 +1743,9 @@ Pictures from before the gate are not listed. Every new one is rated before anyt
 | **9.2** | [ui/Stuff A](../assets/previews/ui/Concept_Stuff_A.png) | rarity word shows pink for legendary, the game's legendary is orange; search field has little use on a phone, so it stays small | gate |
 | **9.3** | [Arctic A](../assets/previews/Concept_Arctic_A.png) | the station is a big detailed build and the open water at the back needs a wall of ice in front of it | gate |
 | **9.3** | [Beach Models 2](../assets/previews/Concept_Beach_Models2.png) |  | gate |
+| **9.3** | [Effect Gear Boss A](../assets/previews/Concept_Effect_GearBoss_A.png) | The wind comes out of the monster instead of a seam, and nothing shows that he is about to burst but the plug | gate |
 | **9.3** | [Effect Gear Fan A](../assets/previews/Concept_Effect_GearFan_A.png) | The wind lines end in curls that are all alike | gate |
+| **9.3** | [Gear Opener](../assets/previews/Concept_Gear_Opener.png) | The lining of the envelope is beige, violet in the key picture | gate |
 | **9.3** | [Hotel A](../assets/previews/Concept_Hotel_A.png) | The revolving door is seen from above and hides how it is entered. Take the door from the model sheet. The dial's marks must stay without digits | gate |
 | **9.3** | [Hotel Models 1](../assets/previews/Concept_Hotel_Models1.png) | The quilt hangs to the floor, so nobody sees that there is room under the bed. Lift it on both long sides | gate |
 | **9.3** | [Items Zoo Cruise](../assets/previews/Concept_Items_ZooCruise.png) | the ship in the bottle is fine work that has to be simplified | gate |
@@ -1751,6 +1755,7 @@ Pictures from before the gate are not listed. Every new one is rated before anyt
 | **9.4** | [Arctic Models 1](../assets/previews/Concept_Arctic_Models1.png) | the mammoth fills its block, so the ice needs a clear part of its own in the game | gate |
 | **9.4** | [Circus A](../assets/previews/Concept_Circus_A.png) | The tent is one big landmark, its cloth needs a baked picture and not single folds | gate |
 | **9.4** | [Cruise Models 1](../assets/previews/Concept_Cruise_Models1.png) | funnel stands upright and short; engine lower than on the place picture | gate |
+| **9.4** | [Gear Boss](../assets/previews/Concept_Gear_Boss.png) | The belly nearly hides the legs, so his height has to come from the head and body | gate |
 | **9.4** | [Loading Desert](../assets/previews/Concept_Loading_Desert.jpg) |  | gate |
 | **9.4** | [Monsters 4 A](../assets/previews/Concept_Monsters4_A.png) | long fur of capybara and tiger has to become painted colour and a few clumps, and the snowman's brows look a little fierce | gate |
 | **9.4** | [Targets 3 A](../assets/previews/Concept_Targets3_A.png) | The piano has both wheels and feet. It keeps the wheels and loses its shoes | gate |
