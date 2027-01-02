@@ -19,7 +19,7 @@ Everything in the game with its rating, worst first. Written by `scripts/quality
 | --- | ---: | ---: | ---: | ---: | ---: |
 | [Places](#places) | 31 | 8.5 | 31 | 0 | 0 |
 | [Characters](#characters) | 127 | 8.3 | 127 | 0 | 0 |
-| [Models](#models) | 1606 | 8.4 | 1441 | 0 | 0 |
+| [Models](#models) | 1614 | 8.4 | 1444 | 0 | 0 |
 | [Screens](#screens) | 38 | 8.7 | 38 | 0 | 0 |
 | [Effects](#effects) | 55 | 8.8 | 55 | 0 | 0 |
 | [Film](#film) | 1 | 8.0 | 1 | 0 | 0 |
@@ -696,6 +696,26 @@ Average 8.5 · [picture](../assets/previews/sheets/Forest.jpg)
 | **8.8** | Picnic Table, Red Toadstools, Lantern Post |
 | **9** | Ranger Tower, Hollow Tree, Log Cabin, Ranger Hut, Old Bus, Cave Mouth |
 
+### ThemePark
+
+Average 8.5
+
+| Mark | Models |
+| ---: | --- |
+| **7.6** | Wheel Cabin 2 |
+| **7.8** | Coaster Track, Wheel Cabin, Coaster Link, Wheel Cabin 3 |
+| **8** | Tea Cup, Park Hedge, Coaster Beam, Tea Cup 2, Tea Cup 3 |
+| **8.2** | Flume House |
+| **8.4** | Flume Trough, Cup Plate, Queue Post, Ride Lever, Ride Lever Arm, Bell Lamp |
+| **8.5** | Coaster Skirt, Flume Log, Flume Base, Flume Pool, Flume Rock, Prize Bell, Prize Balloon, Height Bear, Queue Ribbon, Sign Ride, Sign Long, Sign Prize |
+| **8.6** | Coaster Post, Coaster Frame, Low Arch, Ride Station, Bumper Hall, Tin Pyramid |
+| **8.7** | Teacup Ride, Ghost Hall, Ghost Car |
+| **8.8** | Park Gate, Cardboard Ghost, Prize Stall, Grand Stall, Snack Cart, Bulb Lamp, Info Desk |
+| **8.9** | Coaster Train, Wheel Ring |
+| **9** | Ghost Front, Plush Bear |
+| **9.1** | Bumper Car, Bumper Car 1, Bumper Car 2, Bumper Car 4, Bumper Car 5, Bumper Car 6 |
+| **9.2** | Big Wheel |
+
 ### Tutorial
 
 Average 8.6
@@ -831,22 +851,6 @@ Average 8.7 · [picture](../assets/previews/sheets/Beach.jpg)
 | **9.1** | Lighthouse, Tiki Bar, Giant Sandcastle, Pier Wheel |
 | **9.2** | Ship Wreck |
 
-### ThemePark
-
-Average 8.7
-
-| Mark | Models |
-| ---: | --- |
-| **8.4** | Flume Trough, Cup Plate, Queue Post, Ride Lever, Ride Lever Arm, Bell Lamp |
-| **8.5** | Coaster Skirt, Flume Log, Flume Base, Flume Pool, Flume Rock, Prize Bell, Prize Balloon, Height Bear, Queue Ribbon, Sign Ride, Sign Long, Sign Prize |
-| **8.6** | Coaster Track, Coaster Post, Coaster Frame, Low Arch, Ride Station, Wheel Cabin, Bumper Hall, Tin Pyramid |
-| **8.7** | Teacup Ride, Tea Cup, Ghost Hall, Ghost Car |
-| **8.8** | Park Gate, Cardboard Ghost, Prize Stall, Grand Stall, Snack Cart, Bulb Lamp, Info Desk |
-| **8.9** | Coaster Train, Wheel Ring |
-| **9** | Ghost Front, Plush Bear |
-| **9.1** | Bumper Car, Bumper Car 1, Bumper Car 2, Bumper Car 4, Bumper Car 5, Bumper Car 6 |
-| **9.2** | Big Wheel |
-
 ### Zoo
 
 Average 8.7
@@ -973,7 +977,6 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **9** | Gear Glue | The puddle floats on top of the tide at the beach | gate |
 | **9** | Gear Lunch | sounds are stand-ins, and the glass of the vault is calmer than in the picture | gate |
 | **9** | Gear Note | The crouch hardly shows on an avatar whose own way of standing is low. Sounds are stand-ins | gate |
-| **9** | Gear Overtime | The locks are finer and straighter than in the picture, and no low flames run along the track | gate |
 | **9** | Gear Scroll | Falling forms cross the view of somebody who stands at the edge. The paper bleaches a little under bright lamps. Reduced effects, two players and a phone not seen. | gate |
 | **9** | Gear Shake | The beams of light have hard edges, and long hair hides the face in the first shot | gate |
 | **9** | Gear Slide | in the sea its outline shows through the water | gate |
@@ -987,6 +990,7 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **9.1** | Gear Drill | Only one monster was in the hall, so no line of umbrellas was seen. Under a green lamp the water takes its colour | gate |
 | **9.1** | Gear Hits | Only the closest two or three monsters are in the last picture of the film, and the folded arms hide the mouth of the avatar | gate |
 | **9.1** | Gear Notice | while it waves, the box covers the lower half of a small monster and its face | gate |
+| **9.1** | Gear Overtime | The flames along the track are lower than in the picture, and the ground does not mirror the fire | gate |
 | **9.1** | Gear Promotion | the clouds are thin from the side, and the slabs round the feet stay dark at night | gate |
 | **9.1** | Gear Stamp | On terrain the slabs are plainer than the ground around them | gate |
 

@@ -18,6 +18,7 @@ local Kit = require(Client:WaitForChild("Kit"))
 local Layer = require(Client:WaitForChild("Layer"))
 local Pool = require(game:GetService("ReplicatedStorage"):WaitForChild("Run"):WaitForChild("Pool"))
 local RunConfig = require(game:GetService("ReplicatedStorage"):WaitForChild("Run"):WaitForChild("RunConfig"))
+local Rides = require(game:GetService("ReplicatedStorage"):WaitForChild("Run"):WaitForChild("Rides"))
 local Sfx = require(Client:WaitForChild("Sfx"))
 local SceneryController = require(script.Parent:WaitForChild("SceneryController"))
 local State = require(Client:WaitForChild("State"))
@@ -460,7 +461,8 @@ local function drawFear(dt: number, beasts: { Beast })
 		local id, drives = Vehicles.of(if seated then player:GetAttribute("Ride") else nil)
 		local tall = GearFxPromotion.Eyes(dt)
 		local sit = if id and drives then Vehicles.List[id].sit else nil -- over the steering wheel instead of into it
-		humanoid.CameraOffset = Vector3.new(0, (if thump > 0.01 then -0.45 * thump * math.cos(thump * 9) else 0) - low + (sit or 0) + tall, if seated and not sit then -RunConfig.View.Lean else 0)
+		local eyes = Rides.Eyes[if seated and humanoid.SeatPart then humanoid.SeatPart:GetAttribute("Ride") or "" else ""] or Vector3.new(0, sit or 0, if seated and not sit then -RunConfig.View.Lean else 0)
+		humanoid.CameraOffset = eyes + Vector3.new(0, (if thump > 0.01 then -0.45 * thump * math.cos(thump * 9) else 0) - low + tall, 0)
 	end
 	local fear = 0
 	if root and humanoid and humanoid.Health > 0 and State.get("Phase") == "Contract" then

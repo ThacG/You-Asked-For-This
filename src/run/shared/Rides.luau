@@ -310,6 +310,9 @@ function Rides.car(base: CFrame, track: Track, t: number, car: number): CFrame -
 	return Rides.rails(base, track, t + (2 - car) * Rides.Coaster.apart) * CFrame.new(0, 1, 0)
 end
 
+-- Where the eyes of a rider are, seen from where they would be: over the bow of the log, inside the cabin, over the rim of the cup.
+-- In every other seat they lean forward as in the capsule.
+Rides.Eyes = { Flume = Vector3.new(0, 1.1, 0), Wheel = Vector3.new(0, 0.3, -0.4), Cups = Vector3.new(0, 1, 0) } :: { [string]: Vector3 }
 local BACK = CFrame.Angles(0, math.pi, 0) -- seats look the other way
 function Rides.carSeat(base: CFrame, track: Track, t: number, seat: number): CFrame
 	return Rides.car(base, track, t, (seat + 1) // 2) * CFrame.new(if seat % 2 == 1 then -1.4 else 1.4, 1.46, -0.6) * BACK -- its top is the cushion of the model, as in every other seat

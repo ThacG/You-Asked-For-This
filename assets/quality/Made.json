@@ -1008,7 +1008,7 @@
   "by": "Claude Code",
   "picture": "Concept_Effect_GearOvertime_B.png",
   "faults": [
-   "The locks are finer and straighter than in the picture, and no low flames run along the track"
+   "The flames along the track are lower than in the picture, and the ground does not mirror the fire"
   ],
   "shots": [
    "assets/previews/Effect_GearOvertime_1.jpg",
@@ -1017,14 +1017,15 @@
   ],
   "on": "2027-01-03",
   "marks": {
-   "match": 8.6,
-   "story": 9.1,
+   "match": 8.9,
+   "story": 9.2,
    "timing": 9.1,
-   "readable": 9.2,
-   "clean": 9.0
+   "readable": 9.3,
+   "clean": 9.1
   },
   "before": [
    8.9,
+   9.0,
    9.0
   ]
  },
