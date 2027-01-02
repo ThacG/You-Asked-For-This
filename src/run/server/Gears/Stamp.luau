@@ -3,6 +3,7 @@
 -- bounce, and loose things break. Never at the capsule.
 local CreatureService = require(script.Parent.Parent.Services.CreatureService)
 local Floor = require(script.Parent.Parent.Floor)
+local InflatableBoss = require(script.Parent.InflatableBoss)
 local Reach = require(script.Parent.Reach)
 local SmashService = require(script.Parent.Parent.Services.SmashService)
 
@@ -37,6 +38,7 @@ local function land(one: Cast)
 			Reach.tell("Stamp", "Bounce", one.player, mate.at, one.lands, one.level, { who = mate.player.UserId, push = Vector3.yAxis * 56 + out * 10 })
 		end
 	end
+	InflatableBoss.prick(one.at, radius, one.lands, true)
 	local x, z = Floor.map(one.at)
 	SmashService.Crush(x, z, radius * 0.8)
 	CreatureService.Noise("Clatter", one.at, LOUD)

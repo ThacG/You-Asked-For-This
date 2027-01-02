@@ -22,7 +22,7 @@ local GearService = {}
 type Act = { use: (Reach.Ask) -> string?, step: (number) -> (), drop: (Player, number) -> (), clear: () -> () }
 local BubbleWrap = require(Gears.BubbleWrap)
 local ACTS: { [string]: Act } = {
-	BubbleWrap = BubbleWrap :: any, DeskFan = require(Gears.DeskFan) :: any, GlueBottle = require(Gears.GlueBottle) :: any, GrapplingStapler = require(Gears.GrapplingStapler) :: any, Overtime = require(Gears.Overtime) :: any, PaperStorm = require(Gears.PaperStorm) :: any, Stamp = require(Gears.Stamp) :: any, SwapShift = require(Gears.SwapShift) :: any,
+	BubbleWrap = BubbleWrap :: any, DeskFan = require(Gears.DeskFan) :: any, GlueBottle = require(Gears.GlueBottle) :: any, GrapplingStapler = require(Gears.GrapplingStapler) :: any, InflatableBoss = require(Gears.InflatableBoss) :: any, LetterOpener = require(Gears.LetterOpener) :: any, Overtime = require(Gears.Overtime) :: any, PaperStorm = require(Gears.PaperStorm) :: any, Stamp = require(Gears.Stamp) :: any, SwapShift = require(Gears.SwapShift) :: any,
 }
 
 local hands: { [number]: Rules.Hand } = {}

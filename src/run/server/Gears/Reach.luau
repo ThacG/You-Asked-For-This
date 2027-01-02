@@ -79,6 +79,19 @@ function Reach.free(middle: Vector3): boolean
 	return true
 end
 
+-- Is there room for something large that stands here? People do not count, they get out of the way.
+function Reach.roomy(at: Vector3, wide: number, high: number): boolean
+	for _, part in workspace:GetPartBoundsInBox(CFrame.new(at + UP * (high / 2 + 1)), Vector3.new(wide * 2, high - 1.5, wide * 2)) do
+		if part.CanCollide then
+			local home = part:FindFirstAncestorOfClass("Model")
+			if not (home and home:FindFirstChildOfClass("Humanoid")) then
+				return false
+			end
+		end
+	end
+	return true
+end
+
 -- How high the room is here, 60 at most.
 function Reach.high(at: Vector3): number
 	local hit = Reach.cast(at + UP * 0.5, UP * 60)

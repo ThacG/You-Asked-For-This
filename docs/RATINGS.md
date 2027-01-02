@@ -18,14 +18,14 @@ Everything in the game with its rating, worst first. Written by `scripts/quality
 | | How many | Average | Good (8 and up) | Make again (below 6) | Not judged |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | [Places](#places) | 30 | 8.5 | 30 | 0 | 0 |
-| [Characters](#characters) | 123 | 8.3 | 123 | 0 | 0 |
-| [Models](#models) | 1531 | 8.2 | 1286 | 0 | 0 |
+| [Characters](#characters) | 124 | 8.3 | 124 | 0 | 0 |
+| [Models](#models) | 1339 | 8.3 | 1179 | 0 | 0 |
 | [Screens](#screens) | 38 | 8.7 | 38 | 0 | 0 |
 | [Effects](#effects) | 20 | 8.5 | 20 | 0 | 0 |
 | [Film](#film) | 1 | 8.0 | 1 | 0 | 0 |
 | [Sounds](#sounds) | 525 | 8.2 | 460 | 0 | 0 |
 | [Music](#music) | 27 | 8.0 | 26 | 0 | 0 |
-| [Concept art](#concept-art) | 212 | 8.9 | 212 | 0 | 0 |
+| [Concept art](#concept-art) | 216 | 9.0 | 216 | 0 | 0 |
 
 ## Make these again first
 
@@ -191,6 +191,7 @@ Animals, monsters and things to catch. Pictures: [1](../assets/previews/sheets/C
 | **8.7** | Sock | The smile sits half behind the eyes and the knit is finer than drawn | gate |
 | **8.7** | Teddy | Fur is a surface and not tufts, bare forehead seam is short | gate |
 | **8.9** | Homework | Worn edges are only at two corners | gate |
+| **9** | Centipede | The rings stand as regular hoops where the picture has shells that overlap like armour, and the shells show their flat faces against the sky up close | gate |
 | **9** | Colossus | The locks of moss are cut simpler than the leafy moss of the sheet, and the fist has only hinted fingers | gate |
 | **9** | Cyclops | The pale belly ends in a hard line, and the skin is plainer than in the picture | gate |
 | **9** | Flytrap | The stem stands nearly straight where the sheet has an S, and its tendrils carry no flowers; the head is a little plain between the veins | gate |
@@ -205,31 +206,41 @@ One table for each place. Models with the same mark share a row.
 
 ### Smash
 
-Average 7.0 · [picture](../assets/previews/sheets/Smash.jpg). Loose goods and wrecks with worn surfaces, looked at in Studio; the outline stays simple because hundreds of them can lie around
+Average 7.2 · [picture](../assets/previews/sheets/Smash.jpg). Loose goods and wrecks with worn surfaces, looked at in Studio; the outline stays simple because hundreds of them can lie around
 
 | Mark | Models |
 | ---: | --- |
-| **7** | Chunk Beam, Chunk Board, Chunk Box, Chunk Crate, Chunk Glass, Chunk Panel, Chunk Plank, Chunk Post, Chunk Screen, Chunk Sheet, Chunk Tile, Chunk Wall A, Chunk Wall B, Chunk Wall C, One Bottle, One Bread, One Cabbage, One Can, One Can 2, One Chair, One Duck, One Fish, One Jar, One Milk, One Roll, One Soap, One Trolley, Wreck Counter, Wreck Crate, Wreck Desk, Wreck Display, Wreck Freezer, Wreck Fridge, Wreck Locker, Wreck Pallet, Wreck Rack, Wreck Rubble, Wreck Shelf, Wreck Shelf Low, Wreck Till |
+| **7** | One Cabbage, One Chair, One Fish, One Trolley |
 | **7.5** | One Apple, One Bag, One Cereal, One Cereal 2 |
+
+### Office
+
+Average 7.4 · [picture](../assets/previews/sheets/Office.jpg). Wood, worn metal and paper, right proportions. Looked at again on 31 December with worn surfaces
+
+| Mark | Models |
+| ---: | --- |
+| **7** | One Binder, One Folder, One Paper, Wreck Office Counter, Wreck Office Desk, Wreck Table |
+| **8** | Office Chair, Water Cooler |
+| **8.1** | Copier |
+| **8.2** | Office Desk |
 
 ### Loot
 
-Average 7.5 · [picture](../assets/previews/sheets/Loot.jpg). Clear at a glance
+Average 7.7 · [picture](../assets/previews/sheets/Loot.jpg). Clear at a glance
 
 | Mark | Models |
 | ---: | --- |
-| **7** | Beans, Cat Idol, Cheese, Egg, Meat, Mug, Pizza |
+| **7** | Meat, Pizza |
 | **7.5** | Fish |
 | **8** | Briefcase, Cash, Parcel, Pineapple, Plush, Register |
 
 ### Shop
 
-Average 7.7 · [picture](../assets/previews/sheets/Shop.jpg). Looked at again on 31 December with worn surfaces: every shelf and fitting is clear at a glance, the goods stay simple from close by
+Average 7.8 · [picture](../assets/previews/sheets/Shop.jpg). Looked at again on 31 December with worn surfaces: every shelf and fitting is clear at a glance, the goods stay simple from close by
 
 | Mark | Models |
 | ---: | --- |
 | **7** | Drain, Edge Roof, Edge Wall, Floor Line, Footprint, Litter, Sign Frame, Trash Bags, Tray, Truss, Wall Grille, Wall Trim |
-| **7.4** | Arrow, Banner Fresh, Banner Run, Banner Sale, Basket, Baskets, Bin, Bunting, Can Spill, Cartons, Cone, Display Boxes, Duct, Goods Bottles A, Goods Bottles B, Goods Bottles C, Goods Bread, Goods Ducks, Goods Jars A, Goods Jars B, Goods Milk B, Goods Rolls, Goods Soap A, Goods Soap B, Hang Meat, Icon Aisles, Icon Bakery, Icon Butcher, Icon Checkouts, Icon Dock, Icon Freezers, Icon Produce, Icon Warehouse, Lamp Case, Siren, Wall Camera, Wall Clock, Wall Extinguisher, Wall Fuses, Wall Hose, Wall Pipes, Wall Thermo, Wall Tools, Wet Sign |
 | **7.5** | Bones, Goods Cans A, Goods Cans B, Goods Gap, Goods Mess, Goods Milk A, Lost Trolley, Mop |
 | **7.7** | Glass Bits, Goods Bags A, Goods Bags B, Goods Cereal A, Goods Cereal B, Goods Cereal C, Spill |
 | **7.9** | Exit Wide, Freezer Peas, Freezer Pizza, Load Wrap, Pallet Wrap |
@@ -238,17 +249,6 @@ Average 7.7 · [picture](../assets/previews/sheets/Shop.jpg). Looked at again on
 | **8.2** | Feed, Frame Door, Fridge Meat, Rack, Server Rack |
 | **8.3** | Desk Manager, Generator |
 | **8.4** | Desk Security, Fridge Drinks |
-
-### Office
-
-Average 7.8 · [picture](../assets/previews/sheets/Office.jpg). Wood, worn metal and paper, right proportions. Looked at again on 31 December with worn surfaces
-
-| Mark | Models |
-| ---: | --- |
-| **7** | One Binder, One Folder, One Paper, Wreck Office Counter, Wreck Office Desk, Wreck Table |
-| **8** | Cubicle Wall, File Boxes, Filing Cabinet, Filing Row, Meeting Table, Office Chair, Office Counter, Office Desk Bare, Office Plant, Office Rack, One Keyboard, One Mug, One Stapler, Waiting Chair, Wall Clock, Wall Notice, Wall Phone, Wall Socket, Wall Vent, Water Cooler, Wet Spot Sign, Wreck Boxes, Wreck Cabinet, Wreck Copier, Wreck Cubicle, Wreck Filing, Wreck Rack IT |
-| **8.1** | Copier |
-| **8.2** | Office Desk |
 
 ### Candy
 
@@ -270,12 +270,12 @@ Average 7.9
 
 ### Capsule
 
-Average 8.0 · [picture](../assets/previews/sheets/Capsule.jpg). Worn paint and metal since 31 December, inside and outside
+Average 7.9 · [picture](../assets/previews/sheets/Capsule.jpg). Worn paint and metal since 31 December, inside and outside
 
 | Mark | Models |
 | ---: | --- |
 | **7.5** | Cap Ceiling, Cap Floor |
-| **8** | Cap Back, Cap Cargo, Cap Console, Cap Door, Cap Front, Cap Locker, Cap Seat, Cap Side L, Cap Side R, Hull Clock, Hull Door, Hull Globe, Hull Lunchbox, Hull Stapler, Hull Tape, Top Clock, Top Globe, Top Lunchbox, Top Stapler, Top Tape |
+| **8** | Cap Front, Cap Seat, Hull Clock, Hull Globe, Hull Lunchbox, Hull Stapler, Hull Tape, Top Clock, Top Stapler |
 
 ### Hospital
 
@@ -283,7 +283,23 @@ Average 8.0 · [picture](../assets/previews/sheets/Hospital.jpg). Clean and frie
 
 | Mark | Models |
 | ---: | --- |
-| **8** | Call Button, Clinic Counter, Clinic Desk, Clinic Poster, Drip Stand, Eye Chart, Glove Boxes, Instrument Cart, Med Cabinet, Med Shelf, Plant Cast, Scanner, Soap Box, Surgery Lamp, Surgery Table, Waiting Bench, Wall Monitor, Ward Bed, Ward Curtain, Wheelchair |
+| **8** | Clinic Poster, Eye Chart, Glove Boxes, Instrument Cart, Scanner, Soap Box, Wall Monitor, Ward Bed, Wheelchair |
+
+### Prison
+
+Average 8.0 · [picture](../assets/previews/sheets/Prison.jpg). Worn steel, wooden crates, good small jokes. Looked at again on 31 December with worn surfaces
+
+| Mark | Models |
+| ---: | --- |
+| **8** | Cell Toilet, Height Chart, Laundry Machine, Rules Board, Tally Marks, Weight Bench |
+
+### School
+
+Average 8.0 · [picture](../assets/previews/sheets/School.jpg). Wood grain, scuffed lockers, clear and friendly. Looked at again on 31 December with worn surfaces
+
+| Mark | Models |
+| ---: | --- |
+| **8** | Coat Hooks, Hall Poster, School Clock, School Lockers, Skeleton, Trophy Case |
 
 ### Station
 
@@ -291,7 +307,7 @@ Average 8.0 · [picture](../assets/previews/sheets/Station.jpg). One style, scuf
 
 | Mark | Models |
 | ---: | --- |
-| **8** | Cargo Crate, Cryo Pod, Galley Unit, Holo Table, Lab Tank, Pipe Bank, Plant Rack, Reactor, Sleep Pod, Station Console, Station Kit, Station Port, Station Screen, Station Sign, Station Stool, Station Vent, Suit Locker |
+| **8** | Holo Table, Lab Tank, Reactor, Station Console, Station Screen, Station Sign, Station Vent, Suit Locker |
 
 ### Items
 
@@ -311,15 +327,6 @@ Average 8.0
 | **8.5** | Airport Fragile, Jungle Heavy, Jungle Fragile, Pool Roll, Pool Glow, Pool Heavy, Pool Fragile, Cruise Treasure |
 | **8.6** | Moon Loud, Pool Treasure |
 | **8.7** | Airport Heavy, Tool Pen |
-
-### School
-
-Average 8.1 · [picture](../assets/previews/sheets/School.jpg). Wood grain, scuffed lockers, clear and friendly. Looked at again on 31 December with worn surfaces
-
-| Mark | Models |
-| ---: | --- |
-| **8** | Coat Hooks, Hall Poster, School Clock, School Lockers, Skeleton, Trophy Case |
-| **8.2** | Ball Cart, Book Shelf, Canteen Counter, Canteen Table, Chalk Board, Fire Alarm, Globe, Lab Table, Paper Stars, Pupil Desk, School Bell, School Chair, School Locker, Teacher Desk |
 
 ### Volcano
 
@@ -386,15 +393,6 @@ Average 8.2
 | **8.6** | Fabric Lamp |
 | **8.7** | Night Table |
 | **9** | Brass Lift |
-
-### Prison
-
-Average 8.2 · [picture](../assets/previews/sheets/Prison.jpg). Worn steel, wooden crates, good small jokes. Looked at again on 31 December with worn surfaces
-
-| Mark | Models |
-| ---: | --- |
-| **8** | Cell Toilet, Height Chart, Laundry Machine, Rules Board, Tally Marks, Weight Bench |
-| **8.3** | Barrier, Bunk Bed, Cell Lever, Guard Desk, Laundry Cart, Mess Counter, Mess Table, Prison Locker, Prison Lockers, Search Light, Siren Light, Stool Bolted, Visit Booth, Wall Camera, Warehouse Crates |
 
 ### Cavern
 
@@ -509,14 +507,6 @@ Average 8.4
 | Mark | Models |
 | ---: | --- |
 | **8.4** | Boss |
-
-### Mansion
-
-Average 8.4 · [picture](../assets/previews/sheets/Mansion.jpg). Rich shapes, wood grain, velvet and leather. Looked at again on 31 December with worn surfaces
-
-| Mark | Models |
-| ---: | --- |
-| **8.4** | Antlers, Armchair, Armour, Bookcase, Candle Stand, Coffer, Fern Stand, Fireplace, Folding Screen, Four Poster, Grandfather, Great Bookcase, Long Table, Oval Mirror, Piano Grand, Portrait, Secret Painting, Side Table, Tapestry, Velvet Sofa, Wall Candle, Wine Rack |
 
 ### Graveyard
 
@@ -1629,6 +1619,7 @@ Pictures from before the gate are not listed. Every new one is rated before anyt
 | **9** | [Effect Gear Stamp A](../assets/previews/Concept_Effect_GearStamp_A.png) | the ink jets are as large as the stamp and fill a third of the picture | gate |
 | **9** | [Effect Gear Swap A](../assets/previews/Concept_Effect_GearSwap_A.png) | The arriving shapes stand in the air beside the corner marks | gate |
 | **9** | [Effect Huge Colossus A](../assets/previews/Concept_Effect_HugeColossus_A.png) | the snore is a strong green and could be read as gas, make it pale. The guest sits on the head instead of the bench | gate |
+| **9** | [Effect Huge Hydra A](../assets/previews/Concept_Effect_HugeHydra_A.png) | The impact star of the bump is small and sits behind the foreheads, the sleep bubble is already gone and only its drops are seen. In the game the star is bigger than both heads and the bubble is seen to burst | gate |
 | **9** | [Effect Huge Plant A](../assets/previews/Concept_Effect_HugePlant_A.png) | In panel 2 the slabs lie on bare cracked clay although it is a meadow, and the flowers of panel 3 stay open while they sleep. In the game the ground is the one that is really there and the flowers close to buds | gate |
 | **9** | [Farm Feed Store](../assets/previews/Concept_Farm_FeedStore.png) | the shop is drawn smaller than the 36 studs it needs inside | gate |
 | **9** | [Finds Models](../assets/previews/Concept_Finds_Models.png) | The lace cloth and the vines need simple cards or a cut-out picture, or they cost too many triangles. | gate |
@@ -1683,9 +1674,11 @@ Pictures from before the gate are not listed. Every new one is rated before anyt
 | **9.2** | [City A](../assets/previews/Concept_City_A.png) | Many different fronts: build six house fronts and mix them. The reflections are the wet floor we have already | gate |
 | **9.2** | [City Models 1](../assets/previews/Concept_City_Models1.png) | House windows are many small panes, so they must be drawn on a texture and not modelled one by one | gate |
 | **9.2** | [Cruise A](../assets/previews/Concept_Cruise_A.png) | decks bend, in the game they stay level and only the things move; the cabin corridor is a ramp, in the game it is a floor of its own | gate |
+| **9.2** | [Effect Gear Opener A](../assets/previews/Concept_Effect_GearOpener_A.png) | The walls are marked with a glowing line but have not slid apart yet | gate |
 | **9.2** | [Effect Gear Paper A](../assets/previews/Concept_Effect_GearPaper_A.png) | The rings of birds get very small at the back | gate |
 | **9.2** | [Effect Huge Cyclops A](../assets/previews/Concept_Effect_HugeCyclops_A.png) | the ring of dust in the smash is one wall behind the door, it should have gaps | gate |
 | **9.2** | [Effect Huge House A](../assets/previews/Concept_Effect_HugeHouse_A.png) | the skirt of dust should be wider than the house on every side | gate |
+| **9.2** | [Effect Huge Jellyfish A](../assets/previews/Concept_Effect_HugeJellyfish_A.png) | The last spark at the chain is only three short lines, and the blue rings are warnings that SurpriseController draws in its own red. In the game the spark at the chain is the biggest of all | gate |
 | **9.2** | [Effect Huge Worm A](../assets/previews/Concept_Effect_HugeWorm_A.png) | the streams of sand are thin dotted lines and will be lost against a bright sky | gate |
 | **9.2** | [Farm A](../assets/previews/Concept_Farm_A.png) | the corn stands too thick to build stalk by stalk, so it becomes clumps of 6 studs | gate |
 | **9.2** | [Farm Models 1](../assets/previews/Concept_Farm_Models1.png) | The silo is cut close to the top edge | gate |
@@ -1717,6 +1710,7 @@ Pictures from before the gate are not listed. Every new one is rated before anyt
 | **9.2** | [ui/Stuff A](../assets/previews/ui/Concept_Stuff_A.png) | rarity word shows pink for legendary, the game's legendary is orange; search field has little use on a phone, so it stays small | gate |
 | **9.3** | [Arctic A](../assets/previews/Concept_Arctic_A.png) | the station is a big detailed build and the open water at the back needs a wall of ice in front of it | gate |
 | **9.3** | [Beach Models 2](../assets/previews/Concept_Beach_Models2.png) |  | gate |
+| **9.3** | [Effect Gear Boss A](../assets/previews/Concept_Effect_GearBoss_A.png) | The wind comes out of the monster instead of a seam, and nothing shows that he is about to burst but the plug | gate |
 | **9.3** | [Effect Gear Fan A](../assets/previews/Concept_Effect_GearFan_A.png) | The wind lines end in curls that are all alike | gate |
 | **9.3** | [Hotel A](../assets/previews/Concept_Hotel_A.png) | The revolving door is seen from above and hides how it is entered. Take the door from the model sheet. The dial's marks must stay without digits | gate |
 | **9.3** | [Hotel Models 1](../assets/previews/Concept_Hotel_Models1.png) | The quilt hangs to the floor, so nobody sees that there is room under the bed. Lift it on both long sides | gate |

@@ -41,7 +41,7 @@ return function(theatre: any, Shop: any, Gear: any, Ladder: any, Rules: any, Gia
 			end
 		end
 		eq(count.Item, 10); eq(count.Ability, 10)
-		for _, id in { "BubbleWrap", "DeskFan", "GlueBottle", "GrapplingStapler", "Overtime", "PaperStorm", "Stamp", "SwapShift" } do
+		for _, id in { "BubbleWrap", "DeskFan", "GlueBottle", "GrapplingStapler", "InflatableBoss", "LetterOpener", "Overtime", "PaperStorm", "Stamp", "SwapShift" } do
 			eq(Gear.get(id).ready, true)
 		end
 	end)

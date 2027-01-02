@@ -3943,5 +3943,45 @@
    "clean": 9.1
   },
   "stamp": "b3387615a39a"
+ },
+ "Concept_Effect_GearBoss_A.png": {
+  "kind": "effect",
+  "by": "Claude Code",
+  "faults": [
+   "The wind comes out of the monster instead of a seam, and nothing shows that he is about to burst but the plug"
+  ],
+  "change": [
+   "Jets of air come out of his own seams in the effect"
+  ],
+  "on": "2027-01-02",
+  "marks": {
+   "recognise": 9.7,
+   "brief": 9.3,
+   "style": 9.5,
+   "design": 9.4,
+   "build": 8.6,
+   "clean": 9.2
+  },
+  "stamp": "27bf0de7ad97"
+ },
+ "Concept_Effect_GearOpener_A.png": {
+  "kind": "effect",
+  "by": "Claude Code",
+  "faults": [
+   "The walls are marked with a glowing line but have not slid apart yet"
+  ],
+  "change": [
+   ""
+  ],
+  "on": "2027-01-02",
+  "marks": {
+   "recognise": 9.5,
+   "brief": 9.1,
+   "style": 9.6,
+   "design": 9.5,
+   "build": 8.6,
+   "clean": 9.1
+  },
+  "stamp": "f1faceb559ca"
  }
 }
