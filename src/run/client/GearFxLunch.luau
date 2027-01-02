@@ -6,6 +6,7 @@ local Players = game:GetService("Players")
 local RunService = game:GetService("RunService")
 
 local Client = script.Parent
+local Film = require(Client:WaitForChild("GearFilm"))
 local Fx = require(Client:WaitForChild("GearFx"))
 local Poses = require(Client:WaitForChild("Poses"))
 local Rules = require(game:GetService("ReplicatedStorage"):WaitForChild("Run"):WaitForChild("LunchRules"))
@@ -126,51 +127,15 @@ local function steel(character: Model): () -> ()
 	end
 end
 
--- From where a picture of the film is taken: the first direction with enough room and nobody in front of the lens, or the one with the most.
-local AROUND = { -0.45, 0.45, -1, 1, -1.7, 1.7, 2.6, -2.6, 0 }
-type Side = { way: Vector3, far: number }
-local function side(from: Vector3, face: Vector3, far: number, high: number): Side
-	local best: Side = { way = face, far = 2 }
-	local map = workspace:FindFirstChild("ContractMap")
-	for _, turn in AROUND do
-		local way = CFrame.Angles(0, turn, 0):VectorToWorldSpace(face)
-		local hit = Fx.ray(from, way * far + UP * high)
-		local free = if hit then math.max(2, hit.Distance - 2) else far
-		for _, body in if map then map:GetChildren() else {} do
-			if body:IsA("Model") and body:GetAttribute("Creature") then
-				local gap = (body:GetPivot().Position - from) * FLAT
-				local along = gap:Dot(way)
-				if along > 2 and along < far + 4 and (gap - way * along).Magnitude < 4.5 then
-					free = math.min(free, far * 0.45)
-				end
-			end
-		end
-		if free > best.far + 0.5 then
-			best = { way = way, far = free }
-		end
-		if free >= far then
-			break
-		end
-	end
-	return best
-end
-
 -- The short film for whoever does it: the works of the watch, the body among the rings, and the whole ball from outside, or from the far end of
 -- the room. sides: where the last two are taken from, chosen once. roof: how high the room is.
-local function film(t: number, root: BasePart, face: Vector3, eyes: CFrame?, sides: { Side }, roof: number)
-	local camera = workspace.CurrentCamera
-	if not camera then
-		return
-	end
+local function film(t: number, root: BasePart, face: Vector3, sides: { Film.Side }, roof: number)
 	local at, look, field = root.Position, root.Position, 60
 	if t < CLOSE then
 		at = root.Position + UP * 1.6 + face -- the clock itself hangs before this view, see below
 		look, field = at + face * 3 - UP * 0.5 + face:Cross(UP) * 0.8, 40
-	elseif t >= FILM and eyes then -- already in the own eyes, while Roblox still moves the view there
-		camera.CFrame, camera.FieldOfView, camera.Focus = eyes, field, eyes * CF(0, 0, -2)
-		return
 	elseif t < 0 then
-		sides[1] = sides[1] or side(root.Position, face, 12.5, -1.6)
+		sides[1] = sides[1] or Film.side(root.Position, face, 12.5, -1.6)
 		local one = sides[1]
 		at, look, field = root.Position + one.way * (one.far - 2.5 * soft(span(t, CLOSE, 0)) * math.min(1, one.far / 12)) - UP * 1.6, root.Position + UP * 2.6, 62
 	else
@@ -178,13 +143,12 @@ local function film(t: number, root: BasePart, face: Vector3, eyes: CFrame?, sid
 		if roof < 34 then -- indoors something always hangs in the way from further off
 			far, high = 17, math.min(4, roof - 5)
 		end
-		sides[2] = sides[2] or side(root.Position, face, far, high)
+		sides[2] = sides[2] or Film.side(root.Position, face, far, high)
 		local one = sides[2]
 		local back = if far < 20 then 0.88 + 0.12 * out(span(t, 0, FILM), 2) else 0.3 + 0.7 * soft(span(t, 0.16, 0.5)) -- near the blow, and then it runs away from the growing ball
 		at, look, field = root.Position + (one.way * one.far + UP * high * one.far / far) * back, root.Position + UP * math.min(8, roof * 0.25), if one.far < 40 then 84 else 68
 	end
-	camera.CameraType, camera.CFrame, camera.FieldOfView = Enum.CameraType.Scriptable, CFrame.lookAt(at, look), field
-	camera.Focus = CFrame.new(look)
+	Film.to(at, look, field)
 end
 
 local function key(by: number): string
@@ -238,10 +202,8 @@ local function start(given: { at: Vector3, by: number, face: Vector3, pressed: n
 	local hoops: { Fx.Model }, panes: { Fx.Model }, steps: { { model: Fx.Model, at: number, lies: CFrame } } = {}, {}, {}
 	local leads: Fx.Model, crown: Fx.Model, clods: Fx.Model, seam: Fx.Model, bolt: Fx.Model, star: Fx.Model, pointer: Fx.Model
 	local gold: Model, hot: Model
-	local filming, shown = false, false -- the film is on, it has been on
-	local eyes: CFrame?, controls: any = nil, nil
-	local hidden: { ScreenGui } = {}
-	local sides: { Side } = {}
+	local shown = false -- the film has been on
+	local sides: { Film.Side } = {}
 	local trod: Vector3?, foot = nil, 1
 	local warm: Attachment, lamp: PointLight
 	local field: Still.Field?
@@ -346,63 +308,20 @@ local function start(given: { at: Vector3, by: number, face: Vector3, pressed: n
 		end
 	end
 
-	-- The short film for whoever does it. Whatever ends it, the camera, the controls and the look go back to them.
-	local function cut()
-		if not filming then
-			return
-		end
-		filming = false
-		local camera = workspace.CurrentCamera
-		if camera then
-			camera.CameraType = Enum.CameraType.Custom
-			camera.CFrame = eyes or camera.CFrame
-		end
-		if me then
-			me:SetAttribute("GearFilm", nil)
-		end
-		for _, gui in hidden do
-			gui.Enabled = true
-		end
-		table.clear(hidden)
-		if controls then
-			controls:Enable()
-			controls = nil
-		end
-	end
 	local function shoot(p: number, root: BasePart)
-		local camera = workspace.CurrentCamera
-		if not camera then
-			return
-		end
 		if not shown then
 			shown = true
-			if p > -BEGINS * 0.6 or camera.CameraType == Enum.CameraType.Scriptable or me:GetAttribute("InCinematic") then -- too late, or something else has the camera
+			if p > -BEGINS * 0.6 or not Film.begin(name) then -- too late, or something else has the camera
 				return
 			end
-			filming, eyes = true, camera.CFrame
-			local screens = me:FindFirstChildOfClass("PlayerGui")
-			for _, gui in if screens then screens:GetChildren() else {} do
-				if gui:IsA("ScreenGui") and gui.Enabled then
-					gui.Enabled = false
-					table.insert(hidden, gui)
-				end
-			end
-			me:SetAttribute("GearFilm", true)
-			pcall(function()
-				controls = (require :: any)((me :: any).PlayerScripts:FindFirstChild("PlayerModule")):GetControls()
-				controls:Disable()
-			end)
 		end
-		if filming then
-			film(p, root, now.face, eyes, sides, if room then room.high else 43)
-			if p >= FILM then
-				me:SetAttribute("GearFilm", nil)
-			end
-			for _, part in (root.Parent :: Instance):GetDescendants() do -- the own body is hidden from the own eyes
-				if part:IsA("BasePart") then
-					part.LocalTransparencyModifier = if p < CLOSE or p >= FILM then 1 else 0
-				end
-			end
+		if not Film.on(name) then
+			return
+		elseif p < FILM then
+			film(p, root, now.face, sides, if room then room.high else 43)
+			Film.body(p >= CLOSE)
+		else
+			Film.home()
 		end
 	end
 
@@ -428,9 +347,10 @@ local function start(given: { at: Vector3, by: number, face: Vector3, pressed: n
 		local left = stops - t
 		if mine and not calm and pace > 0.6 and root and p < FILM + 0.3 and not now.over then
 			shoot(p, root)
-		elseif filming then
-			cut()
+		else
+			Film.cut(name)
 		end
+		local filming = Film.on(name)
 		local own = Fx.own(by) and not filming
 		local eye = if camera then camera.CFrame.Position else now.at
 		local inside = mine or (eye - now.at).Magnitude <= now.reach
@@ -699,7 +619,7 @@ local function start(given: { at: Vector3, by: number, face: Vector3, pressed: n
 		if breaks[name] == now then
 			breaks[name] = nil
 		end
-		cut()
+		Film.cut(name)
 		go()
 		if field then
 			Still.free(field)

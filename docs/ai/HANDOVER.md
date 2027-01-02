@@ -22,9 +22,9 @@ Update the section below before stopping and after each milestone, since a limit
 | Points 1 to 12, 14, 16, 17, 21, 22, 24, 25 | Done, most of it seen in Studio with one player. What was not seen stands behind each point |
 | 13, the change to the extras | Built, needs a new Capsule Run file |
 | 15, word pairs | Rules and code done. Three pictures missing, not played. Content is private |
-| 18, items and abilities | Thirteen of 30 built, seen and rated. The newest is Lunch break, which stops time inside a ball of 32 studs and has the first short film (9.0). Sounds of slide (Sd*), doors (Do*) and lunch (Lb*) are missing, stand-ins play. 17 are designed in the effect plan |
+| 18, items and abilities | Fifteen of 30 built, seen and rated. Lunch break stops time inside a ball of 32 studs (9.0), Personal space (8.9), Firm handshake (9.0, with a film). Sounds of slide (Sd*), doors (Do*), lunch (Lb*), Personal space (Sp*) and Firm handshake (Sk*) are missing, stand-ins play. 15 are designed in the effect plan |
 | 19, huge monsters | All ten have rules, models and effects. All effects rated 8.6 to 9.0. They wait for their upload |
-| 29, places and problems that clash | Designed in the list, nothing built |
+| 29, places and problems that clash | Rules, contract lines, index page and tests done (28 pairs, src/run/shared/Meets.luau). Visuals in MeetController are plain and not seen in Studio |
 | 20, new places | Zoo (8.7) and cruise ship (8.8) finished, wait for uploads. Rules and map of the theme park are merged, its models and sounds are missing |
 | 23 and 28, houses and stairs | Every place tested without Studio. Monsters follow people upstairs, two at once at most, tall ones wait outside. **Houses are no longer safe** from monsters of a person's size. Their searches pause and are shared out over several steps of the server |
 | 26, looks and decorations | 40 looks and ten decorations built and seen in Studio by one player |
@@ -37,7 +37,7 @@ Update the section below before stopping and after each milestone, since a limit
 
 **Full test run of 1194 suites at 12:00:** five failed for real. Alien and pirate are balanced again, and those that hit by luck are played 40 times instead of ten, so that chance no longer decides.
 
-**Next:** places and problems that clash (29), rarity and limits (30), then the 17 designed items and abilities and a new Overtime after the [film study](../VFX_WORKFLOW.md#rounds-after-the-first-version). Then look at houses and a large group of monsters in Studio.
+**Next:** the visuals of the clashing places (29), the index page for items and abilities (30), then the 15 designed items and abilities and a new Overtime after the [film study](../VFX_WORKFLOW.md#rounds-after-the-first-version). Then look at houses and a large group of monsters in Studio.
 
 **Waiting for Thac**
 

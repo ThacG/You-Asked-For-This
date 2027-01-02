@@ -131,12 +131,22 @@ Gear.List = {
 		{ price = 8000, level = 36, wait = 38, words = "60 studs, longer confusion", range = 60, begins = 0.45, daze = 2 },
 	}),
 	soon("Ability", "GoingUp", "Going up", 22, 3000, { 55, 50, 45 }, "A lift shoots out of the floor under you.", { "16 studs up", "20 studs up", "24 studs up" }),
-	soon("Ability", "PersonalSpace", "Personal space", 26, 3800, { 70, 62, 55 }, "Lift a hand, and everything keeps its distance.", { "26 studs", "30 studs", "34 studs" }),
+	-- begins: seconds from the press to the blow. radius: how far it is felt. daze: seconds a small monster lies there, and giant for how long the tall ones lose their step
+	ability("PersonalSpace", "Personal space", "Lift a hand, and everything keeps its distance.", "9CCBF2", {
+		{ price = 3800, level = 26, wait = 70, words = "26 studs", begins = 0.85, radius = 26, daze = 2, giant = 1.5 },
+		{ price = 7600, level = 34, wait = 62, words = "30 studs", begins = 0.85, radius = 30, daze = 2, giant = 1.5 },
+		{ price = 15200, level = 46, wait = 55, words = "34 studs", begins = 0.85, radius = 34, daze = 2.5, giant = 2 },
+	}),
 	soon("Ability", "FireDrill", "Fire drill", 28, 4200, { 90, 80, 70 }, "Every monster around leaves the building in good order.", { "40 studs", "50 studs", "60 studs" }),
 	soon("Ability", "HundredHits", "Hundred-hit shift", 32, 6000, { 80, 72, 64 }, "Everywhere at once. All the hits land at the end.", { "4 monsters", "5 monsters", "6 monsters" }),
 	soon("Ability", "StickyNote", "Sticky note", 34, 6500, { 24, 22, 20 }, "Stick one somewhere. Press again, and there you are.", { "2 notes, 120 studs", "3 notes, 120 studs", "3 notes, back sooner" }),
 	soon("Ability", "CtrlZ", "Ctrl+Z", 36, 7000, { 75, 68, 60 }, "Back to where you were a few seconds ago.", { "5 seconds", "6 seconds", "8 seconds" }),
-	soon("Ability", "FirmHandshake", "Firm handshake", 38, 8000, { 95, 88, 80 }, "One straight punch. The air does the rest.", { "60 studs", "80 studs", "110 studs" }),
+	-- begins: seconds from the press to the punch. long, wide: studs of wind. daze: seconds the one lies there who took all of it, the others less. giant: as above
+	ability("FirmHandshake", "Firm handshake", "One straight punch. The air does the rest.", "FFF1D2", {
+		{ price = 8000, level = 38, wait = 95, words = "60 studs", begins = 0.95, long = 60, wide = 14, daze = 5, giant = 2 },
+		{ price = 16000, level = 46, wait = 88, words = "80 studs", begins = 0.95, long = 80, wide = 14, daze = 5, giant = 2 },
+		{ price = 32000, level = 56, wait = 80, words = "110 studs", begins = 0.95, long = 110, wide = 14, daze = 6, giant = 2.5 },
+	}),
 	soon("Ability", "FinalDeadline", "Final deadline", 42, 10000, { 100, 90, 80 }, "Charge a ball of light, let go, and mind the wall.", { "40 studs", "60 studs", "The whole map" }, { uses = { 2, 2, 3 } }),
 	soon("Ability", "OutOfOffice", "Out of office", 44, 11500, { 85, 78, 70 }, "Nothing can touch you. You cannot touch anything either.", { "4 seconds", "5 seconds", "6 seconds" }),
 	ability("LunchBreak", "Lunch break", "Stop time within 32 studs. Shove somebody while they wait.", "E6B859", {

@@ -20,7 +20,10 @@ local Opener = require(Client:WaitForChild("GearFxOpener"))
 local Overtime = require(Client:WaitForChild("GearFxOvertime"))
 local Paper = require(Client:WaitForChild("GearFxPaper"))
 local Sfx = require(Client:WaitForChild("Sfx"))
+local Shake = require(Client:WaitForChild("GearFxShake"))
+local Shock = require(Client:WaitForChild("GearFxShock"))
 local Slide = require(Client:WaitForChild("GearFxSlide"))
+local Space = require(Client:WaitForChild("GearFxSpace"))
 local Stamp = require(Client:WaitForChild("GearFxStamp"))
 local Stapler = require(Client:WaitForChild("GearFxStapler"))
 local Swap = require(Client:WaitForChild("GearFxSwap"))
@@ -60,7 +63,7 @@ end
 Swap.Sound, Boss.Sound, Boss.Hand, Opener.Sound = sound, sound, hand, sound
 Slide.Sound, Slide.Hand, Doors.Sound, Doors.Hand = sound, hand, sound, hand
 Glue.Step, Paper.Step = Overtime.Step, Overtime.Step
-Lunch.Sound = sound
+Lunch.Sound, Shake.Sound, Shock.Sound, Space.Sound = sound, sound, sound, sound
 
 -- What lies in the hand for a moment. Everybody sees it, in the first person it lies in your own hand. Plain for as long as the model is not
 -- there ---------------------------------------------------------------------------------------------------------------------------------
@@ -161,6 +164,7 @@ GearShow.List = {
 	BubbleWrap = { Cast = Wrap.Cast, Pop = Wrap.Pop, Off = Wrap.Off },
 	DeskFan = { Cast = Fan.Cast, Push = Fan.Push, Over = Fan.Over, Flat = Fan.Flat, Off = Fan.Off },
 	EmergencySlide = { Cast = Slide.Cast, Slip = Slide.Slip, Off = Slide.Off },
+	FirmHandshake = { Cast = Shake.Cast, Punch = Shake.Punch, Fly = Shock.Fly, Bounce = Boss.Bounce, Off = Shake.Off },
 	GlueBottle = { Cast = Glue.Cast, Hold = Glue.Hold, Giant = Glue.Giant, Off = Glue.Off },
 	GrapplingStapler = { Pull = Stapler.Pull, Loot = Stapler.Loot, Snag = Stapler.Snag },
 	InflatableBoss = { Cast = Boss.Cast, Argue = Boss.Argue, Bang = Boss.Bang, Bounce = Boss.Bounce, Off = Boss.Off },
@@ -168,6 +172,7 @@ GearShow.List = {
 	LunchBreak = { Cast = Lunch.Cast, Off = Lunch.Off },
 	Overtime = { Cast = Overtime.Cast, Off = Overtime.Off },
 	PaperStorm = { Cast = Paper.Cast, Torn = Paper.Torn, Off = Paper.Off },
+	PersonalSpace = { Cast = Space.Cast, Fly = Shock.Fly, Bounce = Boss.Bounce, Off = Space.Off },
 	RevolvingDoors = { Cast = Doors.Cast, Through = Doors.Through, Off = Doors.Off },
 	Stamp = { Cast = Stamp.Cast, Bounce = Stamp.Bounce, Off = Stamp.Off },
 	SwapShift = { Cast = Swap.Cast, Swap = Swap.Swap, Off = Swap.Off },
@@ -181,7 +186,7 @@ function GearShow.Play(event: Event)
 		return
 	end
 	local player = Players:GetPlayerByUserId(event.by)
-	if player and event.kind ~= "Overtime" and event.kind ~= "LunchBreak" and (event.what == "Cast" or event.what == "Pull" or event.what == "Loot" or event.what == "Snag") and player ~= Players.LocalPlayer then
+	if player and event.kind ~= "Overtime" and HOLDS[event.kind] and (event.what == "Cast" or event.what == "Pull" or event.what == "Loot" or event.what == "Snag") and player ~= Players.LocalPlayer then
 		GearShow.Hand(player, event.kind, HOLDS[event.kind])
 	end
 	if player and event.kind == "LunchBreak" and event.what == "Cast" then -- the watch shows how long it still is

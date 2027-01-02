@@ -258,6 +258,29 @@ function GearFx.model(cast: Cast, name: string): Model?
 	return { pieces = pieces :: any, size = high - low }
 end
 
+-- Gives broken floor and dust the picture in the colour that is nearest to this floor. Nobody can colour a picture on a mesh in the game.
+function GearFx.tint(model: Model, color: Color3)
+	local set = ReplicatedStorage:FindFirstChild("GearPieces")
+	for _, piece in model.pieces do
+		local part, best, close = piece.part, nil :: string?, math.huge
+		local sheet = part:GetAttribute("Sheet")
+		for _, tone in if set and sheet then set:GetChildren() else {} do
+			if tone.Name == "Tone" and tone:GetAttribute("Sheet") == sheet then
+				local is = (tone :: Decal).Color3
+				local gap = (is.R - color.R) ^ 2 + (is.G - color.G) ^ 2 + (is.B - color.B) ^ 2
+				if gap < close then
+					best, close = (tone :: Decal).Texture, gap
+				end
+			end
+		end
+		if best then
+			(part :: any).TextureID = best
+		else
+			part.Color = color
+		end
+	end
+end
+
 -- The same from plain parts, for as long as the model is not there. list: { name, size, place, colour, shape, material }
 function GearFx.plain(cast: Cast, list: { { any } }, size: Vector3): Model
 	local pieces = {}

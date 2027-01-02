@@ -5,6 +5,7 @@ Hand pieces are modelled five times as large. FIT makes the baked ones as large 
 hand holds them, and turns what has a direction so that it looks to -Z, the way CFrame.lookAt does. The ones in models/ stay large."""
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -35,6 +36,7 @@ FIT = {'GearStampGiant': (1, (0, 0, 0), None), 'GearStampHand': (5, (0, 0, 4.4),
        **{'GearSlide' + n: (1, (0, 0, 0), 'nose') for n in ('Segment', 'End', 'Flat', 'Roll')}, 'GearSlideCase': (5, (0, 0, 4.2), 'nose'), 'GearSlideBox': (1.6, (0, 0, 0), 'nose'), 'GearSlideLid': (1.6, (0, 1.65, 2.33), 'nose'),
        **{'GearDoors' + n: (1, (0, 0, 0), 'nose') for n in ('Foot', 'Canopy', 'Side', 'Pane', 'Wings', 'Seam', 'Whirl', 'Rubble')}, 'GearDoorsHub': (3, (0, 0, 0), 'nose'), 'GearDoorsPack': (5, (0, 0, 1.2), 'nose'), 'GearDoorsShoe': (3, (0, 0, -.47), 'nose'),
        **{'GearLunch' + n: (1, (0, 0, 0), 'nose') for n in ('Dial', 'Long', 'Short', 'WheelA', 'WheelB', 'GlassA', 'GlassB', 'GlassC', 'GlassD', 'FloorA', 'FloorB', 'FloorC', 'Figures', 'Sweep', 'Wall', 'Hoop', 'PaneA', 'PaneB', 'PaneC', 'Leads', 'Crown', 'Clods', 'Bolt', 'Star', 'Step')},
+       **{n: (1, (0, 0, 0), 'nose') for n in ('GearShockSlabA', 'GearShockSlabB', 'GearShockSlabC', 'GearShockSlabD', 'GearShockStones', 'GearShockPuffsA', 'GearShockPuffsB', 'GearShockRays', 'GearShockWind', 'GearSpaceSign', 'GearShakeNose', 'GearShakeStreaks', 'GearShakeTrough', 'GearShakeCloud', 'GearShakeRag')}, 'GearShakeCuff': (5, (0, 0, 0), 'nose'),
        'GearLunchWatch': (5, (0, 0, 0), 'nose'), 'GearLunchSandwich': (5, (0, -.9, 0), 'nose')}
 TURN = {None: np.eye(3), 'nose': np.diag([-1., 1, -1]), 'down': np.array([[1., 0, 0], [0, 0, -1], [0, 1, 0]])}      # rows give x, y, z of Roblox
 bake.LOCAL = gate.LOCAL
@@ -154,6 +156,8 @@ def paint(model, baked, out):
                 P.inlay(c)
             elif kind == 'panes':
                 P.glass(c)
+            elif kind in ('rock', 'puff', 'gust', 'cloud', 'cloth'):
+                getattr(P, kind)(c)
             elif kind == 'slate':
                 P.slate(c)
             elif kind == 'food':
@@ -223,6 +227,16 @@ def local(model, tri, w, seen):
 
 
 surface.paint = paint
+TINTED = re.compile('GearShock(Slab|Stones|Puffs)|GearShakeTrough')     # these take the colour of the floor, so stage.py paints their sheets in several
+batches = bake.atlas.batches
+
+
+def apart(models):
+    mine = [m for m in models if TINTED.match(m.name)]
+    return batches([m for m in models if m not in mine]) + (batches(mine) if mine else [])
+
+
+bake.atlas.batches = apart
 
 
 def enter(names):
@@ -272,9 +286,18 @@ if __name__ == '__main__':
         enter(names)
     if not flags or '--bake' in flags:
         from local import inherited
-        shutil.rmtree(OUT / 'baked', ignore_errors=True)                 # the brush is not part of what bake.py remembers, so all of it again
+        state = OUT / 'baked/sheets.json'
+        some = '--all' not in flags and state.exists() and len(names) < len(BOOK['models'])
+        if some:                                                        # only the sheets these models lie on. --all after a change to the brush
+            old = json.loads(state.read_text())
+            for sheet in old.values():
+                if set(names) & set(sheet['names']):
+                    sheet['source'] = {}
+            state.write_text(json.dumps(old))
+        else:
+            shutil.rmtree(OUT / 'baked', ignore_errors=True)
         with inherited(OUT):
-            bake.run(PLACE, [])
+            bake.run(PLACE, names if some else [])
         fit()
     if flags & {'--look', '--quick'} or not flags:
         import show

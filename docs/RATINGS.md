@@ -19,9 +19,9 @@ Everything in the game with its rating, worst first. Written by `scripts/quality
 | --- | ---: | ---: | ---: | ---: | ---: |
 | [Places](#places) | 31 | 8.5 | 31 | 0 | 0 |
 | [Characters](#characters) | 127 | 8.3 | 127 | 0 | 0 |
-| [Models](#models) | 1601 | 8.2 | 1351 | 0 | 0 |
+| [Models](#models) | 1617 | 8.2 | 1367 | 0 | 0 |
 | [Screens](#screens) | 38 | 8.7 | 38 | 0 | 0 |
-| [Effects](#effects) | 36 | 8.7 | 36 | 0 | 0 |
+| [Effects](#effects) | 38 | 8.7 | 38 | 0 | 0 |
 | [Film](#film) | 1 | 8.0 | 1 | 0 | 0 |
 | [Sounds](#sounds) | 547 | 8.1 | 472 | 0 | 0 |
 | [Music](#music) | 27 | 8.0 | 26 | 0 | 0 |
@@ -617,7 +617,7 @@ Average 8.4
 
 ### Gear
 
-Average 8.5
+Average 8.4
 
 | Mark | Models |
 | ---: | --- |
@@ -625,13 +625,13 @@ Average 8.5
 | **7.6** | Gear Doors Seam |
 | **7.8** | Gear Glue Blot |
 | **7.9** | Gear Boss Tape, Gear Boss Rag, Gear Slide Flat |
-| **8** | Gear Glue Lump, Gear Glue Core, Gear Glue Bubble, Gear Glue Bubble Gleam, Gear Glue String, Gear Glue Torn, Gear Paper Dust, Gear Swap Rag, Gear Boss Arm, Gear Opener Sheath, Gear Opener Edge |
+| **8** | Gear Glue Lump, Gear Glue Core, Gear Glue Bubble, Gear Glue Bubble Gleam, Gear Glue String, Gear Glue Torn, Gear Paper Dust, Gear Swap Rag, Gear Boss Arm, Gear Opener Sheath, Gear Opener Edge, Gear Shock Stones |
 | **8.1** | Gear Swap Twist, Gear Boss Moustache, Gear Doors Foot, Gear Doors Side, Gear Doors Rubble |
-| **8.2** | Gear Glue Dry, Gear Glue Mound, Gear Boss Pack, Gear Opener Letter, Gear Doors Canopy, Gear Slide Roll |
+| **8.2** | Gear Glue Dry, Gear Glue Mound, Gear Boss Pack, Gear Opener Letter, Gear Doors Canopy, Gear Slide Roll, Gear Shake Cuff, Gear Shake Rag |
 | **8.3** | Gear Swap Figure, Gear Boss Tie, Gear Boss Plug, Gear Doors Hub, Gear Doors Wings, Gear Slide Lid |
-| **8.4** | Gear Paper Bird, Gear Paper Coat, Gear Paper Flock, Gear Paper Litter, Gear Fan Burst, Gear Glue Gleam, Gear Glue Gleam B, Gear Glue Note, Gear Boss Limp, Gear Slide Box, Gear Slide End, Gear Slide Segment |
+| **8.4** | Gear Paper Bird, Gear Paper Coat, Gear Paper Flock, Gear Paper Litter, Gear Fan Burst, Gear Glue Gleam, Gear Glue Gleam B, Gear Glue Note, Gear Boss Limp, Gear Slide Box, Gear Slide End, Gear Slide Segment, Gear Shock Slab A, Gear Shock Slab B, Gear Shock Slab C, Gear Shock Slab D, Gear Shock Puffs A, Gear Shock Puffs B, Gear Shock Wind, Gear Shake Nose, Gear Shake Streaks, Gear Shake Trough, Gear Shake Cloud |
 | **8.5** | Gear Glue Blob, Gear Swap Cards, Gear Opener Blade, Gear Opener Crescent, Gear Doors Pack, Gear Doors Whirl, Gear Lunch Sweep, Gear Lunch Wall, Gear Lunch Crown, Gear Lunch Clods, Gear Lunch Bolt, Gear Lunch Star, Gear Lunch Step |
-| **8.6** | Gear Wrap Worn, Gear Glue Puddle, Gear Glue Crown, Gear Paper Sheet, Gear Paper Core, Gear Fan Blades, Gear Fan Hand, Gear Fan Curl, Gear Doors Shoe, Gear Lunch Long, Gear Lunch Short, Gear Lunch Glass A, Gear Lunch Glass B, Gear Lunch Glass C, Gear Lunch Glass D |
+| **8.6** | Gear Wrap Worn, Gear Glue Puddle, Gear Glue Crown, Gear Paper Sheet, Gear Paper Core, Gear Fan Blades, Gear Fan Hand, Gear Fan Curl, Gear Doors Shoe, Gear Lunch Long, Gear Lunch Short, Gear Lunch Glass A, Gear Lunch Glass B, Gear Lunch Glass C, Gear Lunch Glass D, Gear Shock Rays, Gear Space Sign |
 | **8.7** | Gear Wrap Roll, Gear Slide Case, Gear Lunch Pane A, Gear Lunch Pane B, Gear Lunch Pane C, Gear Lunch Leads |
 | **8.8** | Gear Stapler, Gear Hook, Gear Glue Bottle, Gear Paper Stack, Gear Fan, Gear Lunch Wheel A, Gear Lunch Wheel B, Gear Lunch Floor A, Gear Lunch Floor B, Gear Lunch Floor C, Gear Lunch Hoop |
 | **8.9** | Gear Clip, Gear Lunch Figures, Gear Lunch Watch, Gear Lunch Sandwich |
@@ -952,6 +952,7 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **8.9** | Gear Doors | from behind the whirl is darker than in the picture | gate |
 | **8.9** | Gear Fan | Cream lines are weak on cream sand | gate |
 | **8.9** | Gear Overtime | The tape curls less than in the picture | gate |
+| **8.9** | Gear Space | Less loose furniture hangs in the air than in the picture, and the own hand is a plain block with a block avatar | gate |
 | **8.9** | Gear Swap | The empty outline stands in front of whoever arrives and hides them for half a second | gate |
 | **8.9** | Huge Cyclops | Tall grass hides the door that stays behind | gate |
 | **8.9** | Huge House | Purple smoke is short beside the picture | gate |
@@ -959,6 +960,7 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **8.9** | Huge Jellyfish | the crown where the big spark lands is drawn with fewer details than the rest | gate |
 | **9** | Gear Glue | The puddle floats on top of the tide at the beach | gate |
 | **9** | Gear Lunch | sounds are stand-ins, and the glass of the vault is calmer than in the picture | gate |
+| **9** | Gear Shake | The beams of light have hard edges, and long hair hides the face in the first shot | gate |
 | **9** | Gear Slide | in the sea its outline shows through the water | gate |
 | **9** | Huge Whale | one cloud of the sneeze can come close to the eyes | gate |
 | **9.1** | Gear Boss | In water the legs of the balloon are only an outline | gate |

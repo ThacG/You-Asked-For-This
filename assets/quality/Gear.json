@@ -3149,6 +3149,486 @@
      "stamp": "81b3b3da2151"
     }
    ]
+  },
+  "GearShockSlabA": {
+   "picture": "Concept_Effect_GearSpace_A.png",
+   "class": "small",
+   "most": 800,
+   "turn": 0,
+   "hangs": true,
+   "box": [
+    0.39453,
+    0.74306,
+    0.48047,
+    0.90972
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "The sides are plain"
+     ],
+     "stamp": "bf01aaaed02f"
+    }
+   ]
+  },
+  "GearShockSlabB": {
+   "picture": "Concept_Effect_GearSpace_A.png",
+   "class": "small",
+   "most": 800,
+   "turn": 0,
+   "hangs": true,
+   "box": [
+    0.5,
+    0.77778,
+    0.60938,
+    0.90972
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "The sides are plain"
+     ],
+     "stamp": "c6448ed05b20"
+    }
+   ]
+  },
+  "GearShockSlabC": {
+   "picture": "Concept_Effect_GearSpace_A.png",
+   "class": "small",
+   "most": 800,
+   "turn": 0,
+   "hangs": true,
+   "box": [
+    0.22656,
+    0.75,
+    0.40234,
+    0.91667
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "The sides are plain"
+     ],
+     "stamp": "cee4f29670d6"
+    }
+   ]
+  },
+  "GearShockSlabD": {
+   "picture": "Concept_Effect_GearSpace_A.png",
+   "class": "small",
+   "most": 800,
+   "turn": 0,
+   "hangs": true,
+   "box": [
+    0.60938,
+    0.75694,
+    0.73047,
+    0.86111
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "The sides are plain"
+     ],
+     "stamp": "4706de38e77d"
+    }
+   ]
+  },
+  "GearShockStones": {
+   "picture": "Concept_Effect_GearSpace_A.png",
+   "class": "small",
+   "most": 1200,
+   "turn": 0,
+   "hangs": true,
+   "box": [
+    0.39062,
+    0.73611,
+    0.5,
+    0.81944
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.0,
+      "match": 8.0,
+      "detail": 7.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "Only one kind of stone"
+     ],
+     "stamp": "c4456be6c3e3"
+    }
+   ]
+  },
+  "GearShockPuffsA": {
+   "picture": "Concept_Effect_GearSpace_A.png",
+   "class": "small",
+   "most": 2000,
+   "turn": 0,
+   "hangs": true,
+   "box": [
+    0.21484,
+    0.81944,
+    0.5,
+    1.0
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "The balls repeat when looked at closely"
+     ],
+     "stamp": "278bd210a28f"
+    }
+   ]
+  },
+  "GearShockPuffsB": {
+   "picture": "Concept_Effect_GearSpace_A.png",
+   "class": "small",
+   "most": 2000,
+   "turn": 0,
+   "hangs": true,
+   "box": [
+    0.5,
+    0.77778,
+    0.82812,
+    1.0
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "The balls repeat when looked at closely"
+     ],
+     "stamp": "65d544ebdd28"
+    }
+   ]
+  },
+  "GearShockRays": {
+   "picture": "Concept_Effect_GearSpace_A.png",
+   "class": "small",
+   "most": 600,
+   "turn": 0,
+   "hangs": true,
+   "box": [
+    0.0,
+    0.0,
+    1.0,
+    1.0
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 9.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "All of them lie in one plane"
+     ],
+     "stamp": "9c943b00fb09"
+    }
+   ]
+  },
+  "GearShockWind": {
+   "picture": "Concept_Effect_GearShake_A.png",
+   "class": "normal",
+   "most": 5000,
+   "turn": 30,
+   "hangs": true,
+   "box": [
+    0.42188,
+    0.08333,
+    0.66406,
+    0.59028
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "Looks a little solid from the side"
+     ],
+     "stamp": "c0ace85dd1b5"
+    }
+   ]
+  },
+  "GearSpaceSign": {
+   "picture": "Concept_Effect_GearSpace_A.png",
+   "class": "normal",
+   "most": 4000,
+   "turn": 0,
+   "hangs": true,
+   "box": [
+    0.3125,
+    0.40278,
+    0.6875,
+    0.75
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 9.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "Letters are small on a phone"
+     ],
+     "stamp": "d8b99d91cbfe"
+    }
+   ]
+  },
+  "GearShakeNose": {
+   "picture": "Concept_Effect_GearShake_A.png",
+   "class": "normal",
+   "most": 3000,
+   "turn": 60,
+   "hangs": true,
+   "box": [
+    0.42188,
+    0.25,
+    0.5625,
+    0.58333
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "Hardly seen, because it is gone in half a second"
+     ],
+     "stamp": "60039005412e"
+    }
+   ]
+  },
+  "GearShakeStreaks": {
+   "picture": "Concept_Effect_GearShake_A.png",
+   "class": "small",
+   "most": 600,
+   "turn": 80,
+   "hangs": true,
+   "box": [
+    0.46875,
+    0.25,
+    0.78125,
+    0.58333
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.0,
+      "match": 9.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "Simple"
+     ],
+     "stamp": "903071f443c0"
+    }
+   ]
+  },
+  "GearShakeTrough": {
+   "picture": "Concept_Effect_GearShake_A.png",
+   "class": "small",
+   "most": 2500,
+   "turn": 0,
+   "hangs": true,
+   "box": [
+    0.48438,
+    0.47222,
+    0.82031,
+    1.0
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.0,
+      "match": 9.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "The ribs repeat after ten studs"
+     ],
+     "stamp": "a680c183d257"
+    }
+   ]
+  },
+  "GearShakeCloud": {
+   "picture": "Concept_Effect_GearShake_A.png",
+   "class": "small",
+   "most": 2000,
+   "turn": 0,
+   "hangs": true,
+   "box": [
+    0.70703,
+    0.0,
+    0.91406,
+    0.44444
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "The six parts are the same"
+     ],
+     "stamp": "99aed2e51753"
+    }
+   ]
+  },
+  "GearShakeCuff": {
+   "picture": "Concept_Effect_GearShake_A.png",
+   "class": "small",
+   "most": 1200,
+   "turn": 90,
+   "hangs": true,
+   "box": [
+    0.3125,
+    0.36806,
+    0.4375,
+    0.56944
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "Stiff, it does not flap"
+     ],
+     "stamp": "f57fc259270a"
+    }
+   ]
+  },
+  "GearShakeRag": {
+   "picture": "Concept_Effect_GearShake_A.png",
+   "class": "small",
+   "most": 200,
+   "turn": 0,
+   "hangs": true,
+   "box": [
+    0.125,
+    0.0,
+    0.40625,
+    0.26389
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.0,
+      "match": 8.0,
+      "detail": 8.0,
+      "surface": 8.0,
+      "clean": 9.0
+     },
+     "faults": [
+      "Plain"
+     ],
+     "stamp": "00132ef6ed5d"
+    }
+   ]
   }
  }
 }

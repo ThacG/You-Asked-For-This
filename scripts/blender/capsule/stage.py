@@ -44,6 +44,12 @@ return function()
 		local folder = Instance.new("Folder")
 		folder.Name = set
 		for _, v in pieces do
+			if v.tone then -- another picture for the same pieces, in the colour of another floor, see GearFx.tint
+				local tone = Instance.new("Decal")
+				tone.Name, tone.Color3, tone.Texture, tone.Parent = "Tone", Color3.fromHex(v.tone), "rbxasset://textures/doubleg_run/" .. v.file, folder
+				tone:SetAttribute("Sheet", v.sheet)
+				continue
+			end
 			local part = AssetService:CreateMeshPartAsync(Content.fromUri("rbxasset://textures/doubleg_run/" .. v.file), { CollisionFidelity = Enum.CollisionFidelity.Box })
 			part.Name, part.Size = v.name, Vector3.new(unpack(v.size))
 			local glow = string.match(v.surface, "^Glow_(.+)")
@@ -65,6 +71,7 @@ return function()
 			part.Anchored, part.CanCollide, part.CanTouch, part.CanQuery = true, false, false, false
 			part:SetAttribute("Centre", Vector3.new(unpack(v.centre)))
 			part:SetAttribute("Surface", v.surface)
+			part:SetAttribute("Sheet", v.tints) -- which tones belong to it
 			part.Parent = folder
 			count += 1
 		end
@@ -72,6 +79,23 @@ return function()
 	end
 	return count .. " pieces"
 end"""
+
+
+TINTED = ("GearShockSlab", "GearShockStones", "GearShockPuffs", "GearShakeTrough")
+FLOORS = ("E3B36C", "D2CBBF", "8E9092", "55565C", "97653F", "B96E48", "78893F", "E6ECF6", "34343C", "E59DB4", "5FA3AE")   # sand, tiles, concrete, asphalt, wood, red earth, grass, snow, basalt, candy, under water
+
+
+def toned(sheet, picture, file, dst):
+    """Broken floor in the colour of the floor: one picture for each of them. Gives the rows that stage.py hands over."""
+    import cv2
+    light, rows = cv2.imread(str(picture)).astype("f4") / 255, []
+    for tone in FLOORS:
+        paint = np.array(list(bytes.fromhex(tone))[::-1], "f4") / 255
+        out = np.where(light < .93, light / .93 * paint, paint + (1 - paint) * (light - .93) / .07 * .55)           # the brightest stays nearly white
+        name = f"{file.removesuffix('.png')}-{tone}.png"
+        cv2.imwrite(str(dst / name), np.clip(out * 255, 0, 255).astype("u1"))
+        rows.append({"tone": tone, "file": name, "sheet": file})
+    return rows
 
 
 SLIDES = ("E8B930", "E07060", "6FC0A4")                          # the same order as COLORS in PoolHall.luau
@@ -122,12 +146,14 @@ def main():
                 for stale in [] if only else dst.glob(f"Sheet-{sheet}-*.png"):
                     stale.unlink()
                 shutil.copyfile(picture, dst / sheets[sheet])
+                if name == "GearPieces" and f.stem.startswith(TINTED):
+                    rows += toned(sheet, picture, sheets[sheet], dst)
             if sheet and "Slide" in row["parts"]:
                 painted(f.parents[1] / f"textures/{sheet}_color.png", f.stem, dst)
             for surface, p in row["parts"].items():
                 file = f"{name}-{f.stem}-{surface}-{tag}.mesh"
                 (dst / file).write_bytes(mesh_bytes(blob[surface]))
-                rows.append({"name": NAMES.get(name, {}).get(f.stem, f.stem), "surface": "Orb" if (f.stem, surface) == ("FindCrystalBall", "Glow_cyan") else surface, "file": file, "centre": p["centre"], "size": p["size"], **({"sheet": sheets[sheet], "dull": surface != "Slide" and made.get(f.stem, {}).get("material") not in SHINY} if sheet and surface in ("Body", "Slide") else {})})
+                rows.append({"name": NAMES.get(name, {}).get(f.stem, f.stem), "surface": "Orb" if (f.stem, surface) == ("FindCrystalBall", "Glow_cyan") else surface, "file": file, "centre": p["centre"], "size": p["size"], **({"tints": sheets[sheet]} if sheet and f.stem.startswith(TINTED) else {}), **({"sheet": sheets[sheet], "dull": surface != "Slide" and made.get(f.stem, {}).get("material") not in SHINY} if sheet and surface in ("Body", "Slide") else {})})
     if only:
         n = 1 + max([int(f.stem[4:]) for f in dst.glob("Some*.rbxmx")] or [0])
         (dst / f"Some{n}.rbxmx").write_text(f'<roblox version="4">{item("Some", text=BUILD.replace("__DATA__", json.dumps(data)))}</roblox>', encoding="utf-8")

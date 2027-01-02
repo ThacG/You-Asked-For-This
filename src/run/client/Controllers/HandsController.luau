@@ -368,7 +368,11 @@ local function draw(dt: number)
 	if load and os.clock() - load.at > 0.2 then
 		load = nil
 	end
-	local what = if item then item.kind elseif carrying then "Arms" elseif bagged() > 0 then "Bag" else ""
+	local signR, signL = nil :: { Vector3 }?, nil :: { Vector3 }?
+	if HandsController.Sign and not item and not carrying and bagged() == 0 then
+		signR, signL = HandsController.Sign()
+	end
+	local what = if signR then "Sign" elseif item then item.kind elseif carrying then "Arms" elseif bagged() > 0 then "Bag" else ""
 	if what ~= showing then
 		showing, rise = what, 0
 	end
@@ -395,6 +399,16 @@ local function draw(dt: number)
 	shift += V(-0.35, 0.3, -1) * (if calm then 0 else jab * out)
 	frame = camera.CFrame * CFrame.new(shift * NEAR) * CFrame.Angles(0, 0, sway.X * -0.25)
 	if what == "" then
+		return
+	end
+	if signR then
+		rise = 1
+		reach(arms[1], signR[1], signR[2], signR[3])
+		if signL then
+			reach(arms[2], signL[1], signL[2], signL[3])
+		else
+			hide(arms[2])
+		end
 		return
 	end
 	for from, thing in bag do
@@ -444,6 +458,10 @@ end
 function HandsController.Eyes(now: boolean)
 	own = now
 end
+
+-- What empty hands do in the view, set by an ability for as long as it lasts: for the right and the left one where the palm is, which way the
+-- arm points and where its thumb points. nil: that one is not there.
+HandsController.Sign = nil :: (() -> ({ Vector3 }?, { Vector3 }?))?
 
 -- Forward when it punches or throws, and back with a minus when it kicks.
 function HandsController.Jab(strength: number)

@@ -93,7 +93,7 @@ return function(theatre: any, Gear: any): string
 	end })
 	here.stand(base .. "Services/SmashService.luau", { Watch = function() end, Crush = function(x, z, radius)
 		table.insert(crushed, { x = x, z = z, radius = radius })
-	end, Breach = function(x, z, size, power)
+	end, Clear = function() end, Breach = function(x, z, size, power)
 		table.insert(breached, { x = x, z = z, size = size, power = power })
 		return 1
 	end, Ahead = function(x, z, dx, dz, far) -- the wall at 100 is an inner one when a test says so
@@ -658,6 +658,82 @@ return function(theatre: any, Gear: any): string
 	check("one that has not begun goes with them", #lies() == 2 and last(ann, "Off") ~= nil)
 	Service.Rest()
 	check("the end of the contract takes them all", #lies() == 0)
+
+	-- Personal space and firm handshake -------------------------------------------------------------------------------------------------
+	local BLOWS = { Skill1 = { id = "PersonalSpace", grade = 1 }, Skill2 = { id = "FirmHandshake", grade = 1 } }
+	local function blow()
+		fresh()
+		along, giants = { [ann] = BLOWS, [ben] = BLOWS }, true
+	end
+	blow()
+	move(ben, 10, 40)
+	small, large = beast(0, 50, { power = 1 }), beast(-8, 40, { big = true, power = 3 })
+	under, aim_ = beast(4, 50, { power = 1, kind = { under = true } }), beast(0, 60, { prey = true })
+	local outside = beast(0, 80, { power = 1 })
+	loot[1], loot[2], loot[3] = { at = V.new(5, 0.5, 48) }, { at = V.new(4, 0.5, 48), heavy = true }, { at = V.new(0, 0.5, 90) }
+	use(ann, "Skill1", ahead)
+	cast = last(ben, "Cast")
+	check("a hand is lifted, and everybody sees how far it is felt", cast and cast.radius == 26 and math.abs(cast.when - cast.from - 0.85) < 0.01)
+	move(ann, 0, 42)
+	step(0.6)
+	check("nothing moves before it is up", z(small) == 50 and #flat == 0 and #crushed == 0)
+	step(1.4)
+	check("a small one lands outside of the circle", z(small) > 42 + 26 and z(small) < 42 + 34)
+	local x_ = large.model:GetPivot().Position.X
+	check("a large one only slides", x_ < -10 and x_ > -22)
+	check("what is under the floor or too far away stays", z(under) == 50 and z(outside) == 80)
+	check("the target goes a shorter way", z(aim_) > 69 and z(aim_) < 74)
+	check("everybody who flies lies there for a moment", #flat == 3 and flat[1].seconds > 2)
+	check("loose loot flies, heavy and distant loot does not", loot[1].at.Z > 55 and loot[1].at.Y < 1.1 and loot[2].at.Z == 48 and loot[3].at.Z == 90)
+	local hop = last(ben, "Bounce")
+	check("a colleague flies too", hop and hop.who == 2 and hop.push.X > 10 and hop.push.Y > 20)
+	check("furniture breaks in waves, walls only close by, giants lose their step", #crushed == 3 and crushed[3].radius > crushed[1].radius and #breached > 0 and flinched[1].radius == 26 and noises[1] == 90)
+	use(ann, "Skill1", ahead)
+	check("and not again at once", (last(ann, "No") or {}).why ~= nil and last(ben, "Cast") == nil)
+	blow()
+	giants = false -- one of them would walk off with the glue
+	along[ben] = { Item1 = { id = "GlueBottle", grade = 1 } }
+	move(ben, 4, 46)
+	glued = beast(0, 52, { power = 1 })
+	use(ben, "Item1", V.new(0, 0, 52))
+	step(1)
+	use(ann, "Skill1", ahead)
+	step(1.8)
+	check("what stands in glue stays", z(glued) == 52)
+	blow()
+	small = beast(0, 50, { power = 1 })
+	use(ann, "Skill1", ahead)
+	Service.Drop(ann)
+	step(1.5)
+	check("whoever goes down before it does not do it", last(ben, "Off") ~= nil and z(small) == 50)
+
+	blow()
+	local first = beast(0, 52, { power = 1 })
+	local second, beside, back = beast(5, 60, { power = 1 }), beast(12, 60, { power = 1 }), beast(0, 30, { power = 1 })
+	loot[1], loot[2] = { at = V.new(2, 0.5, 60) }, { at = V.new(12, 0.5, 60) }
+	use(ann, "Skill2", ahead)
+	cast = last(ben, "Cast")
+	check("a punch says where it goes", cast and cast.face.Z > 0.99 and cast.long == 60 and cast.wide == 14)
+	step(1.1)
+	local punch = last(ben, "Punch")
+	check("and how far it got and who took all of it", punch and punch.hit == first.model and punch.long > 50 and punch.long <= 60)
+	step(1)
+	check("the first one flies to the end, but not through what holds", z(first) > 90 and z(first) < 100)
+	check("the next one is swept aside, those beside and behind it are not", z(second) > 70 and second.model:GetPivot().Position.X > 5 and z(beside) == 60 and z(back) == 30)
+	check("and lies there shorter", flat[1].seconds > 5 and flat[2].seconds < 3)
+	check("loot in the way flies, loot beside it does not", loot[1].at.Z > 68 and loot[2].at.Z == 60)
+	check("it breaks its way", #breached >= 7 and #crushed >= 7 and noises[1] == 130)
+	blow()
+	move(ann, 0, 12)
+	use(ann, "Skill2", V.new(0, 4.5, -40))
+	check("nobody punches the door", (last(ann, "No") or {}).why == "GearHome")
+	blow()
+	use(ann, "Skill2", ahead)
+	step(0.3)
+	Service.Rest()
+	here.mail = {}
+	step(1.5)
+	check("the end of the contract ends both", last(ben, "Punch") == nil)
 
 	-- Swap shift ----------------------------------------------------------------------------------------------------------------------
 	local SWAP = { Skill1 = { id = "SwapShift", grade = 1 }, Skill2 = { id = "Stamp", grade = 1 } }

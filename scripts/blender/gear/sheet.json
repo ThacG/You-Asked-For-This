@@ -48,6 +48,14 @@
   "Concept_Gear_Lunch.png": [
    1280,
    720
+  ],
+  "Concept_Effect_GearSpace_A.png": [
+   1280,
+   720
+  ],
+  "Concept_Effect_GearShake_A.png": [
+   1280,
+   720
   ]
  },
  "models": {
@@ -1342,6 +1350,214 @@
    "turn": 25,
    "hangs": true,
    "picture": "Concept_Gear_Lunch.png"
+  },
+  "GearShockSlabA": {
+   "class": "small",
+   "most": 800,
+   "px": [
+    505,
+    535,
+    615,
+    655
+   ],
+   "turn": 0,
+   "hangs": true,
+   "picture": "Concept_Effect_GearSpace_A.png"
+  },
+  "GearShockSlabB": {
+   "class": "small",
+   "most": 800,
+   "px": [
+    640,
+    560,
+    780,
+    655
+   ],
+   "turn": 0,
+   "hangs": true,
+   "picture": "Concept_Effect_GearSpace_A.png"
+  },
+  "GearShockSlabC": {
+   "class": "small",
+   "most": 800,
+   "px": [
+    290,
+    540,
+    515,
+    660
+   ],
+   "turn": 0,
+   "hangs": true,
+   "picture": "Concept_Effect_GearSpace_A.png"
+  },
+  "GearShockSlabD": {
+   "class": "small",
+   "most": 800,
+   "px": [
+    780,
+    545,
+    935,
+    620
+   ],
+   "turn": 0,
+   "hangs": true,
+   "picture": "Concept_Effect_GearSpace_A.png"
+  },
+  "GearShockStones": {
+   "class": "small",
+   "most": 1200,
+   "px": [
+    500,
+    530,
+    640,
+    590
+   ],
+   "turn": 0,
+   "hangs": true,
+   "picture": "Concept_Effect_GearSpace_A.png"
+  },
+  "GearShockPuffsA": {
+   "class": "small",
+   "most": 2000,
+   "px": [
+    275,
+    590,
+    640,
+    720
+   ],
+   "turn": 0,
+   "hangs": true,
+   "picture": "Concept_Effect_GearSpace_A.png"
+  },
+  "GearShockPuffsB": {
+   "class": "small",
+   "most": 2000,
+   "px": [
+    640,
+    560,
+    1060,
+    720
+   ],
+   "turn": 0,
+   "hangs": true,
+   "picture": "Concept_Effect_GearSpace_A.png"
+  },
+  "GearShockRays": {
+   "class": "small",
+   "most": 600,
+   "px": [
+    0,
+    0,
+    1280,
+    720
+   ],
+   "turn": 0,
+   "hangs": true,
+   "picture": "Concept_Effect_GearSpace_A.png"
+  },
+  "GearSpaceSign": {
+   "class": "normal",
+   "most": 4000,
+   "px": [
+    400,
+    290,
+    880,
+    540
+   ],
+   "turn": 0,
+   "hangs": true,
+   "picture": "Concept_Effect_GearSpace_A.png"
+  },
+  "GearShockWind": {
+   "class": "normal",
+   "most": 5000,
+   "px": [
+    540,
+    60,
+    850,
+    425
+   ],
+   "turn": 30,
+   "hangs": true,
+   "picture": "Concept_Effect_GearShake_A.png"
+  },
+  "GearShakeNose": {
+   "class": "normal",
+   "most": 3000,
+   "px": [
+    540,
+    180,
+    720,
+    420
+   ],
+   "turn": 60,
+   "hangs": true,
+   "picture": "Concept_Effect_GearShake_A.png"
+  },
+  "GearShakeStreaks": {
+   "class": "small",
+   "most": 600,
+   "px": [
+    600,
+    180,
+    1000,
+    420
+   ],
+   "turn": 80,
+   "hangs": true,
+   "picture": "Concept_Effect_GearShake_A.png"
+  },
+  "GearShakeTrough": {
+   "class": "small",
+   "most": 2500,
+   "px": [
+    620,
+    340,
+    1050,
+    720
+   ],
+   "turn": 0,
+   "hangs": true,
+   "picture": "Concept_Effect_GearShake_A.png"
+  },
+  "GearShakeCloud": {
+   "class": "small",
+   "most": 2000,
+   "px": [
+    905,
+    0,
+    1170,
+    320
+   ],
+   "turn": 0,
+   "hangs": true,
+   "picture": "Concept_Effect_GearShake_A.png"
+  },
+  "GearShakeCuff": {
+   "class": "small",
+   "most": 1200,
+   "px": [
+    400,
+    265,
+    560,
+    410
+   ],
+   "turn": 90,
+   "hangs": true,
+   "picture": "Concept_Effect_GearShake_A.png"
+  },
+  "GearShakeRag": {
+   "class": "small",
+   "most": 200,
+   "px": [
+    160,
+    0,
+    520,
+    190
+   ],
+   "turn": 0,
+   "hangs": true,
+   "picture": "Concept_Effect_GearShake_A.png"
   }
  }
 }

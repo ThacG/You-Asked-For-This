@@ -1094,7 +1094,9 @@ end
 function CreatureService.Drift(animal: any, dx: number, dz: number)
 	if animal.lunch then return end
 	local mind = animal.mind
-	Grid.tread(animal.world.floor, mind, mind.x + dx, mind.z + dz)
+	if Grid.tread(animal.world.floor, mind, mind.x + dx, mind.z + dz) and scene and animal.model.PrimaryPart then
+		show(scene, animal) -- one that is stunned is not drawn by its own step
+	end
 end
 
 -- One that Hunters() gave leaves what it was doing and comes over, as near as said, and then looks at that spot. It thinks of nothing else

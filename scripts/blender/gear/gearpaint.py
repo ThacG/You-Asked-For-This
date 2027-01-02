@@ -21,7 +21,8 @@ tones.WANTED.update({name: (colour, like) for name, colour, like in [
     ("graft", "E8701E", "orange"), ("graftI", "E6D6BC", "cream"), ("graftG", "DE5A1C", "orange"), ("graftP", "EBD3A4", "tan"), ("glace", "CFA873", "tan"),
     ("gcase", "5A3226", "brick"), ("gcaseD", "7A4630", "brick"), ("gcaseI", "3A211C", "brick"), ("gshoe", "56332A", "brick"), ("gshoeD", "4A281D", "brick"), ("gsteelB", "9AA0A6", "steel"),
     ("gwal", "6E3220", "brick"), ("gwalD", "562519", "brick"), ("ginlay", "3E8FE0", "blue"), ("gfrost", "BFD3C6", "glazeL"), ("gplas", "D3BD9C", "tan"), ("gplasD", "A98F6C", "tan"),
-    ("gglow", "FFF1CF", "cream"), ("gpane", "E9EBE0", "glazeL"), ("gnight", "1D3A66", "blue"), ("gbrassO", "8A5C24", "brass"), ("gbrassOD", "5E3D1A", "crust"), ("gslat", "3A3836", "charcoal"), ("gslatD", "2C2A2A", "ink"), ("gcrumb", "E9CFA0", "tan"), ("gcrust", "9A5527", "brick"), ("gleaf", "7FA82E", "green"), ("gtoma", "C23A22", "red"), ("gchees", "F2A71F", "orange")]})
+    ("gglow", "FFF1CF", "cream"), ("gpane", "E9EBE0", "glazeL"), ("gnight", "1D3A66", "blue"), ("gbrassO", "8A5C24", "brass"), ("gbrassOD", "5E3D1A", "crust"), ("gslat", "3A3836", "charcoal"), ("gslatD", "2C2A2A", "ink"), ("gcrumb", "E9CFA0", "tan"), ("gcrust", "9A5527", "brick"), ("gleaf", "7FA82E", "green"), ("gtoma", "C23A22", "red"), ("gchees", "F2A71F", "orange"),
+    ("grock", "D9D4CD", "cream"), ("grockD", "9C958E", "steel"), ("gpuff", "F1ECE4", "cream"), ("ggust", "F7F4EE", "cream"), ("ggustR", "F7F4EE", "cream"), ("grockT", "CFC9C1", "cream"), ("ggustD", "3A3D4A", "ink"), ("gsafe", "F4B62A", "orange"), ("gcloud", "E9E6E6", "cream"), ("gcloth", "EFE2C8", "cream"), ("gclothD", "BFA988", "tan")]})
 F = looks.Finish
 FINISHES = {
     "lacquer": (F("dark_wood", 8, .9, (.12, .3), 0, .25, "B8743E", .45, True), None),
@@ -51,6 +52,8 @@ FINISHES = {
     "inlay": (F("leather_white", 3, 1, (.04, .1), 0, 0, "", .05), None),
     "panes": (F("white_plaster_02", 3, .98, (.08, .2), 0, .1, "6FB0DC", .2), None),
     "slate": (F("white_plaster_02", 3, .96, (.8, .95), 0, .25, "6E6A66", .4), None),
+    "rock": (F("white_plaster_02", 3, .96, (.8, .95), 0, .25, "FFFFFF", .4), None),
+    **{k: (F("white_plaster_02", 3, 1, (.8, .95), 0, 0, "", .05), None) for k in ("puff", "gust", "cloud", "cloth")},
     "food": (F("white_plaster_02", 3, .97, (.7, .9), 0, .15, "C9AE7C", .2), None),
     "form": (F("white_plaster_02", 3, .97, (.7, .9), 0, .15, "C9AE7C", .2), None),
     "stroke": (F("white_plaster_02", 3, 1, (.8, .95), 0, 0, "", .05), None),
@@ -755,6 +758,94 @@ def slate(x):
     if x['edge'] is not None:
         mix(c, '9C8F7E', step(.55, 1.05, x['edge'] + (fbm(p * 2.6, 405, 4) - .5) * .9) * .75)
     mix(c, '100F10', step(.1, -.9, n[:, 2]) * .5)
+
+
+def rock(x):
+    """Broken floor without a colour of its own: the game gives it that of the floor it came out of. Pale top with cracks, darker broken sides."""
+    c, p, n = x['c'], x['p'], x['n']
+    f, g = fbm(p * 1.1, 411, 4), fbm(p * np.array([2.4, 2.4, .7]), 413, 3)
+    flat = step(.35, .75, n[:, 2])
+    groove = x['key'] == 'grockT'
+    c[:] = rgb('E2DDD6' if x['key'] != 'grockD' else 'B5AEA6')
+    mix(c, 'BDB6AD', step(.52, .36, f) * .65)
+    mix(c, 'F6F2EB', step(.56, .72, f) * flat * .7)
+    mix(c, '8C857D', (1 - flat) * (.45 + .4 * step(.55, .42, g)))                          # layers in the broken side
+    if groove:                                                                             # the deeper, the darker, and ribs where it was pushed along
+        deep = step(3.9, .6, np.abs(p[:, 0]))
+        mix(c, '6B635C', deep * .85)
+        rib = np.mod(p[:, 1] + .014 * p[:, 0] ** 2 + (fbm(p * .8, 421, 2) - .5) * .5, 1.)
+        mix(c, '3F3935', step(.30, .12, np.abs(rib - .5)) * deep * .7)
+        mix(c, 'EFE9E0', step(.16, .04, np.abs(rib - .02)) * deep * .35)
+    else:                                                                                  # one long crack, and a finer one that leaves it
+        for way, seed, wide in (((.95, .34), 415, .060), ((-.30, .9), 417, .036)):
+            line = p[:, 0] * way[0] + p[:, 1] * way[1] + (fbm(p * .9, seed, 4) - .5) * 1.9 + .25
+            crack = np.abs(np.mod(line, 2.3) - 1.15)
+            mix(c, '3A3531', step(wide, wide * .4, crack) * (.5 + .45 * flat))
+            mix(c, 'FFFDF8', np.exp(-((crack - wide * 1.5) / (wide * .4)) ** 2) * flat * .5)
+    if x['edge'] is not None:
+        mix(c, 'FFFCF6', step(.55, 1.0, x['edge'] + (fbm(p * 2.6, 419, 4) - .5) * .8) * .85)
+    mix(c, '45403B', step(.15, -1.0, p[:, 2]) * .75)
+
+
+def puff(x):
+    """Dust as somebody would draw it, without a colour of its own."""
+    c, p, n = x['c'], x['p'], x['n']
+    way = n @ np.array([-.30, -.35, .89], 'f') + (fbm(p * .9, 421, 3) - .5) * .28
+    c[:] = rgb('E4DCD2')
+    mix(c, 'C6B9AD', step(.14, .06, way))
+    mix(c, 'A2948A', step(-.22, -.32, way))
+    mix(c, 'F4EEE5', step(.48, .56, way))
+    mix(c, 'FFFFFF', step(.84, .90, way))
+    mix(c, 'A99B90', step(.7, .0, p[:, 2]) * .45)
+
+
+def gust(x):
+    """Torn wind: nearly white, cool in the folds, ink at the tips. And the yellow tape of a floor that was walked on."""
+    c, p, n = x['c'], x['p'], x['n']
+    f = fbm(p * .9, 423, 3)
+    if x['key'] == 'gsafe':
+        c[:] = rgb('F6B727')
+        mix(c, 'FFD35A', step(.52, .66, fbm(p * 1.4, 425, 3)) * .6)
+        mix(c, '8E6210', step(.34, .27, fbm(p * 2.3, 427, 4)) * .55)
+        return
+    if x['key'] == 'ggustD':
+        c[:] = rgb('5A5F72')
+        return
+    if x['key'] == 'ggustR':                                                                # drawn along the way it blows: round the ring
+        a, r = np.arctan2(p[:, 0], p[:, 2]), np.hypot(p[:, 0], p[:, 2])
+        f = .55 * fbm(np.column_stack([np.sin(a) * 3.2, np.cos(a) * 3.2, r * 2.3 + p[:, 1] * 1.7 + a * 1.2]), 423, 3) + .45 * f
+    else:                                                                                  # or back from its point
+        a, r = np.arctan2(p[:, 0], p[:, 2]), np.hypot(p[:, 0], p[:, 2])
+        f = .6 * fbm(np.column_stack([np.sin(a - r * .05) * 7, np.cos(a - r * .05) * 7, p[:, 1] * .3]), 425, 3) + .4 * f
+    c[:] = rgb('FAF7F1')
+    mix(c, 'D3D5E0', step(.50, .42, f) * .85)
+    mix(c, 'A7ABBE', step(.36, .30, f) * .8)
+    mix(c, 'FFFFFF', step(.60, .66, f))
+
+
+def cloud(x):
+    """Round the hole the sun lies on it, further out it is white and grey."""
+    c, p, n = x['c'], x['p'], x['n']
+    way = n @ np.array([0, 0, -.45], 'f') + (fbm(p * .6, 429, 3) - .5) * .35
+    far = np.hypot(p[:, 0], p[:, 1])
+    inward = -(n[:, 0] * p[:, 0] + n[:, 1] * p[:, 1]) / np.maximum(far, .1)
+    c[:] = rgb('E7E6EA')
+    mix(c, 'B9BBC8', step(.16, .30, way))
+    mix(c, 'FFFFFF', step(-.02, -.16, way))
+    warm = step(12.4, 8.6, far + (fbm(p * .5, 431, 3) - .5) * 3)
+    mix(c, 'F2C274', warm * .75)
+    mix(c, 'FFF0BE', step(10.6, 8.4, far) * step(.05, .55, inward))
+
+
+def cloth(x):
+    c, p = x['c'], x['p']
+    f = fbm(p * 1.1, 433, 3)
+    c[:] = rgb('F1E6D0' if x['key'] == 'gcloth' else 'C4B091')
+    mix(c, 'D9C8A6', step(.5, .28, f) * .55)
+    mix(c, 'FBF3E0', step(.55, .75, f) * .5)
+    mix(c, 'B89F78', step(.06, .0, np.abs(np.mod(p[:, 2] * 2.2 + f * 1.6, 1.) - .5)) * .45)       # folds
+    if x['edge'] is not None:
+        mix(c, 'FFFDF4', step(.6, 1., x['edge']) * .6)
 
 
 def food(x):

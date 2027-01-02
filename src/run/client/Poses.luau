@@ -48,7 +48,7 @@ local function jointsOf(character: Model): { { any } }
 	if not list or #list < 13 then -- parts may still arrive
 		list = {}
 		for _, item in character:GetDescendants() do
-			if Poses.Ball[item.Name] and (item:IsA("Motor6D") or item:IsA("AnimationConstraint")) then
+			if (Poses.Ball[item.Name] or item.Name == "RightWrist") and (item:IsA("Motor6D") or item:IsA("AnimationConstraint")) then
 				table.insert(list, { item, item.Name })
 			end
 		end
@@ -63,8 +63,11 @@ end
 -- lift: how many studs the whole body is drawn above where it really stands.
 function Poses.apply(character: Model, pose: Pose, share: number, from: Pose?, lift: number?)
 	for _, joint in jointsOf(character) do
-		local was = if from then from[joint[2]] else joint[1].Transform
-		joint[1].Transform = was:Lerp(if lift and joint[2] == "Root" then CFrame.new(0, lift, 0) * pose.Root else pose[joint[2]], share)
+		local goal = pose[joint[2]]
+		if goal then -- only some say what the wrist does
+			local was = from and from[joint[2]] or joint[1].Transform
+			joint[1].Transform = was:Lerp(if lift and joint[2] == "Root" then CFrame.new(0, lift, 0) * goal else goal, share)
+		end
 	end
 end
 

@@ -55,11 +55,12 @@ return function(theatre: any, Shop: any): string
 	end }
 	here.stand("src/lobby/client/Kit.luau", { MINT = "mint", YELLOW = "yellow", IVORY = white, gui = class("ScreenGui"), text = class("TextLabel") })
 	here.stand(client .. "Hardware.luau", { INK = white })
-	here.stand(client .. "Controllers/HandsController.luau", { Jab = function()
+	local Hands: any = { Jab = function()
 		hands += 1
 	end, Home = function(place)
 		arms = place
-	end })
+	end }
+	here.stand(client .. "Controllers/HandsController.luau", Hands)
 	local slots: { [string]: any } = {}
 	for _, name in { "Item1", "Item2", "Skill1", "Skill2" } do
 		slots[name] = class("Frame")()
@@ -180,7 +181,7 @@ return function(theatre: any, Shop: any): string
 		calm = less
 		for kind, moments in Show.List do
 			for what in moments do
-				remote.OnClientEvent:Fire({ kind = kind, what = what, by = 2, who = 2, at = V.new(0, 0, 70), when = now() + 0.5, level = 1, from = now(), stops = now() + 0.6, hook = V.new(0, 8, 90), to = V.new(0, 0, 62), radius = 7, high = 30 })
+				remote.OnClientEvent:Fire({ kind = kind, what = what, by = 2, who = 2, at = V.new(0, 0, 70), when = now() + 0.5, level = 1, from = now(), stops = now() + 0.6, hook = V.new(0, 8, 90), to = V.new(0, 0, 62), radius = 7, high = 30, face = V.new(0, 0, -1), long = 60, wide = 14, full = 60, way = V.new(0, 0, -1), far = 20, flies = 0.6, lies = 2 })
 				film(1.2)
 			end
 		end
@@ -648,6 +649,38 @@ return function(theatre: any, Shop: any): string
 	shouter:SetAttribute("LunchBy", nil)
 	shouter.Parent = here.workspace
 	ben:SetAttribute("LunchBy", nil)
+	-- Personal space and firm handshake: as many parts as planned, who flies, your own hands, and nothing stays
+	local function blow(kind: string, what: string, more: { [string]: any }?)
+		local event: any = { kind = kind, what = what, by = 1, at = own.Position, when = now(), from = now(), level = 1, radius = 26, face = V.new(0, 0, -1), long = 60, wide = 14, full = 60 }
+		for key, value in more or {} do
+			event[key] = value
+		end
+		remote.OnClientEvent:Fire(event)
+	end
+	for kind, most in { PersonalSpace = 48, FirmHandshake = 100 } do
+		blow(kind, "Cast", { when = now() + 0.95 })
+		film(0.6)
+		check(kind .. " shows your own hands", Hands.Sign ~= nil and Hands.Sign() ~= nil)
+		film(0.5)
+		if kind == "FirmHandshake" then
+			blow(kind, "Punch", { long = 40 })
+		end
+		film(0.4)
+		parts = count("Part") + count("MeshPart") + count("WedgePart")
+		check(`{kind} has {parts} parts`, #folders() == 1 and parts <= most and count("PointLight") == 1)
+		film(6.6)
+		check(kind .. " leaves nothing", #folders() == 0 and Hands.Sign == nil)
+		blow(kind, "Cast", { when = now() + 0.95 })
+		film(0.5)
+		blow(kind, "Off")
+		film(0.1)
+		check(kind .. " can be cut short", #folders() == 0 and Hands.Sign == nil)
+	end
+	blow("PersonalSpace", "Fly", { body = shouter, way = V.new(0, 0, -1), far = 20, heavy = false, flies = 0.6, lies = 2 })
+	film(0.3)
+	check("whoever is thrown turns over in the air", GearFx.Tugs[shouter] ~= nil and GearFx.Tugs[shouter].Position.Y > 1)
+	film(1.4)
+	check("and is let go", GearFx.Tugs[shouter] == nil and #folders() == 0)
 	-- The revolving doors: both at once, whoever goes through, and the way out
 	before = #sounds
 	local here1, there1 = V.new(0, 0, 50), V.new(20, 0, 62)

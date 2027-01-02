@@ -1540,5 +1540,53 @@
    "clean": 8.9
   },
   "before": []
+ },
+ "effect/GearSpace": {
+  "kind": "effect",
+  "by": "Claude Code",
+  "picture": "Concept_Effect_GearSpace_A.png",
+  "faults": [
+   "Less loose furniture hangs in the air than in the picture, and the own hand is a plain block with a block avatar"
+  ],
+  "shots": [
+   "assets/previews/Effect_GearSpace_1.jpg",
+   "assets/previews/Effect_GearSpace_2.jpg",
+   "assets/previews/Effect_GearSpace_3.jpg"
+  ],
+  "on": "2027-01-02",
+  "marks": {
+   "match": 9.0,
+   "story": 9.0,
+   "timing": 9.0,
+   "readable": 9.0,
+   "clean": 8.5
+  },
+  "before": [
+   8.9
+  ]
+ },
+ "effect/GearShake": {
+  "kind": "effect",
+  "by": "Claude Code",
+  "picture": "Concept_Effect_GearShake_A.png",
+  "faults": [
+   "The beams of light have hard edges, and long hair hides the face in the first shot"
+  ],
+  "shots": [
+   "assets/previews/Effect_GearShake_1.jpg",
+   "assets/previews/Effect_GearShake_2.jpg",
+   "assets/previews/Effect_GearShake_3.jpg"
+  ],
+  "on": "2027-01-02",
+  "marks": {
+   "match": 9.0,
+   "story": 9.0,
+   "timing": 9.5,
+   "readable": 9.0,
+   "clean": 8.5
+  },
+  "before": [
+   9.0
+  ]
  }
 }
