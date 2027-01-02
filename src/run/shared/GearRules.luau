@@ -161,19 +161,29 @@ function Rules.lift(t: number, high: number, down: number?, quick: boolean?): nu
 	return high - 0.35 * math.sin(math.min(1, after / 0.5) * math.pi * 2) * (1 - math.min(1, after / 0.5))
 end
 
--- Overtime ----------------------------------------------------------------------------------------------------------------------------
+-- Overtime and the triple espresso ---------------------------------------------------------------------------------------------------------
 
--- What Overtime does to every speed right now. The times are attributes of the player, in the time of the server.
+local RUNS = { { "OverFrom", "OverUntil", "PantUntil", "OverFast", "OverSlow" }, { "EspFrom", "EspUntil", "YawnUntil", "EspFast", "EspSlow" } }
+-- What they do to every speed right now: the faster one counts, and as long as one of them runs the other sends no bill. The times are
+-- attributes of the player, in the time of the server.
 function Rules.legs(player: Player, clock: number): number
-	local from = player:GetAttribute("OverFrom") :: number?
-	if not from or clock < from then
-		return 1
-	elseif clock < (player:GetAttribute("OverUntil") :: number? or 0) then
-		return player:GetAttribute("OverFast") :: number? or 1
-	elseif clock < (player:GetAttribute("PantUntil") :: number? or 0) then
-		return player:GetAttribute("OverSlow") :: number? or 1
+	local fast, slow = 1, 1
+	for _, names in RUNS do
+		local from = player:GetAttribute(names[1]) :: number?
+		if from and clock >= from then
+			if clock < (player:GetAttribute(names[2]) :: number? or 0) then
+				fast = math.max(fast, player:GetAttribute(names[4]) :: number? or 1)
+			elseif clock < (player:GetAttribute(names[3]) :: number? or 0) then
+				slow = math.min(slow, player:GetAttribute(names[5]) :: number? or 1)
+			end
+		end
 	end
-	return 1
+	return if fast > 1 then fast else slow
+end
+
+-- After the coffee nobody runs, and there is no breath left to do it with.
+function Rules.drowsy(player: Player, clock: number): boolean
+	return clock < (player:GetAttribute("YawnUntil") :: number? or 0) and clock >= (player:GetAttribute("EspUntil") :: number? or math.huge) and not Rules.running(player, clock)
 end
 
 -- Nobody gets tired while it lasts. The bill comes afterwards.

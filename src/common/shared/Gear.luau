@@ -101,7 +101,12 @@ Gear.List = {
 	}, true),
 	soon("Item", "CompanyMagnet", "Company magnet", 40, 8000, { 1, 2, 3 }, "Calls all loot in the room, and every robot.", { "1 pull", "2 pulls", "3 pulls" }),
 	soon("Item", "StaplerScroll", "Forbidden stapler scroll", 45, 11000, { 1, 2, 2 }, "A storm of glowing staples pins down every monster.", { "1 scroll", "2 scrolls", "2 wider scrolls" }),
-	soon("Item", "TripleEspresso", "Triple espresso", 12, 1400, { 1, 2, 2 }, "Fast and never out of breath. Then you yawn.", { "1 cup, 15 seconds", "2 cups, 15 seconds", "2 cups, 18 seconds" }),
+	-- begins: seconds until the cup is empty. lasts, pants: seconds of running and of yawning. fast, slow: what that does to every speed
+	item("TripleEspresso", "Triple espresso", "Fast and never out of breath. Then you yawn.", "C8741E", {
+		{ price = 1400, level = 12, uses = 1, wait = 19, words = "1 cup, 15 seconds", begins = 0.9, lasts = 15, pants = 6, fast = 1.3, slow = 0.7 },
+		{ price = 2800, level = 20, uses = 2, wait = 19, words = "2 cups, 15 seconds", begins = 0.9, lasts = 15, pants = 5, fast = 1.3, slow = 0.7 },
+		{ price = 5600, level = 32, uses = 2, wait = 19, words = "2 cups, 18 seconds", begins = 0.9, lasts = 18, pants = 4, fast = 1.3, slow = 0.7 },
+	}),
 	soon("Item", "StaffEntrance", "Staff entrance", 36, 7000, { 1, 1, 2 }, "A door straight into the capsule, for everybody. Everybody.", { "1 door, 10 seconds", "1 door, 12 seconds", "2 doors, 14 seconds" }),
 	soon("Item", "ImmortalityClause", "Immortality clause", 48, 14000, { 1, 1, 1 }, "Small print. When you go down, it puts you back up.", { "20 seconds of wings", "25 seconds of wings", "30 seconds of wings" }, { run = 1 }),
 	soon("Item", "Termination", "Notice of termination", 50, 16000, { 1, 1, 1 }, "Write a name on it. In 40 seconds somebody packs their desk.", { "1 letter in a run", "It takes 34 seconds", "It takes 28 seconds" }, { run = 1 }),

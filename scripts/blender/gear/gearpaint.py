@@ -26,6 +26,8 @@ tones.WANTED.update({name: (colour, like) for name, colour, like in [
     ("grock", "D9D4CD", "cream"), ("grockD", "9C958E", "steel"), ("gpuff", "F1ECE4", "cream"), ("ggust", "F7F4EE", "cream"), ("ggustR", "F7F4EE", "cream"), ("grockT", "CFC9C1", "cream"), ("ggustD", "3A3D4A", "ink"), ("gsafe", "F4B62A", "orange"), ("gcloud", "E9E6E6", "cream"), ("gcloth", "EFE2C8", "cream"), ("gclothD", "BFA988", "tan"),
     ("gbas", "3B3744", "charcoal"), ("gbasD", "2A2732", "ink"), ("gmud", "6B4023", "brick"), ("gmudW", "5A341C", "brick"), ("gice", "9AD0EC", "glazeL"), ("gsnow", "E9F6FD", "cream"), ("gleaf", "4FA53A", "glazeL"),
     ("gnot", "FFD21C", "orange"), ("gnotD", "F2B60E", "orange"), ("gnotL", "FFF5D2", "paper"), ("gman", "F0E4CC", "paper"), ("gmanD", "DCCBAA", "paper"), ("gmanH", "5A5048", "ink"), ("gpen", "3A2C22", "ink"),
+    ("gcof", "3E1E0E", "brick"), ("gcofA", "C8741E", "orange"), ("gcofF", "F6DDB0", "cream"), ("gcup", "F6EAD4", "paper"), ("gcupD", "CDB896", "paper"), ("gstri", "E2572B", "orange"), ("gwarn", "F7B51E", "orange"), ("gblak", "231C1E", "ink"), ("gtrou", "C7AE88", "tan"),
+    ("geye", "FFFDF6", "cream"), ("gsole", "8A6B4C", "tan"), ("gbean", "4A2412", "brick"), ("gbeanD", "2A130A", "brick"),
     ("gpetY", "FFC928", "orange"), ("gpetP", "FF7FB2", "cream"), ("gheart", "E8871A", "orange"), ("gdrop", "2FB4BE", "glazeL")]})
 F = looks.Finish
 FINISHES = {
@@ -63,6 +65,7 @@ FINISHES = {
     "form": (F("white_plaster_02", 3, .97, (.7, .9), 0, .15, "C9AE7C", .2), None),
     "stroke": (F("white_plaster_02", 3, 1, (.8, .95), 0, 0, "", .05), None),
     "note": (F("white_plaster_02", 3, 1, (.8, .95), 0, 0, "", .05), None),
+    "coffee": (F("leather_white", 3, 1, (.04, .1), 0, 0, "", .05), None),
     "torn": (F("white_plaster_02", 3, 1, (.8, .95), 0, 0, "", .05), None),
     "carbon": (F("white_plaster_02", 3, .96, (.45, .7), 0, .15, "C9AE7C", .2), None),
     "stock": (F("white_plaster_02", 3, .96, (.7, .9), 0, .25, "C9AE7C", .2), None)}
@@ -1103,6 +1106,65 @@ def note(x, k=1.):
     mix(c, 'FFE88A' if warm else 'FFFFFF', step(.58, .75, f) * .3)
     mix(c, 'E89C08' if warm else 'C4AE86', step(.42, .28, f) * .25)
     mix(c, 'FFF8D6', step(.55, .95, x['edge']) * .55)
+
+
+def coffee(x, k=1.):
+    """Everything of the espresso. The coffee itself is nearly black, with amber where light goes through a thin edge, and a hard shine. Paper,
+    cloth and shoes only have soft light and a little dirt, because they are seen for a blink."""
+    c, p, n = x['c'], x['p'] * k, x['n']
+    key = x['key']
+    c[:] = rgb({'gcof': '45210E', 'gcofA': 'D07A1E', 'gcofF': 'F8E2BA', 'gcup': 'F8EDD8', 'gcupD': 'CFBB9A', 'gstri': 'E4582A', 'gwarn': 'F9B81F', 'gblak': '241C1E', 'gtrou': 'C9B08A', 'geye': 'FFFDF6', 'gsole': '8C6C4C', 'gbean': '4E2613', 'gbeanD': '26110A'}[key])
+    f = fbm(p * 2.2, 181, 3)
+    lit = spot(n, (-.5, -.6, .62), 40) + .8 * spot(n, (.58, .5, .64), 44) + .6 * spot(n, (.1, -.9, .35), 50) + spot(n, (-.85, .45, .3), 40) + spot(n, (.9, -.35, .3), 40)
+    if key in ('gcof', 'gcofA'):
+        flow = fbm(p * .9 + 1.8 * fbm(p * .5, 183, 2)[:, None], 185, 3)
+        if key == 'gcof':
+            mix(c, '8A4312', step(.50, .60, flow) * step(.70, .60, flow) * .9)        # threads of amber in it
+            mix(c, 'D9852A', step(.55, .59, flow) * step(.64, .60, flow) * .8)
+            mix(c, 'B8621A', np.exp(-((n[:, 2] + .15) / .2) ** 2) * .45)
+            mix(c, '24100A', step(.44, .30, flow) * .6)
+        else:                                                                        # the river: long threads that swirl along it, cream at its edges
+            t = -x['p'][:, 1] / 8
+            u = (x['p'][:, 0] - .35 * np.sin(2 * np.pi * t)) / 1.3
+            warp = .55 * np.sin(2 * np.pi * (t * 2 + u * .35)) + .32 * np.sin(2 * np.pi * (t * 3 - u * .5) + 1.3) + .9 * (fbm(p * np.array([1.1, .5, 1.1]), 191, 3) - .5)
+            v = np.mod(u * 2.1 + warp, 1.)
+            c[:] = rgb('4A220D')
+            z = x['p'][:, 2]
+            thick = .5 + 1.0 * fbm(p * np.array([.6, .35, .6]), 195, 2)               # a thread gets broad and thin again
+            d = np.abs(v - .45) / thick
+            mix(c, '9A4A12', step(.36, .20, d))
+            mix(c, 'E8952C', step(.21, .13, d))
+            mix(c, 'FBD58C', step(.075, .04, d))
+            edge = np.abs(u) + .5 * (fbm(p * 1.7, 193, 3) - .5) + .10 * np.sin(2 * np.pi * t * 5)
+            flat = step(.22, .10, z)
+            mix(c, 'C07A30', step(.62, .72, edge) * step(1.12, 1.0, edge) * flat * .8)
+            mix(c, 'F8E0B4', step(.72, .78, edge) * step(1.04, .98, edge) * flat * .95)
+            mix(c, '9A4A12', step(.25, .95, z) * .35)                                # light comes through the crest
+            mix(c, 'D9852A', step(.75, 1.05, z) * .3)
+            out = step(.05, .5, n[:, 0] * np.sign(x['p'][:, 0])) * step(.55, .8, np.abs(x['p'][:, 0]))  # the outer side of a crest stays dark, like the coffee
+            mix(c, '5C2A0F', out * .8)
+            mix(c, 'C8741E', out * step(.55, .85, z + .25 * fbm(p * 1.3, 197, 2)) * .7)
+            lit = lit * .5
+        mix(c, 'F7C987', step(.05, .3, lit) * .55)
+        mix(c, 'FFF3DC', step(.35, .6, lit) * .95)
+        return
+    if key == 'gcofF':
+        cell = fbm(p * 5.5, 187, 2)
+        mix(c, 'D9A45E', step(.60, .70, cell) * .7)
+        mix(c, 'FFF8E6', step(.48, .36, cell) * .7)
+        mix(c, 'C98A42', step(.1, -.7, n[:, 2]) * .5)
+        return
+    shade = {'gcup': 'C9A878', 'gcupD': '8F7650', 'gstri': '9E2E12', 'gwarn': 'D98A0C', 'gblak': '0E0A0C', 'gtrou': '84694A', 'geye': 'C8D0DC', 'gsole': '5A4028', 'gbean': '24100A', 'gbeanD': '120804'}[key]
+    mix(c, shade, step(.25, -.75, n @ np.array((-.45, -.35, .82), 'f')) * .6)
+    if key in ('gbean', 'gblak'):
+        mix(c, 'B98A62' if key == 'gbean' else '7A6C6E', step(.2, .6, lit) * .7)
+    if key == 'gcup':                                                                # stained where it ran over, creased where it was squeezed
+        ring = np.exp(-((p[:, 2] / max(1e-3, p[:, 2].max()) - .93) / .06) ** 2) if x['p'][:, 2].max() > 3 else 0
+        mix(c, 'B97A3A', np.clip(ring + step(.60, .72, fbm(p * np.array([3., 3., .7]), 189, 3)) * .5, 0, 1) * .6)
+        mix(c, 'FFFFFF', step(.55, .75, f) * .4)
+    elif key in ('gstri', 'gwarn', 'gtrou', 'gsole'):
+        mix(c, shade, step(.48, .30, f) * .35)
+        mix(c, 'FFF1D0', step(.60, .78, f) * .22)
 
 
 def torn(x, k=1.):

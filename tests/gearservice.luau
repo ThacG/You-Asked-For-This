@@ -427,6 +427,29 @@ return function(theatre: any, Gear: any): string
 	Service.Drop(ann)
 	check("going down ends it", ann:GetAttribute("OverFrom") == nil and last(ben, "Off") ~= nil)
 
+	-- Triple espresso -----------------------------------------------------------------------------------------------------------------
+	do
+		fresh()
+		local before = along[ann]
+		along[ann] = { Item1 = { id = "TripleEspresso", grade = 1 } }
+		use(ann, "Item1", ahead)
+		local go, dry, woken = ann:GetAttribute("EspFrom"), ann:GetAttribute("EspUntil"), ann:GetAttribute("YawnUntil")
+		check("fifteen seconds awake, six of yawning", go and math.abs(dry - go - 15) < 0.01 and math.abs(woken - dry - 6) < 0.01 and ann:GetAttribute("EspFast") == 1.3)
+		check("one cup is one cup", ann:GetAttribute("ItemLeft1") == 0)
+		step(17)
+		check("the yawn is still to come", ann:GetAttribute("YawnUntil") ~= nil)
+		step(6)
+		check("and then nothing is left of it", ann:GetAttribute("EspFrom") == nil and ann:GetAttribute("EspSlow") == nil)
+		use(ann, "Item1", ahead)
+		check("the cup stays empty", ann:GetAttribute("EspFrom") == nil)
+		fresh()
+		along[ann] = { Item1 = { id = "TripleEspresso", grade = 3 } }
+		use(ann, "Item1", ahead)
+		Service.Drop(ann)
+		check("going down ends the coffee too", ann:GetAttribute("EspFrom") == nil and last(ben, "Off") ~= nil)
+		along[ann] = before
+	end
+
 	-- Stamp ---------------------------------------------------------------------------------------------------------------------------
 	fresh()
 	wolf, big, prey = beast(0, 60), beast(3, 62, { big = true }), beast(-3, 60, { prey = true })

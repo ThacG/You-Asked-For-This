@@ -224,6 +224,23 @@ return function(theatre: any, Shop: any, Gear: any, Ladder: any, Rules: any, Gia
 		end
 		eq(Rules.running(player, 12), true); eq(Rules.running(player, 17), false)
 	end)
+	test("coffee: the faster one counts, no bill while something still runs, and afterwards nobody runs", function()
+		local list: { [string]: any } = { EspFrom = 10, EspUntil = 25, YawnUntil = 31, EspFast = 1.3, EspSlow = 0.7 }
+		local player = { GetAttribute = function(_, name)
+			return list[name]
+		end }
+		for clock, want in { [9] = 1, [10] = 1.3, [24] = 1.3, [25] = 0.7, [30] = 0.7, [31] = 1 } do
+			eq(Rules.legs(player, clock), want)
+			eq(Rules.drowsy(player, clock), want == 0.7)
+		end
+		eq(Rules.running(player, 20), true)
+		for name, value in { OverFrom = 12, OverUntil = 18, PantUntil = 22, OverFast = 1.6, OverSlow = 0.55 } do
+			list[name] = value
+		end
+		eq(Rules.legs(player, 14), 1.6); eq(Rules.legs(player, 20), 1.3); eq(Rules.legs(player, 27), 0.7)
+		list.OverFrom, list.OverUntil, list.PantUntil = 24, 30, 34
+		eq(Rules.legs(player, 27), 1.6); eq(Rules.drowsy(player, 27), false); eq(Rules.legs(player, 30.5), 0.55); eq(Rules.drowsy(player, 30.5), true)
+	end)
 	test("the client knows how far from the door the server allows it", function()
 		eq(Rules.Door, Giant.Clear)
 	end)

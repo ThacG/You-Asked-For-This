@@ -12,6 +12,7 @@ local Fx = require(Client:WaitForChild("GearFx"))
 local Boss = require(Client:WaitForChild("GearFxBoss"))
 local Doors = require(Client:WaitForChild("GearFxDoors"))
 local Lift = require(Client:WaitForChild("GearFxLift"))
+local Espresso = require(Client:WaitForChild("GearFxEspresso"))
 local Fan = require(Client:WaitForChild("GearFxFan"))
 local Glue = require(Client:WaitForChild("GearFxGlue"))
 local Hands = require(Client:WaitForChild("Controllers"):WaitForChild("HandsController"))
@@ -65,7 +66,8 @@ end
 Swap.Sound, Boss.Sound, Boss.Hand, Opener.Sound = sound, sound, hand, sound
 Slide.Sound, Slide.Hand, Doors.Sound, Doors.Hand = sound, hand, sound, hand
 Note.Sound, Note.Hand = sound, hand
-Glue.Step, Paper.Step = Overtime.Step, Overtime.Step
+Glue.Step, Paper.Step, Espresso.Step = Overtime.Step, Overtime.Step, Overtime.Step
+Espresso.Sound = sound
 Lift.Sound, Lunch.Sound, Shake.Sound, Shock.Sound, Space.Sound = sound, sound, sound, sound, sound
 
 -- What lies in the hand for a moment. Everybody sees it, in the first person it lies in your own hand. Plain for as long as the model is not
@@ -184,6 +186,7 @@ GearShow.List = {
 	Stamp = { Cast = Stamp.Cast, Bounce = Stamp.Bounce, Off = Stamp.Off },
 	StickyNote = { Cast = Note.Cast, Jump = Note.Jump, Off = Note.Off, Stick = function() end, Take = function() end },
 	SwapShift = { Cast = Swap.Cast, Swap = Swap.Swap, Off = Swap.Off },
+	TripleEspresso = { Cast = Espresso.Cast, Off = Espresso.Off },
 } :: { [string]: { [string]: (Event) -> () } }
 
 local HOLDS = { BubbleWrap = 1.1, DeskFan = 0.12, EmergencySlide = 0.12, GlueBottle = 1, GrapplingStapler = 1, InflatableBoss = 0.12, LetterOpener = 0.82, PaperStorm = 0.3, RevolvingDoors = 0.15, Stamp = 1.1, StickyNote = 0.7, SwapShift = 0.9 } :: { [string]: number }
@@ -213,6 +216,7 @@ function GearShow.Start()
 	Players.PlayerRemoving:Connect(function(player)
 		Wrap.Gone(player)
 		Overtime.Gone(player)
+		Espresso.Gone(player)
 		Paper.Gone(player)
 	end)
 	task.spawn(Fx.ready)
@@ -221,6 +225,7 @@ function GearShow.Start()
 		for _, player in Players:GetPlayers() do
 			Wrap.Watch(player, clock)
 			Overtime.Watch(player, clock)
+			Espresso.Watch(player, clock)
 			Paper.Watch(player, clock)
 		end
 		Glue.Watch(clock)

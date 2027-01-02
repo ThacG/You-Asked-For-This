@@ -74,7 +74,7 @@ local function apply(player: Player, mine: Legs)
 			speed *= Rides.Snack.pace
 		end
 		speed *= player:GetAttribute("Glue") or 1 -- a puddle, see TrapService
-		speed *= GearRules.legs(player, workspace:GetServerTimeNow()) -- Overtime, and the panting after it
+		speed *= GearRules.legs(player, workspace:GetServerTimeNow()) -- Overtime and the espresso, and what comes after them
 		if player:GetAttribute("Frozen") or math.max(player:GetAttribute("Pinned") or 0, player:GetAttribute("Hugged") or 0, player:GetAttribute("Stuck") or 0) > workspace:GetServerTimeNow() then
 			speed = 0
 		end
@@ -110,6 +110,8 @@ function GaitService.Start()
 			local moving = root ~= nil and humanoid ~= nil and not humanoid.Sit and (root.AssemblyLinearVelocity * Vector3.new(1, 0, 1)).Magnitude > 4
 			if (player:GetAttribute("Rush") or 0) > workspace:GetServerTimeNow() or GearRules.running(player, workspace:GetServerTimeNow()) then
 				mine.energy, mine.spent = 1, false -- sugar does not get tired
+			elseif GearRules.drowsy(player, workspace:GetServerTimeNow()) then -- and coffee does in the end
+				mine.energy, mine.spent = 0, true
 			elseif gait(player, mine) == "Sprint" and moving then
 				mine.energy = math.max(0, mine.energy - TICK / (RunConfig.Energy.Lasts * (player:GetAttribute("PerkSprint") or 1)))
 				mine.spent = mine.energy == 0

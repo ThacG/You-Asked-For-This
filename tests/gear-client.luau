@@ -788,6 +788,40 @@ return function(theatre: any, Shop: any): string
 		film(1.3)
 		check("and is gone", #folders() == 0)
 	end
+	-- The triple espresso: three gulps, a run that hangs on attributes, a yawn
+	do
+		before = #sounds
+		local runner = ben.Character:FindFirstChild("HumanoidRootPart")
+		local was = runner.CFrame
+		local head = ben.Character:FindFirstChild("Head") or here.make("Part", "Head", ben.Character)
+		head.Size, head.CFrame = V.new(1.2, 1.2, 1.2), runner.CFrame * CF.new(0, 1.8, 0)
+		remote.OnClientEvent:Fire({ kind = "TripleEspresso", what = "Cast", by = 2, who = 2, at = own.Position, from = now(), when = now() + 0.9, level = 1 })
+		film(0.85)
+		local gulps = 0
+		for i = before + 1, #sounds do
+			gulps += if sounds[i] == "EsGulp" then 1 else 0
+		end
+		check("three gulps", gulps == 3 and #folders() == 1)
+		for key, value in { EspFrom = now(), EspUntil = now() + 4, YawnUntil = now() + 7, EspFast = 1.3, EspSlow = 0.7 } do
+			ben:SetAttribute(key, value)
+		end
+		film(0.5)
+		check("and off it goes", table.find(sounds, "EsGo", before + 1) ~= nil)
+		for _ = 1, 20 do
+			runner.CFrame += V.new(0, 0, 2)
+			film(0.1)
+		end
+		parts = count("Part") + count("MeshPart")
+		check(`it runs with {parts} parts`, parts <= 34 and count("PointLight") <= 1 and table.find(sounds, "EsStep", before + 1) ~= nil)
+		film(3)
+		check("then comes the yawn", table.find(sounds, "EsDry", before + 1) ~= nil and table.find(sounds, "EsYawn", before + 1) ~= nil)
+		for _, key in { "EspFrom", "EspUntil", "YawnUntil", "EspFast", "EspSlow" } do
+			ben:SetAttribute(key, nil)
+		end
+		film(0.4)
+		check("put back to sleep, nothing is left", #folders() == 0)
+		runner.CFrame = was
+	end
 	-- The revolving doors: both at once, whoever goes through, and the way out
 	before = #sounds
 	local here1, there1 = V.new(0, 0, 50), V.new(20, 0, 62)

@@ -4385,6 +4385,216 @@
      "stamp": "4b078b7b2c65"
     }
    ]
+  },
+  "GearEspressoCup": {
+   "picture": "Concept_Effect_GearEspresso_A.png",
+   "class": "normal",
+   "most": 5000,
+   "turn": -15,
+   "hangs": true,
+   "box": [
+    0.75391,
+    0.02778,
+    0.92578,
+    0.35417
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.4,
+      "match": 9.0,
+      "detail": 8.9,
+      "surface": 8.9,
+      "clean": 8.7
+     },
+     "faults": [
+      "The dents are softer than in the picture"
+     ],
+     "stamp": "c6406731e81e"
+    }
+   ]
+  },
+  "GearEspressoWave": {
+   "picture": "Concept_Effect_GearEspresso_A.png",
+   "class": "small",
+   "most": 3000,
+   "turn": 70,
+   "hangs": true,
+   "box": [
+    0.07422,
+    0.52778,
+    0.40625,
+    0.95833
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.7,
+      "match": 8.6,
+      "detail": 8.5,
+      "surface": 8.8,
+      "clean": 8.4
+     },
+     "faults": [
+      "The crests are coarse facets from close by"
+     ],
+     "stamp": "db5d761d33a4"
+    }
+   ]
+  },
+  "GearEspressoCrown": {
+   "picture": "Concept_Effect_GearEspresso_A.png",
+   "class": "small",
+   "most": 3000,
+   "turn": 10,
+   "hangs": true,
+   "box": [
+    0.28125,
+    0.77778,
+    0.375,
+    0.97222
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.2,
+      "match": 8.9,
+      "detail": 8.8,
+      "surface": 9.1,
+      "clean": 8.8
+     },
+     "faults": [
+      "No foam on it"
+     ],
+     "stamp": "6cd9850dc7ee"
+    }
+   ]
+  },
+  "GearEspressoDrop": {
+   "picture": "Concept_Effect_GearEspresso_A.png",
+   "class": "small",
+   "most": 400,
+   "turn": 60,
+   "hangs": true,
+   "box": [
+    0.66406,
+    0.67361,
+    0.74219,
+    0.77778
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.8,
+      "detail": 8.2,
+      "surface": 9.0,
+      "clean": 8.8
+     },
+     "faults": [
+      "Plain by itself"
+     ],
+     "stamp": "ac28d293d27a"
+    }
+   ]
+  },
+  "GearEspressoWheel": {
+   "picture": "Concept_Effect_GearEspresso_A.png",
+   "class": "small",
+   "most": 2600,
+   "turn": 75,
+   "hangs": true,
+   "box": [
+    0.42188,
+    0.61111,
+    0.78906,
+    1.0
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.6,
+      "match": 8.4,
+      "detail": 8.4,
+      "surface": 8.3,
+      "clean": 8.3
+     },
+     "faults": [
+      "Clearer than a blur, it only works while it turns"
+     ],
+     "stamp": "ebd424f3175a"
+    }
+   ]
+  },
+  "GearEspressoEye": {
+   "picture": "Concept_Effect_GearEspresso_A.png",
+   "class": "small",
+   "most": 1100,
+   "turn": 0,
+   "hangs": true,
+   "box": [
+    0.58984,
+    0.18056,
+    0.65625,
+    0.30556
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.2,
+      "match": 9.0,
+      "detail": 8.4,
+      "surface": 8.7,
+      "clean": 8.8
+     },
+     "faults": [
+      "The rim has few corners"
+     ],
+     "stamp": "f7941a08c514"
+    }
+   ]
+  },
+  "GearEspressoBean": {
+   "picture": "Concept_Effect_GearEspresso_A.png",
+   "class": "small",
+   "most": 600,
+   "turn": 30,
+   "hangs": true,
+   "box": [
+    0.21875,
+    0.61111,
+    0.27344,
+    0.69444
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.3,
+      "match": 8.9,
+      "detail": 8.5,
+      "surface": 8.8,
+      "clean": 8.6
+     },
+     "faults": [
+      "The groove is straight"
+     ],
+     "stamp": "ff01fd9cbaab"
+    }
+   ]
   }
  }
 }
