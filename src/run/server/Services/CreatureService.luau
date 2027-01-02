@@ -26,6 +26,8 @@ local Pets = require(script.Parent.Parent.Creatures.Pets)
 local Shifts = require(script.Parent.Parent.Backrooms.Shifts)
 local Shy = require(script.Parent.Parent.Creatures.Shy)
 local Siege = require(script.Parent.Parent.Creatures.Siege)
+local Thought = require(script.Parent.Parent.Creatures.Thought)
+local Turns = require(script.Parent.Parent.Turns)
 local Upstairs = require(script.Parent.Parent.Upstairs)
 local RunConfig = require(game:GetService("ReplicatedStorage").Run.RunConfig)
 local RunText = require(game:GetService("ReplicatedStorage").Run.RunText)
@@ -50,17 +52,19 @@ CreatureService.Trouble = 0
 CreatureService.Alert = nil :: ((number) -> ())?
 
 local STEP, THINK = 1 / 20, 0.2
-local MOST, BUDGET = 3, 2500 -- so many hunters think in one step at most, and only the one that waited longest still begins once this many points were searched. The others wait for the next step
+local LAZY = { Roam = true, Leave = true, Wander = true, Search = true } :: { [string]: boolean }
+local LEAST = 8 -- and the one whose turn it is gets on by so many pieces in any case, see Turns.go
+local BUDGET = 0.003 -- seconds that all of them together may think in one step. Whoever is not done goes on in the next one, see Turns
 local GROUNDED = { Ginger = true, Whirl = true, Croc = true, Trunk = true, Baby = true, Crab = true, Troll = true, Loaf = true } :: { [string]: boolean } -- own brains that take no stairs
 local HEIGHT = 1.5 -- from the floor to the middle of the body
 local CLATTER = 70 -- how far a dropped item is heard
-type Animal = { name: string, tall: number, scale: number, brain: any, mind: Brain.Mind, world: Brain.World, model: Model, bubble: any, thinkAt: number, stolen: number?, arms: { number }?, sack: { { id: number, at: number } }?, struck: boolean?, extra: boolean?, twin: boolean?, grip: { any }?, might: number? } -- extra: head office sent it, nobody wrote it. twin: only here because of Double. grip, might: how it turns and what it breaks without any problem. sack: Santa's. arms: what an octopus holds. stolen: what a goose has in its beak
+type Animal = { name: string, tall: number, scale: number, brain: any, mind: Brain.Mind, world: Brain.World, model: Model, bubble: any, thinkAt: number, thought: Thought.Thought?, servedAt: number?, stolen: number?, arms: { number }?, sack: { { id: number, at: number } }?, struck: boolean?, extra: boolean?, twin: boolean?, grip: { any }?, might: number? } -- extra: head office sent it, nobody wrote it. twin: only here because of Double. grip, might: how it turns and what it breaks without any problem. sack: Santa's. arms: what an octopus holds. stolen: what a goose has in its beak
 type Twists = { slick: boolean?, dark: boolean?, echo: boolean?, rage: boolean?, double: boolean?, pace: number?, sight: number?, loud: number? } -- the last three are factors, see Problems
 type Size = Sizes.Size -- from Fit and Sizes
 -- What a place without air does to whatever lives there, see MoonActs. hush: no noise from here carries. track: where somebody's trail leads
 -- a monster that has nothing better to do. bound: how high one is after having come this far.
 type Moon = { hush: (number, number) -> boolean, track: (Brain.Mind) -> Grid.Point?, bound: (number) -> number }
-type Scene = { map: any, now: number, noises: Stimuli.List, prey: Animal, hunters: { Animal }, fakes: { Animal }, open: boolean, caught: boolean, held: boolean, cryAt: number, lamps: Folder?, twists: Twists, hunt: { sight: number, pace: number }, haze: number?, moon: Moon? } -- hunt: from Lands, for open ground. haze: see Haze
+type Scene = { map: any, now: number, noises: Stimuli.List, prey: Animal, hunters: { Animal }, fakes: { Animal }, open: boolean, caught: boolean, held: boolean, cryAt: number, lamps: Folder?, twists: Twists, hunt: { sight: number, pace: number }, haze: number?, turn: boolean?, moon: Moon? } -- hunt: from Lands, for open ground. haze: see Haze
 local scene: Scene?
 -- Every monster that can hunt, and everything that can be caught: its brain, how high its bubble floats. Sizes are in Fit.
 local TARGETS = { Chicken = { brain = Chicken, tall = 4.4 }, Cat = { brain = Cat, tall = 5.2 } } :: { [string]: { brain: any, tall: number } }
@@ -1702,6 +1706,12 @@ local function think(now: Scene, animal: Animal)
 	animal.model:SetAttribute("Mode", if mind.mode == "Eat" and not Brain.arrived(mind) then "Wander" else mind.mode)
 end
 
+local function ponder(now: Scene, animal: Animal, till: number, least: number?)
+	Thought.go(animal, now.now, till, function()
+		think(now, animal)
+	end, animal == now.prey, least)
+end
+
 -- Whose face a doppelganger wears: somebody of the crew, if possible not the one it is after. The avatar itself is put on by every screen.
 local function disguise(now: Scene, animal: Animal, whom: Player?)
 	local list = Players:GetPlayers()
@@ -1781,7 +1791,7 @@ local function driven(now: Scene, animal: Animal): boolean
 	return true
 end
 
-local function step(now: Scene)
+local function step(now: Scene, ends: number) -- ends: until then there is time to think
 	now.now += STEP
 	NerveService.Check(now.now, now.hunters)
 	local prey = now.prey
@@ -1816,6 +1826,7 @@ local function step(now: Scene)
 		if now.caught then
 			local mind = prey.mind
 			mind.x, mind.z = toMap((prey.model.PrimaryPart :: BasePart).Position)
+			prey.thought = nil
 			if now.held and now.now >= now.cryAt then
 				now.cryAt = now.now + mind.random:NextNumber(4, 7)
 				local quiet = CreatureService.Hush ~= nil and CreatureService.Hush()
@@ -1826,14 +1837,16 @@ local function step(now: Scene)
 				voice(prey, if quiet then "Peep" else "Carried")
 			end
 		elseif not prey.mind.lockedAway and now.now >= (prey.mind.pinned or 0) then
-			think(now, prey)
+			ponder(now, prey, ends - BUDGET * 0.6)
 		end
+	elseif prey.thought and not now.caught and not prey.mind.lockedAway and now.now >= (prey.mind.pinned or 0) then
+		ponder(now, prey, ends - BUDGET * 0.6)
 	end
 	for _, fake in now.fakes do -- they do as they would, and nobody can hold them
 		fake.world.now, fake.world.people = now.now, prey.world.people
-		if now.now >= fake.thinkAt then
+		if fake.thought or now.now >= fake.thinkAt then
 			fake.thinkAt = now.now + THINK
-			think(now, fake)
+			ponder(now, fake, ends - BUDGET * 0.4)
 		end
 		if driven(now, fake) then
 			continue
@@ -1861,18 +1874,15 @@ local function step(now: Scene)
 			person.up = upstairs(player :: Player, root, person.x, person.z, now.now)
 		end
 	end
-	local due: { Animal } = {} -- whoever has waited longest comes first, or the last of a long list would never get a turn
+	local first, since = nil :: Animal?, math.huge -- whoever has waited longest. Most of the time is kept for it, or the last of a long list would never get a turn
+	now.turn = not now.turn
 	for _, hunter in now.hunters do
-		if now.now >= hunter.thinkAt then
-			table.insert(due, hunter)
+		local thought = hunter.thought -- in every other step it is the thought that began first, so that they are finished one after another. A stroll can wait
+		local waits = if not thought then hunter.thinkAt + (if now.turn then 1 else 0) elseif now.turn then thought.since + (if LAZY[hunter.mind.mode] then 3 else 0) else hunter.servedAt :: number
+		if (now.now >= waits or thought) and waits < since then
+			first, since = hunter, waits
 		end
 	end
-	if #due > MOST then
-		table.sort(due, function(a, b)
-			return a.thinkAt < b.thinkAt
-		end)
-	end
-	Grid.Spent = 0
 	for i, hunter in now.hunters do
 		hunter.world.now = now.now
 		if hunter.mind.big then
@@ -1918,7 +1928,8 @@ local function step(now: Scene)
 			end
 		end
 		hunter.struck = nil
-		local thinkAt = hunter.thinkAt
+		local thinkAt, servedAt = hunter.thinkAt, hunter.servedAt
+		hunter.servedAt = now.now
 		hunter.thinkAt = math.max(thinkAt, now.now) -- whoever cannot think right now does not stand first in the queue
 		if CreatureService.Driver and i == 1 then
 			CreatureService.Driver(now, hunter, helpless, STEP, if CreatureService.Snow then wade else CreatureService.Drag)
@@ -1933,15 +1944,22 @@ local function step(now: Scene)
 		elseif driven(now, hunter) then
 			continue
 		end
-		hunter.thinkAt = thinkAt
+		hunter.thinkAt, hunter.servedAt = thinkAt, servedAt
 		local before = hunter.mind.mode
-		local turn = table.find(due, hunter)
-		if turn and turn <= MOST and now.now >= hunter.thinkAt and (turn == 1 or Grid.Spent < BUDGET) then
+		local till = if hunter == first then ends - BUDGET * 0.2 elseif first then ends - BUDGET * 0.8 else ends
+		if hunter.thought then
+			if hunter == first or Turns.clock() < till then
+				ponder(now, hunter, till, if hunter == first then LEAST else nil)
+			end
+		elseif now.now >= hunter.thinkAt and (hunter == first or Turns.clock() < till) then
 			hunter.thinkAt = now.now + THINK
 			hunter.world.sight = (now.twists.sight or 1) * now.hunt.sight * (now.haze or 1) * (if CreatureService.Trouble >= 1 then RunConfig.Trouble.Sight else 1)
 			hunter.world.taken = Brain.taken(now.hunters, i, BUSY)
 			hunter.world.ease = Brain.ease(#Players:GetPlayers(), #now.hunters)
-			think(now, hunter)
+			ponder(now, hunter, till, if hunter == first then LEAST else nil)
+		end
+		if hunter == first then
+			first = nil
 		end
 		local mind = hunter.mind
 		NerveService.Move(hunter, now, STEP, before, CreatureService.Trouble, if CreatureService.Snow then wade else CreatureService.Drag, CreatureService.Warm(mind.x, mind.z))
@@ -2036,11 +2054,12 @@ function CreatureService.Start()
 	local waiting = 0
 	RunService.Heartbeat:Connect(function(dt)
 		waiting = math.min(waiting + dt, STEP * 3) -- after a hitch they do not leap
+		local ends = Turns.clock() + BUDGET -- one budget, also when there are several steps to catch up on
 		while waiting >= STEP do
 			waiting -= STEP
 			local now = scene
 			if now and now.open and now.map.folder.Parent then
-				step(now)
+				step(now, ends)
 			end
 		end
 	end)
