@@ -21,10 +21,10 @@ WalkingVolcano.kinds = {
 	WalkingVolcano = {
 		order = { "Body", "Crater", "Brows", "EyeL", "EyeR", "CheekL", "CheekR", "Mouth", "MouthOpen", "Hut", "Woods", "ArmL", "ArmR", "HandL", "HandR", "LegL", "LegR", "ShinL", "ShinR", "Smoke" },
 		joints = { -- it stands. Its front is +Z, its left +X, the ground is 0
-			Body = { V(0, 17, 0) }, Crater = { V(0, 46, 0), "Body" }, Brows = { V(0, 40.9, 11), "Body" }, EyeL = { V(3, 37.7, 11.5), "Body" }, EyeR = { V(-3, 37.7, 11.5), "Body" },
-			CheekL = { V(5.9, 33.4, 12.8), "Body" }, CheekR = { V(-5.9, 33.4, 12.8), "Body" }, Mouth = { V(0, 32.4, 14.9), "Body" }, MouthOpen = { V(0, 32.4, 14.9), "Body" },
-			ArmL = { V(16.2, 28.6, 1.4), "Body" }, ArmR = { V(-16.2, 28.6, 1.4), "Body" }, HandL = { V(17.6, 21.3, 14), "ArmL" }, HandR = { V(-17.6, 21.3, 14), "ArmR" }, Hut = { V(-15, 33, 6), "Body" }, Woods = { V(0, 34, 0), "Body" },
-			LegL = { V(7.5, 17, 0), "Body" }, LegR = { V(-7.5, 17, 0), "Body" }, ShinL = { V(7.5, 9, 0), "LegL" }, ShinR = { V(-7.5, 9, 0), "LegR" }, Smoke = { V(0, 52, 0), "Crater" },
+			Body = { V(0, 17, 0) }, Crater = { V(0, 46, 0), "Body" }, Brows = { V(0, 40.9, 11), "Body" }, EyeL = { V(3.2, 37.8, 11.4), "Body" }, EyeR = { V(-3.2, 37.8, 11.4), "Body" },
+			CheekL = { V(6.6, 33.2, 12.6), "Body" }, CheekR = { V(-6.6, 33.2, 12.6), "Body" }, Mouth = { V(0, 32.4, 14.9), "Body" }, MouthOpen = { V(0, 32.4, 14.9), "Body" },
+			ArmL = { V(16.8, 28.6, 1.4), "Body" }, ArmR = { V(-16.8, 28.6, 1.4), "Body" }, HandL = { V(18.6, 21.3, 15), "ArmL" }, HandR = { V(-18.6, 21.3, 15), "ArmR" }, Hut = { V(-15, 33, 6), "Body" }, Woods = { V(0, 34, 0), "Body" },
+			LegL = { V(8, 17, 0), "Body" }, LegR = { V(-8, 17, 0), "Body" }, ShinL = { V(8, 9, 0), "LegL" }, ShinR = { V(-8, 9, 0), "LegR" }, Smoke = { V(0, 52, 0), "Crater" },
 		},
 		plain = {
 			Body = { -- a cone of four steps

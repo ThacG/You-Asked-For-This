@@ -41,7 +41,7 @@ BUILD = """return function()
 		elseif v[9] == "Glass" then -- a body you can see through
 			part.Color, part.Transparency, part.CastShadow = Color3.fromHex("5FDB4E"), 0.38, false
 		else -- a lamp or an eye
-			part.Material, part.Color = Enum.Material.Neon, Color3.fromHex(({ Glow_iceA = "7FC8F2", Glow_iceB = "2F86E0", Glow_iceC = "1548B0", Glow_core = "38B0FF", Glow_cyan = "7FE6FF", Glow_red = "FF4A3A", Glow_mint = "65F5BE", Glow_violet = "9A5CFF", Glow_yellow = "FFD23F" })[v[9]] or "FFE2A0")
+			part.Material, part.Color = Enum.Material.Neon, Color3.fromHex(({ Glow_iceA = "7FC8F2", Glow_iceB = "2F86E0", Glow_iceC = "1548B0", Glow_core = "38B0FF", Glow_cyan = "7FE6FF", Glow_red = "FF4A3A", Glow_mint = "65F5BE", Glow_violet = "9A5CFF", Glow_yellow = "FFD23F", Glow_fire = "F0701C" })[v[9]] or "FFE2A0")
 		end
 		part.Anchored, part.CanCollide, part.CanTouch, part.CanQuery = true, false, false, false
 		part:SetAttribute("Surface", v[9])

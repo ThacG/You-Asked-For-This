@@ -7,7 +7,7 @@ import numpy as np
 import hides
 from hides import C, blend
 
-VERSION = 3
+VERSION = 4
 NAMES = ("scarp", "hewn", "claw", "blush", "logwall", "fir", "drift", "soot")
 WANTED = {
     "basalt": ("6E4A40", "brick"), "basaltD": ("58392F", "brick"), "clawT": ("B98E6E", "tan"), "flush": ("BE5745", "brick"), "logs": ("A8662E", "woodM"), "logsD": ("7C4A22", "woodM"),
@@ -128,7 +128,7 @@ def paint(colour, pos, family):
         colour *= (.95+.07*pastry.noise(x*.8+z*.5, y*.8-z*.4, 87))[:, None]
     elif family == "soot":
         colour *= (.84+.28*pastry.noise(x*.5+z*.4, y*.5-z*.4, 88))[:, None]
-        blend(colour, "E8702A", .55*np.clip((56.5-y)/3, 0, 1)*np.clip(1-np.hypot(x, z)/8, 0, 1))
+        blend(colour, "E8702A", .55*np.clip((55-y)/3, 0, 1)*np.clip(1-np.hypot(x, z)/8, 0, 1))
 
 
 def add():

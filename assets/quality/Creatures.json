@@ -3803,6 +3803,65 @@
      "stamp": "8a0a0660df6b"
     }
    ]
+  },
+  "WalkingVolcano": {
+   "class": "hero",
+   "picture": "Concept_Huge_Volcano_Sheet.png",
+   "box": [
+    0,
+    0.06,
+    0.385,
+    0.64
+   ],
+   "turn": 0,
+   "height": 0,
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 8.8,
+      "detail": 9.1,
+      "surface": 9.1,
+      "clean": 8.6
+     },
+     "faults": [
+      "The snow cap is one smooth coat where the sheet has thick fingers, and the chipped sides of its limbs are mostly painted instead of cut"
+     ],
+     "stamp": "94d3d6fb8094"
+    },
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 8.8,
+      "detail": 9.1,
+      "surface": 9.1,
+      "clean": 8.6
+     },
+     "faults": [
+      "The snow cap is one smooth coat where the sheet has thick fingers, and the chipped sides of its limbs are mostly painted instead of cut"
+     ],
+     "stamp": "e8698e65aefc"
+    },
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.5,
+      "match": 8.8,
+      "detail": 9.1,
+      "surface": 9.1,
+      "clean": 8.6
+     },
+     "faults": [
+      "The snow cap is one smooth coat where the sheet has thick fingers, and the chipped sides of its limbs are mostly painted instead of cut"
+     ],
+     "stamp": "9e6664d0abb6"
+    }
+   ]
   }
  }
 }

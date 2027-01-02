@@ -202,14 +202,14 @@ def crater():
 
 def smoke():
     rnd_ = np.random.RandomState(5)
-    puffs = [((0, 58.6, 0), (6.5, 3.8, 6))]
+    puffs = [((0, 57.2, 0), (6.5, 3.8, 6))]
     for k in range(9):
         a, r = 2 * pi * k / 9, 6.2
-        puffs.append(((r * sin(a) * 1.1, 57.6 + rnd_.uniform(-.8, 1.0), r * cos(a) * .9), (rnd_.uniform(2.6, 3.5),) * 3))
+        puffs.append(((r * sin(a) * 1.1, 56.0 + rnd_.uniform(-.8, 1.0), r * cos(a) * .9), (rnd_.uniform(2.6, 3.5),) * 3))
     for k in range(5):
         a = 2 * pi * k / 5 + .4
-        puffs.append(((3.5 * sin(a), 61.2 + rnd_.uniform(-.4, .6), 3.2 * cos(a)), (rnd_.uniform(2.5, 3.2),) * 3))
-    puffs.append(((.3, 63, 0), (2.6, 2.3, 2.6)))
+        puffs.append(((3.5 * sin(a), 59.7 + rnd_.uniform(-.4, .6), 3.2 * cos(a)), (rnd_.uniform(2.5, 3.2),) * 3))
+    puffs.append(((.3, 61.5, 0), (2.6, 2.3, 2.6)))
     mass(S.join(*(E(c, r) for c, r in puffs), k=.14), "soot:soot", 1100, fine=70)
     return FREE
 
@@ -375,7 +375,7 @@ def fir(y, a, h, turn=0):
 
 def woods():
     """The firs, and the lift: a station below the crater, a mast, a rope and a chair."""
-    for k, (y, a, h) in enumerate(((36.4, -52, 4.6), (34.2, -104, 4.6), (35.6, -112, 4.0), (31.2, -36, 4.2), (25.2, -128, 5.0), (26.4, -142, 4.2), (32.6, 56, 4.4), (33.6, 70, 5.0), (30.6, 64, 3.8), (31.4, 118, 4.6), (30.2, 132, 4.0))):
+    for k, (y, a, h) in enumerate(((36.4, -52, 4.6), (34.2, -104, 4.6), (35.6, -112, 4.0), (30.0, -50, 3.6), (25.2, -128, 5.0), (26.4, -142, 4.2), (32.6, 56, 4.4), (33.6, 70, 5.0), (30.6, 64, 3.8), (31.4, 118, 4.6), (30.2, 132, 4.0))):
         fir(y, a, h * 1.28, k * 23)
     with at(tuple(g(*on(42.6, 82, 1.9))), (0, 0, 72), (K, K, K)):
         box((0, 0, 2.4), (4.0, 3.2, .35), WOODD, .05)
