@@ -181,7 +181,7 @@ def main():
         shutil.copyfile(f, dst / f.name)
     for f in (ROOT / "vfx/PlaceSurfaces/baked").glob("*.png"):
         shutil.copyfile(f, dst / f"PlaceSurface{f.name}")
-    for where in ("CapsuleRun", "Tornado", "Volcano", "Fire", "CapsuleSteam", "Glow", "GearStamp", "GearOvertime", "GearWrap", "GearGlue", "GearPaper", "GearFan", "GearSwap", "GearBoss", "GearOpener", "GearSlide", "GearDoors", "GearLift", "GearNote", "GearEspresso", "GearUndo", "GearMagnet", "GearDrill", "GearStaff", "HugeWorm", "HugeCyclops", "HugeHouse", "HugeColossus", "HugePlant", "HugeHydra", "HugeJellyfish", "HugeCentipede", "HugeVolcano", "HugeWhale", "Meet"):   # each effect bakes its own pictures, they share one book
+    for where in ("CapsuleRun", "Tornado", "Volcano", "Fire", "CapsuleSteam", "Glow", "GearStamp", "GearOvertime", "GearWrap", "GearGlue", "GearPaper", "GearFan", "GearSwap", "GearBoss", "GearOpener", "GearSlide", "GearDoors", "GearLift", "GearNote", "GearEspresso", "GearUndo", "GearMagnet", "GearDrill", "GearHits", "GearStaff", "HugeWorm", "HugeCyclops", "HugeHouse", "HugeColossus", "HugePlant", "HugeHydra", "HugeJellyfish", "HugeCentipede", "HugeVolcano", "HugeWhale", "Meet"):   # each effect bakes its own pictures, they share one book
         for f in (ROOT / f"vfx/{where}/baked").glob("*.png"):
             shutil.copyfile(f, dst / f"Fx{f.name}")
     n = 1 + max([int(f.stem[4:]) for f in dst.glob("Room*.rbxmx")] or [0])

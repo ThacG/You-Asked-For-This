@@ -1808,5 +1808,27 @@
    "clean": 8.9
   },
   "before": []
+ },
+ "effect/GearHits": {
+  "kind": "effect",
+  "by": "Claude Code",
+  "picture": "Concept_Effect_GearHits_A.png",
+  "faults": [
+   "Only the closest two or three monsters are in the last picture of the film, and the folded arms hide the mouth of the avatar"
+  ],
+  "shots": [
+   "assets/previews/Effect_GearHits_1.jpg",
+   "assets/previews/Effect_GearHits_2.jpg",
+   "assets/previews/Effect_GearHits_3.jpg"
+  ],
+  "on": "2027-01-02",
+  "marks": {
+   "match": 9.2,
+   "story": 9.3,
+   "timing": 9.1,
+   "readable": 9.0,
+   "clean": 8.9
+  },
+  "before": []
  }
 }

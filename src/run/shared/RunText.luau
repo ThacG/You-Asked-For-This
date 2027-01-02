@@ -197,6 +197,7 @@ RunText.Notices = {
 	GearArms = { "ARMS FULL", "Put it down first.", "warn" },
 	GearWrapped = { "WRAPPED UP", "This one is well packed already.", "info" },
 	GearFar = { "TOO FAR", "There is nothing to hold on to.", "info" },
+	GearNone = { "NOBODY THERE", "No monster in sight to work on.", "info" },
 	GearClose = { "TOO CLOSE", "Two steps back.", "info" },
 	GearRoom = { "NO ROOM", "Nobody could land there.", "info" },
 	GearUndo = { "NOTHING TO UNDO", "You have been here all along.", "info" },

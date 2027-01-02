@@ -26,6 +26,7 @@ local Clause = require(Gears.ImmortalityClause)
 local Termination = require(Gears.Termination)
 local BubbleWrap = require(Gears.BubbleWrap)
 local ACTS: { [string]: Act } = {
+	BubbleWrap = BubbleWrap :: any, CompanyMagnet = require(Gears.CompanyMagnet) :: any, CtrlZ = require(Gears.CtrlZ) :: any, DeskFan = require(Gears.DeskFan) :: any, EmergencySlide = require(Gears.EmergencySlide) :: any, FireDrill = require(Gears.FireDrill) :: any, FirmHandshake = require(Gears.FirmHandshake) :: any, GlueBottle = require(Gears.GlueBottle) :: any, GoingUp = require(Gears.GoingUp) :: any, GrapplingStapler = require(Gears.GrapplingStapler) :: any, HundredHits = require(Gears.HundredHits) :: any, InflatableBoss = require(Gears.InflatableBoss) :: any, LetterOpener = require(Gears.LetterOpener) :: any, Overtime = require(Gears.Overtime) :: any, PaperStorm = require(Gears.PaperStorm) :: any, PersonalSpace = require(Gears.PersonalSpace) :: any, RevolvingDoors = require(Gears.RevolvingDoors) :: any, Stamp = require(Gears.Stamp) :: any, StaffEntrance = require(Gears.StaffEntrance) :: any, StaplerScroll = require(Gears.StaplerScroll) :: any, StickyNote = require(Gears.StickyNote) :: any, LunchBreak = require(Gears.LunchBreak) :: any, SwapShift = require(Gears.SwapShift) :: any, TripleEspresso = require(Gears.TripleEspresso) :: any,
 	ConflictOfInterest = require(Gears.ConflictOfInterest) :: any, ImmortalityClause = Clause :: any, OutOfOffice = require(Gears.OutOfOffice) :: any, Promotion = require(Gears.Promotion) :: any, Termination = Termination :: any,
 }
 

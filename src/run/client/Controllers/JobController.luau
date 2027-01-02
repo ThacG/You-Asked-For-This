@@ -1,5 +1,6 @@
 --!strict
 local Input = game:GetService("UserInputService")
+local Players = game:GetService("Players")
 local RunService = game:GetService("RunService")
 local Jobs = require(game:GetService("ReplicatedStorage").Run:WaitForChild("Jobs"))
 local Keys = require(game:GetService("ReplicatedStorage"):WaitForChild("Common"):WaitForChild("Client"):WaitForChild("Keys"))
@@ -13,6 +14,8 @@ local RunConfig = require(Run:WaitForChild("RunConfig"))
 local Hardware = require(script.Parent.Parent:WaitForChild("Hardware"))
 local Ui = require(script.Parent.Parent:WaitForChild("Ui"))
 local WIDE, ROW = 196, 24 -- of the small print at the side
+
+local bars: { BillboardGui } = {}
 
 local function meter(model: Model)
 	local root = model.PrimaryPart or model:FindFirstChild("Body")
@@ -40,6 +43,12 @@ local function meter(model: Model)
 	end
 	refresh()
 	bar.Parent = root
+	for i = #bars, 1, -1 do
+		if not bars[i].Parent then
+			table.remove(bars, i)
+		end
+	end
+	table.insert(bars, bar)
 end
 
 -- The server moves the lost intern in steps and in one piece. On the screen it walks: smooth, with a waddle, and it trembles when it panics.
@@ -162,6 +171,15 @@ local function mark(part: Instance)
 end
 
 -- As large as the rest of the HUD on this screen, and as far down. Tags of things in the world stay clear of it, see PromptController.
+-- A film shows no numbers over heads.
+if Players.LocalPlayer then
+	Players.LocalPlayer:GetAttributeChangedSignal("GearFilm"):Connect(function()
+		for _, bar in bars do
+			bar.MaxDistance = if Players.LocalPlayer:GetAttribute("GearFilm") then 0.1 else 48
+		end
+	end)
+end
+
 function Controller.Board(gui: ScreenGui, name: string, across: UDim, down: number): Frame
 	local item = Ui.make("Frame", { Name = name, AnchorPoint = Vector2.new(across.Scale, 0), Position = UDim2.new(across, UDim.new()), BackgroundTransparency = 1, Visible = false }, gui)
 	Kit.fit(gui, item)

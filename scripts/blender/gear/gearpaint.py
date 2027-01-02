@@ -31,6 +31,7 @@ tones.WANTED.update({name: (colour, like) for name, colour, like in [
     ("gmred", "D8261C", "red"), ("gmste", "A8A39C", "steel"), ("gmsteL", "C4C6CA", "steel"), ("gfil", "24232A", "ink"), ("gfilL", "9AA0AA", "steel"), ("gfilE", "E8501E", "orange"), ("gfilD", "15141A", "ink"), ("gkey", "F2ECDD", "paper"), ("gkeyD", "CFC7B4", "paper"), ("gnav", "1E2C55", "ink"), ("ghal", "B4D2F6", "paper"), ("ghalD", "6E9FE0", "paper"), ("ghalW", "F4F9FF", "paper"), ("gdash", "8FD2FF", "paper"), ("gcrum", "D5E6FA", "paper"), ("gplan", "B47A45", "tan"), ("gplanD", "E0B27C", "tan"),
     ("gcof", "3E1E0E", "brick"), ("gcofA", "C8741E", "orange"), ("gcofF", "F6DDB0", "cream"), ("gcup", "F6EAD4", "paper"), ("gcupD", "CDB896", "paper"), ("gstri", "E2572B", "orange"), ("gwarn", "F7B51E", "orange"), ("gblak", "231C1E", "ink"), ("gtrou", "C7AE88", "tan"),
     ("geye", "FFFDF6", "cream"), ("gsole", "8A6B4C", "tan"), ("gbean", "4A2412", "brick"), ("gbeanD", "2A130A", "brick"),
+    ("ghtI", "15131C", "ink"), ("ghtE", "A06BFF", "violet"), ("ghtP", "F2E6CB", "paper"), ("ghtL", "201D27", "ink"), ("ghtW", "FFF8E8", "paper"), ("ghtG", "D69A35", "brass"), ("ghtK", "1B1920", "ink"), ("ghtD", "0E0D12", "ink"), ("ghtR", "FBF3DF", "paper"),
     ("gpetY", "FFC928", "orange"), ("gpetP", "FF7FB2", "cream"), ("gheart", "E8871A", "orange"), ("gdrop", "2FB4BE", "glazeL")]})
 F = looks.Finish
 FINISHES = {
@@ -70,6 +71,7 @@ FINISHES = {
     "note": (F("white_plaster_02", 3, 1, (.8, .95), 0, 0, "", .05), None),
     "iron": (F("white_plaster_02", 3, 1, (.35, .6), 0, 0, "", .04), None),
     "drill": (F("white_plaster_02", 3, 1, (.35, .6), 0, 0, "", .04), None),
+    "hits": (F("white_plaster_02", 3, 1, (.35, .6), 0, 0, "", .04), None),
     "scroll": (F("white_plaster_02", 3, 1, (.6, .85), 0, 0, "", .05), None),
     "undo": (F("white_plaster_02", 3, 1, (.55, .8), 0, 0, "", .05), None),
     "coffee": (F("leather_white", 3, 1, (.04, .1), 0, 0, "", .05), None),
@@ -1304,6 +1306,64 @@ def drill(x, k=1.):
         mix(c, '7FB2E6', step(.30, -.5, lit) * .75)
         mix(c, '9CC6F0', step(.55, .70, fbm(p * 1.8, 345, 2)) * .4)
         mix(c, 'FFFFFF', step(.45, .85, lit))
+
+
+def hits(x, k=1.):
+    """The hundred-hit shift: wet ink that gets dry towards the end of the stroke, hatched paper people, lacquer and gold."""
+    c, p, n = x['c'], x['p'], x['n']
+    key = x['key']
+    lit = n @ np.array((-.45, -.38, .80), 'f')
+    if key == 'ghtI':
+        c[:] = rgb('131119')
+        a = np.degrees(np.arctan2((p[:, 2] - 4.72) / 1.05, (p[:, 0] - 2.2) / .92))
+        s = np.mod(262 - a, 360) / 222.                                              # 0 at the foot, 1 at the last bristle
+        r = np.hypot((p[:, 0] - 2.2) / .92, (p[:, 2] - 4.72) / 1.05)
+        v = r - (4.5 + .5 * np.sin(np.pi * np.minimum(1, s * 1.4)) + 6.6 * np.maximum(0, s - .52) ** 1.5)
+        hair = fbm(np.column_stack([v * 5.5, s * 5., np.sign(n[:, 1]) * 3 + 7]), 401, 3)
+        gloss = spot(n, (-.62, -.55, .55), 7) + spot(n, (-.5, .7, .5), 7)
+        mix(c, '4B3A78', gloss * step(.40, .62, hair) * .9)                          # the light of the room in wet ink, in streaks
+        mix(c, 'A79BD6', gloss * step(.58, .70, hair) * .75)
+        mix(c, '3A2470', step(-.6, -1.7, v) * .8)                                    # the inner side is violet
+        dry = step(.58, 1.05, s) * .62 + (hair - .5) * 1.5
+        mix(c, '4A3A74', step(.30, .46, dry) * .85)
+        mix(c, 'A98DE6', step(.46, .62, dry) * .9)                                  # lilac, since cream looked like straw under a street lamp
+        return
+    if key == 'ghtP':
+        c[:] = rgb('F2E6CB')
+        mix(c, 'DCC79E', step(.50, .74, fbm(p * 1.1, 403, 3)) * .5)
+        where = fbm(p * .95, 405, 2) + .16 * np.clip(-(p[:, 0] * .25), -1, 1) + .10 * step(2.6, .2, p[:, 2])
+        line = np.abs(np.mod((p[:, 0] * .85 + p[:, 2]) * 5.4 + .6 * fbm(p * 1.6, 407, 2), 1) - .5)
+        mix(c, '2A2630', step(.17, .09, line) * step(.545, .585, where) * .85)
+        return
+    if key in ('ghtW', 'ghtR'):
+        c[:] = rgb('FFF8E8' if key == 'ghtW' else 'FBF3DF')
+        mix(c, 'E2D2AE', step(.52, .74, fbm(p * 1.3, 409, 3)) * .45)
+        if key == 'ghtR':
+            row = np.round(p[:, 2] / .17)
+            ink = step(.030, .018, np.abs(p[:, 2] - row * .17)) * ((p[:, 0] < -.05 + .35 * np.sin(row * 2.1)) * (p[:, 0] > -.55) + (p[:, 0] > .33) * (p[:, 0] < .56))
+            ink = ink * (p[:, 2] < .25) * (p[:, 2] > -1.5) + step(.03, .018, np.abs(np.abs(p[:, 2] - .78) - .52)) * (np.abs(p[:, 0]) < .58)
+            mix(c, '4A4450', ink * .85)
+            mix(c, 'D8C59C', step(.3, -.6, lit) * .6)
+        return
+    if key == 'ghtL':
+        c[:] = rgb('201D27')
+        mix(c, '4A4554', step(.54, .70, fbm(p * np.array([5., 5., 1.2]), 411, 3)) * .6)
+        return
+    if key == 'ghtG':
+        metal({**x, 'key': 'gbrass'}, k)
+        mix(c, 'E9B04A', np.full(len(p), .35))
+        mix(c, 'FFF0B8', spot(n, (-.55, -.75, .30), 16) * .8)
+        mix(c, '6E4312', step(.0, -.8, lit) * .5)
+        return
+    if key == 'ghtK':
+        c[:] = rgb('1A1820')
+        mix(c, '5C5476', spot(n, (-.62, -.72, .12), 22) * .9 + spot(n, (.80, -.40, .05), 40) * .55)
+        mix(c, 'F4EDFF', spot(n, (-.62, -.72, .12), 160) * .9)
+        mix(c, '5C5476', spot(n, (.5, .8, .1), 30) * .6)
+        return
+    c[:] = rgb('A878FF' if key == 'ghtE' else '0E0D12')
+    if key == 'ghtE':
+        mix(c, 'E6D6FF', step(.45, .70, fbm(p * 1.4, 413, 2)) * .7)
 
 
 def scroll(x, k=1.):

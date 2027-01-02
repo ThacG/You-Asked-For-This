@@ -39,7 +39,7 @@ FIT = {'GearStampGiant': (1, (0, 0, 0), None), 'GearStampHand': (5, (0, 0, 4.4),
        **{n: (1, (0, 0, 0), 'nose') for n in ('GearShockSlabA', 'GearShockSlabB', 'GearShockSlabC', 'GearShockSlabD', 'GearShockStones', 'GearShockPuffsA', 'GearShockPuffsB', 'GearShockRays', 'GearShockWind', 'GearSpaceSign', 'GearShakeNose', 'GearShakeStreaks', 'GearShakeTrough', 'GearShakeCloud', 'GearShakeRag')}, 'GearShakeCuff': (5, (0, 0, 0), 'nose'),
        **{'GearLift' + n: (1, (0, 0, 0), 'nose') for n in ('Deck', 'Frame', 'Arrow', 'ArmA', 'ArmB', 'Gate', 'Cabin', 'Lamp', 'Cable', 'Button')},
        **{'GearNote' + n: (1, (0, 0, 0), 'nose') for n in ('', 'Streak', 'Leaf', 'Top', 'Legs')}, 'GearNotePad': (5, (0, 0, .9), None), **{'GearUndo' + n: (1, (0, 0, 0), None) for n in ('KeyA', 'KeyB', 'RunA', 'RunB', 'Fall', 'Stand', 'Dots', 'Ball', 'Board')}, 'GearUndoKeys': (5, (0, 0, .7), None),
-       **{'GearDrill' + n: (1, (0, 0, 0), 'nose') for n in ('Bell', 'Hammer', 'Strap', 'Pipe', 'Knee', 'Head', 'Umbrella', 'Man', 'Arc', 'Puddle')}, 'GearDrillHandbell': (5, (0, 0, -1.5), None),
+       **{'GearDrill' + n: (1, (0, 0, 0), 'nose') for n in ('Bell', 'Hammer', 'Strap', 'Pipe', 'Knee', 'Head', 'Umbrella', 'Man', 'Arc', 'Puddle')}, 'GearDrillHandbell': (5, (0, 0, -1.5), None), **{'GearHits' + n: (1, (0, 0, 0), 'nose') for n in ('Stroke', 'Torn', 'Edge', 'Drop', 'Receipt', 'ManA', 'ManB', 'ManC', 'ManD')}, **{'GearHits' + n: (5, (0, 0, 0), 'nose') for n in ('Pen', 'Cap')},
        **{'GearStaff' + n: (1, (0, 0, 0), 'nose') for n in ('Frame', 'Leaf', 'Handle', 'Lamp', 'Lens')},
        **{'GearScroll' + n: (1, (0, 0, 0), 'nose' if n in ('Shadow', 'Page') else None) for n in ('BandA', 'BandB', 'Roller', 'Sign', 'Ticks', 'Seal', 'Staple', 'Page', 'Shadow', 'Crack', 'Streaks')},
        **{'GearMagnet' + n: (1, (0, 0, 0), 'nose' if n == 'Tail' else None) for n in ('', 'Arch', 'Lobe', 'Furrow', 'Tuft', 'Tail', 'Spoon', 'Fork', 'Pan', 'Can')}, 'GearEspressoCup': (5, (0, 0, 2.6), None), **{'GearEspresso' + n: (1, (0, 0, 0), 'nose') for n in ('Wave', 'Crown', 'Drop', 'Wheel', 'Eye', 'Bean')},
@@ -176,6 +176,8 @@ def paint(model, baked, out):
                 P.iron(c, k)
             elif kind == 'drill':
                 P.drill(c, k)
+            elif kind == 'hits':
+                P.hits(c, k)
             elif kind == 'scroll':
                 P.scroll(c, k)
             elif kind == 'undo':

@@ -4451,5 +4451,25 @@
    "clean": 9.2
   },
   "stamp": "54ffdea27482"
+ },
+ "Concept_Effect_GearHits_A.png": {
+  "kind": "effect",
+  "by": "Claude Code",
+  "faults": [
+   "One of the paper people holds the pen like a spear, and the pen in the hand is open in the middle"
+  ],
+  "change": [
+   "Build the nibs rounder and hold the pen as a writer does, the cap clicks on from above"
+  ],
+  "on": "2027-01-02",
+  "marks": {
+   "recognise": 9.4,
+   "brief": 9.2,
+   "style": 9.1,
+   "design": 9.3,
+   "build": 8.8,
+   "clean": 9.2
+  },
+  "stamp": "26160dd6199a"
  }
 }

@@ -119,7 +119,7 @@ Two punch cards trade names, and the world believes the cards. Both of you are f
 - **You see:** a violet ink wipe from left to right over the whole view for 0.08 s exactly at HIT, then your hands unfold. **Others see:** two crossing bundles of strips, the size of the bodies.
 - **Reduced:** the wipe becomes a fade of 0.2 s, no flight of strips. **Budget:** 10 / 60 / 8 / 2. **Flare:** `geo.sweep_ribbon`, `shader` for tearing edges, `branches` for the rising ink.
 
-### 5. Hundred-hit shift (anime) · 3.6 s, up to six monsters within 40 studs
+### 5. Hundred-hit shift (anime) · 4 s, up to six monsters within 40 studs · built, see [brief](../../vfx/GearHits/BRIEF.md)
 
 You uncap the fountain pen. For one second you are everywhere and nothing happens, which is the frightening part. Then you put the cap back on.
 

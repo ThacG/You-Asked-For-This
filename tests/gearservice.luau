@@ -1510,6 +1510,62 @@ return function(theatre: any, Gear: any, suite: any?): string
 		check("no bell after the end of the contract", last(ben, "Ring") == nil)
 	end
 
+	-- The hundred-hit shift: a line on every one of them, a click far behind, and only then the hits
+	do
+		local function shift(grade: number?)
+			gone()
+			giants, left = true, 300
+			along[ann] = { Skill1 = { id = "HundredHits", grade = grade or 1 } }
+			move(ann, 0, 40)
+			move(ben, 80, 40)
+			events(ben)
+		end
+		shift()
+		use(ann, "Skill1", ahead)
+		check("nobody there, nothing to sign", last(ann, "No") ~= nil and ann:GetAttribute("AwayTill") == nil)
+		shift()
+		local first_, second_, goal_, far_ = beast(0, 52, { power = 1, mode = "Chase" }), beast(4, 62, { big = true, mode = "Chase" }), beast(-6, 50, { prey = true }), beast(0, 95, { power = 1 })
+		table.insert(loot, { id = 41, position = V.new(2, 1, 53), weight = 1 })
+		use(ann, "Skill1", ahead)
+		cast = last(ben, "Cast")
+		check("always four lines, one after the other", cast and cast.kind == "HundredHits" and #cast.hits == 4 and cast.hits[1].body == first_.model and cast.hits[2].body == second_.model and cast.hits[3].body == first_.model and math.abs(cast.hits[2].when - cast.hits[1].when - 0.18) < 0.001)
+		check("only the large one is large", cast and cast.hits[2].large == true and cast.hits[1].large == false)
+		check("the monsters stare from the first moment, the target and far ones do not", #held == 2 and held[1].seconds >= 2.45)
+		step(0.2)
+		check("nobody can touch whoever does it", ann:GetAttribute("AwayTill") ~= nil and ann:GetAttribute("FormsStill") == true)
+		step(1.2)
+		check("nothing has happened yet", #flat == 0 and last(ben, "Arrive") == nil)
+		step(0.6)
+		local rests = last(ben, "Arrive")
+		check("they stand behind the last one, with the back to it", rests and rests.stays ~= true and feet(ann).Z > 62 and rests.face.Z > 0)
+		check("and still nothing", #flat == 0)
+		step(0.6)
+		local seen = {}
+		for _, one in flat do
+			seen[one.beast] = (seen[one.beast] or 0) + 1
+		end
+		check("then all of them fall, each of them once", seen[first_] == 1 and seen[second_] == 1 and seen[goal_] == nil and seen[far_] == nil)
+		check("what stands close to a stroke breaks, and giants lose their step", #crushed == 2 and #flinched == 2)
+		check("nobody is caught at once", ann:GetAttribute("AwayTill") ~= nil)
+		step(1)
+		check("and then everything is as usual", ann:GetAttribute("AwayTill") == nil and ann:GetAttribute("FormsStill") == nil)
+		shift(3)
+		beast(0, 52, { power = 1, mode = "Chase" })
+		use(ann, "Skill1", ahead)
+		cast = last(ben, "Cast")
+		check("the best one signs six times", cast and #cast.hits == 6)
+		step(0.5)
+		Service.Rest()
+		step(2.5)
+		check("no hits after the end of the contract", #flat == 0 and ann:GetAttribute("AwayTill") == nil and ann:GetAttribute("FormsStill") == nil)
+		shift()
+		beast(0, 52, { power = 1, mode = "Chase" })
+		ann:SetAttribute("Carrying", "Crate")
+		use(ann, "Skill1", ahead)
+		check("not with full arms", (last(ann, "No") or {}).why == "GearArms")
+		ann:SetAttribute("Carrying", nil)
+	end
+
 	-- The staff entrance: one door in front of somebody, the other one beside the capsule
 	local function staff(far: number?): any
 		gone()

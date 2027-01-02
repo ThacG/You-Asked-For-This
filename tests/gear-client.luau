@@ -946,6 +946,39 @@ return function(theatre: any, Shop: any): string
 	check("who comes later sees it too, also under the open sky", #folders() == 1 and rains() >= 20)
 	film(10.5)
 	check("and it is gone as well", #folders() == 0)
+	-- The hundred-hit shift: lines, one click, and then the strokes
+	before = #sounds
+	local function shift(what: string, more: { [string]: any }?)
+		local event: any = { kind = "HundredHits", what = what, by = 2, at = V.new(0, 3, 30), when = now(), level = 1 }
+		for key, value in more or {} do
+			event[key] = value
+		end
+		remote.OnClientEvent:Fire(event)
+	end
+	local function lines(): { any }
+		local list = {}
+		for i = 1, 4 do
+			list[i] = { body = if i == 1 then shouter else nil, at = V.new(i * 6, 0, 45), to = V.new(i * 6, 0, 50), when = now() + 0.75 + 0.18 * (i - 1), large = i == 2 }
+		end
+		return list
+	end
+	shift("Cast", { from = now(), when = now() + 2.45, rests = now() + 1.83, hits = lines() })
+	film(1.6)
+	check("somebody was at each of them", #folders() == 1 and table.find(sounds, "HhCap", before + 1) ~= nil and table.find(sounds, "HhDash", before + 1) ~= nil and table.find(sounds, "HhBurst", before + 1) == nil)
+	film(0.3)
+	shift("Arrive", { at = V.new(24, 0, 62), face = V.new(0, 0, 1), middle = V.new(15, 0, 50), stays = false, hit = now() + 0.55 })
+	film(0.7)
+	parts = count("Part") + count("MeshPart")
+	check(`one click and all of it lands, {parts} parts`, table.find(sounds, "HhClick", before + 1) ~= nil and table.find(sounds, "HhBurst", before + 1) ~= nil and GearFx.Tugs[shouter] ~= nil and parts <= 190 and count("PointLight") <= 2)
+	film(1)
+	check("they are back on the ground", GearFx.Tugs[shouter] == nil)
+	film(3.2)
+	check("and it has dried up", #folders() == 0)
+	shift("Cast", { from = now(), when = now() + 2.45, rests = now() + 1.83, hits = lines() })
+	film(1)
+	shift("Off")
+	film(0.1)
+	check("nothing stays when the contract ends in between", #folders() == 0 and GearFx.Tugs[shouter] == nil)
 	-- The staff entrance: the handle first, then the door, then it opens. At the end it locks itself and loses its handle
 	before = #sounds
 	local there2 = V.new(10, 0, 9)

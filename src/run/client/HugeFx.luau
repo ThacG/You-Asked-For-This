@@ -40,37 +40,12 @@ local KINDS: { [string]: string } = {
 }
 local PAVED: { [string]: boolean } = { Cobblestone = true, Sandstone = true, Pavement = true, Brick = true, Asphalt = true, Limestone = true, Slate = true }
 
--- The colour of a place that is terrain. Its soils are slots, so the material alone does not say which one it is: Soils writes the colour of
--- each slot onto the terrain, and the voxel under the spot says its slot.
-local function soilOf(at: Vector3, material: Enum.Material): Color3?
-	local terrain = workspace.Terrain :: any
-	local good, color = pcall(function(): Color3?
-		local corner = V(math.floor(at.X / 4) * 4, math.floor((at.Y - 1) / 4) * 4 - 4, math.floor(at.Z / 4) * 4)
-		local read = terrain:ReadVoxelChannels(Region3.new(corner, corner + V(4, 12, 4)), 4, { "SolidMaterialIndex" })
-		for _, y in { 2, 3, 1 } do -- its surface can be a voxel higher or lower than the spot
-			local found = terrain:GetAttribute(`Soil{read.SolidMaterialIndex[1][y][1]}`)
-			if found then
-				return found
-			end
-		end
-		return nil
-	end)
-	if good and color then
-		return color
-	end
-	local fine, tint = pcall(function(): Color3
-		return terrain:GetMaterialColor(material)
-	end)
-	-- without a slot the engine only knows its own pale sand, and its olive stones
-	return if material == Enum.Material.Sand or material == Enum.Material.Sandstone then Color3.fromHex("DDA56A") else terrain:GetAttribute("SoilRest") or (if fine then tint else nil)
-end
-
 function HugeFx.soil(at: Vector3): Soil
 	local hit = GearFx.ray(at + UP * 3, UP * -12)
 	local part, material = hit and hit.Instance, (hit and hit.Material or Enum.Material.Sand) :: Enum.Material
 	local top, pictures = Color3.fromHex("D9A569"), {} :: { Texture }
 	if part then
-		top = (if part.ClassName == "Terrain" then soilOf(hit.Position, material) else part.Color) or top
+		top = (if part.ClassName == "Terrain" then GearFx.soil(hit.Position, material) else part.Color) or top
 		for _, item in part:GetChildren() do
 			if item:IsA("Texture") and item.Face == Enum.NormalId.Top then
 				table.insert(pictures, item)

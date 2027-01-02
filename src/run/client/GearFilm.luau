@@ -2,12 +2,14 @@
 -- The short films of the strongest abilities. Only whoever uses it sees them. Whatever ends one, the camera, the controls, the own body and the
 -- screens go back to them. The attribute GearFilm tells CameraController to stay away. Never InCinematic, which turns the map to night.
 local Players = game:GetService("Players")
+local RunService = game:GetService("RunService")
 
 local Fx = require(script.Parent:WaitForChild("GearFx"))
 
 local GearFilm = {}
 
 export type Side = { way: Vector3, far: number }
+local LAST = "GearFilmBody"
 local UP, FLAT = Vector3.yAxis, Vector3.new(1, 0, 1)
 local AROUND = { -0.45, 0.45, -1, 1, -1.7, 1.7, 2.6, -2.6, 0 }
 
@@ -17,6 +19,18 @@ local hidden: { ScreenGui } = {}
 -- Does this one have the camera?
 function GearFilm.on(name: string): boolean
 	return by == name
+end
+
+-- The own body is hidden from the own eyes, but not in the film. Called every frame. Roblox lets it fade in slowly after the camera has moved,
+-- so the film has the last word, see begin.
+local shown = false
+local function body(seen: boolean)
+	local character = Players.LocalPlayer and Players.LocalPlayer.Character
+	for _, part in if character then character:GetDescendants() else {} do
+		if part:IsA("BasePart") then
+			part.LocalTransparencyModifier = if seen then 0 else 1
+		end
+	end
 end
 
 -- Takes the camera. False when something else has it.
@@ -35,6 +49,13 @@ function GearFilm.begin(name: string): boolean
 	end
 	me:SetAttribute("GearFilm", true)
 	pcall(function()
+		RunService:BindToRenderStep(LAST, Enum.RenderPriority.Last.Value + 1, function()
+			if shown then
+				body(true)
+			end
+		end)
+	end)
+	pcall(function()
 		controls = (require :: any)((me :: any).PlayerScripts:FindFirstChild("PlayerModule")):GetControls()
 		controls:Disable()
 	end)
@@ -49,13 +70,15 @@ function GearFilm.to(at: Vector3, look: Vector3, field: number)
 	end
 end
 
--- The own body is hidden from the own eyes, but not in the film. Called every frame.
 function GearFilm.body(seen: boolean)
-	local character = Players.LocalPlayer and Players.LocalPlayer.Character
-	for _, part in if character then character:GetDescendants() else {} do
-		if part:IsA("BasePart") then
-			part.LocalTransparencyModifier = if seen then 0 else 1
-		end
+	shown = seen
+	body(seen)
+end
+
+-- Where the own eyes look when the film is over, if that is not where they looked before.
+function GearFilm.wake(name: string, at: Vector3, look: Vector3)
+	if by == name and (look - at).Magnitude > 0.1 then
+		eyes = CFrame.lookAt(at, look)
 	end
 end
 
@@ -73,6 +96,10 @@ function GearFilm.cut(name: string)
 	if by ~= name then
 		return
 	end
+	shown = false
+	pcall(function()
+		RunService:UnbindFromRenderStep(LAST)
+	end)
 	local camera = workspace.CurrentCamera
 	if camera then
 		camera.CameraType = Enum.CameraType.Custom
@@ -102,7 +129,7 @@ function GearFilm.side(from: Vector3, face: Vector3, far: number, high: number, 
 			if body:IsA("Model") and body:GetAttribute("Creature") then
 				local gap = (body:GetPivot().Position - from) * FLAT
 				local along = gap:Dot(way)
-				if along > 2 and along < far + 4 and (gap - way * along).Magnitude < 4.5 then
+				if along > 0.4 and along < far + 4 and (gap - way * along).Magnitude < 4.5 then
 					free = math.min(free, far * 0.45)
 				end
 			end

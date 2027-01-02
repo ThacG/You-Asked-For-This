@@ -6035,6 +6035,336 @@
      "stamp": "c01df43fa787"
     }
    ]
+  },
+  "GearHitsStroke": {
+   "picture": "Concept_Effect_GearHits_A.png",
+   "class": "hero",
+   "most": 9000,
+   "turn": 0,
+   "hangs": true,
+   "box": [
+    0.27734,
+    0.01389,
+    0.61719,
+    0.68056
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.4,
+      "match": 9.3,
+      "detail": 9.1,
+      "surface": 9.2,
+      "clean": 9.1
+     },
+     "faults": [
+      "Seen exactly from the side it is only a narrow leaf"
+     ],
+     "stamp": "3a5a259ba4f3"
+    }
+   ]
+  },
+  "GearHitsTorn": {
+   "picture": "Concept_Effect_GearHits_A.png",
+   "class": "normal",
+   "most": 6000,
+   "turn": 0,
+   "hangs": true,
+   "box": [
+    0.27734,
+    0.01389,
+    0.61719,
+    0.68056
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.9,
+      "detail": 9.0,
+      "surface": 9.0,
+      "clean": 8.8
+     },
+     "faults": [
+      "The threads hang only from the upper third"
+     ],
+     "stamp": "b7e60996ab09"
+    }
+   ]
+  },
+  "GearHitsEdge": {
+   "picture": "Concept_Effect_GearHits_A.png",
+   "class": "small",
+   "most": 3000,
+   "turn": 0,
+   "hangs": true,
+   "box": [
+    0.27734,
+    0.01389,
+    0.61719,
+    0.68056
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.7,
+      "match": 8.8,
+      "detail": 8.5,
+      "surface": 8.7,
+      "clean": 9.0
+     },
+     "faults": [
+      "Very thin from far away"
+     ],
+     "stamp": "28a9dc75c4b9"
+    }
+   ]
+  },
+  "GearHitsDrop": {
+   "picture": "Concept_Effect_GearHits_A.png",
+   "class": "small",
+   "most": 400,
+   "turn": 0,
+   "hangs": true,
+   "box": [
+    0.33594,
+    0.07222,
+    0.36094,
+    0.12222
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 8.8,
+      "match": 8.9,
+      "detail": 8.4,
+      "surface": 8.6,
+      "clean": 8.9
+     },
+     "faults": [
+      "Ten flat sides can be counted from close by"
+     ],
+     "stamp": "0a0233e1a5d5"
+    }
+   ]
+  },
+  "GearHitsPen": {
+   "picture": "Concept_Effect_GearHits_A.png",
+   "class": "small",
+   "most": 3000,
+   "turn": 0,
+   "hangs": true,
+   "box": [
+    0.17344,
+    0.33056,
+    0.23438,
+    0.56667
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.3,
+      "match": 9.0,
+      "detail": 8.9,
+      "surface": 9.0,
+      "clean": 9.1
+     },
+     "faults": [
+      "The feed under the nib is plain"
+     ],
+     "stamp": "0ada7a954912"
+    }
+   ]
+  },
+  "GearHitsCap": {
+   "picture": "Concept_Effect_GearHits_A.png",
+   "class": "small",
+   "most": 3000,
+   "turn": 0,
+   "hangs": true,
+   "box": [
+    0.17344,
+    0.33056,
+    0.23438,
+    0.56667
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.2,
+      "match": 9.0,
+      "detail": 8.7,
+      "surface": 9.0,
+      "clean": 9.1
+     },
+     "faults": [
+      "No engraving on the band"
+     ],
+     "stamp": "2eaa07d365af"
+    }
+   ]
+  },
+  "GearHitsReceipt": {
+   "picture": "Concept_Effect_GearHits_A.png",
+   "class": "small",
+   "most": 3000,
+   "turn": 0,
+   "hangs": true,
+   "box": [
+    0.23438,
+    0.08333,
+    0.28281,
+    0.23889
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.3,
+      "match": 8.6,
+      "detail": 8.9,
+      "surface": 8.9,
+      "clean": 8.8
+     },
+     "faults": [
+      "The letters stand out a little"
+     ],
+     "stamp": "0dad0c6fb72b"
+    }
+   ]
+  },
+  "GearHitsManA": {
+   "picture": "Concept_Effect_GearHits_A.png",
+   "class": "small",
+   "most": 3000,
+   "turn": 0,
+   "hangs": true,
+   "box": [
+    0.48594,
+    0.4375,
+    0.62891,
+    0.66944
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.3,
+      "match": 9.1,
+      "detail": 9.0,
+      "surface": 8.9,
+      "clean": 9.0
+     },
+     "faults": [
+      "The shoulder bag of the picture is missing"
+     ],
+     "stamp": "17570e1b0da9"
+    }
+   ]
+  },
+  "GearHitsManB": {
+   "picture": "Concept_Effect_GearHits_A.png",
+   "class": "small",
+   "most": 3000,
+   "turn": 0,
+   "hangs": true,
+   "box": [
+    0.17344,
+    0.48889,
+    0.35547,
+    0.81667
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.1,
+      "match": 8.9,
+      "detail": 8.9,
+      "surface": 8.9,
+      "clean": 9.0
+     },
+     "faults": [
+      "The shoulder bag of the picture is missing"
+     ],
+     "stamp": "335a28074635"
+    }
+   ]
+  },
+  "GearHitsManC": {
+   "picture": "Concept_Effect_GearHits_A.png",
+   "class": "small",
+   "most": 3000,
+   "turn": 0,
+   "hangs": true,
+   "box": [
+    0.73281,
+    0.39583,
+    0.8125,
+    0.61111
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.9,
+      "detail": 8.9,
+      "surface": 8.9,
+      "clean": 9.0
+     },
+     "faults": [
+      "The arms hide half of the helmet"
+     ],
+     "stamp": "4ad30376a8bf"
+    }
+   ]
+  },
+  "GearHitsManD": {
+   "picture": "Concept_Effect_GearHits_A.png",
+   "class": "small",
+   "most": 3000,
+   "turn": 0,
+   "hangs": true,
+   "box": [
+    0.17344,
+    0.48889,
+    0.35547,
+    0.81667
+   ],
+   "rounds": [
+    {
+     "on": "2027-01-02",
+     "by": "Claude Code",
+     "marks": {
+      "recognise": 9.0,
+      "match": 8.8,
+      "detail": 8.9,
+      "surface": 8.9,
+      "clean": 9.0
+     },
+     "faults": [
+      "Close to pose A from far away"
+     ],
+     "stamp": "3890e6f82daa"
+    }
+   ]
   }
  }
 }

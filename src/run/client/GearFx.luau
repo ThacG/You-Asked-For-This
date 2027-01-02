@@ -29,7 +29,7 @@ GearFx.Pictures = { "GearPrint", "GearPrintDry", "GearFrame", "GearShade", "Gear
 	"GlueString", "GlueTorn", "GlueDrops", "GlueRing", "GlueShade", "GluePrint", "GlueEdge",
 	"PaperTurn", "PaperPuff", "PaperWind", "PaperOrbit", "PaperShadow", "PaperDoodle", "PaperEdge",
 	"FanLine", "FanBlur", "FanSweep", "FanLeaf", "SwapStrip", "SwapStripDark", "SwapMarks", "SwapDent", "SwapPaws", "SwapPunch", "SwapWipe",
-	"BossWords", "BossJet", "BossRing", "BossBang", "BossPuff", "OpenSeam", "OpenCut", "OpenSliver", "OpenSwing", "OpenLetter", "SlidePuff", "SlideStroke", "SlideBend", "SlideOh", "DoorsSpin", "DoorsDizzy", "LiftLight", "StaffHome", "StaffHall", "StaffLight", "NoteStrip", "NoteWipe", "NoteMark", "NoteScrap", "EspFlow", "EspStain", "UndoPath", "UndoWipe", "UndoRing", "MagnetField", "DrillJet", "DrillRain", "DrillRipple", "DrillCrown",
+	"BossWords", "BossJet", "BossRing", "BossBang", "BossPuff", "OpenSeam", "OpenCut", "OpenSliver", "OpenSwing", "OpenLetter", "SlidePuff", "SlideStroke", "SlideBend", "SlideOh", "DoorsSpin", "DoorsDizzy", "LiftLight", "StaffHome", "StaffHall", "StaffLight", "NoteStrip", "NoteWipe", "NoteMark", "NoteScrap", "EspFlow", "EspStain", "UndoPath", "UndoWipe", "UndoRing", "MagnetField", "HitsPath", "HitsSplat", "DrillJet", "DrillRain", "DrillRipple", "DrillCrown",
 	"HugeJet", "HugeJetL", "HugePour", "HugeClods", "HugeHole", "HugeDust", "HugeDustB", "HugeStreak", "HugeOuch", "HugeStar", "HugeLeaf", "HugeCloud", "HugeCurl", "HugeRing", "HugeHit",
 	"HugeBird", "HugeBirdL", "HugeMoss", "HugeFlower", "HugeShine", "HugeFly", "HugePollen", "HugePetal",
 	"HugeScrawl", "HugeRain", "HugeDrop", "HugeSnort", "HugeBurst", "HugeBolt", "HugeCrown", "HugeHalo", "HugeGlint", "HugeScorch", "HugeShoes", "HugeShoeBox", "HugeWink", "HugeTied", "HugeLava", "HugeLavaL", "HugeErupt", "HugeGlob", "HugeSplash", "HugeEmber", "HugeWind", "HugeAchoo", "HugePoof", "HugeHic" }
@@ -503,6 +503,31 @@ local function ray(from: Vector3, way: Vector3): any
 end
 GearFx.ray = ray
 
+-- The colour of a place that is terrain. Its soils are slots, so the material alone does not say which one it is: Soils writes the colour of
+-- each slot onto the terrain, and the voxel under the spot says its slot.
+function GearFx.soil(at: Vector3, material: Enum.Material): Color3?
+	local terrain = workspace.Terrain :: any
+	local good, color = pcall(function(): Color3?
+		local corner = Vector3.new(math.floor(at.X / 4) * 4, math.floor((at.Y - 1) / 4) * 4 - 4, math.floor(at.Z / 4) * 4)
+		local read = terrain:ReadVoxelChannels(Region3.new(corner, corner + Vector3.new(4, 12, 4)), 4, { "SolidMaterialIndex" })
+		for _, y in { 2, 3, 1 } do -- its surface can be a voxel higher or lower than the spot
+			local found = terrain:GetAttribute(`Soil{read.SolidMaterialIndex[1][y][1]}`)
+			if found then
+				return found
+			end
+		end
+		return nil
+	end)
+	if good and color then
+		return color
+	end
+	local fine, tint = pcall(function(): Color3
+		return terrain:GetMaterialColor(material)
+	end)
+	-- without a slot the engine only knows its own pale sand, and its olive stones
+	return if material == Enum.Material.Sand or material == Enum.Material.Sandstone then Color3.fromHex("DDA56A") else terrain:GetAttribute("SoilRest") or (if fine then tint else nil)
+end
+
 -- What the floor is made of here, so that broken pieces look like it. Also its pictures.
 export type Ground = { color: Color3, material: Enum.Material, pictures: { Texture } }
 function GearFx.ground(at: Vector3): Ground
@@ -511,7 +536,7 @@ function GearFx.ground(at: Vector3): Ground
 	local part = hit and hit.Instance
 	if part then
 		local terrain = part.ClassName == "Terrain"
-		found.color = if terrain then workspace.Terrain:GetMaterialColor(hit.Material) else part.Color or found.color
+		found.color = (if terrain then GearFx.soil(hit.Position, hit.Material) else part.Color) or found.color
 		found.material = hit.Material or part.Material or found.material
 		if found.material == Enum.Material.Glass then
 			found.material = Enum.Material.SmoothPlastic

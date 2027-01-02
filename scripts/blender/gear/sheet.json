@@ -93,6 +93,10 @@
    1280,
    720
   ],
+  "Concept_Effect_GearHits_A.png": [
+   1280,
+   720
+  ],
   "Concept_Effect_GearEspresso_A.png": [
    1280,
    720
@@ -2603,6 +2607,149 @@
    "turn": 0,
    "hangs": true,
    "picture": "Concept_Effect_GearDrill_A.png"
+  },
+  "GearHitsStroke": {
+   "class": "hero",
+   "most": 9000,
+   "px": [
+    355,
+    10,
+    790,
+    490
+   ],
+   "turn": 0,
+   "hangs": true,
+   "picture": "Concept_Effect_GearHits_A.png"
+  },
+  "GearHitsTorn": {
+   "class": "normal",
+   "most": 6000,
+   "px": [
+    355,
+    10,
+    790,
+    490
+   ],
+   "turn": 0,
+   "hangs": true,
+   "picture": "Concept_Effect_GearHits_A.png"
+  },
+  "GearHitsEdge": {
+   "class": "small",
+   "most": 3000,
+   "px": [
+    355,
+    10,
+    790,
+    490
+   ],
+   "turn": 0,
+   "hangs": true,
+   "picture": "Concept_Effect_GearHits_A.png"
+  },
+  "GearHitsDrop": {
+   "class": "small",
+   "most": 400,
+   "px": [
+    430,
+    52,
+    462,
+    88
+   ],
+   "turn": 0,
+   "hangs": true,
+   "picture": "Concept_Effect_GearHits_A.png"
+  },
+  "GearHitsPen": {
+   "class": "small",
+   "most": 3000,
+   "px": [
+    222,
+    238,
+    300,
+    408
+   ],
+   "turn": 0,
+   "hangs": true,
+   "picture": "Concept_Effect_GearHits_A.png"
+  },
+  "GearHitsCap": {
+   "class": "small",
+   "most": 3000,
+   "px": [
+    222,
+    238,
+    300,
+    408
+   ],
+   "turn": 0,
+   "hangs": true,
+   "picture": "Concept_Effect_GearHits_A.png"
+  },
+  "GearHitsReceipt": {
+   "class": "small",
+   "most": 3000,
+   "px": [
+    300,
+    60,
+    362,
+    172
+   ],
+   "turn": 0,
+   "hangs": true,
+   "picture": "Concept_Effect_GearHits_A.png"
+  },
+  "GearHitsManA": {
+   "class": "small",
+   "most": 3000,
+   "px": [
+    622,
+    315,
+    805,
+    482
+   ],
+   "turn": 0,
+   "hangs": true,
+   "picture": "Concept_Effect_GearHits_A.png"
+  },
+  "GearHitsManB": {
+   "class": "small",
+   "most": 3000,
+   "px": [
+    222,
+    352,
+    455,
+    588
+   ],
+   "turn": 0,
+   "hangs": true,
+   "picture": "Concept_Effect_GearHits_A.png"
+  },
+  "GearHitsManC": {
+   "class": "small",
+   "most": 3000,
+   "px": [
+    938,
+    285,
+    1040,
+    440
+   ],
+   "turn": 0,
+   "hangs": true,
+   "picture": "Concept_Effect_GearHits_A.png"
+  },
+  "GearHitsManD": {
+   "class": "small",
+   "most": 3000,
+   "px": [
+    222,
+    352,
+    455,
+    588
+   ],
+   "turn": 0,
+   "hangs": true,
+   "picture": "Concept_Effect_GearHits_A.png"
   }
  }
 }

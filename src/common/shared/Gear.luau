@@ -171,7 +171,12 @@ Gear.List = {
 		{ price = 8400, level = 36, wait = 80, words = "50 studs, 6 seconds", begins = 0.8, lasts = 6, radius = 50 },
 		{ price = 16800, level = 48, wait = 70, words = "60 studs, 7 seconds", begins = 0.8, lasts = 7, radius = 60 },
 	}),
-	soon("Ability", "HundredHits", "Hundred-hit shift", 32, 6000, { 80, 72, 64 }, "Everywhere at once. All the hits land at the end.", { "4 monsters", "5 monsters", "6 monsters" }),
+	-- range: how far it reaches. count: how many places somebody is at. daze: how long what was hit lies there, giant: how long a giant reels
+	ability("HundredHits", "Hundred-hit shift", "Everywhere at once. All the hits land at the end.", "6B3FD4", {
+		{ price = 6000, level = 32, wait = 80, words = "4 monsters", begins = 2.45, range = 40, count = 4, daze = 3, giant = 2 },
+		{ price = 12000, level = 40, wait = 72, words = "5 monsters", begins = 2.45, range = 40, count = 5, daze = 3.5, giant = 2 },
+		{ price = 24000, level = 52, wait = 64, words = "6 monsters", begins = 2.45, range = 40, count = 6, daze = 4, giant = 2.5 },
+	}),
 	-- count: how many may hang at once. range: how far away a note may be. begins: seconds from the press to the jump. Only the jump has to wait, never a new note
 	ability("StickyNote", "Sticky note", "Stick one somewhere. Press again, and there you are.", "FFD21F", {
 		{ price = 6500, level = 34, wait = 24, words = "2 notes, 120 studs", count = 2, range = 120, begins = 0.4 },
