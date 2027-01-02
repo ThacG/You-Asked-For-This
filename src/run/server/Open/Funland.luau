@@ -116,7 +116,7 @@ function Funland.fixed(random: any, board: any, add: (string, number, number, nu
 		end
 		around(ride, ride.lever[1], ride.lever[2] + 1, 9, 9)
 		if ride.kind == "Coaster" then
-			stand("RideStation", ride, 0, 5)
+			stand("RideStation", ride, 0, Rides.Platform)
 		elseif ride.kind == "Wheel" then
 			stand("BigWheel", ride, 0, 0)
 			around(ride, 0, 0, 56, 22)
@@ -138,7 +138,7 @@ function Funland.fixed(random: any, board: any, add: (string, number, number, nu
 	local half = track.long / 2
 	local ax, _, az = Rides.track(track, half)
 	local other = { x = ax, z = az, outX = 0, outZ = -1 }
-	stand("RideStation", other, 0, 5)
+	stand("RideStation", other, 0, Rides.Platform)
 	around(other, 0, 12, 34, 20)
 	for _, home in { 0, half } do
 		for _, off in { -27, -19, 19, 27 } do

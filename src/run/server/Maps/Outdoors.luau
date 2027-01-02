@@ -28,6 +28,7 @@ local SweetsBuild = require(script.Parent.Sweets)
 local Vines = require(script.Parent.Vines)
 local Vale = require(script.Parent.Parent.Open.Vale)
 local Funland = require(script.Parent.Parent.Open.Funland)
+local Rides = require(ReplicatedStorage.Run.Rides)
 local RidesBuild = require(script.Parent.RidesBuild)
 local Park = require(script.Parent.Parent.Open.Park)
 local ZooBuild = require(script.Parent.ZooBuild)
@@ -286,7 +287,7 @@ function Outdoors.Build(threshold: CFrame, seed: number, options: Options?, id: 
 		places[room.id] = group(room.kind)
 	end
 	-- The solid boxes of a model, and the model over them. Returns the first box, which carries the name.
-	local function piece(home: Instance, kind: string, at: CFrame, whole: boolean?): Part
+	local function piece(home: Instance, kind: string, at: CFrame, whole: boolean?, tall: number?): Part -- tall: how much taller than its model it is shown
 		local row, ready = Furniture.List[kind], ShopDress.Has(kind)
 		local color, first = Color3.fromHex(row.color), nil :: Part?
 		for i, solid in row.solids or {} do
@@ -312,7 +313,7 @@ function Outdoors.Build(threshold: CFrame, seed: number, options: Options?, id: 
 			local part = block(home, if not first then kind else "Solid", size, spot, color, { Transparency = if ready and not wall then 1 else 0, CastShadow = not ready })
 			first = first or part
 		end
-		ShopDress.Put(home, kind, at)
+		ShopDress.Put(home, kind, at, if tall then Vector3.new(1, tall, 1) else nil)
 		if ready and DECKS[kind] then
 			block(home, "Deck", Vector3.new(0.3, DECKS[kind] * 2, DECKS[kind] * 2), at * CFrame.new(0, -0.05, 0) * CFrame.Angles(0, 0, math.pi / 2), Color3.fromHex("5C6270"), { Shape = Enum.PartType.Cylinder, Material = Enum.Material.DiamondPlate, CanCollide = false, CanQuery = false, CastShadow = false })
 		end
@@ -584,7 +585,7 @@ function Outdoors.Build(threshold: CFrame, seed: number, options: Options?, id: 
 		local home = Instance.new(if own ~= id then "Model" else "Folder") :: any -- only a model can have a line around it, see EdgeController
 		home.Name, home.Parent = "Thing", places[one.room]
 		local base = if one.kind == "SlothTemple" then threshold * CFrame.new(-one.x, FEET, one.z) else place(Vector3.new(one.x, FEET, one.z)) -- it stands on the flat ground, and its floor is higher
-		local core = piece(home, one.kind, base * CFrame.Angles(0, one.turn, 0))
+		local core = piece(home, one.kind, base * CFrame.Angles(0, one.turn, 0), nil, if plan.rides then Rides.grows(plan.rides, one) else nil)
 		for _, index in one.things do
 			homes[index] = home
 		end

@@ -986,7 +986,7 @@ Until they exist, published ones stand in, see UNTIL in src/common/shared/Art.lu
 | FlumeRun | 3 | A log shoots down a water slide |
 | FlumeSplash | 2 | A big one, then drops |
 | CupSpin | 3 | A wooden floor that turns, cups clink |
-| GhostBoo | 1 | Boo through a cardboard tube, friendly |
+| GhostHello | 1 | Boo through a cardboard tube, friendly |
 | GhostFold | 0.5 | Cardboard claps shut |
 | GhostGift | 2 | A shy little chime |
 | QueueSigh | 1.5 | Somebody very large has to wait |

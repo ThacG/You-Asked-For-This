@@ -8,7 +8,7 @@ export type Rect = { x: number, z: number, w: number, d: number }
 -- x, z: the middle. outX, outZ: the way its gate looks. off: how far the gate is from the middle of the front. side: 1 or -1, which way round
 -- it is furnished. door: which of its side walls has the staff door, 1 or -1 along the front. shift: the number of its gate in plan.shifts
 export type Yard = { kind: string, x: number, z: number, outX: number, outZ: number, off: number, side: number, door: number?, shift: number? }
-export type Ring = { x: number, half: number, near: number, far: number, round: number, way: number } -- a rectangle with round corners. way: 1 or -1, which way things go
+export type Ring = { x: number, half: number, near: number, far: number, round: number, tight: number?, way: number } -- a rectangle with round corners, tight: how round on the side next to the capsule if not the same. way: 1 or -1, which way things go
 export type Crossing = { x: number, z: number, s: number } -- s: how far along the track
 export type Park = {
 	middle: number, aviary: Point, yards: { Yard }, vault: number, kitchen: number, -- vault, kitchen: numbers in yards
@@ -185,39 +185,54 @@ end
 -- Rings: the track of the train and the march of the penguins -------------------------------------------------------
 
 function Zoo.length(ring: Ring): number
-	return 4 * (ring.half - ring.round) + 2 * (ring.far - ring.near - 2 * ring.round) + 2 * math.pi * ring.round
+	local near, far = ring.tight or ring.round, ring.round
+	return 4 * ring.half + 2 * (ring.far - ring.near) + (math.pi - 4) * (near + far)
 end
 
 -- So far along a ring: where that is, and which way it goes there. It starts in the middle of the side next to the capsule.
 function Zoo.along(ring: Ring, s: number): (number, number, number, number)
-	local r = ring.round
-	local front, side, arc = ring.half - r, ring.far - ring.near - 2 * r, math.pi / 2 * r
-	s %= Zoo.length(ring)
-	local u, z, du, dz
-	local function bend(cu: number, cz: number, from: number, gone: number) -- from: the angle it begins at
+	local near, far = ring.tight or ring.round, ring.round -- how round its corners are, on the side next to the capsule and on the other one
+	local front, back, side = ring.half - near, ring.half - far, ring.far - ring.near - near - far
+	local function bend(cu: number, cz: number, r: number, from: number, gone: number): (number, number, number, number) -- from: the angle it begins at
 		local a = from + gone / r
-		u, z, du, dz = cu + math.sin(a) * r, cz - math.cos(a) * r, math.cos(a), math.sin(a)
+		return ring.x + (cu + math.sin(a) * r) * ring.way, cz - math.cos(a) * r, math.cos(a) * ring.way, math.sin(a)
 	end
+	local function line(u: number, z: number, du: number, dz: number): (number, number, number, number)
+		return ring.x + u * ring.way, z, du * ring.way, dz
+	end
+	s %= Zoo.length(ring)
 	if s < front then
-		u, z, du, dz = s, ring.near, 1, 0
-	elseif s < front + arc then
-		bend(front, ring.near + r, 0, s - front)
-	elseif s < front + arc + side then
-		u, z, du, dz = ring.half, ring.near + r + s - front - arc, 0, 1
-	elseif s < front + 2 * arc + side then
-		bend(front, ring.far - r, math.pi / 2, s - front - arc - side)
-	elseif s < 3 * front + 2 * arc + side then
-		u, z, du, dz = front - (s - front - 2 * arc - side), ring.far, -1, 0
-	elseif s < 3 * front + 3 * arc + side then
-		bend(-front, ring.far - r, math.pi, s - 3 * front - 2 * arc - side)
-	elseif s < 3 * front + 3 * arc + 2 * side then
-		u, z, du, dz = -ring.half, ring.far - r - (s - 3 * front - 3 * arc - side), 0, -1
-	elseif s < 3 * front + 4 * arc + 2 * side then
-		bend(-front, ring.near + r, math.pi * 1.5, s - 3 * front - 3 * arc - 2 * side)
-	else
-		u, z, du, dz = s - Zoo.length(ring), ring.near, 1, 0
+		return line(s, ring.near, 1, 0)
 	end
-	return ring.x + u * ring.way, z, du * ring.way, dz
+	s -= front
+	if s < near * math.pi / 2 then
+		return bend(front, ring.near + near, near, 0, s)
+	end
+	s -= near * math.pi / 2
+	if s < side then
+		return line(ring.half, ring.near + near + s, 0, 1)
+	end
+	s -= side
+	if s < far * math.pi / 2 then
+		return bend(back, ring.far - far, far, math.pi / 2, s)
+	end
+	s -= far * math.pi / 2
+	if s < 2 * back then
+		return line(back - s, ring.far, -1, 0)
+	end
+	s -= 2 * back
+	if s < far * math.pi / 2 then
+		return bend(-back, ring.far - far, far, math.pi, s)
+	end
+	s -= far * math.pi / 2
+	if s < side then
+		return line(-ring.half, ring.far - far - s, 0, -1)
+	end
+	s -= side
+	if s < near * math.pi / 2 then
+		return bend(-front, ring.near + near, near, math.pi * 1.5, s)
+	end
+	return line(s - near * math.pi / 2 - front, ring.near, 1, 0)
 end
 
 -- How far along a ring the nearest point to this one is, and how far away.

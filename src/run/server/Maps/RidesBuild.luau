@@ -13,6 +13,8 @@ local Vehicles = require(ReplicatedStorage.Run.Vehicles)
 local YELLOW, INK, WATER, CREAM, BULB = Color3.fromHex("F2B92C"), Color3.fromHex("1B2433"), Color3.fromHex("3E8FA0"), Color3.fromHex("FFF1D2"), Color3.fromHex("FFC86E")
 local LOOSE = { CanCollide = false, CanTouch = false, CanQuery = false, CastShadow = false }
 local HIDDEN = { CanCollide = false, CanTouch = false, CanQuery = false, CastShadow = false, Transparency = 1 }
+local IRON, TIE = Color3.fromHex("6C6561"), Color3.fromHex("5F3F28") -- the rails of the ghost train
+local RAIL, TROUGH = 6.14, 12.23 -- how long the models of the track and of the trough are
 local CARS = { "C9483E", "3F8FB5", "E8B24A", "5FA35A", "8C5CA8", "E07B39" }
 
 local RidesBuild = {}
@@ -39,12 +41,12 @@ function RidesBuild.build(parent: Folder, threshold: CFrame, feet: number, plan:
 		return at(x, y, z) * CFrame.Angles(0, -Rides.turn(ride), 0)
 	end
 	-- The model if it is there, or one plain block that is as big. It stands on the ground of its frame.
-	local function show(home: Instance, kind: string, cf: CFrame, props: { [string]: any }?): { BasePart }
+	local function show(home: Instance, kind: string, cf: CFrame, props: { [string]: any }?, scale: Vector3?): { BasePart }
 		if ShopDress.Has(kind) then
-			return ShopDress.Parts(home, kind, cf)
+			return ShopDress.Parts(home, kind, cf, scale)
 		end
-		local row = Furniture.List[kind]
-		local part = block(home, kind, Vector3.new(row.w, row.h, row.d), cf * CFrame.new(0, row.h / 2, 0), Color3.fromHex(row.color), LOOSE)
+		local row, size = Furniture.List[kind], scale or Vector3.one
+		local part = block(home, kind, Vector3.new(row.w, row.h, row.d) * size, cf * CFrame.new(0, row.h / 2 * size.Y, 0), Color3.fromHex(row.color), LOOSE)
 		for key, value in props or {} :: { [string]: any } do
 			(part :: any)[key] = value
 		end
@@ -100,23 +102,22 @@ function RidesBuild.build(parent: Folder, threshold: CFrame, feet: number, plan:
 	-- The rollercoaster: rails all the way round, and posts that carry them.
 	local track, rails = park.track, folder("Track")
 	local pieces = math.ceil(track.long / 6)
+	local function along(t: number): (number, number, number, number, number)
+		return Rides.track(track, t)
+	end
 	for i = 1, pieces do
-		show(rails, "CoasterTrack", Rides.rails(base, track, (i - 0.5) * track.long / pieces) * CFrame.new(0, -3, 0))
+		local cf, far = Rides.laid(base, along, (i - 1) * track.long / pieces, i * track.long / pieces)
+		show(rails, "CoasterTrack", cf * CFrame.new(0, -3, 0), nil, Vector3.new(1, 1, (far + 0.14) / RAIL))
 	end
 	local frames: { [number]: { Instance } } = {}
 	for i, post in park.posts do
 		frames[i] = {}
-		local from = Furniture.List.CoasterPost.h
-		while post.high - 3 - from > 0.5 do -- what stands on a post grows as high as the rails
-			local high = math.min(8, post.high - 3 - from)
-			for _, part in show(rails, "CoasterFrame", at(post.x, from, post.z)) do
-				if not ShopDress.Has("CoasterFrame") then
-					part.Size = Vector3.new(1.6, high, 1.6)
-					part.CFrame = at(post.x, from + high / 2, post.z)
-				end
+		local count, tall = Rides.carry(post.high) -- the post itself is a piece of the plan, and grows by the same share
+		for n = 1, count do
+			local low = (Rides.Carry.post + (n - 1) * Rides.Carry.frame) * tall
+			for _, part in show(rails, "CoasterFrame", at(post.x, low, post.z), nil, Vector3.new(1, tall, 1)) do
 				table.insert(frames[i], part)
 			end
-			from += high
 		end
 	end
 	for half = 0, 1 do
@@ -143,17 +144,20 @@ function RidesBuild.build(parent: Folder, threshold: CFrame, feet: number, plan:
 
 	-- The flume: a trough that climbs over the rocks, and water in it.
 	local flume, stream = park.flume, folder("Flume")
-	local long = Rides.Flume.long
-	local parts = math.ceil(long / 12)
-	for i = 1, parts do
-		local cf = Rides.logAt(base, flume, (i - 0.5) * long / parts) * CFrame.new(0, -1.6, 0)
-		show(stream, "FlumeTrough", cf, { Size = Vector3.new(8, 1, 12.6) })
-		if not ShopDress.Has("FlumeTrough") then
+	local bed = Rides.bed(flume)
+	for _, part in Rides.trough() do
+		local cf, far = Rides.laid(base, bed, part[1], part[2])
+		cf *= CFrame.new(0, -1.6, 0)
+		far += 0.23
+		if ShopDress.Has("FlumeTrough") then
+			show(stream, "FlumeTrough", cf, nil, Vector3.new(1.05, 1, far / TROUGH)) -- a hair wider than its model, so that the log does not rub
+		else
+			show(stream, "FlumeTrough", cf, { Size = Vector3.new(8, 1, far) })
 			for _, side in { -1, 1 } do
-				block(stream, "TroughSide", Vector3.new(0.8, 3, 12.6), cf * CFrame.new(side * 3.8, 2, 0), Color3.fromHex("7A4B34"), LOOSE)
+				block(stream, "TroughSide", Vector3.new(0.8, 3, far), cf * CFrame.new(side * 3.8, 2, 0), Color3.fromHex("7A4B34"), LOOSE)
 			end
 		end
-		block(stream, "TroughWater", Vector3.new(6.6, 0.3, 12.6), cf * CFrame.new(0, 1.4, 0), WATER, { CanCollide = false, CanQuery = false, CastShadow = false, Transparency = 0.25, Reflectance = 0.05 })
+		block(stream, "TroughWater", Vector3.new(6.8, 0.3, far), cf * CFrame.new(0, 2, 0), WATER, { CanCollide = false, CanQuery = false, CastShadow = false, Transparency = 0.25, Reflectance = 0.05 })
 	end
 	local pool = block(stream, "Water", Vector3.new(15, 0.3, 21), at(flume.x - flume.side * 4, 2.5, Rides.Flume.pool - 8), WATER, LOOSE)
 	pool.Transparency, pool.Reflectance = 0.15, 0.06
@@ -167,8 +171,7 @@ function RidesBuild.build(parent: Folder, threshold: CFrame, feet: number, plan:
 	local cups, ghost = Rides.find(park, "Cups"), Rides.find(park, "Ghost")
 	local round = folder("Cups")
 	local cupSeats = seats(round, "Cups", Rides.Cups.seats, function(i)
-		local u, v = Rides.cup(i)
-		return within(cups, u, v, 1.8)
+		return Rides.cupSeat(base, cups, i, 0)
 	end)
 	local dark = folder("Ghost")
 	local ghostCars = {}
@@ -178,6 +181,25 @@ function RidesBuild.build(parent: Folder, threshold: CFrame, feet: number, plan:
 	local ghostSeats = seats(dark, "Ghost", Rides.Ghost.cars * Rides.Ghost.seats, function(i)
 		return Rides.ghostSeat(base, ghost, 0, i)
 	end)
+	-- The front and the hall bring their rails along. In front of them, where people get on, the same rails go round.
+	local curve = folder("Rails", dark)
+	local whole, t = Rides.tunnel(), 0
+	while t < whole do
+		local _, v = Rides.haunt(t)
+		if v > 25 then
+			local cf, far = Rides.laid(base, function(far2: number)
+				local u1, v1, du, dv = Rides.haunt(far2)
+				local x, z = Rides.spot(ghost, u1, v1)
+				local ax, az = Rides.spot(ghost, u1 + du, v1 + dv)
+				return x, 0, z, ax - x, az - z
+			end, t, t + 1.7)
+			for _, side in { -1.9, 1.9 } do
+				block(curve, "GhostRail", Vector3.new(0.16, 0.28, far + 0.1), cf * CFrame.new(side, 0.16, 0), IRON, LOOSE).Material = Enum.Material.Metal
+			end
+			block(curve, "GhostTie", Vector3.new(5, 0.14, 0.55), cf * CFrame.new(0, 0.07, 0), TIE, LOOSE).Material = Enum.Material.Wood
+		end
+		t += 1.7
+	end
 	for _, v in { 10, -12 } do -- a little green light, or nobody would find the way
 		lamp(dark, within(ghost, if v > 0 then -9 else 9, v, 11), 20, 0.5)
 	end
@@ -210,7 +232,7 @@ function RidesBuild.build(parent: Folder, threshold: CFrame, feet: number, plan:
 			block(model, "Pole", Vector3.new(0.3, 12, 0.3), stands * CFrame.new(0, 8, -3.4), Color3.fromHex("C9CDD0"), LOOSE)
 		end
 		local place = seat(model, "Seat1")
-		place.CFrame = stands * CFrame.new(0, 2.2, -0.6) * CFrame.Angles(0, math.pi, 0)
+		place.CFrame = stands * CFrame.new(table.unpack((Vehicles.List.Bumper.seats :: any)[1])) * CFrame.Angles(0, math.pi, 0)
 		model:SetAttribute("Motion", Vehicles.pack({ t = workspace:GetServerTimeNow(), x = one.x, z = one.z, yaw = one.yaw, speed = 0, wheel = 0, ack = 0, held = 0, stop = 0, bend = 0, high = body.Position.Y - Vehicles.List.Bumper.up }))
 		model.PrimaryPart = body
 		model.Parent = home
@@ -267,7 +289,7 @@ function RidesBuild.build(parent: Folder, threshold: CFrame, feet: number, plan:
 		stand:SetAttribute("Stall", i)
 		stand:SetAttribute("Zero", within(stall, 0, 5.4, 4))
 		CollectionService:AddTag(stand, "RideTins")
-		sign(parent, within(stall, 0, 5.6, 13), if stall.prize == "Bear" then "WIN A BEAR" elseif stall.prize == "Balloon" then "WIN A BALLOON" else "WIN A SNACK", 14, 2.4)
+		sign(parent, within(stall, 0, 5.7, 13.5), if stall.prize == "Bear" then "WIN A BEAR" elseif stall.prize == "Balloon" then "WIN A BALLOON" else "WIN A SNACK", 14, 2.4)
 		tins[i] = stand
 	end
 	sign(parent, within(park.vault, 0, 6.6, 15.5), "MAIN PRIZE", 18, 3)
@@ -290,7 +312,7 @@ function RidesBuild.build(parent: Folder, threshold: CFrame, feet: number, plan:
 				CollectionService:AddTag(arm, "RideArm")
 				return on
 			end
-			return block(nook, one.kind, Vector3.new(4, 0.6, 1.4), cf * CFrame.new(0, 3.6, -1), YELLOW, if one.kind == "ParkBell" then LOOSE else HIDDEN)
+			return block(nook, one.kind, Vector3.new(4, 0.6, 1.4), cf * CFrame.new(0, 3.6, -1), YELLOW, if one.kind == "ParkBell" and not ShopDress.Has("PrizeBell") then LOOSE else HIDDEN)
 		end,
 	}
 end
