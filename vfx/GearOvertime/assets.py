@@ -1,8 +1,7 @@
-"""Pictures of Overtime, and the paper that others share. Run `flare bake vfx/GearOvertime`.
+"""Pictures of Overtime, and the scraps and lines that others share. Run `flare bake vfx/GearOvertime`.
 
-GearTape goes on and on, GearTapeEnd is its torn end, GearTapeBurn the same end when it smoulders. The length of a tape runs down the picture,
-as a beam wants it. GearScrap turns in the air in four by four frames: a receipt, seen from all sides. GearLines has four drawings of speed
-lines, two by two, for the whole view."""
+The fire stands in fire.py. GearScrap turns in the air in four by four frames: a receipt, seen from all sides. GearLines has four drawings of
+speed lines, two by two, for the whole view."""
 import math
 import pathlib
 import runpy
@@ -16,96 +15,11 @@ out = output_dir()
 ink = runpy.run_path(str(pathlib.Path(__file__).resolve().parents[1]/"GearStamp/ink.py"))
 globals().update({k: v for k, v in ink.items() if not k.startswith("__")})
 
-# The tape, lying along x: 2048 long and 512 wide. One length has sixteen rows, so it repeats -------------------------------------------------
-W, H = 2048, 512
-MARGIN = 40
-
-
-def holes(d, until=W):
-    rng = np.random.default_rng(6)
-    for k in range(16):
-        x = 64+k*128
-        for lane in range(5):
-            y = MARGIN+52+lane*82
-            r = 15 if lane == 2 else 25
-            if x+r < until and (lane == 2 or rng.random() < .62):
-                d.ellipse([x-r, y-r, x+r, y+r], fill=0)
-
-
-def paper(mask, long, seed):
-    """Ivory paper with soft folds across, a printed line and a dark edge all around, also round every hole."""
-    rng = np.random.default_rng(seed)
-    m = a(mask)
-    x = np.linspace(0, 1, W)[None, :]
-    fold = sum(rng.uniform(.5, 1)*np.sin(x*math.tau*k+rng.uniform(0, 6)) for k in (2, 3, 5))/3    # whole waves only, or the repeat shows
-    c = rgb(PAPER)*(1-smooth(fold, .22, .30)[..., None]*.0)+0
-    c = np.broadcast_to(c, (H, W, 3)).copy()
-    dark, lit = smooth(-fold, .18, .24), smooth(fold, .26, .32)
-    c = c*(1-dark[..., None])+rgb(FOLD)*dark[..., None]
-    c = c*(1-lit[..., None])+rgb("#fffaea")*lit[..., None]
-    y = np.linspace(0, H, H)[:, None]
-    for at in (MARGIN+22, H-MARGIN-22):                                # thin printed rules along both edges
-        c = c*(1-.5*smooth(np.abs(y-at), 4, 2)[..., None])+rgb("#8a7f9c")*.5*smooth(np.abs(y-at), 4, 2)[..., None]
-    inner = shrink(mask, 8)
-    c = rgb("#2a2430")*(1-inner[..., None])+c*inner[..., None]
-    return np.dstack([c, m])
-
-
-im = blank(W*3, H)                                                   # three in a row, and the middle one is kept, so that the outline goes on
-d = ImageDraw.Draw(im)
-d.rectangle([0, MARGIN, W*3, H-MARGIN], fill=255)
-one = blank(W, H)
-ImageDraw.Draw(one).rectangle([0, MARGIN, W, H-MARGIN], fill=255)
-holes(ImageDraw.Draw(one))
-im.paste(one, (W, 0))
-middle = paper(one, 1, 2)
-edge = shrink(im, 8)[:, W:W*2]
-c = middle.copy()
-c[:, :60, :3], c[:, -60:, :3] = c[:, 60:61, :3], c[:, 60:61, :3]
-body = smooth(np.abs(np.arange(H)-H/2), H/2-MARGIN-5, H/2-MARGIN-10)[:, None, None]
-c[:, :60, :3] = rgb("#2a2430")*(1-body)+rgb(PAPER)*body
-c[:, -60:, :3] = c[:, :60, :3]
-save(c.transpose(1, 0, 2), out/"GearTape.png", (128, 512))
-
-# Its end: torn into fingers, some of them long ------------------------------------------------------------------------------------------------
-rng = np.random.default_rng(17)
-end, y = [], MARGIN
-while y < H-MARGIN:
-    end.append((rng.choice((1180, 1500, 1880))+rng.uniform(-90, 90), y))
-    y += rng.uniform(16, 40)
-    end.append((rng.choice((820, 1060, 1300))+rng.uniform(-60, 60), min(y, H-MARGIN)))
-    y += rng.uniform(12, 30)
-torn = blank(W, H)
-d = ImageDraw.Draw(torn)
-d.polygon([(0, MARGIN)]+end+[(0, H-MARGIN)], fill=255)
-holes(d, 1500)
-for k in range(9):                                                   # shreds that hang on by a thread
-    x, y = rng.uniform(1250, 1950), rng.uniform(70, H-70)
-    d.polygon([(x, y-13), (x+rng.uniform(30, 90), y+rng.uniform(-16, 16)), (x+6, y+14)], fill=255)
-torn = round_off(torn, 2.5)
-save(paper(torn, 0, 3).transpose(1, 0, 2), out/"GearTapeEnd.png", (128, 512))
-
-# The same end on fire without a flame: black ash, a thin orange line that eats its way in, holes with orange rims ------------------------------
-ash = blank(W, H)
-d = ImageDraw.Draw(ash)
-d.polygon([(0, MARGIN)]+[(x*.86, y) for x, y in end]+[(0, H-MARGIN)], fill=255)
-holes(d, 1200)
-for k in range(11):
-    x, y, r = rng.uniform(420, 1250), rng.uniform(90, H-90), rng.uniform(16, 62)
-    d.polygon([(x+r*rng.uniform(.6, 1.25)*math.cos(t)*1.5, y+r*rng.uniform(.6, 1.25)*math.sin(t)) for t in np.linspace(0, math.tau, 11)[:-1]], fill=0)
-ash = round_off(ash, 3)
-burnt = paper(ash, 0, 3)
-near = blur(ash, 34)
-x = np.linspace(0, 1, W)[None, :]
-burn = smooth(near+(.55-x)*1.1, 1.02, .80)
-c = burnt[..., :3]
-c = c*(1-burn[..., None])+rgb("#3a2f33")*burn[..., None]
-line = smooth(shrink(ash, 15), .9, .2)*a(ash)*smooth(x, .16, .30)
-glow = smooth(blur(ash, 12), .95, .62)*a(ash)*smooth(x, .16, .30)
-c = c*(1-glow[..., None])+rgb("#d9571c")*glow[..., None]
-c = c*(1-line[..., None])+rgb(ORANGE)*line[..., None]
-c = c+(rgb("#ffe7b0")-c)*(smooth(shrink(ash, 6), .9, .2)*a(ash)*smooth(x, .2, .34))[..., None]
-save(np.dstack([c, a(ash)]).transpose(1, 0, 2), out/"GearTapeBurn.png", (128, 512))
+# The fire -------------------------------------------------------------------------------------------------------------------------------------
+fire = runpy.run_path(str(pathlib.Path(__file__).resolve().parent/"fire.py"))
+for name, (shade, cover), size in (("OverLockA", fire["lock"](11, 15), (256, 768)), ("OverLockB", fire["lock"](23, 12), (256, 768)), ("OverLockC", fire["lock"](38, 9), (256, 768)),
+                                   ("OverTrack", fire["track"](), (256, 512)), ("OverWisp", fire["wisp"](), (128, 512))):
+    save(np.dstack([np.repeat(shade[..., None], 3, 2), cover]), out/f"{name}.png", size)
 
 # A receipt that turns: a real bent sheet, looked at from sixteen sides --------------------------------------------------------------------------
 n, cells = 768, []
