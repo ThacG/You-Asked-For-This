@@ -953,6 +953,29 @@ local function theatre(studio: boolean): any
 			end,
 		}),
 		Players = players, ServerStorage = make("ServerStorage"), ReplicatedStorage = replicated, ServerScriptService = here.scripts, MarketplaceService = make("MarketplaceService"), TeleportService = make("TeleportService"), AssetService = make("AssetService"), GuiService = make("GuiService"), UserInputService = make("UserInputService"), ProximityPromptService = make("ProximityPromptService"),
+		PhysicsService = (function()
+			local names, pairs_ = { "Default" }, {} :: { [string]: boolean }
+			return {
+				Pairs = pairs_, -- which two collide, as "A B" in the order of the letters. nil: they do
+				IsCollisionGroupRegistered = function(_, name)
+					return table.find(names, name) ~= nil
+				end,
+				RegisterCollisionGroup = function(_, name)
+					table.insert(names, name)
+				end,
+				GetRegisteredCollisionGroups = function()
+					local list = {}
+					for _, name in names do
+						table.insert(list, { name = name })
+					end
+					return list
+				end,
+				CollisionGroupSetCollidable = function(_, a, b, on)
+					assert(table.find(names, a) and table.find(names, b), "no such group")
+					pairs_[if a < b then `{a} {b}` else `{b} {a}`] = on
+				end,
+			}
+		end)(),
 		RunService = {
 			Heartbeat = signal(), PreSimulation = signal(), Stepped = signal(), PreRender = signal(), -- the last three for scripts of a client
 			IsStudio = function()

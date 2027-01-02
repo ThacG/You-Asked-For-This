@@ -9,6 +9,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Client = script.Parent
 local Fx = require(Client:WaitForChild("GearFx"))
+local Away = require(Client:WaitForChild("GearFxAway"))
 local Boss = require(Client:WaitForChild("GearFxBoss"))
 local Doors = require(Client:WaitForChild("GearFxDoors"))
 local Lift = require(Client:WaitForChild("GearFxLift"))
@@ -78,6 +79,7 @@ Slide.Sound, Slide.Hand, Doors.Sound, Doors.Hand, Staff.Sound, Staff.Hand = soun
 Note.Sound, Note.Hand, Drill.Sound, Drill.Hand = sound, hand, sound, hand
 Glue.Step, Paper.Step, Espresso.Step = Overtime.Step, Overtime.Step, Overtime.Step
 Espresso.Sound, Undo.Sound, Magnet.Sound, Scroll.Sound = sound, sound, sound, sound
+Away.Sound = sound
 Clause.Sound, Deadline.Sound, Notice.Sound, Promotion.Sound = sound, sound, sound, sound
 Hits.Sound, Lift.Sound, Lunch.Sound, Shake.Sound, Shock.Sound, Space.Sound = sound, sound, sound, sound, sound, sound
 
@@ -200,6 +202,7 @@ GearShow.List = {
 	InflatableBoss = { Cast = Boss.Cast, Argue = Boss.Argue, Bang = Boss.Bang, Bounce = Boss.Bounce, Off = Boss.Off },
 	LetterOpener = { Cast = Opener.Cast, Swing = Opener.Swing, Blow = Opener.Blow, Bounce = Boss.Bounce, Off = Opener.Off },
 	LunchBreak = { Cast = Lunch.Cast, Off = Lunch.Off },
+	OutOfOffice = { Cast = Away.Cast, Out = Away.Out, Back = Away.Back, Spit = Away.Spit },
 	Overtime = { Cast = Overtime.Cast, Off = Overtime.Off },
 	PaperStorm = { Cast = Paper.Cast, Torn = Paper.Torn, Off = Paper.Off },
 	PersonalSpace = { Cast = Space.Cast, Fly = Shock.Fly, Bounce = Boss.Bounce, Off = Space.Off },
@@ -238,6 +241,7 @@ end
 local flinched: { [Instance]: number } = setmetatable({}, { __mode = "k" }) :: any
 function GearShow.Start()
 	Players.PlayerRemoving:Connect(function(player)
+		Away.Gone(player)
 		Wrap.Gone(player)
 		Overtime.Gone(player)
 		Espresso.Gone(player)

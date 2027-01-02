@@ -4611,5 +4611,45 @@
    "clean": 9.3
   },
   "stamp": "a3f34d6f3866"
+ },
+ "Concept_Effect_GearAway_B.png": {
+  "kind": "effect",
+  "by": "Claude Code",
+  "faults": [
+   "the bending of the whole corridor cannot be done in Roblox"
+  ],
+  "change": [
+   "bend it with layers of the whirlpool and a pinch of the view instead"
+  ],
+  "on": "2027-01-02",
+  "marks": {
+   "recognise": 9.5,
+   "brief": 9.2,
+   "style": 9.0,
+   "design": 9.4,
+   "build": 8.8,
+   "clean": 9.3
+  },
+  "stamp": "dac9e56f16b5"
+ },
+ "Concept_Effect_GearConflict_B.png": {
+  "kind": "effect",
+  "by": "Claude Code",
+  "faults": [
+   "the cut runs beside the ball instead of behind it, and the trench is a tunnel without walls"
+  ],
+  "change": [
+   "cut exactly along the way the ball has rolled, round holes in walls and a round trench in the ground"
+  ],
+  "on": "2027-01-02",
+  "marks": {
+   "recognise": 9.4,
+   "brief": 9.0,
+   "style": 9.1,
+   "design": 9.4,
+   "build": 8.8,
+   "clean": 8.8
+  },
+  "stamp": "8e841c3b7ff6"
  }
 }

@@ -211,7 +211,12 @@ Gear.List = {
 		{ price = 20000, level = 50, wait = 90, uses = 2, words = "60 studs", range = 60, steps = { 0.6, 1.5, 2.5 }, width = { 4, 7, 10 }, throws = { 18, 26, 34 }, daze = 5, giant = 2.5 },
 		{ price = 40000, level = 62, wait = 80, uses = 3, words = "The whole map", range = 400, steps = { 0.6, 1.5, 2.5 }, width = { 4, 7, 10 }, throws = { 18, 26, 34 }, daze = 6, giant = 3 },
 	}),
-	soon("Ability", "OutOfOffice", "Out of office", 44, 11500, { 85, 78, 70 }, "Nothing can touch you. You cannot touch anything either.", { "4 seconds", "5 seconds", "6 seconds" }, nil, { begins = 0.6, lasts = { 4, 5, 6 }, range = 30 }),
+	-- lasts: seconds somebody is only light. range: from how far away one light thing comes along into the drawer
+	ability("OutOfOffice", "Out of office", "Nothing can touch you. You cannot touch anything either.", "2A8CFF", {
+		{ price = 11500, level = 44, wait = 85, words = "4 seconds, through walls", begins = 0.6, lasts = 4, range = 30 },
+		{ price = 23000, level = 52, wait = 78, words = "5 seconds, through walls", begins = 0.6, lasts = 5, range = 30 },
+		{ price = 46000, level = 64, wait = 70, words = "6 seconds, through walls", begins = 0.6, lasts = 6, range = 30 },
+	}),
 	ability("LunchBreak", "Lunch break", "Stop time within 32 studs. Shove somebody while they wait.", "E6B859", {
 		{ price = 12500, level = 46, wait = 110, uses = 2, words = "4 seconds, twice", range = 32, begins = 1.5, lasts = 4 },
 		{ price = 25000, level = 52, wait = 100, uses = 2, words = "5 seconds, twice", range = 32, begins = 1.5, lasts = 5 },

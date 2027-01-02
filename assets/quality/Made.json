@@ -1920,5 +1920,27 @@
    "clean": 8.9
   },
   "before": []
+ },
+ "effect/GearAway": {
+  "kind": "effect",
+  "by": "Claude Code",
+  "picture": "Concept_Effect_GearAway_B.png",
+  "faults": [
+   "The edges of the body are a little less bright than in the picture, and a whirlpool right in front of a wall is cut by it"
+  ],
+  "shots": [
+   "assets/previews/Effect_GearAway_1.jpg",
+   "assets/previews/Effect_GearAway_2.jpg",
+   "assets/previews/Effect_GearAway_3.jpg"
+  ],
+  "on": "2027-01-02",
+  "marks": {
+   "match": 9.1,
+   "story": 9.2,
+   "timing": 9.0,
+   "readable": 9.1,
+   "clean": 8.9
+  },
+  "before": []
  }
 }

@@ -21,11 +21,11 @@ Everything in the game with its rating, worst first. Written by `scripts/quality
 | [Characters](#characters) | 127 | 8.3 | 127 | 0 | 0 |
 | [Models](#models) | 1744 | 8.3 | 1494 | 0 | 0 |
 | [Screens](#screens) | 38 | 8.7 | 38 | 0 | 0 |
-| [Effects](#effects) | 53 | 8.8 | 53 | 0 | 0 |
+| [Effects](#effects) | 54 | 8.8 | 54 | 0 | 0 |
 | [Film](#film) | 1 | 8.0 | 1 | 0 | 0 |
 | [Sounds](#sounds) | 661 | 8.1 | 539 | 0 | 0 |
 | [Music](#music) | 27 | 8.0 | 26 | 0 | 0 |
-| [Concept art](#concept-art) | 248 | 9.0 | 248 | 0 | 0 |
+| [Concept art](#concept-art) | 250 | 9.0 | 250 | 0 | 0 |
 
 ## Make these again first
 
@@ -973,6 +973,7 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **9** | Gear Slide | in the sea its outline shows through the water | gate |
 | **9** | Gear Staff | the light on a wet floor is weaker than in the picture, the sounds are stand-ins | gate |
 | **9** | Huge Whale | one cloud of the sneeze can come close to the eyes | gate |
+| **9.1** | Gear Away | The edges of the body are a little less bright than in the picture, and a whirlpool right in front of a wall is cut by it | gate |
 | **9.1** | Gear Boss | In water the legs of the balloon are only an outline | gate |
 | **9.1** | Gear Clause | The golden circle on the floor is pale on a light floor, and the seal hides behind long hair | gate |
 | **9.1** | Gear Deadline | The core is one plain white band, and paper right under a lamp loses its lines | gate |
@@ -1848,6 +1849,7 @@ Pictures from before the gate are not listed. Every new one is rated before anyt
 | **9.1** | [Boss C](../assets/previews/Concept_Boss_C.png) | more realistic wood than the rest of the lobby | gate |
 | **9.1** | [Castle Models 1](../assets/previews/Concept_Castle_Models1.png) | Stones and ivy are very fine, so the stones belong on a texture and the ivy in a few clumps | gate |
 | **9.1** | [Circus Models 1](../assets/previews/Concept_Circus_Models1.png) | the grin of the clown car is a little creepy, so it gets a plain friendly smile | gate |
+| **9.1** | [Effect Gear Conflict B](../assets/previews/Concept_Effect_GearConflict_B.png) | the cut runs beside the ball instead of behind it, and the trench is a tunnel without walls | gate |
 | **9.1** | [Effect Huge Centipede A](../assets/previews/Concept_Effect_HugeCentipede_A.png) | the knot is drawn rounder than the real pose, which lies stretched out along its way | gate |
 | **9.1** | [Gear Lunch](../assets/previews/Concept_Gear_Lunch.png) | two numerals on the pocket watch are misdrawn, and the ribbon is more golden than ivory | gate |
 | **9.1** | [Items Hotel](../assets/previews/Concept_Items_Hotel.png) | the feather boa and the tassel are finer than a small model can carry | gate |
@@ -1870,6 +1872,7 @@ Pictures from before the gate are not listed. Every new one is rated before anyt
 | **9.2** | [City Models 1](../assets/previews/Concept_City_Models1.png) | House windows are many small panes, so they must be drawn on a texture and not modelled one by one | gate |
 | **9.2** | [Cruise A](../assets/previews/Concept_Cruise_A.png) | decks bend, in the game they stay level and only the things move; the cabin corridor is a ramp, in the game it is a floor of its own | gate |
 | **9.2** | [Effect Gear Away A](../assets/previews/Concept_Effect_GearAway_A.png) | The crate hangs from thin strings, and the hole points aside | gate |
+| **9.2** | [Effect Gear Away B](../assets/previews/Concept_Effect_GearAway_B.png) | the bending of the whole corridor cannot be done in Roblox | gate |
 | **9.2** | [Effect Gear Clause B](../assets/previews/Concept_Effect_GearClause_B.png) | Six wings of this size do not fit under a ceiling of 13 studs | gate |
 | **9.2** | [Effect Gear Conflict A](../assets/previews/Concept_Effect_GearConflict_A.png) | The tunnel stands beside the ball and not behind it | gate |
 | **9.2** | [Effect Gear Deadline A](../assets/previews/Concept_Effect_GearDeadline_A.png) | The sheets close to the hands cover the start of the ribbons, and the furrow is high enough to hide the feet of whoever stands behind it | gate |

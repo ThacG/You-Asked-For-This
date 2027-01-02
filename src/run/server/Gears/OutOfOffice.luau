@@ -1,4 +1,7 @@
 --!strict
+-- Out of office: for some seconds somebody is only light. Nothing can touch them, they can touch nothing, and walls do not stop them. One light
+-- thing may go into the drawer with them, and the next use gives it back.
+local PhysicsService = game:GetService("PhysicsService")
 local Body = require(script.Parent.Parent.Body)
 local Capsule = require(script.Parent.Parent.Services.CapsuleService)
 local Creatures = require(script.Parent.Parent.Services.CreatureService)
@@ -11,6 +14,23 @@ local up = Vector3.yAxis
 type Cast = { hit: number, stops: number, level: number, good: Vector3, id: number?, range: number, active: boolean, next: number }
 local casts: { [Player]: Cast } = {}
 local drawer: { [number]: number } = {}
+
+-- A body of light collides with nothing but the floor that its own screen lays under its feet, see GearFxAway.
+local Ghost, Floor = "Away", "AwayFloor"
+local grouped = false
+local function groups()
+	if grouped then return end
+	grouped = true
+	for _, name in { Ghost, Floor } do
+		if not PhysicsService:IsCollisionGroupRegistered(name) then PhysicsService:RegisterCollisionGroup(name) end
+	end
+	for _, other in PhysicsService:GetRegisteredCollisionGroups() do
+		for _, name in { Ghost, Floor } do
+			PhysicsService:CollisionGroupSetCollidable(name, (other :: any).name, false)
+		end
+	end
+	PhysicsService:CollisionGroupSetCollidable(Ghost, Floor, true)
+end
 
 local function free(at: Vector3): Vector3?
 	local feet = Reach.ground(at, 14)
@@ -39,6 +59,7 @@ function Away.use(ask: Reach.Ask): string?
 	if p:GetAttribute("Promoted") then return "GearNot" end
 	local good = free(root.Position)
 	if not good then return "GearRoom" end
+	groups()
 	local list = {}
 	for _, item in Storage.Lying() do
 		if not item.heavy and not Storage.Weight(item.id) then
@@ -54,7 +75,7 @@ function Away.use(ask: Reach.Ask): string?
 		if not to or not Reach.home(to) then return "GearRoom" end
 		Storage.Return(id, to)
 		drawer[p.UserId] = nil
-		Reach.tell("OutOfOffice", "Back", p, root.Position, ask.now, ask.level, { to = to, id = id })
+		Reach.tell("OutOfOffice", "Spit", p, root.Position, ask.now, ask.level, { to = to, id = id })
 	end
 	local hit = ask.now + ask.grade.begins
 	casts[p] = { hit = hit, stops = hit + ask.grade.lasts, level = ask.level, good = good, id = pick and pick.id, range = ask.grade.range, active = false, next = hit }
@@ -89,7 +110,11 @@ function Away.step(now: number)
 			Creatures.LoseSight(p)
 			local at = c.id and Storage.At(c.id)
 			if c.id and at and (at - root.Position - Reach.Eyes).Magnitude <= c.range and Storage.File(c.id) then drawer[p.UserId] = c.id end
-			Reach.tell("OutOfOffice", "Out", p, root.Position, now, c.level, { to = root.Position })
+			local near = {} -- they wonder where somebody went
+			for _, one in Reach.beasts() do
+				if (one.at - root.Position).Magnitude < 70 then table.insert(near, one.beast.model) end
+			end
+			Reach.tell("OutOfOffice", "Out", p, root.Position, now, c.level, { to = root.Position, stops = c.stops, near = near, id = drawer[p.UserId] })
 		end
 		if Capsule.Contains(root.Position) or not Reach.inside(root.Position) or root.Position.Y < c.good.Y - 30 then
 			Reach.put(p, c.good)

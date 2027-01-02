@@ -10,7 +10,7 @@ return function(t: any): boolean
 		t.fresh()
 		local row = gear.Rows[id]
 		if not enabled[id] then
-			check(id .. " starts disabled", not row.ready or id == "Promotion" or id == "ImmortalityClause" or id == "Termination")
+			check(id .. " starts disabled", not row.ready or id ~= "ConflictOfInterest")
 			enabled[id] = true
 		end
 		row.ready = true
@@ -108,6 +108,7 @@ return function(t: any): boolean
 	use = setup("OutOfOffice")
 	a:SetAttribute("HasTarget", true)
 	use(a)
+	local meets = t.here.services.PhysicsService.Pairs
 	check("not with target", last(a, "No").why == "GearArms")
 	a:SetAttribute("HasTarget", nil)
 	step(0.2)
@@ -117,6 +118,9 @@ return function(t: any): boolean
 	step(0.4)
 	check("windup", not a:GetAttribute("AwayTill") and t.loot[1].at)
 	step(0.3)
+	check("meets only its own floor", meets["Away AwayFloor"] == true and meets["Away Default"] == false and meets["AwayFloor Default"] == false)
+	local went = last(a, "Out")
+	check("says who is near and how long", type(went.near) == "table" and went.stops == a:GetAttribute("AwayTill"))
 	check("file light only", a:GetAttribute("AwayTill") and service.Takes(a) and not t.loot[1].at and t.loot[2].at)
 	move(a, 0, -5)
 	step(0.2)
@@ -127,7 +131,7 @@ return function(t: any): boolean
 	check("cooldown", last(a, "No").why == "GearWait")
 	t.here.now += 85
 	use(a)
-	check("file returned", t.loot[1].at)
+	check("file returned", t.loot[1].at and last(a, "Spit").id == 1)
 	service.Drop(a)
 	step(1)
 	check("interrupted", not a:GetAttribute("AwayTill"))

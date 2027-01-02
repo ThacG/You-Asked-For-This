@@ -104,7 +104,7 @@ return function(theatre: any, Shop: any): string
 		local hand = here.make("Part", "RightHand", player.Character)
 		hand.CFrame = CF.new(0, 3, 60)
 	end
-	local camera: any = { CFrame = CF.lookAt(V.new(0, 5, 60), V.new(0, 0, 85)), FieldOfView = 70 }
+	local camera: any = { CFrame = CF.lookAt(V.new(0, 5, 60), V.new(0, 0, 85)), FieldOfView = 70, FindFirstChild = none }
 	here.workspace.CurrentCamera, here.workspace.Gravity = camera, 196.2
 	for slot, id in { Item1 = "BubbleWrap", Item2 = "GrapplingStapler", Skill1 = "Overtime", Skill2 = "Stamp" } do
 		me:SetAttribute(slot, id)
@@ -1400,6 +1400,66 @@ return function(theatre: any, Shop: any): string
 	check("a long page is sorted by kind, with a tab for each", keys.ToTRAILS ~= nil and keys.ToFOOTPRINTS ~= nil and keys.ToTITLES ~= nil and keys.ToFLOORS == nil)
 	shop.pick("Office")
 	check("all pages can be turned", Shop ~= nil)
+
+	-- Out of office: a body of light, and only the own one goes through walls
+	do
+		local function tell(what: string, by: number, more: { [string]: any }?)
+			local event: any = { kind = "OutOfOffice", what = what, by = by, at = V.new(0, 3, 70), when = now(), level = 1 }
+			for name, value in more or {} do
+				event[name] = value
+			end
+			remote.OnClientEvent:Fire(event)
+		end
+		local function inside(material: any): number
+			local all = 0
+			for _, folder in folders() do
+				for _, item in folder:GetChildren() do
+					all += if item.Material == material and item.Transparency < 1 then 1 else 0
+				end
+			end
+			return all
+		end
+		local light = here.Enum.Material.ForceField
+		film(1)
+		local own, other = me.Character:FindFirstChild("RightHand"), ben.Character:FindFirstChild("RightHand")
+		own.CollisionGroup, other.CollisionGroup = "Crew", "Crew"
+		tell("Cast", 2, { from = now(), when = now() + 0.6, stops = now() + 4.6 })
+		film(0.3)
+		check("it begins to shine before it goes", inside(light) > 0)
+		film(0.4)
+		tell("Out", 2, { stops = now() + 3.9, near = {} })
+		film(0.6)
+		check("a colleague is light and still meets walls on this screen", inside(light) > 0 and other.CollisionGroup == "Crew" and here.workspace:FindFirstChild("AwayFloor") == nil)
+		film(3.4)
+		tell("Back", 2, { to = V.new(0, 0, 62) })
+		film(0.1)
+		check("and has its body back", inside(light) == 0 and (other.LocalTransparencyModifier or 0) == 0)
+		film(1.5)
+		check("nothing of it is left", #folders() == 0)
+		tell("Cast", 1, { from = now(), when = now() + 0.6, stops = now() + 4.6 })
+		film(0.3)
+		check("the own body meets walls until the server lets it go", own.CollisionGroup == "Crew")
+		film(0.35)
+		tell("Out", 1, { stops = now() + 4, near = {} })
+		film(0.3)
+		check("then it goes through them, on a floor of its own", own.CollisionGroup == "Away" and here.workspace:FindFirstChild("AwayFloor") ~= nil and home:FindFirstChild("GearAway") ~= nil)
+		tell("Back", 1, { to = V.new(0, 0, 62) })
+		film(0.3)
+		check("and at the end everything is as before", own.CollisionGroup == "Crew" and here.workspace:FindFirstChild("AwayFloor") == nil)
+		film(1.2)
+		check("also the view", home:FindFirstChild("GearAway") == nil and #folders() == 0)
+		tell("Cast", 1, { from = now(), when = now() + 0.6, stops = now() + 1.6 })
+		film(0.7)
+		tell("Out", 1, { stops = now() + 1, near = {} })
+		film(3)
+		check("no word of the end: it ends by itself", own.CollisionGroup == "Crew" and here.workspace:FindFirstChild("AwayFloor") == nil and #folders() == 0)
+		tell("Cast", 1, { from = now(), when = now() + 0.6, stops = now() + 4.6 })
+		film(0.3)
+		tell("Back", 1, { to = V.new(0, 0, 62) })
+		film(0.1)
+		check("stopped before it began", #folders() == 0 and own.CollisionGroup == "Crew")
+		check("nothing broke on the way: " .. tostring(here.warned[1]), #here.warned == 0)
+	end
 
 	assert(#failed == 0, `{checks} checks, {#failed} failed\n{table.concat(failed, "\n")}`)
 	return `{checks} checks, 0 failed`
