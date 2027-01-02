@@ -19,13 +19,13 @@ Everything in the game with its rating, worst first. Written by `scripts/quality
 | --- | ---: | ---: | ---: | ---: | ---: |
 | [Places](#places) | 31 | 8.5 | 31 | 0 | 0 |
 | [Characters](#characters) | 127 | 8.3 | 127 | 0 | 0 |
-| [Models](#models) | 1744 | 8.3 | 1494 | 0 | 0 |
+| [Models](#models) | 1794 | 8.3 | 1544 | 0 | 0 |
 | [Screens](#screens) | 38 | 8.7 | 38 | 0 | 0 |
 | [Effects](#effects) | 55 | 8.8 | 55 | 0 | 0 |
 | [Film](#film) | 1 | 8.0 | 1 | 0 | 0 |
 | [Sounds](#sounds) | 700 | 8.1 | 566 | 0 | 0 |
 | [Music](#music) | 27 | 8.0 | 26 | 0 | 0 |
-| [Concept art](#concept-art) | 252 | 9.0 | 252 | 0 | 0 |
+| [Concept art](#concept-art) | 255 | 9.0 | 255 | 0 | 0 |
 
 ## Make these again first
 
@@ -312,10 +312,11 @@ Average 8.0
 | **8.1** | Tool Net, Tool Lunchbox, Tool Basket, Tool Wrench, Tool Stick, Tool Net Cast, Arctic Glow, Arctic Heavy, Candyland Loud, Candyland Fragile, Volcano Glow, Volcano Fragile, Volcano Treasure, Moon Glow, Moon Heavy, Zoo Glow |
 | **8.2** | Stapler, Reply All, Parking, Printer, Supermarket Loud, Supermarket Glow, Supermarket Treasure, Backrooms Glow, Backrooms Heavy, Backrooms Treasure, School Loud, School Heavy, School Treasure, Hospital Loud, Hospital Treasure, Castle Treasure, Museum Heavy, Mansion Glow, Forest Roll, City Treasure, Circus Roll, Desert Heavy, Farm Fragile, Cavern Loud, Tool Camera, Tool Cover On, Tool Key, Arctic Roll, Candyland Treasure, Hotel Roll, Hotel Fragile, Volcano Heavy, Warm Egg, Moon Fragile, Underwater Loud, Underwater Glow, Underwater Fragile, Zoo Loud, Zoo Heavy, Zoo Treasure, Cruise Heavy |
 | **8.3** | Tool Whistle, Tool Horn, Tool Detector, Arctic Loud, Arctic Fragile, Candyland Roll, Hotel Loud, Hotel Glow, Hotel Heavy, Hotel Treasure, Volcano Loud, Moon Crystal, Moon Roll, Underwater Heavy, Underwater Treasure, Airport Roll, Jungle Roll, Jungle Glow, Cruise Roll |
-| **8.4** | Circus Treasure, Tool Rack, Photo Frame, Arctic Treasure, Candyland Glow, Candyland Heavy, Volcano Roll, Moon Treasure, Underwater Roll, Airport Loud, Airport Glow, Airport Treasure, Jungle Loud, Jungle Treasure, Pool Loud, Zoo Roll, Zoo Fragile, Cruise Loud, Cruise Glow, Cruise Fragile |
-| **8.5** | Airport Fragile, Jungle Heavy, Jungle Fragile, Pool Roll, Pool Glow, Pool Heavy, Pool Fragile, Cruise Treasure |
-| **8.6** | Moon Loud, Pool Treasure |
-| **8.7** | Airport Heavy, Tool Pen |
+| **8.4** | Circus Treasure, Tool Rack, Photo Frame, Arctic Treasure, Candyland Glow, Candyland Heavy, Volcano Roll, Moon Treasure, Underwater Roll, Airport Loud, Airport Glow, Airport Treasure, Jungle Loud, Jungle Treasure, Pool Loud, Zoo Roll, Zoo Fragile, Cruise Loud, Cruise Glow, Cruise Fragile, Theme Park Heavy, Theme Park Fragile |
+| **8.5** | Airport Fragile, Jungle Heavy, Jungle Fragile, Pool Roll, Pool Glow, Pool Heavy, Pool Fragile, Cruise Treasure, Theme Park Roll |
+| **8.6** | Moon Loud, Pool Treasure, Theme Park Treasure |
+| **8.7** | Airport Heavy, Tool Pen, Theme Park Glow |
+| **8.8** | Theme Park Loud |
 
 ### School
 
@@ -840,6 +841,24 @@ Average 8.7 · [picture](../assets/previews/sheets/Beach.jpg)
 | **9** | Surf Shack, Lifeguard Station |
 | **9.1** | Lighthouse, Tiki Bar, Giant Sandcastle, Pier Wheel |
 | **9.2** | Ship Wreck |
+
+### ThemePark
+
+Average 8.7
+
+| Mark | Models |
+| ---: | --- |
+| **8.1** | Flume Base |
+| **8.2** | Queue Ribbon, Ride Lever Arm |
+| **8.3** | Coaster Frame, Tin Pyramid |
+| **8.4** | Flume Trough, Cup Plate, Ghost Hall, Queue Post, Ride Lever |
+| **8.5** | Coaster Track, Coaster Post, Coaster Skirt, Flume Log, Flume Pool, Flume Rock, Prize Bell, Prize Balloon, Height Bear |
+| **8.6** | Low Arch, Ride Station, Wheel Cabin, Bumper Hall |
+| **8.7** | Park Gate, Teacup Ride, Tea Cup, Ghost Car, Bulb Lamp |
+| **8.8** | Cardboard Ghost, Prize Stall, Grand Stall, Snack Cart, Info Desk |
+| **8.9** | Coaster Train, Wheel Ring |
+| **9** | Ghost Front, Plush Bear |
+| **9.1** | Big Wheel, Bumper Car, Bumper Car 1, Bumper Car 2, Bumper Car 4, Bumper Car 5, Bumper Car 6 |
 
 ### Zoo
 
@@ -1821,6 +1840,7 @@ Pictures from before the gate are not listed. Every new one is rated before anyt
 | **8.8** | [Items Station](../assets/previews/Concept_Items_Station.png) | station badge is small | gate |
 | **8.8** | [Monsters 6 A](../assets/previews/Concept_Monsters6_A.png) | The far tools are hidden behind the head in profile, so use the front view for arm spacing. | gate |
 | **8.8** | [Monsters 8 A](../assets/previews/Concept_Monsters8_A.png) | The new colleague is a blue monster and not a blocky beginner, so its name has to come from the overall and the upside-down map | gate |
+| **8.8** | [Park Models 1](../assets/previews/Concept_Park_Models1.png) | the stand shows its A-frames at the ends of a cross axle, so the front view of the real one differs; the flume boat has three rows of seats, the game has two | gate |
 | **8.8** | [Party B Seats](../assets/previews/Concept_Party_B_Seats.jpg) | the door has to be drawn three times, and the cabin once for every kind of capsule | gate |
 | **8.8** | [Pool Diver](../assets/previews/Concept_PoolDiver.png) | Hair curls are finer than the model can show; build them as chunky balls | gate |
 | **8.8** | [Prompt Slots A](../assets/previews/Concept_Prompt_Slots_A.jpg) | The price tags are blank and the empty bay has a tag too. In the game the tags carry the price and an empty bay has none. | gate |
@@ -1981,6 +2001,7 @@ Pictures from before the gate are not listed. Every new one is rated before anyt
 | **9.3** | [Loading Shop](../assets/previews/Concept_Loading_Shop.jpg) |  | gate |
 | **9.3** | [Meet Flood Volcano A](../assets/previews/Concept_Meet_FloodVolcano_A.png) | the terraces fall towards the viewer, in the game they fall towards the lake | gate |
 | **9.3** | [Monsters 5 A](../assets/previews/Concept_Monsters5_A.png) | The wind of the tornado cannot be built as thin see-through rings. Six solid rings that turn at different speeds, and Flare for the dust. The gnome holds the laces in his fist, so the model has them in his left hand | gate |
+| **9.3** | [Park Models 2](../assets/previews/Concept_Park_Models2.png) | the paw of the height bear lies on the ruler at the top, in the game it is held out at 5 studs; the inner arches of the ghost hall are too narrow for the track | gate |
 | **9.3** | [ui/Awards A](../assets/previews/ui/Concept_Awards_A.png) | four certificates side by side are narrow on a phone | gate |
 | **9.4** | [Arctic Models 1](../assets/previews/Concept_Arctic_Models1.png) | the mammoth fills its block, so the ice needs a clear part of its own in the game | gate |
 | **9.4** | [Circus A](../assets/previews/Concept_Circus_A.png) | The tent is one big landmark, its cloth needs a baked picture and not single folds | gate |
@@ -1992,3 +2013,4 @@ Pictures from before the gate are not listed. Every new one is rated before anyt
 | **9.4** | [Targets 3 A](../assets/previews/Concept_Targets3_A.png) | The piano has both wheels and feet. It keeps the wheels and loses its shoes | gate |
 | **9.4** | [Zoo A](../assets/previews/Concept_Zoo_A.png) | the train has open wagons without seats; gates are low for hunters | gate |
 | **9.4** | [Zoo Models 1](../assets/previews/Concept_Zoo_Models1.png) | aviary flatter than on the place picture, the place picture counts for its height; yellow lever small | gate |
+| **9.5** | [Items Park](../assets/previews/Concept_Items_Park.png) | horses of sugar are fine work that has to be simplified | gate |

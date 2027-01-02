@@ -412,7 +412,7 @@ local function draw()
 		local input = UserInputService.PreferredInput
 		face.key.Text = if not row or input == Enum.PreferredInput.Touch then "" elseif input == Enum.PreferredInput.Gamepad then `L2 {PADS[slot][2]}` else Keys.name("Key" .. slot)
 		local cap = (face.key.Parent :: GuiObject).Parent :: GuiObject -- as wide as its words
-		local wide = math.max(18, #face.key.Text * 9 + 8)
+		local wide = math.max(18, #face.key.Text * 7.6 + 8)
 		cap.Visible, cap.Size, cap.Position = face.key.Text ~= "", UDim2.fromOffset(wide, 18), UDim2.fromOffset((base.Size.X.Offset - wide) / 2, base.Size.Y.Offset - 6)
 		face.button.Visible = row ~= nil
 	end

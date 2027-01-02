@@ -124,6 +124,7 @@ local function buildStrip()
 		local k = if phone then 0.7 else 0.86
 		local high = if phone then (if words then 62 else 48) else 62
 		strip.Size = UDim2.fromOffset(480, high + 6)
+		strip.Position = UDim2.new(0.5, 0, 0, if phone then -14 else 6) -- a phone has a strip of free space beside the buttons of Roblox
 		ticket.Position, ticket.Size = UDim2.fromOffset(240 - 188 * k, 0), UDim2.fromOffset(376 * k, high)
 		clock.Position, clock.Size, time_.TextSize = UDim2.fromOffset(240 - 97 * k, -71 * k), UDim2.fromOffset(194 * k, 92.6 * k), 31 * k
 		local from = 22 * k -- the clock covers as much
@@ -389,7 +390,7 @@ end
 -- The crew leaves with the lever in the capsule. Using the pocket in use once more empties your hands.
 type Slot = { bay: Hardware.Bay }
 local WIDE, BAY, STEP, TOP = 480, 48, 53, 36 -- of the whole group, one pocket, pocket to pocket, and where they start
-local BOTH = 244 -- the plate for something in both arms
+local BOTH = 236 -- the plate for something in both arms
 local MOST = RunConfig.HandSlots + 1 -- with the extra pocket from the shop
 local function pockets(): number
 	return RunConfig.HandSlots + (Players.LocalPlayer:GetAttribute("PerkHands") or 0)
@@ -529,8 +530,8 @@ local function buildCarry()
 	bothName.TextScaled = true
 	make("UITextSizeConstraint", { MaxTextSize = 17 }, bothName)
 	bothNote = text(both, "", 12, 27, 150, 16, 12, Kit.CHARCOAL, nil, Kit.BOLD)
-	spreadButton = button(both, "OPEN", BOTH - 134, 5, 58, 40, Sticker.NAVY, Kit.WHITE, 14, spread)
-	dropButton = button(both, "DROP", BOTH - 72, 5, 66, 40, Sticker.NAVY, Kit.WHITE, 14, drop)
+	spreadButton = button(both, "OPEN", BOTH - 128, 6, 54, 36, Sticker.NAVY, Kit.WHITE, 14, spread)
+	dropButton = button(both, "DROP", BOTH - 68, 6, 60, 36, Sticker.NAVY, Kit.WHITE, 14, drop)
 	-- A phone has no key for it, so it gets a thumb button beside SPRINT.
 	dropTouch = Hardware.round(gui, "Drop", "Drop", Thumbs.SIZE, drop)
 	GaitController.Place(gui, dropTouch.base, "Drop")
@@ -812,11 +813,11 @@ end
 
 -- Under the clock hang the compass, the trouble level, the plate of the closing doors and the toast. Each one moves down by what is above it.
 local function below(): number
-	local top = strip.AbsoluteSize.Y * 1.08 + 10
+	local top = strip.AbsoluteSize.Y * 1.08 + 4 + strip.Position.Y.Offset
 	CompassController.Step(top)
 	top += CompassController.Takes()
 	top += JobController.Hang(top + 2)
-	return math.max(top + 3, strip.AbsoluteSize.Y + 24)
+	return math.max(top + 3, strip.AbsoluteSize.Y + 18 + strip.Position.Y.Offset)
 end
 
 -- Under the strip: one short message at a time

@@ -44,7 +44,7 @@ function Thumbs.where(gui: ScreenGui, name: string, saved: any, found: ((GuiObje
 	local size = Thumbs.SIZE * scale
 	local side = half + 8 + size / 2
 	local across = if name == "Sprint" or name == "Torch" then 0 elseif name == "Use" then side + size + 8 else side
-	local up = if name == "Sneak" then 0 elseif name == "Torch" or name == "Point" then side + size + 8 else side
+	local up = if name == "Sneak" then size * 0.24 elseif name == "Torch" or name == "Point" then side + size + 8 else side
 	return Vector2.new(view.X - x - across, view.Y - y - up), scale
 end
 
