@@ -227,6 +227,7 @@ function Service.Move(hunter: any, now: any, dt: number, before: string, level: 
 		mind.slick
 		and mind.speed > 9
 		and mind.mode ~= "Air"
+		and not mind.up
 		and not Grid.open(hunter.world.floor, mind.x + math.sin(mind.yaw) * 3, mind.z + math.cos(mind.yaw) * 3)
 		and now.now > (mind.slipped or 0)
 	then
@@ -269,10 +270,9 @@ function Service.Apply(current: any, show: any, a: any, p: Player, cause: string
 		local dir = CapsuleService.Threshold:VectorToObjectSpace(aim)
 		for _ = 1, if cause == "Horn" then Tools.Blow else Tools.Push do
 			local x, z = m.x - dir.X, m.z + dir.Z
-			if x * x + z * z < 20 ^ 2 or not Grid.open(a.world.floor, x, z) then
+			if x * x + z * z < 20 ^ 2 or not Grid.tread(a.world.floor, m, x, z) then
 				break
 			end
-			m.x, m.z = x, z
 		end
 	end
 	Brain.stop(m)

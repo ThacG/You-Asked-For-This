@@ -25,6 +25,8 @@ local Loaf = require(script.Parent.Parent.Creatures.Loaf)
 local Pets = require(script.Parent.Parent.Creatures.Pets)
 local Shifts = require(script.Parent.Parent.Backrooms.Shifts)
 local Shy = require(script.Parent.Parent.Creatures.Shy)
+local Siege = require(script.Parent.Parent.Creatures.Siege)
+local Upstairs = require(script.Parent.Parent.Upstairs)
 local RunConfig = require(game:GetService("ReplicatedStorage").Run.RunConfig)
 local RunText = require(game:GetService("ReplicatedStorage").Run.RunText)
 local Sizes = require(script.Parent.Parent.Creatures.Sizes)
@@ -48,6 +50,8 @@ CreatureService.Trouble = 0
 CreatureService.Alert = nil :: ((number) -> ())?
 
 local STEP, THINK = 1 / 20, 0.2
+local MOST, BUDGET = 3, 2500 -- so many hunters think in one step at most, and only the one that waited longest still begins once this many points were searched. The others wait for the next step
+local GROUNDED = { Ginger = true, Whirl = true, Croc = true, Trunk = true, Baby = true, Crab = true, Troll = true, Loaf = true } :: { [string]: boolean } -- own brains that take no stairs
 local HEIGHT = 1.5 -- from the floor to the middle of the body
 local CLATTER = 70 -- how far a dropped item is heard
 type Animal = { name: string, tall: number, scale: number, brain: any, mind: Brain.Mind, world: Brain.World, model: Model, bubble: any, thinkAt: number, stolen: number?, arms: { number }?, sack: { { id: number, at: number } }?, struck: boolean?, extra: boolean?, twin: boolean?, grip: { any }?, might: number? } -- extra: head office sent it, nobody wrote it. twin: only here because of Double. grip, might: how it turns and what it breaks without any problem. sack: Santa's. arms: what an octopus holds. stolen: what a goose has in its beak
@@ -66,7 +70,7 @@ end
 local HUNTERS = { Dinosaur = { brain = Dinosaur, tall = 13 } } :: { [string]: { brain: any, tall: number } } -- all others are rows in Kinds, played by Hunter
 local BUSY = { Stalk = true, Notice = true, Chase = true, Snap = true, Windup = true, Charge = true, Miss = true, Proud = true, Air = true, Pop = true, Rest = true, Won = true, Smoke = true, Track = true, Carry = true } :: { [string]: boolean }
 local BREAKS = { Light = true, Firm = true, Tall = true }
-local last: { [Player]: { x: number, z: number, at: number, speed: number } } = {}
+local last: { [Player]: { x: number, z: number, at: number, speed: number, up: number?, upAt: number? } } = {}
 
 CreatureService.Hit = nil :: ((Player, string, Vector3, number?) -> ())? -- set by ContractService: who, the row in Kinds.Hurts, which way it pushes, and how much of the usual damage, see Sizes.hurt
 CreatureService.Drive = nil :: ((any, number, number) -> boolean)? -- set by PairService: somebody else moves this animal now. Gives whether it did. mind.led: it does not think for itself meanwhile
@@ -109,7 +113,7 @@ local function show(now: Scene, animal: Animal)
 	if ground then -- one step up and one step down again
 		mind.stood = (mind.stood or 0) + (ground(mind.x, mind.z) - (mind.stood or 0)) * 0.35
 	end
-	local at = now.map.place(Vector3.new(mind.x, HEIGHT + (mind.high or 0) + (mind.over or 0) + (if ground then mind.stood else 0) + hop, mind.z))
+	local at = now.map.place(Vector3.new(mind.x, HEIGHT + (mind.high or 0) + (mind.over or 0) + (mind.up or 0) + (if ground then mind.stood else 0) + hop, mind.z))
 	local root = animal.model.PrimaryPart :: BasePart
 	root.CFrame = CFrame.lookAlong(at.Position, toWorld(math.sin(mind.yaw), math.cos(mind.yaw)))
 end
@@ -413,8 +417,12 @@ function CreatureService.Load(map: any, seed: number, depth: number, twists: Twi
 			table.insert(spots, spot)
 		end
 	end
+	Upstairs.homes(plan) -- before anybody makes a copy of the plan, so that a house that falls is gone for all of them
+	local feet = Grid.new(Layout, plan, 1) -- where people can walk, also up the stairs, for whoever waits at the bottom
+	Grid.raise(feet, plan, 1, Upstairs.Tall)
+	SmashService.Watch(feet, 1)
 	local function world(floor: Grid.Floor): Brain.World
-		return { floor = floor, now = 0, people = {}, noises = noises, crew = crew, depth = depth, food = plan.food, hides = plan.hides, spots = spots, rooms = rooms, lures = {}, sight = (twists or {} :: Twists).sight }
+		return { floor = floor, feet = feet, now = 0, people = {}, noises = noises, crew = crew, depth = depth, food = plan.food, hides = plan.hides, spots = spots, rooms = rooms, lures = {}, sight = (twists or {} :: Twists).sight }
 	end
 	local quarry = TARGETS[target]
 	local coop = Grid.new(Layout, plan, quarry.brain.Body)
@@ -574,7 +582,8 @@ function CreatureService.Bring(want: Size, seed: number, extra: boolean?, late: 
 			end
 		end
 	end
-	local wide = if row then Hunter.floor(Layout, if row.climbs then Smash.without(ground, BREAKS) else ground, row.body) else Dinosaur.floor(Layout, plan)
+	local tall = if row and GROUNDED[row.own or ""] then math.huge else Fit.Rows.Monsters[want.id].high * want.scale
+	local wide = if row then Hunter.floor(Layout, if row.climbs then Smash.without(ground, BREAKS) else ground, row.body, tall) else Dinosaur.floor(Layout, plan, tall)
 	table.clear(rooms)
 	for _, room in plan.rooms do
 		local id = room.wide and Grid.nearest(wide, room.box.x, room.box.z)
@@ -1039,7 +1048,7 @@ function CreatureService.Dunk(hunter: any, x: number, z: number, seconds: number
 	Brain.stop(mind)
 	mind.tripped = true -- whoever is in its belly gets out
 	letGo(scene, hunter)
-	mind.x, mind.z, mind.until_ = at.x, at.z, scene.now + seconds
+	mind.x, mind.z, mind.up, mind.until_ = at.x, at.z, nil, scene.now + seconds
 	Brain.become(mind, scene.now, if mind.kind then "Rest" else "Stunned")
 end
 
@@ -1073,9 +1082,7 @@ end
 -- The wind pushes one of them a little, but never into anything.
 function CreatureService.Drift(animal: any, dx: number, dz: number)
 	local mind = animal.mind
-	if Grid.open(animal.world.floor, mind.x + dx, mind.z + dz) then
-		mind.x, mind.z = mind.x + dx, mind.z + dz
-	end
+	Grid.tread(animal.world.floor, mind, mind.x + dx, mind.z + dz)
 end
 
 -- One that Hunters() gave is stuck where it stands, such as in caramel.
@@ -1214,7 +1221,8 @@ function CreatureService.Noise(kind: string, position: Vector3, loud: number, by
 		if NerveService.Place() == "Museum" and loud == 130 and kind ~= "Song" then
 			CreatureService.Trip(x, z, 5, 1, "Laser")
 		end
-		Stimuli.add(scene.noises, scene.now, kind, x, z, loud, by)
+		local feet = (scene.prey.world :: any).feet
+		Stimuli.add(scene.noises, scene.now, kind, x, z, loud, by, nil, if feet then Grid.height(feet, x, z, position.Y - Floor.at(position)) else nil)
 	end
 end
 
@@ -1353,6 +1361,27 @@ local function high(player: Player, root: BasePart): number -- how far their fee
 	return root.Position.Y - Floor.at(root.Position) - (if humanoid then humanoid.HipHeight + root.Size.Y / 2 else 3)
 end
 
+-- The floor of a building they stand on, for whoever wants to get up there. In the middle of a jump it is still the one they left.
+local function upstairs(player: Player, root: BasePart, x: number, z: number, clock: number): number?
+	local feet, before = scene and (scene.prey.world :: any).feet, last[player]
+	local far = high(player, root)
+	if not feet or far < 0.5 then
+		if before then
+			before.up, before.upAt = nil, clock
+		end
+		return nil
+	end
+	local humanoid = Body.humanoid(player)
+	if before and before.upAt and clock - before.upAt < 2.5 and far > 2 and humanoid and humanoid.FloorMaterial == Enum.Material.Air then
+		return before.up
+	end
+	local up = Grid.height(feet, x, z, far)
+	if before then
+		before.up, before.upAt = up, clock
+	end
+	return up
+end
+
 -- Where everyone is and how fast they really move. Nobody inside the capsule exists for a creature.
 local function people(clock: number, dark: boolean?): { Brain.Person }
 	local list = {}
@@ -1372,8 +1401,8 @@ local function people(clock: number, dark: boolean?): { Brain.Person }
 				local pace = math.sqrt(wentX ^ 2 + wentZ ^ 2) / (clock - before.at)
 				speed = (before.speed + math.min(pace, 30)) / 2 -- one lag spike is not a sprint
 			end
-			last[player] = { x = x, z = z, at = clock, speed = speed }
-			table.insert(list, { id = player.UserId, x = x, z = z, speed = speed, crouched = player:GetAttribute("Gait") == "Sneak", sprints = player:GetAttribute("Gait") == "Sprint", unlit = dark and player:GetAttribute("TorchOff") == true, quiet = (player:GetAttribute("PerkQuiet") or 1) * Ailments.loud(player:GetAttribute("Clung") :: number?) * (if (player:GetAttribute("Rush") or 0) > workspace:GetServerTimeNow() then 2 else 1) * (if CreatureService.Louder then CreatureService.Louder(x, z) else 1), big = Ailments.seen(player:GetAttribute("HeadSize") or 1) * (if player:GetAttribute("EggGlow") then Volcano.Egg else 1), lookX = lookX, lookZ = lookZ, high = high(player, root), it = player:GetAttribute("It") == true or nil, laced = player:GetAttribute("Laced") == true or nil,
+			last[player] = { x = x, z = z, at = clock, speed = speed, up = before and before.up, upAt = before and before.upAt }
+			table.insert(list, { id = player.UserId, x = x, z = z, speed = speed, crouched = player:GetAttribute("Gait") == "Sneak", sprints = player:GetAttribute("Gait") == "Sprint", unlit = dark and player:GetAttribute("TorchOff") == true, quiet = (player:GetAttribute("PerkQuiet") or 1) * Ailments.loud(player:GetAttribute("Clung") :: number?) * (if (player:GetAttribute("Rush") or 0) > workspace:GetServerTimeNow() then 2 else 1) * (if CreatureService.Louder then CreatureService.Louder(x, z) else 1), big = Ailments.seen(player:GetAttribute("HeadSize") or 1) * (if player:GetAttribute("EggGlow") then Volcano.Egg else 1), lookX = lookX, lookZ = lookZ, high = high(player, root), up = upstairs(player, root, x, z, clock), it = player:GetAttribute("It") == true or nil, laced = player:GetAttribute("Laced") == true or nil,
 				holds = player:GetAttribute("Carrying") ~= nil or StorageService.Held(player) ~= nil or nil, load = #StorageService.Pockets(player.UserId, takable), hush = player:GetAttribute("Hushed") :: number? })
 		else
 			last[player] = nil
@@ -1416,6 +1445,16 @@ local function dropArms(animal: Animal)
 	animal.arms = nil
 	animal.mind.arms = 0
 	animal.model:SetAttribute("Arms", 0)
+end
+
+-- What the hunters know about where this player stands.
+local function stands(player: Player): Brain.Person?
+	for _, person in if scene then scene.prey.world.people else {} do
+		if person.id == player.UserId then
+			return person
+		end
+	end
+	return nil
 end
 
 local function events(animal: Animal)
@@ -1477,7 +1516,9 @@ local function events(animal: Animal)
 			local root = player and Body.root(player)
 			if player and root and CreatureService.Hit then
 				local x, z = toMap(root.Position)
-				if (Floor.up(root.Position) or 0) > 7.5 * math.max(1, animal.scale) or CreatureService.Warm(x, z) then -- not through the floor they stand on, and not into a fire
+				local feet, mine = stands(player), { x = mind.x, z = mind.z, up = mind.up }
+				local theirs = { x = x, z = z, up = Floor.up(root.Position) or (feet and feet.up) }
+				if not Siege.touches(animal.world.floor, mine, theirs, animal.scale) or CreatureService.Warm(x, z) then -- not through the floor they stand on, and not into a fire
 					if event[3] == "Pawed" then
 						mind.paw = nil
 					end
@@ -1611,10 +1652,14 @@ local function think(now: Scene, animal: Animal)
 	if animal.brain.toys then
 		world.toys = animal.brain.toys(now.map.plan, Smash.Class, SmashService.Broken())
 	end
-	animal.brain.think(mind, world)
+	if animal == now.prey or lies or table.find(now.fakes, animal) then
+		animal.brain.think(mind, world)
+	else
+		Siege.think(animal.brain, mind, world)
+	end
 	-- With nothing better to do, a hunter goes where the footprints lead.
 	local track = if now.moon then now.moon.track else CreatureService.Track
-	if track and animal ~= now.prey and not lies and not (mind.kind and mind.kind.own) and (mind.mode == "Roam" or mind.mode == "Wander" or mind.mode == "Search") then
+	if track and animal ~= now.prey and not mind.siege and not lies and not (mind.kind and mind.kind.own) and (mind.mode == "Roam" or mind.mode == "Wander" or mind.mode == "Search") then
 		local to = track(mind)
 		if to and (mind.trail ~= to or mind.way ~= mind.trailWay or Brain.arrived(mind)) then
 			local pace = if mind.kind then (mind.kind.roam + mind.kind.run) / 2 else Dinosaur.legs(world.crew, world.depth or 1) * 0.75
@@ -1669,7 +1714,7 @@ local function barge(now: Scene, hunter: Animal)
 			hunter.thinkAt = now.now
 		end
 		return
-	elseif mind.mode ~= "Chase" or now.now < (mind.bargeAt or 0) then
+	elseif mind.mode ~= "Chase" and not mind.siege or now.now < (mind.bargeAt or 0) then
 		return
 	end
 	mind.bargeAt = now.now + 0.3
@@ -1781,8 +1826,21 @@ local function step(now: Scene)
 		local root = player and Body.root(player)
 		if root then
 			person.x, person.z = toMap(root.Position)
+			person.up = upstairs(player :: Player, root, person.x, person.z, now.now)
 		end
 	end
+	local due: { Animal } = {} -- whoever has waited longest comes first, or the last of a long list would never get a turn
+	for _, hunter in now.hunters do
+		if now.now >= hunter.thinkAt then
+			table.insert(due, hunter)
+		end
+	end
+	if #due > MOST then
+		table.sort(due, function(a, b)
+			return a.thinkAt < b.thinkAt
+		end)
+	end
+	Grid.Spent = 0
 	for i, hunter in now.hunters do
 		hunter.world.now = now.now
 		if hunter.mind.big then
@@ -1828,8 +1886,11 @@ local function step(now: Scene)
 			end
 		end
 		hunter.struck = nil
+		local thinkAt = hunter.thinkAt
+		hunter.thinkAt = math.max(thinkAt, now.now) -- whoever cannot think right now does not stand first in the queue
 		if CreatureService.Driver and i == 1 then
 			CreatureService.Driver(now, hunter, helpless, STEP, if CreatureService.Snow then wade else CreatureService.Drag)
+			Siege.settle(hunter.mind, hunter.world, STEP)
 			show(now, hunter)
 			continue
 		end
@@ -1840,8 +1901,10 @@ local function step(now: Scene)
 		elseif driven(now, hunter) then
 			continue
 		end
+		hunter.thinkAt = thinkAt
 		local before = hunter.mind.mode
-		if now.now >= hunter.thinkAt then
+		local turn = table.find(due, hunter)
+		if turn and turn <= MOST and now.now >= hunter.thinkAt and (turn == 1 or Grid.Spent < BUDGET) then
 			hunter.thinkAt = now.now + THINK
 			hunter.world.sight = (now.twists.sight or 1) * now.hunt.sight * (now.haze or 1) * (if CreatureService.Trouble >= 1 then RunConfig.Trouble.Sight else 1)
 			hunter.world.taken = Brain.taken(now.hunters, i, BUSY)
@@ -1850,6 +1913,7 @@ local function step(now: Scene)
 		end
 		local mind = hunter.mind
 		NerveService.Move(hunter, now, STEP, before, CreatureService.Trouble, if CreatureService.Snow then wade else CreatureService.Drag, CreatureService.Warm(mind.x, mind.z))
+		Siege.step(mind, hunter.world, STEP)
 		local circles = wards()
 		if #circles > 0 and not (mind.kind and mind.kind.rolls) then -- a snowman walks right up to a fire, and regrets it
 			Shy.step(mind, circles, hunter.world.floor, STEP, now.now)
