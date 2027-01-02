@@ -771,8 +771,11 @@ return function(run: any, Field: any, theatre: any): string
 
 		-- Car thirteen
 		forget()
+		local hopOn = made.cars[4]:FindFirstChild("Hop")
+		check(say("nobody gets into a car that is not there"), hopOn.Enabled == false)
 		finds.Thirteen()
 		pass(0.2)
+		check(say("now it is"), hopOn.Enabled == true)
 		pull("Coaster", one)
 		board(one, made.cars[4])
 		check(say("car thirteen has a seat"), one:GetAttribute("Ride") == "Coaster" and made.folder:GetAttribute("Thirteen"))

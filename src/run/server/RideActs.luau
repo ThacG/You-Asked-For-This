@@ -1177,7 +1177,7 @@ return function(tools: any): { [string]: any }
 				state.cars[i] = Rides.parked(Rides.find(park, "Bumpers"), i)
 				pack(now, i, workspace:GetServerTimeNow())
 			end
-			local function prompt(hook: BasePart, kind: string, text: string, list: () -> { { index: number, seat: Seat } })
+			local function prompt(hook: BasePart, kind: string, text: string, list: () -> { { index: number, seat: Seat } }): ProximityPrompt
 				local one = Instance.new("ProximityPrompt")
 				one.Name, one.ActionText, one.ObjectText = "Hop", "Get on", text
 				one.HoldDuration, one.MaxActivationDistance, one.RequiresLineOfSight, one.Parent = 0.15, 11, false, hook
@@ -1186,12 +1186,14 @@ return function(tools: any): { [string]: any }
 						hop(now, player, kind, hook, list())
 					end
 				end))
+				return one
 			end
 			local function pair(seats: { Seat }, car: number): { { index: number, seat: Seat } }
 				return { { index = car * 2 - 1, seat = seats[car * 2 - 1] }, { index = car * 2, seat = seats[car * 2] } }
 			end
+			local thirteenth: ProximityPrompt? = nil
 			for car, hook in made.cars do
-				prompt(hook, "Coaster", if car > Rides.Coaster.cars then "Car thirteen" else "Rollercoaster", function()
+				thirteenth = prompt(hook, "Coaster", if car > Rides.Coaster.cars then "Car thirteen" else "Rollercoaster", function()
 					local starts = state.starts.Coaster
 					if (car > Rides.Coaster.cars and not state.thirteen) or not starts then
 						return {}
@@ -1199,6 +1201,9 @@ return function(tools: any): { [string]: any }
 					local _, speed = Rides.coaster(workspace:GetServerTimeNow() - starts, state.home, state.count, park.track.long / 2)
 					return if speed == 0 then pair(made.train, car) else {}
 				end)
+			end
+			if thirteenth then -- it does not hang there yet
+				thirteenth.Enabled = false
 			end
 			prompt(made.gondola, "Wheel", "Big wheel", function()
 				return pair(made.cabins, (Rides.lowest(angle(state, workspace:GetServerTimeNow()))))
@@ -1233,6 +1238,9 @@ return function(tools: any): { [string]: any }
 			end
 			FindService.Thirteen = function()
 				state.thirteen = true
+				if thirteenth then
+					thirteenth.Enabled = true
+				end
 				made.folder:SetAttribute("Thirteen", true)
 			end
 			table.insert(state.links, RunService.Heartbeat:Connect(function(dt)
