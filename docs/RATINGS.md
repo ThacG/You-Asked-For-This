@@ -23,9 +23,9 @@ Everything in the game with its rating, worst first. Written by `scripts/quality
 | [Screens](#screens) | 38 | 8.7 | 38 | 0 | 0 |
 | [Effects](#effects) | 20 | 8.5 | 20 | 0 | 0 |
 | [Film](#film) | 1 | 8.0 | 1 | 0 | 0 |
-| [Sounds](#sounds) | 507 | 8.2 | 447 | 0 | 0 |
-| [Music](#music) | 26 | 8.1 | 26 | 0 | 0 |
-| [Concept art](#concept-art) | 209 | 8.9 | 209 | 0 | 0 |
+| [Sounds](#sounds) | 525 | 8.2 | 447 | 0 | 18 |
+| [Music](#music) | 27 | 8.1 | 26 | 0 | 1 |
+| [Concept art](#concept-art) | 212 | 8.9 | 212 | 0 | 0 |
 
 ## Make these again first
 
@@ -991,6 +991,24 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **7.9** | Peak Dizzy | Astra: add subtle rocky throat resonance | Astra |
 | **7.9** | Plant Squeeze | Astra: layer twisting vine friction | Astra |
 | **7.9** | St Peel | Astra: sustain elastic tension before a stronger suction release | Astra |
+| **–** | Closing Cruise | nobody has judged it yet | computer |
+| **–** | Room Cruise | nobody has judged it yet | computer |
+| **–** | Ship Chandelier | nobody has judged it yet | computer |
+| **–** | Ship Dome | nobody has judged it yet | computer |
+| **–** | Ship Dry | nobody has judged it yet | computer |
+| **–** | Ship Encore | nobody has judged it yet | computer |
+| **–** | Ship Glasses | nobody has judged it yet | computer |
+| **–** | Ship Guest | nobody has judged it yet | computer |
+| **–** | Ship Horn | nobody has judged it yet | computer |
+| **–** | Ship Lean | nobody has judged it yet | computer |
+| **–** | Ship Porthole | nobody has judged it yet | computer |
+| **–** | Ship Pump | nobody has judged it yet | computer |
+| **–** | Ship Safe Open | nobody has judged it yet | computer |
+| **–** | Ship Safe Roll | nobody has judged it yet | computer |
+| **–** | Ship Safe Stop | nobody has judged it yet | computer |
+| **–** | Ship Spray | nobody has judged it yet | computer |
+| **–** | Ship Warn | nobody has judged it yet | computer |
+| **–** | Ship Wheel | nobody has judged it yet | computer |
 
 <details><summary>447 sounds that are good enough</summary>
 
@@ -1476,6 +1494,7 @@ Average 9.0 · [picture](../assets/previews/sheets/Lobby.jpg)
 | **8.2** | Film 1 | Astra: comic timing | Astra |
 | **8.4** | Music | Astra: relaxed syncopation and warm chords | Astra |
 | **8.8** | Problem Music | Astra: infectious syncopation and playful melody | Astra |
+| **–** | Ship Band | nobody has judged it yet | computer |
 
 ## Concept art
 
@@ -1604,12 +1623,15 @@ Pictures from before the gate are not listed. Every new one is rated before anyt
 | **9** | [Graveyard A](../assets/previews/Concept_Graveyard_A.png) | the workers hold burning torches, the crew has electric ones | gate |
 | **9** | [Graveyard Models 1](../assets/previews/Concept_Graveyard_Models1.png) | grass and leaves grow round every model, keep those as separate small pieces | gate |
 | **9** | [HUD A](../assets/previews/Concept_HUD_A.jpg) | the three round buttons stand higher than a thumb rests, so the game puts them around the jump button; empty fourth bay still has a price tag | gate |
+| **9** | [Huge Centipede Sheet](../assets/previews/Concept_Huge_Centipede_Sheet.png) | the round neck of a segment sits behind the shell on one side and below the head on the other, the builder has to choose one joint | gate |
 | **9** | [Huge Colossus Sheet](../assets/previews/Concept_Huge_Colossus_Sheet.png) | The head sits at one side although the camp is in the middle, a hand has five fingers and the fist four, and the hanging moss is finer than the budget | gate |
 | **9** | [Huge Cyclops Sheet](../assets/previews/Concept_Huge_Cyclops_Sheet.png) | the side view faces right although it was asked from the left, and the toes show a different number of bumps from view to view | gate |
 | **9** | [Huge Haunted House A](../assets/previews/Concept_Huge_HauntedHouse_A.png) | crosses on graves in the background, leave them out on the map; much fine trim that has to be simplified in the model | gate |
 | **9** | [Huge Haunted House Sheet](../assets/previews/Concept_Huge_HauntedHouse_Sheet.png) | roots, ivy and gingerbread are too fine for 20,000 triangles and have to become fewer, thicker pieces | gate |
 | **9** | [Huge Sky Whale A](../assets/previews/Concept_Huge_SkyWhale_A.png) | the nose almost touches the left edge; the furnished room inside needs its own budget of triangles | gate |
+| **9** | [Huge Sky Whale Sheet](../assets/previews/Concept_Huge_SkyWhale_Sheet.png) | the tail comes in three pieces side by side instead of one behind the other, and the whole room needs its own budget of triangles | gate |
 | **9** | [Huge Volcano A](../assets/previews/Concept_Huge_Volcano_A.png) | the smoke touches the upper edge; feet are blocky and close to the colossus, so build the colossus rounder | gate |
+| **9** | [Huge Volcano Sheet](../assets/previews/Concept_Huge_Volcano_Sheet.png) | hands lie on the belly in the front view, so the arms cannot be seen apart from the body there | gate |
 | **9** | [Items Extra](../assets/previews/Concept_Items_Extra.png) | the tray of the tool stand has a rim that would hide what lies on it | gate |
 | **9** | [Items Moon](../assets/previews/Concept_Items_Moon.png) | the anvil stands on a stone instead of floating above it, held by its strap | gate |
 | **9** | [Jungle A](../assets/previews/Concept_Jungle_A.png) | the vines are drawn without a free path to swing along, in the game they hang alone; the gorge is wider than the 34 studs of the plan | gate |

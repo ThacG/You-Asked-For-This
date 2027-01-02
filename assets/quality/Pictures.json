@@ -3858,5 +3858,56 @@
    "clean": 9.0
   },
   "stamp": "662a95e15eaf"
+ },
+ "Concept_Huge_Centipede_Sheet.png": {
+  "kind": "creature",
+  "by": "Claude Code",
+  "faults": [
+   "the round neck of a segment sits behind the shell on one side and below the head on the other, the builder has to choose one joint"
+  ],
+  "on": "2027-01-02",
+  "marks": {
+   "recognise": 9.2,
+   "brief": 9.0,
+   "style": 9.0,
+   "design": 9.0,
+   "build": 8.6,
+   "clean": 9.0
+  },
+  "stamp": "9855506ab11e"
+ },
+ "Concept_Huge_SkyWhale_Sheet.png": {
+  "kind": "creature",
+  "by": "Claude Code",
+  "faults": [
+   "the tail comes in three pieces side by side instead of one behind the other, and the whole room needs its own budget of triangles"
+  ],
+  "on": "2027-01-02",
+  "marks": {
+   "recognise": 9.4,
+   "brief": 8.8,
+   "style": 9.2,
+   "design": 9.3,
+   "build": 8.2,
+   "clean": 9.0
+  },
+  "stamp": "93eb4b4888ea"
+ },
+ "Concept_Huge_Volcano_Sheet.png": {
+  "kind": "creature",
+  "by": "Claude Code",
+  "faults": [
+   "hands lie on the belly in the front view, so the arms cannot be seen apart from the body there"
+  ],
+  "on": "2027-01-02",
+  "marks": {
+   "recognise": 9.4,
+   "brief": 8.6,
+   "style": 9.1,
+   "design": 9.2,
+   "build": 8.6,
+   "clean": 9.0
+  },
+  "stamp": "fbd3e29dc5f1"
  }
 }

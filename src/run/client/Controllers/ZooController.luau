@@ -52,6 +52,7 @@ local arms: { [Instance]: Arm } = {}
 local yards: { [Instance]: Yard } = {}
 local cars: { [number]: BasePart } = {}
 local seats: { [number]: BasePart } = {}
+local sat: BasePart?, facing: number = nil, 0 -- the seat under this player, and where it looked
 local train: { Props.Prop } = {}
 local penguins: Yard? = nil
 local parrots: { { prop: Props.Prop, phase: number } } = {}
@@ -203,6 +204,25 @@ end
 
 -- The train ---------------------------------------------------------------------------------------------------------------
 
+-- Whoever rides along looks ahead when they hop on, and turns with the wagon in every bend.
+local function lookAhead()
+	local character, camera = Players.LocalPlayer.Character, workspace.CurrentCamera
+	local humanoid = character and character:FindFirstChildOfClass("Humanoid")
+	local seat = humanoid and humanoid.SeatPart
+	if not seat or seats[seat:GetAttribute("Seat") :: number] ~= seat or camera.CameraType == Enum.CameraType.Scriptable then
+		sat = nil
+		return
+	end
+	local look = seat.CFrame.LookVector
+	local now = math.atan2(-look.X, -look.Z)
+	if sat ~= seat then
+		camera.CFrame = CFrame.lookAlong(camera.CFrame.Position, look - Vector3.yAxis * 0.1)
+	elseif now ~= facing then
+		camera.CFrame = CFrame.new(camera.CFrame.Position) * CFrame.Angles(0, now - facing, 0) * camera.CFrame.Rotation
+	end
+	sat, facing = seat, now
+end
+
 local function ride(dt: number)
 	local since = clock()
 	local nose, speed = Zoo.nose(park, since)
@@ -217,6 +237,7 @@ local function ride(dt: number)
 	for seat, item in seats do
 		item.CFrame = Zoo.sits(base, park.track, nose, seat)
 	end
+	lookAhead()
 	local engine = Zoo.car(base, park.track, nose, 1).Position
 	local crossing = Zoo.whistles(park, nose, speed)
 	local this = if crossing then math.floor(since / Zoo.Round) * 100 + crossing else 0

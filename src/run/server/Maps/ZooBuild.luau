@@ -143,6 +143,11 @@ function ZooBuild.build(parent: Folder, threshold: CFrame, feet: number, plan: a
 		end
 		lamp(moving, within(yard, yard.off * yard.side, -2, 9), 26)
 		lamp(moving, within(yard, 0, 12, 11), 30) -- and one for whoever lives there
+		if yard.kind == "Reptiles" then -- what falls out of the glass cases
+			for _, u in { -9, 9 } do
+				lamp(moving, within(yard, u, 34, 6), 15)
+			end
+		end
 		for n = 1, Zoo.Planted[yard.kind] or 0 do
 			local one = Zoo.Green[n]
 			show(pond, one[1] :: string, within(yard, one[2] :: number, one[3] :: number, 0) * CFrame.Angles(0, n * 1.7, 0))
