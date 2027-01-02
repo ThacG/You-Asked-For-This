@@ -272,8 +272,8 @@ return function(tools: any): { [string]: any }
 			if player:GetAttribute("ColdHole") then
 				mine.wet, mine.warmth = true, math.min(mine.warmth, Cold.Bath)
 			end
-			mine.warmth = Cold.step(mine.warmth, if player:GetAttribute("LootWarm") and not hot then dt / 4 else dt, { -- a light in the hand, see LootLife
-				 warm = hot, wet = mine.wet, cocoa = mine.sip > now.now, paired = paired[i], running = Vector3.new(velocity.X, 0, velocity.Z).Magnitude > 10 })
+			local slow = if player:GetAttribute("LootWarm") and not hot then dt / 4 else dt -- a light in the hand, see LootLife
+			mine.warmth = Cold.step(mine.warmth, slow, { warm = hot, wet = mine.wet, cocoa = mine.sip > now.now, paired = paired[i], running = Vector3.new(velocity.X, 0, velocity.Z).Magnitude > 10 })
 			if hot and mine.warmth >= Cold.Full then
 				mine.wet = false
 			end

@@ -203,6 +203,7 @@ function Controller.Draw()
 		(extra.Parent :: Frame).Visible = camera(tool) and (raised or extra == second) and not touch
 	end
 	lowerTouch.base.Visible, zoomTouch.base.Visible = raised and touch, raised and touch
+	use.TextSize = 16
 	if thing and act then
 		local key = if pad then "RT " elseif mouse then "CLICK: " else ""
 		local wait, many, cost = math.ceil((me:GetAttribute("LootReady") or 0) - workspace:GetServerTimeNow()), me:GetAttribute("LootUses") or 0, me:GetAttribute("LootCost") or 0
@@ -213,7 +214,9 @@ function Controller.Draw()
 			use.Text = `SURE? −{RunText.money(cost)}`
 			thumb(`−{RunText.money(cost)}?`, many)
 		else
-			use.Text = key .. act.word .. (if many > 1 then ` ×{many}` else "") .. (if cost > 0 then `\n−{RunText.money(cost)}` else "")
+			local more = (if many > 1 then `×{many}  ` else "") .. (if cost > 0 then `−{RunText.money(cost)}` else "")
+			use.Text = key .. act.word .. (if more ~= "" then "\n" .. more else "")
+			use.TextSize = if mouse and #act.word > 5 then 13 else 16 -- CLICK: takes a good part of the line
 			thumb(act.word, many)
 		end
 	elseif tool and row then

@@ -464,7 +464,7 @@ Held back outside Studio until the models are there. Until then the words mean w
 
 ### Loot that does something
 
-Every general item and the epic piece of every place has one habit. Those with a button use the one tools have: click, the right trigger or the round button. It says what it does, how often in this contract, and what it takes off the price. A press that costs $25 or more asks once more, and one that would do nothing costs nothing. Uses do not come back by dropping or storing. Nothing of this costs anybody health. All numbers are in [LootLife.luau](../src/run/shared/LootLife.luau), the reasons in [the plan](plans/LOOT.md).
+Every general item and every thing of a place has one habit, except the mythic ones and one collar stud. Those with a button use the one tools have: click, the right trigger or the round button. It says what it does, how often in this contract, and what it takes off the price. A press that costs $25 or more asks once more, and one that would do nothing costs nothing. Uses do not come back by dropping or storing. Nothing of this costs anybody health. All numbers are in [LootLife.luau](../src/run/shared/LootLife.luau), the reasons in [the plan](plans/LOOT.md).
 
 | General item | What it does | Price |
 | --- | --- | --- |
@@ -524,6 +524,127 @@ Every general item and the epic piece of every place has one habit. Those with a
 | Zoo | Trumpets 50 studs in front of you, heard 160 studs. Four times | 5% each |
 | Theme park | Bumps monsters within 11 studs away, four times | 8% each |
 | Cruise ship | You stand firm when the ship leans. The sliding safe still pushes you | |
+
+The other things of each place, from common to legendary. What grows dearer does so ten times in its life at most, and only in your hand out there. The mythic one has its [catch](../src/run/shared/Treasures.luau) instead. Fragile things still lose 60% when they are dropped, loud ones still ring when they are picked up, and round ones still roll off. Throwing with the button breaks nothing.
+
+| Place | Thing | What it does |
+| --- | --- | --- |
+| Supermarket | Runaway melon | Rolled 24 studs away, hungry monsters follow it (3 times, 15% each) |
+|  | Manager bell | Rung, monsters within 14 studs wait 2.5 s for the manager. Heard 150 studs (3 times, 10% each) |
+|  | Exit alphabet soup | Shows the way to the capsule, every 20 s |
+|  | Last free sample | 5% dearer for every 5 s with a monster within 30 studs |
+| Backrooms | Wet ceiling tile | Wrung out it makes a puddle for 15 s (3 times, 10% each) |
+|  | Buzzing ballast | Buzzes when a monster is within 45 studs |
+|  | Exit arrow | Shows the way to the capsule, every 15 s |
+|  | Infinite tape roll | Tapes monsters within 12 studs to the spot for 3 s (5 times, 4% each) |
+| School | Glow chalk | A cloud of chalk, and hunters lose sight of you (2 times, 20% each) |
+|  | Recess horn | Recess: everybody within 20 studs can run again. Heard 150 studs (3 times, 12% each) |
+|  | Detention globe | Spun, it marks the most valuable thing within 70 studs (3 times, 8% each) |
+|  | Perfect attendance egg | 5% dearer for every 12 s of walking without running |
+| Hospital | Glass thermometer | Turns red when a monster is within 45 studs |
+|  | Call pager | Beeps 40 studs in front of you (4 times, 8% each) |
+|  | Night stethoscope | Shows every monster within 60 studs, every 18 s |
+|  | Spare kneecap | Your breath comes back faster while you hold it |
+| Prison | Exercise ball | 8% dearer for every 3 s of running |
+|  | Night watch torch | Dazzles monsters in front of you for 2 s (3 times, 10% each) |
+|  | Ceramic file | Your steps are heard half as far |
+|  | Chain of command | Pushes monsters within 14 studs away. Heard 140 studs (4 times, 6% each) |
+| Mansion | Croquet ball | Struck 26 studs, the first monster falls (3 times, 15% each) |
+|  | Dinner gong | Rings once more in the same spot 5 s later, heard 150 studs (3 times, 10% each) |
+|  | Séance candle | Burns red when a monster is within 50 studs |
+|  | Porcelain moustache | A disguise: monsters do not see you for 8 s as long as you do not run (3 times, 8% each) |
+| Space station | Plasma biscuit | A bite gives all your breath back (2 times, 25% each) |
+|  | Launch buzzer | Counts down and rings where it was set 3 s later, heard 160 studs (3 times, 10% each) |
+|  | Orbit gyroscope | You fall slowly while you hold it |
+|  | Moon rock vial | 4% dearer for every 4 s in the air, so hop or float |
+| Forest | Roundest pine cone | Thrown 28 studs, it cracks loudly where it lands (4 times, 10% each) |
+|  | Hollow woodpecker | Knocks when a monster is within 45 studs |
+|  | Firefly flask | The fireflies mark the most valuable thing within 70 studs (3 times, 8% each) |
+|  | Glass morel | 5% dearer for every 8 s of standing still |
+| City | Loose hubcap | Rolled 30 studs, the first monster falls (3 times, 15% each) |
+|  | Taxi mirror | Turns red when a monster is within 40 studs |
+|  | Rush hour horn | Pushes monsters within 14 studs away. Heard 160 studs (4 times, 8% each) |
+|  | Neon noodle | Put down, it stops a monster in front of it for 3 s, four times in a contract |
+| Beach | Stray coconut | A sip gives 10 health (2 times, 25% each) |
+|  | Lifeguard whistle | Everybody within 24 studs can run again. Heard 140 studs (3 times, 12% each) |
+|  | Luminous shell | 6% dearer for every 3 s in the waves |
+|  | Glass sandcastle | 5% dearer for every 10 s beside a colleague. Alone on the job: for standing still |
+| Museum | Replica vase | Stand still as an exhibit, and monsters do not see you for 7 s (2 times, 20% each) |
+|  | Audio tour brick | Bores monsters within 12 studs to sleep for 3 s (3 times, 10% each) |
+|  | Fossil marble | Rolled 30 studs, the first monster falls (4 times, 8% each) |
+|  | Pharaoh bulb | In your hand it stops a monster within 7 studs for 2.5 s by itself, four times in a contract |
+| Hotel | Lost collar stud | Nothing else. It is tiny, and looking for it is the joke |
+|  | Reception bell | Room service: 10 health for everybody within 8 studs (3 times, 12% each) |
+|  | Night porter's lantern | Your steps are heard half as far |
+|  | Crystal drop | Tinkles when a monster is within 60 studs. Only people hear it |
+| Airport | Neck pillow | Your breath comes back much faster while you stand still |
+|  | Gate gong | Everybody within 22 studs can run again. Heard 140 studs (3 times, 12% each) |
+|  | Runway lamp | Shows the way to the capsule, every 15 s |
+|  | Snow globe from nowhere | 5% dearer for every 2 s on a belt |
+| Circus | Clown wheel | You are a tenth faster, but it honks every 3 s, heard 70 studs |
+|  | Glow baton | Monsters within 12 studs watch for 2.5 s (3 times, 10% each) |
+|  | Tent ballast | Put down, a monster that comes near falls over it, three times in a contract |
+|  | Crystal nose | Marks the most valuable thing within 80 studs (4 times, 5% each) |
+| Volcano | Hopping lava stone | Left behind, it hops after you, four times |
+|  | Quake bell | Monsters within 8 studs fall. Heard 140 studs (2 times, 15% each) |
+|  | Ember in a jar | 5% dearer for every 5 s on the ground just over the lava, never in it |
+|  | Obsidian mirror | Pushes monsters within 13 studs away (4 times, 5% each) |
+| Underwater | Rolling sea urchin | Put down, a monster that comes near falls over it, twice in a contract |
+|  | Ship's horn | Pushes monsters within 15 studs away. Heard 150 studs (3 times, 10% each) |
+|  | Lamp fish jar | Turns red when a monster is within 50 studs |
+|  | Glass conch | 5% dearer for every 3 s in a current |
+| Moon | Certified moon cheese | A nibble gives 60% of your breath back (3 times, 20% each) |
+|  | Chatty walkie-talkie | Talks 45 studs in front of you (4 times, 8% each) |
+|  | Glow-in-the-dark sock | You leave no footprints |
+|  | Jar of pure silence | Your steps are heard a quarter as far |
+| Jungle | Helmet coconut | Thrown 26 studs as bait, for monsters and for the plants (3 times, 15% each) |
+|  | Frog whistle | Croaks 42 studs in front of you (4 times, 8% each) |
+|  | Beetle lantern | Turns red when a monster is within 50 studs |
+|  | Orchid under glass | 5% dearer for every 1.5 s on a vine |
+| Swimming pool | Flowery swim cap | Water does not slow you |
+|  | Whistle of the head lifeguard | Monsters within 16 studs stand still for 2.5 s. Heard 140 studs (3 times, 10% each) |
+|  | Pool lamp | Shines 40 studs far in the water, 12 outside |
+|  | Ice sculpture of a swan | 5% dearer for every 4 s in the water |
+| Arctic | Perfect snowball | 8% dearer for every 3 s of running |
+|  | Icebreaker bell | Monsters within 8 studs fall. Heard 150 studs (2 times, 15% each) |
+|  | Bottled northern light | You lose warmth four times as slowly |
+|  | Unmelted snowflake | 5% dearer for every 4 s while your warmth is under 50 |
+| Candyland | Jawbreaker | Rolled 26 studs, the first monster falls (4 times, 10% each) |
+|  | Shaken lemonade | Pushes monsters within 13 studs away and leaves a puddle (2 times, 25% each) |
+|  | Glowing gummy worm | Pulls one small loose thing within 26 studs over to you (4 times, 6% each) |
+|  | Spun sugar swan | 5% dearer for every 1.5 s of a sugar rush |
+| Castle | Cannonball | Rolled 34 studs, the first monster falls (3 times, 15% each) |
+|  | Royal trumpet | Monsters within 16 studs bow for 3 s. Heard 150 studs (3 times, 10% each) |
+|  | Dragon teacup | 15 health for everybody within 6 studs (3 times, 8% each) |
+|  | Knight light | Put down, it stops a monster in front of it for 3 s, five times in a contract |
+| Desert | Polished tumbleweed | Let go, it is heard where it lands, up to 38 studs away (4 times, 10% each) |
+|  | Rattling canteen | Everybody within 7 studs can run again (4 times, 15% each) |
+|  | Bottled mirage | Hunters lose sight of you, and something calls them 45 studs away (2 times, 15% each) |
+|  | Sun shard | Dazzles monsters in front of you for 3 s (4 times, 5% each) |
+| Farm | Unlaid egg | 10% dearer for every 5 s of standing still |
+|  | Dinner triangle | 10 health for everybody within 14 studs. Heard 140 studs (3 times, 12% each) |
+|  | Prize pumpkin | 4% dearer for every 15 s in your hand |
+|  | Midnight turnip | 5% dearer for every 6 s of sneaking |
+| Cavern | Round pebble | Tossed, it is heard 32 studs in front of you (5 times, 8% each) |
+|  | Canary whistle | Sings when a monster is within 50 studs |
+|  | Glowcap mushroom | Your steps are heard half as far by monsters |
+|  | Singing crystal | Everybody within 14 studs gets their breath back faster |
+| Graveyard | Marble eyeball | Shows every monster within 50 studs (3 times, 10% each) |
+|  | Ghost chimes | Chimes when a monster is within 50 studs |
+|  | Will-o-wisp jar | Put down, it calls monsters for 20 s, heard 100 studs |
+|  | China skull | A disguise: monsters do not see you for 8 s as long as you do not run (3 times, 8% each) |
+| Zoo | Feeding schedule | Shows every monster within 60 studs (3 times, 10% each) |
+|  | Recording of a peacock | Screams 42 studs in front of you (4 times, 8% each) |
+|  | Firefly jar | Turns red when a monster is within 50 studs |
+|  | Ostrich egg | 5% dearer for every 3 s on the train or with the giraffe |
+| Theme park | Coconut that never fell | Thrown 24 studs, the first monster falls (4 times, 12% each) |
+|  | Little fairground organ | Monsters within 16 studs sway for 3 s. Heard 130 studs (3 times, 10% each) |
+|  | Bulb star from the big wheel | 6% dearer for every 3 s on a ride |
+|  | Sugar glass carousel | Monsters within 14 studs cannot leave their spot for 3 s (4 times, 5% each) |
+| Cruise ship | Paper napkin swan | Stand still, and monsters do not see you for 7 s (2 times, 20% each) |
+|  | Ship's dinner gong | Rings once more in the same spot 5 s later, heard 150 studs (3 times, 10% each) |
+|  | Port lantern | Shows the way to the capsule, every 15 s |
+|  | Ship in a bottle | 5% dearer for every 1.5 s of a swell |
 
 ## Finding the way
 

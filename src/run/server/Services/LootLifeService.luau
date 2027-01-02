@@ -172,7 +172,7 @@ local function so(when: string?, player: Player, root: BasePart): boolean
 		return not others and speed < 1
 	elseif when == "Floats" then
 		local human = Body.humanoid(player)
-		return human ~= nil and human.FloorMaterial == Enum.Material.Air and not human.Sit and not player:GetAttribute("Ride") and not player:GetAttribute("Vine")
+		return human ~= nil and human.FloorMaterial == Enum.Material.Air and human.Sit ~= true and not player:GetAttribute("Ride") and not player:GetAttribute("Vine")
 	elseif when == "Wades" or when == "Stream" or when == "Belt" or when == "Vine" then
 		return player:GetAttribute(if when == "Wades" then "Wade" else when) ~= nil
 	elseif when == "Rides" then

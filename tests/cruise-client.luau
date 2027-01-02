@@ -220,8 +220,15 @@ return function(theatre: any): string
 		local far = swell(1, 0)
 		check(say(`the ship carries you to the lower side: {math.round(far)}`), far > 28 and far < 100)
 		check(say("one hears it coming"), sounds.ShipWarn and sounds.ShipLean)
-		me:SetAttribute("Gait", "Sneak")
-		check(say("crouching holds"), math.abs(swell(2, 0)) < 0.1)
+		check(say("loot hears that it is over"), map.folder:GetAttribute("Leaning") == nil)
+		local anchor = lag == 0.1 -- in one of the three worlds it is an anchor in the arms, see LootLife
+		me:SetAttribute("Gait", if anchor then "Walk" else "Sneak")
+		me:SetAttribute("LootAnchor", if anchor then true else nil)
+		check(say(if anchor then "an anchor holds" else "crouching holds"), math.abs(swell(2, 0, function()
+			pass(4)
+			check(say("loot knows that the ship leans"), map.folder:GetAttribute("Leaning") == true)
+		end)) < 0.1)
+		me:SetAttribute("LootAnchor", nil)
 		me:SetAttribute("Gait", nil)
 		for deck = 1, 2 do
 			check(say(`it pushes on deck {deck} too`), swell(2 + deck, deck) > 25)

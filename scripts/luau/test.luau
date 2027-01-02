@@ -1508,6 +1508,12 @@ end)
 later("loot-life", function(test) -- what every kind of loot does, on the pretend server
 	return test(load(`{RUN}/LootLife.luau`), load("src/common/shared/Items.luau"), load(`{RUN}/Treasures.luau`), load("src/common/shared/Published.luau"), theatre)
 end)
+later("loot-beasts", function(test) -- the same against a real monster with its real brain
+	return test(theatre, node("src/shared"))
+end)
+later("loot-button", function(test) -- its button with a mouse, a thumb and a controller
+	return test(theatre)
+end)
 later("glide", function(test) -- loot that the server moves: drops, throws, the river
 	return test(load(`{RUN}/Glide.luau`), theatre, function(pretend: any): any -- the client's side, in a world of its own
 		local environment = table.clone(pretend)

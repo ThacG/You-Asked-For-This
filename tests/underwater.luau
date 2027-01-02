@@ -332,6 +332,19 @@ return function(run: any, server: any, Field: any, theatre: any): string
 	pass(8)
 	check("until both have the same", math.abs(friend:GetAttribute("Air") - diver:GetAttribute("Air")) <= 1)
 
+	-- Air out of a safe, see LootLife: once, and never more than full.
+	move(diver, bx + 60, bz)
+	pass(4)
+	local thin = diver:GetAttribute("Air")
+	diver:SetAttribute("LootAir", 20)
+	pass(0.2)
+	check("a safe gives twenty seconds, once", math.abs(diver:GetAttribute("Air") - math.min(60, thin + 20)) <= 1 and diver:GetAttribute("LootAir") == nil)
+	diver:SetAttribute("LootAir", 500)
+	pass(0.2)
+	check("and never more than full", diver:GetAttribute("Air") <= 60)
+	move(diver, bx + 5, bz)
+	pass(20)
+
 	-- Taken by something: the breath is held, nothing drifts them.
 	diver:SetAttribute("Frozen", true)
 	local kept = diver:GetAttribute("Air")
