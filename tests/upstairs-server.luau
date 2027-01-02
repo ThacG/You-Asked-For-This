@@ -170,6 +170,21 @@ return function(theatre: any, base: any): string
 	end
 	check("they fall with the house", still == 0)
 	check("and nobody is upstairs any more", theirs() == nil or theirs().up == nil)
+	-- Somebody calls one over, such as the inflatable boss. Glue holds it all the same, and lets go when it is dry and not before.
+	local stuck = Creatures.Hunters()[1]
+	local from = { x = stuck.hunter.mind.x, z = stuck.hunter.mind.z }
+	Creatures.Stick(stuck.hunter, 2)
+	local function calls(seconds: number): number
+		for _ = 1, seconds * 20 do
+			Creatures.Call(stuck.hunter, 0, 60, 8, 0.0501)
+			here.heartbeat:Fire(0.0501)
+		end
+		return Brain.away(stuck.hunter.mind, from)
+	end
+	local held = calls(1.8)
+	check(`glue holds whoever is called, it went {held} studs`, held < 0.5)
+	local free = calls(3)
+	check(`afterwards it comes, {free} studs`, free > 8)
 	-- Ann leaves in the middle, and nothing breaks.
 	here.quit(ann)
 	check("somebody leaves", not run(3, function(): boolean?

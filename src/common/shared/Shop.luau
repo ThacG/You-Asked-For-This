@@ -57,6 +57,7 @@ export type Profile = {
 	clock: any, -- the time clock, see TimeCard.State
 	extra: number, -- money that was given in here and not by the Bank: for levels, the index, the contract of the day, the time clock
 	xp: number?, -- nil: never counted yet
+	strip: boolean?, -- their compass has been counted in levels, see fill
 	rewarded: number, -- every level and star up to this one has been paid
 	index: { [string]: { number } }, -- see Index
 	awards: { [string]: number }, -- how often they got each of them
@@ -371,6 +372,10 @@ function Shop.fill(old: any): Profile
 		end
 	else
 		now.kit = table.clone(now.kit)
+	end
+	if now.strip ~= true then -- until January 2027 there was one compass, for 600, and it knew everything. Who bought that one keeps all of it
+		now.owned.Compass = if now.owned.Compass == 1 then 4 else now.owned.Compass
+		now.strip = true
 	end
 	now.skills = if type(now.skills) == "table" then table.clone(now.skills) else {}
 	for id, row in table.clone(now.index) do

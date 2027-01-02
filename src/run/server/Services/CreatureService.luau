@@ -1099,6 +1099,9 @@ function CreatureService.Call(hunter: any, x: number, z: number, near: number, d
 		return nil
 	end
 	local mind, goal = hunter.mind, { x = x, z = z }
+	if (mind.pinned or 0) > now.now and mind.pinned ~= mind.calledPin then -- something else holds it, such as glue or the wind
+		return false
+	end
 	local row = if type(mind.kind) == "table" then mind.kind else { body = Dinosaur.Body }
 	local there = Brain.away(mind, goal) <= near + row.body and Grid.sees(hunter.world.floor, mind, goal)
 	local new = (mind.calledTill or 0) < now.now
@@ -1116,6 +1119,7 @@ function CreatureService.Call(hunter: any, x: number, z: number, near: number, d
 		Brain.follow(mind, way, math.clamp(mind.want or 12, 11, 17))
 	end
 	mind.pinned = math.max(mind.pinned or 0, now.now + 0.3)
+	mind.calledPin = mind.pinned
 	Brain.move(mind, dt)
 	show(now, hunter)
 	return there

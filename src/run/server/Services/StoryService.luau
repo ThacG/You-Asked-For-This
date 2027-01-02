@@ -457,6 +457,12 @@ local function stage(now: Live): any
 		local item = Instance.new("ProximityPrompt")
 		item.ObjectText, item.ActionText, item.HoldDuration, item.MaxActivationDistance, item.RequiresLineOfSight = object, action, hold, REACH, false
 		item.Triggered:Connect(function(player: Player)
+			if needs then -- the same as PromptController shows it
+				local has = player:GetAttribute((string.gsub(needs, "^-", "")))
+				if not (if string.sub(needs, 1, 1) == "-" then has == nil else has ~= nil and (value == nil or has == value)) then
+					return
+				end
+			end
 			if item.Enabled and may(now, take, player, on.Position) then
 				act(player.UserId)
 			end

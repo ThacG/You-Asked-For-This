@@ -147,7 +147,7 @@ local function save(status: string, waitUntil: number?)
 		table.insert(everyone, mate.id)
 	end
 	for id, entry in Ledger.bank(Ledger.load(RunConfig, safe), everyone, current.pot) do
-		ifCrashed[tostring(id)], crashGoods[tostring(id)] = math.max(entry.total, RunConfig.consolation(current.depth)), entry.goods
+		ifCrashed[tostring(id)], crashGoods[tostring(id)] = math.max(entry.total, RunConfig.consolation(if current.mode.ballot then 1 else current.depth)), entry.goods
 	end
 	local crashed = Tally.close(everyone, safe)
 	chapterPay(current, crashed, function(id, wages)
@@ -465,7 +465,7 @@ function finish()
 		Ledger.lose(ledger)
 		pay = Ledger.bank(Ledger.load(RunConfig, safe), everyone, current.pot)
 		for _, entry in pay do
-			entry.total = math.max(entry.total, RunConfig.consolation(current.depth))
+			entry.total = math.max(entry.total, RunConfig.consolation(if current.mode.ballot then 1 else current.depth))
 			entry.share = entry.total
 		end
 	else

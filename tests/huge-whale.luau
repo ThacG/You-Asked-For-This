@@ -45,9 +45,10 @@ return function(T: any)
 	end
 	for _, id in { "Desert", "City", "Forest", "Beach", "Backrooms", "Supermarket" } do
 		test(`{id}: it finds whoever does not look, and the pepper mill is its end`, function()
+			local rounds = if id == "Desert" then 10 else 5 -- the widest place, where luck counts for more
 			local hits, guests, sneezes, first, longest = { careless = 0, careful = 0 }, { careless = 0, careful = 0 }, 0, 0, 0
 			for how in hits do
-				for seed = 1, 5 do
+				for seed = 1, rounds do
 					local map, random = field(id, seed % 3 + 1), Random.new(seed)
 					local mind, one = Kind.new(map, seed, 4), T.start(map, random, 1)
 					local world: any = { depth = 1, people = { one }, now = 0, broken = {} }
@@ -109,10 +110,10 @@ return function(T: any)
 						end
 						if ring and now >= ring.lands and now < ring.lands + 0.1 and Common.far(ring, one) <= ring.radius and Kind.board(mind, now, 1) then
 							one.safe, up = true, now
-							guests[how] += 1 / 5
+							guests[how] += 1 / rounds
 						end
 					end)
-					hits[how] += (one.hits - (stats.hitInhale or 0)) / 5
+					hits[how] += (one.hits - (stats.hitInhale or 0)) / rounds
 					if how == "careful" and done then
 						sneezes += 1
 						first += done
@@ -120,13 +121,13 @@ return function(T: any)
 				end
 			end
 			assert(longest <= Huge.Whale.stay + 3.5, `{longest} s in there`)
-			assert(sneezes >= 4, `only {sneezes} of 5 make it sneeze`)
+			assert(sneezes >= rounds * 0.8, `only {sneezes} of {rounds} make it sneeze`)
 			assert(hits.careful <= 1, `{hits.careful} hits for somebody who knows the trick`)
 			assert(hits.careless + guests.careless >= 2 and hits.careless <= 9, `{hits.careless} hits and {guests.careless} times a guest in 240 s`)
 			local function short(n: number): number
 				return math.round(n * 10) / 10
 			end
-			return `{short(hits.careless)} hits and {short(guests.careless)} times a guest in 240 s without a care, {short(hits.careful)} hits with the trick, sneezed in {sneezes} of 5, after {math.round(first / math.max(1, sneezes))} s`
+			return `{short(hits.careless)} hits and {short(guests.careless)} times a guest in 240 s without a care, {short(hits.careful)} hits with the trick, sneezed in {sneezes} of {rounds}, after {math.round(first / math.max(1, sneezes))} s`
 		end)
 	end
 	local function ready(seed: number, place: string?): (any, any, any)

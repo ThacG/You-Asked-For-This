@@ -113,6 +113,14 @@ return function(theatre: any, Shop: any, Gear: any, Ladder: any, Rules: any, Gia
 			eq(next(Shop.loadout(Shop.fill(odd))), nil)
 		end
 	end)
+	test("who bought the one compass there was before the levels keeps all of it, once", function()
+		local old = Shop.fill({ owned = { Compass = 1 } })
+		eq(old.owned.Compass, 4); eq(Shop.fill(old).owned.Compass, 4)
+		local new = Shop.fill(nil)
+		eq(new.owned.Compass, nil)
+		new.owned.Compass = 1 -- bought today: the first level
+		eq(Shop.fill(new).owned.Compass, 1)
+	end)
 	test("the next thing to come is the nearest one that can be bought", function()
 		local ahead = Shop.ahead({ owned = {}, supplies = {}, stats = {}, level = 1 }, 3)
 		eq(#ahead, 3); eq(ahead[1].level, 2); eq(ahead[1].item.id, "BubbleWrap")

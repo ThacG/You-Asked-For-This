@@ -88,13 +88,13 @@ local function listen(one: Boss, list: { any }, taken: { [any]: boolean }, now: 
 			one.count += 1
 		end
 		local patience = if beast.power >= 3 then one.grade.lasts / 2 else math.huge -- the large ones have said all they have to say sooner
-		if now - row.from > patience or not FREE[beast.beast.mind.mode or "Roam"] then
+		if row.from == -math.huge or now - row.from > patience or not FREE[beast.beast.mind.mode or "Roam"] then
 			continue
 		end
 		local there = CreatureService.Call(beast.beast, x, z, one.wide + AWAY, dt)
 		if there == nil then -- no way to him
 			row.from = -math.huge
-			continue
+			return -- looking everywhere for a way in vain is the longest of all, so the next one looks in the next step
 		end
 		taken[beast.beast] = true
 		if there and not row.there then
