@@ -1371,7 +1371,7 @@ function scenes.volcano(eyes: string)
 	part.CFrame = CF.lookAlong(V(0, 0, 0), V(0, 0, 1))
 	local zone = zones(part)
 	local walls: any
-	local times = { step = { 1, 1.7, 1.95, 2.05, 2.15, 2.3, 2.6, 3.2 }, burp = { 1.1, 1.3, 1.6, 1.9, 2.2, 2.45, 2.55, 2.65, 2.8, 3, 3.6, 5 }, heave = { 0.3, 1, 1.6, 2.1, 2.5, 2.75, 2.85, 2.95, 3.1, 3.35, 3.7, 4.2, 4.65, 4.9, 5.4, 6.4 }, daze = { 0.5, 1.2, 1.8, 2.6, 3.4, 3.8, 4.25, 4.35, 4.5, 4.8, 5.4, 6.5, 8, 11 }, wall = { 1.2, 1.9, 2.05, 2.2, 2.6, 3.2 } } :: { [string]: { number } }
+	local times = { step = { 1, 1.7, 1.95, 2.05, 2.15, 2.3, 2.6, 3.2 }, burp = { 1.1, 1.3, 1.6, 1.9, 2.2, 2.45, 2.55, 2.65, 2.8, 3, 3.6, 5 }, heave = { 0.3, 1, 1.6, 2.1, 2.5, 2.75, 2.85, 2.95, 3.1, 3.35, 3.7, 4.2, 4.65, 4.9, 5.4, 6.4 }, daze = { 0.5, 1.2, 1.8, 2.6, 3.4, 3.8, 4.25, 4.35, 4.5, 4.8, 5.4, 6.5, 8.6, 9.4 }, wall = { 1.2, 1.9, 2.05, 2.2, 2.6, 3.2 } } :: { [string]: { number } }
 	return { times = times[eyes], each = function(t)
 		stand(who, CF.lookAlong(V(20, 3, 46), V(0, 0, -1)))
 		if eyes == "step" then
@@ -1406,7 +1406,7 @@ function scenes.volcano(eyes: string)
 			zone("a", "Lean", V(0, 0, 25), 2, 8)
 		end
 		camera.FieldOfView = 70
-		camera.CFrame = if eyes == "step" then CF.lookAt(V(24, 7, 44), V(6, 9, 12)) elseif eyes == "burp" then CF.lookAt(V(6, 10, 78), V(0, 18, 10)) elseif eyes == "heave" then CF.lookAt(V(14, 12, 96), V(0, 36, 0)) elseif eyes == "daze" then CF.lookAt(V(20, 14, 82), V(0, 24, 0)) else CF.lookAt(V(16, 8, 58), V(0, 9, 20))
+		camera.CFrame = if eyes == "step" then CF.lookAt(V(24, 7, 44), V(6, 9, 12)) elseif eyes == "burp" then CF.lookAt(V(6, 10, 78), V(0, 18, 10)) elseif eyes == "heave" then CF.lookAt(V(14, 12, 96), V(0, 45, 0)) elseif eyes == "daze" then CF.lookAt(V(20, 14, 82), V(0, 24, 0)) else CF.lookAt(V(16, 8, 58), V(0, 9, 20))
 	end }
 end
 

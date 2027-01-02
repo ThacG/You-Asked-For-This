@@ -229,7 +229,7 @@ end
 -- Waves of earth -----------------------------------------------------------------------------------------------------------------------------------------
 
 -- turn, from: where it stands. out: how far its tip gets. high, wide: in studs. late: when it starts. long: how long it stands.
-export type Jet = { beam: Beam, root: Attachment, tip: Attachment, turn: number, from: number, out: number, high: number, wide: number, late: number, long: number }
+export type Jet = { beam: Beam, root: Attachment, tip: Attachment, turn: number, from: number, out: number, high: number, wide: number, late: number, long: number, art: string?, fan: number? } -- art: another picture than a wave of earth. fan: how much it leaves slantwise, 0 is straight up
 function HugeFx.jet(cast: Cast, soil: Soil, turn: number, from: number, out: number, high: number, wide: number, late: number, long: number): Jet
 	local root, tip = GearFx.spot(cast, CFrame.identity), GearFx.spot(cast, CFrame.identity)
 	local beam = GearFx.beam(cast, "HugeJet", root, tip, {
@@ -262,13 +262,13 @@ function HugeFx.spout(jet: Jet, middle: CFrame, t: number)
 	local from = middle.Position + way * jet.from - UP * 1.2
 	local to = from + way * out + UP * math.max(1, high)
 	local side = way:Cross(UP)
-	jet.root.WorldCFrame = CFrame.fromMatrix(from, (UP + way * 0.08).Unit, side)
+	jet.root.WorldCFrame = CFrame.fromMatrix(from, (UP + way * (jet.fan or 0.08)).Unit, side)
 	jet.tip.WorldCFrame = CFrame.fromMatrix(to, (way - UP * (0.35 + falls)).Unit, side)
 	beam.CurveSize0, beam.CurveSize1 = math.max(1, high) * 0.62, out * 0.8
 	beam.Width0, beam.Width1 = jet.wide * (1 - 0.7 * falls), jet.wide * (1 - 0.5 * falls) -- it comes down as it went up, it does not fade
 	if age < 0.5 and camera then -- its tip has to curl away from the middle, whichever side it is seen from
 		local right = camera.CFrame:VectorToObjectSpace(way).X > 0
-		local name = if right ~= HugeFx.Turned then "HugeJet" else "HugeJetL"
+		local name = (jet.art or "HugeJet") .. (if right ~= HugeFx.Turned then "" else "L")
 		if beam.Name ~= name then
 			beam.Name, beam.Texture = name, GearFx.art(name)
 		end
@@ -317,7 +317,13 @@ function HugeFx.clods(cast: Cast, soil: Soil, count: number, at: Vector3, far: n
 		local turn = (i + a * 0.8) / count * math.pi * 2
 		local out = V(math.sin(turn), 0, math.cos(turn))
 		local from, move = at + out * far * (0.7 + 0.4 * b), out * speed * (0.35 + 0.8 * c) + (way or Vector3.zero) + UP * lift * (0.45 + 0.65 * a)
-		table.insert(list, HugeFx.clod(cast, part, from, move, HugeFx.level(from + move * FLAT * (move.Y * 2.2 / FALL)).Y, 1.1 + 1.4 * b, i))
+		local spot = from + move * FLAT * (move.Y * 2.2 / FALL)
+		local low = HugeFx.level(spot)
+		if low == spot then -- it starts high above the ground, and flies longer
+			spot += move * FLAT * 0.7
+			low = V(spot.X, HugeFx.floor(spot) or spot.Y, spot.Z)
+		end
+		table.insert(list, HugeFx.clod(cast, part, from, move, low.Y, 1.1 + 1.4 * b, i))
 	end
 	return list
 end
@@ -368,6 +374,24 @@ function HugeFx.crumbs(cast: Cast, soil: Soil, at: CFrame, count: number, size: 
 			EmissionDirection = Enum.NormalId.Top, SpreadAngle = Vector2.new(wide, wide), Speed = N(speed * 0.35, speed), Acceleration = UP * -FALL, Lifetime = N(life * 0.5, life), Rotation = N(0, 360), RotSpeed = N(-260, 260),
 			Size = S({ K(0, size, size * 0.6), K(0.85, size, size * 0.6), K(1, 0) }), Color = ColorSequence.new(soil.mid), LightInfluence = 0.75,
 		})
+	end
+end
+
+-- A few emitters that are used again and again, for what goes on for a long time.
+export type Pool = { spots: { Attachment }, items: { ParticleEmitter }, next: number }
+function HugeFx.pool(cast: Cast, count: number, arts: { string }, props: { [string]: any }): Pool
+	local all: Pool = { spots = {}, items = {}, next = 0 }
+	for i = 1, count do
+		all.spots[i] = GearFx.spot(cast, CFrame.identity)
+		all.items[i] = GearFx.emitter(all.spots[i], arts[(i - 1) % #arts + 1], props)
+	end
+	return all
+end
+function HugeFx.puff(all: Pool, at: CFrame, count: number?)
+	if not GearFx.far(at.Position) then
+		all.next = all.next % #all.spots + 1
+		all.spots[all.next].WorldCFrame = at
+		all.items[all.next]:Emit(count or 1)
 	end
 end
 

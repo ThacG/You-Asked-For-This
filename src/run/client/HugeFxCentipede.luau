@@ -13,6 +13,7 @@ local HugeFxCentipede = {}
 
 local V, N, NEW, TURN, S, K = Vector3.new, NumberRange.new, CFrame.new, CFrame.Angles, NumberSequence.new, NumberSequenceKeypoint.new
 local UP, FLAT = Vector3.yAxis, Vector3.new(1, 0, 1)
+local pool, puff = HugeFx.pool, HugeFx.puff
 local span, soft, over = GearFx.span, GearFx.soft, GearFx.over
 local hex = Color3.fromHex
 local CREAM, MINT = hex("FFF3DC"), hex("8FF0C4")
@@ -32,23 +33,6 @@ end
 local function foot(now: any, i: number, side: number): Vector3?
 	local frame = shell(now, i)
 	return if frame.UpVector.Y > 0.8 then frame * (V(side * 5.6, -SOLE, 1) * now.scale) else nil
-end
--- A few emitters that are used again and again, for what goes on for a long time.
-type Pool = { spots: { Attachment }, items: { ParticleEmitter }, next: number }
-local function pool(cast: GearFx.Cast, count: number, arts: { string }, props: { [string]: any }): Pool
-	local all: Pool = { spots = {}, items = {}, next = 0 }
-	for i = 1, count do
-		all.spots[i] = GearFx.spot(cast, CFrame.identity)
-		all.items[i] = GearFx.emitter(all.spots[i], arts[(i - 1) % #arts + 1], props)
-	end
-	return all
-end
-local function puff(all: Pool, at: CFrame, count: number?)
-	if not GearFx.far(at.Position) then
-		all.next = all.next % #all.spots + 1
-		all.spots[all.next].WorldCFrame = at
-		all.items[all.next]:Emit(count or 1)
-	end
 end
 local function low(size: number, speed: number, soil: HugeFx.Soil): { [string]: any } -- a cloud that runs away over the ground
 	return { EmissionDirection = Enum.NormalId.Front, SpreadAngle = Vector2.new(9, 3), Speed = N(speed * 0.6, speed), Drag = 3, Lifetime = N(0.75, 1.15), Rotation = N(-7, 7), RotSpeed = N(0), Size = S({ K(0, size * 0.6, size * 0.1), K(0.3, size, size * 0.2), K(1, size * 1.25, size * 0.2) }), Color = ColorSequence.new(soil.dust), LightInfluence = 0.5, ZOffset = 1.2 }
